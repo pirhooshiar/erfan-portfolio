@@ -25,6 +25,7 @@ maison-peach/
     ├── index.html             ← first homepage concept (open in a browser)
     ├── maison-story.html      ← cinematic homepage mockup v1 (static scenes)
     ├── peach-story.html       ← v2 "The Forbidden Peach": drag-to-cut peach, powder dissolves, 3D box
+    ├── scroll-demo.html       ← ⭐ the opening, scroll-driven: peach snaps, falls into the house, dive inside, scent escapes
     ├── film.html              ← ⭐ v3 the film: scroll-scrubbed video clips (shows storyboard cards until clips exist)
     ├── clips/ · clips-m/      ← drop the AI video clips here (s01.mp4 …)
     ├── tools/clips-to-frames.sh ← turns clips into scroll frames + film/manifest.js

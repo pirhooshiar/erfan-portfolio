@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Maison Peach · Scroll Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<!--
+  SCROLL DEMO · the opening of the film (docs/09 shots s01–s06), driven entirely by scroll.
+  Scroll down = play forward, scroll up = rewind. Drawn in code to show the MOTION; the final version swaps in painted art.
+-->
+<style>
+  :root { --creme: #FAF4EE; --peach: #F2C4AE; --espresso: #2B1E1A; --serif: "Cormorant Garamond", Georgia, serif; --sans: "Jost", system-ui, sans-serif; --script: "Pinyon Script", cursive; --gutter: clamp(16px, 5vw, 72px); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #1a1210; color: var(--creme); font-family: var(--sans); font-weight: 300; -webkit-font-smoothing: antialiased; }
+  .grain { position: fixed; inset: -50%; z-index: 90; pointer-events: none; opacity: .12; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .4  0 0 0 0 .3  0 0 0 1.2 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    animation: grain 1.2s steps(6) infinite; }
+  @keyframes grain { 0%,100% { transform: translate(0,0); } 25% { transform: translate(-3%,2%); } 50% { transform: translate(2%,-3%); } 75% { transform: translate(3%,3%); } }
+  header { position: fixed; inset: 0 0 auto; z-index: 80; height: 64px; display: flex; justify-content: center; align-items: center; mix-blend-mode: difference; color: #fff; }
+  .logo { font-family: var(--serif); font-size: 18px; letter-spacing: .32em; text-transform: uppercase; padding-left: .32em; }
+
+  #film { height: 900vh; position: relative; }
+  .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+  #world { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .flood { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 50%, #fff6d6 0%, #ffd27a 35%, #f0a050 70%, #c9683e 100%); }
+  .sky { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: linear-gradient(180deg, #a9c6e0 0%, #d9e4ea 45%, #f8e3c8 100%); }
+  #smoke { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .cap { position: absolute; left: 0; right: 0; text-align: center; padding: 0 var(--gutter); top: 13svh; opacity: 0; pointer-events: none; text-shadow: 0 2px 30px rgba(40,20,10,.35); }
+  .cap.low { top: auto; bottom: 14svh; }
+  .label { font-size: 11px; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; color: var(--peach); }
+  h2 { font-family: var(--serif); font-weight: 300; font-size: clamp(42px, 7vw, 96px); line-height: 1.02; margin-top: 10px; }
+  .script { font-family: var(--script); font-weight: 400; font-size: 1.08em; color: var(--peach); }
+  .dark h2 { color: var(--espresso); text-shadow: none; } .dark .script { color: #c06a50; }
+  .cue { position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%); font-size: 11px; letter-spacing: .3em; text-transform: uppercase; text-align: center; opacity: .85; }
+  .cue::after { content: ""; display: block; width: 1px; height: 40px; margin: 10px auto 0; background: currentColor; animation: cue 2s ease-in-out infinite; transform-origin: top; }
+  @keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+  .bar { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 14px; height: 1px; background: rgba(250,244,238,.2); }
+  .bar i { display: block; height: 100%; width: 0; background: var(--peach); }
+  .after { min-height: 70vh; display: grid; place-items: center; text-align: center; padding: 80px var(--gutter); background: linear-gradient(#f8e3c8, #FAF4EE); color: var(--espresso); }
+  .after p { max-width: 34em; margin: 14px auto 0; color: #5A4740; }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<header><span class="logo">Maison Peach</span></header>
+
+<section id="film">
+  <div class="stage">
+    <svg id="world" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="orchardSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fc0dd"/><stop offset=".45" stop-color="#f6d3b3"/><stop offset="1" stop-color="#e9a77c"/></linearGradient>
+        <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff4d6" stop-opacity=".95"/><stop offset="1" stop-color="#fff4d6" stop-opacity="0"/></radialGradient>
+        <radialGradient id="lf" cx=".3" cy=".3"><stop offset="0" stop-color="#7a8a48"/><stop offset="1" stop-color="#2c3a1a"/></radialGradient>
+        <radialGradient id="skin" cx=".38" cy=".34" r=".75"><stop offset="0" stop-color="#ffe2a6"/><stop offset=".35" stop-color="#f7b072"/><stop offset=".68" stop-color="#e2704f"/><stop offset="1" stop-color="#9c3b2c"/></radialGradient>
+        <radialGradient id="blush" cx=".7" cy=".6" r=".6"><stop offset="0" stop-color="#c9423a" stop-opacity=".55"/><stop offset="1" stop-color="#c9423a" stop-opacity="0"/></radialGradient>
+        <radialGradient id="shine" cx=".3" cy=".28" r=".3"><stop offset="0" stop-color="#fff6de" stop-opacity=".8"/><stop offset="1" stop-color="#fff6de" stop-opacity="0"/></radialGradient>
+        <radialGradient id="flesh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff1c4"/><stop offset=".6" stop-color="#ffc463"/><stop offset="1" stop-color="#f08a40"/></radialGradient>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e4d2"/><stop offset="1" stop-color="#e2c9b0"/></linearGradient>
+        <linearGradient id="marble" x1="0" x2="1"><stop offset="0" stop-color="#e8e2db"/><stop offset=".5" stop-color="#fffdf9"/><stop offset="1" stop-color="#d8d0c6"/></linearGradient>
+        <linearGradient id="silver" x1="0" x2="1"><stop offset="0" stop-color="#9a9a9a"/><stop offset=".45" stop-color="#f4f4f4"/><stop offset="1" stop-color="#8d8d8d"/></linearGradient>
+        <g id="peachArt">
+          <path d="M0 -70 C 35 -75, 65 -48, 65 -5 C 65 40, 35 70, 0 70 C -35 70, -65 40, -65 -5 C -65 -48, -35 -75, 0 -70 Z" fill="url(#skin)"/>
+          <path d="M0 -70 C 35 -75, 65 -48, 65 -5 C 65 40, 35 70, 0 70 C -35 70, -65 40, -65 -5 C -65 -48, -35 -75, 0 -70 Z" fill="url(#blush)"/>
+          <path d="M2 -66 C -8 -35, -9 15, 4 66" stroke="#a8473a" stroke-width="1.6" fill="none" opacity=".45"/>
+          <ellipse cx="-25" cy="-32" rx="30" ry="24" fill="url(#shine)"/>
+        </g>
+        <clipPath id="cl"><rect x="-200" y="-200" width="200" height="400"/></clipPath>
+        <clipPath id="cr"><rect x="0" y="-200" width="200" height="400"/></clipPath>
+        <filter id="soft"><feGaussianBlur stdDeviation="1"/></filter>
+        <filter id="blurNear"><feGaussianBlur stdDeviation="5"/></filter>
+      </defs>
+
+      <g id="cam">
+        <!-- ===== ORCHARD (world y 0–800) ===== -->
+        <rect x="-2000" y="-1500" width="5000" height="2700" fill="url(#orchardSky)"/>
+        <circle cx="760" cy="180" r="260" fill="url(#sun)"/>
+        <g opacity=".5" fill="#c9a07a"><ellipse cx="200" cy="640" rx="500" ry="70"/><ellipse cx="900" cy="660" rx="520" ry="60"/></g>
+        <g filter="url(#soft)">
+          <path d="M-300 260 C 0 230, 250 300, 520 255 S 900 210, 1300 250" stroke="#2a1d12" stroke-width="18" fill="none" stroke-linecap="round"/>
+          <path d="M-300 90 C -50 120, 120 80, 300 140" stroke="#2a1d12" stroke-width="12" fill="none" stroke-linecap="round"/>
+          <path d="M1300 420 C 1100 400, 950 450, 820 430" stroke="#2a1d12" stroke-width="12" fill="none" stroke-linecap="round"/>
+          <g fill="url(#lf)">
+            <ellipse cx="80" cy="235" rx="60" ry="20" transform="rotate(-15 80 235)"/><ellipse cx="200" cy="290" rx="55" ry="18" transform="rotate(30 200 290)"/>
+            <ellipse cx="330" cy="240" rx="58" ry="19" transform="rotate(-30 330 240)"/><ellipse cx="430" cy="290" rx="50" ry="17" transform="rotate(25 430 290)"/>
+            <ellipse cx="620" cy="225" rx="56" ry="19" transform="rotate(-20 620 225)"/><ellipse cx="720" cy="270" rx="52" ry="18" transform="rotate(35 720 270)"/>
+            <ellipse cx="860" cy="220" rx="60" ry="20" transform="rotate(-10 860 220)"/><ellipse cx="980" cy="265" rx="54" ry="18" transform="rotate(20 980 265)"/>
+            <ellipse cx="560" cy="215" rx="40" ry="14" transform="rotate(-50 560 215)"/>
+            <ellipse cx="0" cy="100" rx="55" ry="18" transform="rotate(20 0 100)"/><ellipse cx="160" cy="125" rx="50" ry="17" transform="rotate(-25 160 125)"/>
+            <ellipse cx="1000" cy="410" rx="56" ry="19" transform="rotate(15 1000 410)"/><ellipse cx="880" cy="445" rx="50" ry="17" transform="rotate(-30 880 445)"/>
+          </g>
+          <g><circle cx="250" cy="320" r="34" fill="#e48d5a"/><circle cx="790" cy="300" r="30" fill="#e99a62"/><circle cx="930" cy="470" r="28" fill="#e48d5a"/><circle cx="110" cy="150" r="26" fill="#e99a62"/></g>
+        </g>
+        <!-- blossom and leaves the camera falls past -->
+        <g id="fallLeaves" fill="url(#lf)">
+          <ellipse cx="180" cy="560" rx="70" ry="22" transform="rotate(-25 180 560)"/><ellipse cx="840" cy="620" rx="80" ry="24" transform="rotate(30 840 620)"/>
+          <ellipse cx="300" cy="760" rx="64" ry="20" transform="rotate(40 300 760)"/><ellipse cx="760" cy="820" rx="70" ry="22" transform="rotate(-20 760 820)"/>
+          <g fill="#f8d5d0"><circle cx="420" cy="600" r="7"/><circle cx="640" cy="700" r="6"/><circle cx="560" cy="540" r="5"/><circle cx="380" cy="840" r="6"/><circle cx="700" cy="900" r="5"/></g>
+        </g>
+
+        <!-- ===== LA MAISON (world y 900–1500) ===== -->
+        <rect x="-2000" y="1150" width="5000" height="1400" fill="url(#wall)"/>
+        <rect x="-2000" y="1150" width="5000" height="16" fill="#b8915a" opacity=".55"/><rect x="-2000" y="1166" width="5000" height="40" fill="#7a5a3a" opacity=".08"/>
+        <g stroke="#b8915a" stroke-width="3" fill="none" opacity=".7">
+          <rect x="60" y="1210" width="190" height="300" rx="2"/><rect x="750" y="1210" width="190" height="300" rx="2"/>
+        </g>
+        <!-- the open arched window the peach falls through -->
+        <path d="M380 1380 L380 1210 A140 140 0 0 1 660 1210 L660 1380 Z" fill="#cfe0ec"/>
+        <path d="M380 1380 L380 1210 A140 140 0 0 1 660 1210 L660 1380" stroke="#fffaf3" stroke-width="16" fill="none"/>
+        <rect x="-2000" y="1450" width="5000" height="30" fill="url(#marble)"/>
+        <rect x="-2000" y="1480" width="5000" height="600" fill="#cdb39a"/>
+        <ellipse cx="520" cy="1452" rx="110" ry="16" fill="url(#silver)"/>
+        <ellipse cx="520" cy="1448" rx="90" ry="10" fill="#e9e9e9"/>
+
+        <!-- ===== THE PEACH ===== -->
+        <path id="stem" d="M522 255 C 520 270, 519 285, 520 300" stroke="#3b2a1a" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <g id="peach">
+          <g id="whole"><use href="#peachArt"/></g>
+          <g id="halfL" opacity="0"><g clip-path="url(#cl)"><use href="#peachArt"/><rect x="-4" y="-66" width="8" height="132" fill="url(#flesh)"/></g></g>
+          <g id="halfR" opacity="0"><g clip-path="url(#cr)"><use href="#peachArt"/><rect x="-4" y="-66" width="8" height="132" fill="url(#flesh)"/><ellipse cx="0" cy="0" rx="10" ry="22" fill="#7a3b22"/></g></g>
+          <ellipse id="core" cx="0" cy="0" rx="4" ry="60" fill="url(#flesh)" opacity="0"/>
+        </g>
+        <!-- a near leaf that sweeps past the lens -->
+        <ellipse id="nearLeaf" cx="0" cy="0" rx="260" ry="80" fill="url(#lf)" filter="url(#blurNear)" opacity="0"/>
+      </g>
+    </svg>
+    <div class="flood" id="flood"></div>
+    <div class="sky" id="sky"></div>
+    <canvas id="smoke"></canvas>
+
+    <div class="cap low" data-a="0" data-b=".1"><span class="label">La Maison Peach</span><h2>Some temptations<br>are <span class="script">worth it.</span></h2></div>
+    <div class="cap low" data-a=".16" data-b=".27"><h2>Go <span class="script">on.</span></h2></div>
+    <div class="cap low dark" data-a=".55" data-b=".63"><h2>It fell into<br><span class="script">the right house.</span></h2></div>
+    <div class="cap" data-a=".66" data-b=".74"><h2>Go <span class="script">inside.</span></h2></div>
+    <div class="cap dark" data-a=".9" data-b="1.01"><span class="label" style="color:#c06a50">Chapter II</span><h2>And the scent<br><span class="script">escaped.</span></h2></div>
+    <div class="cue" id="cue">Scroll</div>
+    <div class="bar"><i id="bar"></i></div>
+  </div>
+</section>
+<section class="after">
+  <div>
+    <h2 style="color:var(--espresso)">…and the journey <span class="script" style="color:#c06a50">continues.</span></h2>
+    <p>In the full site the scent drifts on to the map, then the Dubai, Kyoto and Marrakech rooms, then the Starter Set. This demo shows the opening only. Scroll back up to rewind it.</p>
+  </div>
+</section>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const seg = (t, a, b) => clamp((t - a) / (b - a));           // 0→1 progress within a segment
+  const io = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const film = $('film'), cam = $('cam'), peach = $('peach'), stem = $('stem');
+  const caps = [...document.querySelectorAll('.cap')];
+  const cv = $('smoke'), ctx = cv.getContext('2d');
+  let W, H;
+  function size() { const r = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0); render(); }
+
+  // deterministic smoke particles: position is a pure function of scroll progress, so it rewinds perfectly
+  const P = Array.from({ length: 520 }, (_, i) => { const r = k => { const x = Math.sin(i * 9301 + k * 49297) * 233280; return x - Math.floor(x); };
+    return { x: (r(1) - .5) * .5, sp: .5 + r(2) * 1.1, sw: (r(3) - .5) * .6, ph: r(4) * 6.28, s: .6 + r(5) * 2.8, c: ['255,236,196', '255,206,150', '255,247,226', '242,196,174'][(r(6) * 4) | 0], d: r(7) * .25 }; });
+
+  function render() {
+    const total = film.offsetHeight - innerHeight;
+    const t = clamp(-film.getBoundingClientRect().top / total);
+    $('bar').style.width = t * 100 + '%';
+    $('cue').style.opacity = t < .03 ? .85 : 0;
+
+    // ---- the peach: hang, tremble, snap, fall, land ----
+    const shake = seg(t, .14, .28), fall = io(seg(t, .28, .55)), land = seg(t, .52, .56);
+    let px = 520, py = 330, rot = 0;
+    if (t < .28) rot = Math.sin(t * 160) * (2 + shake * 9) * (t > .1 ? 1 : .3);
+    if (fall > 0) { py = lerp(330, 1415, fall); px = 520 + Math.sin(fall * 6) * 30 * (1 - fall); rot = fall * 360; }
+    if (land > 0 && land < 1) py += Math.sin(land * Math.PI) * -18;     // tiny bounce on the platter
+    peach.setAttribute('transform', `translate(${px} ${py}) rotate(${rot})`);
+    stem.setAttribute('opacity', fall > 0 ? 0 : 1);
+    stem.setAttribute('transform', `rotate(${t < .28 ? rot * .4 : 0} 522 255)`);
+
+    // ---- the camera: push in, follow the fall, then dive into the peach ----
+    const push = io(seg(t, 0, .16)), dive = io(seg(t, .62, .84));
+    let cx = 520, cy = lerp(450, 360, push), z = lerp(1, 1.35, push);
+    if (fall > 0) { cy = lerp(360, 1350, io(seg(t, .3, .56))); z = lerp(1.35, 1, fall); }
+    if (t > .56) { cy = 1350; z = 1; }
+    if (dive > 0) { cy = lerp(1350, 1415, dive); z = lerp(1, 9, dive); }
+    cam.setAttribute('transform', `translate(500 500) scale(${z}) translate(${-cx} ${-cy})`);
+
+    // a blurred leaf sweeps past the lens during the fall
+    const lf = seg(t, .33, .45);
+    $('nearLeaf').setAttribute('opacity', lf > 0 && lf < 1 ? Math.sin(lf * Math.PI) * .9 : 0);
+    $('nearLeaf').setAttribute('transform', `translate(${lerp(200, 800, lf)} ${lerp(cy - 700, cy + 700, lf)}) rotate(${lerp(-30, 40, lf)})`);
+
+    // ---- the cut: halves part, golden light floods the screen ----
+    const split = io(seg(t, .72, .84));
+    $('whole').setAttribute('opacity', split > 0 ? 0 : 1);
+    ['halfL', 'halfR'].forEach((id, k) => { const s = k ? 1 : -1;
+      $(id).setAttribute('opacity', split > 0 ? 1 : 0);
+      $(id).setAttribute('transform', `translate(${s * split * 26} 0) rotate(${s * split * 10})`); });
+    $('core').setAttribute('opacity', split > 0 ? Math.min(1, split * 3) : 0);
+    $('core').setAttribute('rx', 4 + split * 34); $('core').setAttribute('ry', 60 + split * 30);
+    const flood = seg(t, .78, .88), skyO = seg(t, .88, .97);
+    $('flood').style.opacity = (flood * (1 - skyO)).toFixed(3);
+    $('sky').style.opacity = skyO.toFixed(3);
+
+    // ---- the scent: golden smoke rises out of the light and into the sky ----
+    ctx.clearRect(0, 0, W, H);
+    const st = seg(t, .8, 1);
+    if (st > 0) {
+      ctx.globalCompositeOperation = skyO > .5 ? 'source-over' : 'lighter';
+      for (const p of P) {
+        const lt = clamp((st - p.d) / (1 - p.d)); if (lt <= 0) continue;
+        const y = H * .55 - lt * H * p.sp * .9, x = W / 2 + p.x * W * (1 + lt) + Math.sin(lt * 6 + p.ph) * p.sw * 120;
+        const a = Math.sin(Math.PI * lt) * (skyO > .5 ? .7 : .9);
+        ctx.fillStyle = skyO > .5 ? `rgba(214,150,90,${a * .6})` : `rgba(${p.c},${a})`;
+        ctx.beginPath(); ctx.arc(x, y, p.s * (1 + lt), 0, 6.283); ctx.fill();
+      }
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    // ---- captions ----
+    caps.forEach(c => { const a = +c.dataset.a, b = +c.dataset.b, f = .03;
+      const o = t < a - f || t > b + f ? 0 : t < a ? (t - a + f) / f : t > b ? 1 - (t - b) / f : 1;
+      c.style.opacity = (a === 0 && t < .02) ? 1 : o.toFixed(3); c.style.transform = `translateY(${(1 - o) * 16}px)`; });
+  }
+  let tick = false;
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { render(); tick = false; }); } }, { passive: true });
+  addEventListener('resize', size); size();
+})();
+</script>
+</body>
+</html>
