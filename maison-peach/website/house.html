@@ -216,6 +216,19 @@
   .rv { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
   .rv.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } .room i { animation: none; } }
+  /* laptop: the hero copy sits on the calm peach wall, dark text for contrast */
+  @media (min-width: 761px) {
+    #entStage .hero-copy { top: calc(92px + 3svh); bottom: auto; right: auto; max-width: min(40vw, 620px); color: var(--ink); }
+    #entStage .hero-copy h1 { font-size: clamp(48px, 6vw, 100px); }
+    #entStage .hero-copy h1 em { color: #b4563a; }
+    #entStage .hero-copy .eyebrow { color: #9a5a3c !important; }
+    #entStage .hero-copy .row { flex-direction: column; align-items: flex-start; gap: 22px; }
+    #entStage .hero-copy p { color: var(--ink-2); max-width: 26em; }
+    #entStage .hero-copy .pill { border-color: var(--ink); color: var(--ink); }
+    #entStage .hero-copy .pill:hover { background: var(--ink); color: var(--paper); }
+    header .brand { color: var(--ink); }
+    #entStage .frame.has-media .shade { background: linear-gradient(180deg, rgba(20,12,9,.12), rgba(20,12,9,0) 25%, rgba(20,12,9,0) 70%, rgba(20,12,9,.4)); }
+  }
 </style>
 </head>
 <body>
@@ -238,10 +251,10 @@
       <div class="shade"></div>
       <div class="hotspots" id="hotspots">
         <!-- positions are % of the scene; adjust once the real video exists -->
-        <button class="hs" data-ix="15" data-iy="32" data-item="candle" aria-label="Candles on the mantel"><span class="tag">Candles</span></button>
-        <button class="hs" data-ix="54" data-iy="33" data-item="oud" aria-label="Oud burner"><span class="tag">Oud</span></button>
-        <button class="hs" data-ix="21" data-iy="63" data-item="peach" aria-label="Bowl of peaches"><span class="tag">Peach</span></button>
-        <button class="hs" data-ix="74" data-iy="46" data-item="incense" aria-label="Incense by the window"><span class="tag">Incense</span></button>
+        <button class="hs" data-ix="15" data-iy="32" data-lx="55.7" data-ly="36" data-item="candle" aria-label="Candles on the mantel"><span class="tag">Candles</span></button>
+        <button class="hs" data-ix="54" data-iy="33" data-lx="73" data-ly="39" data-item="oud" aria-label="Oud burner"><span class="tag">Oud</span></button>
+        <button class="hs" data-ix="21" data-iy="63" data-lx="34" data-ly="65" data-item="peach" aria-label="Bowl of peaches"><span class="tag">Peach</span></button>
+        <button class="hs" data-ix="74" data-iy="46" data-lx="92.3" data-ly="61" data-item="incense" aria-label="Incense by the window"><span class="tag">Incense</span></button>
       </div>
       <span class="ph-note" id="houseNote">Video slot · media/house.mp4 · a warm, cosy house at dusk: candles, oud smoke, incense</span>
     </div>
@@ -367,7 +380,7 @@
   const order = isPhone ? ['house-m', 'house'] : ['house', 'house-m'];
   const vid = $('houseVid'), poster = $('housePoster'), frame = $('frame');
   let scene = null;                                     // {w, h, oy} of whatever is showing, for placing the hotspots
-  function useScene(w, h, name) { const oy = (!isPhone && name === 'house-m') ? .42 : .5, ox = isPhone ? .3 : .5; frame.style.setProperty('--oy', oy * 100 + '%'); frame.style.setProperty('--ox', ox * 100 + '%'); scene = { w, h, oy, ox }; frame.classList.add('has-media'); placeHotspots(); }
+  function useScene(w, h, name) { const oy = (!isPhone && name === 'house-m') ? .42 : .5, ox = isPhone ? .3 : (name === 'house' ? .85 : .5); frame.style.setProperty('--oy', oy * 100 + '%'); frame.style.setProperty('--ox', ox * 100 + '%'); scene = { w, h, oy, ox, land: name === 'house' }; frame.classList.add('has-media'); placeHotspots(); }
   (function tryPoster(i) { if (i >= order.length) return; poster.onload = () => { poster.classList.add('ok'); if (!vid.classList.contains('ok')) useScene(poster.naturalWidth, poster.naturalHeight, order[i]); }; poster.onerror = () => tryPoster(i + 1); poster.src = `media/${order[i]}.jpg`; })(0);
   (function tryVideo(i) { if (i >= order.length) return; vid.onloadeddata = () => { vid.classList.add('ok'); vid.play().catch(() => {}); useScene(vid.videoWidth, vid.videoHeight, order[i]); }; vid.onerror = () => tryVideo(i + 1); vid.src = `media/${order[i]}.mp4`; })(0);
   // map image-% positions to screen positions, accounting for object-fit: cover and the slight zoom
@@ -376,7 +389,8 @@
     const W = frame.clientWidth, H = frame.clientHeight, s = Math.max(W / scene.w, H / scene.h);
     const ox = (W - scene.w * s) * scene.ox, oy = (H - scene.h * s) * scene.oy, z = 1.08;
     document.querySelectorAll('.hs').forEach(b => {
-      const x = ox + (+b.dataset.ix / 100) * scene.w * s, y = oy + (+b.dataset.iy / 100) * scene.h * s;
+      const px = scene.land ? +b.dataset.lx : +b.dataset.ix, py = scene.land ? +b.dataset.ly : +b.dataset.iy;
+      const x = ox + (px / 100) * scene.w * s, y = oy + (py / 100) * scene.h * s;
       const sx = W / 2 + (x - W / 2) * z, sy = H / 2 + (y - H / 2) * z;
       b.style.left = sx + 'px'; b.style.top = sy + 'px';
       b.hidden = sx < 26 || sx > W - 26 || sy < 80 || sy > H - 30;   // off-screen on this crop
