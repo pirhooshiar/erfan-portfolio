@@ -61,7 +61,7 @@
   .frame { position: absolute; inset: 0; overflow: hidden; background: var(--night);
     clip-path: inset(calc(var(--p, 0) * 13%) calc(var(--p, 0) * var(--side, 30%)) calc(var(--p, 0) * 8%) calc(var(--p, 0) * var(--side, 30%)) round calc(var(--p, 0) * 46vh) calc(var(--p, 0) * 46vh) calc(var(--p, 0) * 18px) calc(var(--p, 0) * 18px)); }
   @media (max-width: 760px) { .frame { --side: 9%; } }
-  .frame video, .frame img.poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s; transform: scale(calc(1.08 - var(--p, 0) * .08)); }
+  .frame video, .frame img.poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s; }
   .frame video.ok, .frame img.poster.ok { opacity: 1; }
   .frame video, .frame img.poster { object-position: var(--ox, 50%) var(--oy, 50%); }
   .hs[hidden] { display: none; }
@@ -387,7 +387,7 @@
   function placeHotspots() {
     if (!scene) return;
     const W = frame.clientWidth, H = frame.clientHeight, s = Math.max(W / scene.w, H / scene.h);
-    const ox = (W - scene.w * s) * scene.ox, oy = (H - scene.h * s) * scene.oy, z = 1.08;
+    const ox = (W - scene.w * s) * scene.ox, oy = (H - scene.h * s) * scene.oy, z = 1;
     document.querySelectorAll('.hs').forEach(b => {
       const px = scene.land ? +b.dataset.lx : +b.dataset.ix, py = scene.land ? +b.dataset.ly : +b.dataset.iy;
       const x = ox + (px / 100) * scene.w * s, y = oy + (py / 100) * scene.h * s;
