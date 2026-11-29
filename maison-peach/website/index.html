@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison Peach · Luxury Home Fragrance</title>
+<meta name="description" content="Luxury incense and home fragrance inspired by the world's scent cultures. Smells expensive. Isn't.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --creme: #FAF4EE;
+    --creme-2: #F4EAE0;
+    --peach: #F2C4AE;
+    --peach-soft: #F8DDD0;
+    --terracotta: #D9826A;
+    --espresso: #2B1E1A;
+    --espresso-2: #5A4740;
+    --gold: #B8915A;
+    --line: rgba(43, 30, 26, .14);
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --sans: "Jost", system-ui, sans-serif;
+    --gutter: clamp(16px, 4vw, 56px);
+    --max: 1240px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--creme);
+    color: var(--espresso);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .eyebrow {
+    font-family: var(--sans); font-size: 12px; font-weight: 500;
+    letter-spacing: .28em; text-transform: uppercase; color: var(--terracotta);
+  }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 300; line-height: 1.05; letter-spacing: -.01em; }
+  h2 { font-size: clamp(38px, 5.4vw, 68px); }
+  h2 em, h1 em { font-style: italic; color: var(--terracotta); }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 17px 34px; border-radius: 999px;
+    font-size: 13px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase;
+    transition: transform .35s ease, background .35s ease, color .35s ease;
+  }
+  .btn-dark { background: var(--espresso); color: var(--creme); }
+  .btn-dark:hover { background: var(--terracotta); transform: translateY(-2px); }
+  .btn-line { border: 1px solid var(--espresso); }
+  .btn-line:hover { background: var(--espresso); color: var(--creme); }
+  .btn .arrow { transition: transform .35s ease; }
+  .btn:hover .arrow { transform: translateX(4px); }
+
+  /* ---------- Announcement + nav ---------- */
+  .announce {
+    background: var(--espresso); color: var(--peach-soft);
+    text-align: center; font-size: 12px; letter-spacing: .18em; text-transform: uppercase;
+    padding: 10px var(--gutter);
+  }
+  header.nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(250, 244, 238, .86);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    height: 76px;
+  }
+  .nav-links { display: flex; gap: 32px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+  .nav-links a { position: relative; }
+  .nav-links a::after {
+    content: ""; position: absolute; left: 0; bottom: -4px; width: 0; height: 1px;
+    background: currentColor; transition: width .3s ease;
+  }
+  .nav-links a:hover::after { width: 100%; }
+  .logo { display: flex; align-items: center; gap: 12px; justify-self: center; }
+  .logo svg { width: 30px; height: 36px; }
+  .logo-text {
+    font-family: var(--serif); font-size: 23px; font-weight: 400;
+    letter-spacing: .32em; text-transform: uppercase; padding-left: .32em;
+  }
+  .nav-actions { display: flex; justify-content: flex-end; gap: 24px; align-items: center; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+  .bag { display: inline-flex; align-items: center; gap: 8px; }
+  .bag-count {
+    display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--peach); font-size: 11px; letter-spacing: 0; transition: transform .3s ease;
+  }
+  .bag-count.bump { transform: scale(1.35); }
+  .menu-btn { display: none; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; min-height: calc(100svh - 114px);
+    display: grid; align-items: center; overflow: hidden;
+    background:
+      radial-gradient(ellipse 60% 70% at 78% 60%, rgba(242, 196, 174, .75), transparent 70%),
+      radial-gradient(ellipse 50% 50% at 15% 20%, rgba(184, 145, 90, .14), transparent 70%),
+      var(--creme);
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; padding-top: 48px; padding-bottom: 48px; }
+  .hero h1 { font-size: clamp(58px, 9vw, 128px); margin: 22px 0 26px; }
+  .hero p.lead { font-size: clamp(17px, 1.5vw, 20px); max-width: 30em; color: var(--espresso-2); margin-bottom: 40px; }
+  .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .hero-meta { margin-top: 48px; display: flex; gap: 36px; flex-wrap: wrap; font-size: 13px; color: var(--espresso-2); }
+  .hero-meta strong { display: block; font-family: var(--serif); font-size: 30px; font-weight: 400; color: var(--espresso); line-height: 1.1; }
+
+  .hero-art { position: relative; height: min(76vh, 680px); }
+  .arch {
+    position: absolute; inset: 0 8% 0 8%;
+    border-radius: 999px 999px 0 0;
+    background: linear-gradient(180deg, var(--peach-soft) 0%, var(--peach) 55%, var(--terracotta) 140%);
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.4);
+  }
+  .arch::before {
+    content: ""; position: absolute; inset: 14px; border-radius: inherit;
+    border: 1px solid rgba(255, 255, 255, .55);
+  }
+  .sun {
+    position: absolute; left: 50%; top: 22%; width: 46%; aspect-ratio: 1; transform: translateX(-50%);
+    border-radius: 50%; background: radial-gradient(circle, #FFF3EA 0%, rgba(255, 243, 234, 0) 70%);
+  }
+  .smoke { position: absolute; left: 50%; bottom: 31%; width: 70%; height: 70%; transform: translateX(-50%); }
+  .smoke path {
+    fill: none; stroke: rgba(255, 255, 255, .85); stroke-width: 2.2; stroke-linecap: round;
+    filter: url(#blur);
+    stroke-dasharray: 900; stroke-dashoffset: 900;
+    animation: rise 7s ease-in-out infinite;
+  }
+  .smoke path:nth-child(2) { animation-delay: 2.3s; stroke-width: 1.6; opacity: .8; }
+  .smoke path:nth-child(3) { animation-delay: 4.6s; stroke-width: 3; opacity: .55; }
+  @keyframes rise {
+    0% { stroke-dashoffset: 900; opacity: 0; transform: translateY(20px); }
+    15% { opacity: 1; }
+    70% { opacity: .7; }
+    100% { stroke-dashoffset: 0; opacity: 0; transform: translateY(-40px); }
+  }
+  .holder {
+    position: absolute; left: 50%; bottom: 12%; transform: translateX(-50%);
+    width: 62%; height: 7%; border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 30%, #FFFDFB, #EADBD0 70%);
+    box-shadow: 0 30px 40px -18px rgba(43, 30, 26, .45);
+  }
+  .stick {
+    position: absolute; left: 50%; bottom: 15.5%; width: 3px; height: 17%;
+    background: linear-gradient(180deg, #2B1E1A 0%, #6B4A3A 75%, #C9A27A 76%);
+    transform: translateX(-50%) rotate(6deg); transform-origin: bottom center; border-radius: 2px;
+  }
+  .ember {
+    position: absolute; left: calc(50% + 9px); bottom: 32.3%; width: 6px; height: 6px; border-radius: 50%;
+    background: #FF8A5B; box-shadow: 0 0 12px 4px rgba(255, 138, 91, .7);
+    animation: glow 2.4s ease-in-out infinite;
+  }
+  @keyframes glow { 50% { box-shadow: 0 0 20px 7px rgba(255, 138, 91, .9); } }
+  .badge {
+    position: absolute; right: 0; top: 14%;
+    width: 132px; height: 132px; border-radius: 50%;
+    background: var(--espresso); color: var(--peach-soft);
+    display: grid; place-items: center; text-align: center;
+    font-family: var(--serif); font-size: 17px; line-height: 1.15;
+    animation: float 6s ease-in-out infinite;
+  }
+  .badge span { font-family: var(--sans); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; display: block; margin-top: 6px; color: var(--gold); }
+  @keyframes float { 50% { transform: translateY(-10px) rotate(-4deg); } }
+
+  /* ---------- Marquee ---------- */
+  .marquee { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; padding: 20px 0; background: var(--creme-2); }
+  .marquee-track { display: flex; gap: 56px; width: max-content; animation: scroll 38s linear infinite; }
+  .marquee span { font-family: var(--serif); font-style: italic; font-size: 26px; white-space: nowrap; display: inline-flex; align-items: center; gap: 56px; }
+  .marquee span::after { content: "✦"; font-style: normal; font-size: 14px; color: var(--gold); }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+
+  /* ---------- Sections ---------- */
+  section.block { padding: clamp(80px, 11vw, 150px) 0; }
+  .section-head { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 56px; flex-wrap: wrap; }
+  .section-head p { max-width: 26em; color: var(--espresso-2); }
+  .section-head h2 { margin-top: 16px; }
+
+  /* Journeys */
+  .journeys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .journey {
+    position: relative; aspect-ratio: 3 / 4.4; border-radius: 220px 220px 6px 6px; overflow: hidden;
+    padding: 28px; display: flex; flex-direction: column; justify-content: flex-end; color: var(--creme);
+    transition: transform .6s cubic-bezier(.2, .7, .2, 1);
+    isolation: isolate;
+  }
+  .journey:hover { transform: translateY(-8px); }
+  .journey::before { content: ""; position: absolute; inset: 0; z-index: -1; transition: transform 1.2s ease; }
+  .journey:hover::before { transform: scale(1.08); }
+  .journey::after {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, transparent 35%, rgba(30, 18, 14, .55));
+  }
+  .j-dubai::before { background: radial-gradient(circle at 50% 28%, #F6D9A4 0 12%, transparent 13%), linear-gradient(170deg, #C99A5B, #8A5A32 60%, #3E2516); }
+  .j-kyoto::before { background: radial-gradient(circle at 50% 28%, #F2EFE4 0 12%, transparent 13%), linear-gradient(170deg, #A9B09A, #6D7660 60%, #2F3529); }
+  .j-marrakech::before { background: radial-gradient(circle at 50% 28%, #FBE3DA 0 12%, transparent 13%), linear-gradient(170deg, #DE9C93, #A9584F 60%, #4E2420); }
+  .j-peach::before { background: radial-gradient(circle at 50% 28%, #FFF4EC 0 12%, transparent 13%), linear-gradient(170deg, #F8D2BE, #E39A7D 60%, #8E4B37); }
+  .journey .place { font-size: 11px; letter-spacing: .26em; text-transform: uppercase; opacity: .85; }
+  .journey h3 { font-size: clamp(34px, 3vw, 44px); margin: 6px 0 10px; }
+  .journey .notes { font-size: 14px; opacity: .9; }
+  .journey .more {
+    margin-top: 18px; font-size: 12px; letter-spacing: .2em; text-transform: uppercase;
+    display: inline-flex; gap: 10px; align-items: center; border-top: 1px solid rgba(255,255,255,.35); padding-top: 14px;
+  }
+
+  /* Featured product */
+  .featured { background: var(--peach-soft); }
+  .featured-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .product-stage {
+    position: relative; aspect-ratio: 1; border-radius: 8px; overflow: hidden;
+    background: radial-gradient(circle at 50% 40%, #FFF6F0, var(--peach) 75%);
+    display: grid; place-items: center;
+  }
+  .box {
+    position: relative; width: 46%; aspect-ratio: 1 / 1.45;
+    background: linear-gradient(135deg, #FBF6F1, #EFE3D8);
+    border-radius: 4px;
+    box-shadow: 30px 40px 60px -30px rgba(43, 30, 26, .55), inset -8px 0 0 rgba(43,30,26,.04);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 18px;
+    transform: rotate(-4deg);
+  }
+  .box.second {
+    position: absolute; width: 38%; left: 56%; top: 36%; transform: rotate(7deg);
+    background: linear-gradient(135deg, var(--espresso), #47332C); color: var(--peach-soft);
+  }
+  .box .mono { width: 46px; height: 46px; border: 1px solid currentColor; border-radius: 50%; display: grid; place-items: center; font-family: var(--serif); font-size: 18px; margin-bottom: 18px; color: var(--gold); }
+  .box .bname { font-family: var(--serif); font-size: clamp(14px, 1.6vw, 20px); letter-spacing: .26em; text-transform: uppercase; line-height: 1.3; }
+  .box .bscent { font-family: var(--serif); font-style: italic; font-size: clamp(18px, 2.2vw, 28px); margin-top: 14px; }
+  .box .bsub { font-size: 9px; letter-spacing: .22em; text-transform: uppercase; margin-top: 10px; opacity: .7; }
+  .dish {
+    position: absolute; bottom: 12%; left: 12%; width: 34%; height: 8%; border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 30%, #fff, #E7D6CA 70%);
+    box-shadow: 0 18px 24px -12px rgba(43,30,26,.4);
+  }
+  .product-info h2 { font-size: clamp(40px, 4.6vw, 60px); margin: 14px 0 10px; }
+  .price { font-family: var(--serif); font-size: 32px; display: flex; gap: 14px; align-items: baseline; }
+  .price s { font-size: 20px; color: var(--espresso-2); opacity: .6; }
+  .stars { color: var(--gold); letter-spacing: .1em; font-size: 14px; margin: 10px 0 24px; }
+  .stars span { color: var(--espresso-2); letter-spacing: 0; margin-left: 8px; }
+  .includes { list-style: none; border-top: 1px solid var(--line); margin: 24px 0 30px; }
+  .includes li { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .includes li span:last-child { color: var(--espresso-2); }
+  .options { display: flex; gap: 12px; margin-bottom: 28px; flex-wrap: wrap; }
+  .option {
+    flex: 1 1 180px; border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; text-align: left;
+    transition: border-color .3s ease, background .3s ease;
+  }
+  .option.active { border-color: var(--espresso); background: rgba(255,255,255,.55); }
+  .option strong { display: block; font-weight: 500; font-size: 14px; }
+  .option small { color: var(--espresso-2); font-size: 13px; }
+  .option .save { color: var(--terracotta); }
+  .add-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .add-row .btn { flex: 1; justify-content: center; }
+  .fine { font-size: 13px; color: var(--espresso-2); margin-top: 16px; }
+
+  /* Story */
+  .story-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(32px, 7vw, 110px); align-items: center; }
+  .story-art {
+    aspect-ratio: 4 / 5; border-radius: 6px; position: relative; overflow: hidden;
+    background:
+      radial-gradient(circle at 70% 25%, rgba(255, 238, 222, .9), transparent 40%),
+      linear-gradient(160deg, #E7B79F, #B76E57 55%, #4B2C22);
+  }
+  .story-art .quote {
+    position: absolute; left: 8%; right: 8%; bottom: 8%; color: var(--creme);
+    font-family: var(--serif); font-style: italic; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.2;
+  }
+  .story-art .quote small { display: block; font-family: var(--sans); font-style: normal; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; margin-top: 14px; opacity: .8; }
+  .story-art .ring { position: absolute; top: 9%; left: 9%; width: 110px; height: 110px; }
+  .story-copy p { font-size: 18px; color: var(--espresso-2); margin: 24px 0; max-width: 32em; }
+  .story-copy .sig { font-family: var(--serif); font-style: italic; font-size: 26px; color: var(--espresso); }
+
+  /* Ritual */
+  .ritual { background: var(--espresso); color: var(--creme); }
+  .ritual .eyebrow { color: var(--peach); }
+  .ritual h2 em { color: var(--peach); }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 64px; }
+  .step { padding: 44px 36px 48px; background: rgba(250, 244, 238, .04); border-top: 1px solid rgba(242, 196, 174, .25); }
+  .step .num { font-family: var(--serif); font-style: italic; font-size: 64px; color: var(--peach); line-height: 1; }
+  .step h3 { font-size: 32px; margin: 20px 0 12px; }
+  .step p { color: rgba(250, 244, 238, .7); font-size: 15px; }
+
+  /* Reviews */
+  .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .review { background: #fff; border-radius: 6px; padding: 36px 32px; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 22px; }
+  .review blockquote { font-family: var(--serif); font-size: 24px; line-height: 1.3; }
+  .review .who { margin-top: auto; display: flex; gap: 14px; align-items: center; font-size: 14px; }
+  .avatar { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-family: var(--serif); font-size: 18px; background: var(--peach); }
+  .who small { display: block; color: var(--espresso-2); font-size: 12px; }
+
+  /* Club */
+  .club-card {
+    position: relative; overflow: hidden; border-radius: 8px;
+    background: linear-gradient(120deg, var(--peach) 0%, var(--peach-soft) 55%, #FBEDE4 100%);
+    padding: clamp(40px, 7vw, 96px); display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center;
+  }
+  .club-card h2 { margin: 16px 0 18px; }
+  .club-card p { color: var(--espresso-2); font-size: 17px; max-width: 30em; }
+  .club-perks { list-style: none; display: grid; gap: 14px; }
+  .club-perks li { display: flex; gap: 14px; align-items: center; background: rgba(255,255,255,.55); padding: 18px 22px; border-radius: 6px; font-size: 15px; }
+  .club-perks li::before { content: "✦"; color: var(--gold); }
+  .club-price { font-family: var(--serif); font-size: 56px; line-height: 1; margin: 28px 0 24px; }
+  .club-price small { font-family: var(--sans); font-size: 14px; color: var(--espresso-2); }
+
+  /* Newsletter */
+  .newsletter { text-align: center; }
+  .newsletter p { color: var(--espresso-2); margin: 18px auto 34px; max-width: 30em; }
+  .signup { display: flex; max-width: 520px; margin: 0 auto; border-bottom: 1px solid var(--espresso); }
+  .signup input { flex: 1; min-width: 0; background: transparent; border: 0; padding: 16px 4px; font: inherit; font-size: 16px; color: var(--espresso); outline: none; }
+  .signup input::placeholder { color: var(--espresso-2); opacity: .7; }
+  .signup button { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; font-weight: 500; padding: 0 6px; }
+  .signup-msg { margin-top: 16px; font-size: 14px; color: var(--terracotta); min-height: 1.4em; }
+
+  /* Footer */
+  footer { background: var(--creme-2); border-top: 1px solid var(--line); padding: 80px 0 36px; }
+  .foot-grid { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 40px; }
+  .foot-grid h4 { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; font-weight: 500; margin-bottom: 18px; }
+  .foot-grid ul { list-style: none; display: grid; gap: 10px; font-size: 15px; color: var(--espresso-2); }
+  .foot-grid a:hover { color: var(--terracotta); }
+  .foot-brand p { color: var(--espresso-2); max-width: 22em; margin-top: 18px; }
+  .foot-bottom { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--espresso-2); }
+  .giant {
+    font-family: var(--serif); font-weight: 300; font-size: clamp(44px, 11.5vw, 168px); letter-spacing: .02em;
+    text-align: center; line-height: .9; margin-top: 64px; color: var(--peach);
+    white-space: nowrap; overflow: hidden;
+  }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 1s ease, transform 1s cubic-bezier(.2, .7, .2, 1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1024px) {
+    .journeys { grid-template-columns: repeat(2, 1fr); }
+    .reviews { grid-template-columns: 1fr 1fr; }
+    .reviews .review:last-child { grid-column: span 2; }
+  }
+  @media (max-width: 860px) {
+    .nav-links { display: none; }
+    .menu-btn { display: inline-flex; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+    .nav-actions .hide-sm { display: none; }
+    .logo-text { font-size: 18px; letter-spacing: .26em; }
+    .logo svg { width: 24px; height: 30px; }
+    .hero-grid, .featured-grid, .story-grid, .club-card { grid-template-columns: 1fr; }
+    .hero-art { height: 440px; order: -1; }
+    .badge { width: 104px; height: 104px; font-size: 14px; right: 2%; }
+    .steps { grid-template-columns: 1fr; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+    .foot-brand { grid-column: span 2; }
+  }
+  @media (max-width: 560px) {
+    .journeys, .reviews { grid-template-columns: 1fr; }
+    .reviews .review:last-child { grid-column: auto; }
+    .journey { aspect-ratio: 3 / 3.6; }
+    .hero-meta { gap: 24px; }
+    .announce { font-size: 10px; letter-spacing: .12em; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="announce">Free shipping over $50 &nbsp;·&nbsp; Canada &amp; USA</div>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#shop">Shop</a>
+      <a href="#journeys">Journeys</a>
+      <a href="#story">Our Story</a>
+    </nav>
+    <button class="menu-btn" aria-label="Open menu">Menu</button>
+
+    <a href="#" class="logo" aria-label="Maison Peach home">
+      <!-- Placeholder mark: peach inside an arch. Replace with final logo SVG. -->
+      <svg viewBox="0 0 30 36" fill="none" stroke="#2B1E1A" stroke-width="1.1" aria-hidden="true">
+        <path d="M2 35V15a13 13 0 0 1 26 0v20"/>
+        <path d="M15 31c-5 0-7.5-3.6-7.5-7.6 0-4.3 3.4-6.6 7.5-5 4.1-1.6 7.5.7 7.5 5 0 4-2.5 7.6-7.5 7.6z"/>
+        <path d="M15 18.4c0-2 .7-3.6 2.4-4.6M15 18.2c-1.2-1.8-3.3-2.4-5-1.9"/>
+      </svg>
+      <span class="logo-text">Maison Peach</span>
+    </a>
+
+    <div class="nav-actions">
+      <a href="#club" class="hide-sm">Le Club</a>
+      <a href="#" class="bag" aria-label="Shopping bag">Bag <span class="bag-count" id="bagCount">0</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow">Luxury incense · Inspired by the world</div>
+        <h1>Smells expensive.<br><em>Isn't.</em></h1>
+        <p class="lead">Slow-burning incense inspired by the scent rituals of Dubai, Kyoto and Marrakech. The feeling of a $70 candle, for a fraction of it.</p>
+        <div class="hero-cta">
+          <a href="#shop" class="btn btn-dark">Shop the Starter Set <span class="arrow">→</span></a>
+          <a href="#journeys" class="btn btn-line">Explore scents</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>4</strong>scent journeys</div>
+          <div><strong>45 min</strong>per stick</div>
+          <div><strong>Low</strong>smoke</div>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="arch">
+          <div class="sun"></div>
+          <svg class="smoke" viewBox="0 0 300 400" preserveAspectRatio="xMidYMax meet">
+            <defs><filter id="blur"><feGaussianBlur stdDeviation="2.2"/></filter></defs>
+            <path d="M160 400 C 150 340, 190 310, 165 260 S 120 190, 160 140 S 210 70, 170 10"/>
+            <path d="M160 400 C 175 350, 140 320, 160 270 S 200 200, 150 150 S 110 80, 140 20"/>
+            <path d="M160 400 C 140 345, 175 300, 150 250 S 130 170, 175 120 S 190 50, 160 0"/>
+          </svg>
+          <div class="stick"></div>
+          <div class="ember"></div>
+          <div class="holder"></div>
+        </div>
+        <div class="badge"><div>Starter Set<span>from $34</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Oud &amp; Saffron</span><span>Hinoki &amp; White Tea</span><span>Rose &amp; Fig</span><span>White Peach &amp; Musk</span><span>Burn slow. Live soft.</span>
+      <span>Oud &amp; Saffron</span><span>Hinoki &amp; White Tea</span><span>Rose &amp; Fig</span><span>White Peach &amp; Musk</span><span>Burn slow. Live soft.</span>
+    </div>
+  </div>
+
+  <!-- ================= JOURNEYS ================= -->
+  <section class="block" id="journeys">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">The Journeys</div>
+          <h2>Four places.<br><em>One ritual.</em></h2>
+        </div>
+        <p>Each scent is inspired by a city with centuries of fragrance tradition. Light one and you're somewhere else.</p>
+      </div>
+
+      <div class="journeys">
+        <a href="#shop" class="journey j-dubai reveal">
+          <div class="place">Inspired by Dubai</div>
+          <h3>Dubai</h3>
+          <div class="notes">Oud · Amber · Saffron</div>
+          <div class="more">Discover <span>→</span></div>
+        </a>
+        <a href="#shop" class="journey j-kyoto reveal">
+          <div class="place">Inspired by Kyoto</div>
+          <h3>Kyoto</h3>
+          <div class="notes">Hinoki · White tea · Sandalwood</div>
+          <div class="more">Discover <span>→</span></div>
+        </a>
+        <a href="#shop" class="journey j-marrakech reveal">
+          <div class="place">Inspired by Marrakech</div>
+          <h3>Marrakech</h3>
+          <div class="notes">Rose · Fig · Warm spice</div>
+          <div class="more">Discover <span>→</span></div>
+        </a>
+        <a href="#shop" class="journey j-peach reveal">
+          <div class="place">The house signature</div>
+          <h3>Peach</h3>
+          <div class="notes">White peach · Musk · Cream</div>
+          <div class="more">Discover <span>→</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURED PRODUCT ================= -->
+  <section class="block featured" id="shop">
+    <div class="wrap featured-grid">
+      <div class="product-stage reveal" aria-hidden="true">
+        <div class="box">
+          <div class="mono">MP</div>
+          <div class="bname">Maison<br>Peach</div>
+          <div class="bscent">Dubai</div>
+          <div class="bsub">Oud · Amber · Saffron</div>
+        </div>
+        <div class="box second">
+          <div class="mono">MP</div>
+          <div class="bname">Maison<br>Peach</div>
+          <div class="bscent">Kyoto</div>
+          <div class="bsub">Hinoki · White Tea</div>
+        </div>
+        <div class="dish"></div>
+      </div>
+
+      <div class="product-info reveal">
+        <div class="eyebrow">Bestseller · Start here</div>
+        <h2>The Starter Set</h2>
+        <div class="price"><span id="price">$36</span> <s>$48</s></div>
+        <div class="stars">★★★★★ <span>Loved by early testers</span></div>
+
+        <ul class="includes">
+          <li><span>Two scents of your choice</span><span>30 sticks</span></li>
+          <li><span>Handmade ceramic holder</span><span>Cream glaze</span></li>
+          <li><span>Burn time</span><span>~45 min per stick</span></li>
+          <li><span>Scent story card</span><span>Included</span></li>
+        </ul>
+
+        <div class="options" role="radiogroup" aria-label="Purchase option">
+          <button class="option active" data-price="$36" role="radio" aria-checked="true">
+            <strong>One-time</strong><small>$36</small>
+          </button>
+          <button class="option" data-price="$30.60" role="radio" aria-checked="false">
+            <strong>Subscribe &amp; save</strong><small>$30.60 · <span class="save">save 15%</span> · refills every 6 weeks</small>
+          </button>
+        </div>
+
+        <div class="add-row">
+          <button class="btn btn-dark" id="addBtn">Add to bag <span class="arrow">→</span></button>
+        </div>
+        <p class="fine">Free shipping on orders over $50 · Ships from Canada · 30-day happiness guarantee</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STORY ================= -->
+  <section class="block" id="story">
+    <div class="wrap story-grid">
+      <div class="story-art reveal" aria-hidden="true">
+        <svg class="ring" viewBox="0 0 110 110">
+          <defs><path id="circ" d="M55 55 m-42 0 a42 42 0 1 1 84 0 a42 42 0 1 1 -84 0"/></defs>
+          <text font-family="Jost, sans-serif" font-size="9.5" letter-spacing="3.2" fill="#FAF4EE">
+            <textPath href="#circ">MAISON PEACH · BURN SLOW · LIVE SOFT ·</textPath>
+          </text>
+          <circle cx="55" cy="55" r="4" fill="#FAF4EE"/>
+        </svg>
+        <div class="quote">"Luxury shouldn't be a special occasion. It should be a Tuesday night."<small>The Maison Peach belief</small></div>
+      </div>
+      <div class="story-copy reveal">
+        <div class="eyebrow">Our Story</div>
+        <h2>The world's scent rituals, <em>brought home.</em></h2>
+        <p>For centuries, cities like Dubai, Kyoto and Marrakech have treated fragrance as a daily ritual, not a luxury. We set out to bring that feeling home without the $70 price tag.</p>
+        <p>Every Maison Peach scent starts with a place, a mood and a memory. Then we make it beautiful enough to leave on display and affordable enough to burn every day.</p>
+        <div class="sig">With love, Maison Peach</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RITUAL ================= -->
+  <section class="block ritual">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="eyebrow">The Ritual</div>
+        <h2>Three steps to <em>somewhere else.</em></h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="num">i.</div>
+          <h3>Light</h3>
+          <p>Hold the tip to a flame for a few seconds until it catches, then gently blow it out.</p>
+        </div>
+        <div class="step reveal">
+          <div class="num">ii.</div>
+          <h3>Let it glow</h3>
+          <p>Place it in your holder and watch a slow ribbon of smoke rise. Never leave it unattended.</p>
+        </div>
+        <div class="step reveal">
+          <div class="num">iii.</div>
+          <h3>Breathe</h3>
+          <p>Forty-five minutes of Dubai, Kyoto or Marrakech, right in your living room.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= REVIEWS ================= -->
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">Kind words</div>
+          <h2>Your apartment, <em>but make it Dubai.</em></h2>
+        </div>
+        <p>Placeholder reviews for the concept. Replace with real customer reviews after launch.</p>
+      </div>
+      <div class="reviews">
+        <div class="review reveal">
+          <div class="stars">★★★★★</div>
+          <blockquote>"My place smells like a boutique hotel lobby. Friends keep asking what candle I'm burning."</blockquote>
+          <div class="who"><div class="avatar">S</div><div>Sample review<small>Dubai · Toronto</small></div></div>
+        </div>
+        <div class="review reveal">
+          <div class="stars">★★★★★</div>
+          <blockquote>"Kyoto is my new evening wind-down. Soft, clean, not too smoky. The box is gorgeous too."</blockquote>
+          <div class="who"><div class="avatar">J</div><div>Sample review<small>Kyoto · Vancouver</small></div></div>
+        </div>
+        <div class="review reveal">
+          <div class="stars">★★★★★</div>
+          <blockquote>"Looks way more expensive than it was. Bought a second set as a gift the same week."</blockquote>
+          <div class="who"><div class="avatar">M</div><div>Sample review<small>Peach · Montréal</small></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LE CLUB ================= -->
+  <section class="block" id="club" style="padding-top: 0">
+    <div class="wrap">
+      <div class="club-card reveal">
+        <div>
+          <div class="eyebrow">Le Club</div>
+          <h2>A new place, <em>every month.</em></h2>
+          <p>Join Le Club and get a new scent delivered to your door each month, including limited drops you won't find anywhere else.</p>
+          <div class="club-price">$16 <small>/ month · cancel anytime</small></div>
+          <a href="#" class="btn btn-dark">Join Le Club <span class="arrow">→</span></a>
+        </div>
+        <ul class="club-perks">
+          <li>A new scent every month</li>
+          <li>Early access to limited drops</li>
+          <li>Members-only pricing on holders &amp; sets</li>
+          <li>Free shipping, always</li>
+          <li>Skip or cancel in one click</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= NEWSLETTER ================= -->
+  <section class="block newsletter" style="padding-top: 0">
+    <div class="wrap reveal">
+      <div class="eyebrow">Stay close</div>
+      <h2>10% off your <em>first ritual.</em></h2>
+      <p>Get new drops, scent stories and members-only offers. No spam, just good smells.</p>
+      <form class="signup" id="signup">
+        <input type="email" required placeholder="Your email address" aria-label="Email address">
+        <button type="submit">Subscribe</button>
+      </form>
+      <div class="signup-msg" id="signupMsg" role="status"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#" class="logo" style="justify-content:flex-start">
+          <span class="logo-text" style="padding-left:0">Maison Peach</span>
+        </a>
+        <p>Luxury home fragrance inspired by the world's scent cultures. Designed in Canada.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul><li><a href="#shop">Starter Set</a></li><li><a href="#journeys">All Scents</a></li><li><a href="#">Holders</a></li><li><a href="#club">Le Club</a></li></ul>
+      </div>
+      <div>
+        <h4>Maison</h4>
+        <ul><li><a href="#story">Our Story</a></li><li><a href="#">The Ritual</a></li><li><a href="#">Journal</a></li></ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">FAQ</a></li><li><a href="#">Contact</a></li></ul>
+      </div>
+    </div>
+    <div class="giant" aria-hidden="true">Maison Peach</div>
+    <div class="foot-bottom">
+      <span>© 2026 La Maison Peach</span>
+      <span>Instagram · TikTok · Pinterest</span>
+      <span>English · Français</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+  // Purchase option toggle
+  const options = document.querySelectorAll('.option');
+  const priceEl = document.getElementById('price');
+  options.forEach((opt) => opt.addEventListener('click', () => {
+    options.forEach((o) => { o.classList.remove('active'); o.setAttribute('aria-checked', 'false'); });
+    opt.classList.add('active'); opt.setAttribute('aria-checked', 'true');
+    priceEl.textContent = opt.dataset.price;
+  }));
+
+  // Add to bag (concept only)
+  let count = 0;
+  const bag = document.getElementById('bagCount');
+  document.getElementById('addBtn').addEventListener('click', (e) => {
+    count += 1; bag.textContent = count;
+    bag.classList.add('bump'); setTimeout(() => bag.classList.remove('bump'), 300);
+    e.currentTarget.firstChild.textContent = 'Added ✓ ';
+    setTimeout(() => { e.currentTarget && (document.getElementById('addBtn').firstChild.textContent = 'Add to bag '); }, 1600);
+  });
+
+  // Newsletter (concept only)
+  document.getElementById('signup').addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('signupMsg').textContent = 'Welcome to the Maison. Your 10% code is on its way.';
+    e.target.reset();
+  });
+</script>
+</body>
+</html>

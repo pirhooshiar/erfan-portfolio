@@ -18,7 +18,8 @@ maison-peach/
 │   └── 06-website-plan.md     ← site map, page-by-page content, tech stack
 ├── assets/
 │   └── logo/                  ← drop logo explorations / final SVG here
-└── website/                   ← website concept (to build next)
+└── website/
+    └── index.html             ← homepage concept (open in a browser)
 ```
 
 ## Decisions so far
@@ -44,5 +45,5 @@ maison-peach/
 2. [ ] Trademark search: CIPO (Canada) and USPTO, candles and incense classes
 3. [ ] Run logo prompts in ChatGPT, pick a favourite, get it redrawn as a vector file
 4. [ ] Email incense suppliers (Kohgen first), order samples
-5. [ ] Build website concept (`website/`)
+5. [x] Build website concept (`website/`)
 6. [ ] Quote-comparison spreadsheet
