@@ -18,7 +18,8 @@ maison-peach/
 │   ├── 06-website-plan.md     ← site map, page-by-page content, tech stack
 │   ├── 07-cinematic-site-concept.md ← scroll-story homepage + ad landing page concepts
 │   ├── 08-scene-image-prompts.md ← AI image prompts for every homepage scene
-│   ├── 10-luxe-concept.md     ← ⭐ CURRENT: luxury-commercial homepage + photoreal image prompts
+│   ├── 10-luxe-concept.md     ← luxury-commercial homepage + photoreal image prompts
+│   ├── 11-house-concept.md    ← ⭐ CURRENT: "La Maison" video-led homepage + media list
 │   └── 09-film-shot-list.md   ← ⭐ the homepage film: 13 shots, keyframes, motion prompts (no characters)
 ├── assets/
 │   └── logo/                  ← drop logo explorations / final SVG here
@@ -26,7 +27,8 @@ maison-peach/
     ├── index.html             ← first homepage concept (open in a browser)
     ├── maison-story.html      ← cinematic homepage mockup v1 (static scenes)
     ├── peach-story.html       ← v2 "The Forbidden Peach": drag-to-cut peach, powder dissolves, 3D box
-    ├── luxe.html              ← ⭐ CURRENT concept 1: dark luxury, scroll-driven keyframes (images go in luxe/)
+    ├── house.html             ← ⭐ CURRENT: video entrance, rooms, key ingredients (media goes in media/)
+    ├── luxe.html              ← concept 1: dark luxury, scroll-driven keyframes (images go in luxe/)
     ├── scroll-demo.html       ← ⭐ the opening, scroll-driven: peach snaps, falls into the house, dive inside, scent escapes
     ├── film.html              ← ⭐ v3 the film: scroll-scrubbed video clips (shows storyboard cards until clips exist)
     ├── clips/ · clips-m/      ← drop the AI video clips here (s01.mp4 …)

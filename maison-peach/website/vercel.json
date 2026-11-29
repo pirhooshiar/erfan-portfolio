@@ -1,6 +1,6 @@
 {
   "cleanUrls": true,
   "redirects": [
-    { "source": "/", "destination": "/luxe", "permanent": false }
+    { "source": "/", "destination": "/house", "permanent": false }
   ]
 }
