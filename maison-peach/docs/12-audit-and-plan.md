@@ -84,8 +84,8 @@ Same room, same light, same palette as the hero. All landscape and portrait vers
 **Honesty rule:** AI images of the product are fine as mood and as stand-ins for the concept, but before taking orders the product photos must show the real box and sticks customers receive.
 
 ## 6. Order of work
-1. **Hero finished:** download the two Kling videos, add them; get full-resolution originals of the stills.
-2. **Design system:** logo wordmark, type scale, colours, buttons, spacing. Applied to the hero first, then everything.
+1. ✅ **Hero finished:** live Kling videos (laptop + phone), seamless loop.
+2. ✅ **Design system v1 (header + hero):** Marcellus wordmark centred, plain-language nav, bag icon, header turns solid on scroll, phone menu; headlines Cormorant 400, text Jost 400; one dark primary button + text link + trust line; cream fade under phone text. Next: apply to sections 2–7 as they're rebuilt.
 3. **Kling image batch** (section 5), credits confirmed before each batch.
 4. **Rebuild sections 2–7** one at a time, each approved on a phone before the next.
 5. **Product page + cart drawer** (where ads land).

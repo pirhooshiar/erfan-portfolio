@@ -7,7 +7,7 @@
 <meta name="description" content="Luxury incense, oud and candles inspired by the world's scent rituals. Smells expensive. Isn't.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@400;500&family=Marcellus&display=swap" rel="stylesheet">
 <!--
   CONCEPT 2 · "La Maison" (docs/11-house-concept.md)
   Video entrance of a warm, cosy house → fast scroll transitions → the objects around the house →
@@ -229,16 +229,82 @@
     header .brand { color: var(--ink); }
     #entStage .frame.has-media .shade { background: linear-gradient(180deg, rgba(20,12,9,.12), rgba(20,12,9,0) 25%, rgba(20,12,9,0) 70%, rgba(20,12,9,.4)); }
   }
+
+  /* ================= DESIGN SYSTEM v1 (docs/12 step 2) =================
+     One cream ground, espresso text, terracotta only for small accents.
+     Wordmark: Marcellus · Headlines: Cormorant Garamond 400/500 · Text: Jost 400 */
+  :root { --logo: "Marcellus", "Cormorant Garamond", Georgia, serif; --accent: #A9543A; --text-2: #5A4740; }
+  body { font-weight: 400; font-size: 16px; }
+  h1, h2, h3 { font-weight: 400; }
+  .lead { font-weight: 400; color: var(--text-2); font-size: 17px; }
+
+  /* Header: logo centred, plain-language nav, bag icon; turns solid on scroll */
+  header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: calc(78px + env(safe-area-inset-top, 0px));
+    padding: env(safe-area-inset-top, 0px) var(--gutter) 0; color: var(--ink); background: transparent; transition: background .35s, box-shadow .35s; pointer-events: auto; }
+  header.light { background: transparent; }
+  header.solid { background: rgba(246,236,226,.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 rgba(43,30,26,.08); }
+  header .brand, header.light .brand { justify-self: center; font-family: var(--logo); font-size: 25px; letter-spacing: .22em; padding-left: .22em; color: var(--ink); text-transform: uppercase; white-space: nowrap; }
+  .nav { display: flex; gap: 34px; font-size: 15px; letter-spacing: .01em; }
+  .nav a { position: relative; padding: 6px 0; }
+  .nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+  .nav a:hover::after, .nav a:focus-visible::after { transform: scaleX(1); }
+  .actions { justify-self: end; }
+  .bag-btn { position: relative; display: grid; place-items: center; width: 44px; height: 44px; }
+  .bag-btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+  .bag-btn .bag-n { position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; margin: 0; font-size: 10px; background: var(--accent); }
+  .menu-btn { display: none; width: 44px; height: 44px; flex-direction: column; justify-content: center; gap: 7px; }
+  .menu-btn span { display: block; width: 22px; height: 1.5px; background: currentColor; transition: transform .3s; }
+  .menu-btn[aria-expanded="true"] span:first-child { transform: translateY(4.25px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-4.25px) rotate(-45deg); }
+  @media (max-width: 760px) {
+    header { grid-template-columns: 44px 1fr 44px; height: calc(64px + env(safe-area-inset-top, 0px)); }
+    header .brand, header.light .brand { font-size: 18px; letter-spacing: .18em; padding-left: .18em; }
+    .menu-btn { display: flex; }
+    .nav { position: fixed; left: 0; right: 0; top: calc(64px + env(safe-area-inset-top, 0px)); flex-direction: column; gap: 0; padding: 8px var(--gutter) 20px; background: rgba(246,236,226,.97);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); font-family: var(--display); font-size: 30px; transform: translateY(-8px); opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; }
+    .nav.open { opacity: 1; transform: none; pointer-events: auto; }
+    .nav a { padding: 12px 0; border-bottom: 1px solid rgba(43,30,26,.1); }
+    .nav a::after { display: none; }
+  }
+
+  /* Hero copy: dark, readable, one clear action */
+  #entStage .hero-copy { color: var(--ink); }
+  #entStage .hero-copy h1 { font-weight: 400; letter-spacing: -.015em; line-height: .98; }
+  #entStage .hero-copy h1 em { color: var(--accent); font-weight: 400; }
+  #entStage .hero-copy .hero-lead { margin-top: 20px; font-size: 18px; line-height: 1.6; color: var(--text-2); max-width: 26em; }
+  .hero-ctas { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; margin-top: 30px; pointer-events: auto; }
+  .btn-primary { display: inline-flex; align-items: center; height: 54px; padding: 0 30px; background: var(--ink); color: var(--paper); border-radius: 2px;
+    font-size: 13px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; transition: background .3s, transform .3s; }
+  .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+  .btn-link { font-size: 15px; border-bottom: 1px solid currentColor; padding-bottom: 3px; }
+  .btn-link:hover { color: var(--accent); }
+  #entStage .hero-copy .trust { display: block; margin-top: 18px; font-size: 13px; letter-spacing: .04em; color: var(--text-2); }
+  .legend button { background: rgba(255,250,245,.86); border: 0; color: var(--ink); font-size: 12px; letter-spacing: .08em; }
+  .legend button:hover, .legend button.on { background: var(--ink); color: var(--paper); }
+  @media (min-width: 761px) {
+    #entStage .hero-copy { top: calc(118px + 4svh); max-width: min(42vw, 640px); }
+    #entStage .hero-copy h1 { font-size: clamp(54px, 6.4vw, 108px); }
+  }
+  @media (max-width: 760px) {
+    /* phone: text sits on a soft cream fade over the sofa, not on a dark shadow */
+    #entStage .frame.has-media .shade { background: linear-gradient(0deg, rgba(246,236,226,.97) 0%, rgba(246,236,226,.9) 27%, rgba(246,236,226,0) 45%), linear-gradient(180deg, rgba(246,236,226,.55), rgba(246,236,226,0) 18%); opacity: 1; }
+    #entStage .hero-copy { bottom: calc(70px + 2svh); }
+    #entStage .hero-copy h1 { font-size: 46px; }
+    #entStage .hero-copy .hero-lead { display: none; }
+    .hero-ctas { margin-top: 20px; gap: 18px; }
+    .btn-primary { height: 50px; padding: 0 22px; font-size: 12px; }
+    .btn-link { font-size: 14px; }
+    #entStage .hero-copy .trust { margin-top: 12px; font-size: 12px; }
+  }
 </style>
 </head>
 <body>
 
 <header id="hdr">
-  <a class="brand" href="#">Maison Peach</a>
-  <div class="pills">
-    <nav class="navpill links"><a href="#rooms">The House</a><a href="#ingredients">Ingredients</a><a href="#scents">Shop</a><a href="#club">Le Club</a></nav>
-    <a class="navpill" href="#set">Bag<span class="bag-n" id="bag">0</span></a>
-  </div>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  <nav class="nav" id="nav"><a href="#set">Shop</a><a href="#scents">Scents</a><a href="#ingredients">Ingredients</a><a href="#club">Our story</a></nav>
+  <a class="brand" href="#" aria-label="Maison Peach, home">Maison Peach</a>
+  <div class="actions"><a class="bag-btn" href="#set" aria-label="Bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="bag-n" id="bag">0</span></a></div>
 </header>
 
 <!-- ============ 1 · VIDEO ENTRANCE ============ -->
@@ -259,12 +325,13 @@
       <span class="ph-note" id="houseNote">Video slot · media/house.mp4 · a warm, cosy house at dusk: candles, oud smoke, incense</span>
     </div>
     <div class="hero-copy">
-      <span class="eyebrow" style="color:#F2C4AE">La Maison Peach · Home fragrance</span>
       <h1>Smells expensive.<br><em>Isn't.</em></h1>
-      <div class="row">
-        <p>Incense, oud and candles inspired by the world's great scent rituals. Made to feel like a seventy-dollar ritual, priced around twenty.</p>
-        <a class="pill" href="#set">Shop the Starter Set · $34</a>
+      <p class="hero-lead">Luxury incense inspired by the world's great scent rituals, from Dubai to Kyoto.</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="#set">Shop the Starter Set · $34</a>
+        <a class="btn-link" href="#scents">Explore the scents</a>
       </div>
+      <p class="trust">Free shipping over $50 · Canada &amp; US</p>
     </div>
     <div class="legend" id="legend">
       <button data-item="oud"><svg viewBox="0 0 16 16"><path d="M4 9h8l-1 4H5z"/><path d="M8 8c-1.5-1.5 1-2.5 0-4.5M10 7c-.8-.8.5-1.4 0-2.4"/></svg>Oud</button>
@@ -393,7 +460,7 @@
       const x = ox + (px / 100) * scene.w * s, y = oy + (py / 100) * scene.h * s;
       const sx = W / 2 + (x - W / 2) * z, sy = H / 2 + (y - H / 2) * z;
       b.style.left = sx + 'px'; b.style.top = sy + 'px';
-      b.hidden = sx < 26 || sx > W - 26 || sy < 80 || sy > H - 30;   // off-screen on this crop
+      b.hidden = sx < 26 || sx > W - 26 || sy < 80 || sy > (isPhone ? H * .56 : H - 30);   // on phones, dots never sit behind the text   // off-screen on this crop
     });
   }
   addEventListener('resize', placeHotspots);
@@ -456,6 +523,15 @@
   document.addEventListener('click', closeCard);
   addEventListener('keydown', e => { if (e.key === 'Escape') closeCard(); });
   addEventListener('scroll', () => { if (scrollY > innerHeight * .25) closeCard(); }, { passive: true });
+
+
+  /* ----- header: solid after the first scroll, mobile menu ----- */
+  const menuBtn = document.getElementById('menuBtn'), nav = document.getElementById('nav');
+  menuBtn.addEventListener('click', e => { e.stopPropagation(); const open = !nav.classList.contains('open'); nav.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); });
+  nav.addEventListener('click', () => { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); });
+  const hdrEl = document.getElementById('hdr');
+  const solid = () => hdrEl.classList.toggle('solid', scrollY > 30 || nav.classList.contains('open'));
+  addEventListener('scroll', solid, { passive: true }); solid();
 
   /* ----- reveals ----- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
