@@ -95,3 +95,31 @@ Antique hand-drawn engraving on aged cream paper: a stylised world map with deli
 - Check every image for odd hands, extra fingers and accidental letters.
 - Export as JPG, about 2000 px wide (landscape) or 1200 px wide (vertical), then compress (for example with squoosh.app) to under about 300 KB each.
 - Scene video transitions (phase B) come later, from these same images.
+
+## Version 2 · "The Forbidden Peach" prompts
+
+Same style block and hosts as above. File names match `../website/peach-story.html`.
+
+**v2-00 · The garden** → `v2-00.jpg` / `v2-00-m.jpg`
+```
+[style block] A lush Renaissance garden at golden hour, in the spirit of Titian and Botticelli. A woman in flowing cream and peach draped robes (fully clothed) stands on a marble step and reaches up toward a single glowing golden peach hanging from a branch. Peach trees, soft clouds, warm light. Leave the right-centre of the frame open around the peach and the left third calm for a headline. No text.
+```
+
+**v2-01 · The journey** → `v2-01.jpg`
+```
+[style block] A wide painted landscape at sunset: rolling hills, a distant sea, and far away a small cream house with one warmly lit window. A faint ribbon of golden dust drifts across the sky toward the house. Romantic, dreamy, in the spirit of Claude Lorrain.
+```
+
+**v2-02 · La Maison** → `v2-02.jpg`
+```
+[style block] Inside a sunlit Parisian-style salon with a tall arched window thrown open, linen curtains lifting in the breeze, golden dust drifting in through the window. Cream walls, herringbone floor, marble console with a ceramic incense holder.
+```
+
+**v2-03…v2-06 · The rooms** → reuse prompts 3 (Dubai), 4 (Kyoto), 5 (Marrakech) and 6 (Peach) above, saved as `v2-03.jpg` … `v2-06.jpg`.
+
+**v2-07 · The makers** → `v2-07.jpg`
+```
+[style block] Renaissance-style artisans in linen tunics on wooden scaffolding, carefully painting and gilding a giant cream incense box with a peach wax seal, as if building a monument. Workshop light, sawdust in the air, warm and joyful, slightly witty.
+```
+
+**Phase B (motion):** take each finished painting into an AI image-to-video tool and ask for a 3–5 second subtle loop ("leaves sway gently, smoke curls, light flickers, camera slowly pushes in"). Export as MP4 for the site.

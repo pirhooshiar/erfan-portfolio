@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Maison Peach · The Forbidden Peach</title>
+<meta name="description" content="Luxury incense inspired by the world's scent rituals. Smells expensive. Isn't.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<!--
+  PROTOTYPE v2 · "The Forbidden Peach" (docs/07 §11)
+  Interaction engine for the Renaissance scroll story:
+    1. Drag across the peach to cut it; the scent escapes as golden dust
+    2. Pinned scroll journey with "powder" dissolves between painted scenes
+    3. Drag-to-rotate 3D Starter Set box
+  Paintings: drop scenes/v2-XX.jpg (laptop) and v2-XX-m.jpg (phone). Until then, painted placeholders are generated in code.
+-->
+<style>
+  :root {
+    --creme: #FAF4EE; --linen: #EFE4D6; --peach: #F2C4AE; --terracotta: #D9826A;
+    --espresso: #2B1E1A; --espresso-2: #5A4740; --gold: #B8915A; --dusk: #4A2C3A;
+    --serif: "Cormorant Garamond", Georgia, serif; --sans: "Jost", system-ui, sans-serif; --script: "Pinyon Script", cursive;
+    --gutter: clamp(16px, 5vw, 72px);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--espresso); }
+  body { background: var(--espresso); color: var(--creme); font-family: var(--sans); font-weight: 300; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+
+  /* Film/canvas grain over everything: the "oil painting" feel */
+  .grain { position: fixed; inset: -50%; z-index: 90; pointer-events: none; opacity: .13; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .4  0 0 0 0 .3  0 0 0 1.2 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    animation: grain 1.2s steps(6) infinite; }
+  @keyframes grain { 0%,100% { transform: translate(0,0); } 20% { transform: translate(-3%,2%); } 40% { transform: translate(2%,-3%); } 60% { transform: translate(-2%,-1%); } 80% { transform: translate(3%,3%); } }
+  #dust { position: fixed; inset: 0; z-index: 30; pointer-events: none; }
+
+  /* Header */
+  header { position: fixed; inset: 0 0 auto; z-index: 80; height: 64px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 var(--gutter); mix-blend-mode: difference; color: #fff; }
+  .h-link { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; }
+  .logo { font-family: var(--serif); font-size: 19px; letter-spacing: .32em; text-transform: uppercase; padding-left: .32em; white-space: nowrap; }
+  .h-right { justify-self: end; display: flex; gap: 18px; align-items: center; }
+  .bag-count { display: inline-block; min-width: 1.4em; text-align: center; margin-left: 6px; border: 1px solid currentColor; border-radius: 999px; font-size: 11px; transition: transform .3s; }
+  .bag-count.bump { transform: scale(1.4); }
+  @media (max-width: 640px) { header { grid-template-columns: auto 1fr; } .logo { font-size: 15px; letter-spacing: .22em; padding-left: 0; } .h-hide { display: none; } }
+
+  .label { font-size: 11px; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; color: var(--peach); }
+  h1, h2 { font-family: var(--serif); font-weight: 300; line-height: 1.02; letter-spacing: -.01em; }
+  h1 { font-size: clamp(50px, 8.4vw, 124px); margin: 14px 0 18px; }
+  h2 { font-size: clamp(40px, 6vw, 82px); margin: 12px 0 16px; }
+  .script { font-family: var(--script); font-weight: 400; font-size: 1.1em; color: var(--peach); letter-spacing: 0; }
+  .lead { font-size: clamp(15px, 1.4vw, 18px); max-width: 28em; opacity: .9; }
+  .btn { display: inline-flex; align-items: center; gap: 12px; margin-top: 26px; padding: 15px 28px; border-radius: 999px; background: var(--creme); color: var(--espresso); font-size: 12px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; transition: background .3s, transform .3s; }
+  .btn:hover { background: var(--peach); transform: translateY(-2px); }
+  .btn.ghost { background: transparent; color: inherit; border: 1px solid currentColor; }
+
+  /* ---------- 1 · EDEN: cut the peach ---------- */
+  #eden { position: relative; height: 100svh; user-select: none; -webkit-user-select: none; min-height: 600px; overflow: hidden; isolation: isolate;
+    background:
+      radial-gradient(ellipse 55% 50% at 68% 42%, rgba(255,226,170,.85), rgba(255,226,170,0) 70%),
+      radial-gradient(ellipse 90% 70% at 70% 30%, #e9b27f 0%, #b87650 40%, #4f3a27 75%, #1d1610 100%); }
+  #eden .bg-art { position: absolute; inset: 0; background: center/cover no-repeat; z-index: -2; opacity: 0; transition: opacity 1.2s; }
+  #eden .bg-art.on { opacity: 1; }
+  .foliage { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+  .eden-copy { position: absolute; left: var(--gutter); top: 50%; transform: translateY(-50%); max-width: 560px; z-index: 3; }
+  .eden-copy .state { transition: opacity .8s ease, transform .8s ease; }
+  .eden-copy .after { position: absolute; inset: auto 0 0 0; opacity: 0; transform: translateY(20px); pointer-events: none; }
+  #eden.cut .before { opacity: 0; transform: translateY(-20px); pointer-events: none; }
+  #eden.cut .after { opacity: 1; transform: none; pointer-events: auto; }
+
+  .cutzone { position: absolute; right: 6vw; padding: 0; top: 50%; transform: translateY(-46%); width: min(52vmin, 470px); aspect-ratio: 1 / 1.25; z-index: 4; touch-action: none; cursor: crosshair; }
+  .cutzone svg { width: 100%; height: 100%; overflow: visible; }
+  .peach-whole { transform-origin: 200px 300px; animation: sway 6s ease-in-out infinite; }
+  @keyframes sway { 0%,100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+  .half { transition: transform 1.6s cubic-bezier(.2,.7,.2,1), opacity 2.4s ease 1.2s; }
+  .glow-cut { opacity: 0; transition: opacity .3s; }
+  #eden.cut .glow-cut { opacity: 1; animation: glowfade 3.5s ease forwards .2s; }
+  @keyframes glowfade { to { opacity: .25; } }
+  .hint { position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%); white-space: nowrap; font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: var(--creme); opacity: .85; display: flex; gap: 10px; align-items: center; }
+  .hint::before { content: ""; width: 44px; height: 1px; background: currentColor; animation: swipe 1.8s ease-in-out infinite; transform-origin: left; }
+  @keyframes swipe { 0% { transform: scaleX(0); } 60% { transform: scaleX(1); } 100% { transform: scaleX(1); opacity: 0; } }
+  #eden.cut .hint, #eden.cut .cutbtn { opacity: 0; pointer-events: none; }
+  .cutbtn { margin-top: 22px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 5px; opacity: .8; transition: opacity .4s; }
+  .trail { position: absolute; inset: 0; z-index: 5; pointer-events: none; width: 100%; height: 100%; }
+  .trail polyline { fill: none; stroke: #fff6e0; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 6px #ffd9a0); }
+  .scrollcue { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); font-size: 11px; letter-spacing: .3em; text-transform: uppercase; opacity: 0; transition: opacity 1s 1.2s; z-index: 3; }
+  .scrollcue::after { content: ""; display: block; width: 1px; height: 40px; background: currentColor; margin: 10px auto 0; animation: cue 2s ease-in-out infinite; transform-origin: top; }
+  @keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+  #eden.cut .scrollcue { opacity: .85; }
+  @media (max-width: 760px) { .scrollcue { display: none; } }
+  .ph-tag { position: absolute; right: var(--gutter); bottom: 18px; font-size: 10px; letter-spacing: .08em; opacity: .6; z-index: 2; max-width: 260px; text-align: right; }
+  @media (max-width: 760px) {
+    .eden-copy { top: auto; bottom: 7svh; transform: none; right: var(--gutter); }
+    .cutzone { right: 50%; transform: translateX(50%); top: 9svh; width: min(64vw, 330px); }
+    .ph-tag { display: none; }
+  }
+
+  /* ---------- 2 · JOURNEY: pinned stage with powder dissolves ---------- */
+  #journey { position: relative; }
+  .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+  #stage { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(30,20,16,.55), rgba(30,20,16,0) 62%); pointer-events: none; }
+  .panel { position: absolute; left: var(--gutter); top: 50%; max-width: 560px; z-index: 2; opacity: 0; transform: translateY(calc(-50% + var(--dy, 20px))); pointer-events: none; }
+  .panel.live { pointer-events: auto; }
+  .panel .notes { font-family: var(--serif); font-style: italic; font-size: clamp(19px, 2vw, 25px); }
+  .chapter { position: absolute; right: var(--gutter); top: 84px; z-index: 2; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; opacity: .75; }
+  .bar { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 22px; height: 1px; background: rgba(250,244,238,.2); z-index: 2; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--peach); }
+  @media (max-width: 760px) {
+    .stage::after { background: linear-gradient(180deg, rgba(30,20,16,0) 30%, rgba(30,20,16,.7)); }
+    .panel { top: auto; bottom: 56px; right: var(--gutter); transform: translateY(var(--dy, 20px)); }
+  }
+
+  /* ---------- 3 · STARTER SET: drag-to-rotate 3D box ---------- */
+  #set { position: relative; min-height: 100svh; display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 40px; padding: 100px var(--gutter);
+    background: radial-gradient(ellipse 45% 60% at 25% 60%, #fff7ef, rgba(255,247,239,0) 70%), linear-gradient(90deg, #e9b298, #f6e2d4 55%, #faf4ee); color: var(--espresso); overflow: hidden; }
+  .scene3d { position: relative; height: min(70vh, 560px); perspective: 1100px; touch-action: pan-y; cursor: grab; display: grid; place-items: center; }
+  .scene3d:active { cursor: grabbing; }
+  .plinth { position: absolute; bottom: 4%; left: 50%; transform: translateX(-50%); width: min(62%, 340px); height: 30%; background: linear-gradient(90deg, #e9e3dc, #fffdfa 45%, #d9d1c8); border-radius: 4px; box-shadow: 0 30px 60px rgba(80,40,30,.25); }
+  .plinth::before { content: ""; position: absolute; top: -12px; left: -4%; right: -4%; height: 14px; background: linear-gradient(#fffdfa, #e4ddd5); border-radius: 3px; }
+  .box3d { --w: 170px; --h: 240px; --d: 70px; position: absolute; left: 50%; bottom: calc(34% + 16px); margin-left: calc(var(--w) / -2); width: var(--w); height: var(--h); transform-style: preserve-3d;
+    transform: rotateX(var(--rx, -8deg)) rotateY(var(--ry, -28deg)); }
+  .face { position: absolute; left: 50%; top: 50%; backface-visibility: hidden; display: grid; place-items: center; text-align: center; color: var(--espresso); border: 1px solid rgba(43,30,26,.08);
+    background: linear-gradient(160deg, #fbf3ea, #f1dfd0); }
+  .f-front, .f-back { width: var(--w); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2); }
+  .f-left, .f-right { width: var(--d); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--d) / -2); background: linear-gradient(160deg, #f2c4ae, #e2a88f); }
+  .f-top, .f-bottom { width: var(--w); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--w) / -2); background: #f6e7da; }
+  .f-front { transform: translateZ(calc(var(--d) / 2)); }
+  .f-back { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
+  .f-right { transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); }
+  .f-left { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
+  .f-top { transform: rotateX(90deg) translateZ(calc(var(--h) / 2)); }
+  .f-bottom { transform: rotateX(-90deg) translateZ(calc(var(--h) / 2)); }
+  .f-front .inner { display: grid; gap: 10px; justify-items: center; }
+  .mono { font-family: var(--serif); font-size: 15px; letter-spacing: .34em; padding-left: .34em; }
+  .seal { width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f6b79c, #c96f55); display: grid; place-items: center; font-family: var(--serif); font-style: italic; color: #fff3ea; font-size: 18px; box-shadow: inset 0 -3px 6px rgba(0,0,0,.18); }
+  .tiny { font-size: 8px; letter-spacing: .3em; text-transform: uppercase; color: var(--espresso-2); }
+  .side-txt { writing-mode: vertical-rl; font-family: var(--serif); letter-spacing: .3em; font-size: 12px; color: #fff6ef; }
+  .drag-note { position: absolute; top: 4%; left: 50%; transform: translateX(-50%); font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: var(--espresso-2); }
+  #set .label { color: var(--terracotta); } #set .script { color: #b5604a; }
+  .price { font-family: var(--serif); font-size: 34px; }
+  .set-list { list-style: none; margin: 16px 0 0; font-size: 15px; color: var(--espresso-2); max-width: 26em; }
+  .set-list li { padding: 8px 0; border-bottom: 1px solid rgba(43,30,26,.12); }
+  #set .btn { background: var(--espresso); color: var(--creme); }
+  #set .btn:hover { background: var(--terracotta); }
+  @media (max-width: 760px) { #set { grid-template-columns: 1fr; padding-top: 80px; } .scene3d { height: 400px; } .box3d { --w: 140px; --h: 200px; --d: 58px; } }
+
+  /* ---------- 4 · CLUB / FAQ / FOOTER ---------- */
+  .closing { position: relative; padding: 120px var(--gutter); text-align: center; overflow: hidden; background: radial-gradient(ellipse at 50% 20%, #6a4256, var(--dusk) 50%, #1e1117); }
+  .closing .lead { margin: 0 auto; }
+  .stars-svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .9; }
+  .stars-svg circle { fill: #FFE9C8; animation: twinkle 3s ease-in-out infinite; }
+  .stars-svg circle:nth-child(3n) { animation-delay: -1s; } .stars-svg circle:nth-child(3n+1) { animation-delay: -2s; }
+  @keyframes twinkle { 50% { opacity: .3; } }
+  .closing .wrap { position: relative; max-width: 760px; margin: 0 auto; }
+  .faq { text-align: left; margin-top: 70px; }
+  details { border-bottom: 1px solid rgba(250,244,238,.2); padding: 16px 0; }
+  summary { cursor: pointer; list-style: none; font-family: var(--serif); font-size: 23px; display: flex; justify-content: space-between; gap: 16px; }
+  summary::after { content: "+"; font-family: var(--sans); }
+  details[open] summary::after { content: "–"; }
+  details p { margin-top: 8px; font-size: 15px; opacity: .8; }
+  .signup { display: flex; gap: 10px; margin: 26px auto 0; max-width: 440px; flex-wrap: wrap; }
+  .signup input { flex: 1 1 220px; padding: 15px 22px; border-radius: 999px; border: 1px solid rgba(250,244,238,.5); background: rgba(250,244,238,.08); color: var(--creme); font: inherit; }
+  .signup .btn { margin-top: 0; }
+  footer { padding: 30px var(--gutter) 40px; text-align: center; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: rgba(250,244,238,.55); background: #1e1117; }
+  footer .big { font-family: var(--serif); text-transform: none; letter-spacing: -.02em; font-size: clamp(64px, 15vw, 220px); line-height: 1; color: var(--peach); margin: 30px 0 10px; font-weight: 300; }
+  footer nav { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; margin-bottom: 14px; }
+
+  @media (prefers-reduced-motion: reduce) { .grain, .peach-whole, .hint::before { animation: none; } }
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<canvas id="dust" aria-hidden="true"></canvas>
+
+<header>
+  <a class="h-link h-hide" href="#set">Shop</a>
+  <a class="logo" href="#eden">Maison Peach</a>
+  <div class="h-right"><a class="h-link h-hide" href="#club">Le Club</a><a class="h-link" href="#set">Bag<span class="bag-count" id="bag">0</span></a></div>
+</header>
+
+<!-- ============ 1 · EDEN ============ -->
+<section id="eden">
+  <div class="bg-art" id="edenArt"></div>
+  <svg class="foliage" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="lf" cx=".3" cy=".3"><stop offset="0" stop-color="#5d6b3a"/><stop offset="1" stop-color="#1f2a14"/></radialGradient>
+      <filter id="soft"><feGaussianBlur stdDeviation="1.2"/></filter>
+    </defs>
+    <!-- painterly branches and leaves framing the scene (placeholder for the Eden painting) -->
+    <g filter="url(#soft)" opacity=".95">
+      <path d="M1440 40 C 1250 90, 1120 60, 980 130 S 760 170, 690 120" stroke="#2a1d12" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <path d="M1440 210 C 1330 200, 1260 240, 1180 230" stroke="#2a1d12" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <path d="M0 80 C 140 120, 220 90, 330 150" stroke="#2a1d12" stroke-width="14" fill="none" stroke-linecap="round"/>
+      <g fill="url(#lf)">
+        <ellipse cx="1300" cy="60" rx="70" ry="24" transform="rotate(-20 1300 60)"/><ellipse cx="1210" cy="110" rx="60" ry="20" transform="rotate(25 1210 110)"/>
+        <ellipse cx="1120" cy="70" rx="64" ry="22" transform="rotate(-35 1120 70)"/><ellipse cx="1040" cy="140" rx="58" ry="19" transform="rotate(30 1040 140)"/>
+        <ellipse cx="900" cy="120" rx="62" ry="20" transform="rotate(-15 900 120)"/><ellipse cx="800" cy="170" rx="54" ry="18" transform="rotate(40 800 170)"/>
+        <ellipse cx="1380" cy="250" rx="66" ry="22" transform="rotate(15 1380 250)"/><ellipse cx="1250" cy="270" rx="56" ry="18" transform="rotate(-30 1250 270)"/>
+        <ellipse cx="60" cy="60" rx="70" ry="22" transform="rotate(20 60 60)"/><ellipse cx="190" cy="150" rx="60" ry="20" transform="rotate(-25 190 150)"/>
+        <ellipse cx="290" cy="110" rx="54" ry="18" transform="rotate(35 290 110)"/>
+        <ellipse cx="1400" cy="820" rx="120" ry="40" transform="rotate(-20 1400 820)"/><ellipse cx="60" cy="860" rx="140" ry="44" transform="rotate(15 60 860)"/>
+      </g>
+      <g><circle cx="1180" cy="170" r="26" fill="#e99a62"/><circle cx="1173" cy="163" r="10" fill="#ffd29e" opacity=".6"/>
+         <circle cx="230" cy="190" r="22" fill="#e48d5a"/><circle cx="1330" cy="300" r="20" fill="#e99a62"/></g>
+    </g>
+  </svg>
+
+  <div class="eden-copy">
+    <div class="state before">
+      <span class="label">La Maison Peach · Chapter I</span>
+      <h1>Some temptations<br>are <span class="script">worth it.</span></h1>
+      <p class="lead">It began, as the best stories do, with a peach. Go on. Take the knife.</p>
+      <button class="cutbtn" id="cutBtn">Or let us cut it for you</button>
+    </div>
+    <div class="state after">
+      <span class="label">Chapter II</span>
+      <h1>And the scent<br><span class="script">escaped.</span></h1>
+      <p class="lead">Ripe, golden, impossible to keep inside. It drifted out of the garden, looking for a home.</p>
+    </div>
+  </div>
+
+  <div class="cutzone" id="cutzone" aria-label="Drag across the peach to cut it">
+    <svg viewBox="0 0 400 500" id="peachSvg">
+      <defs>
+        <radialGradient id="skin" cx=".38" cy=".34" r=".75">
+          <stop offset="0" stop-color="#ffe2a6"/><stop offset=".35" stop-color="#f7b072"/><stop offset=".68" stop-color="#e2704f"/><stop offset="1" stop-color="#9c3b2c"/>
+        </radialGradient>
+        <radialGradient id="blush" cx=".7" cy=".6" r=".6"><stop offset="0" stop-color="#c9423a" stop-opacity=".55"/><stop offset="1" stop-color="#c9423a" stop-opacity="0"/></radialGradient>
+        <radialGradient id="shine" cx=".3" cy=".28" r=".28"><stop offset="0" stop-color="#fff6de" stop-opacity=".75"/><stop offset="1" stop-color="#fff6de" stop-opacity="0"/></radialGradient>
+        <linearGradient id="leaf" x1="0" x2="1"><stop offset="0" stop-color="#7d8a4a"/><stop offset="1" stop-color="#3d4a22"/></linearGradient>
+        <radialGradient id="gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c4"/><stop offset=".4" stop-color="#ffc979" stop-opacity=".8"/><stop offset="1" stop-color="#ff9a5a" stop-opacity="0"/></radialGradient>
+        <g id="peachArt">
+          <path d="M200 160 C 270 150, 330 205, 330 290 C 330 380, 270 440, 200 440 C 130 440, 70 380, 70 290 C 70 205, 130 150, 200 160 Z" fill="url(#skin)"/>
+          <path d="M200 160 C 270 150, 330 205, 330 290 C 330 380, 270 440, 200 440 C 130 440, 70 380, 70 290 C 70 205, 130 150, 200 160 Z" fill="url(#blush)"/>
+          <path d="M205 168 C 185 230, 182 330, 208 432" stroke="#a8473a" stroke-width="3" fill="none" opacity=".45"/>
+          <ellipse cx="150" cy="235" rx="60" ry="48" fill="url(#shine)"/>
+        </g>
+      </defs>
+      <!-- branch, stem and leaf -->
+      <path d="M-40 70 C 60 60, 140 90, 210 80 S 330 60, 440 90" stroke="#2a1d12" stroke-width="12" fill="none" stroke-linecap="round"/>
+      <g class="peach-whole" id="whole">
+        <path d="M206 82 C 204 110, 200 135, 202 162" stroke="#3b2a1a" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path d="M204 120 C 250 90, 300 100, 320 130 C 280 150, 235 145, 204 120 Z" fill="url(#leaf)"/>
+        <path d="M204 120 C 245 115, 285 122, 318 130" stroke="#2e3818" stroke-width="1.5" fill="none" opacity=".7"/>
+        <g id="peachBody"><use href="#peachArt"/></g>
+        <ellipse class="glow-cut" id="glowCut" cx="200" cy="300" rx="150" ry="40" fill="url(#gl)"/>
+      </g>
+    </svg>
+    <span class="hint" id="hint">Drag across the peach</span>
+  </div>
+  <svg class="trail" id="trail"><polyline id="trailLine" points=""/></svg>
+  <span class="scrollcue">Follow the scent</span>
+  <span class="ph-tag">Placeholder art · final: Renaissance garden painting, a draped woman reaching for a golden peach (prompt v2-00)</span>
+</section>
+
+<!-- ============ 2 · JOURNEY ============ -->
+<section id="journey">
+  <div class="stage">
+    <canvas id="stage"></canvas>
+    <div class="chapter" id="chapter">Chapter III</div>
+
+    <div class="panel" data-i="0">
+      <span class="label">Chapter III · The journey</span>
+      <h2>Over the hills,<br><span class="script">across the sea.</span></h2>
+      <p class="lead">The scent travelled the world, picking up a little of every place it passed: resin in Arabia, cedar in Japan, roses in Morocco.</p>
+    </div>
+    <div class="panel" data-i="1">
+      <span class="label">Chapter IV · La Maison</span>
+      <h2>Until it found<br><span class="script">a home.</span></h2>
+      <p class="lead">A sunlit house with tall windows and the door left open. It settled in, and every room became somewhere else.</p>
+    </div>
+    <div class="panel" data-i="2">
+      <span class="label">The Dubai room</span>
+      <h2>Your apartment,<br><span class="script">but make it Dubai.</span></h2>
+      <p class="notes">Oud · amber · saffron</p>
+      <p class="lead">Inspired by the bakhoor rituals of the Gulf. Warm, resinous, a late night that doesn't want to end.</p>
+      <button class="btn add">Add Dubai · $20</button>
+    </div>
+    <div class="panel" data-i="3">
+      <span class="label">The Kyoto room</span>
+      <h2>Quiet, <span class="script">like snowfall.</span></h2>
+      <p class="notes">Hinoki · white tea</p>
+      <p class="lead">Inspired by the Japanese incense tradition. Clean wood, soft tea, a morning that lasts all day.</p>
+      <button class="btn add">Add Kyoto · $20</button>
+    </div>
+    <div class="panel" data-i="4">
+      <span class="label">The Marrakech room</span>
+      <h2>Rose, fig <span class="script">&amp; golden dust.</span></h2>
+      <p class="notes">Rose · fig · spice</p>
+      <p class="lead">Inspired by the courtyards and souks of Morocco. Petals, ripe fruit, warmth on the skin.</p>
+      <button class="btn add">Add Marrakech · $20</button>
+    </div>
+    <div class="panel" data-i="5">
+      <span class="label">The salon · House scent</span>
+      <h2>And the peach<br><span class="script">came home.</span></h2>
+      <p class="notes">White peach · musk · cream</p>
+      <p class="lead">The scent that started it all. Golden hour, a bowl of peaches, nowhere to be.</p>
+      <button class="btn add">Add Peach · $20</button>
+    </div>
+    <div class="panel" data-i="6">
+      <span class="label">Chapter V · The makers</span>
+      <h2>Smells expensive.<br><span class="script">Isn't.</span></h2>
+      <p class="lead">Small batches, real ingredients, honest origins. We skip the marble boutiques and the celebrity campaigns, so a $70 ritual costs you about $20.</p>
+      <a class="btn ghost" href="#set">Meet the Starter Set</a>
+    </div>
+    <div class="bar"><i id="barFill"></i></div>
+  </div>
+</section>
+
+<!-- ============ 3 · STARTER SET ============ -->
+<section id="set">
+  <div class="scene3d" id="scene3d" aria-label="Drag to turn the box">
+    <span class="drag-note">← Drag to turn →</span>
+    <div class="plinth"></div>
+    <div class="box3d" id="box">
+      <div class="face f-front"><div class="inner"><span class="tiny">La Maison</span><span class="mono">MAISON<br>PEACH</span><span class="seal">MP</span><span class="tiny">The Starter Set</span></div></div>
+      <div class="face f-back"><div class="inner" style="padding:16px"><span class="tiny" style="line-height:2">Dubai · Peach<br>30 sticks · ceramic holder<br>Burn slow. Live soft.</span></div></div>
+      <div class="face f-right"><span class="side-txt">SMELLS EXPENSIVE</span></div>
+      <div class="face f-left"><span class="side-txt">ISN'T</span></div>
+      <div class="face f-top"></div><div class="face f-bottom"></div>
+    </div>
+  </div>
+  <div>
+    <span class="label">Chapter VI · Bring it home</span>
+    <h2>The Starter <span class="script">Set.</span></h2>
+    <div class="price">$34</div>
+    <ul class="set-list">
+      <li>Two scents of your choice · about 15 sticks each</li>
+      <li>Matte ceramic holder</li>
+      <li>About 30 minutes per stick · low smoke</li>
+      <li>Free shipping over $50 · Canada &amp; US</li>
+    </ul>
+    <button class="btn add">Add to bag · $34</button>
+  </div>
+</section>
+
+<!-- ============ 4 · LE CLUB + FAQ ============ -->
+<section class="closing" id="club">
+  <svg class="stars-svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <circle cx="140" cy="120" r="1.6"/><circle cx="320" cy="60" r="1.2"/><circle cx="520" cy="140" r="2"/><circle cx="700" cy="80" r="1.4"/><circle cx="880" cy="160" r="1.8"/>
+    <circle cx="1060" cy="90" r="1.3"/><circle cx="220" cy="300" r="1.1"/><circle cx="980" cy="320" r="1.5"/><circle cx="1120" cy="420" r="1.2"/><circle cx="80" cy="480" r="1.4"/>
+    <circle cx="420" cy="620" r="1"/><circle cx="760" cy="700" r="1.3"/><circle cx="1000" cy="640" r="1.1"/><circle cx="600" cy="300" r="1"/>
+  </svg>
+  <div class="wrap">
+    <span class="label">Le Club · Coming soon</span>
+    <h2>A new place,<br><span class="script">every month.</span></h2>
+    <p class="lead">One new scent from somewhere in the world, delivered monthly. $16. Skip or cancel any time.</p>
+    <form class="signup" onsubmit="event.preventDefault(); this.innerHTML='<p class=lead>Merci. You\'re on the list.</p>';">
+      <input type="email" required placeholder="Your email" aria-label="Email"><button class="btn" type="submit">Join the waitlist</button>
+    </form>
+    <div class="faq">
+      <h2 style="text-align:center">Asked before <span class="script">lighting.</span></h2>
+      <details><summary>How smoky is it?</summary><p>We choose low-smoke incense first. Placeholder: confirm after sample testing.</p></details>
+      <details><summary>How long does a stick burn?</summary><p>About 30 minutes. Placeholder: confirm with the supplier.</p></details>
+      <details><summary>Where do you ship?</summary><p>Canada and the US. Free shipping over $50, duties included.</p></details>
+      <details><summary>Where is it made?</summary><p>We'll always tell you exactly where. Our scents are inspired by places, never pretending to be from them.</p></details>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="big">Light one?</div>
+  <nav><a href="#">Shop</a><a href="#">Our Story</a><a href="#">The Ritual</a><a href="#">FAQ &amp; Shipping</a><a href="#">Instagram</a><a href="#">TikTok</a></nav>
+  <p>© La Maison Peach · Canada · Bientôt en français</p>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const phone = () => matchMedia('(max-width: 760px)').matches;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+  /* ================= Golden dust (the scent) ================= */
+  const dust = document.getElementById('dust'), dctx = dust.getContext('2d');
+  let parts = [];
+  const COLORS = ['255,233,190', '255,205,150', '242,196,174', '255,246,224', '230,160,110'];
+  function sizeDust() { const r = devicePixelRatio || 1; dust.width = innerWidth * r; dust.height = innerHeight * r; dctx.setTransform(r, 0, 0, r, 0, 0); }
+  sizeDust(); addEventListener('resize', sizeDust);
+  function emit(x, y, vx, vy, n, spread = 1) {
+    for (let i = 0; i < n; i++) parts.push({
+      x: x + (Math.random() - .5) * 10, y: y + (Math.random() - .5) * 10,
+      vx: vx + (Math.random() - .5) * 3 * spread, vy: vy + (Math.random() - .5) * 3 * spread - .6,
+      r: Math.random() * 2.6 + .6, life: 0, max: 380 + Math.random() * 520,
+      c: COLORS[(Math.random() * COLORS.length) | 0], ph: Math.random() * 6.28
+    });
+  }
+  let lastY = scrollY;
+  (function loop() {
+    const dy = scrollY - lastY; lastY = scrollY;
+    dctx.clearRect(0, 0, innerWidth, innerHeight);
+    dctx.globalCompositeOperation = 'lighter';
+    parts = parts.filter(p => p.life < p.max);
+    for (const p of parts) {
+      p.life++;
+      p.vx *= .985; p.vy *= .985; p.vy -= .006;
+      p.x += p.vx + Math.sin(p.life * .02 + p.ph) * .35;
+      p.y += p.vy - dy * .35;              // the scent lags behind your scroll, so it seems to follow you
+      const a = Math.sin(Math.PI * p.life / p.max) * .9;
+      dctx.fillStyle = `rgba(${p.c},${a})`;
+      dctx.beginPath(); dctx.arc(p.x, p.y, p.r, 0, 6.283); dctx.fill();
+      if (p.r > 2.2) { dctx.fillStyle = `rgba(${p.c},${a * .12})`; dctx.beginPath(); dctx.arc(p.x, p.y, p.r * 4, 0, 6.283); dctx.fill(); }
+    }
+    dctx.globalCompositeOperation = 'source-over';
+    requestAnimationFrame(loop);
+  })();
+
+  /* ================= Eden: cut the peach ================= */
+  const eden = document.getElementById('eden'), zone = document.getElementById('cutzone');
+  const svg = document.getElementById('peachSvg'), whole = document.getElementById('whole');
+  const trail = document.getElementById('trailLine');
+  let pts = [], drawing = false, isCut = false;
+
+  // optional real painting
+  const edenArt = document.getElementById('edenArt');
+  { const src = phone() ? 'scenes/v2-00-m.jpg' : 'scenes/v2-00.jpg'; const im = new Image();
+    im.onload = () => { edenArt.style.backgroundImage = `url("${src}")`; edenArt.classList.add('on'); document.querySelector('.foliage').style.display = 'none'; };
+    im.src = src; }
+
+  function peachCenter() { const r = svg.getBoundingClientRect(); const s = r.width / 400; return { x: r.left + 200 * s, y: r.top + 300 * s, r: 135 * s, s }; }
+  function toTrail() { const er = eden.getBoundingClientRect(); trail.setAttribute('points', pts.map(p => `${p.x - er.left},${p.y - er.top}`).join(' ')); }
+
+  // mouse: start the swipe anywhere in the scene; touch: start on/near the peach (so normal scrolling still works elsewhere)
+  eden.addEventListener('pointerdown', e => {
+    if (isCut || e.button > 0 || e.target.closest('button, a')) return;
+    if (e.pointerType !== 'mouse' && !zone.contains(e.target)) return;
+    drawing = true; pts = [{ x: e.clientX, y: e.clientY }]; eden.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  eden.addEventListener('pointermove', e => {
+    if (!drawing) return;
+    pts.push({ x: e.clientX, y: e.clientY }); if (pts.length > 40) pts.shift(); toTrail();
+    // a few sparks follow the blade
+    emit(e.clientX, e.clientY, 0, 0, 1, .4);
+  });
+  const end = () => {
+    if (!drawing) return; drawing = false;
+    const c = peachCenter(), a = pts[0], b = pts[pts.length - 1];
+    const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+    const dist = Math.abs(dx * (a.y - c.y) - dy * (a.x - c.x)) / len;          // distance from centre to the swipe line
+    const t = ((c.x - a.x) * dx + (c.y - a.y) * dy) / (len * len);              // does the swipe actually pass the centre?
+    if (len > c.r * 1.1 && dist < c.r * .85 && t > -.1 && t < 1.1) cut(Math.atan2(dy, dx), c);
+    setTimeout(() => { pts = []; toTrail(); }, 180);
+  };
+  eden.addEventListener('pointerup', end); eden.addEventListener('pointercancel', end);
+  document.getElementById('cutBtn').addEventListener('click', () => cut(-0.35, peachCenter()));
+
+  function cut(theta, c) {
+    if (isCut) return; isCut = true;
+    whole.style.animation = 'none';
+    const deg = theta * 180 / Math.PI, L = 600;
+    const nx = -Math.sin(theta), ny = Math.cos(theta);   // normal to the cut
+    const NS = 'http://www.w3.org/2000/svg';
+    const body = document.getElementById('peachBody');
+    const defs = svg.querySelector('defs');
+    [1, -1].forEach((side, k) => {
+      // half-plane clip through the peach centre, rotated to the swipe angle
+      const cp = document.createElementNS(NS, 'clipPath'); cp.id = 'half' + k;
+      const poly = document.createElementNS(NS, 'polygon');
+      const ux = Math.cos(theta), uy = Math.sin(theta);
+      const P = (s, n) => `${200 + ux * s + nx * n},${300 + uy * s + ny * n}`;
+      poly.setAttribute('points', [P(-L, 0), P(L, 0), P(L, side * L), P(-L, side * L)].join(' '));
+      cp.appendChild(poly); defs.appendChild(cp);
+      const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'half');
+      g.setAttribute('clip-path', `url(#half${k})`);
+      const use = document.createElementNS(NS, 'use'); use.setAttribute('href', '#peachArt'); g.appendChild(use);
+      // the cut face: juicy flesh and the stone
+      const flesh = document.createElementNS(NS, 'ellipse');
+      flesh.setAttribute('cx', 200); flesh.setAttribute('cy', 300); flesh.setAttribute('rx', 128); flesh.setAttribute('ry', 14);
+      flesh.setAttribute('fill', '#ffc46b'); flesh.setAttribute('transform', `rotate(${deg} 200 300)`); g.appendChild(flesh);
+      if (k === 0) { const pit = document.createElementNS(NS, 'ellipse'); pit.setAttribute('cx', 200); pit.setAttribute('cy', 300); pit.setAttribute('rx', 30); pit.setAttribute('ry', 9); pit.setAttribute('fill', '#7a3b22'); pit.setAttribute('transform', `rotate(${deg} 200 300)`); g.appendChild(pit); }
+      whole.insertBefore(g, document.getElementById('glowCut'));
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        g.style.transform = `translate(${side * nx * 46}px, ${side * ny * 46 + 26}px) rotate(${side * 9}deg)`;
+        g.style.transformOrigin = '200px 300px';
+      }));
+    });
+    body.style.display = 'none';
+    document.getElementById('glowCut').setAttribute('transform', `rotate(${deg} 200 300)`);
+    eden.classList.add('cut');
+    // the scent bursts out along the cut line, then keeps rising for a while
+    const ux = Math.cos(theta), uy = Math.sin(theta);
+    for (let i = -1; i <= 1; i += .05) {
+      const x = c.x + ux * c.r * i, y = c.y + uy * c.r * i;
+      emit(x, y, nx * 2.2, ny * 2.2, 6, 1.4); emit(x, y, -nx * 2.2, -ny * 2.2, 6, 1.4);
+    }
+    let n = 0; const rise = setInterval(() => {
+      const r = svg.getBoundingClientRect(); if (r.bottom < 0) { clearInterval(rise); return; }
+      const c2 = peachCenter(); emit(c2.x + (Math.random() - .5) * c2.r, c2.y, (Math.random() - .3) * .8, -1.2, 3, .6);
+      if (++n > 400) clearInterval(rise);
+    }, 60);
+  }
+  // if someone scrolls on without cutting, cut it for them so the story continues
+  addEventListener('scroll', () => { if (!isCut && scrollY > innerHeight * .35) cut(-0.35, peachCenter()); }, { passive: true });
+
+  /* ================= Journey: painted scenes + powder dissolve ================= */
+  const SCENES = [
+    // procedural "paintings" used until real images exist (scenes/v2-01.jpg …)
+    { pal: ['#f3c99a', '#d98a64', '#6d4b3a'], glow: [.7, .35, '#fff0c8'], kind: 'hills' },   // the journey: sky, hills, a house far away
+    { pal: ['#f6e3cf', '#e8bfa2', '#a46a52'], glow: [.72, .3, '#fff7e6'], kind: 'window' },  // La Maison
+    { pal: ['#c8862e', '#6b3a1e', '#2a1712'], glow: [.68, .55, '#ffcf7a'], kind: 'arch' },   // Dubai
+    { pal: ['#f1e8da', '#d8c3a0', '#6e7b5a'], glow: [.7, .3, '#ffffff'], kind: 'shoji' },    // Kyoto
+    { pal: ['#e8b39a', '#c9776f', '#2f6b6a'], glow: [.66, .45, '#ffd9c0'], kind: 'zellige' },// Marrakech
+    { pal: ['#fbe0c4', '#f2c4ae', '#d9826a'], glow: [.7, .4, '#fff2dc'], kind: 'peaches' },  // Peach salon
+    { pal: ['#e9d9c2', '#c7a57a', '#5a4740'], glow: [.65, .4, '#fff2d8'], kind: 'makers' }   // The makers
+  ];
+  const N = SCENES.length;
+  const journey = document.getElementById('journey');
+  journey.style.height = (N * 115 + 40) + 'vh';
+  const stage = document.getElementById('stage'), sctx = stage.getContext('2d');
+  const panels = [...document.querySelectorAll('.panel')];
+  const barFill = document.getElementById('barFill');
+  let W = 0, H = 0, canv = [], grid = [], CELL = 14, cols = 0, rows = 0;
+
+  function rand(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+
+  function paint(spec, i) {
+    const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+    const R = rand(i * 977 + 13);
+    const [a, b, d] = spec.pal;
+    let grd = g.createLinearGradient(0, 0, W * .3, H); grd.addColorStop(0, a); grd.addColorStop(.55, b); grd.addColorStop(1, d);
+    g.fillStyle = grd; g.fillRect(0, 0, W, H);
+    // brushstroke texture: many soft translucent daubs
+    for (let k = 0; k < 160; k++) {
+      g.save(); g.translate(R() * W, R() * H); g.rotate(R() * 3.14);
+      g.fillStyle = [a, b, d][(R() * 3) | 0]; g.globalAlpha = .05 + R() * .08;
+      g.beginPath(); g.ellipse(0, 0, 40 + R() * 160, 8 + R() * 30, 0, 0, 6.283); g.fill(); g.restore();
+    }
+    // light source
+    const [gx, gy, gc] = spec.glow;
+    grd = g.createRadialGradient(W * gx, H * gy, 0, W * gx, H * gy, Math.max(W, H) * .55);
+    grd.addColorStop(0, gc); grd.addColorStop(1, 'rgba(255,255,255,0)');
+    g.globalAlpha = .75; g.fillStyle = grd; g.fillRect(0, 0, W, H); g.globalAlpha = 1;
+    const cx = W * (phone() ? .5 : .7), u = Math.min(W, H);
+    g.strokeStyle = d; g.fillStyle = d;
+    if (spec.kind === 'hills') {
+      g.fillStyle = 'rgba(80,55,40,.55)'; g.beginPath(); g.moveTo(0, H * .78);
+      for (let x = 0; x <= W; x += 20) g.lineTo(x, H * .74 + Math.sin(x / 160) * 24 + Math.sin(x / 47) * 6); g.lineTo(W, H); g.lineTo(0, H); g.fill();
+      g.fillStyle = 'rgba(55,38,28,.8)'; const hx = cx, hy = H * .7;
+      g.fillRect(hx - u * .04, hy - u * .05, u * .08, u * .05); g.beginPath(); g.moveTo(hx - u * .05, hy - u * .05); g.lineTo(hx, hy - u * .09); g.lineTo(hx + u * .05, hy - u * .05); g.fill();
+      g.fillStyle = '#ffd98a'; g.fillRect(hx - u * .008, hy - u * .035, u * .016, u * .02);
+    }
+    if (spec.kind === 'window' || spec.kind === 'arch') {
+      const w = u * .36, h = u * .66, x = cx - w / 2, y = H * .16;
+      g.lineWidth = u * .018; g.globalAlpha = .55;
+      g.beginPath(); g.moveTo(x, y + h); g.lineTo(x, y + w / 2); g.arc(cx, y + w / 2, w / 2, Math.PI, 0); g.lineTo(x + w, y + h); g.stroke();
+      if (spec.kind === 'window') { g.beginPath(); g.moveTo(cx, y); g.lineTo(cx, y + h); g.moveTo(x, y + h * .55); g.lineTo(x + w, y + h * .55); g.stroke(); }
+      if (spec.kind === 'arch') { g.globalAlpha = .9; g.fillStyle = '#ffcf7a'; g.beginPath(); g.arc(cx, y + h * .62, u * .03, 0, 6.283); g.fill();
+        g.globalAlpha = .25; g.beginPath(); g.arc(cx, y + h * .62, u * .12, 0, 6.283); g.fill(); }
+      g.globalAlpha = 1;
+    }
+    if (spec.kind === 'shoji') { g.globalAlpha = .35; g.lineWidth = 3; const x0 = cx - u * .3;
+      for (let k = 0; k <= 6; k++) { g.beginPath(); g.moveTo(x0 + k * u * .1, H * .12); g.lineTo(x0 + k * u * .1, H * .88); g.stroke(); }
+      for (let k = 0; k <= 8; k++) { g.beginPath(); g.moveTo(x0, H * .12 + k * H * .095); g.lineTo(x0 + u * .6, H * .12 + k * H * .095); g.stroke(); } g.globalAlpha = 1; }
+    if (spec.kind === 'zellige') { g.globalAlpha = .3; g.lineWidth = 2; const s = u * .09;
+      for (let y = 0; y < H + s; y += s) for (let x = W * .45; x < W + s; x += s) { g.beginPath();
+        for (let k = 0; k < 8; k++) { const an = k * Math.PI / 4, rr = k % 2 ? s * .22 : s * .45; g.lineTo(x + Math.cos(an) * rr, y + Math.sin(an) * rr); } g.closePath(); g.stroke(); } g.globalAlpha = 1; }
+    if (spec.kind === 'peaches') { for (let k = 0; k < 5; k++) { const px = cx + (k - 2) * u * .09, py = H * .62 - (k % 2) * u * .05, r = u * .07;
+      const pg = g.createRadialGradient(px - r * .3, py - r * .3, r * .1, px, py, r); pg.addColorStop(0, '#ffe2a6'); pg.addColorStop(.6, '#ef9a63'); pg.addColorStop(1, '#a8452f');
+      g.fillStyle = pg; g.beginPath(); g.arc(px, py, r, 0, 6.283); g.fill(); }
+      g.fillStyle = 'rgba(90,60,45,.5)'; g.beginPath(); g.ellipse(cx, H * .68, u * .28, u * .05, 0, 0, 6.283); g.fill(); }
+    if (spec.kind === 'makers') { g.globalAlpha = .45; g.lineWidth = u * .012;
+      for (let k = 0; k < 4; k++) { g.beginPath(); g.moveTo(cx - u * .25 + k * u * .16, H * .1); g.lineTo(cx - u * .25 + k * u * .16, H * .9); g.stroke(); }
+      for (let k = 0; k < 5; k++) { g.beginPath(); g.moveTo(cx - u * .3, H * .18 + k * H * .17); g.lineTo(cx + u * .3, H * .18 + k * H * .17); g.stroke(); }
+      g.globalAlpha = .9; g.fillStyle = '#c96f55'; g.fillRect(cx - u * .06, H * .4, u * .12, u * .17); g.globalAlpha = 1; }
+    // vignette
+    grd = g.createRadialGradient(W / 2, H / 2, u * .3, W / 2, H / 2, Math.max(W, H) * .75);
+    grd.addColorStop(0, 'rgba(0,0,0,0)'); grd.addColorStop(1, 'rgba(25,15,10,.55)'); g.fillStyle = grd; g.fillRect(0, 0, W, H);
+    return c;
+  }
+  function coverDraw(img) { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+    const s = Math.max(W / img.width, H / img.height); g.drawImage(img, (W - img.width * s) / 2, (H - img.height * s) / 2, img.width * s, img.height * s); return c; }
+
+  function build() {
+    W = stage.clientWidth; H = stage.clientHeight; stage.width = W; stage.height = H;
+    CELL = phone() ? 10 : 14; cols = Math.ceil(W / CELL); rows = Math.ceil(H / CELL);
+    const R = rand(42); grid = [];
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) grid.push(.55 * R() + .45 * (1 - x / cols) * .6 + .45 * (y / rows) * .4); // powder sweeps from right to left, rising
+    canv = SCENES.map((s, i) => paint(s, i));
+    SCENES.forEach((s, i) => { const base = `scenes/v2-${String(i + 1).padStart(2, '0')}`; const tries = phone() ? [base + '-m.jpg', base + '.jpg'] : [base + '.jpg'];
+      (function next(k) { if (k >= tries.length) return; const im = new Image(); im.onload = () => { canv[i] = coverDraw(im); draw(); }; im.onerror = () => next(k + 1); im.src = tries[k]; })(0); });
+    draw();
+  }
+  function band(pos, a, b, f) { if (pos < a - f || pos > b + f) return 0; if (pos < a) return (pos - (a - f)) / f; if (pos > b) return 1 - (pos - b) / f; return 1; }
+
+  function draw() {
+    if (!W) return;
+    const r = journey.getBoundingClientRect();
+    const total = journey.offsetHeight - innerHeight;
+    const prog = clamp(-r.top / total, 0, 1);
+    const pos = prog * (N - 1) + .0001;
+    const i = Math.min(N - 1, Math.floor(pos)), local = pos - i;
+    const t = reduce ? (local > .75 ? 1 : 0) : ease(clamp((local - .55) / .45, 0, 1));
+    const A = canv[i], B = canv[Math.min(N - 1, i + 1)];
+    // slow camera push on the current painting
+    const z = 1 + local * .06;
+    sctx.setTransform(z, 0, 0, z, -W * (z - 1) / 2, -H * (z - 1) / 2);
+    sctx.drawImage(A, 0, 0);
+    sctx.setTransform(1, 0, 0, 1, 0, 0);
+    if (t > 0 && B !== A) {
+      const th = t * 1.3 - .15;
+      for (let k = 0; k < grid.length; k++) {
+        const v = grid[k]; if (v > th + .05) continue;
+        const x = (k % cols) * CELL, y = ((k / cols) | 0) * CELL;
+        if (v < th) sctx.drawImage(B, x, y, CELL, CELL, x, y, CELL, CELL);
+        else { sctx.fillStyle = 'rgba(255,228,180,.85)'; sctx.fillRect(x + CELL * .3, y + CELL * .3, CELL * .35, CELL * .35); } // glowing powder at the edge
+      }
+    }
+    panels.forEach((p, k) => {
+      const o = k === 0 ? (pos < .5 ? 1 : band(pos, 0, .5, .12)) : band(pos, k, k + .5, .12);
+      p.style.opacity = o.toFixed(3); p.style.setProperty('--dy', ((1 - o) * 24) + 'px'); p.classList.toggle('live', o > .6);
+    });
+    barFill.style.width = (prog * 100) + '%';
+    document.getElementById('chapter').textContent = ['Chapter III', 'Chapter IV', 'The Dubai room', 'The Kyoto room', 'The Marrakech room', 'The salon', 'Chapter V'][i];
+  }
+  let tick = false;
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { draw(); tick = false; }); } }, { passive: true });
+  addEventListener('resize', () => { clearTimeout(build.t); build.t = setTimeout(build, 200); });
+  build();
+
+  /* ================= 3D box: drag to turn ================= */
+  const box = document.getElementById('box'), sc = document.getElementById('scene3d');
+  let ry = -28, rx = -8, vry = .25, drag = null;
+  sc.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, ry, rx }; sc.setPointerCapture(e.pointerId); });
+  sc.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    const nry = drag.ry + dx * .5; vry = (nry - ry) * .6; ry = nry; rx = clamp(drag.rx - dy * .3, -35, 25); });
+  const up = () => { drag = null; }; sc.addEventListener('pointerup', up); sc.addEventListener('pointercancel', up);
+  (function spin() { if (!drag) { vry += (.18 - vry) * .02; ry += vry; } box.style.setProperty('--ry', ry + 'deg'); box.style.setProperty('--rx', rx + 'deg'); requestAnimationFrame(spin); })();
+
+  /* ================= Bag ================= */
+  const bag = document.getElementById('bag'); let count = 0;
+  document.querySelectorAll('.add').forEach(b => b.addEventListener('click', e => {
+    bag.textContent = ++count; bag.classList.add('bump'); setTimeout(() => bag.classList.remove('bump'), 300);
+    emit(e.clientX, e.clientY, 0, -1, 40, 1.2);
+    const t = b.textContent; b.textContent = 'Added ✓'; setTimeout(() => b.textContent = t, 1400);
+  }));
+})();
+</script>
+</body>
+</html>

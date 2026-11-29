@@ -22,7 +22,8 @@ maison-peach/
 │   └── logo/                  ← drop logo explorations / final SVG here
 └── website/
     ├── index.html             ← first homepage concept (open in a browser)
-    ├── maison-story.html      ← cinematic homepage mockup, Phase A (placeholders until paintings exist)
+    ├── maison-story.html      ← cinematic homepage mockup v1 (static scenes)
+    ├── peach-story.html       ← v2 "The Forbidden Peach": drag-to-cut peach, powder dissolves, 3D box ⭐
     └── scenes/                ← drop the generated paintings here (scene-00.jpg, scene-00-m.jpg …)
 ```
 
@@ -52,5 +53,6 @@ maison-peach/
 5. [x] Build website concept (`website/`)
 6. [ ] Quote-comparison spreadsheet
 7. [x] Cinematic homepage mockup skeleton (`website/maison-story.html`)
-8. [ ] Generate the scene paintings with `docs/08` prompts, drop into `website/scenes/`
-9. [ ] Ad landing page (Lexington-style, `docs/07` §10)
+8. [x] v2 interactive prototype (`website/peach-story.html`)
+9. [ ] Generate the v2 paintings with `docs/08` prompts, drop into `website/scenes/`
+10. [ ] Ad landing page (Lexington-style, `docs/07` §10)

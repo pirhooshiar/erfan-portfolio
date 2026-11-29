@@ -203,3 +203,37 @@ Inspired by the Squarespace "Lexington" demo (https://lexington-fluid-demo.squar
 
 ### Rule for either concept
 The ad landing page has one job: sell the Starter Set. Price, photos, reviews and Add to cart are all visible within the first scroll on a phone.
+
+## 11. Version 2: "The Forbidden Peach" (current direction)
+
+The founder wants the homepage closer to the Pear reference: a Renaissance story with a "wow" moment, not a regular-looking website. Version 2 follows Pear's structure beat for beat (painted Renaissance story, fruit at the centre, scroll-driven chapters, texture dissolves, a constellation, "asked before…" FAQ, a closing logo scene) but tells **our** story: the scent. Pear's fruit is a pear and their story is about growing a business; ours is a peach and our story is about a scent escaping and finding a home.
+
+**Originality line:** we copy the *format* (an illustrated scroll story built around a fruit), which is fair game. We never copy their frames, characters, compositions, text or code. Pear's audience overlaps with ours on design Instagram, so anything traced from their site would be noticed.
+
+### Storyboard v2
+| # | Chapter | Scene (painting) | Interaction | Text |
+|---|---|---|---|---|
+| I | **The garden** | A Renaissance garden at golden hour. A draped woman (Eve-like, never nude, so the page stays ad-safe) reaches for a golden peach on a branch | **Drag across the peach to cut it.** A glowing blade trail follows your finger or mouse | "Some temptations are *worth it.*" |
+| II | **The cut** | The peach splits; juicy flesh and the stone show | Golden scent particles burst from the cut and keep rising. They follow you down the page as you scroll | "And the scent *escaped.*" |
+| III | **The journey** | The scent drifts over painted hills and sea toward a distant house with one lit window | Scroll-pinned stage; the painting dissolves into golden powder into the next scene | "Over the hills, *across the sea.*" |
+| IV | **La Maison** | The scent slips through the open window of a sunlit Parisian house | Powder dissolve | "Until it found *a home.*" |
+| — | **The Dubai room** | Night majlis-style room, brass burner, oud | Powder dissolve + Add to bag | "Your apartment, *but make it Dubai.*" |
+| — | **The Kyoto room** | Tatami, hinoki, white tea | Powder dissolve + Add to bag | "Quiet, *like snowfall.*" |
+| — | **The Marrakech room** | Zellige courtyard, rose, figs | Powder dissolve + Add to bag | "Rose, fig *& golden dust.*" |
+| — | **The salon** | The two hosts with a bowl of peaches: the peach "comes home" | Powder dissolve + Add to bag | "And the peach *came home.*" |
+| V | **The makers** | Renaissance-style artisans on scaffolding painting a giant incense box (our version of Pear's builders) | Powder dissolve | "Smells expensive. *Isn't.*" |
+| VI | **Bring it home** | The Starter Set on a marble plinth | **Drag to turn the 3D box** | Price, contents, Add to bag |
+| — | **Le Club** | Night sky, twinkling stars | | "A new place, *every month.*" |
+| — | **Asked before lighting** | | Accordion FAQ | |
+| — | **Goodnight** | Giant closing line | | "Light one?" |
+
+### What's built (prototype: `../website/peach-story.html`)
+- Drag-to-cut peach with blade trail, split halves, flesh and stone, and a golden particle burst. If someone scrolls past without cutting, it cuts itself so the story continues. There's also a "cut it for me" button for accessibility.
+- Scent particles that stay on screen and drift as you scroll.
+- Scroll-pinned journey stage with a "powder" dissolve between seven scenes, a slow camera push and a chapter progress bar.
+- Drag-to-rotate 3D Starter Set box on a marble plinth.
+- Grain overlay over the whole site for the oil-painting texture.
+- Painted placeholders are drawn in code. Real paintings drop into `../website/scenes/` (`v2-00.jpg` for the garden, `v2-01.jpg`…`v2-07.jpg` for the journey, plus `-m.jpg` phone versions) and replace them automatically.
+
+### What makes or breaks the "wow"
+The code supplies the interactions; **the paintings and their animation supply most of the wow.** Pear's site looks the way it does because every scene is a high-quality painted image, many with AI video motion. The next step that matters most is generating the v2 paintings (prompts in `08-scene-image-prompts.md`, section "Version 2"). Phase B adds short AI video loops (leaves moving, smoke curling) and scroll-scrubbed video transitions.
