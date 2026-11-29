@@ -16,11 +16,14 @@ maison-peach/
 │   ├── 04-suppliers.md        ← incense + candle + holder suppliers with prices
 │   ├── 05-budget-launch.md    ← trial budget, 30-day plan, kill rules
 │   ├── 06-website-plan.md     ← site map, page-by-page content, tech stack
-│   └── 07-cinematic-site-concept.md ← scroll-story homepage: storyboard, colours, fonts, build plan
+│   ├── 07-cinematic-site-concept.md ← scroll-story homepage + ad landing page concepts
+│   └── 08-scene-image-prompts.md ← AI image prompts for every homepage scene
 ├── assets/
 │   └── logo/                  ← drop logo explorations / final SVG here
 └── website/
-    └── index.html             ← homepage concept (open in a browser)
+    ├── index.html             ← first homepage concept (open in a browser)
+    ├── maison-story.html      ← cinematic homepage mockup, Phase A (placeholders until paintings exist)
+    └── scenes/                ← drop the generated paintings here (scene-00.jpg, scene-00-m.jpg …)
 ```
 
 ## Decisions so far
@@ -48,4 +51,6 @@ maison-peach/
 4. [ ] Email incense suppliers (Kohgen first), order samples
 5. [x] Build website concept (`website/`)
 6. [ ] Quote-comparison spreadsheet
-7. [ ] Decide the cinematic homepage questions (`docs/07`), then build Phase A
+7. [x] Cinematic homepage mockup skeleton (`website/maison-story.html`)
+8. [ ] Generate the scene paintings with `docs/08` prompts, drop into `website/scenes/`
+9. [ ] Ad landing page (Lexington-style, `docs/07` §10)

@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Maison Peach · Welcome Home</title>
+<meta name="description" content="Luxury incense inspired by the world's scent rituals. Smells expensive. Isn't.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<!--
+  MOCKUP · Phase A of docs/07-cinematic-site-concept.md
+  Each scene looks for a painting in ./scenes/scene-XX.jpg (laptop) and scene-XX-m.jpg (phone).
+  Until an image exists, a coloured placeholder shows what belongs there.
+  Prompts for every painting: docs/08-scene-image-prompts.md
+-->
+<style>
+  :root {
+    --creme: #FAF4EE; --linen: #EFE4D6; --peach: #F2C4AE; --terracotta: #D9826A;
+    --espresso: #2B1E1A; --espresso-2: #5A4740; --gold: #B8915A;
+    --sky-top: #F6D3B3; --sky-bottom: #E9967A; --dusk: #4A2C3A;
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --sans: "Jost", system-ui, sans-serif;
+    --script: "Pinyon Script", cursive;
+    --gutter: clamp(16px, 5vw, 72px);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--espresso); color: var(--creme); font-family: var(--sans); font-weight: 300; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+
+  /* ---------- Sticky header: shop + cart always one tap away ---------- */
+  header {
+    position: fixed; inset: 0 0 auto; z-index: 50; height: 64px;
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 var(--gutter);
+    transition: background .4s ease, color .4s ease;
+  }
+  header.solid { background: rgba(250,244,238,.88); color: var(--espresso); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .h-link { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; }
+  .logo { font-family: var(--serif); font-size: 19px; letter-spacing: .32em; text-transform: uppercase; padding-left: .32em; white-space: nowrap; }
+  .h-right { justify-self: end; display: flex; gap: 18px; align-items: center; }
+  .bag-count { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--peach); color: var(--espresso); font-size: 11px; margin-left: 6px; transition: transform .3s; }
+  .bag-count.bump { transform: scale(1.4); }
+  @media (max-width: 640px) { header { grid-template-columns: auto 1fr; } .logo { font-size: 15px; letter-spacing: .22em; padding-left: 0; } .h-hide { display: none; } }
+
+  /* ---------- Progress dots ---------- */
+  .dots { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); z-index: 40; display: flex; flex-direction: column; gap: 10px; }
+  .dots a { width: 7px; height: 7px; border-radius: 50%; background: rgba(250,244,238,.4); transition: all .3s; }
+  .dots a.on { background: var(--peach); transform: scale(1.5); }
+  @media (max-width: 640px) { .dots { display: none; } }
+
+  /* ---------- Scenes ---------- */
+  .scene { position: relative; min-height: 100svh; overflow: hidden; display: flex; isolation: isolate; }
+  .scene .art {
+    position: absolute; inset: -6% 0; z-index: -2;
+    background: var(--ph) center / cover no-repeat;
+    transform: scale(calc(1.14 - var(--p, 0) * .14)); will-change: transform;
+  }
+  .scene .art.has-img { background-image: var(--img), var(--ph); }
+  /* veil keeps text readable on any painting */
+  .scene::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--veil, linear-gradient(90deg, rgba(43,30,26,.55), rgba(43,30,26,0) 60%)); }
+  /* soft "smoke" blend from the previous scene: one continuous camera feel */
+  .scene::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 22vh; z-index: -1; background: linear-gradient(var(--prev, var(--espresso)), transparent); opacity: .85; pointer-events: none; }
+  .scene:first-of-type::after { display: none; }
+
+  .ph-note {
+    position: absolute; right: var(--gutter); bottom: 22px; z-index: 0; max-width: 300px;
+    font-size: 11px; letter-spacing: .06em; line-height: 1.45; text-align: right;
+    color: rgba(250,244,238,.75); border-top: 1px dashed rgba(250,244,238,.45); padding-top: 8px;
+  }
+  .art.has-img ~ .ph-note { display: none; }
+
+  .copy { position: relative; align-self: center; padding: 110px var(--gutter) 90px; max-width: 640px; }
+  .copy.center { margin: 0 auto; text-align: center; }
+  .copy.right { margin-left: auto; }
+  .copy.bottom { align-self: flex-end; }
+  .reveal > * { opacity: 0; transform: translateY(24px); transition: opacity 1s ease, transform 1s ease; }
+  .in .reveal > * { opacity: 1; transform: none; }
+  .in .reveal > *:nth-child(2) { transition-delay: .15s; } .in .reveal > *:nth-child(3) { transition-delay: .3s; }
+  .in .reveal > *:nth-child(4) { transition-delay: .45s; } .in .reveal > *:nth-child(5) { transition-delay: .6s; }
+
+  .label { font-size: 11px; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; color: var(--peach); }
+  h1, h2 { font-family: var(--serif); font-weight: 300; line-height: 1.02; letter-spacing: -.01em; margin: 14px 0 18px; }
+  h1 { font-size: clamp(56px, 10vw, 132px); }
+  h2 { font-size: clamp(42px, 6.5vw, 84px); }
+  .script { font-family: var(--script); font-weight: 400; font-size: 1.12em; color: var(--peach); letter-spacing: 0; }
+  .lead { font-size: clamp(16px, 1.5vw, 19px); max-width: 30em; opacity: .9; }
+  .copy.center .lead { margin: 0 auto; }
+  .notes { font-family: var(--serif); font-style: italic; font-size: clamp(20px, 2.2vw, 26px); margin-bottom: 8px; }
+
+  .btn { display: inline-flex; align-items: center; gap: 12px; margin-top: 30px; padding: 16px 30px; border-radius: 999px; background: var(--creme); color: var(--espresso); font-size: 12px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; transition: background .3s, transform .3s; }
+  .btn:hover { background: var(--peach); transform: translateY(-2px); }
+  .btn.ghost { background: transparent; color: inherit; border: 1px solid currentColor; }
+  .btn.ghost:hover { background: rgba(250,244,238,.15); }
+
+  /* Scene-specific light themes (paper, sky) */
+  .light { color: var(--espresso); }
+  .light .label { color: var(--terracotta); }
+  .light .script { color: var(--terracotta); }
+  .light .btn { background: var(--espresso); color: var(--creme); }
+
+  /* Scent map lines draw with scroll */
+  .map-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+  .map-svg path { fill: none; stroke: #9C5A44; stroke-width: 1.6; stroke-dasharray: 6 7; opacity: .8; }
+  .map-svg .route { stroke-dasharray: 1000; stroke-dashoffset: calc(1000 - var(--p, 0) * 1400); stroke-width: 2; stroke-linecap: round; }
+  .map-svg circle { fill: var(--terracotta); }
+  .map-svg text { font-family: var(--serif); font-style: italic; font-size: 22px; fill: var(--espresso); }
+
+  /* Product card */
+  .product { background: rgba(250,244,238,.94); color: var(--espresso); border-radius: 22px; padding: 28px; max-width: 420px; box-shadow: 0 30px 80px rgba(43,30,26,.25); }
+  .product .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .product h3 { font-family: var(--serif); font-weight: 400; font-size: 34px; line-height: 1.1; }
+  .price { font-family: var(--serif); font-size: 30px; }
+  .product ul { list-style: none; margin: 16px 0 4px; font-size: 14px; color: var(--espresso-2); }
+  .product li { padding: 7px 0; border-bottom: 1px solid rgba(43,30,26,.1); }
+  .stars { color: var(--gold); font-size: 14px; letter-spacing: .1em; margin-top: 6px; }
+  .product .btn { width: 100%; justify-content: center; background: var(--espresso); color: var(--creme); }
+  .product .btn:hover { background: var(--terracotta); }
+
+  /* Reviews */
+  .frames { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-top: 28px; }
+  .frame { border: 6px solid var(--gold); outline: 1px solid rgba(43,30,26,.25); outline-offset: 4px; background: rgba(250,244,238,.95); color: var(--espresso); padding: 22px; }
+  .frame p { font-family: var(--serif); font-style: italic; font-size: 21px; line-height: 1.3; }
+  .frame span { display: block; margin-top: 12px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--espresso-2); }
+  .wide { max-width: 1100px; }
+
+  /* Constellation */
+  .stars-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+  .stars-svg line { stroke: var(--gold); stroke-width: 1; stroke-dasharray: 400; stroke-dashoffset: calc(400 - var(--p, 0) * 560); }
+  .stars-svg circle { fill: #FFE9C8; }
+
+  /* FAQ */
+  details { border-bottom: 1px solid rgba(43,30,26,.18); padding: 16px 0; text-align: left; }
+  summary { cursor: pointer; list-style: none; font-family: var(--serif); font-size: 23px; display: flex; justify-content: space-between; gap: 16px; }
+  summary::after { content: "+"; font-family: var(--sans); font-weight: 300; }
+  details[open] summary::after { content: "–"; }
+  details p { margin-top: 8px; font-size: 15px; color: var(--espresso-2); }
+  .faq { background: rgba(250,244,238,.86); border-radius: 22px; padding: 10px 26px 18px; margin-top: 24px; backdrop-filter: blur(6px); }
+
+  /* Newsletter + footer */
+  .signup { display: flex; gap: 10px; margin: 26px auto 0; max-width: 440px; flex-wrap: wrap; }
+  .signup input { flex: 1 1 220px; padding: 16px 22px; border-radius: 999px; border: 1px solid rgba(250,244,238,.5); background: rgba(250,244,238,.08); color: var(--creme); font: inherit; }
+  .signup input::placeholder { color: rgba(250,244,238,.6); }
+  .signup .btn { margin-top: 0; }
+  footer { position: relative; padding: 30px var(--gutter) 40px; text-align: center; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: rgba(250,244,238,.6); background: var(--dusk); }
+  footer nav { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; margin-bottom: 14px; }
+
+  /* Drifting smoke (CSS only, Phase A) */
+  .smoke { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  .smoke i { position: absolute; bottom: -30%; width: 46vmax; height: 46vmax; border-radius: 50%; background: radial-gradient(circle, rgba(250,244,238,.22), transparent 65%); filter: blur(30px); animation: drift 18s ease-in-out infinite; }
+  .smoke i:nth-child(2) { left: 30%; animation-delay: -6s; animation-duration: 22s; }
+  .smoke i:nth-child(3) { left: 60%; animation-delay: -12s; animation-duration: 26s; }
+  @keyframes drift { 0% { transform: translate(-10%, 10%) scale(.8); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(10%, -120%) scale(1.3); opacity: 0; } }
+
+  /* Mobile: text sits at the top/bottom of vertical paintings */
+  @media (max-width: 640px) {
+    .scene { --veil: linear-gradient(180deg, rgba(43,30,26,.15), rgba(43,30,26,.65)); }
+    .copy, .copy.right { align-self: flex-end; margin: 0; padding-bottom: 64px; }
+    .copy.center { align-self: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scene .art { transform: none !important; }
+    .smoke { display: none; }
+    .reveal > * { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <a class="h-link h-hide" href="#s8">Shop</a>
+  <a class="logo" href="#s0">Maison Peach</a>
+  <div class="h-right">
+    <a class="h-link h-hide" href="#s10">Le Club</a>
+    <a class="h-link" href="#s8">Bag<span class="bag-count" id="bag">0</span></a>
+  </div>
+</header>
+<nav class="dots" id="dots" aria-label="Scenes"></nav>
+
+<main>
+  <!-- 0 · THE DOOR -->
+  <section class="scene" id="s0" data-img="scene-00" style="--ph: linear-gradient(115deg, #3a2722 0%, #8a4f3f 38%, #F2C4AE 70%, #FAF4EE 100%);">
+    <div class="art"></div>
+    <div class="copy reveal">
+      <span class="label">La Maison Peach · Incense</span>
+      <h1>Smells expensive.<br><span class="script">Isn't.</span></h1>
+      <p class="lead">Luxury incense inspired by the world's great scent rituals. Light one, and your home goes somewhere else.</p>
+      <div><a class="btn" href="#s8">Shop the Starter Set · $34 <span>→</span></a></div>
+    </div>
+    <p class="ph-note">Painting 0 · The hostess pulls back a peach velvet curtain in a sunlit cream apartment</p>
+  </section>
+
+  <!-- 1 · THE MATCH -->
+  <section class="scene" id="s1" data-img="scene-01" style="--ph: radial-gradient(circle at 60% 55%, #F6D3B3 0%, #b8693f 8%, #3a2420 30%, #1c1210 70%); --prev: #FAF4EE; --veil: none;">
+    <div class="art"></div>
+    <div class="copy center reveal"><h2>Light.</h2></div>
+    <p class="ph-note">Painting 1 · Hands strike a match and light one stick in our ceramic holder</p>
+  </section>
+
+  <!-- 2 · THE SMOKE -->
+  <section class="scene" id="s2" data-img="scene-02" style="--ph: radial-gradient(ellipse at 50% 80%, #6b4a3c, #2B1E1A 70%); --prev: #1c1210; --veil: none;">
+    <div class="art"></div>
+    <div class="smoke"><i></i><i></i><i></i></div>
+    <div class="copy center reveal">
+      <h2>Let it glow.<br><span class="script">Breathe.</span></h2>
+      <p class="lead">Four places. One ritual. Where would you like to go tonight?</p>
+    </div>
+    <p class="ph-note">Painting 2 · Ribbons of smoke, warm gold light, deep espresso</p>
+  </section>
+
+  <!-- 3 · DUBAI -->
+  <section class="scene" id="s3" data-img="scene-03" style="--ph: radial-gradient(circle at 70% 60%, #C8862E 0%, #6b3a1e 35%, #3A2420 75%); --prev: #2B1E1A;">
+    <div class="art"></div>
+    <div class="copy reveal">
+      <span class="label">Journey 01 · Dubai</span>
+      <h2>Your apartment,<br><span class="script">but make it Dubai.</span></h2>
+      <p class="notes">Oud · amber · saffron</p>
+      <p class="lead">Inspired by the bakhoor rituals of the Gulf. Warm, resinous and slow, like a late night that doesn't want to end.</p>
+      <div><button class="btn add" data-name="Dubai">Add Dubai · $20</button></div>
+    </div>
+    <p class="ph-note">Painting 3 · Night, majlis-style room, brass bakhoor burner, oud chips and saffron</p>
+  </section>
+
+  <!-- 4 · KYOTO -->
+  <section class="scene light" id="s4" data-img="scene-04" style="--ph: linear-gradient(160deg, #F4ECE0 0%, #D8C3A0 55%, #8e9475 100%); --prev: #3A2420; --veil: linear-gradient(270deg, rgba(250,244,238,.75), rgba(250,244,238,0) 65%);">
+    <div class="art"></div>
+    <div class="copy right reveal">
+      <span class="label">Journey 02 · Kyoto</span>
+      <h2>Quiet, <span class="script">like snowfall.</span></h2>
+      <p class="notes">Hinoki · white tea</p>
+      <p class="lead">Inspired by the Japanese incense tradition. Clean wood, soft tea and a calm morning that lasts all day.</p>
+      <div><button class="btn add" data-name="Kyoto">Add Kyoto · $20</button></div>
+    </div>
+    <p class="ph-note" style="color:var(--espresso-2);border-color:var(--espresso-2)">Painting 4 · Morning, paper screens, tatami, hinoki bowl, white tea</p>
+  </section>
+
+  <!-- 5 · MARRAKECH -->
+  <section class="scene" id="s5" data-img="scene-05" style="--ph: linear-gradient(135deg, #2F6B6A 0%, #8d5a4e 40%, #C9776F 70%, #e8b39a 100%); --prev: #D8C3A0;">
+    <div class="art"></div>
+    <div class="copy reveal">
+      <span class="label">Journey 03 · Marrakech</span>
+      <h2>Rose, fig <span class="script">&amp; golden dust.</span></h2>
+      <p class="notes">Rose · fig · spice</p>
+      <p class="lead">Inspired by the courtyards and souks of Morocco. Petals, ripe fruit and a little warmth on the skin.</p>
+      <div><button class="btn add" data-name="Marrakech">Add Marrakech · $20</button></div>
+    </div>
+    <p class="ph-note">Painting 5 · Zellige courtyard, rose petals and figs, both hosts share mint tea</p>
+  </section>
+
+  <!-- 6 · PEACH -->
+  <section class="scene" id="s6" data-img="scene-06" style="--ph: linear-gradient(180deg, #F6D3B3 0%, #F2C4AE 45%, #D9826A 100%); --prev: #C9776F; --veil: linear-gradient(90deg, rgba(90,50,40,.5), rgba(90,50,40,0) 65%);">
+    <div class="art"></div>
+    <div class="copy reveal">
+      <span class="label">The House Scent · Peach</span>
+      <h2>Ripe, soft,<br><span class="script">impossible to ignore.</span></h2>
+      <p class="notes">White peach · musk · cream</p>
+      <p class="lead">The scent of La Maison itself. Golden hour, a bowl of peaches, nowhere to be.</p>
+      <div><button class="btn add" data-name="Peach">Add Peach · $20</button></div>
+    </div>
+    <p class="ph-note">Painting 6 · Both hosts laugh on a linen sofa, bowl of white peaches, golden hour</p>
+  </section>
+
+  <!-- 7 · THE SCENT MAP -->
+  <section class="scene light" id="s7" data-img="scene-07" style="--ph: radial-gradient(ellipse at center, #F7EEDF 40%, #E2CDAE 100%); --prev: #D9826A; --veil: none;">
+    <div class="art"></div>
+    <svg class="map-svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+      <path class="route" d="M200 210 C 300 150, 400 230, 470 270 S 640 300, 720 280 S 900 160, 1010 200" />
+      <circle cx="200" cy="210" r="6"/><text x="150" y="190">Paris</text>
+      <circle cx="470" cy="270" r="6"/><text x="410" y="310">Marrakech</text>
+      <circle cx="720" cy="280" r="6"/><text x="700" y="325">Dubai</text>
+      <circle cx="1010" cy="200" r="6"/><text x="980" y="180">Kyoto</text>
+    </svg>
+    <div class="copy center bottom reveal">
+      <span class="label">Our story</span>
+      <h2>Scents from <span class="script">around the world.</span></h2>
+      <p class="lead">Every scent is a place. We study the great fragrance rituals of the world and bring them home, at a price that lets you light one every night. Always inspired by, never pretending.</p>
+      <div><a class="btn ghost" href="#">Read our story</a></div>
+    </div>
+    <p class="ph-note" style="color:var(--espresso-2);border-color:var(--espresso-2)">Painting 7 · Antique engraving: world map with routes between the four places</p>
+  </section>
+
+  <!-- 8 · THE STARTER SET -->
+  <section class="scene" id="s8" data-img="scene-08" style="--ph: radial-gradient(circle at 35% 55%, #FAF4EE 0%, #E7D6C6 30%, #F2C4AE 60%, #b86f58 100%); --prev: #E2CDAE; --veil: none;">
+    <div class="art"></div>
+    <div class="copy right reveal">
+      <div class="product">
+        <span class="label" style="color:var(--terracotta)">The Starter Set</span>
+        <div class="row" style="margin-top:8px"><h3>Two places,<br>one ritual.</h3><span class="price">$34</span></div>
+        <div class="stars">★★★★★ <span style="color:var(--espresso-2);letter-spacing:0">placeholder reviews</span></div>
+        <ul>
+          <li>2 scents of your choice · about 15 sticks each</li>
+          <li>Matte ceramic holder</li>
+          <li>About 30 minutes per stick · low smoke</li>
+          <li>Free shipping over $50 · Canada &amp; US</li>
+        </ul>
+        <button class="btn add" data-name="Starter Set">Add to bag · $34</button>
+      </div>
+    </div>
+    <p class="ph-note" style="color:var(--espresso-2);border-color:var(--espresso-2)">Painting 8 · The box and holder on a marble plinth, like a sculpture</p>
+  </section>
+
+  <!-- 9 · THE GUESTS -->
+  <section class="scene light" id="s9" data-img="scene-09" style="--ph: linear-gradient(180deg, #EFE4D6, #E3D2BF); --prev: #b86f58; --veil: none;">
+    <div class="art"></div>
+    <div class="copy center wide reveal">
+      <span class="label">The guests</span>
+      <h2>Said by <span class="script">our friends.</span></h2>
+      <div class="frames">
+        <div class="frame"><p>"My apartment smells like a five-star hotel lobby."</p><span>Placeholder · Toronto</span></div>
+        <div class="frame"><p>"Dubai is my whole personality now."</p><span>Placeholder · Montréal</span></div>
+        <div class="frame"><p>"Prettiest box on my shelf, honestly."</p><span>Placeholder · Vancouver</span></div>
+      </div>
+    </div>
+    <p class="ph-note" style="color:var(--espresso-2);border-color:var(--espresso-2)">Painting 9 · Salon wall of small gilded portrait frames</p>
+  </section>
+
+  <!-- 10 · LE CLUB -->
+  <section class="scene" id="s10" data-img="scene-10" style="--ph: radial-gradient(ellipse at 50% 30%, #6a4256 0%, #4A2C3A 45%, #24141c 100%); --prev: #E3D2BF; --veil: none;">
+    <div class="art"></div>
+    <svg class="stars-svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <line x1="300" y1="200" x2="420" y2="150"/><line x1="420" y1="150" x2="520" y2="230"/><line x1="520" y1="230" x2="640" y2="180"/>
+      <line x1="640" y1="180" x2="760" y2="260"/><line x1="760" y1="260" x2="880" y2="190"/><line x1="520" y1="230" x2="560" y2="330"/>
+      <circle cx="300" cy="200" r="3"/><circle cx="420" cy="150" r="2.5"/><circle cx="520" cy="230" r="3.5"/><circle cx="640" cy="180" r="2.5"/>
+      <circle cx="760" cy="260" r="3"/><circle cx="880" cy="190" r="2.5"/><circle cx="560" cy="330" r="2"/>
+      <circle cx="150" cy="420" r="1.5"/><circle cx="1050" cy="120" r="1.5"/><circle cx="980" cy="480" r="1.2"/><circle cx="220" cy="90" r="1.2"/>
+    </svg>
+    <div class="copy center bottom reveal">
+      <span class="label">Le Club · Coming soon</span>
+      <h2>A new place,<br><span class="script">every month.</span></h2>
+      <p class="lead">One new scent from somewhere in the world, delivered monthly. $16. Skip or cancel any time.</p>
+      <div><a class="btn" href="#s12">Join the waitlist</a></div>
+    </div>
+    <p class="ph-note">Painting 10 · Window onto a dusk sky, stars forming a peach-branch constellation</p>
+  </section>
+
+  <!-- 11 · ASKED BEFORE LIGHTING -->
+  <section class="scene light" id="s11" data-img="scene-11" style="--ph: linear-gradient(180deg, var(--sky-top), var(--sky-bottom)); --prev: #24141c; --veil: none;">
+    <div class="art"></div>
+    <div class="copy center reveal" style="max-width:720px">
+      <h2>Asked before <span class="script">lighting.</span></h2>
+      <div class="faq">
+        <details><summary>How smoky is it?</summary><p>We choose low-smoke incense first. Placeholder: confirm once samples are tested.</p></details>
+        <details><summary>How long does a stick burn?</summary><p>About 30 minutes. Placeholder: confirm with the supplier.</p></details>
+        <details><summary>Where do you ship?</summary><p>Canada and the US. Free shipping over $50, duties included.</p></details>
+        <details><summary>Is it safe around pets?</summary><p>Burn in a ventilated room, away from pets and children. Full safety notes come with every box.</p></details>
+        <details><summary>Where is it made?</summary><p>We'll always tell you exactly where. Our scents are inspired by places, never pretending to be from them.</p></details>
+      </div>
+    </div>
+    <p class="ph-note" style="color:var(--espresso-2);border-color:var(--espresso-2)">Painting 11 · Peach branches framing an apricot-to-rose sunset sky</p>
+  </section>
+
+  <!-- 12 · GOODNIGHT -->
+  <section class="scene" id="s12" data-img="scene-12" style="--ph: linear-gradient(180deg, #4A2C3A 0%, #8a4f55 55%, #E9967A 100%); --prev: var(--sky-bottom); --veil: linear-gradient(180deg, rgba(36,20,28,.6), rgba(36,20,28,.1));">
+    <div class="art"></div>
+    <div class="smoke"><i></i><i></i><i></i></div>
+    <div class="copy center reveal">
+      <span class="label">Goodnight from La Maison</span>
+      <h2>10% off your <span class="script">first ritual.</span></h2>
+      <p class="lead">New scents, first access to drops, and the occasional love letter from the house.</p>
+      <form class="signup" onsubmit="event.preventDefault(); this.innerHTML='<p class=lead>Merci. Check your inbox.</p>';">
+        <input type="email" required placeholder="Your email" aria-label="Email">
+        <button class="btn" type="submit">Join</button>
+      </form>
+    </div>
+    <p class="ph-note">Painting 12 · Both hosts at a tall window at dusk, smoke rising</p>
+  </section>
+</main>
+
+<footer>
+  <nav><a href="#">Shop</a><a href="#">Our Story</a><a href="#">The Ritual</a><a href="#">FAQ &amp; Shipping</a><a href="#">Instagram</a><a href="#">TikTok</a></nav>
+  <p>© La Maison Peach · Canada · Bientôt en français</p>
+</footer>
+
+<script>
+  const scenes = [...document.querySelectorAll('.scene')];
+  const isPhone = () => matchMedia('(max-width: 640px)').matches;
+
+  // Load each painting if it exists (phone version first on phones), else keep the placeholder.
+  scenes.forEach(s => {
+    const art = s.querySelector('.art'), base = 'scenes/' + s.dataset.img;
+    const tries = isPhone() ? [base + '-m.jpg', base + '.jpg'] : [base + '.jpg'];
+    (function next(i) {
+      if (i >= tries.length) return;
+      const im = new Image();
+      im.onload = () => { art.style.setProperty('--img', `url("${tries[i]}")`); art.classList.add('has-img'); };
+      im.onerror = () => next(i + 1);
+      im.src = tries[i];
+    })(0);
+  });
+
+  // Progress dots
+  const dots = document.getElementById('dots');
+  scenes.forEach(s => { const a = document.createElement('a'); a.href = '#' + s.id; a.setAttribute('aria-label', s.id); dots.appendChild(a); });
+
+  // Reveal text + active dot + header style
+  const hdr = document.getElementById('hdr');
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      const i = scenes.indexOf(e.target);
+      [...dots.children].forEach((d, j) => d.classList.toggle('on', i === j));
+      hdr.classList.toggle('solid', e.target.classList.contains('light') || e.target.id === 's8');
+    }
+  }), { threshold: .45 });
+  scenes.forEach(s => io.observe(s));
+
+  // Scroll progress per scene drives the slow zoom, map routes and constellation (--p from 0 to 1)
+  let ticking = false;
+  function update() {
+    const vh = innerHeight;
+    scenes.forEach(s => {
+      const r = s.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+      s.style.setProperty('--p', p.toFixed(3));
+      s.querySelectorAll('.art, svg').forEach(el => el.style.setProperty('--p', p.toFixed(3)));
+    });
+    ticking = false;
+  }
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update); update();
+
+  // Add to bag
+  const bag = document.getElementById('bag'); let count = 0;
+  document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => {
+    bag.textContent = ++count; bag.classList.add('bump'); setTimeout(() => bag.classList.remove('bump'), 300);
+    const t = b.textContent; b.textContent = 'Added ✓'; setTimeout(() => b.textContent = t, 1400);
+  }));
+</script>
+</body>
+</html>

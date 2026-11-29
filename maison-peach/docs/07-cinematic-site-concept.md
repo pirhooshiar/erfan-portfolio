@@ -161,3 +161,45 @@ All free on Google Fonts. Upgrade the headline font to Canela later if the brand
 - [ ] Build Phase A in `../website/` as a new homepage version
 - [ ] Starter Set product page (where the ads go)
 - [ ] Port to the Shopify theme
+
+## 10. Ad landing page: two concepts to revisit later
+
+The cinematic site above is the **homepage and brand story**. The page our ads send people to is separate and comes later. The founder has two ideas for it:
+
+### Concept A: clickable cosy house in 3D
+A modern, cosy home where the oud burner, the incense and (later) the candle are highlighted; visitors tap an object to see and buy that product.
+- **Upside:** memorable, playful, very "Maison."
+- **Watch out:** true 3D (built with tools like Spline or Three.js) is slow on phones and costly to model, and ad visitors decide in seconds.
+- **Lighter version (recommended if we do it):** one painted or rendered image of the room with glowing **tap points** on each product. It looks almost as good, loads fast and works on every phone. A light parallax tilt can add a sense of depth.
+
+### Concept B: a simpler layout (the "Lexington" template)
+Inspired by the Squarespace "Lexington" demo (https://lexington-fluid-demo.squarespace.com/), studied from a full-page screenshot. It's a one-page shop for a BBQ sauce brand:
+1. **One colour floods the whole page** (orange), with yellow type. Bold, confident, instantly recognisable.
+2. **Hero:** a huge headline ("BBQ IS LIFE") that overlaps an **oval-cropped** food photo.
+3. **Short tagline + paragraph** side by side ("BBQ Sauce. Just Tastier.").
+4. **Curved scrolling text band** ("All about the sauce · All about the sauce").
+5. **Product grid:** 3 bottles on white cards, price, size dropdown, Add to cart. You can shop right on the homepage.
+6. **Full-bleed lifestyle photo.**
+7. **"What's cookin'?":** three short how-to videos on a yellow band.
+8. **"About Stanley":** the founder's story next to an **arch-cropped** portrait.
+9. **Footer** with a giant closing line ("Got Sauce?").
+
+**Why it works for an ad landing page:** fast, simple, product visible on the first scroll, one strong colour, real personality. It's close to how a focused landing page should behave.
+
+**Our version:**
+| Lexington | La Maison Peach |
+|---|---|
+| Orange flood + yellow type | Soft Peach or Terracotta flood + crème/espresso type |
+| Heavy sans headline | Big Cormorant headline with a script accent word (keeps us premium, not playful-loud) |
+| Oval food photo | Oval or arch-cropped photo of smoke rising from the holder |
+| "BBQ Sauce. Just Tastier." | "Luxury incense. Just kinder on the wallet." / "Smells expensive. Isn't." |
+| "All about the sauce" curved band | "Smells expensive · Isn't · Dubai · Kyoto · Marrakech · Peach ·" |
+| 3 sauce bottles | Starter Set first, then the 4 scent boxes, each with Add to cart |
+| "What's cookin'?" videos | "The ritual": how to light, burn and enjoy, as short videos (these double as our TikTok and Instagram content) |
+| "About Stanley" | "About the house" (our story), arch-cropped photo, which matches our arch motif |
+| "Got Sauce?" | "Light one?" or "Burn slow. Live soft." |
+
+**Recommendation:** Concept B is the stronger choice for the **ad landing page** (fast, cheap, clear). Concept A, the clickable cosy room, could become a fun section of the cinematic homepage instead.
+
+### Rule for either concept
+The ad landing page has one job: sell the Starter Set. Price, photos, reviews and Add to cart are all visible within the first scroll on a phone.
