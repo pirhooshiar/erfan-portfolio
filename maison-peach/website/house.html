@@ -63,6 +63,9 @@
   @media (max-width: 760px) { .frame { --side: 9%; } }
   .frame video, .frame img.poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s; transform: scale(calc(1.08 - var(--p, 0) * .08)); }
   .frame video.ok, .frame img.poster.ok { opacity: 1; }
+  .frame video, .frame img.poster { object-position: var(--ox, 50%) var(--oy, 50%); }
+  .hs[hidden] { display: none; }
+  @media (max-width: 760px) { .hero-copy p { display: none; } .hero-copy h1 { font-size: 48px; } .hero-copy .row { margin-top: 12px; } }
   /* placeholder: warm room at night with flickering candlelight, until house.mp4 arrives */
   .room { position: absolute; inset: 0; background:
       radial-gradient(ellipse 30% 22% at 30% 70%, rgba(255,190,110,.55), transparent 70%),
@@ -88,7 +91,7 @@
 
   /* ---------- Shoppable hotspots on the living-room video ---------- */
   .hotspots { position: absolute; inset: 0; z-index: 3; opacity: calc(1 - var(--p, 0) * 4); pointer-events: none; }
-  .hs { position: absolute; left: var(--x); top: var(--y); width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; pointer-events: auto;
+  .hs { position: absolute; left: 50%; top: 50%; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; pointer-events: auto;
     background: rgba(255,250,245,.28); border: 1.5px solid rgba(255,250,245,.95); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: grid; place-items: center; }
   .hs::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #FFFAF5; transition: transform .3s; }
   .hs::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 1px solid rgba(255,250,245,.7); animation: ping 2.4s ease-out infinite; }
@@ -114,7 +117,6 @@
   .legend button:hover, .legend button.on { background: var(--paper); color: var(--ink); }
   .legend svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.4; }
   @media (max-width: 760px) {
-    .hs { left: var(--mx, var(--x)); top: var(--my, var(--y)); }
     .legend { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .legend::-webkit-scrollbar { display: none; }
     .legend button { flex: 0 0 auto; }
     .card { position: fixed; left: 12px !important; right: 12px; top: auto !important; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); width: auto; }
@@ -231,15 +233,15 @@
   <div class="entrance-stage" id="entStage">
     <div class="frame" id="frame">
       <div class="room"><i></i><i></i><i></i></div>
-      <img class="poster" data-src="media/house.jpg" alt="">
-      <video id="houseVid" muted loop playsinline autoplay preload="auto"><source src="media/house.mp4" type="video/mp4"></video>
+      <img class="poster" id="housePoster" alt="A warm living room with a lit fireplace, candles, an oud burner, incense and a bowl of peaches">
+      <video id="houseVid" muted loop playsinline autoplay preload="auto"></video>
       <div class="shade"></div>
       <div class="hotspots" id="hotspots">
         <!-- positions are % of the scene; adjust once the real video exists -->
-        <button class="hs" style="--x:30%;--y:62%;--mx:24%;--my:30%" data-item="candle" aria-label="Candles on the mantel"><span class="tag">Candles</span></button>
-        <button class="hs" style="--x:68%;--y:57%;--mx:72%;--my:24%" data-item="oud" aria-label="Oud burner"><span class="tag">Oud</span></button>
-        <button class="hs" style="--x:47%;--y:70%;--mx:50%;--my:42%" data-item="peach" aria-label="Bowl of peaches"><span class="tag">Peach</span></button>
-        <button class="hs" style="--x:84%;--y:46%;--mx:84%;--my:36%" data-item="incense" aria-label="Incense by the window"><span class="tag">Incense</span></button>
+        <button class="hs" data-ix="15" data-iy="32" data-item="candle" aria-label="Candles on the mantel"><span class="tag">Candles</span></button>
+        <button class="hs" data-ix="54" data-iy="33" data-item="oud" aria-label="Oud burner"><span class="tag">Oud</span></button>
+        <button class="hs" data-ix="21" data-iy="63" data-item="peach" aria-label="Bowl of peaches"><span class="tag">Peach</span></button>
+        <button class="hs" data-ix="74" data-iy="46" data-item="incense" aria-label="Incense by the window"><span class="tag">Incense</span></button>
       </div>
       <span class="ph-note" id="houseNote">Video slot · media/house.mp4 · a warm, cosy house at dusk: candles, oud smoke, incense</span>
     </div>
@@ -360,8 +362,27 @@
   const bagEl = document.getElementById('bag'); let bagN = 0;
   function addToBag(b) { bagEl.textContent = ++bagN; bagEl.classList.add('bump'); setTimeout(() => bagEl.classList.remove('bump'), 300); const t = b.textContent; b.textContent = 'Added'; setTimeout(() => b.textContent = t, 1300); }
   /* ----- media slots: show real files when they exist, keep the placeholder otherwise ----- */
-  const vid = $('houseVid');
-  vid.addEventListener('loadeddata', () => { vid.classList.add('ok'); $('frame').classList.add('has-media'); });
+  /* hero scene: phone gets the vertical files first, laptop the landscape ones (falls back to the other) */
+  const isPhone = matchMedia('(max-width: 760px)').matches;
+  const order = isPhone ? ['house-m', 'house'] : ['house', 'house-m'];
+  const vid = $('houseVid'), poster = $('housePoster'), frame = $('frame');
+  let scene = null;                                     // {w, h, oy} of whatever is showing, for placing the hotspots
+  function useScene(w, h, name) { const oy = (!isPhone && name === 'house-m') ? .42 : .5, ox = isPhone ? .3 : .5; frame.style.setProperty('--oy', oy * 100 + '%'); frame.style.setProperty('--ox', ox * 100 + '%'); scene = { w, h, oy, ox }; frame.classList.add('has-media'); placeHotspots(); }
+  (function tryPoster(i) { if (i >= order.length) return; poster.onload = () => { poster.classList.add('ok'); if (!vid.classList.contains('ok')) useScene(poster.naturalWidth, poster.naturalHeight, order[i]); }; poster.onerror = () => tryPoster(i + 1); poster.src = `media/${order[i]}.jpg`; })(0);
+  (function tryVideo(i) { if (i >= order.length) return; vid.onloadeddata = () => { vid.classList.add('ok'); vid.play().catch(() => {}); useScene(vid.videoWidth, vid.videoHeight, order[i]); }; vid.onerror = () => tryVideo(i + 1); vid.src = `media/${order[i]}.mp4`; })(0);
+  // map image-% positions to screen positions, accounting for object-fit: cover and the slight zoom
+  function placeHotspots() {
+    if (!scene) return;
+    const W = frame.clientWidth, H = frame.clientHeight, s = Math.max(W / scene.w, H / scene.h);
+    const ox = (W - scene.w * s) * scene.ox, oy = (H - scene.h * s) * scene.oy, z = 1.08;
+    document.querySelectorAll('.hs').forEach(b => {
+      const x = ox + (+b.dataset.ix / 100) * scene.w * s, y = oy + (+b.dataset.iy / 100) * scene.h * s;
+      const sx = W / 2 + (x - W / 2) * z, sy = H / 2 + (y - H / 2) * z;
+      b.style.left = sx + 'px'; b.style.top = sy + 'px';
+      b.hidden = sx < 26 || sx > W - 26 || sy < 80 || sy > H - 30;   // off-screen on this crop
+    });
+  }
+  addEventListener('resize', placeHotspots);
   document.querySelectorAll('img[data-src]').forEach(im => { im.onload = () => { im.classList.add('ok'); im.closest('.frame, .oval')?.classList.add('has-media'); }; im.src = im.dataset.src; });
   document.querySelectorAll('[data-media]').forEach(box => {   // try a video first, then a photo
     const base = box.dataset.media, v = document.createElement('video');
