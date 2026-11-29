@@ -1,0 +1,48 @@
+# La Maison Peach
+
+Affordable-luxury home fragrance for Canada and the US. Incense first, then candles, and possibly beauty products later.
+
+> **One line:** a $70 home-scent experience for about $20–35. Luxury home fragrance inspired by the world's great scent cultures.
+
+## Folder layout
+
+```
+maison-peach/
+├── README.md                  ← you are here (overview + decisions so far)
+├── docs/
+│   ├── 01-strategy.md         ← business model, market, shipping, Canada notes
+│   ├── 02-brand-identity.md   ← name, voice, colours, fonts, logo plan + ChatGPT prompts
+│   ├── 03-products.md         ← trial lineup, scents, pricing, what comes later
+│   ├── 04-suppliers.md        ← incense + candle + holder suppliers with prices
+│   ├── 05-budget-launch.md    ← trial budget, 30-day plan, kill rules
+│   └── 06-website-plan.md     ← site map, page-by-page content, tech stack
+├── assets/
+│   └── logo/                  ← drop logo explorations / final SVG here
+└── website/                   ← website concept (to build next)
+```
+
+## Decisions so far
+
+| Topic | Decision |
+|---|---|
+| Name | **La Maison Peach** (full / domain), **Maison Peach** (logo). Not "Le": *maison* is feminine. |
+| Domain to check | lamaisonpeach.com · maisonpeach.com · .ca versions |
+| Category | Home fragrance. No cosmetics for now (avoids Health Canada and FDA paperwork). |
+| Trial product | **Incense sticks** + ceramic holder. Candles in phase 2. |
+| Audience | Women aged 20–38 and gay men who care about aesthetics, live on TikTok and Instagram, and currently buy from Bath & Body Works and HomeSense. |
+| Positioning | Looks and feels more premium than Bath & Body Works and HomeSense, priced below Aesop, Diptyque and Le Labo. |
+| Story | "Scents from around the world": Dubai, Kyoto, Marrakech, plus a signature Peach scent. |
+| Origin claims | **Honest.** "Inspired by Dubai" is fine. Never claim "Made in X" unless it is true. |
+| Markets | Test in Canada first (cheaper ads), then the US. |
+| Fulfillment | Supplier ships direct, or a small batch shipped from home. **Never** stock goods in Canada and reship to the US. |
+| Budget | About $700–1,400 on product, **most of the budget on ads** (about $50/day). |
+| Platform | Shopify with a custom theme (not a from-scratch store). |
+
+## Next steps
+
+1. [ ] Check domain + Instagram/TikTok handle availability
+2. [ ] Trademark search: CIPO (Canada) and USPTO, candles and incense classes
+3. [ ] Run logo prompts in ChatGPT, pick a favourite, get it redrawn as a vector file
+4. [ ] Email incense suppliers (Kohgen first), order samples
+5. [ ] Build website concept (`website/`)
+6. [ ] Quote-comparison spreadsheet
