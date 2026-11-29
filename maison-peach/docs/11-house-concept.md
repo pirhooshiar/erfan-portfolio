@@ -3,6 +3,32 @@
 > Replaces the peach-story concepts. Page: `../website/house.html`
 > **Internal only:** the target audience is never mentioned anywhere on the website.
 
+## The entrance: a living, shoppable living room
+A full-screen **cinemagraph** of a modern, warm, expensive living room: everything is still except what's burning. The fireplace flickers, the candle flames move, oud smoke curls from a brass burner, an incense stick smokes by the window. A bowl of peaches sits on the coffee table.
+
+On top of the video sit **"shop the look" hotspots** (pulsing dots). Tap one and a product card opens:
+| Hotspot | Opens |
+|---|---|
+| Oud burner | Dubai (oud · amber · saffron), $20, Add to bag |
+| Candles on the mantel | Candles, coming soon, Join the waitlist |
+| Incense by the window | The Starter Set, $34, Add to bag |
+| Bowl of peaches | Peach (white peach · musk · cream), $20, Add to bag |
+
+Under the scene, a row of icon buttons (Oud · Candles · Incense · Peach) does the same thing, so it's easy on phones and accessible. Hotspot positions are percentages in `house.html`, adjusted once the real video exists (separate positions for the phone version).
+
+### The hero video brief (for AI video, a freelancer or a real shoot)
+- **Room:** modern living room, peach-warm and expensive: limewash or plaster walls in warm peach/sand, a lit fireplace (stone or travertine surround), low bouclé or linen sofa, travertine or marble coffee table, brass details, a large arched mirror or window, dusk light plus lamps.
+- **On set:** candles burning on the mantel, a brass oud burner with smoke, one incense stick in a ceramic holder by the window, a ceramic bowl of ripe peaches on the coffee table, our product box placed naturally.
+- **Camera:** locked-off (no movement) or a very slow push-in. 10–15 s **seamless loop**. Only the fire, flames and smoke move.
+- **Two versions:** landscape 16:9 (laptop) and vertical 9:16 (phone, objects in the upper half; the text sits at the bottom).
+- **Format:** MP4 H.264, 1920 px, under ~8 MB, no sound; plus `house.jpg` = first frame.
+- **Real-shoot option (best quality, later):** rent a styled apartment with a fireplace for an afternoon (Airbnb or a photo-studio rental), film on a tripod with your actual products. The same footage doubles as ads.
+
+AI prompt:
+```
+Cinemagraph, locked-off camera. A modern luxury living room at dusk in warm peach, sand and cream tones: limewash plaster walls, a lit travertine fireplace, candles burning on the mantel, a brass incense burner with oud smoke slowly curling up, a single incense stick smoking on a side table by an arched window, a bouclé sofa, a travertine coffee table with a ceramic bowl of ripe peaches. Only the fire, candle flames and smoke move. Soft lamplight, shallow depth of field, high-end interior and fragrance campaign, seamless loop, no people, no text.
+```
+
 ## The flow
 1. **Video entrance.** Full-screen video of a warm, cosy house at dusk: candles burning, oud smoke curling from a brass burner, incense by the window. Headline *"Smells expensive. Isn't."* As you scroll, the video frame quickly closes into an arched window and *"Welcome to La Maison"* appears (fast, under one screen of scrolling).
 2. **Around the house.** Scrolling down walks you sideways through three rooms, each with its own short video in an arch: **the living room** (oud), **the salon** (candles, coming soon), **the bedroom** (incense).

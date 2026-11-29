@@ -73,17 +73,52 @@
   .room i:nth-child(1) { left: 26%; top: 62%; } .room i:nth-child(2) { left: 64%; top: 57%; animation-delay: -1.1s; width: 11vmin; height: 11vmin; } .room i:nth-child(3) { left: 47%; top: 66%; animation-delay: -.6s; width: 8vmin; height: 8vmin; }
   @keyframes flicker { 0%,100% { opacity: .85; transform: scale(1); } 30% { opacity: 1; transform: scale(1.06); } 55% { opacity: .7; transform: scale(.96); } 75% { opacity: .95; transform: scale(1.03); } }
   .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,12,9,.35), rgba(20,12,9,0) 30%, rgba(20,12,9,.55)); opacity: calc(1 - var(--p, 0)); }
-  .hero-copy { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 11svh; color: var(--paper); opacity: calc(1 - var(--p, 0) * 2.4); transform: translateY(calc(var(--p, 0) * -60px)); }
-  .hero-copy h1 { font-size: clamp(58px, 11vw, 168px); }
+  .hero-copy { position: absolute; left: var(--gutter); right: var(--gutter); bottom: calc(3svh + 64px); pointer-events: none; color: var(--paper); opacity: calc(1 - var(--p, 0) * 2.4); transform: translateY(calc(var(--p, 0) * -60px)); }
+  .hero-copy h1 { font-size: clamp(50px, 8.5vw, 132px); }
   .hero-copy h1 em { color: #F2C4AE; }
   .hero-copy .row { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-top: 18px; }
   .hero-copy p { max-width: 30em; font-size: 16px; line-height: 1.7; color: rgba(255,250,245,.85); }
-  .hero-copy .pill { border-color: var(--paper); color: var(--paper); }
+  .hero-copy .pill { border-color: var(--paper); color: var(--paper); pointer-events: auto; }
   .hero-copy .pill:hover { background: var(--paper); color: var(--ink); }
   .welcome { position: absolute; inset: auto 0 0; padding: 0 var(--gutter) 3.5svh; display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; opacity: clamp(0, calc((var(--p, 0) - .55) * 3), 1); transform: translateY(calc((1 - var(--p, 0)) * 40px)); pointer-events: none; }
   .welcome h2 { font-size: clamp(30px, 4vw, 56px); }
   .welcome .eyebrow { display: block; margin-bottom: 10px; }
   @media (max-width: 760px) { .welcome { flex-direction: column; align-items: flex-start; } .welcome .lead { display: none; } }
+
+
+  /* ---------- Shoppable hotspots on the living-room video ---------- */
+  .hotspots { position: absolute; inset: 0; z-index: 3; opacity: calc(1 - var(--p, 0) * 4); pointer-events: none; }
+  .hs { position: absolute; left: var(--x); top: var(--y); width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; pointer-events: auto;
+    background: rgba(255,250,245,.28); border: 1.5px solid rgba(255,250,245,.95); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: grid; place-items: center; }
+  .hs::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #FFFAF5; transition: transform .3s; }
+  .hs::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 1px solid rgba(255,250,245,.7); animation: ping 2.4s ease-out infinite; }
+  .hs:hover::before, .hs.on::before { transform: scale(1.5); background: var(--terracotta); }
+  .hs .tag { position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%); white-space: nowrap; padding: 6px 12px; border-radius: 999px; background: rgba(255,250,245,.95); color: var(--ink); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: 0; transition: opacity .25s; pointer-events: none; }
+  .hs:hover .tag, .hs.on .tag { opacity: 1; }
+  @keyframes ping { 0% { transform: scale(.7); opacity: .9; } 100% { transform: scale(1.6); opacity: 0; } }
+  .hs:focus-visible { outline: 2px solid #F2C4AE; outline-offset: 4px; }
+  .card { position: fixed; z-index: 70; width: 290px; padding: 20px; border-radius: 20px; background: rgba(255,250,245,.97); color: var(--ink); box-shadow: 0 20px 60px rgba(20,12,9,.35);
+    opacity: 0; transform: translateY(10px) scale(.98); transition: opacity .3s, transform .3s; pointer-events: none; }
+  .card.open { opacity: 1; transform: none; pointer-events: auto; }
+  .card .k { font-size: 10px; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
+  .card h3 { font-size: 34px; margin: 6px 0 2px; }
+  .card .n { font-family: var(--display); font-style: italic; font-size: 18px; color: var(--terracotta); }
+  .card p { font-size: 13px; line-height: 1.6; color: var(--ink-2); margin: 10px 0 14px; }
+  .card .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .card .row b { font-family: var(--display); font-size: 26px; font-weight: 400; }
+  .card .pill { padding: 11px 20px; font-size: 11px; }
+  .card .x { position: absolute; right: 12px; top: 10px; font-size: 20px; color: var(--ink-2); padding: 4px 8px; }
+  /* the legend under the scene: every hotspot is also a plain button (easy on phones, accessible) */
+  .legend { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 3svh; z-index: 4; display: flex; gap: 8px; flex-wrap: wrap; opacity: calc(1 - var(--p, 0) * 4); }
+  .legend button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: rgba(255,250,245,.14); border: 1px solid rgba(255,250,245,.45); color: var(--paper); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background .3s, color .3s; }
+  .legend button:hover, .legend button.on { background: var(--paper); color: var(--ink); }
+  .legend svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.4; }
+  @media (max-width: 760px) {
+    .hs { left: var(--mx, var(--x)); top: var(--my, var(--y)); }
+    .legend { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .legend::-webkit-scrollbar { display: none; }
+    .legend button { flex: 0 0 auto; }
+    .card { position: fixed; left: 12px !important; right: 12px; top: auto !important; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); width: auto; }
+  }
 
   /* ---------- 2 · Around the house: pinned horizontal rooms ---------- */
   #rooms { position: relative; height: 300vh; }
@@ -93,7 +128,7 @@
   .track { display: flex; gap: 4vw; padding: 0 var(--gutter); width: max-content; will-change: transform; }
   .room-card { width: min(78vw, 980px); display: grid; grid-template-columns: 1.1fr 1fr; gap: 4vw; align-items: center; }
   .arch { position: relative; aspect-ratio: 4 / 5; max-height: 62svh; border-radius: 999px 999px 18px 18px; overflow: hidden; background: var(--bg, #3a2418); }
-  .arch video, .arch img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s; }
+  .arch video, .arch img { pointer-events: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s; }
   .arch .ok { opacity: 1; }
   .arch::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 45% 35% at 50% 62%, var(--glow, rgba(255,190,110,.55)), transparent 70%); pointer-events: none; }
   .has-media.arch::after { display: none; }
@@ -199,6 +234,13 @@
       <img class="poster" data-src="media/house.jpg" alt="">
       <video id="houseVid" muted loop playsinline autoplay preload="auto"><source src="media/house.mp4" type="video/mp4"></video>
       <div class="shade"></div>
+      <div class="hotspots" id="hotspots">
+        <!-- positions are % of the scene; adjust once the real video exists -->
+        <button class="hs" style="--x:30%;--y:62%;--mx:24%;--my:30%" data-item="candle" aria-label="Candles on the mantel"><span class="tag">Candles</span></button>
+        <button class="hs" style="--x:68%;--y:57%;--mx:72%;--my:24%" data-item="oud" aria-label="Oud burner"><span class="tag">Oud</span></button>
+        <button class="hs" style="--x:47%;--y:70%;--mx:50%;--my:42%" data-item="peach" aria-label="Bowl of peaches"><span class="tag">Peach</span></button>
+        <button class="hs" style="--x:84%;--y:46%;--mx:84%;--my:36%" data-item="incense" aria-label="Incense by the window"><span class="tag">Incense</span></button>
+      </div>
       <span class="ph-note" id="houseNote">Video slot · media/house.mp4 · a warm, cosy house at dusk: candles, oud smoke, incense</span>
     </div>
     <div class="hero-copy">
@@ -208,6 +250,12 @@
         <p>Incense, oud and candles inspired by the world's great scent rituals. Made to feel like a seventy-dollar ritual, priced around twenty.</p>
         <a class="pill" href="#set">Shop the Starter Set · $34</a>
       </div>
+    </div>
+    <div class="legend" id="legend">
+      <button data-item="oud"><svg viewBox="0 0 16 16"><path d="M4 9h8l-1 4H5z"/><path d="M8 8c-1.5-1.5 1-2.5 0-4.5M10 7c-.8-.8.5-1.4 0-2.4"/></svg>Oud</button>
+      <button data-item="candle"><svg viewBox="0 0 16 16"><rect x="5.5" y="7" width="5" height="7" rx="1"/><path d="M8 7V5.5M8 2.5c1 1.2 1 2-.0 3-1-1-1-1.8 0-3z"/></svg>Candles</button>
+      <button data-item="incense"><svg viewBox="0 0 16 16"><path d="M3 14h10M8 14V5M8 4c-1-1 .8-1.8 0-3"/></svg>Incense</button>
+      <button data-item="peach"><svg viewBox="0 0 16 16"><path d="M8 4c3.5 0 5 2.4 5 5s-2.2 5-5 5-5-2.4-5-5 1.5-5 5-5z"/><path d="M8 4c0 3 0 6 .5 10M8 4c.5-1.5 2-2.2 3.5-2"/></svg>Peach</button>
     </div>
     <div class="welcome">
       <div><span class="eyebrow">Come in</span><h2>Welcome to <em>La Maison.</em></h2></div>
@@ -301,6 +349,7 @@
   <div><span class="eyebrow">Le Club · Coming soon</span><h2>A new place, <em>every month.</em></h2><p class="lead" style="margin-top:16px">One new scent from somewhere in the world, delivered monthly for $16. Join the list for first access and 10% off your first order.</p></div>
   <form class="signup" id="signup"><input id="email" type="email" required placeholder="Your email address" aria-label="Email address"><button class="pill" type="submit">Join</button></form>
 </section>
+<div class="card" id="card" role="dialog" aria-live="polite"><button class="x" id="cardX" aria-label="Close">×</button><div id="cardBody"></div></div>
 <footer><span>© La Maison Peach · Canada</span><nav><a href="#">Shipping &amp; returns</a><a href="#">The Ritual</a><a href="#">Contact</a><a href="#">Instagram</a><a href="#">TikTok</a></nav><span>Questions? hello@ your domain · we reply within a day</span></footer>
 
 <script>
@@ -308,6 +357,8 @@
   const $ = id => document.getElementById(id);
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
+  const bagEl = document.getElementById('bag'); let bagN = 0;
+  function addToBag(b) { bagEl.textContent = ++bagN; bagEl.classList.add('bump'); setTimeout(() => bagEl.classList.remove('bump'), 300); const t = b.textContent; b.textContent = 'Added'; setTimeout(() => b.textContent = t, 1300); }
   /* ----- media slots: show real files when they exist, keep the placeholder otherwise ----- */
   const vid = $('houseVid');
   vid.addEventListener('loadeddata', () => { vid.classList.add('ok'); $('frame').classList.add('has-media'); });
@@ -341,13 +392,42 @@
   addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { update(); tick = false; }); } }, { passive: true });
   addEventListener('resize', update); update();
 
+
+  /* ----- shoppable scene: hotspots + legend open a product card ----- */
+  const ITEMS = {
+    oud:     { k: 'The living room', h: 'Dubai', n: 'Oud · amber · saffron', p: 'Resin smoke curling from a brass burner. Our oud incense, inspired by the bakhoor rituals of the Gulf.', price: '$20', cta: 'Add to bag' },
+    candle:  { k: 'On the mantel', h: 'Candles', n: 'Coming soon', p: 'Coconut-soy candles with crackling wooden wicks, in the same four scents as our incense.', price: '', cta: 'Join the waitlist', href: '#club' },
+    incense: { k: 'By the window', h: 'The Starter Set', n: 'Any two scents + holder', p: 'About 30 low-smoke sticks and a matte ceramic holder. The easiest way to start.', price: '$34', cta: 'Add to bag' },
+    peach:   { k: 'On the table', h: 'Peach', n: 'White peach · musk · cream', p: 'The house signature. Soft, ripe and golden, like the bowl on the table.', price: '$20', cta: 'Add to bag' }
+  };
+  const card = $('card'), cardBody = $('cardBody');
+  function openItem(key, anchor) {
+    const it = ITEMS[key]; if (!it) return;
+    cardBody.innerHTML = `<span class="k">${it.k}</span><h3>${it.h}</h3><span class="n">${it.n}</span><p>${it.p}</p><div class="row"><b>${it.price}</b>` +
+      (it.href ? `<a class="pill solid" href="${it.href}">${it.cta}</a>` : `<button class="pill solid add">${it.cta}</button>`) + '</div>';
+    cardBody.querySelector('.add')?.addEventListener('click', e => addToBag(e.currentTarget));
+    document.querySelectorAll('[data-item]').forEach(b => b.classList.toggle('on', b.dataset.item === key));
+    const r = (anchor || document.querySelector(`.hs[data-item="${key}"]`)).getBoundingClientRect();
+    let x = r.left + r.width / 2 + 26, y = r.top - 40;
+    if (x + 300 > innerWidth) x = r.left - 316;
+    card.style.left = Math.max(12, x) + 'px'; card.style.top = Math.max(80, Math.min(y, innerHeight - 330)) + 'px';
+    card.classList.add('open');
+  }
+  function closeCard() { card.classList.remove('open'); document.querySelectorAll('[data-item].on').forEach(b => b.classList.remove('on')); }
+  document.querySelectorAll('.hs').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); openItem(b.dataset.item, b); }));
+  document.querySelectorAll('.legend button').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); openItem(b.dataset.item); }));
+  $('cardX').addEventListener('click', closeCard);
+  card.addEventListener('click', e => e.stopPropagation());
+  document.addEventListener('click', closeCard);
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeCard(); });
+  addEventListener('scroll', () => { if (scrollY > innerHeight * .25) closeCard(); }, { passive: true });
+
   /* ----- reveals ----- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
   document.querySelectorAll('.rv').forEach(el => io.observe(el));
 
   /* ----- bag + signup ----- */
-  const bag = $('bag'); let n = 0;
-  document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => { bag.textContent = ++n; bag.classList.add('bump'); setTimeout(() => bag.classList.remove('bump'), 300); const t = b.textContent; b.textContent = 'Added'; setTimeout(() => b.textContent = t, 1300); }));
+  document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => addToBag(b)));
   $('signup').addEventListener('submit', e => { e.preventDefault(); e.target.innerHTML = '<p class="lead" style="color:#FFFAF5">Merci. You’re on the list.</p>'; });
 })();
 </script>
