@@ -15,7 +15,8 @@ maison-peach/
 │   ├── 03-products.md         ← trial lineup, scents, pricing, what comes later
 │   ├── 04-suppliers.md        ← incense + candle + holder suppliers with prices
 │   ├── 05-budget-launch.md    ← trial budget, 30-day plan, kill rules
-│   └── 06-website-plan.md     ← site map, page-by-page content, tech stack
+│   ├── 06-website-plan.md     ← site map, page-by-page content, tech stack
+│   └── 07-cinematic-site-concept.md ← scroll-story homepage: storyboard, colours, fonts, build plan
 ├── assets/
 │   └── logo/                  ← drop logo explorations / final SVG here
 └── website/
@@ -47,3 +48,4 @@ maison-peach/
 4. [ ] Email incense suppliers (Kohgen first), order samples
 5. [x] Build website concept (`website/`)
 6. [ ] Quote-comparison spreadsheet
+7. [ ] Decide the cinematic homepage questions (`docs/07`), then build Phase A
