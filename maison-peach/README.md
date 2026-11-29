@@ -17,13 +17,17 @@ maison-peach/
 │   ├── 05-budget-launch.md    ← trial budget, 30-day plan, kill rules
 │   ├── 06-website-plan.md     ← site map, page-by-page content, tech stack
 │   ├── 07-cinematic-site-concept.md ← scroll-story homepage + ad landing page concepts
-│   └── 08-scene-image-prompts.md ← AI image prompts for every homepage scene
+│   ├── 08-scene-image-prompts.md ← AI image prompts for every homepage scene
+│   └── 09-film-shot-list.md   ← ⭐ the homepage film: 13 shots, keyframes, motion prompts (no characters)
 ├── assets/
 │   └── logo/                  ← drop logo explorations / final SVG here
 └── website/
     ├── index.html             ← first homepage concept (open in a browser)
     ├── maison-story.html      ← cinematic homepage mockup v1 (static scenes)
-    ├── peach-story.html       ← v2 "The Forbidden Peach": drag-to-cut peach, powder dissolves, 3D box ⭐
+    ├── peach-story.html       ← v2 "The Forbidden Peach": drag-to-cut peach, powder dissolves, 3D box
+    ├── film.html              ← ⭐ v3 the film: scroll-scrubbed video clips (shows storyboard cards until clips exist)
+    ├── clips/ · clips-m/      ← drop the AI video clips here (s01.mp4 …)
+    ├── tools/clips-to-frames.sh ← turns clips into scroll frames + film/manifest.js
     └── scenes/                ← drop the generated paintings here (scene-00.jpg, scene-00-m.jpg …)
 ```
 
@@ -54,5 +58,6 @@ maison-peach/
 6. [ ] Quote-comparison spreadsheet
 7. [x] Cinematic homepage mockup skeleton (`website/maison-story.html`)
 8. [x] v2 interactive prototype (`website/peach-story.html`)
-9. [ ] Generate the v2 paintings with `docs/08` prompts, drop into `website/scenes/`
-10. [ ] Ad landing page (Lexington-style, `docs/07` §10)
+9. [x] Film player (`website/film.html`) + shot list (`docs/09`)
+10. [ ] Make keyframes + clips s01–s06 (the hook), convert, review
+11. [ ] Ad landing page (Lexington-style, `docs/07` §10)
