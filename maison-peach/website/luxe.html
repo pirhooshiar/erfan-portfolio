@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Maison Peach · Luxury Incense</title>
+<meta name="description" content="Luxury incense inspired by the world's scent rituals. Smells expensive. Isn't.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<!--
+  CONCEPT 1 · "Luxury commercial" look (docs/10-luxe-concept.md)
+  Scroll-driven opening: six photoreal keyframes crossfade with a slow camera push as you scroll.
+  Drop images into ./luxe/: k01.jpg … k06.jpg (landscape) and k01-m.jpg … (vertical, for phones).
+  Clips can replace stills later via film.html. Until images exist, a dark golden-light placeholder shows.
+-->
+<style>
+  :root {
+    --ink: #120c0a; --ink-2: #1c1310; --gold: #c9a46a; --gold-soft: #e6cfa3; --creme: #f6efe6; --peach: #f2c4ae; --muted: rgba(246,239,230,.62);
+    --serif: "Cormorant Garamond", Georgia, serif; --sans: "Jost", system-ui, sans-serif; --gutter: clamp(18px, 5vw, 80px);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--ink); color: var(--creme); font-family: var(--sans); font-weight: 300; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; } button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+  header { position: fixed; inset: 0 0 auto; z-index: 50; height: 72px; padding: 0 var(--gutter); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; transition: background .5s; }
+  header.solid { background: rgba(18,12,10,.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .nav { display: flex; gap: 34px; font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: var(--muted); }
+  .nav a:hover { color: var(--creme); }
+  .logo { text-align: center; line-height: 1; }
+  .logo b { display: block; font-family: var(--serif); font-weight: 400; font-size: 20px; letter-spacing: .42em; padding-left: .42em; }
+  .logo small { display: block; margin-top: 6px; font-size: 8px; letter-spacing: .5em; padding-left: .5em; color: var(--gold); }
+  .nav.right { justify-content: flex-end; }
+  @media (max-width: 720px) { header { grid-template-columns: auto 1fr; } .nav.left { display: none; } .logo { text-align: left; } .logo b { font-size: 16px; letter-spacing: .3em; padding-left: 0; } .logo small { padding-left: 0; } .nav.right a:not(.bag) { display: none; } }
+
+  /* ===== Opening: pinned, scroll-driven ===== */
+  #opening { position: relative; height: 760vh; }
+  .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+  #cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #air { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: screen; }
+  .vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 85% 75% at 60% 50%, rgba(0,0,0,0) 40%, rgba(10,6,5,.75) 100%), linear-gradient(90deg, rgba(10,6,5,.65), rgba(10,6,5,0) 55%); }
+  .cap { position: absolute; left: var(--gutter); top: 50%; max-width: 600px; opacity: 0; transform: translateY(calc(-50% + var(--dy, 18px))); pointer-events: none; }
+  .cap.live { pointer-events: auto; }
+  .eyebrow { display: flex; align-items: center; gap: 14px; font-size: 10px; font-weight: 500; letter-spacing: .42em; text-transform: uppercase; color: var(--gold); }
+  .eyebrow::before { content: ""; width: 38px; height: 1px; background: currentColor; }
+  h1, h2 { font-family: var(--serif); font-weight: 300; letter-spacing: -.005em; line-height: 1.02; }
+  h1 { font-size: clamp(52px, 8.4vw, 132px); margin: 22px 0 22px; }
+  h2 { font-size: clamp(40px, 5.6vw, 88px); margin: 18px 0 18px; }
+  h1 em, h2 em { font-style: italic; color: var(--gold-soft); }
+  .lead { font-size: clamp(14px, 1.25vw, 17px); line-height: 1.8; color: var(--muted); max-width: 30em; }
+  .btn { display: inline-flex; align-items: center; gap: 16px; margin-top: 34px; padding: 17px 34px; border: 1px solid rgba(201,164,106,.6); font-size: 11px; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-soft); transition: background .4s, color .4s, border-color .4s; }
+  .btn:hover { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+  .btn.fill { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+  .btn.fill:hover { background: var(--gold-soft); }
+  .cue { position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); font-size: 9px; letter-spacing: .5em; text-transform: uppercase; color: var(--muted); text-align: center; }
+  .cue::after { content: ""; display: block; width: 1px; height: 46px; margin: 12px auto 0; background: linear-gradient(var(--gold), transparent); animation: cue 2.4s ease-in-out infinite; transform-origin: top; }
+  @keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+  .count { position: absolute; right: var(--gutter); bottom: 34px; font-family: var(--serif); font-size: 14px; letter-spacing: .2em; color: var(--muted); }
+  .count b { color: var(--gold-soft); font-weight: 400; }
+  .ph { position: absolute; right: var(--gutter); top: 96px; font-size: 9px; letter-spacing: .3em; text-transform: uppercase; color: rgba(201,164,106,.7); text-align: right; max-width: 280px; line-height: 1.8; }
+  @media (max-width: 720px) {
+    .vignette { background: radial-gradient(ellipse 120% 80% at 50% 35%, rgba(0,0,0,0) 35%, rgba(10,6,5,.8) 100%), linear-gradient(180deg, rgba(10,6,5,0) 40%, rgba(10,6,5,.85)); }
+    .cap { top: auto; bottom: 92px; right: var(--gutter); transform: translateY(var(--dy, 18px)); }
+    .ph { display: none; }
+    .cue { display: none; }
+  }
+
+  /* ===== Below the film ===== */
+  section.block { padding: clamp(90px, 13vw, 170px) var(--gutter); }
+  .rule { width: 1px; height: 70px; margin: 0 auto 40px; background: linear-gradient(transparent, var(--gold)); }
+  .center { text-align: center; } .center .lead { margin: 0 auto; }
+  .scents { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(201,164,106,.18); border: 1px solid rgba(201,164,106,.18); margin-top: 70px; }
+  .scent { background: var(--ink); padding: 44px 30px 38px; display: flex; flex-direction: column; min-height: 380px; transition: background .5s; position: relative; overflow: hidden; }
+  .scent::before { content: ""; position: absolute; inset: auto -20% -60% -20%; height: 90%; background: radial-gradient(ellipse at 50% 100%, var(--glow), transparent 65%); opacity: .35; transition: opacity .6s; }
+  .scent:hover::before { opacity: .7; }
+  .scent .no { font-family: var(--serif); font-size: 13px; letter-spacing: .3em; color: var(--gold); }
+  .scent h3 { font-family: var(--serif); font-weight: 300; font-size: 44px; margin: 26px 0 8px; }
+  .scent .notes { font-family: var(--serif); font-style: italic; font-size: 19px; color: var(--gold-soft); }
+  .scent p { font-size: 14px; line-height: 1.75; color: var(--muted); margin-top: 18px; position: relative; }
+  .scent .row { margin-top: auto; padding-top: 28px; display: flex; justify-content: space-between; align-items: center; position: relative; font-size: 11px; letter-spacing: .26em; text-transform: uppercase; }
+  .scent .row button { border-bottom: 1px solid var(--gold); padding-bottom: 4px; color: var(--gold-soft); letter-spacing: .26em; }
+  @media (max-width: 980px) { .scents { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .scents { grid-template-columns: 1fr; } .scent { min-height: 0; } }
+
+  .set { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(30px, 6vw, 100px); align-items: center; }
+  .set-img { aspect-ratio: 4 / 5; background: radial-gradient(ellipse 60% 50% at 50% 60%, #3a2418, #160e0b 75%) center/cover no-repeat; border: 1px solid rgba(201,164,106,.18); position: relative; }
+  .set-img.has { border: 0; }
+  .set-img span { position: absolute; left: 0; right: 0; bottom: 20px; text-align: center; font-size: 9px; letter-spacing: .3em; text-transform: uppercase; color: rgba(201,164,106,.7); }
+  .set-img.has span { display: none; }
+  .price { font-family: var(--serif); font-size: 36px; color: var(--gold-soft); }
+  .specs { list-style: none; margin-top: 26px; border-top: 1px solid rgba(201,164,106,.2); }
+  .specs li { display: flex; justify-content: space-between; gap: 16px; padding: 15px 0; border-bottom: 1px solid rgba(201,164,106,.2); font-size: 14px; color: var(--muted); }
+  .specs li b { font-weight: 400; color: var(--creme); }
+  @media (max-width: 860px) { .set { grid-template-columns: 1fr; } }
+
+  .quote { font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(30px, 4vw, 54px); line-height: 1.25; max-width: 22em; margin: 0 auto; }
+  .quote + small { display: block; margin-top: 26px; font-size: 10px; letter-spacing: .4em; text-transform: uppercase; color: var(--gold); }
+  .signup { display: flex; max-width: 480px; margin: 40px auto 0; border-bottom: 1px solid rgba(201,164,106,.5); }
+  .signup input { flex: 1; background: none; border: 0; padding: 16px 0; color: var(--creme); font: inherit; font-size: 15px; outline: none; }
+  .signup input::placeholder { color: var(--muted); }
+  .signup button { font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-soft); }
+  footer { padding: 70px var(--gutter) 40px; border-top: 1px solid rgba(201,164,106,.15); display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
+  footer nav { display: flex; gap: 26px; flex-wrap: wrap; }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 1.4s ease, transform 1.4s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .cue::after { animation: none; } }
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <nav class="nav left"><a href="#scents">Scents</a><a href="#set">Starter Set</a><a href="#story">La Maison</a></nav>
+  <a class="logo" href="#"><b>MAISON PEACH</b><small>LA MAISON · MMXXVI</small></a>
+  <nav class="nav right"><a href="#club">Le Club</a><a class="bag" href="#set">Bag (<span id="bag">0</span>)</a></nav>
+</header>
+
+<!-- ============ THE OPENING ============ -->
+<section id="opening">
+  <div class="stage">
+    <canvas id="cv"></canvas>
+    <canvas id="air"></canvas>
+    <div class="vignette"></div>
+
+    <div class="cap" data-i="0">
+      <span class="eyebrow">Luxury incense</span>
+      <h1>Some temptations<br>are <em>worth it.</em></h1>
+      <p class="lead">Scents inspired by the world's great fragrance rituals. Crafted to smell like seventy dollars. Priced like twenty.</p>
+      <a class="btn" href="#set">Discover the Starter Set</a>
+    </div>
+    <div class="cap" data-i="1"><span class="eyebrow">I · The fall</span><h2>Ripe, soft,<br><em>impossible to ignore.</em></h2></div>
+    <div class="cap" data-i="2"><span class="eyebrow">II · La Maison</span><h2>It found<br><em>the right house.</em></h2></div>
+    <div class="cap" data-i="3"><span class="eyebrow">III · Inside</span><h2>Every great scent<br><em>has a heart.</em></h2></div>
+    <div class="cap" data-i="4"><span class="eyebrow">IV · The escape</span><h2>And the scent<br><em>escaped.</em></h2><p class="lead">Golden, slow, impossible to keep inside. It drifted out into the world, and came back as four places.</p></div>
+    <div class="cap" data-i="5"><span class="eyebrow">V · The ritual</span><h2>Light one.<br><em>Go somewhere.</em></h2><a class="btn fill" href="#scents">Explore the scents</a></div>
+
+    <div class="ph" id="ph"></div>
+    <div class="cue" id="cue">Scroll</div>
+    <div class="count"><b id="cnum">01</b> / 06</div>
+  </div>
+</section>
+
+<!-- ============ THE SCENTS ============ -->
+<section class="block center" id="scents">
+  <div class="rule"></div>
+  <div class="reveal"><span class="eyebrow" style="justify-content:center">The collection</span><h2>Four places. <em>One ritual.</em></h2>
+  <p class="lead">Each scent is inspired by a place and its fragrance tradition. Hand-finished incense, low smoke, about thirty minutes per stick.</p></div>
+  <div class="scents reveal" style="text-align:left">
+    <article class="scent" style="--glow:#c8862e"><span class="no">N° 01</span><h3>Dubai</h3><span class="notes">Oud · amber · saffron</span><p>Inspired by the bakhoor rituals of the Gulf. Resinous, warm, a late night that doesn't want to end.</p><div class="row"><span>$20</span><button class="add">Add to bag</button></div></article>
+    <article class="scent" style="--glow:#8e9a6c"><span class="no">N° 02</span><h3>Kyoto</h3><span class="notes">Hinoki · white tea</span><p>Inspired by the Japanese incense tradition. Clean wood, soft tea, a morning that lasts all day.</p><div class="row"><span>$20</span><button class="add">Add to bag</button></div></article>
+    <article class="scent" style="--glow:#c9776f"><span class="no">N° 03</span><h3>Marrakech</h3><span class="notes">Rose · fig · spice</span><p>Inspired by the courtyards of Morocco. Petals, ripe fruit, a little warmth on the skin.</p><div class="row"><span>$20</span><button class="add">Add to bag</button></div></article>
+    <article class="scent" style="--glow:#f2a07a"><span class="no">N° 04</span><h3>Peach</h3><span class="notes">White peach · musk · cream</span><p>The house signature. Golden hour, velvet skin, nowhere to be.</p><div class="row"><span>$20</span><button class="add">Add to bag</button></div></article>
+  </div>
+</section>
+
+<!-- ============ THE STARTER SET ============ -->
+<section class="block" id="set">
+  <div class="set">
+    <div class="set-img reveal" id="setImg"><span>Image slot · luxe/set.jpg · the box on marble, one stick lit</span></div>
+    <div class="reveal">
+      <span class="eyebrow">The Starter Set</span>
+      <h2>Two places,<br><em>one ritual.</em></h2>
+      <div class="price">$34</div>
+      <ul class="specs">
+        <li>Scents <b>Any two of four</b></li>
+        <li>Incense <b>About 30 sticks</b></li>
+        <li>Holder <b>Matte ceramic</b></li>
+        <li>Burn time <b>~30 minutes per stick</b></li>
+        <li>Shipping <b>Free over $50 · Canada &amp; US</b></li>
+      </ul>
+      <button class="btn fill add">Add to bag · $34</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STORY + CLUB ============ -->
+<section class="block center" id="story">
+  <div class="rule"></div>
+  <p class="quote reveal">"We believe a beautiful ritual shouldn't cost a fortune. So we skipped the marble boutiques, and kept the marble."</p>
+  <small>La Maison Peach</small>
+</section>
+<section class="block center" id="club" style="padding-top:0">
+  <div class="reveal"><span class="eyebrow" style="justify-content:center">Le Club · Coming soon</span><h2>A new place, <em>every month.</em></h2>
+  <p class="lead">One new scent from somewhere in the world, delivered monthly for $16. Join the list for first access and 10% off your first ritual.</p>
+  <form class="signup" onsubmit="event.preventDefault(); this.outerHTML='<p class=lead style=margin-top:40px>Merci. You\'re on the list.</p>';"><input type="email" required placeholder="Your email address" aria-label="Email"><button type="submit">Join</button></form></div>
+</section>
+<footer><span>© La Maison Peach · Canada</span><nav><a href="#">Shipping</a><a href="#">The Ritual</a><a href="#">Instagram</a><a href="#">TikTok</a></nav><span>Bientôt en français</span></footer>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const phone = () => matchMedia('(max-width: 720px)').matches;
+
+  /* ----- keyframes: photoreal images go in ./luxe/ ----- */
+  const KEYS = [
+    { f: 'k01', glow: [.68, .42, '#e9a26a'], note: 'K01 · Macro: a perfect peach on a dark branch, golden light, wisps of smoke' },
+    { f: 'k02', glow: [.6, .62, '#d98a5a'], note: 'K02 · Slow motion: the peach falling through darkness, leaves blurred' },
+    { f: 'k03', glow: [.62, .6, '#c9a46a'], note: 'K03 · The peach resting on a silver tray on marble, a dim elegant salon' },
+    { f: 'k04', glow: [.5, .5, '#ffb25e'], note: 'K04 · Extreme macro: the peach split open, glowing golden flesh, juice catching light' },
+    { f: 'k05', glow: [.55, .4, '#f0c27a'], note: 'K05 · Ribbons of golden smoke rising out of darkness' },
+    { f: 'k06', glow: [.62, .55, '#c9a46a'], note: 'K06 · The incense box on marble, one stick lit, smoke curling' }
+  ];
+  const N = KEYS.length;
+  const opening = $('opening'), cv = $('cv'), ctx = cv.getContext('2d');
+  let W, H;
+  KEYS.forEach(k => {
+    const tries = phone() ? [`luxe/${k.f}-m.jpg`, `luxe/${k.f}.jpg`] : [`luxe/${k.f}.jpg`];
+    (function next(i) { if (i >= tries.length) return; const im = new Image(); im.onload = () => { k.img = im; draw(); }; im.onerror = () => next(i + 1); im.src = tries[i]; })(0);
+  });
+  { const im = new Image(); im.onload = () => { $('setImg').style.backgroundImage = 'url(luxe/set.jpg)'; $('setImg').classList.add('has'); }; im.src = 'luxe/set.jpg'; }
+
+  function size() { const r = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
+    [cv, air].forEach(c => { c.width = W * r; c.height = H * r; c.getContext('2d').setTransform(r, 0, 0, r, 0, 0); }); draw(); }
+
+  // placeholder: dark studio with a golden light pool, never a cartoon
+  function placeholder(k, z) {
+    ctx.fillStyle = '#120c0a'; ctx.fillRect(0, 0, W, H);
+    const [gx, gy, gc] = k.glow, cx = W * (phone() ? .5 : gx), cy = H * (phone() ? .38 : gy), R = Math.max(W, H) * .55 * z;
+    let g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R); g.addColorStop(0, gc); g.addColorStop(.25, gc + '66'); g.addColorStop(1, 'rgba(18,12,10,0)');
+    ctx.globalAlpha = .55; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
+    g = ctx.createRadialGradient(cx - R * .08, cy - R * .08, 0, cx, cy, R * .18); g.addColorStop(0, 'rgba(255,240,215,.55)'); g.addColorStop(1, 'rgba(255,240,215,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+  function drawKey(k, z, alpha) {
+    ctx.save(); ctx.globalAlpha = alpha;
+    if (k.img) { const im = k.img, s = Math.max(W / im.width, H / im.height) * z, w = im.width * s, h = im.height * s; ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h); }
+    else placeholder(k, z);
+    ctx.restore();
+  }
+  function progress() { const total = opening.offsetHeight - innerHeight; return clamp(-opening.getBoundingClientRect().top / total); }
+
+  function draw() {
+    if (!W) return;
+    const p = progress(), pos = p * N, i = Math.min(N - 1, Math.floor(pos)), local = pos - i;
+    const fade = i < N - 1 ? ease(clamp((local - .7) / .3)) : 0;
+    drawKey(KEYS[i], 1.02 + local * .1, 1);                         // slow camera push
+    if (fade > 0) drawKey(KEYS[i + 1], 1.12 - (1 - fade) * .04, fade); // cinematic crossfade into the next shot
+    document.querySelectorAll('.cap').forEach((c, k) => {
+      let o = 0;
+      if (k === i) o = k === 0 && local < .1 ? 1 : clamp(Math.min((local - .06) / .12, (.72 - local) / .1));
+      if (k === N - 1 && i === N - 1) o = clamp((local - .06) / .12);
+      c.style.opacity = o.toFixed(3); c.style.setProperty('--dy', ((1 - o) * 18) + 'px'); c.classList.toggle('live', o > .6);
+    });
+    $('cnum').textContent = String(i + 1).padStart(2, '0');
+    $('cue').style.opacity = p < .02 ? 1 : 0;
+    $('ph').textContent = KEYS[i].img ? '' : 'Image slot · ' + KEYS[i].note;
+    $('hdr').classList.toggle('solid', p >= 1);
+  }
+
+  /* ----- golden air: slow, soft, luminous motes (ambient, time-based) ----- */
+  const air = $('air'), actx = air.getContext('2d');
+  const motes = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 1.8 + .4, s: Math.random() * .00025 + .00008, ph: Math.random() * 6.28 }));
+  const smoke = Array.from({ length: 9 }, (_, i) => ({ x: .45 + Math.random() * .4, ph: Math.random() * 6.28, sp: .00004 + Math.random() * .00004, r: .18 + Math.random() * .16 }));
+  function loop(t) {
+    requestAnimationFrame(loop); if (!W) return;
+    actx.clearRect(0, 0, W, H);
+    for (const s of smoke) {        // very soft drifting veils of smoke
+      const y = 1.1 - ((t * s.sp + s.ph) % 1.4), x = s.x + Math.sin(t * .0002 + s.ph) * .05;
+      const g = actx.createRadialGradient(W * x, H * y, 0, W * x, H * y, Math.max(W, H) * s.r);
+      g.addColorStop(0, 'rgba(230,200,150,.07)'); g.addColorStop(1, 'rgba(230,200,150,0)'); actx.fillStyle = g; actx.fillRect(0, 0, W, H);
+    }
+    for (const m of motes) {
+      m.y -= m.s * 16; if (m.y < -.02) { m.y = 1.02; m.x = Math.random(); }
+      const x = (m.x + Math.sin(t * .0004 + m.ph) * .01) * W, a = .25 + .35 * Math.sin(t * .001 + m.ph) ** 2;
+      actx.fillStyle = `rgba(240,210,160,${a})`; actx.beginPath(); actx.arc(x, m.y * H, m.r, 0, 6.283); actx.fill();
+    }
+  }
+  requestAnimationFrame(loop);
+
+  let tick = false;
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { draw(); tick = false; }); } }, { passive: true });
+  addEventListener('resize', size); size();
+
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  let n = 0; document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => { $('bag').textContent = ++n; const t = b.textContent; b.textContent = 'Added'; setTimeout(() => b.textContent = t, 1300); }));
+})();
+</script>
+</body>
+</html>
