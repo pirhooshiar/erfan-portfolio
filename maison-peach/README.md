@@ -19,7 +19,8 @@ maison-peach/
 │   ├── 07-cinematic-site-concept.md ← scroll-story homepage + ad landing page concepts
 │   ├── 08-scene-image-prompts.md ← AI image prompts for every homepage scene
 │   ├── 10-luxe-concept.md     ← luxury-commercial homepage + photoreal image prompts
-│   ├── 11-house-concept.md    ← ⭐ CURRENT: "La Maison" video-led homepage + media list
+│   ├── 11-house-concept.md    ← "La Maison" video-led homepage + media list
+│   ├── 12-audit-and-plan.md   ← ⭐ audit of the live page + plan to make it premium
 │   └── 09-film-shot-list.md   ← ⭐ the homepage film: 13 shots, keyframes, motion prompts (no characters)
 ├── assets/
 │   └── logo/                  ← drop logo explorations / final SVG here
