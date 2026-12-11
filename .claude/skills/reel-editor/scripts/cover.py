@@ -30,6 +30,7 @@ def main():
     ap.add_argument('--accent', default='#FF5A4E')
     ap.add_argument('--accent-line', type=int, default=0)
     ap.add_argument('--out', default='cover.jpg')
+    ap.add_argument('--zoom', type=float, default=1.12, help='punch in so the face is bigger on the cover')
     ap.add_argument('--y', type=int, default=390, help='centre of the first headline line; raise it if text hits the face')
     a = ap.parse_args()
 
@@ -65,9 +66,11 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     open(ap_, 'w', encoding='utf-8').write(ass)
     is_img = a.inp.lower().endswith(('.jpg', '.jpeg', '.png', '.webp'))
     seek = [] if is_img else ['-ss', str(a.t)]
+    zw, zh = int(W * a.zoom) // 2 * 2, int(H * a.zoom) // 2 * 2
     vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
-          f"eq=contrast=1.06:saturation=1.08,"
-          f"drawbox=x=0:y=0:w=iw:h=ih:color=black@0.18:t=fill,"
+          f"scale={zw}:{zh}:flags=lanczos,crop={W}:{H}:(iw-{W})/2:(ih-{H})*0.42,"
+          f"eq=contrast=1.10:saturation=1.04:brightness=-0.015:gamma=0.97,"
+          f"colorbalance=rs=-0.02:bs=0.04:rh=0.03:bh=-0.02,vignette=angle=PI/4.2,"
           f"subtitles='{ap_}':fontsdir='{FONTS}'")
     r = subprocess.run(['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', *seek, '-i', a.inp,
                         '-frames:v', '1', '-vf', vf, '-q:v', '2', a.out], capture_output=True, text=True)
