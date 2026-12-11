@@ -4,13 +4,15 @@
 What it does, in order:
   1. Finds the pauses and cuts them out (jump cuts).
   2. Crops to 9:16 at 1080x1920, 30 fps.
-  3. Alternates normal / punched-in framing on every cut, with a stronger
-     punch-in on the hook (first cut) and the payoff (last cut).
-  4. Burns in bold word-group captions that pop in, with key words in the accent colour.
-  5. Optional text overlays (series tag), pop-in text cards (quotes, stakes,
-     teasers) and an end card.
-  6. Cleans the voice, optionally ducks background music under it, and
-     normalises loudness to -14 LUFS.
+  3. Splits the cuts into ~1.8 s zoom shots: alternating 1.0x / 1.1x framing,
+     a stronger punch-in on the hook and the payoff, and a slow push-in inside
+     every shot so the frame never sits still.
+  4. Burns in bold word-group captions that pop in; the word being spoken turns
+     accent and grows, key words stay accent.
+  5. Optional goal progress bar, text overlays, pop-in text cards (quotes,
+     stakes, teasers) and an end card.
+  6. Speeds up to 1.08x (pitch kept), cleans the voice, adds whoosh/pop sound
+     effects on punch-ins and cards, optionally ducks music, -14 LUFS.
   7. Exports H.264/AAC, faststart, ready to upload.
 
 Usage:
@@ -209,8 +211,24 @@ def esc_ass(s):
     return s.replace('\\', '\\\\').replace('{', '(').replace('}', ')')
 
 
-def build_ass(groups, accent, accent_words, overlays, endcard, total, cards=()):
+BAR_X, BAR_Y, BAR_W, BAR_H = 240, 318, 600, 24
+
+
+def bar_path(w=BAR_W, h=BAR_H):
+    r = h // 2
+    return (f'm {r} 0 l {w - r} 0 b {w - r + 7} 0 {w} 5 {w} {r} b {w} {h - 5} {w - r + 7} {h} {w - r} {h} '
+            f'l {r} {h} b 5 {h} 0 {h - 5} 0 {r} b 0 5 5 0 {r} 0')
+
+
+def is_key(word, acc_set):
+    bare = re.sub(r'[^\w$%,./]', '', word).lower().strip('.,')
+    return bare in acc_set or bool(re.search(r'\d', bare)) or bare.startswith('$')
+
+
+def build_ass(groups, accent, accent_words, overlays, endcard, total, cards=(), goal=None, sp=1.0):
+    """All times passed in are on the edited (pre-speed) timeline; they are divided by sp here."""
     acc = ass_color(accent)
+    T = lambda t: ass_time(t / sp)
     head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
@@ -226,23 +244,37 @@ Style: End,{FONT_NAME},84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,10
 Style: Card,{FONT_NAME},74,&H00141414,&H00141414,&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,3,24,0,5,90,90,0,1
 Style: Alert,{FONT_NAME},80,&H00FFFFFF,&H00FFFFFF,{acc},&H00000000,0,0,0,0,100,100,0,0,3,24,0,5,90,90,0,1
 Style: Label,{FONT_NAME},48,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,5,2,5,90,90,0,1
+Style: Goal,{FONT_NAME},54,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,5,2,2,60,60,0,1
+Style: Bar,{FONT_NAME},20,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
-    acc_set = {a.strip().lower() for a in accent_words if a.strip()}
+    acc_set = {x.strip().lower() for x in accent_words if x.strip()}
     lines = []
+
+    # Captions: the group stays up, the word being spoken turns accent and grows.
     for i, g in enumerate(groups):
-        st = g[0]['start']
-        en = groups[i + 1][0]['start'] if i + 1 < len(groups) else min(total, g[-1]['end'] + 0.4)
-        parts = []
-        for w in g:
-            word = re.sub(r'(?<!\d)[.,;:]+$', '', w['w'].upper())
-            bare = re.sub(r'[^\w$%,./]', '', w['w']).lower().strip('.,')
-            hit = bare in acc_set or re.search(r'\d', bare) or bare.startswith('$')
-            parts.append(f'{{\\c{acc}}}{esc_ass(word)}{{\\c&H00FFFFFF&}}' if hit else esc_ass(word))
-        pop = r'{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}'
-        lines.append(f'Dialogue: 1,{ass_time(st)},{ass_time(en)},Cap,,0,0,0,,{pop}{" ".join(parts)}')
+        g_start = g[0]['start']
+        g_end = groups[i + 1][0]['start'] if i + 1 < len(groups) else min(total, g[-1]['end'] + 0.4)
+        shown = [re.sub(r'(?<!\d)[.,;:]+$', '', w['w'].upper()) for w in g]
+        for j, w in enumerate(g):
+            ws = g_start if j == 0 else w['start']
+            we = g[j + 1]['start'] if j + 1 < len(g) else g_end
+            if we - ws < 0.02:
+                continue
+            parts = []
+            for k, x in enumerate(g):
+                txt = esc_ass(shown[k])
+                if k == j:
+                    parts.append(f'{{\\c{acc}\\fscx112\\fscy112}}{txt}{{\\c&H00FFFFFF&\\fscx100\\fscy100}}')
+                elif is_key(x['w'], acc_set):
+                    parts.append(f'{{\\c{acc}}}{txt}{{\\c&H00FFFFFF&}}')
+                else:
+                    parts.append(txt)
+            pop = r'{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}' if j == 0 else ''
+            lines.append(f'Dialogue: 1,{T(ws)},{T(we)},Cap,,0,0,0,,{pop}{" ".join(parts)}')
+
     for style, text, s, e, y in cards:
         st = {'card': 'Card', 'alert': 'Alert'}.get(style, 'Card')
         label = ''
@@ -253,18 +285,73 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         body = re.sub(r'\*([^*]+)\*', lambda m: f'{{\\c{hi}}}{m.group(1)}{{\\r}}', body)
         pop = r'\fad(100,120)\fscx70\fscy70\t(0,110,\fscx104\fscy104)\t(110,180,\fscx100\fscy100)'
         nl = body.count('\\N') + 1
-        lines.append(f'Dialogue: 4,{ass_time(s)},{ass_time(e)},{st},,0,0,0,,{{\\pos(540,{y}){pop}}}{body}')
+        lines.append(f'Dialogue: 4,{T(s)},{T(e)},{st},,0,0,0,,{{\\pos(540,{y}){pop}}}{body}')
         if label:
             ly = y - 52 * nl - 62
-            lines.append(f'Dialogue: 4,{ass_time(s)},{ass_time(e)},Label,,0,0,0,,{{\\pos(540,{ly})\\fad(100,120)}}{esc_ass(label)}')
+            lines.append(f'Dialogue: 4,{T(s)},{T(e)},Label,,0,0,0,,{{\\pos(540,{ly})\\fad(100,120)}}{esc_ass(label)}')
+
+    if goal:  # progress bar toward the challenge goal, hidden while a card is up
+        title, cur, target, unit = goal
+        pct = max(3.0, min(100.0, 100.0 * cur / target)) if target else 3.0
+        label = (f'{esc_ass(title.upper())} · {{\\c{acc}}}{cur:,}{{\\c&H00FFFFFF&}} / {target:,} {esc_ass(unit.upper())}')
+        vis = subtract([[0.0, total]], [(c[2], c[3]) for c in cards])
+        for n, (s, e) in enumerate(vis):
+            fade = r'\fad(150,150)'
+            grow = f'\\fscx0\\t(250,1100,\\fscx{pct:.1f})' if n == 0 else f'\\fscx{pct:.1f}'
+            lines.append(f'Dialogue: 2,{T(s)},{T(e)},Goal,,0,0,0,,{{\\pos(540,300){fade}}}{label}')
+            lines.append(f'Dialogue: 2,{T(s)},{T(e)},Bar,,0,0,0,,{{\\an7\\pos({BAR_X},{BAR_Y}){fade}\\1c&HFFFFFF&\\1a&HA8&\\p1}}{bar_path()}{{\\p0}}')
+            lines.append(f'Dialogue: 3,{T(s)},{T(e)},Bar,,0,0,0,,{{\\an7\\pos({BAR_X},{BAR_Y}){fade}\\1c{acc}{grow}\\p1}}{bar_path()}{{\\p0}}')
+
     for text, s, e in overlays:
-        lines.append(f'Dialogue: 2,{ass_time(s)},{ass_time(e)},Top,,0,0,0,,{{\\fad(120,120)}}{esc_ass(text)}')
+        lines.append(f'Dialogue: 2,{T(s)},{T(e)},Top,,0,0,0,,{{\\fad(120,120)}}{esc_ass(text)}')
     if endcard:
         s = max(0, total - 1.8)
-        box = ass_color(accent)
-        lines.append(f'Dialogue: 3,{ass_time(s)},{ass_time(total)},End,,0,0,0,,'
-                     f'{{\\3c{box}\\4c{box}\\fad(150,0)\\fscx90\\fscy90\\t(0,150,\\fscx100\\fscy100)}}{esc_ass(endcard)}')
+        lines.append(f'Dialogue: 3,{T(s)},{T(total)},End,,0,0,0,,'
+                     f'{{\\3c{acc}\\4c{acc}\\fad(150,0)\\fscx90\\fscy90\\t(0,150,\\fscx100\\fscy100)}}{esc_ass(endcard)}')
     return head + '\n'.join(lines) + '\n'
+
+
+def plan_shots(keep, words, shot_len, hook_z, punch, last_z):
+    """Split each cut into ~shot_len 'zoom shots' at word starts. Returns per-segment
+    lists of (start, end, zoom) relative to the segment, plus edited-time shot starts."""
+    plans, starts, offs, acc = [], [], [], 0.0
+    for s, e in keep:
+        offs.append(acc)
+        acc += e - s
+    k = 0
+    for (s, e), o in zip(keep, offs):
+        L = e - s
+        bounds = [0.0]
+        for w in words:
+            t = w['start'] - o
+            if 0 < t < L and t - bounds[-1] >= shot_len and L - t >= 0.9:
+                bounds.append(t)
+        bounds.append(L)
+        plan = []
+        for b0, b1 in zip(bounds, bounds[1:]):
+            z = hook_z if k == 0 else (punch if k % 2 else 1.0)
+            plan.append([b0, b1, z])
+            starts.append((o + b0, z))
+            k += 1
+        plans.append(plan)
+    if k > 2:  # payoff: the last shot gets the big punch-in
+        plans[-1][-1][2] = last_z
+        starts[-1] = (starts[-1][0], last_z)
+    return plans, starts
+
+
+def zoom_expr(plan, drift):
+    t = f'(on/{FPS})'
+    expr = None
+    for b0, b1, z in reversed(plan):
+        piece = f'{z}+{drift}*({t}-{b0:.3f})/{max(0.2, b1 - b0):.3f}'
+        expr = piece if expr is None else f'if(lt({t},{b1:.3f}),{piece},{expr})'
+    return expr
+
+
+SFX_POP = "aevalsrc='0.7*sin(2*PI*(1500-12000*t)*t)*exp(-36*t)':s=48000:d=0.12"
+SFX_WHOOSH = ("anoisesrc=d=0.32:c=pink:r=48000:a=0.6,highpass=f=500,lowpass=f=3500,"
+              "afade=t=in:d=0.2:curve=exp,afade=t=out:st=0.2:d=0.12")
 
 
 # ---------- main ----------
@@ -278,6 +365,7 @@ def main():
     ap.add_argument('--accent', default='#FF5A4E')
     ap.add_argument('--accent-words', default='')
     ap.add_argument('--overlay', action='append', default=[], help='"text|start|end" in edited seconds')
+    ap.add_argument('--goal', help='"DAY 1|current|target|unit", e.g. "Day 1|0|1000|followers": animated progress bar at the top')
     ap.add_argument('--endcard')
     ap.add_argument('--card', action='append', default=[],
                     help='"card|label >> TEXT with *accent* and \\N|start|end[|y]" (card = white box, alert = accent box), edited seconds')
@@ -286,15 +374,20 @@ def main():
     ap.add_argument('--noise', type=float, default=-35, help='silence threshold dB (raise to -30 in noisy rooms)')
     ap.add_argument('--min-pause', type=float, default=0.35)
     ap.add_argument('--pad', type=float, default=0.08)
-    ap.add_argument('--punch', type=float, default=1.10, help='zoom on alternate cuts')
+    ap.add_argument('--punch', type=float, default=1.10, help='zoom on alternate shots')
     ap.add_argument('--hook-punch', type=float, default=1.18)
+    ap.add_argument('--shot', type=float, default=1.8, help='seconds per zoom shot (punch-in rhythm)')
+    ap.add_argument('--drift', type=float, default=0.04, help='slow push-in added over each shot')
+    ap.add_argument('--speed', type=float, default=1.08, help='playback speed, pitch kept')
+    ap.add_argument('--no-sfx', action='store_true')
     ap.add_argument('--no-cuts', action='store_true')
     ap.add_argument('--drop', action='append', default=[], help='"start-end" in RAW seconds: a flubbed take to remove')
     ap.add_argument('--keep-fillers', action='store_true', help='keep um/uh (cut by default when --words is given)')
     ap.add_argument('--crf', type=int, default=18)
-    ap.add_argument('--no-grade', action='store_true', help='skip the light contrast/vignette grade')
+    ap.add_argument('--no-grade', action='store_true', help='skip the colour grade')
     ap.add_argument('--dry-run', action='store_true')
     a = ap.parse_args()
+    sp = a.speed
 
     w, h, dur, has_a = probe(a.inp)
     drops = [tuple(float(x) for x in d.split('-')) for d in a.drop]
@@ -306,7 +399,7 @@ def main():
     else:
         keep = subtract(speech_segments(a.inp, dur, a.noise, a.min_pause, a.pad), drops)
     total = sum(e - s for s, e in keep)
-    print(f'source {w}x{h} {dur:.2f}s -> {len(keep)} cuts, {total:.2f}s ({dur - total:.2f}s removed)')
+    print(f'source {w}x{h} {dur:.2f}s -> {len(keep)} cuts, {total:.2f}s edited, {total / sp:.2f}s at {sp}x')
 
     if raw_words:
         words = map_words(raw_words, keep)
@@ -322,26 +415,33 @@ def main():
     for o in a.overlay:
         t, s, e = o.split('|')
         overlays.append((t, float(s), float(e)))
+    goal = None
+    if a.goal:
+        g = a.goal.split('|')
+        goal = (g[0], int(g[1]), int(g[2]), g[3] if len(g) > 3 else '')
+
+    plans, shot_starts = plan_shots(keep, words, a.shot, a.hook_punch, a.punch, a.hook_punch - 0.02)
 
     tmp = tempfile.mkdtemp(prefix='reel-')
     ass_path = os.path.join(tmp, 'caps.ass')
     open(ass_path, 'w', encoding='utf-8').write(
-        build_ass(groups, a.accent, a.accent_words.split(','), overlays, a.endcard, total, cards))
-    json.dump({'cuts': keep, 'words': words}, open(os.path.splitext(a.out)[0] + '.timeline.json', 'w'), indent=1)
+        build_ass(groups, a.accent, a.accent_words.split(','), overlays, a.endcard, total, cards, goal, sp))
+    json.dump({'cuts': keep, 'shots': shot_starts, 'speed': sp, 'words': words},
+              open(os.path.splitext(a.out)[0] + '.timeline.json', 'w'), indent=1)
     if a.dry_run:
         print('captions:', ass_path)
         return
 
-    # crop to 9:16 from centre, then scale
     if w / h > 9 / 16:
-        crop = f'crop=trunc(ih*9/16/2)*2:ih'
+        crop = 'crop=trunc(ih*9/16/2)*2:ih'
     else:
-        crop = f'crop=iw:trunc(iw*16/9/2)*2'
+        crop = 'crop=iw:trunc(iw*16/9/2)*2'
     fc, n = [], len(keep)
     for i, (s, e) in enumerate(keep):
-        z = a.hook_punch if (i == 0 or (i == n - 1 and n > 2)) else (a.punch if i % 2 else 1.0)
-        zoom = f',scale={int(W * z)}:{int(H * z)},crop={W}:{H}' if z > 1 else ''
-        fc.append(f'[0:v]trim={s:.3f}:{e:.3f},setpts=PTS-STARTPTS,{crop},scale={W}:{H}:flags=lanczos{zoom},fps={FPS},setsar=1[v{i}]')
+        z = zoom_expr(plans[i], a.drift)
+        # upscale 2x before zoompan so the slow push-in doesn't jitter
+        fc.append(f'[0:v]trim={s:.3f}:{e:.3f},setpts=PTS-STARTPTS,{crop},scale={2 * W}:{2 * H}:flags=bicubic,fps={FPS},'
+                  f"zoompan=z='{z}':x='(iw-iw/zoom)/2':y='(ih-ih/zoom)*0.42':d=1:s={W}x{H}:fps={FPS},setsar=1[v{i}]")
         if has_a:
             fd = min(0.015, (e - s) / 4)
             fc.append(f'[0:a]atrim={s:.3f}:{e:.3f},asetpts=PTS-STARTPTS,afade=t=in:d={fd},afade=t=out:st={e - s - fd:.3f}:d={fd}[a{i}]')
@@ -351,20 +451,37 @@ def main():
         fc.append(''.join(f'[v{i}]' for i in range(n)) + f'concat=n={n}:v=1:a=0[vc]')
     ass_esc = ass_path.replace('\\', '/').replace(':', '\\:')
     fonts_esc = FONTS.replace(':', '\\:')
-    grade = '' if a.no_grade else 'eq=contrast=1.06:saturation=1.08:gamma=0.98,vignette=angle=PI/5,'
-    fc.append(f"[vc]{grade}subtitles='{ass_esc}':fontsdir='{fonts_esc}'[vout]")
+    grade = '' if a.no_grade else ('eq=contrast=1.10:saturation=1.04:brightness=-0.015:gamma=0.97,'
+                                   'colorbalance=rs=-0.02:bs=0.04:rh=0.03:bh=-0.02,vignette=angle=PI/4.2,')
+    fc.append(f"[vc]setpts=PTS/{sp},fps={FPS},{grade}subtitles='{ass_esc}':fontsdir='{fonts_esc}'[vout]")
 
     inputs = ['-i', a.inp]
+    total_out = total / sp
     if has_a:
-        voice = '[ac]highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=120:makeup=2,loudnorm=I=-14:TP=-1.5:LRA=9'
+        fmt = 'aformat=sample_rates=48000:channel_layouts=stereo'
+        fc.append(f'[ac]atempo={sp},highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=120:makeup=2,'
+                  f'loudnorm=I=-14:TP=-1.5:LRA=9,{fmt}[vx]')
+        mix = ['[vx]']
         if a.music:
             inputs += ['-stream_loop', '-1', '-i', a.music]
-            fc.append(f'{voice},asplit=2[vo][sc]')
-            fc.append(f'[1:a]atrim=0:{total:.3f},volume={a.music_db}dB,afade=t=in:d=0.5,afade=t=out:st={max(0, total - 1.2):.3f}:d=1.2[mu]')
+            fc.append('[vx]asplit=2[vx1][sc]')
+            mix = ['[vx1]']
+            fc.append(f'[1:a]{fmt},atrim=0:{total_out:.3f},volume={a.music_db}dB,afade=t=in:d=0.5,'
+                      f'afade=t=out:st={max(0, total_out - 1.2):.3f}:d=1.2[mu]')
             fc.append('[mu][sc]sidechaincompress=threshold=0.04:ratio=8:attack=20:release=300[duck]')
-            fc.append('[vo][duck]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.89[aout]')
+            mix.append('[duck]')
+        if not a.no_sfx:
+            ev = [(t / sp, 'w') for t, z in shot_starts[1:] if z > 1.0]
+            ev += [(c[2] / sp, 'p') for c in cards]
+            for j, (t, kind) in enumerate(ev):
+                src, vol, lead = (SFX_WHOOSH, -19, 0.2) if kind == 'w' else (SFX_POP, -13, 0.0)
+                ms = int(max(0.0, t - lead) * 1000)
+                fc.append(f'{src},{fmt},volume={vol}dB,adelay={ms}:all=1[s{j}]')
+                mix.append(f'[s{j}]')
+        if len(mix) > 1:
+            fc.append(''.join(mix) + f'amix=inputs={len(mix)}:duration=first:normalize=0,alimiter=limit=0.89[aout]')
         else:
-            fc.append(f'{voice}[aout]')
+            fc.append('[vx]anull[aout]')
 
     cmd = ['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', *inputs,
            '-filter_complex', ';'.join(fc), '-map', '[vout]']
