@@ -7,7 +7,8 @@ What it does, in order:
   3. Alternates normal / punched-in framing on every cut, with a stronger
      punch-in on the hook (first cut) and the payoff (last cut).
   4. Burns in bold word-group captions that pop in, with key words in the accent colour.
-  5. Optional text overlays (e.g. a follower counter) and an end card.
+  5. Optional text overlays (series tag), pop-in text cards (quotes, stakes,
+     teasers) and an end card.
   6. Cleans the voice, optionally ducks background music under it, and
      normalises loudness to -14 LUFS.
   7. Exports H.264/AAC, faststart, ready to upload.
@@ -208,7 +209,7 @@ def esc_ass(s):
     return s.replace('\\', '\\\\').replace('{', '(').replace('}', ')')
 
 
-def build_ass(groups, accent, accent_words, overlays, endcard, total):
+def build_ass(groups, accent, accent_words, overlays, endcard, total, cards=()):
     acc = ass_color(accent)
     head = f"""[Script Info]
 ScriptType: v4.00+
@@ -222,6 +223,9 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 Style: Cap,{FONT_NAME},92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,7,3,2,90,90,470,1
 Style: Top,{FONT_NAME},80,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,6,2,8,80,80,300,1
 Style: End,{FONT_NAME},84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,3,26,0,5,90,90,0,1
+Style: Card,{FONT_NAME},74,&H00141414,&H00141414,&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,3,24,0,5,90,90,0,1
+Style: Alert,{FONT_NAME},80,&H00FFFFFF,&H00FFFFFF,{acc},&H00000000,0,0,0,0,100,100,0,0,3,24,0,5,90,90,0,1
+Style: Label,{FONT_NAME},48,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,5,2,5,90,90,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -239,6 +243,20 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             parts.append(f'{{\\c{acc}}}{esc_ass(word)}{{\\c&H00FFFFFF&}}' if hit else esc_ass(word))
         pop = r'{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}'
         lines.append(f'Dialogue: 1,{ass_time(st)},{ass_time(en)},Cap,,0,0,0,,{pop}{" ".join(parts)}')
+    for style, text, s, e, y in cards:
+        st = {'card': 'Card', 'alert': 'Alert'}.get(style, 'Card')
+        label = ''
+        if '>>' in text:  # "small label >> main text"
+            label, text = [x.strip() for x in text.split('>>', 1)]
+        body = esc_ass(text).replace('\\\\N', '\\N')
+        hi = acc if st == 'Card' else '&H00FFFFFF'
+        body = re.sub(r'\*([^*]+)\*', lambda m: f'{{\\c{hi}}}{m.group(1)}{{\\r}}', body)
+        pop = r'\fad(100,120)\fscx70\fscy70\t(0,110,\fscx104\fscy104)\t(110,180,\fscx100\fscy100)'
+        nl = body.count('\\N') + 1
+        lines.append(f'Dialogue: 4,{ass_time(s)},{ass_time(e)},{st},,0,0,0,,{{\\pos(540,{y}){pop}}}{body}')
+        if label:
+            ly = y - 52 * nl - 62
+            lines.append(f'Dialogue: 4,{ass_time(s)},{ass_time(e)},Label,,0,0,0,,{{\\pos(540,{ly})\\fad(100,120)}}{esc_ass(label)}')
     for text, s, e in overlays:
         lines.append(f'Dialogue: 2,{ass_time(s)},{ass_time(e)},Top,,0,0,0,,{{\\fad(120,120)}}{esc_ass(text)}')
     if endcard:
@@ -261,6 +279,8 @@ def main():
     ap.add_argument('--accent-words', default='')
     ap.add_argument('--overlay', action='append', default=[], help='"text|start|end" in edited seconds')
     ap.add_argument('--endcard')
+    ap.add_argument('--card', action='append', default=[],
+                    help='"card|label >> TEXT with *accent* and \\N|start|end[|y]" (card = white box, alert = accent box), edited seconds')
     ap.add_argument('--music')
     ap.add_argument('--music-db', type=float, default=-20)
     ap.add_argument('--noise', type=float, default=-35, help='silence threshold dB (raise to -30 in noisy rooms)')
@@ -295,7 +315,10 @@ def main():
     else:
         words = []
     groups = group_words(words)
-    overlays = []
+    overlays, cards = [], []
+    for c in a.card:
+        parts = c.split('|')
+        cards.append((parts[0], parts[1], float(parts[2]), float(parts[3]), int(parts[4]) if len(parts) > 4 else 520))
     for o in a.overlay:
         t, s, e = o.split('|')
         overlays.append((t, float(s), float(e)))
@@ -303,7 +326,7 @@ def main():
     tmp = tempfile.mkdtemp(prefix='reel-')
     ass_path = os.path.join(tmp, 'caps.ass')
     open(ass_path, 'w', encoding='utf-8').write(
-        build_ass(groups, a.accent, a.accent_words.split(','), overlays, a.endcard, total))
+        build_ass(groups, a.accent, a.accent_words.split(','), overlays, a.endcard, total, cards))
     json.dump({'cuts': keep, 'words': words}, open(os.path.splitext(a.out)[0] + '.timeline.json', 'w'), indent=1)
     if a.dry_run:
         print('captions:', ass_path)

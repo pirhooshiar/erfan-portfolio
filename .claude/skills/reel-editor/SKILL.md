@@ -18,7 +18,14 @@ Scripts are in `scripts/` next to this file, the caption font in `fonts/`. Work 
    - **Dead openings:** cut anything before the first strong word. The first word on screen is the hook.
    - **Fillers:** um and uh are cut automatically. Also drop a weak "so" or "like" at the start of a sentence with `--drop`.
    - **Accent words:** numbers are automatic. Add the stake words (zero, Claude, hype, legit, the challenge target) with `--accent-words`.
-   - **Series tag:** `--overlay "DAY N · <count>/<goal>|0|99"` runs for the whole video.
+   - **Series tag:** `--overlay "DAY N · <count>/<goal>|0|99"` runs for the whole video. Split it into ranges so it never shows at the same time as a card.
+   - **Redundancy:** cut any line that repeats an idea the video already makes (for example "let's see if it's real" before "hype or legit"). Each line must add something new, or it goes.
+   - **Cards** (`--card "style|label >> TEXT|start|end|y"`, edited seconds; `\N` is a line break, `*word*` is accent; `card` is a white box, `alert` an accent box):
+     - a quote card whenever the speaker quotes or paraphrases someone else, so viewers see instantly who said it;
+     - an `alert` card for the stake (what's lost if the challenge fails), timed to the word that names the goal;
+     - a "TOMORROW >>" tease over the last line, which gives a reason to follow and still lets the Reel loop.
+     Keep cards on the background above the head (y about 480–560), 3 lines at most, and only one at a time.
+   Get exact timings from a `--dry-run`, which writes `<out>.timeline.json` with every word on the edited timeline.
 4. **Render**: `python3 -I <skill>/scripts/edit.py --in raw.mov --words raw.words.json --out epN.mp4 --accent-words "..." --overlay "..." [--drop ...] [--music track.mp3]`. Takes about 1 s per second of video.
 5. **Check before showing**: grab 4 to 6 frames with ffmpeg, hstack them and look. The captions must never cover the mouth or eyes (raise the caption MarginV in edit.py if the subject sits low). Nothing may sit in the bottom 400 px or the right 140 px, where Instagram's buttons are. Check `ebur128` integrated loudness is about -14 to -16 LUFS.
 6. **Cover**: `python3 -I <skill>/scripts/cover.py --in raw.mov --t <sec> --title "LINE ONE|LINE TWO" --accent-line 2 --sub "Day N · <count> followers"`. Choose a frame where the eyes are open, the mouth is closed or smiling, and nothing is mid-blink. Headline: at most 2 lines and about 5 words, on the background above the face, never across it. Check `cover-grid.jpg`, which is the profile-grid crop.
