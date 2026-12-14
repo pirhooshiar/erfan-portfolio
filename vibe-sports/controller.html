@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#eef2f8">
+<title>AIR Remote</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d2433;--muted:#7a8296;--accent:#2aa8ff;--p:#2aa8ff}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+body{font-family:Nunito,ui-rounded,system-ui,sans-serif;color:var(--ink);background:#dfe5ef;display:flex;justify-content:center;
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.remote{position:relative;width:min(92vw,420px);height:100%;margin:10px 0;border-radius:60px 60px 70px 70px;
+  background:linear-gradient(90deg,#e9edf3,#ffffff 35%,#ffffff 65%,#e4e9f0);box-shadow:inset 0 2px 0 #fff, 0 20px 50px rgba(30,40,70,.25), inset 0 -6px 0 rgba(0,0,0,.04);
+  display:flex;flex-direction:column;align-items:center;padding:26px 22px 30px;gap:18px}
+.top{display:flex;align-items:center;justify-content:space-between;width:100%}
+.led{display:flex;gap:6px}.led i{width:22px;height:6px;border-radius:3px;background:#cfd6e2}
+.led i.on{background:var(--p);box-shadow:0 0 10px var(--p)}
+.status{font-weight:800;font-size:13px;color:var(--muted)}
+.pad{width:150px;height:150px;position:relative;margin-top:4px}
+.pad b{position:absolute;background:#2b3140;border-radius:8px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.35)}
+.pad .h{left:0;right:0;top:50px;height:50px}.pad .v{top:0;bottom:0;left:50px;width:50px}
+.pad button{position:absolute;width:50px;height:50px;z-index:2}
+.btnA{width:120px;height:120px;border-radius:50%;background:linear-gradient(180deg,#f4f6fa,#dfe4ec);box-shadow:0 8px 0 #c4cbd8,0 14px 24px rgba(0,0,0,.15);
+  font-size:56px;font-weight:900;color:#2b3140;display:grid;place-items:center;transition:transform .05s, box-shadow .05s}
+.small{display:flex;gap:26px;align-items:center}
+.sb{width:54px;height:54px;border-radius:50%;background:#eef1f6;box-shadow:0 4px 0 #c9d0dc;font-weight:900;font-size:22px;color:#596178;display:grid;place-items:center}
+.sb.home{width:64px;height:64px;background:#2b3140;color:#fff;box-shadow:0 4px 0 #11151d;font-size:13px}
+.btnB{width:100%;flex:1;min-height:120px;border-radius:36px;background:linear-gradient(180deg,#2b3140,#1b1f29);color:#fff;
+  box-shadow:0 8px 0 #0c0f15, 0 18px 30px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:transform .05s}
+.btnB .k{font-size:54px;font-weight:900;line-height:1}.btnB .s{font-size:14px;font-weight:800;opacity:.7}
+.down{transform:translateY(6px)!important;box-shadow:0 2px 0 #c4cbd8!important}
+.btnB.down{box-shadow:0 2px 0 #0c0f15!important}
+.hint{font-weight:900;font-size:17px;text-align:center;min-height:24px;color:var(--ink)}
+.brand{font-weight:900;letter-spacing:.3em;color:#c3cad6;font-size:16px}
+.meter{width:100%;height:8px;border-radius:4px;background:#e3e8f0;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2bd47d,#ffb21e,#ff4f7b);transition:width .08s}
+/* overlay */
+.gate{position:fixed;inset:0;background:rgba(20,26,40,.82);backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#fff;text-align:center;padding:30px;z-index:5}
+.gate h1{font-size:44px;font-weight:900;letter-spacing:.06em}
+.gate p{font-weight:700;opacity:.8;max-width:300px}
+.gate button,.gate input{font:inherit;font-weight:900;font-size:22px;padding:18px 40px;border-radius:999px;border:0;background:#2aa8ff;color:#fff;box-shadow:0 6px 0 #1370c2}
+.gate input{background:#fff;color:#1d2433;text-align:center;letter-spacing:.3em;width:220px;box-shadow:none;text-transform:uppercase}
+.hidden{display:none!important}
+.hapt{position:fixed;left:-100px;top:-100px;opacity:0}
+</style>
+</head>
+<body>
+<div class="remote">
+  <div class="top"><div class="led"><i></i><i></i><i></i><i></i></div><div class="status" id="status">Not connected</div></div>
+  <button class="btnA" id="A">A</button>
+  <div class="small">
+    <button class="sb" id="minus">−</button>
+    <button class="sb home" id="home">HOME</button>
+    <button class="sb" id="plus">+</button>
+  </div>
+  <div class="hint" id="hint">Point at the screen</div>
+  <div class="meter"><i id="meter"></i></div>
+  <button class="btnB" id="B"><span class="k">B</span><span class="s" id="bsub">hold</span></button>
+  <div class="small">
+    <button class="sb" id="center" title="Re-center pointer">◎</button>
+    <div class="brand">AIR</div>
+    <button class="sb" id="one">1</button>
+  </div>
+</div>
+
+<div class="gate" id="gate">
+  <h1>AIR</h1>
+  <p id="gateText">Your phone is the remote. Tap to turn on motion.</p>
+  <input id="codeIn" class="hidden" maxlength="4" placeholder="CODE" autocomplete="off">
+  <button id="go">Tap to connect</button>
+</div>
+<label class="hapt" id="haptL"><input type="checkbox" switch id="hapt"></label>
+
+<script src="js/vendor/peerjs.min.js"></script>
+<script type="module" src="js/controller.js"></script>
+</body>
+</html>
