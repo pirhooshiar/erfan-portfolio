@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room shot plan</title>
+<meta name="claude:search" content="An interactive 3D model of a small bedroom desk setup with camera positions for filming a vertical vibe-coding montage. Pick a shot to see where the tripod goes and a 9:16 preview of what that camera sees, with setup notes and a tidy-up checklist. Like a film storyboard or a set floor plan for a YouTube Shorts or Reels creator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4efe6,#15161b);--panel:light-dark(#fffdf8,#1f2128);--ink:light-dark(#1c1d22,#f1ede6);--mut:light-dark(#6c6a66,#a3a09a);--line:light-dark(#e4ddd0,#2e3039);--acc:#ff5a3c;--sup:light-dark(#20335c,#8fb0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+header{max-width:1240px;margin:0 auto;padding:28px 20px 10px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0;font-weight:900}
+header p{margin:8px 0 0;color:var(--mut);max-width:70ch}
+main{max-width:1240px;margin:0 auto;padding:12px 20px 40px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}
+#view{position:relative;border-radius:18px;overflow:hidden;background:light-dark(#e9e2d4,#0e0f13);min-height:520px}
+#view canvas{display:block;width:100%;height:100%}
+#view .help{position:absolute;left:14px;bottom:12px;font-size:13px;color:var(--mut);background:var(--panel);padding:4px 10px;border-radius:99px}
+.phone{background:#111;border-radius:30px;padding:10px;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.phone canvas{display:block;width:100%;aspect-ratio:9/16;border-radius:22px;background:#000}
+.phone .cap{color:#fff;font-size:13px;text-align:center;padding:8px 0 2px;font-weight:700}
+.shots{display:flex;gap:8px;overflow-x:auto;padding:16px 0 6px}
+.shots button{flex:none;font:inherit;font-weight:800;border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:99px;padding:10px 18px;min-height:44px;cursor:pointer}
+.shots button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.shots button:focus-visible{outline:3px solid var(--sup);outline-offset:2px}
+.detail{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-top:8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.card h2{font-size:26px;line-height:1.1;margin:0 0 4px}
+.card h3{font-size:18px;margin:0 0 10px}
+.when{color:var(--acc);font-weight:800}
+dl{display:grid;grid-template-columns:90px minmax(0,1fr);gap:6px 12px;margin:14px 0 0}
+dt{color:var(--mut);font-weight:700}dd{margin:0}
+ul{margin:0;padding-left:20px}li{margin:4px 0}
+.fix li b{color:var(--acc)}
+.prep{margin-top:16px}
+.prep ul{columns:2;column-gap:32px}
+.prep li{break-inside:avoid}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+@media(max-width:860px){.stage,.detail{grid-template-columns:minmax(0,1fr)}#view{min-height:380px}.phone{max-width:260px;margin:0 auto}.prep ul{columns:1}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Six camera spots in your room</h1>
+  <p>Your room, rebuilt from your photos. Pick a shot to see where the tripod goes (orange) and what the phone sees in vertical 9:16. Drag the room to look around.</p>
+</header>
+<main>
+  <div class="stage">
+    <div id="view"><span class="help">Drag to orbit · scroll to zoom</span></div>
+    <div class="phone"><canvas id="inset" width="360" height="640"></canvas><div class="cap" id="cap">Camera view</div></div>
+  </div>
+  <nav class="shots" id="shots" aria-label="Shots"></nav>
+  <section class="detail">
+    <div class="card" id="info"></div>
+    <div class="card fix"><h3>Fix before you roll</h3><ul id="fix"></ul></div>
+  </section>
+  <section class="card prep">
+    <h3>Prep for every shoot</h3>
+    <ul>
+      <li><b>You need a second camera.</b> Your phone is the controller, so the filming has to be done by another phone or an old one. A friend or your aunt can hold it for the handheld moments.</li>
+      <li><b>Game on the Acer (right), Claude on the HP (left).</b> Put the game fullscreen on the bigger, brighter screen. Turn screen brightness to max so it reads on camera.</li>
+      <li><b>Clear the top of the wardrobe.</b> The boxes and shoes show in the wide shots.</li>
+      <li><b>Tame the cables.</b> Zip-tie the bundle to the left desk leg, and push the power bar behind the PC tower.</li>
+      <li><b>Take the jackets off the door.</b> The door is in the edge of the play shot.</li>
+      <li><b>Make the bed flat.</b> Use the grey sheet with the duvet folded at the foot. It's the background of your reaction shot.</li>
+      <li><b>Light.</b> Film the talking parts in daylight with the window beside you. For night gameplay, turn off the ceiling light and let the screens and the RGB keyboard light you. A cheap LED strip behind the monitors adds a lot.</li>
+      <li><b>Lock the exposure.</b> Long-press on the screen in the camera app (AE/AF lock) so the bright monitor doesn't flicker the exposure.</li>
+    </ul>
+    <p class="note">Sizes are estimates from your photos: about 3.2 m × 3.3 m, queen bed against the window wall, IKEA wardrobe and desk on the same wall. Nudge positions to fit.</p>
+  </section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const T=THREE, PI=Math.PI;
+const SHOTS=[
+ {id:'hook',name:'1 · Hook + clap',when:'0–3 s · "Can I vibe code it?"',
+  cam:[2.15,1.15,2.25],look:[2.15,1.02,0.7],fov:62,pose:'sitTurned',screen:'game',
+  where:'Tripod in front of the dresser, about 1.3 m from you, lens at your eye level when seated (about 1.15 m).',
+  lens:'1x main camera',
+  why:'You turn the chair around to face the camera, with both monitors glowing behind you. This is the face of the video: the hook line, then the clap that cuts into the montage.',
+  fix:['Window light lands on your right side, which is good. Shoot it in daytime.','Put the game title screen on the Acer behind you as a teaser.']},
+ {id:'build',name:'2 · Building wide',when:'Montage · prompting and coding',
+  cam:[2.98,1.72,1.95],look:[2.05,0.95,0.25],fov:62,pose:'sit',screen:'code',
+  where:'Tripod in the corner by the door, about 1.7 m high, angled down across your right shoulder at the desk.',
+  lens:'1x, or 0.5x to fit the wardrobe in',
+  why:'The "he\'s actually building it" shot: you at the desk, both screens, the RGB keyboard. Grab several takes and use 1–2 seconds of each.',
+  fix:['The wardrobe top is in frame, so clear the boxes.','The cables under the desk are in frame, so tidy them.']},
+ {id:'pov',name:'3 · POV hands',when:'Payoff · phone becomes the remote',
+  cam:[2.55,1.72,1.42],look:[2.22,0.82,0.2],fov:70,pose:'sitPhone',screen:'game',
+  where:'Over your right shoulder, about 1.6 m high, looking down past your hands to the screen. Use a tripod behind the chair, or have someone hold it.',
+  lens:'0.5x ultra-wide',
+  why:'Pat\'s signature shot: the phone in your hands in the foreground and the game reacting on the monitor. Use it for the first QR scan and the cursor following your hand.',
+  fix:['Keep the phone screen tilted away from the camera so the controller UI reads.','Hide the laptop, or close it, so the frame stays clean.']},
+ {id:'play',name:'4 · Play wide',when:'Payoff · bowling swing, home run',
+  cam:[1.05,1.5,2.95],look:[2.25,1.05,0.95],fov:66,pose:'stand',screen:'game',
+  where:'Tripod on the far corner of the bed, near the headboard, about 1.45 m high, aimed at the desk past your left side.',
+  lens:'0.5x ultra-wide',
+  why:'Full-body swing with the screen in the same frame, so people see that your real swing moves the game. Stand about 1.6 m from the screen and roll the chair out of the way.',
+  fix:['Roll the chair to the door corner.','The jackets on the door sit at the right edge of frame, so take them off.']},
+ {id:'react',name:'5 · Reaction',when:'Payoff · "no way, it works"',
+  cam:[2.95,1.5,0.32],look:[2.2,1.35,1.9],fov:62,pose:'standFace',screen:'game',
+  where:'Small tripod or clamp at the right end of the desk, past the Acer, facing back into the room at face height.',
+  lens:'1x',
+  why:'Your face while you play: the strike, the home run, the trash talk in 2-player. The bed and window give a soft background with depth.',
+  fix:['The bed is the whole background, so make it flat and neat.','Clear the top of the dresser at the left edge of frame.']},
+ {id:'top',name:'6 · Top-down typing',when:'Montage · fast cuts',
+  cam:[2.25,1.88,0.62],look:[2.28,0.76,0.32],fov:55,pose:'sit',screen:'code',
+  where:'Phone on an overhead arm or held above the desk edge, looking straight down at the keyboard and your hands.',
+  lens:'1x',
+  why:'Quick 0.5-second cuts of the RGB keyboard and your hands typing. They are great for matching the beat of the song.',
+  fix:['Wipe the desk glass and remove the mug and bottles from the frame.']}
+];
+
+// renderer + scene
+const view=document.getElementById('view');
+const R=new T.WebGLRenderer({antialias:true,alpha:true});R.setClearColor(0,0);R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+view.prepend(R.domElement);
+const RI=new T.WebGLRenderer({canvas:document.getElementById('inset'),antialias:true});RI.setPixelRatio(Math.min(devicePixelRatio,2));RI.shadowMap.enabled=true;
+const S=new T.Scene();S.background=null;
+const M=(c,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.85},o));
+function box(w,h,d,mat,x,y,z,p=S){const m=new T.Mesh(new T.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m}
+
+// room: x west→east 0..3.2, z north→south 0..3.3, y up
+const W=3.2,D=3.3,H=2.45,wall=M(0xefe8d8),white=M(0xf7f5f0),dark=M(0x1b1c20),grey=M(0x8a8f98);
+const floor=new T.Mesh(new T.PlaneGeometry(W,D),M(0xcfc8bc));floor.rotation.x=-PI/2;floor.position.set(W/2,0,D/2);floor.receiveShadow=true;S.add(floor);
+function wallPlane(w,x,z,ry){const m=new T.Mesh(new T.PlaneGeometry(w,H),wall);m.position.set(x,H/2,z);m.rotation.y=ry;m.receiveShadow=true;S.add(m);return m}
+wallPlane(W,W/2,0,0);                 // north (desk wall)
+wallPlane(D,0,D/2,PI/2);              // west (window wall)
+wallPlane(D,W,D/2,-PI/2);             // east (door wall)
+wallPlane(W,W/2,D,PI);                // south
+const ceil=new T.Mesh(new T.PlaneGeometry(W,D),new T.MeshBasicMaterial({color:0xe9e4da}));ceil.rotation.x=PI/2;ceil.position.set(W/2,H,D/2);S.add(ceil);
+// window on west wall
+const win=new T.Mesh(new T.PlaneGeometry(0.85,1.3),new T.MeshBasicMaterial({color:0xdff1ff}));win.position.set(0.01,1.5,2.45);win.rotation.y=PI/2;S.add(win);
+box(0.04,0.06,0.95,white,0.02,0.83,2.45);box(0.04,1.4,0.06,white,0.02,1.5,1.98);box(0.04,1.4,0.06,white,0.02,1.5,2.92);
+// door on east wall
+box(0.04,2.03,0.82,M(0xf3f1ec),W-0.02,1.015,0.55);
+const jackets=box(0.18,0.75,0.5,M(0x15161a,{roughness:.4}),W-0.13,1.45,0.5);
+// wardrobe + boxes
+box(1.17,1.9,0.5,white,0.95,0.95,0.26);
+box(0.02,1.1,0.3,M(0xbfd0dc,{roughness:.1,metalness:.3}),0.86,1.1,0.52);
+const clutter=new T.Group();S.add(clutter);
+[[0.55,2.03,0.3,0.42,0.16,0.3,0x222],[0.6,2.12,0.28,0.36,0.14,0.28,0xfafafa],[1.05,2.06,0.25,0.34,0.22,0.3,0xc77a2a],[1.3,2.02,0.3,0.4,0.1,0.32,0xeeeeee]].forEach(([x,y,z,w,h,d,c])=>box(w,h,d,M(c),x,y,z,clutter));
+// desk
+const desk=M(0xf4f2ec);box(1.05,0.04,0.5,desk,2.15,0.74,0.25);box(0.04,0.72,0.5,desk,1.64,0.36,0.25);box(0.04,0.72,0.5,desk,2.66,0.36,0.25);
+box(0.2,0.42,0.42,dark,1.85,0.21,0.25); // PC tower
+const cables=box(0.5,0.03,0.4,M(0x111111),1.95,0.015,0.65); // cable mess
+box(0.25,0.3,0.25,white,2.95,0.15,0.2); // bin
+// screens with canvas textures
+function screenTex(kind){const c=document.createElement('canvas');c.width=512;c.height=300;const g=c.getContext('2d');
+ if(kind==='game'){const s=g.createLinearGradient(0,0,0,300);s.addColorStop(0,'#46b8ff');s.addColorStop(.55,'#bfe9ff');s.addColorStop(.55,'#c98d4f');s.addColorStop(1,'#8a5a2b');g.fillStyle=s;g.fillRect(0,0,512,300);
+  g.fillStyle='#e9c48f';g.beginPath();g.moveTo(200,165);g.lineTo(312,165);g.lineTo(440,300);g.lineTo(72,300);g.fill();
+  g.fillStyle='#fff';for(let r=0;r<4;r++)for(let i=0;i<=r;i++){g.beginPath();g.arc(256+(i-r/2)*14,150+r*-6+ (3-r)*0,5,0,7);g.fill()}
+  g.fillStyle='#ff5a3c';g.font='900 46px Archivo, sans-serif';g.textAlign='center';g.fillText('STRIKE!',256,90);}
+ else{g.fillStyle='#1d2230';g.fillRect(0,0,512,300);g.fillStyle='#2a3142';g.fillRect(0,0,120,300);
+  for(let i=0;i<20;i++){g.fillStyle=['#8fb0ff','#ff8a6b','#c9d1e0','#7be0a6'][i%4];g.fillRect(140+(i%3)*12,14+i*14,60+((i*37)%220),5)}}
+ const t=new T.CanvasTexture(c);return t}
+const TEX={game:screenTex('game'),code:screenTex('code')};
+function monitor(w,h,x,z,tex){const g=new T.Group();box(w+0.02,h+0.02,0.03,dark,0,0,0,g);
+ const s=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:tex}));s.position.z=0.017;g.add(s);
+ box(0.06,0.12,0.06,dark,0,-h/2-0.06,-0.02,g);g.position.set(x,0.76+0.12+h/2,z);S.add(g);return s}
+const leftScreen=monitor(0.52,0.31,1.92,0.12,TEX.code);
+const rightScreen=monitor(0.6,0.35,2.42,0.12,TEX.game);
+// laptop, keyboard
+box(0.31,0.012,0.22,grey,1.86,0.77,0.36);const lid=box(0.31,0.2,0.01,grey,1.86,0.87,0.25);
+const kb=box(0.44,0.02,0.14,M(0x222,{emissive:0x7a3cff,emissiveIntensity:.6}),2.3,0.77,0.38);
+box(0.08,0.1,0.08,white,2.12,0.81,0.33); // mug
+// bed: queen with frame against west wall, head at south
+box(1.62,0.42,2.1,white,0.81,0.21,2.25);box(1.56,0.2,2.02,M(0x9aa0aa),0.81,0.52,2.26);
+box(0.7,0.1,0.4,M(0xb4b8c0),0.5,0.67,3.0);box(1.62,0.35,0.06,white,0.81,0.62,3.28);
+// dresser on south wall
+box(0.8,1.24,0.42,white,2.1,0.62,3.07);
+const dresserTop=new T.Group();S.add(dresserTop);[[1.85,0.1],[2.0,0.2],[2.3,0.15]].forEach(([x,h])=>box(0.07,h,0.07,M(0xd56a5a),x,1.24+h/2,3.05,dresserTop));
+// rug
+const rug=new T.Mesh(new T.PlaneGeometry(0.6,0.9),M(0xd9d3c6));rug.rotation.x=-PI/2;rug.position.set(2.0,0.005,2.35);S.add(rug);
+
+// chair
+function makeChair(){const g=new T.Group();const c=M(0x232428);box(0.5,0.08,0.48,c,0,0.48,0,g);box(0.48,0.6,0.06,c,0,0.85,0.26,g);box(0.06,0.42,0.06,c,0,0.24,0,g);box(0.55,0.03,0.55,c,0,0.03,0,g);S.add(g);return g}
+const chair=makeChair();
+// person (built facing -z / north)
+const skin=M(0xb98a64),shirt=M(0x3f7f8c),pants=M(0x3a3f4a),phoneMat=M(0xf2f2f2);
+function makePerson(){const g=new T.Group(),p={g};
+ p.head=new T.Mesh(new T.SphereGeometry(0.11,24,16),skin);p.head.castShadow=true;g.add(p.head);[-0.04,0.04].forEach(x=>{const e=new T.Mesh(new T.SphereGeometry(0.016,8,8),M(0x111111));e.position.set(x,0.02,-0.1);p.head.add(e)});const hair=new T.Mesh(new T.SphereGeometry(0.115,24,12,0,PI*2,0,PI*0.45),M(0x1a1410));hair.position.y=0.01;p.head.add(hair);
+ p.torso=box(0.38,0.58,0.22,shirt,0,0,0,g);
+ p.legs=[box(0.15,0.85,0.16,pants,-0.1,0,0,g),box(0.15,0.85,0.16,pants,0.1,0,0,g)];
+ p.thighs=[box(0.15,0.15,0.45,pants,-0.1,0,0,g),box(0.15,0.15,0.45,pants,0.1,0,0,g)];
+ p.arms=[box(0.09,0.09,0.42,shirt,-0.22,0,0,g),box(0.09,0.09,0.42,shirt,0.22,0,0,g)];
+ p.phone=box(0.08,0.012,0.16,phoneMat,0,0,0,g);S.add(g);return p}
+const P=makePerson();
+function pose(kind){const sit=kind.startsWith('sit');P.thighs.forEach(t=>t.visible=sit);P.phone.visible=false;
+ if(sit){const ty=0.55;P.torso.position.set(0,ty+0.3,0.05);P.head.position.set(0,ty+0.72,0.03);
+  P.thighs.forEach((t,i)=>t.position.set(i?0.1:-0.1,ty,-0.18));P.legs.forEach((l,i)=>{l.scale.y=0.6;l.position.set(i?0.1:-0.1,0.25,-0.38)});
+  P.arms.forEach((a,i)=>{a.position.set(i?0.22:-0.22,ty+0.38,-0.2);a.rotation.x=0.35});
+  if(kind==='sitPhone'){P.phone.visible=true;P.phone.position.set(0,ty+0.32,-0.42);P.arms.forEach((a,i)=>{a.position.set(i?0.12:-0.12,ty+0.34,-0.22);a.rotation.x=0.5})}}
+ else{P.torso.position.set(0,1.16,0);P.head.position.set(0,1.58,0);P.legs.forEach((l,i)=>{l.scale.y=1;l.position.set(i?0.1:-0.1,0.425,0)});
+  P.arms.forEach((a,i)=>{a.position.set(i?0.25:-0.25,1.25,-0.18);a.rotation.x=i?-0.6:0.2});P.phone.visible=true;P.phone.position.set(0.25,1.4,-0.42);P.phone.rotation.x=-1}
+ if(kind==='sitTurned'){P.g.position.set(2.15,0,0.98);P.g.rotation.y=PI;chair.position.set(2.15,0,0.92);chair.rotation.y=PI}
+ else if(kind.startsWith('sit')){P.g.position.set(2.15,0,1.0);P.g.rotation.y=0;chair.position.set(2.15,0,1.05);chair.rotation.y=0}
+ else{P.g.position.set(2.25,0,1.75);P.g.rotation.y=0;chair.position.set(2.85,0,1.35);chair.rotation.y=-0.6}}
+
+// lights
+S.add(new T.HemisphereLight(0xfff6e8,0x8a7f70,0.75));
+const sun=new T.DirectionalLight(0xfff1dd,0.8);sun.position.set(-2.5,3,2.4);sun.target.position.set(1.6,0,1.6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-4});S.add(sun,sun.target);
+const glow=new T.PointLight(0x9fc4ff,0.6,3);glow.position.set(2.2,1.1,0.5);S.add(glow);
+
+// tripod markers
+const markers=SHOTS.map((s,i)=>{const g=new T.Group();const body=new T.Mesh(new T.BoxGeometry(0.08,0.15,0.03),M(0x666a72));g.add(body);
+ g.position.set(...s.cam);g.lookAt(...s.look);const legs=new T.Mesh(new T.CylinderGeometry(0.01,0.01,s.cam[1],6),M(0x666a72));legs.position.set(s.cam[0],s.cam[1]/2,s.cam[2]);S.add(g,legs);return {g:legs,body,cam:g}});
+const shotCam=new T.PerspectiveCamera(62,9/16,0.05,20);
+const helperCam=new T.PerspectiveCamera(62,9/16,0.1,1.1);const helper=new T.CameraHelper(helperCam);S.add(helper);
+
+// main orbit view
+const cam=new T.PerspectiveCamera(42,1,0.05,50);cam.position.set(5.6,5.2,5.8);
+const ctl=new T.OrbitControls(cam,R.domElement);ctl.target.set(1.7,0.6,1.5);ctl.enableDamping=true;ctl.maxPolarAngle=PI*0.48;ctl.update();
+function size(){const w=view.clientWidth,h=view.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+new ResizeObserver(size).observe(view);size();
+
+// UI
+const nav=document.getElementById('shots'),info=document.getElementById('info'),fix=document.getElementById('fix'),cap=document.getElementById('cap');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+nav.innerHTML=SHOTS.map((s,i)=>`<button data-i="${i}" aria-pressed="false">${esc(s.name)}</button>`).join('');
+let cur=0;
+function select(i){cur=i;const s=SHOTS[i];
+ nav.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ markers.forEach((m,j)=>m.body.material.color.set(j===i?0xff5a3c:0x666a72));
+ shotCam.position.set(...s.cam);shotCam.fov=s.fov;shotCam.lookAt(...s.look);shotCam.updateProjectionMatrix();
+ helperCam.position.copy(shotCam.position);helperCam.quaternion.copy(shotCam.quaternion);helperCam.fov=s.fov;helperCam.updateProjectionMatrix();helper.update();
+ pose(s.pose);rightScreen.material.map=TEX[s.screen];rightScreen.material.needsUpdate=true;
+ cap.textContent=s.name.replace(/^\d · /,'')+' · '+s.lens;
+ info.innerHTML=`<h2>${esc(s.name.replace(/^\d · /,''))}</h2><div class="when">${esc(s.when)}</div><p>${esc(s.why)}</p>
+  <dl><dt>Camera</dt><dd>${esc(s.where)}</dd><dt>Lens</dt><dd>${esc(s.lens)}</dd><dt>Height</dt><dd>${s.cam[1].toFixed(2)} m</dd></dl>`;
+ fix.innerHTML=s.fix.map(f=>`<li>${esc(f)}</li>`).join('');
+ try{history.replaceState(null,'','#'+s.id)}catch(e){}}
+nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)select(+b.dataset.i)});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')select((cur+1)%SHOTS.length);if(e.key==='ArrowLeft')select((cur+SHOTS.length-1)%SHOTS.length)});
+const start=SHOTS.findIndex(s=>'#'+s.id===location.hash);select(start<0?0:start);
+addEventListener('hashchange',()=>{const k=SHOTS.findIndex(s=>'#'+s.id===location.hash);if(k>=0&&k!==cur)select(k)});
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function loop(){ctl.update();
+ helper.visible=true;markers.forEach(m=>m.g.visible=m.cam.visible=true);R.render(S,cam);
+ helper.visible=false;markers.forEach(m=>m.g.visible=m.cam.visible=false);RI.setSize(RI.domElement.clientWidth,RI.domElement.clientHeight,false);RI.render(S,shotCam);
+ requestAnimationFrame(loop)}
+loop();
+}
+</script>
+</body>
+</html>
