@@ -1,0 +1,29 @@
+# Story ideas bank
+
+Mark an idea `[used: epNN]` when it's made. Add new ideas whenever you think of better ones.
+Every idea needs a strange world rule **and** a twist. Keep it visual and kid-friendly.
+
+- [used: ep01] Everyone gets a power at 10; I didn't. Twist: I'm the only one immune to the kid who cancels powers.
+- [ ] Your shadow does what you really want to do. Mine has been sitting perfectly still for 3 years. Twist: it's been holding something back.
+- [ ] At 12 you get a pet that matches your personality. Everyone gets dragons and wolves. I got a snail. Twist: the snail is the only one that can't be stopped.
+- [ ] Every lie you tell grows your nose a block. The mayor's nose reaches the next town. Twist: the narrator's nose has never grown, and that's suspicious.
+- [ ] When you turn 13, a number over your head shows how many days until you meet your best friend. Mine says 0.
+- [ ] Half the world is always day and half is always night. Kids from the dark side aren't allowed to cross. I found a hole in the fence.
+- [ ] Every time someone forgets you, you fade a little. I'm almost transparent. Twist: the one person who remembers is the one I forgot.
+- [ ] You can trade years of your life at the corner store. My grandpa looks 12. I look 70.
+- [ ] Your hair color changes with your mood. I've been grey my whole life, until today.
+- [ ] Everyone's voice is stored in a jar when they're born. Someone stole mine. Twist: I find it in my little brother's room.
+- [ ] Gravity switches off for one hour every Tuesday. Everyone ties themselves down. I forgot.
+- [ ] Your reflection is a different person who lives on the other side. Mine just waved first.
+- [ ] Every school has a teacher who can freeze time. Ours is the lunch lady.
+- [ ] When you sneeze you teleport. I have allergies.
+- [ ] Your height is based on how many people believe in you. I'm 2 blocks tall.
+- [ ] Every birthday, you swap bodies with a random kid for one day. This year I got the school bully.
+- [ ] Clouds rain whatever the town is feeling. Today it's raining spaghetti.
+- [ ] You can see a timer over everyone's head counting down to their next big mistake. My mom's says 3 seconds.
+- [ ] Mirrors show who you'll be in 20 years. My mirror is empty.
+- [ ] Each family is allowed one wish per generation. Grandpa used ours on a sandwich.
+- [ ] The town's houses walk to a new spot every night. Ours keeps trying to run away.
+- [ ] At 11, a color is assigned to you and you can only see that color. Mine is the color no one's ever seen.
+- [ ] Animals can vote. The ducks just won the election.
+- [ ] Every kid's drawings come to life at midnight. I drew a monster as a joke.

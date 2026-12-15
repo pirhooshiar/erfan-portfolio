@@ -1,0 +1,4 @@
+episodes/*/images/
+episodes/*/*.mp3
+episodes/*/*.mp4
+episodes/*/review_sheet.jpg
