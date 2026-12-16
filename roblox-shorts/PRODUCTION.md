@@ -124,7 +124,8 @@ Output: `narration.mp3`, `words.json`, `audio_mix.mp3`. Duration must be 70–10
 extend the script once and rerun (this is the 1 allowed TTS redo).
 
 **Music (owner rule, Dec 16): EVERY episode uses "Numbers", the owner's original song, from start
-to finish. Never the piano, never alternate, never switch halfway.** (The owner rejected the piano.)
+to finish. Never the piano, never alternate, never switch halfway.** (The owner rejected the piano.) **The owner picks the music.** Never choose,
+generate or swap in a different song on your own; keep "Numbers" until the owner names a new one.
 Music must be clearly audible and
 energetic, a bit louder than a normal background bed, but the voice must always stay easy to understand.
 ```bash
