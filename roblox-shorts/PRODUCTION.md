@@ -75,6 +75,18 @@ pipeline/audio.sh episodes/epNN
 Output: `narration.mp3`, `words.json`, `audio_mix.mp3`. Duration must be 70–100 s; if not, trim or
 extend the script once and rerun (this is the 1 allowed TTS redo).
 
+**Music (owner rule: always dramatic, always switches to piano).** Every episode uses two tracks:
+the owner's "Numbers" instrumental under the setup, then a 2 s crossfade into the dramatic piano
+(`assets/music/piano_dramatic.mp3`, original ElevenLabs track) at the **turning point** (the moment the
+problem hits or the twist starts, usually 50–65% in; e.g. ep02 switched at "Halfway up, a huge storm hit").
+Find that sentence's start time in `words.json`, then:
+```bash
+pipeline/mix.sh episodes/epNN <switch_seconds>
+```
+This overwrites `audio_mix.mp3`. "Numbers" lives at `assets/music/private/numbers.mp3`, which is
+git-ignored (copyrighted, the repo is public). If it is missing, `mix.sh` falls back to
+`bed_mellow_92bpm.mp3`: say so in the daily report. Never generate new music; reuse these files.
+
 ## 4. Visuals (≤ 10 images)
 
 Character references are already uploaded to Higgsfield (reuse these media IDs, no re-upload needed):
@@ -172,5 +184,4 @@ Write `episodes/epNN/metadata.md`:
    episode title, duration, Higgsfield credits spent today, credits left, anything the manager flagged.
 4. Do not post to YouTube. The owner reviews and uploads.
 
-Music note: default bed is `assets/music/bed_mellow_92bpm.mp3` (original, claim-free). The owner may swap
-in their own track when uploading.
+Music note: see section 3. "Numbers" may get a Content ID claim; the piano track is original and claim-free.
