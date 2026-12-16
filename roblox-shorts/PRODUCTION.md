@@ -141,7 +141,8 @@ Character references are already uploaded to Higgsfield (reuse these media IDs, 
 
 | Character | File | Higgsfield media_id |
 |---|---|---|
-| Narrator kid (red hoodie) | `assets/characters/kid.jpg` | `be51d10a-aac7-4717-b570-b19c80aa427b` |
+| **Blokko (USE THIS, yellow Roblox style)** | `assets/characters/blokko_yellow.png` | job `8bd2ba9c-8db6-4e6f-8d8a-fee3c04bec4c` |
+| Old Blokko (skin-tone, retired) | `assets/characters/kid.jpg` | `be51d10a-aac7-4717-b570-b19c80aa427b` |
 | Rex | `assets/characters/rex.jpg` | `f28120e4-8d27-4e53-8795-3a038bd7657f` |
 | Sister | `assets/characters/sister.jpg` | `2e06bfa5-3d08-4b0f-bb25-7f7ceadf7cd3` |
 
@@ -157,6 +158,13 @@ reference once, save it in `assets/characters/`, upload it and add it here.
    `medias: [{value: <character media_id>, role: "image_references"}]` for each recurring character in the
    shot (none for scenes without them). Prompt rules:
    - Start with "The exact same blocky toy avatar from the reference image (describe outfit) …".
+   - **Look: Roblox-style, NOT LEGO (owner rule, Dec 16).** Ep04 came out looking like LEGO minifigs. Every
+     character, crowds included, is a classic blocky game avatar: bright solid **yellow** skin, square block
+     head with a simple printed face (dot eyes, small smile), rectangular block torso, arms and legs,
+     rounded fingerless hands. Worlds are smooth low-poly blocky game maps. Put this in every prompt (new heroes too: generate them yellow-skinned in this style):
+     "All characters are classic blocky game avatars with bright yellow skin, square block heads and simple
+     printed faces, rectangular block arms and legs. Smooth plastic, no studs, NOT LEGO minifigures (no
+     claw hands, no cylinder heads)." Manager gate 2 rejects any LEGO-looking shot (studs, C-claw hands).
    - End with "Glossy high-quality 3D game render, cinematic lighting, vivid colors. No text, no logos."
    - For an expression change on the same shot, pass that shot's image job as a reference with
      "Keep this exact scene … only change: the face now shows …".
