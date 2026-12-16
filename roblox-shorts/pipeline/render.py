@@ -11,6 +11,24 @@ cache={}
 def img(n):
     if n not in cache: cache[n]=load(n)
     return cache[n]
+# Kling video clips: if episodes/epNN/images/<name>.mp4 exists, that shot plays the clip instead of a still.
+# Optional 11th shot field = seconds into the clip to start from (lets one 5-10 s clip feed several shots).
+class Clip:
+    def __init__(s,path): s.cap=cv2.VideoCapture(path); s.pos=-1; s.fr=None; s.dur=s.cap.get(cv2.CAP_PROP_FRAME_COUNT)/max(1,s.cap.get(cv2.CAP_PROP_FPS))
+    def at(s,sec):
+        sec=min(sec,s.dur-0.05)
+        if s.fr is None or sec<s.pos-1e-3 or sec-s.pos>0.5:
+            s.cap.set(cv2.CAP_PROP_POS_MSEC,sec*1000); ok,s.fr=s.cap.read(); s.pos=s.cap.get(cv2.CAP_PROP_POS_MSEC)/1000
+        while s.pos<sec:
+            ok,f=s.cap.read()
+            if not ok: break
+            s.fr=f; s.pos=s.cap.get(cv2.CAP_PROP_POS_MSEC)/1000
+        return s.fr
+clips={}
+def clip(n):
+    if n not in clips:
+        p=f'{EP}/images/{n}.mp4'; clips[n]=Clip(p) if os.path.exists(p) else None
+    return clips[n]
 # shots.json "shots": [start,end,image,blink(0/1),z0,z1,[cx0,cy0],[cx1,cy1],shake,fx]  (last end may be "end")
 S=[tuple(x[:6])+(tuple(x[6]),tuple(x[7]))+tuple(x[8:]) for x in CFG['shots']]
 S=[(s[0],DUR if s[1]=='end' else s[1])+s[2:] for s in S]
@@ -27,7 +45,7 @@ def noise(t,seed,f=9.0):
     return math.sin(t*f*1.0+seed)*0.6+math.sin(t*f*2.3+seed*1.7)*0.4
 def frame(t):
     i=next(k for k,s in enumerate(S) if s[0]<=t<s[1]) if t<DUR else len(S)-1
-    st,en,fn,bl,z0,z1,c0,c1,shake,fx=S[i]
+    st,en,fn,bl,z0,z1,c0,c1,shake,fx=S[i][:10]
     p=ease(min(1,max(0,(t-st)/(en-st))))
     z=z0+(z1-z0)*p
     z*=1+0.004*math.sin(2*math.pi*t/3.2)  # breathing
@@ -51,8 +69,10 @@ def frame(t):
         if k=='lightsup':
             tt=float(v); bright=0.55+0.45*ease(min(1,max(0,(t-tt)/0.8)))
         if k=='fadeout' and t>en-1.5: bright=max(0,(en-t)/1.5)
-    src=img(fn)
-    if bl and i in blinks and any(0<=t-b<0.14 for b in blinks[i]): src=img(fn+'_blink')
+    off=S[i][10] if len(S[i])>10 else 0.0
+    c=clip(fn)
+    src=c.at(off+dt) if c else img(fn)
+    if not c and bl and i in blinks and any(0<=t-b<0.14 for b in blinks[i]): src=img(fn+'_blink')
     sh_,sw_=src.shape[:2]
     cw=sw_/z; ch=cw*H/W
     if ch>sh_: ch=sh_; cw=ch*W/H

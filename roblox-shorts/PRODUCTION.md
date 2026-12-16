@@ -19,20 +19,29 @@ Read this whole file before doing anything. Follow it in order. Do not improvise
 
 ## 1. Budget (hard limits, per episode)
 
+Owner feedback (Dec 16): **characters must move.** Graphics don't need to be perfect, but no more
+all-still episodes. Simple movement (waving, walking, falling, turning, mouth opening) is enough.
+
 | Resource | Limit | Notes |
 |---|---|---|
-| Kling credits | **≤ 36** (about 15 scene images + 1 thumbnail at 2 credits, + 2 redos) | Images only: `kling-image-v4_0`, 2k, 9:16, imageCount 1 |
-| Kling video clips | **0** | Disabled unless the owner says otherwise in this file |
+| **Total Kling credits** | **≤ 80 per episode** | The owner can change this number here |
+| Scene images | ≤ 12 images (≈ 24 credits) | `kling-image-v4_0`, 2k, 9:16, imageCount 1 |
+| Thumbnail art | 1 image (2 credits) | see section 6 |
+| **Motion clips** | **≤ 50 credits** (aim for 5–8 clips) | `image_to_video`, `kling-video-v3_0_turbo`, 720p, 5 s; see section 4b |
+| Redos | ≤ 2 images + ≤ 1 clip per episode | Only when the manager rejects one |
 | ElevenLabs TTS | 1 narration (≤ 2,600 chars) + at most 1 redo | Voice: Liam `TX3LPaxmHKxFdv7VOQHJ` |
 | ElevenLabs music | **0** | Reuse `assets/music/` beds |
-| Image redos | ≤ 2 per episode, ≤ 1 per shot | Only when the manager rejects a shot |
 
 Rules:
-1. First call: `query_membership_and_credits`. If the balance is **< 36**, do **not** generate any images.
-   Still write the script, make the audio, write the metadata, commit those, and report
-   "Kling credits low (N left): top up to get today's video".
+1. First call: `query_membership_and_credits`. Decide the mode **once**, before any generation:
+   - balance **≥ 80** → full episode with motion clips.
+   - **30–79** → stills-only episode (no clips) and say "credits low, today's episode has no motion".
+   - **< 30** → no Kling at all: write the script, make the audio and metadata, commit, and report
+     "Kling credits low (N left): top up to get today's video".
 2. Write every credit spent to `ledger.csv` (date, episode, item, credits, balance_after).
-3. Never resubmit a failed Kling job automatically. One failure is noted, that shot reuses another image.
+   After the **first** clip, read its `creditsConsumed` and work out how many clips fit in the 50-credit
+   motion budget. Never go over it. Note the per-clip price in the daily report.
+3. Never resubmit a failed Kling job automatically. One failure is noted, that shot falls back to the still.
 4. If anything fails twice, stop that step, deliver what exists and report it. Never retry in a loop.
 
 ## 2. Story (new and engaging every day)
@@ -61,9 +70,12 @@ pipeline/audio.sh episodes/epNN
 Output: `narration.mp3`, `words.json`, `audio_mix.mp3`. Duration must be 70–100 s; if not, trim or
 extend the script once and rerun (this is the 1 allowed TTS redo).
 
-## 4. Visuals (≤ 15 images)
+## 4. Visuals (≤ 12 images)
 
-1. Plan 12–15 shots from `words.json` timings (one shot per story beat, 3–8 s each, cut on sentence starts).
+1. Plan **18–30 shots** from `words.json` timings: fast cuts, **1.5–4 s each**, cut on sentence starts
+   (the genre cuts every 1–2 s). One image can serve several shots with different crops/zooms, and one
+   motion clip can serve 2–3 shots (use the clip offset field). Mark which 5–8 beats get motion: the hook,
+   the funniest action, the turning point, the climax, the ending.
 2. Generate each image with Kling `image_to_image` (characters in the shot) or `text_to_image` (no recurring
    character). For recurring characters, upload `assets/characters/<name>.jpg` with `file_upload` once per
    day and pass it as `image_1` (and `image_2` for a second character). Prompt rules:
@@ -76,12 +88,29 @@ extend the script once and rerun (this is the 1 allowed TTS redo).
    text or logos (check shoes and shirts for brand marks), story readable from images alone.
    At most 2 redos total.
 
+## 4b. Motion clips (the characters move)
+
+1. For each motion beat, animate that beat's approved scene image with `image_to_video`,
+   model `kling-video-v3_0_turbo`, `resolution` 720p, `duration` 5 (only use 10 if it costs the same per
+   second and one clip will feed 2–3 shots). Input `first_image` = the scene image's Kling URL.
+2. Prompt = **one or two simple, clear actions** in toy-avatar style, e.g. "The blocky toy kid waves both
+   arms in excitement, then jumps once. His printed face switches to a big open-mouth smile. Stiff,
+   bouncy, stylized toy-game animation, camera mostly still." Good actions: waving, pointing, walking
+   toward camera, falling over, jumping, turning head, shaking, hugging, mouth opening (talking/shouting),
+   crying, running. Keep the camera mostly still. No new characters appearing.
+3. Download each clip immediately to `episodes/epNN/images/<shot_name>.mp4` (same name as its still).
+   The renderer automatically plays the clip for any shot whose image has an `.mp4` next to it.
+4. Manager gate 2 also covers clips: character stays recognizable, no melting/morphing faces, no text.
+   A broken clip is simply dropped (the shot uses the still), no regeneration loops.
+
 ## 5. Assemble
 
 1. Write `episodes/epNN/shots.json` (see `episodes/ep01/shots.json` for the exact format):
    `[start, end, image, blink, z0, z1, [cx0,cy0], [cx1,cy1], shake, fx]`; fx options:
    `punch:t1,t2` `shakefrom:t` `impact:t` `flicker:t` `glitch` `cold` `lightsup:t` `fadeout`.
    Use `"end"` as the last shot's end. Add `keywords` (yellow caption words).
+   Optional 11th field = seconds into the motion clip to start from, e.g. reuse `s05_cake.mp4` at 0.0 for
+   one shot and at 2.5 for a later shot. Stills still get blinks; clips already move.
 2. Eyes for blinking: for each close-up with a clear face, find eye boxes with
    `python3 pipeline/find_eyes.py <image> x0 y0 x1 y1`, verify with a crop, add to `eyes`, then
    `python3 pipeline/blink.py episodes/epNN`. Set `blink` to 1 on those shots.
