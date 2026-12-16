@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Usage: pipeline/mix.sh episodes/epNN [numbers|piano]
 # Rebuilds audio_mix.mp3 with ONE song for the whole episode (owner rule: never switch mid-video).
-# Songs alternate by episode: even episode numbers = piano, odd = "Numbers". Pass a name to override.
+# Owner rule (2026-12-16): every episode uses "Numbers", the original song. No piano, no alternating.
 # Levels: music sits clearly under the voice but loud enough to keep energy (piano is boosted more).
 set -euo pipefail
 EP="$1"; D0="$(dirname "$0")/../assets/music"
 N=$(basename "$EP" | tr -dc '0-9'); N=$((10#$N))
-PICK="${2:-$([ $((N % 2)) -eq 0 ] && echo piano || echo numbers)}"
+PICK="${2:-numbers}"  # owner rule: ALWAYS "Numbers" (the original song). Piano only if numbers.mp3 is missing.
 if [ "$PICK" = numbers ] && [ -f "$D0/private/numbers.mp3" ]; then T="$D0/private/numbers.mp3"; V=0.42
 elif [ "$PICK" = numbers ]; then echo "WARNING: Numbers missing, using piano"; T="$D0/piano_loop.mp3"; V=0.5
 else T="$D0/piano_loop.mp3"; V=0.5; fi
