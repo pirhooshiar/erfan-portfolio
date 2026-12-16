@@ -49,62 +49,67 @@ Rules:
 4. If anything fails twice, stop that step, deliver what exists and report it. Never retry in a loop.
 5. Always pass `max_credits` equal to the quote when a tool accepts it.
 
-## 2. Story — BLOKKO SCRIPT RULES (owner's 10-video test, ep04–ep13)
+## 2. Story — SCRIPT RULES FOR THE BLOKKO CHANNEL (owner, Dec 16; replaces all earlier story rules)
 
-These rules replace all earlier story rules. The Manager checks every one at gate 1 and gate 3.
+The Manager checks every rule at gate 1 (script) and gate 3 (final video).
 
-**Schedule (two-part test).** Repeat: regular → Part 1 → Part 2.
-ep04 regular · ep05 P1 · ep06 P2 · ep07 regular · ep08 P1 · ep09 P2 · ep10 regular · ep11 P1 · ep12 P2 · ep13 regular.
-- Part 1 is a full story beat that ends on a real cliffhanger (the loop rule 15 does not apply to a Part 1);
-  its last line may tease Part 2 because Part 2 exists (rule 16). Write both parts' scripts together when
-  making Part 1 and save the Part 2 script as `episodes/epNN+1/script.txt` so the story is planned.
-- Part 2 opens with its own hook (rules 4–8), must make sense to someone who never saw Part 1 (one fast
-  line of recap at most), reuses Part 1's cast and world, and ends with the payoff + loop.
-- Titles: "… (Part 1)" / "… (Part 2)". In the daily report remind the owner to set Part 2 as the
-  "related video" on Part 1 in YouTube Studio.
-- After ep13, stop and give the owner a summary table (episode, type, title structure, cover colours) to
-  compare against YouTube stats.
+**Schedule.** Two kinds of video, alternating: **even episode numbers = Type A (standalone)**,
+**odd episode numbers = Type B (Blokko series)**. ep04 = A, ep05 = B (series episode 1), ep06 = A, …
+After ep13, give the owner a summary table (episode, type, title, hook line, cover colours) to compare
+with YouTube stats.
 
-**Character**
-1. Blokko (red hoodie, brown messy hair: `assets/characters/kid.jpg`) is the main character in every video.
-   Same look, same voice (Liam), same personality: a dry, funny underdog who never quits.
-2. Blokko narrates in first person, **present tense** ("I open the door", not "I opened").
-3. Blokko is on screen in the first frame.
+### Type A: standalone
+1. A new main character and a new world in every video (make a new character reference first, see sec. 4).
+2. Open with "In this world," followed straight away by the rule of that world.
+3. The rule must be strange or unsettling enough to make people curious.
+   Good: "In this world, your shadow does what you secretly want." Weak: "In this world, everyone gets a power."
+4. The story is complete in one video.
 
+### Type B: Blokko series
+5. Blokko is the main character in every episode. Same look (`assets/characters/kid.jpg`), same voice,
+   same personality.
+6. Told by Blokko in first person, present tense.
+7. Blokko is on screen in the first frame.
+8. Each episode continues the bigger story (read and then update `BLOKKO_SERIES.md`) but must make sense
+   to someone who has seen no other episode.
+9. Never open with a recap or "last time."
+10. Never put "Part 1" or "Part 2" in the title. Put the series episode number in the description only
+    (e.g. "Blokko's story, episode 3.").
+
+### Both types
 **Hook**
-4. Never open with "In this world" or any setup line.
-5. The first spoken line is the twist itself, **10 words max** ("Everyone got a dragon. I got a snail.").
-6. The voice starts immediately. No intro, logo, fade or pause.
-7. The opening frame is the most dramatic image in the video, already in motion: shot 1 **must be a motion
-   clip** of the climax-level image with Blokko in it.
-8. The hook line is big on-screen text from frame 0: set `"hook": {"text": "<line 1>", "until": <end time of
-   line 1 from words.json>}` in `shots.json`. The text fills the top quarter of the frame, so compose shot 1
-   with Blokko's face in the lower two thirds (use the shot's crop centre to push him down if needed).
+11. The first line creates a mystery or a problem. It never explains the whole story up front.
+12. The voice starts immediately. No intro, logo, fade or pause.
+13. The opening frame is the most dramatic image in the video, already in motion: shot 1 **must be a
+    motion clip**.
+14. The hook line is big on-screen text from frame 0: set `"hook": {"text": "<line 1>", "until": <end time
+    of line 1 from words.json>}` in `shots.json`. The text fills the top quarter of the frame, so keep the
+    main character's face in the lower two thirds of shot 1. Keep line 1 short enough to fit (≤ 14 words).
 
 **Stakes**
-9. Line 2 states what Blokko wants or stands to lose.
+15. Right after the hook, state what the main character wants or stands to lose.
 
 **Body**
-10. Visuals and beats change constantly: no shot longer than 3 s, 28+ shots per episode.
-11. Short sentences, simple words.
-12. Raise one question early; don't answer it until the end.
-13. Burned-in captions on every line (the renderer does this).
+16. Visuals and beats change constantly: no shot longer than 3 s, 28+ shots per episode.
+17. Short sentences, simple words.
+18. Raise one question early and don't answer it until the end.
+19. Tone leans dramatic and suspenseful, not just cute (still kid-safe: no gore, no real brands/people).
+20. Burned-in captions on every line (the renderer does this).
 
 **Ending**
-14. The payoff or twist lands at the very end.
-15. The last line leads back into the first line so the video loops (no fade-out: do not use the `fadeout` fx;
-    cut hard on the last word).
-16. No outro, no "like and subscribe", no "part 2?" unless Part 2 exists.
+21. The payoff or twist lands at the very end.
+22. The last line leads back into the first line so the video loops (never use the `fadeout` fx).
+23. No outro and no "like and subscribe" (in the video or the caption).
+24. Type B episodes may end on a cliffhanger (then the cliffhanger replaces the loop line). Type A never does.
 
 **Title and cover**
-17. Title under 50 characters, never starting with "In This World".
-18. Every video uses a different title structure (statement, question, quote, number, "POV:", "I …",
-    warning…) and a different cover colour scheme (`--accent` plus a different background palette in the
-    thumbnail art prompt). Check `episodes/LOG.md` so neither repeats within the test.
+25. Title under 50 characters, built around the hook.
+26. Each video gets a different cover colour scheme (`--accent` plus a different palette in the thumbnail
+    art prompt; check `episodes/LOG.md` so none repeats).
+27. Type B covers always show Blokko clearly.
 
-**Still applies:** 300–400 words (70–100 s), kid-friendly, no real brands/people/logos, no gore, never repeat
-a premise or twist from `episodes/LOG.md`, exciting visuals (storms, giants, chases, powers).
-Write `episodes/epNN/script.txt`; mark the idea used in `IDEAS.md`.
+**Still applies:** 300–400 words (70–100 s), Liam's voice for every video, never repeat a premise or twist
+from `episodes/LOG.md`. Write `episodes/epNN/script.txt`; mark the idea used in `IDEAS.md`.
 4. **Manager gate 1 (script)**: manager checks novelty vs LOG.md, hook strength in first 2 seconds,
    escalation, twist, word count, kid-safety. Approve or one revision.
 
@@ -210,8 +215,8 @@ reference once, save it in `assets/characters/`, upload it and add it here.
 ## 7. Title, caption, hashtags
 
 Write `episodes/epNN/metadata.md`:
-- **Title**: rules 17–18 in section 2 (under 50 chars, never "In This World", new structure each time).
-- **Caption** (1–2 short lines that tease the twist without spoiling it, then "Follow for a new story every day!").
+- **Title**: rule 25 in section 2 (under 50 chars, built around the hook; never "Part 1/2").
+- **Caption** (1–2 short lines that tease the twist without spoiling it, no "like/subscribe/follow" line; Type B adds "Blokko's story, episode N.").
 - **Hashtags**: 3 in the caption + up to 12 total, mixing broad and niche, e.g.
   `#shorts #roblox #robloxstory #blokko #animation #storytime` plus 3–5 specific to the episode.
 
