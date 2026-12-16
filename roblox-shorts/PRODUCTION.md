@@ -21,14 +21,14 @@ Read this whole file before doing anything. Follow it in order. Do not improvise
 
 | Resource | Limit | Notes |
 |---|---|---|
-| Kling credits | **≤ 34** (about 15 images at 2 credits + 2 redos) | Images only: `kling-image-v4_0`, 2k, 9:16, imageCount 1 |
+| Kling credits | **≤ 36** (about 15 scene images + 1 thumbnail at 2 credits, + 2 redos) | Images only: `kling-image-v4_0`, 2k, 9:16, imageCount 1 |
 | Kling video clips | **0** | Disabled unless the owner says otherwise in this file |
 | ElevenLabs TTS | 1 narration (≤ 2,600 chars) + at most 1 redo | Voice: Liam `TX3LPaxmHKxFdv7VOQHJ` |
 | ElevenLabs music | **0** | Reuse `assets/music/` beds |
 | Image redos | ≤ 2 per episode, ≤ 1 per shot | Only when the manager rejects a shot |
 
 Rules:
-1. First call: `query_membership_and_credits`. If the balance is **< 34**, do **not** generate any images.
+1. First call: `query_membership_and_credits`. If the balance is **< 36**, do **not** generate any images.
    Still write the script, make the audio, write the metadata, commit those, and report
    "Kling credits low (N left): top up to get today's video".
 2. Write every credit spent to `ledger.csv` (date, episode, item, credits, balance_after).
@@ -89,7 +89,21 @@ extend the script once and rerun (this is the 1 allowed TTS redo).
 4. **Manager gate 3 (final)**: duration 70–100 s, captions in sync, every beat has a matching image, no
    black frames, metadata ready. Approve or one fix round.
 
-## 6. Title, caption, hashtags
+## 6. Thumbnail (every episode)
+
+1. Generate **one** thumbnail art image (2 credits) with `image_to_image` from the hero's character ref:
+   the hero big, centered and close to camera with an **exaggerated** expression (shocked, terrified,
+   amazed), the episode's key prop or power around them, background "explosive bright radial sunburst
+   of saturated colors, sparkles, comic-style energy bursts", "empty clean space in the top third for a
+   title", "hyper-saturated colors, high contrast, punchy cartoon 3D game render. No text, no letters, no logos."
+2. Add the graphics:
+   `python3 pipeline/thumbnail.py ART.png episodes/epNN/thumbnail.jpg --title "2-5 WORD HOOK" --sticker "1-3 WORD TWIST TEASE"`
+   (optional `--arrow X,Y` pointing at something surprising, `--accent "#hex"` sticker colour).
+   Title = the setup ("EVERYONE GOT POWERS…"), sticker = the twist tease ("EXCEPT ME!"). Never spoil the ending.
+3. The Manager checks it at gate 3: readable at phone-thumbnail size, face not covered, no logos.
+4. Commit `thumbnail.jpg` (it's small) and send it to the owner with the video.
+
+## 7. Title, caption, hashtags
 
 Write `episodes/epNN/metadata.md`:
 - **Title** (≤ 60 chars, curiosity hook, e.g. "In This World, Everyone Gets a Power at 10… Except Me").
@@ -97,12 +111,13 @@ Write `episodes/epNN/metadata.md`:
 - **Hashtags**: 3 in the caption + up to 12 total, mixing broad and niche, e.g.
   `#shorts #roblox #robloxstory #inthisworld #animation #storytime` plus 3–5 specific to the episode.
 
-## 7. Deliver
+## 8. Deliver
 
+0. Shorts tip for the owner: in the YouTube app, pick a custom thumbnail for the Short with `thumbnail.jpg`, or use it as the cover for TikTok/Reels.
 1. Append the episode to `episodes/LOG.md` (number, date, title, premise, twist) and update `ledger.csv`.
-2. Commit **only** text files (script, shots.json, words.json, metadata.md, LOG.md, IDEAS.md, ledger.csv).
+2. Commit **only** text files and the thumbnail (script, shots.json, words.json, metadata.md, thumbnail.jpg, LOG.md, IDEAS.md, ledger.csv).
    Images and mp4/mp3 files are git-ignored. Push to the branch named in the scheduled task.
-3. Send `final.mp4` and `metadata.md` to the owner with SendUserFile, and finish with a short report:
+3. Send `final.mp4`, `thumbnail.jpg` and `metadata.md` to the owner with SendUserFile, and finish with a short report:
    episode title, duration, credits spent today, credits left, anything the manager flagged.
 4. Do not post to YouTube. The owner reviews and uploads.
 
