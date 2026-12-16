@@ -83,17 +83,16 @@ pipeline/audio.sh episodes/epNN
 Output: `narration.mp3`, `words.json`, `audio_mix.mp3`. Duration must be 70–100 s; if not, trim or
 extend the script once and rerun (this is the 1 allowed TTS redo).
 
-**Music (owner rule: always dramatic, always switches to piano).** Every episode uses two tracks:
-the owner's "Numbers" instrumental under the setup, then a 2 s crossfade into the dramatic piano
-(`assets/music/piano_dramatic.mp3`, original ElevenLabs track) at the **turning point** (the moment the
-problem hits or the twist starts, usually 50–65% in; e.g. ep02 switched at "Halfway up, a huge storm hit").
-Find that sentence's start time in `words.json`, then:
+**Music (owner rule, Dec 16): ONE song for the whole episode, never switch halfway.** Songs alternate
+by episode: **odd episodes = "Numbers"** (the owner's track), **even episodes = the dramatic piano**
+(`assets/music/piano_dramatic.mp3`, original ElevenLabs track). Music must be clearly audible and
+energetic, a bit louder than a normal background bed, but the voice must always stay easy to understand.
 ```bash
-pipeline/mix.sh episodes/epNN <switch_seconds>
+pipeline/mix.sh episodes/epNN        # picks the song by episode number and sets the levels
 ```
 This overwrites `audio_mix.mp3`. "Numbers" lives at `assets/music/private/numbers.mp3`, which is
-git-ignored (copyrighted, the repo is public). If it is missing, `mix.sh` falls back to
-`bed_mellow_92bpm.mp3`: say so in the daily report. Never generate new music; reuse these files.
+git-ignored (copyrighted, the repo is public). If it is missing, `mix.sh` uses the piano instead: say so in
+the daily report. Never generate new music; reuse these files.
 
 ## 4. Visuals (≤ 10 images)
 
