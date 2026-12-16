@@ -3,3 +3,4 @@
 | # | Date | Title | World rule | Twist |
 |---|---|---|---|---|
 | 01 | 2026-12-15 | In This World, Everyone Gets a Power at 10… Except Me | Every kid gets a power on their 10th birthday | The powerless kid is the only one immune to Rex, who cancels everyone's powers when scared; he hugs Rex and becomes his "off switch" |
+| 02 | 2026-12-16 | In This World, Your Pet Matches You… I Got a Snail | On your 12th birthday a pet that matches your personality shows up | The slow snail is the only pet that never gives up; it wins the Pet Race up the mountain through a 3-day storm |

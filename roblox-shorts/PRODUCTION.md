@@ -27,9 +27,9 @@ mouth opening) is enough.
 | Resource | Limit | Notes |
 |---|---|---|
 | **Total Higgsfield credits** | **≤ 100 per episode** | The owner can change this number here |
-| Scene images | ≤ 12 images (≈ 12 credits) | `generate_image_batch`, model `auto`, aspect 9:16 |
-| Thumbnail art | 1 image (≈ 1 credit) | see section 6 |
-| **Motion clips** | **≤ 80 credits** (aim for 6–8 clips) | `generate_video_batch`, model `happy_wan`, 720p, 5 s, no audio (≈ 10 each); see 4b |
+| Scene images | ≤ 10 images (≈ 25 credits) | `generate_image_batch`, model `auto`, aspect 9:16 (≈ 2.5 each with references; ep02 measured) |
+| Thumbnail art | 1 image (≈ 2.5 credits) | see section 6 |
+| **Motion clips** | **≤ 70 credits** (7 clips) | `generate_video_batch`, model `happy_wan`, 720p, 5 s, no audio (≈ 10 each); see 4b |
 | Redos | ≤ 2 images + ≤ 1 clip per episode | Only when the manager rejects one |
 | ElevenLabs TTS | 1 narration (≤ 2,600 chars) + at most 1 redo | Voice: Liam `TX3LPaxmHKxFdv7VOQHJ` |
 | ElevenLabs music | **0** | Reuse `assets/music/` beds |
@@ -75,7 +75,7 @@ pipeline/audio.sh episodes/epNN
 Output: `narration.mp3`, `words.json`, `audio_mix.mp3`. Duration must be 70–100 s; if not, trim or
 extend the script once and rerun (this is the 1 allowed TTS redo).
 
-## 4. Visuals (≤ 12 images)
+## 4. Visuals (≤ 10 images)
 
 Character references are already uploaded to Higgsfield (reuse these media IDs, no re-upload needed):
 
@@ -91,7 +91,7 @@ reference once, save it in `assets/characters/`, upload it and add it here.
 
 1. Plan **18–30 shots** from `words.json` timings: fast cuts, **1.5–4 s each**, cut on sentence starts
    (the genre cuts every 1–2 s). One image can serve several shots with different crops/zooms, and one
-   motion clip can serve 2–3 shots (use the clip offset field). Mark which 6–8 beats get motion: the hook,
+   motion clip can serve 2–3 shots (use the clip offset field). Mark which 7 beats get motion: the hook,
    the funniest action, the turning point, the climax, the ending.
 2. Generate all scene images in **one** `generate_image_batch` call: model `auto`, aspect ratio 9:16,
    `medias: [{value: <character media_id>, role: "image_references"}]` for each recurring character in the
@@ -120,6 +120,7 @@ reference once, save it in `assets/characters/`, upload it and add it here.
 3. `jobs_wait`, then download each clip immediately to `episodes/epNN/images/<shot_name>.mp4` (same name
    as its still). The renderer automatically plays the clip for any shot whose image has an `.mp4` next to it.
 4. Manager gate 2 also covers clips: character stays recognizable, no melting/morphing faces, no text.
+   Any shot whose image has an `.mp4` plays the clip (from the offset, else 0), so reuse clips freely across shots.
    A broken clip is simply dropped (the shot uses the still), no regeneration loops.
 
 ## 5. Assemble
@@ -139,7 +140,7 @@ reference once, save it in `assets/characters/`, upload it and add it here.
 
 ## 6. Thumbnail (every episode)
 
-1. Generate **one** thumbnail art image (≈ 1 credit) with Higgsfield `generate_image` (model `auto`, 9:16,
+1. Generate **one** thumbnail art image (≈ 2.5 credits) with Higgsfield `generate_image` (model `auto`, 9:16,
    the hero's media_id as `image_references`):
    the hero big, centered and close to camera with an **exaggerated** expression (shocked, terrified,
    amazed), the episode's key prop or power around them, background "explosive bright radial sunburst
@@ -147,7 +148,8 @@ reference once, save it in `assets/characters/`, upload it and add it here.
    title", "hyper-saturated colors, high contrast, punchy cartoon 3D game render. No text, no letters, no logos."
 2. Add the graphics:
    `python3 pipeline/thumbnail.py ART.png episodes/epNN/thumbnail.jpg --title "2-5 WORD HOOK" --sticker "1-3 WORD TWIST TEASE"`
-   (optional `--arrow X,Y` pointing at something surprising, `--accent "#hex"` sticker colour).
+   (optional `--arrow X,Y` pointing at something surprising, `--accent "#hex"` sticker colour,
+   `--sticker-at X,Y --sticker-scale 0.7` to move the sticker off the key prop: never cover the face or the prop).
    Title = the setup ("EVERYONE GOT POWERS…"), sticker = the twist tease ("EXCEPT ME!"). Never spoil the ending.
 3. The Manager checks it at gate 3: readable at phone-thumbnail size, face not covered, no logos.
 4. Commit `thumbnail.jpg` (it's small) and send it to the owner with the video.

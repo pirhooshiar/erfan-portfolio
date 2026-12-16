@@ -16,7 +16,7 @@ FONT = '/usr/share/fonts/opentype/inter/Inter-Black.otf'
 ap = argparse.ArgumentParser()
 ap.add_argument('art'); ap.add_argument('out')
 ap.add_argument('--title', required=True); ap.add_argument('--sticker', default='')
-ap.add_argument('--arrow', default=''); ap.add_argument('--accent', default='#ff2d55')
+ap.add_argument('--arrow', default=''); ap.add_argument('--sticker-at', default='', help='center X,Y in px (default bottom center)'); ap.add_argument('--sticker-scale', type=float, default=1.0); ap.add_argument('--accent', default='#ff2d55')
 a = ap.parse_args()
 
 # --- art: crop to 9:16, punch up colour and contrast, vignette
@@ -82,7 +82,11 @@ if a.sticker:
     for i, ln in enumerate(sl):
         d.text((cx - sf.getlength(ln) / 2, y0 + i * lh), ln, font=sf, fill=(255, 255, 255), stroke_width=12, stroke_fill=(0, 0, 0))
     S = S.rotate(-6, resample=Image.BICUBIC, expand=True)
-    canvas.alpha_composite(S, ((W - S.width) // 2, H - S.height - 70))
+    if a.sticker_scale != 1.0: S = S.resize((int(S.width * a.sticker_scale), int(S.height * a.sticker_scale)), Image.LANCZOS)
+    if a.sticker_at:
+        sx, sy = map(int, a.sticker_at.split(',')); pos = (sx - S.width // 2, sy - S.height // 2)
+    else: pos = ((W - S.width) // 2, H - S.height - 70)
+    canvas.alpha_composite(S, pos)
 
 canvas.convert('RGB').save(a.out, quality=93)
 print('thumbnail:', a.out)
