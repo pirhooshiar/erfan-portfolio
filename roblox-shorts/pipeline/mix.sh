@@ -11,8 +11,9 @@ if [ "$PICK" = numbers ] && [ -f "$D0/private/numbers.mp3" ]; then T="$D0/privat
 elif [ "$PICK" = numbers ]; then echo "WARNING: Numbers missing, using piano"; T="$D0/piano_dramatic.mp3"; V=0.5
 else T="$D0/piano_dramatic.mp3"; V=0.5; fi
 D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$EP/narration.mp3")
-END=$(python3 -c "print(round($D+2,2))"); FO=$(python3 -c "print(round($D-1,2))")
+# Loop-friendly tail (rule 15): 0.35 s after the last word, no long fade-out.
+END=$(python3 -c "print(round($D+0.35,2))"); FO=$(python3 -c "print(round($D+0.1,2))")
 ffmpeg -v error -y -i "$EP/narration.mp3" -stream_loop -1 -i "$T" -filter_complex \
- "[1:a]atrim=0:$END,volume=$V,afade=t=in:st=0:d=0.5,afade=t=out:st=$FO:d=3[m];[0:a]apad=pad_dur=2[v];[v][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14[o]" \
+ "[1:a]atrim=0:$END,volume=$V,afade=t=out:st=$FO:d=0.25[m];[0:a]apad=pad_dur=0.35[v];[v][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14[o]" \
  -map "[o]" -b:a 192k "$EP/audio_mix.mp3"
 echo "music: $(basename "$T") for the whole episode (vol $V)"

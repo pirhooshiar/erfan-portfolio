@@ -124,7 +124,33 @@ def capimg(txt):
             x+=d.textlength(w_,font=font)+sp
         y+=112
     a=np.array(im); capcache[txt]=a; return a
+# Hook card: shots.json "hook": {"text": "Everyone got a dragon. I got a snail.", "until": 2.8}
+# The full hook line is on screen, big, from frame 0 until `until`; word captions start after it.
+HOOK=CFG.get('hook')
+def hookimg():
+    f=ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Black.otf',104)
+    im=Image.new('RGBA',(W,760),(0,0,0,0)); d=ImageDraw.Draw(im)
+    sents=[x.strip() for x in HOOK['text'].upper().replace('. ','.|').split('|') if x.strip()]
+    lines=[]
+    for si,sn in enumerate(sents):
+        cur=[]
+        for w_ in sn.split():
+            if cur and d.textlength(' '.join(cur+[w_]),font=f)>W-120: lines.append((' '.join(cur),si)); cur=[w_]
+            else: cur.append(w_)
+        lines.append((' '.join(cur),si))
+    y=20
+    for ln,si in lines[:5]:
+        x=(W-d.textlength(ln,font=f))/2; col=(255,255,255) if si%2==0 else (255,224,64)
+        d.text((x+7,y+10),ln,font=f,fill=(0,0,0,130),stroke_width=16,stroke_fill=(0,0,0,130))
+        d.text((x,y),ln,font=f,fill=col,stroke_width=15,stroke_fill=(20,8,34))
+        y+=118
+    return np.array(im)
+HIMG=hookimg() if HOOK else None
 def overlay(fr,t):
+    if HOOK and t<HOOK['until']:
+        a=HIMG; y0=int(H*0.06); al=a[:,:,3:4]/255.0; rgb=a[:,:,2::-1]
+        reg=fr[y0:y0+a.shape[0]]; fr[y0:y0+a.shape[0]]=(reg*(1-al)+rgb*al).astype(np.uint8)
+        return fr
     for s,e,txt in caps:
         if s<=t<e:
             a=capimg(txt); dt=t-s; sc=0.82+0.18*ease(min(1,dt/0.12))

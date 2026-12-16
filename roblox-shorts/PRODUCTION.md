@@ -49,28 +49,62 @@ Rules:
 4. If anything fails twice, stop that step, deliver what exists and report it. Never retry in a loop.
 5. Always pass `max_credits` equal to the quote when a tool accepts it.
 
-## 2. Story (new and engaging every day)
+## 2. Story — BLOKKO SCRIPT RULES (owner's 10-video test, ep04–ep13)
 
-1. Read `episodes/LOG.md`. The new premise must be **different** from every previous one: different
-   world rule, different twist, different setting. No reused main twist.
-2. Pick a premise from `IDEAS.md` that is not marked used, or invent a better one. Mark it used.
-3. Write `episodes/epNN/script.txt` (NN = next number):
-   - **300–400 words** (this lands at 70–100 s at the narrator's speed).
-   - Line 1 hook: "In this world, …" with a strange, specific rule.
-   - 3–5 funny or vivid examples of how the world works (concrete, visual, a joke in each).
-   - "And me?": what's different about the narrator.
-   - Rising problem, a clear turning point, a **twist ending** that recontextualises the rule, last
-     line punchy (ideally loops back to the first line).
-   - Short sentences. Kid-friendly. No real brands, games, people, logos. No gore.
-   - **Owner rule (Dec 16): stories must be genuinely exciting** — big stakes, cool visuals (eclipses,
-     giants, storms, monsters, powers, chases), a real turning point and a twist that lands emotionally.
-   - **New worlds and new heroes are encouraged.** It does not have to be the same town or the red-hoodie kid
-     every time. Inside one episode, the cast must stay consistent (same hero design in every shot).
-   - For a new hero: first generate one full-body character reference (front view, plain grey background,
-     distinctive outfit and hair), save it to `assets/characters/<name>.png`, and pass that image's **job_id**
-     as `image_references` for every scene with that hero (job IDs work directly; no upload needed).
-     Add the hero to the character table in section 4. Ep03's hero: `kai.png` (silver hair, black bomber with
-     orange stripes), job_id `54e94523-e961-49d0-8ccb-993c65eabc15`.
+These rules replace all earlier story rules. The Manager checks every one at gate 1 and gate 3.
+
+**Schedule (two-part test).** Repeat: regular → Part 1 → Part 2.
+ep04 regular · ep05 P1 · ep06 P2 · ep07 regular · ep08 P1 · ep09 P2 · ep10 regular · ep11 P1 · ep12 P2 · ep13 regular.
+- Part 1 is a full story beat that ends on a real cliffhanger (the loop rule 15 does not apply to a Part 1);
+  its last line may tease Part 2 because Part 2 exists (rule 16). Write both parts' scripts together when
+  making Part 1 and save the Part 2 script as `episodes/epNN+1/script.txt` so the story is planned.
+- Part 2 opens with its own hook (rules 4–8), must make sense to someone who never saw Part 1 (one fast
+  line of recap at most), reuses Part 1's cast and world, and ends with the payoff + loop.
+- Titles: "… (Part 1)" / "… (Part 2)". In the daily report remind the owner to set Part 2 as the
+  "related video" on Part 1 in YouTube Studio.
+- After ep13, stop and give the owner a summary table (episode, type, title structure, cover colours) to
+  compare against YouTube stats.
+
+**Character**
+1. Blokko (red hoodie, brown messy hair: `assets/characters/kid.jpg`) is the main character in every video.
+   Same look, same voice (Liam), same personality: a dry, funny underdog who never quits.
+2. Blokko narrates in first person, **present tense** ("I open the door", not "I opened").
+3. Blokko is on screen in the first frame.
+
+**Hook**
+4. Never open with "In this world" or any setup line.
+5. The first spoken line is the twist itself, **10 words max** ("Everyone got a dragon. I got a snail.").
+6. The voice starts immediately. No intro, logo, fade or pause.
+7. The opening frame is the most dramatic image in the video, already in motion: shot 1 **must be a motion
+   clip** of the climax-level image with Blokko in it.
+8. The hook line is big on-screen text from frame 0: set `"hook": {"text": "<line 1>", "until": <end time of
+   line 1 from words.json>}` in `shots.json`. The text fills the top quarter of the frame, so compose shot 1
+   with Blokko's face in the lower two thirds (use the shot's crop centre to push him down if needed).
+
+**Stakes**
+9. Line 2 states what Blokko wants or stands to lose.
+
+**Body**
+10. Visuals and beats change constantly: no shot longer than 3 s, 28+ shots per episode.
+11. Short sentences, simple words.
+12. Raise one question early; don't answer it until the end.
+13. Burned-in captions on every line (the renderer does this).
+
+**Ending**
+14. The payoff or twist lands at the very end.
+15. The last line leads back into the first line so the video loops (no fade-out: do not use the `fadeout` fx;
+    cut hard on the last word).
+16. No outro, no "like and subscribe", no "part 2?" unless Part 2 exists.
+
+**Title and cover**
+17. Title under 50 characters, never starting with "In This World".
+18. Every video uses a different title structure (statement, question, quote, number, "POV:", "I …",
+    warning…) and a different cover colour scheme (`--accent` plus a different background palette in the
+    thumbnail art prompt). Check `episodes/LOG.md` so neither repeats within the test.
+
+**Still applies:** 300–400 words (70–100 s), kid-friendly, no real brands/people/logos, no gore, never repeat
+a premise or twist from `episodes/LOG.md`, exciting visuals (storms, giants, chases, powers).
+Write `episodes/epNN/script.txt`; mark the idea used in `IDEAS.md`.
 4. **Manager gate 1 (script)**: manager checks novelty vs LOG.md, hook strength in first 2 seconds,
    escalation, twist, word count, kid-safety. Approve or one revision.
 
@@ -176,10 +210,10 @@ reference once, save it in `assets/characters/`, upload it and add it here.
 ## 7. Title, caption, hashtags
 
 Write `episodes/epNN/metadata.md`:
-- **Title** (≤ 60 chars, curiosity hook, e.g. "In This World, Everyone Gets a Power at 10… Except Me").
+- **Title**: rules 17–18 in section 2 (under 50 chars, never "In This World", new structure each time).
 - **Caption** (1–2 short lines that tease the twist without spoiling it, then "Follow for a new story every day!").
 - **Hashtags**: 3 in the caption + up to 12 total, mixing broad and niche, e.g.
-  `#shorts #roblox #robloxstory #inthisworld #animation #storytime` plus 3–5 specific to the episode.
+  `#shorts #roblox #robloxstory #blokko #animation #storytime` plus 3–5 specific to the episode.
 
 ## 8. Deliver
 
