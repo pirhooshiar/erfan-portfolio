@@ -8,8 +8,8 @@ EP="$1"; D0="$(dirname "$0")/../assets/music"
 N=$(basename "$EP" | tr -dc '0-9'); N=$((10#$N))
 PICK="${2:-$([ $((N % 2)) -eq 0 ] && echo piano || echo numbers)}"
 if [ "$PICK" = numbers ] && [ -f "$D0/private/numbers.mp3" ]; then T="$D0/private/numbers.mp3"; V=0.42
-elif [ "$PICK" = numbers ]; then echo "WARNING: Numbers missing, using piano"; T="$D0/piano_dramatic.mp3"; V=0.5
-else T="$D0/piano_dramatic.mp3"; V=0.5; fi
+elif [ "$PICK" = numbers ]; then echo "WARNING: Numbers missing, using piano"; T="$D0/piano_loop.mp3"; V=0.5
+else T="$D0/piano_loop.mp3"; V=0.5; fi
 D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$EP/narration.mp3")
 # Loop-friendly tail (rule 15): 0.35 s after the last word, no long fade-out.
 END=$(python3 -c "print(round($D+0.35,2))"); FO=$(python3 -c "print(round($D+0.1,2))")

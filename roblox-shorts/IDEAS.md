@@ -21,7 +21,7 @@ Every idea needs a strange world rule **and** a twist. Keep it visual and kid-fr
 - [ ] Every birthday, you swap bodies with a random kid for one day. This year I got the school bully.
 - [ ] Clouds rain whatever the town is feeling. Today it's raining spaghetti.
 - [ ] You can see a timer over everyone's head counting down to their next big mistake. My mom's says 3 seconds.
-- [ ] Mirrors show who you'll be in 20 years. My mirror is empty.
+- [used: ep04] Mirrors show who you'll be in 20 years. My mirror is empty.
 - [ ] Each family is allowed one wish per generation. Grandpa used ours on a sandwich.
 - [ ] The town's houses walk to a new spot every night. Ours keeps trying to run away.
 - [ ] At 11, a color is assigned to you and you can only see that color. Mine is the color no one's ever seen.

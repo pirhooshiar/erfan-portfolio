@@ -26,10 +26,10 @@ mouth opening) is enough.
 
 | Resource | Limit | Notes |
 |---|---|---|
-| **Total Higgsfield credits** | **≤ 100 per episode** | The owner can change this number here |
-| Scene images | ≤ 10 images (≈ 25 credits) | `generate_image_batch`, model `auto`, aspect 9:16 (≈ 2.5 each with references; ep02 measured) |
+| **Total Higgsfield credits** | **≤ 140 per episode** | Owner asked for more movement (Dec 16). ~4,200/month at one a day: watch the balance |
+| Scene images | ≤ 11 images + up to 2 character refs | `generate_image_batch`, model `auto`, aspect 9:16 (≈ 2.5 each with references; ep02 measured) |
 | Thumbnail art | 1 image (≈ 2.5 credits) | see section 6 |
-| **Motion clips** | **≤ 70 credits** (7 clips) | `generate_video_batch`, model `happy_wan`, 720p, 5 s, no audio (≈ 10 each); see 4b |
+| **Motion clips** | **one clip for EVERY scene image** (10–11 clips, ≈ 10 each) | `generate_video_batch`, model `happy_wan`, 720p, 5 s, no audio (≈ 10 each); see 4b |
 | Redos | ≤ 2 images + ≤ 1 clip per episode | Only when the manager rejects one |
 | ElevenLabs TTS | 1 narration (≤ 2,600 chars) + at most 1 redo | Voice: Liam `TX3LPaxmHKxFdv7VOQHJ` |
 | ElevenLabs music | **0** | Reuse `assets/music/` beds |
@@ -37,7 +37,8 @@ mouth opening) is enough.
 Rules:
 1. First call: Higgsfield `balance`. Before submitting anything, quote the plan with
    `estimate_image_cost` / `estimate_video_cost` (free). Decide the mode **once**:
-   - balance **≥ 100** → full episode with motion clips.
+   - balance **≥ 140** → full episode, every scene a motion clip.
+   - **100–139** → full episode with 7 clips (the best beats) and moving stills for the rest.
    - **20–99** → stills-only episode (no clips) and say "Higgsfield credits low, today's episode has no motion".
    - **< 20** → no generation: write the script, make the audio and metadata, commit, and report
      "Higgsfield credits low (N left): top up to get today's video".
@@ -124,7 +125,7 @@ extend the script once and rerun (this is the 1 allowed TTS redo).
 
 **Music (owner rule, Dec 16): ONE song for the whole episode, never switch halfway.** Songs alternate
 by episode: **odd episodes = "Numbers"** (the owner's track), **even episodes = the dramatic piano**
-(`assets/music/piano_dramatic.mp3`, original ElevenLabs track). Music must be clearly audible and
+(`assets/music/piano_loop.mp3 (seamless loop cut of piano_dramatic.mp3)`, original ElevenLabs track). Music must be clearly audible and
 energetic, a bit louder than a normal background bed, but the voice must always stay easy to understand.
 ```bash
 pipeline/mix.sh episodes/epNN        # picks the song by episode number and sets the levels
@@ -166,6 +167,11 @@ reference once, save it in `assets/characters/`, upload it and add it here.
    At most 2 redos total.
 
 ## 4b. Motion clips (the characters move)
+
+**Owner rule (Dec 16): more movement.** Every scene image gets a motion clip, so no shot is a still.
+Prompts ask for BIG, clear actions plus a camera move (push in, track, orbit, shaky handheld for chaos):
+jumping, running, pointing, gasping, things exploding, cracking, flying. One or two actions per clip.
+Reuse each clip across 3–4 shots with different crops and offsets (11th field) so cuts stay fast.
 
 1. Animate the approved images of the motion beats in **one** `generate_video_batch` call: model
    `happy_wan`, resolution 720p, duration 5, aspect 9:16, `generate_audio: false`,
