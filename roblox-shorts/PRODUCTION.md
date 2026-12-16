@@ -19,30 +19,35 @@ Read this whole file before doing anything. Follow it in order. Do not improvise
 
 ## 1. Budget (hard limits, per episode)
 
-Owner feedback (Dec 16): **characters must move.** Graphics don't need to be perfect, but no more
-all-still episodes. Simple movement (waving, walking, falling, turning, mouth opening) is enough.
+Generator: **Higgsfield** (MCP connector `Higgsfield`, Ultra plan, 3,000 credits/month ≈ 100/day).
+Kling is retired (0 credits). Owner feedback (Dec 16): **characters must move.** Graphics don't need
+to be perfect, but no more all-still episodes. Simple movement (waving, walking, falling, turning,
+mouth opening) is enough.
 
 | Resource | Limit | Notes |
 |---|---|---|
-| **Total Kling credits** | **≤ 80 per episode** | The owner can change this number here |
-| Scene images | ≤ 12 images (≈ 24 credits) | `kling-image-v4_0`, 2k, 9:16, imageCount 1 |
-| Thumbnail art | 1 image (2 credits) | see section 6 |
-| **Motion clips** | **≤ 50 credits** (aim for 5–8 clips) | `image_to_video`, `kling-video-v3_0_turbo`, 720p, 5 s; see section 4b |
+| **Total Higgsfield credits** | **≤ 100 per episode** | The owner can change this number here |
+| Scene images | ≤ 12 images (≈ 12 credits) | `generate_image_batch`, model `auto`, aspect 9:16 |
+| Thumbnail art | 1 image (≈ 1 credit) | see section 6 |
+| **Motion clips** | **≤ 80 credits** (aim for 6–8 clips) | `generate_video_batch`, model `happy_wan`, 720p, 5 s, no audio (≈ 10 each); see 4b |
 | Redos | ≤ 2 images + ≤ 1 clip per episode | Only when the manager rejects one |
 | ElevenLabs TTS | 1 narration (≤ 2,600 chars) + at most 1 redo | Voice: Liam `TX3LPaxmHKxFdv7VOQHJ` |
 | ElevenLabs music | **0** | Reuse `assets/music/` beds |
 
 Rules:
-1. First call: `query_membership_and_credits`. Decide the mode **once**, before any generation:
-   - balance **≥ 80** → full episode with motion clips.
-   - **30–79** → stills-only episode (no clips) and say "credits low, today's episode has no motion".
-   - **< 30** → no Kling at all: write the script, make the audio and metadata, commit, and report
-     "Kling credits low (N left): top up to get today's video".
-2. Write every credit spent to `ledger.csv` (date, episode, item, credits, balance_after).
-   After the **first** clip, read its `creditsConsumed` and work out how many clips fit in the 50-credit
-   motion budget. Never go over it. Note the per-clip price in the daily report.
-3. Never resubmit a failed Kling job automatically. One failure is noted, that shot falls back to the still.
+1. First call: Higgsfield `balance`. Before submitting anything, quote the plan with
+   `estimate_image_cost` / `estimate_video_cost` (free). Decide the mode **once**:
+   - balance **≥ 100** → full episode with motion clips.
+   - **20–99** → stills-only episode (no clips) and say "Higgsfield credits low, today's episode has no motion".
+   - **< 20** → no generation: write the script, make the audio and metadata, commit, and report
+     "Higgsfield credits low (N left): top up to get today's video".
+   - If the Higgsfield tools are missing in this session, report "Higgsfield connector not attached to the
+     scheduled task" and do the < 20 path.
+2. Write every credit spent to `ledger.csv` (date, episode, item, credits, balance_after). Check
+   `balance` after the images and after the clips. Never go over the budget.
+3. Never resubmit a failed job automatically. One failure is noted, that shot falls back to the still.
 4. If anything fails twice, stop that step, deliver what exists and report it. Never retry in a loop.
+5. Always pass `max_credits` equal to the quote when a tool accepts it.
 
 ## 2. Story (new and engaging every day)
 
@@ -72,34 +77,48 @@ extend the script once and rerun (this is the 1 allowed TTS redo).
 
 ## 4. Visuals (≤ 12 images)
 
+Character references are already uploaded to Higgsfield (reuse these media IDs, no re-upload needed):
+
+| Character | File | Higgsfield media_id |
+|---|---|---|
+| Narrator kid (red hoodie) | `assets/characters/kid.jpg` | `be51d10a-aac7-4717-b570-b19c80aa427b` |
+| Rex | `assets/characters/rex.jpg` | `f28120e4-8d27-4e53-8795-3a038bd7657f` |
+| Sister | `assets/characters/sister.jpg` | `2e06bfa5-3d08-4b0f-bb25-7f7ceadf7cd3` |
+
+If an ID stops working, re-upload: `media_upload` → curl PUT (headers `Content-Type` and
+`If-None-Match: *`) → `media_confirm`, and update this table. New recurring characters: generate a
+reference once, save it in `assets/characters/`, upload it and add it here.
+
 1. Plan **18–30 shots** from `words.json` timings: fast cuts, **1.5–4 s each**, cut on sentence starts
    (the genre cuts every 1–2 s). One image can serve several shots with different crops/zooms, and one
-   motion clip can serve 2–3 shots (use the clip offset field). Mark which 5–8 beats get motion: the hook,
+   motion clip can serve 2–3 shots (use the clip offset field). Mark which 6–8 beats get motion: the hook,
    the funniest action, the turning point, the climax, the ending.
-2. Generate each image with Kling `image_to_image` (characters in the shot) or `text_to_image` (no recurring
-   character). For recurring characters, upload `assets/characters/<name>.jpg` with `file_upload` once per
-   day and pass it as `image_1` (and `image_2` for a second character). Prompt rules:
-   - Start with "The exact same blocky toy avatar … from image 1 (describe outfit)".
+2. Generate all scene images in **one** `generate_image_batch` call: model `auto`, aspect ratio 9:16,
+   `medias: [{value: <character media_id>, role: "image_references"}]` for each recurring character in the
+   shot (none for scenes without them). Prompt rules:
+   - Start with "The exact same blocky toy avatar from the reference image (describe outfit) …".
    - End with "Glossy high-quality 3D game render, cinematic lighting, vivid colors. No text, no logos."
-   - For an expression change on the same shot, use `image_to_image` on that shot's image with
-     "Keep this exact scene … only change: the face now shows …" (this is how faces "move").
-3. Download each image (watermark-free URL) to `episodes/epNN/images/<shot>.png` right away (URLs expire in 24 h).
+   - For an expression change on the same shot, pass that shot's image job as a reference with
+     "Keep this exact scene … only change: the face now shows …".
+3. `jobs_wait` (timeout ≤ 15 s per call, repeat until done; give up on a job after ~10 minutes). Download
+   each result URL to `episodes/epNN/images/<shot>.png` right away with curl. Keep each image's **job_id**
+   in `episodes/epNN/jobs.json` (`{"shot_name": "job_id"}`): clips need it.
 4. Make a contact sheet and run **Manager gate 2 (visuals)**: same character design across shots, no
    text or logos (check shoes and shirts for brand marks), story readable from images alone.
    At most 2 redos total.
 
 ## 4b. Motion clips (the characters move)
 
-1. For each motion beat, animate that beat's approved scene image with `image_to_video`,
-   model `kling-video-v3_0_turbo`, `resolution` 720p, `duration` 5 (only use 10 if it costs the same per
-   second and one clip will feed 2–3 shots). Input `first_image` = the scene image's Kling URL.
+1. Animate the approved images of the motion beats in **one** `generate_video_batch` call: model
+   `happy_wan`, resolution 720p, duration 5, aspect 9:16, `generate_audio: false`,
+   `medias: [{value: <scene image job_id>, role: "start_image"}]`. Quote first with `estimate_video_cost`.
 2. Prompt = **one or two simple, clear actions** in toy-avatar style, e.g. "The blocky toy kid waves both
    arms in excitement, then jumps once. His printed face switches to a big open-mouth smile. Stiff,
    bouncy, stylized toy-game animation, camera mostly still." Good actions: waving, pointing, walking
    toward camera, falling over, jumping, turning head, shaking, hugging, mouth opening (talking/shouting),
    crying, running. Keep the camera mostly still. No new characters appearing.
-3. Download each clip immediately to `episodes/epNN/images/<shot_name>.mp4` (same name as its still).
-   The renderer automatically plays the clip for any shot whose image has an `.mp4` next to it.
+3. `jobs_wait`, then download each clip immediately to `episodes/epNN/images/<shot_name>.mp4` (same name
+   as its still). The renderer automatically plays the clip for any shot whose image has an `.mp4` next to it.
 4. Manager gate 2 also covers clips: character stays recognizable, no melting/morphing faces, no text.
    A broken clip is simply dropped (the shot uses the still), no regeneration loops.
 
@@ -120,7 +139,8 @@ extend the script once and rerun (this is the 1 allowed TTS redo).
 
 ## 6. Thumbnail (every episode)
 
-1. Generate **one** thumbnail art image (2 credits) with `image_to_image` from the hero's character ref:
+1. Generate **one** thumbnail art image (≈ 1 credit) with Higgsfield `generate_image` (model `auto`, 9:16,
+   the hero's media_id as `image_references`):
    the hero big, centered and close to camera with an **exaggerated** expression (shocked, terrified,
    amazed), the episode's key prop or power around them, background "explosive bright radial sunburst
    of saturated colors, sparkles, comic-style energy bursts", "empty clean space in the top third for a
@@ -147,7 +167,7 @@ Write `episodes/epNN/metadata.md`:
 2. Commit **only** text files and the thumbnail (script, shots.json, words.json, metadata.md, thumbnail.jpg, LOG.md, IDEAS.md, ledger.csv).
    Images and mp4/mp3 files are git-ignored. Push to the branch named in the scheduled task.
 3. Send `final.mp4`, `thumbnail.jpg` and `metadata.md` to the owner with SendUserFile, and finish with a short report:
-   episode title, duration, credits spent today, credits left, anything the manager flagged.
+   episode title, duration, Higgsfield credits spent today, credits left, anything the manager flagged.
 4. Do not post to YouTube. The owner reviews and uploads.
 
 Music note: default bed is `assets/music/bed_mellow_92bpm.mp3` (original, claim-free). The owner may swap
