@@ -62,7 +62,15 @@ Rules:
    - Rising problem, a clear turning point, a **twist ending** that recontextualises the rule, last
      line punchy (ideally loops back to the first line).
    - Short sentences. Kid-friendly. No real brands, games, people, logos. No gore.
-   - Recurring cast is allowed (narrator kid in the red hoodie, Rex, the sister), but the story is new.
+   - **Owner rule (Dec 16): stories must be genuinely exciting** — big stakes, cool visuals (eclipses,
+     giants, storms, monsters, powers, chases), a real turning point and a twist that lands emotionally.
+   - **New worlds and new heroes are encouraged.** It does not have to be the same town or the red-hoodie kid
+     every time. Inside one episode, the cast must stay consistent (same hero design in every shot).
+   - For a new hero: first generate one full-body character reference (front view, plain grey background,
+     distinctive outfit and hair), save it to `assets/characters/<name>.png`, and pass that image's **job_id**
+     as `image_references` for every scene with that hero (job IDs work directly; no upload needed).
+     Add the hero to the character table in section 4. Ep03's hero: `kai.png` (silver hair, black bomber with
+     orange stripes), job_id `54e94523-e961-49d0-8ccb-993c65eabc15`.
 4. **Manager gate 1 (script)**: manager checks novelty vs LOG.md, hook strength in first 2 seconds,
    escalation, twist, word count, kid-safety. Approve or one revision.
 
@@ -170,7 +178,7 @@ reference once, save it in `assets/characters/`, upload it and add it here.
 
 Write `episodes/epNN/metadata.md`:
 - **Title** (≤ 60 chars, curiosity hook, e.g. "In This World, Everyone Gets a Power at 10… Except Me").
-- **Caption** (1–2 short lines that tease the twist without spoiling it, plus a question to drive comments).
+- **Caption** (1–2 short lines that tease the twist without spoiling it, then "Follow for a new story every day!").
 - **Hashtags**: 3 in the caption + up to 12 total, mixing broad and niche, e.g.
   `#shorts #roblox #robloxstory #inthisworld #animation #storytime` plus 3–5 specific to the episode.
 
