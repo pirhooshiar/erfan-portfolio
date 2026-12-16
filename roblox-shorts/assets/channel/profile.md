@@ -1,12 +1,12 @@
 # Channel profile
 
-**Name:** Qubik's World
-**Handle:** @QubiksWorld (fallbacks: @QubiksWorldStories, @QubikStories)
+**Name:** Blocktown Tales
+**Handle:** @BlocktownTales (fallbacks: @BlocktownTalesYT, @BlocktownStories)
 
 **Description:**
-Welcome! I'm Qubik 👋
+Welcome to Blocktown! 🧱
 
-In this world… everything is a little bit weird. 🌍
+In this town… everything is a little bit weird. 🌍
 Kids get powers at 10. Secrets turn into mice. Your shadow has a job.
 And somehow, I'm always the one who doesn't fit the rules.
 
@@ -14,7 +14,7 @@ And somehow, I'm always the one who doesn't fit the rules.
 ⏱️ Under 2 minutes, always with a twist ending
 👇 Comment your own "In this world…" idea and it might become an episode!
 
-Subscribe and step into Qubik's World. 🧱✨
+Subscribe and come live in Blocktown. ✨
 
-**Banner:** banner.jpg (2560×1440, all text and characters inside the 1546×423 safe area). Rebuild with:
-`python3 pipeline/banner.py ART.png assets/channel/banner.jpg`
+**Banner:** banner.jpg (2560×1440, text and characters inside the 1546×423 safe area). Rebuild with:
+`python3 pipeline/banner.py ART.png assets/channel/banner.jpg "LINE 1" "LINE 2"`

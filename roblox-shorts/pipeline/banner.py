@@ -1,6 +1,7 @@
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 import sys
 art=Image.open(sys.argv[1]).convert('RGB'); out=sys.argv[2]
+L1=sys.argv[3] if len(sys.argv)>3 else 'BLOCKTOWN'; L2=sys.argv[4] if len(sys.argv)>4 else 'TALES'
 W,H=2560,1440
 # background: art covers banner, blurred
 sky=art.crop((0,0,1344,330)).transpose(Image.FLIP_TOP_BOTTOM); sky=Image.fromarray(__import__('numpy').vstack([__import__('numpy').array(art.crop((0,0,1344,330))),__import__('numpy').array(sky)])); s=max(W/sky.width,H/sky.height)
@@ -25,8 +26,8 @@ def text(xy,t,size,fill,stroke=14,anchor='la',rot=0):
     if rot: l=l.rotate(rot,center=xy,resample=Image.BICUBIC)
     bg.paste(l,(0,0),l)
 tx=x0-30  # right edge of text block
-text((tx,505),"QUBIK'S",120,(255,255,255),anchor='ra',rot=3)
-text((tx,620),"WORLD",190,(255,214,0),anchor='ra',rot=3)
+text((tx,500),L1,120,(255,255,255),anchor='ra',rot=3)
+text((tx,620),L2,190,(255,214,0),anchor='ra',rot=3)
 # pill tagline
 fnt=ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Black.otf',44)
 t="NEW STORY EVERY DAY!"; bb=d.textbbox((0,0),t,font=fnt); tw=bb[2]-bb[0]
