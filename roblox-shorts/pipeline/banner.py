@@ -11,27 +11,33 @@ bg=bg.filter(ImageFilter.GaussianBlur(14)); bg=ImageEnhance.Color(bg).enhance(1.
 # darken a bit for title contrast
 bg=Image.blend(bg,Image.new('RGB',(W,H),(30,10,60)),0.25)
 # foreground: the three characters, feathered, in safe area right side
-fg=art.crop((170,250,1150,752)); fh=500; fw=int(fg.width*fh/fg.height)
+fg=art.crop((170,250,1150,752)); fh=430; fw=int(fg.width*fh/fg.height)
 fg=fg.resize((fw,fh),Image.LANCZOS); fg=ImageEnhance.Color(fg).enhance(1.2)
-m=Image.new('L',(fw,fh),0); d=ImageDraw.Draw(m); f=40
-d.rounded_rectangle((f,f,fw-f,fh+200),radius=60,fill=255); m=m.filter(ImageFilter.GaussianBlur(28))
-x0=2053-fw+40; y0=940-fh
+m=Image.new('L',(fw,fh),0); d=ImageDraw.Draw(m); f=36
+d.rounded_rectangle((f,f,fw-f,fh+200),radius=60,fill=255); m=m.filter(ImageFilter.GaussianBlur(24))
+x0=2053-fw+30; y0=936-fh
 bg.paste(fg,(x0,y0),m)
 d=ImageDraw.Draw(bg)
-def text(xy,t,size,fill,stroke=14,anchor='la',rot=0):
-    fnt=ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Black.otf',size)
+FONT='/usr/share/fonts/opentype/inter/Inter-Black.otf'
+tx=x0-10; maxw=tx-520
+def fit(t,size,stroke):
+    while True:
+        fnt=ImageFont.truetype(FONT,size); b=fnt.getbbox(t,stroke_width=stroke)
+        if b[2]-b[0]<=maxw or size<40: return fnt,b[3]-b[1]
+        size-=4
+def text(y,t,fnt,fill,stroke):
     l=Image.new('RGBA',(W,H),(0,0,0,0)); ld=ImageDraw.Draw(l)
-    ld.text((xy[0]+8,xy[1]+10),t,font=fnt,fill=(70,20,120,255),stroke_width=stroke,stroke_fill=(70,20,120,255),anchor=anchor)
-    ld.text(xy,t,font=fnt,fill=fill,stroke_width=stroke,stroke_fill=(0,0,0),anchor=anchor)
-    if rot: l=l.rotate(rot,center=xy,resample=Image.BICUBIC)
-    bg.paste(l,(0,0),l)
-tx=x0-30  # right edge of text block
-text((tx,500),L1,120,(255,255,255),anchor='ra',rot=3)
-text((tx,620),L2,190,(255,214,0),anchor='ra',rot=3)
-# pill tagline
-fnt=ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Black.otf',44)
+    ld.text((tx+8,y+10),t,font=fnt,fill=(70,20,120,255),stroke_width=stroke,stroke_fill=(70,20,120,255),anchor='ra')
+    ld.text((tx,y),t,font=fnt,fill=fill,stroke_width=stroke,stroke_fill=(0,0,0),anchor='ra')
+    l=l.rotate(3,center=(tx,y),resample=Image.BICUBIC); bg.paste(l,(0,0),l)
+f1,h1=fit(L1,150,12); f2,h2=fit(L2,190,14)
+pill=80; gap=18; total=h1+gap+h2+gap+20+pill
+y=508+(423-total)//2
+text(y,L1,f1,(255,255,255),12); y+=h1+gap
+text(y,L2,f2,(255,214,0),14); y+=h2+gap+20
+fnt=ImageFont.truetype(FONT,44)
 t="NEW STORY EVERY DAY!"; bb=d.textbbox((0,0),t,font=fnt); tw=bb[2]-bb[0]
-px1=tx; px0=px1-tw-70; py0=840; py1=py0+80
+px1=tx; px0=px1-tw-70; py0=y; py1=py0+pill
 d.rounded_rectangle((px0+6,py0+8,px1+6,py1+8),radius=40,fill=(70,20,120))
 d.rounded_rectangle((px0,py0,px1,py1),radius=40,fill=(255,60,90),outline=(0,0,0),width=6)
 d.text(((px0+px1)//2,(py0+py1)//2),t,font=fnt,fill=(255,255,255),anchor='mm')
