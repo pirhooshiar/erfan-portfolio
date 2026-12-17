@@ -98,6 +98,17 @@ with YouTube stats.
   wins, school/home settings, a family member, a guy lead, a bully or rude adult getting payback.
   Manager gate 1 scores each script on these (aim for 6+ of 8: jokes, underdog wins, school/home, family,
   guy lead, payback, short sharp first line, ending that pops) and rewrites until it gets there.
+- **ep03 lost viewers at ~50 s** (owner's retention graph). Cause: from 0:45 to 0:56 the SAME image
+  (s08_chaos) was on screen for 11 s while the narration described lots of action, and the big moment
+  (the shadow moves) only came at 0:56. Rules from this:
+  - **Never show the same image or clip for more than ~4 s in a row**, even with different crops. In the
+    climax, every sentence gets a new picture showing exactly what is said.
+  - **Re-hook every ~15 s**: a new reveal, joke, threat or twist at about 0:15, 0:30, 0:45 and 1:00, so
+    there is never a stretch of plain setup. The 45–60 s stretch is the danger zone: put the biggest
+    action there, not a build-up.
+  - **Get to the big moment by ~0:40–0:45**, then pay off fast. Top Xenost hits are only 35–61 s long;
+    ours are 70–100 s by owner choice, so the middle must be packed.
+  - `pipeline/check_pacing.py episodes/epNN` flags any image held over 4 s (run before rendering).
 - Remake idea: ep01's story with the new look, short lines, Rex as a real threat and a payback beat,
   posted fresh in an "original" (Type A) slot. Ask the owner before using it.
 
