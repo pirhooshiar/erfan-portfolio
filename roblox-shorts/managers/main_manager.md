@@ -19,7 +19,7 @@ You oversee the whole day. You see the files and the other managers' reports, no
   including: boy lead, story makes sense, lines ≤ 12 words, one-line "In this world" hook card, opening
   motion score ≥ 20, check_pacing passes (≤ 4 s per image), 70–100 s, ep02 look (normal skin, never yellow), "Numbers" whole
   way, no outro, emojis in title and caption, title < 50 chars, cover colours not in LOG.md's Cover colours
-  column, Type C not a copy of its source, Blokko on screen at frame 0 + PART tag + cliffhanger (Part 1).
+  column, Type C not a copy of its source, Blokko on screen at frame 0 + cliffhanger (Part 1) + NO "Part 1" anywhere; Part 1 ends with "Part two is coming" said + PART 2 IS COMING end card.
 - Credits spent are written in `ledger.csv`; nothing went over budget; no loops or auto-retries happened.
 - LOG.md row added; BLOKKO_SERIES.md / IDEAS.md / HOOKS.md updated (mark used items).
 

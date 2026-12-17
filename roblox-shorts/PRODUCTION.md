@@ -140,9 +140,13 @@ with YouTube stats.
    `BLOKKO_SERIES.md`). Part 1 ends on a strong cliffhanger (this replaces the loop line). Part 2 opens
    with its own fresh hook, never a recap or "last time", makes sense alone, and ends with the full payoff.
 9. Never open with a recap or "last time."
-10. Titles stay hooky with no "Part 1/2" (owner's earlier rule). The description says "Blokko's story,
-    Part 1 👇" / "Part 2", and a small "PART 1" / "PART 2" tag sits in the top corner of the video after
-    the hook card. (If the owner asks for "Part 1" in titles, add it at the end.)
+10. **Never show or say "Part 1" (owner rule, Dec 17: "dont put the part 1… we only say it at the end…
+    and tell them part 2 is coming").** No corner tag, no thumbnail sticker, no "Part 1" in title or caption.
+    Part 1 ends with Liam saying "Part two is coming." (TTS that line alone, same voice settings, append it
+    0.6 s after the last word plus 1 s of hold, add its words to words.json) and a big end card:
+    shots.json `"endcard": {"text": "PART 2 IS COMING", "from": <start of that line>}`. Put a different
+    still behind the card (e.g. a teaser of the missing character) so no image runs over 4 s. Caption may
+    end with "Part 2 is coming 👀". Part 2: no part label at all.
 
 ### Both types
 **Hook**
@@ -317,7 +321,7 @@ Write `episodes/epNN/metadata.md`:
   the story (🪞 mirror, 🔥 power, 😱 shock, 👀 mystery, ⚡ energy). Title: 1–2 emojis, ideally at the end;
   they count toward the 50 characters. Caption: 1–3 emojis. Never a wall of emojis.
 - **Title**: rule 25 in section 2 (under 50 chars, built around the hook; never "Part 1/2").
-- **Caption** (1–2 short lines that tease the twist without spoiling it, no "like/subscribe/follow" line; Type B adds "Blokko's story, Part 1 👇" or "Blokko's story, Part 2").
+- **Caption** (1–2 short lines that tease the twist without spoiling it, no "like/subscribe/follow" line; Type B Part 1 may end with "Part 2 is coming 👀"; never "Part 1").
 - **Hashtags**: 3 in the caption + up to 12 total, mixing broad and niche, e.g.
   `#shorts #roblox #robloxstory #blokko #animation #storytime` plus 3–5 specific to the episode.
 

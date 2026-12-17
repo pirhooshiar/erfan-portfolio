@@ -187,7 +187,7 @@ def paste_scaled(fr,a,sc,y0):
         a=pad
     al=a[:,:,3:4]/255.0; rgb=a[:,:,2::-1]
     reg=fr[y0:y0+a.shape[0]]; fr[y0:y0+a.shape[0]]=(reg*(1-al)+rgb*al).astype(np.uint8)
-# Optional corner tag, e.g. shots.json "tag": "PART 1" (Blokko two-parters). Shown after the hook card.
+# Optional corner tag (NOT for "PART 1": owner rule Dec 17, use "endcard" instead). Shown after the hook card.
 TAG=CFG.get('tag')
 def tagimg():
     f=ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Black.otf',46)
@@ -197,9 +197,26 @@ def tagimg():
     d.text((28,13),TAG.upper(),font=f,fill=(20,8,34))
     return np.array(im)
 TIMG=tagimg() if TAG else None
+# Optional end card, shots.json "endcard": {"text":"PART 2 IS COMING","from":74.2}. Owner rule (Dec 17):
+# never show "Part 1" during the video; only at the very end, as a big card saying Part 2 is coming.
+END=CFG.get('endcard')
+def endimg():
+    f=ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Black.otf',96)
+    words=END['text'].upper().split(); mid=(len(words)+1)//2
+    lines=[' '.join(words[:mid]),' '.join(words[mid:])]
+    d0=ImageDraw.Draw(Image.new('RGBA',(10,10))); tw=max(int(d0.textlength(l,font=f)) for l in lines)
+    im=Image.new('RGBA',(W,2*118+100),(0,0,0,0)); d=ImageDraw.Draw(im); x0=(W-tw-120)//2
+    d.rounded_rectangle((x0,10,x0+tw+120,2*118+90),radius=40,fill=(255,214,10,245),outline=(20,8,34,255),width=8)
+    for i,l in enumerate(lines):
+        lw=d.textlength(l,font=f); d.text(((W-lw)/2,36+i*118),l,font=f,fill=(20,8,34))
+    return np.array(im)
+EIMG=endimg() if END else None
 def overlay(fr,t):
     if HOOK and t<HOOK['until']:
         paste_scaled(fr,HIMG,popscale(t),int(H*0.07))
+        return fr
+    if END and t>=END['from']:
+        paste_scaled(fr,EIMG,popscale(t-END['from']),int(H*0.16))
         return fr
     if TAG:
         a=TIMG; x0=W-a.shape[1]-40; y0=int(H*0.045); al=a[:,:,3:4]/255.0; rgb=a[:,:,2::-1]
