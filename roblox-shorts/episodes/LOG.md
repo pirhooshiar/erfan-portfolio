@@ -10,3 +10,10 @@
 | 05 | 2026-12-17 | Every Lie Shrinks You… I Had to Lie 😱🤏 (Blokko story, first half) | Every lie shrinks you; giants believe everything | Cliffhanger: Mia's scarf on a matchbox, three tiny knocks from inside | lime green/yellow |
 Owner stats (Dec 17): ep02 and ep03 performed best; ep01 low (stills, rough graphics); ep04 worst.
 | 06 | 2026-12-17 | In This World, Last Names = Power… I’m an A 😭⚡ | Last names decide your power (Z strongest, A weakest) | Bully's bus blacks out the Power Tower; only an A (who starts things) can restart it, so A kids get the thrones and Zack gets a mop | royal blue/gold |
+
+## Post times (Release Scheduler; ET)
+| # | Posted | Day | Note |
+|---|---|---|---|
+| 04 | evening (exact time unknown) | Wed Dec 16 | 27 views |
+| 05 | 8:37 AM | Thu Dec 17 | ~236 views by 11:20 AM |
+| 06 | 11:57 AM | Thu Dec 17 | D1 check: first 24 h vs ep05's, Fri 12 PM |

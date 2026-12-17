@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-17 11:55 AM ET",
- "today": "Thu Dec 17: ep05 live (236 views), ep06 delivered, waiting for the owner to post it. Next run: Fri 7:41 AM ET, ep07 = Blokko Part 2, fully animated (Grok Lite).",
+ "updated": "2026-12-17 11:58 AM ET",
+ "today": "Thu Dec 17: ep05 live, ep06 posted 11:57 AM ET by the owner. Next run: Fri 7:41 AM ET, ep07 = Blokko Part 2, fully animated (Grok Lite).",
  "credits": {
   "left": 2367.75,
   "month": 3000,
@@ -210,8 +210,8 @@
    },
    "lead": {
     "name": "Community Lead",
-    "status": "done",
-    "task": "ep06 kit: pin the A or Z question"
+    "status": "working",
+    "task": "ep06 live: pin comment now, replies for the first hour"
    },
    "agents": [
     {
