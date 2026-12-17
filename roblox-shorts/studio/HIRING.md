@@ -11,3 +11,14 @@
 | 2026-12-17 | Trend Scout / Hook Scout | Writers' Room | Type C needs a steady supply of proven hooks |
 | 2026-12-17 | Pipeline Mechanic | Operations | The hook-card bug shipped once; someone must own tool bugs |
 | 2026-12-17 | Packaging Lead | Packaging (new department) | Titles and thumbnails had no single owner; the title data says "In This World" wins |
+
+## Dec 17, 11:55 AM ET: a Manager for every department (owner request)
+| Hire | Department | Why |
+|---|---|---|
+| Animation Manager | Animation | Owner: every department needs a full manager. First rule owned: every paid clip plays in the cut (the Zack laugh was left out of ep06). |
+| Sound & Edit Manager | Sound & Edit | Same; owns hook card, captions, checks. |
+| Packaging Manager | Packaging | Same; owns title, thumbnail, caption. |
+| Operations Manager (was Producer/Main Manager) | Operations | Same; does the pre-check, the Director now approves. |
+| Ops Lead | Operations | Runs Budget Keeper, Pipeline Mechanic, Archivist day to day. |
+| Renamed | | Story Manager → Writers' Room Manager; Visual Manager → Art Manager (Art Director → Art Lead); Data Manager → Growth Manager; Comment Manager → Community Lead. |
+| Studio brain | Director | `studio/brain/`: LESSONS, DECISIONS (scored predictions), FEEDBACK (Director → one manager). |

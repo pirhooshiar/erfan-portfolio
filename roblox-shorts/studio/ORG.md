@@ -1,23 +1,37 @@
 # Blokko Studio: org chart
 
-Owner (you) → **Studio Director** (`managers/studio_director.md`) → 7 departments, each with a lead.
-Every agent is a Claude subagent run with its brief and file paths. Live roster and status:
-`studio/agents.json` (shown on the Studio page). Hiring log: `studio/HIRING.md`.
+## Chain of command
+**Owner** → **Studio Director** (`managers/studio_director.md`) → **7 Department Managers** →
+**Leads** → **Agents**.
 
-| Department | Lead (brief) | Agents | Output |
-|---|---|---|---|
-| Writers' Room | Head Writer (`managers/story_manager.md`) | Hook Scout, Script Writer, Series Keeper | `script.txt`, HOOKS.md, BLOKKO_SERIES.md |
-| Art | Art Director (`managers/visual_manager.md`) | Character Keeper, Scene Painter, Face Artist | images, character refs |
-| Animation | Animation Lead (below) | Clip Animator, Motion QA | clips (`images/*.mp4`) |
-| Sound & Edit | Post Lead (below) | Voice, Music Mixer, Editor | `audio_mix.mp3`, `final.mp4` |
-| Packaging | Packaging Lead (below) | Title Writer, Thumbnail Designer | `metadata.md`, `thumbnail.jpg` |
-| Audience & Growth | Data Manager (`managers/data_manager.md`) | Analyst, Comment Manager (`managers/comment_manager.md`), Trend Scout, Release Scheduler | reports, `comments.md`, post time |
-| Operations | Producer (`managers/main_manager.md`) | Budget Keeper, Pipeline Mechanic, Archivist | ledger, fixes, commits |
+- Every department has a **Manager** (owns quality, reports to the Director) and a **Lead** (runs the
+  agents day to day, reports to the Manager). Agents talk to their Lead only.
+- **Reports go up:** Agent → Lead (what I made, which checks passed) → Manager (department verdict
+  SHIP / FIX / BLOCKED, numbers, problems) → Director.
+- **Feedback comes down:** the Director does the final review and approves or sends it back. Every
+  note goes to ONE Manager (`studio/brain/FEEDBACK.md`). The Manager turns it into a rule in
+  `studio/brain/LESSONS.md`, tells the Lead, and the Lead's agents read it before the next run.
+- **The brain:** `studio/brain/` (see its README). Every agent reads its department's lessons
+  before working. Nothing the owner corrects is ever corrected twice.
+- Every agent is a Claude subagent run with its brief, its lessons and file paths. Live roster:
+  `studio/agents.json` (shown on the Studio page). Hiring log: `studio/HIRING.md`.
+
+| Department | Manager (brief) | Lead | Agents | Output |
+|---|---|---|---|---|
+| Writers' Room | Writers' Room Manager (`managers/story_manager.md`) | Head Writer | Hook Scout, Script Writer, Series Keeper | `script.txt`, HOOKS.md, BLOKKO_SERIES.md |
+| Art | Art Manager (`managers/visual_manager.md`) | Art Lead | Character Keeper, Scene Painter, Face Artist | images, character refs |
+| Animation | Animation Manager (`managers/animation_manager.md`) | Animation Lead | Clip Animator, Motion QA | clips (`images/*.mp4`) |
+| Sound & Edit | Sound & Edit Manager (`managers/post_manager.md`) | Post Lead | Voice, Music Mixer, Editor | `audio_mix.mp3`, `final.mp4` |
+| Packaging | Packaging Manager (`managers/packaging_manager.md`) | Packaging Lead | Title Writer, Thumbnail Designer | `metadata.md`, `thumbnail.jpg` |
+| Audience & Growth | Growth Manager (`managers/data_manager.md`) | Community Lead (`managers/comment_manager.md`) | Analyst, Trend Scout, Release Scheduler | reports, `comments.md`, post time |
+| Operations | Operations Manager (`managers/main_manager.md`) | Ops Lead | Budget Keeper, Pipeline Mechanic, Archivist | ledger, checks, commits |
 
 ## Daily flow
-Director opens → Growth (Analyst report, Release Scheduler picks the post time) → Writers' Room →
-Art (Gate A) → Animation (pilot, then batch) → Sound & Edit → Art (Gate B) → Packaging →
-Comment Manager → Producer (SHIP/HOLD) → Director closes (agents.json, DAILY.md, Studio page).
+Director opens (reads the brain, sets each Manager's goal) → Growth (report, post time) → Writers'
+Room → Art (Gate A) → Animation (pilot, then batch) → Sound & Edit → Art (Gate B) → Packaging →
+Community (comments) → Operations pre-check (rules + `check_assets`, `check_pacing`) →
+**Director final review: APPROVE or SEND BACK** (one round) → feedback routed → Director closes
+(brain, agents.json, DAILY.md, Studio page).
 
 ## Briefs for agents without their own file
 - **Hook Scout:** each Sunday runs `/yt-viral` on 5–10 rival "In this world" / Roblox story channels

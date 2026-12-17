@@ -1,0 +1,57 @@
+# Lessons (the studio's memory)
+
+Each lesson: **rule**, then source and date, then the check that enforces it (if any). Agents read
+their department's section and "Whole studio" before they start. Managers add lessons; only the
+owner or the Director's weekly review removes one.
+
+## Whole studio
+- **Never go back and forth on an answer.** One answer, with evidence; change it only on new data and
+  say what changed. *(owner, Dec 17, post-time mix-up)*
+- **Owner corrections are permanent rules** and go here the same hour. *(owner, Dec 17)*
+- **Tell the owner when they are wrong**, with the number that shows it. Agreeing to be nice wastes
+  their money. *(owner, Dec 17: "Don't just agree with me")*
+
+## Writers' Room
+- Short hooky lines (≤ 12 words), boy lead, the story must make sense. *(owner)*
+- Never a passive list of chaos in the middle: ep03 lost viewers at 44–56 s there. Keep the hero
+  acting every 5 s. *(data, Dec 17 report)*
+- No "Part 1" anywhere; Part 1 ends with "Part two is coming." *(owner)*
+- Character names are spelled one way, set in the script and used everywhere (Zack, not Zach).
+  *(ep06 caption bug, Dec 17)*
+
+## Art
+- Modern Roblox look of ep02/ep03 with **natural skin tones. Never yellow skin. Never LEGO** (studs,
+  claw hands, knights, castle sets). *(owner, repeated many times; Dec 17 "yellow is Lego, man")*
+- Frame 1 is bright, faces to camera, the world's rule visible. ep04 (dark, backs to camera, text
+  block) got 27 views. *(data, Dec 17)*
+- Thumbnail stickers never cover a face. *(ep06, Dec 17)*
+
+## Animation
+- **Every clip we pay for plays in the final cut**, at the moment the narration describes it.
+  A test clip is not a test: if it passes, it replaces the still. *(owner, Dec 17, Zack laugh;
+  enforced by `pipeline/check_assets.py`)*
+- No fake motion on stills (2.5D parallax): "quality dropped". *(owner, Dec 17)*
+- Fully animated from ep07: Grok Video Lite, max 2 calm stills ≤ 2.5 s, pilot 3 clips first.
+  *(owner, Dec 17)*
+- Never auto-retry a failed generation. *(owner)*
+- Cut each clip to its best moment for the line (the laugh lands on "laughs so hard he cries"
+  with the tears, not before). *(Dec 17)*
+
+## Sound & Edit
+- "Numbers" the whole video, never switched. *(owner)*
+- The hook card shows the whole "In this world, ___" line; never drop words. *(ep06 bug, fixed in
+  render.py)*
+
+## Packaging
+- Titles start "In This World, …": all 3 videos with real views do. *(data, Dec 17)*
+- Under 50 characters, emojis, new colour scheme each time. *(owner + LOG.md)*
+
+## Audience & Growth
+- ONE post time per episode, a clock time. Current window 8:30 AM–12:30 PM ET; evenings are dead
+  (Mirror, 6:43 PM, 32 views). *(Realtime 48 h, Dec 17)*
+- Never post publicly, never fake accounts or viewer comments, no links or giveaways, never ask kids
+  for personal info. *(owner + YouTube rules)*
+
+## Operations
+- Never commit videos or the Numbers track (the repo is public). *(owner)*
+- A bug found once gets a check so it can't happen twice. *(Dec 17)*

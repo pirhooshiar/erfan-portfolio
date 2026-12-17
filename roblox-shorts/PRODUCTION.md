@@ -11,29 +11,32 @@ Read this whole file before doing anything. Follow it in order. Do not improvise
 ## 0. Roles (owner, Dec 17)
 
 - **Producer** (the session running this file): writes the script, plans shots, generates and edits.
-- **Three managers**, each a separate reviewer subagent spawned with the Agent tool. Give each one only the
-  file paths and its brief (`managers/*.md`), **never** your own opinion of the work.
-  1. **Story Manager** (`managers/story_manager.md`): reviews the script BEFORE any credits are spent:
-     hook, the 8 hit points (6+), makes sense, keeps people watching, short lines, re-hooks every 15 s.
-  2. **Visual Manager** (`managers/visual_manager.md`): Gate A reviews the shot plan and credit quote BEFORE
-     generating (budget, ≤ 4 s per image, moving opening, Roblox style); Gate B reviews the render.
-  3. **Main Manager** (`managers/main_manager.md`): starts the day (calendar, budget split), and gives the
-     final SHIP/HOLD with the daily report after the other two approve.
-  0. **Data Manager** (`managers/data_manager.md`): every morning, BEFORE the script: pulls the channel's
-     numbers and comments, reads any Studio retention export, and hands the Main Manager ONE change to
-     make today (uses the /yt-* skills in `.claude/skills/`).
-  5. **Comment Manager** (`managers/comment_manager.md`): writes `episodes/epNN/comments.md` for every
-     episode (pinned comment, follow-ups, reply bank, timing) and drafts replies to new comments each
-     morning. The owner posts; Claude never posts.
-- Order per episode: **Data Manager** → script → **Story Manager** → shot plan → **Visual Manager A** → generate → render →
-  **Visual Manager B** → **Main Manager** → **Comment Manager** → deliver (send comments.md too).
-- Each manager allows **at most one rewrite/fix round**. After that the Main Manager decides: ship and list
+- **The studio** (`studio/ORG.md`): the **Studio Director** (`managers/studio_director.md`) runs the day
+  and gives the final APPROVE / SEND BACK. Under it, 7 **Department Managers**, each with a Lead and
+  agents. Every reviewer is a separate subagent given only file paths, its brief (`managers/*.md`) and
+  its department's lessons in `studio/brain/LESSONS.md`, **never** your own opinion of the work.
+  - **Growth Manager** (`managers/data_manager.md`): every morning, BEFORE the script: numbers, comments,
+    any Studio export, the ONE change for today, the post time (Release Scheduler).
+  - **Writers' Room Manager** (`managers/story_manager.md`): reviews the script BEFORE credits are spent.
+  - **Art Manager** (`managers/visual_manager.md`): Gate A (shot plan + credit quote) and Gate B (render).
+  - **Animation Manager** (`managers/animation_manager.md`): pilot, batch, motion scores, every paid clip
+    in the cut (`pipeline/check_assets.py`).
+  - **Sound & Edit Manager** (`managers/post_manager.md`): narration, "Numbers", render, captions, checks.
+  - **Packaging Manager** (`managers/packaging_manager.md`): title, thumbnail, caption.
+  - **Community Lead** (`managers/comment_manager.md`, under Growth): `episodes/epNN/comments.md`. The
+    owner posts; Claude never posts.
+  - **Operations Manager** (`managers/main_manager.md`): calendar, budget, rules pre-check before the
+    Director's final review.
+- Order per episode: Growth → script → Writers' Room → shot plan → Art A → Animation (pilot, batch) →
+  render → Sound & Edit → Art B → Packaging → Community → Operations pre-check → **Director final
+  review** → feedback to managers (`studio/brain/FEEDBACK.md` → `LESSONS.md`) → deliver.
+- Each manager allows **at most one rewrite/fix round**. After that the Studio Director decides: ship and list
   the problem, or cut the weak part. Never loop. Managers cost no credits (they only read).
 
 ## 1. Budget (hard limits, per episode)
 
 Generator: **Higgsfield** (MCP connector `Higgsfield`, Ultra plan, 3,000 credits/month ≈ 100/day). At ~100–140 per
-episode and two on some days, this runs over the plan: the Main Manager reports days of credits left.
+episode and two on some days, this runs over the plan: the Operations Manager reports days of credits left.
 Kling is retired (0 credits). Owner feedback (Dec 16): **characters must move.** Graphics don't need
 to be perfect, but no more all-still episodes. Simple movement (waving, walking, falling, turning,
 mouth opening) is enough.
@@ -69,7 +72,7 @@ Rules:
 
 ## 2. Story — SCRIPT RULES FOR THE BLOKKO CHANNEL (owner, Dec 16–17; replaces all earlier story rules)
 
-The Story Manager checks every story rule before credits are spent; the Main Manager re-checks before SHIP.
+The Writers' Room Manager checks every story rule before credits are spent; Operations re-checks and the Studio Director approves.
 
 **Schedule (owner, Dec 17; replaces the A/B alternation).** Four kinds of video, in a repeating cycle
 **A → B Part 1 → C → B Part 2** (a different video always sits between the two Blokko parts):
@@ -347,7 +350,7 @@ then every action beat (sec. 4c); every other image moves with a slow eased came
    `python3 pipeline/find_eyes.py <image> x0 y0 x1 y1`, verify with a crop, add to `eyes`, then
    `python3 pipeline/blink.py episodes/epNN`. Set `blink` to 1 on those shots.
 3. `python3 pipeline/render.py episodes/epNN` → `final.mp4` + `review_sheet.jpg`.
-4. **Visual Manager B**, then the **Main Manager** (section 0): duration 60–70 s, every shot a real clip (max 2 calm stills ≤ 2.5 s), captions in sync, every
+4. **Art Manager B**, Operations pre-check, then the **Studio Director's final review** (section 0): `check_assets.py` passes (every paid clip in the cut), duration 60–70 s, every shot a real clip (max 2 calm stills ≤ 2.5 s), captions in sync, every
    beat has a matching image, no black frames, metadata ready. One fix round each.
 
 ## 6. Thumbnail (every episode)
@@ -380,13 +383,13 @@ Write `episodes/epNN/metadata.md`:
 ## 8. Deliver
 
 0. Shorts tip for the owner: in the YouTube app, pick a custom thumbnail for the Short with `thumbnail.jpg`, or use it as the cover for TikTok/Reels.
-1. Before the Main Manager's SHIP: append the episode to `episodes/LOG.md` (number, date, title, world rule,
+1. Before the Director's APPROVE: append the episode to `episodes/LOG.md` (number, date, title, world rule,
    twist, cover colours), update `ledger.csv`, and for Blokko episodes the `BLOKKO_SERIES.md` table.
 2. Commit **only** text files and the thumbnail (script, shots.json, words.json, jobs.json, metadata.md, thumbnail.jpg, LOG.md, IDEAS.md, HOOKS.md,
    BLOKKO_SERIES.md, ledger.csv).
    Images and mp4/mp3 files are git-ignored. Push to the branch named in the scheduled task.
 3. Send `final.mp4`, `thumbnail.jpg` and `metadata.md` to the owner with SendUserFile, and finish with a short report:
-   the Main Manager's daily report (title, type, duration, clips, hit-point score, opening motion score,
+   the Studio Director's daily report (with the Director's call) (title, type, duration, clips, hit-point score, opening motion score,
    cover colours, credits spent and left, days of credits left at this pace, anything flagged).
 4. Do not post to YouTube. The owner reviews and uploads.
 
