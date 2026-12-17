@@ -22,3 +22,10 @@
 | Ops Lead | Operations | Runs Budget Keeper, Pipeline Mechanic, Archivist day to day. |
 | Renamed | | Story Manager → Writers' Room Manager; Visual Manager → Art Manager (Art Director → Art Lead); Data Manager → Growth Manager; Comment Manager → Community Lead. |
 | Studio brain | Director | `studio/brain/`: LESSONS, DECISIONS (scored predictions), FEEDBACK (Director → one manager). |
+
+## Dec 17, 12:05 PM ET: Strategy department (owner request)
+| Hire | Department | Why |
+|---|---|---|
+| Strategy Manager | Strategy (new) | Owner wants someone thinking about where the channel goes next, not just today's Short. |
+| Compilation Strategist | Strategy | Owner: 10–12 min "In This World" compilations from our Shorts. |
+| Gameplay Strategist | Strategy | Owner: a gameplay strategy; the studio should come up with what that looks like. |

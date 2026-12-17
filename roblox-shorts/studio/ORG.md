@@ -1,7 +1,7 @@
 # Blokko Studio: org chart
 
 ## Chain of command
-**Owner** → **Studio Director** (`managers/studio_director.md`) → **7 Department Managers** →
+**Owner** → **Studio Director** (`managers/studio_director.md`) → **8 Department Managers** →
 **Leads** → **Agents**.
 
 - Every department has a **Manager** (owns quality, reports to the Director) and a **Lead** (runs the
@@ -25,6 +25,7 @@
 | Packaging | Packaging Manager (`managers/packaging_manager.md`) | Packaging Lead | Title Writer, Thumbnail Designer | `metadata.md`, `thumbnail.jpg` |
 | Audience & Growth | Growth Manager (`managers/data_manager.md`) | Community Lead (`managers/comment_manager.md`) | Analyst, Trend Scout, Release Scheduler | reports, `comments.md`, post time |
 | Operations | Operations Manager (`managers/main_manager.md`) | Ops Lead | Budget Keeper, Pipeline Mechanic, Archivist | ledger, checks, commits |
+| Strategy | Strategy Manager (`managers/strategy_manager.md`) | Compilation Strategist | Gameplay Strategist | `studio/strategy/*.md` proposals |
 
 ## Daily flow
 Director opens (reads the brain, sets each Manager's goal) → Growth (report, post time) → Writers'
@@ -34,6 +35,12 @@ Community (comments) → Operations pre-check (rules + `check_assets`, `check_pa
 (brain, agents.json, DAILY.md, Studio page).
 
 ## Briefs for agents without their own file
+- **Compilation Strategist:** plans long-form "In This World" compilations (10–12 min) from our
+  Shorts: when there's enough footage, format (16:9), order, chapters, music rights, title and
+  thumbnail. Owns `studio/strategy/compilation.md`; says in the daily report when a compilation is ready
+  to make.
+- **Gameplay Strategist:** works out what gameplay content means for Blokko (story over real
+  gameplay, our own game, etc.), proposes one test. Owns `studio/strategy/gameplay.md`.
 - **Hook Scout:** each Sunday runs `/yt-viral` on 5–10 rival "In this world" / Roblox story channels
   (public data via Apify), adds the top 3 outlier hooks to HOOKS.md with views and multiple.
 - **Script Writer:** writes the script per PRODUCTION.md and voice.md; 205–240 words (60–70 s); hero

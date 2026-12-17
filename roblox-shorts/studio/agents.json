@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17 11:58 AM ET",
+ "updated": "2026-12-17 12:20 PM ET",
  "today": "Thu Dec 17: ep05 live, ep06 posted 11:57 AM ET by the owner. Next run: Fri 7:41 AM ET, ep07 = Blokko Part 2, fully animated (Grok Lite).",
  "credits": {
   "left": 2367.75,
@@ -9,7 +9,7 @@
  "director": {
   "name": "Studio Director",
   "status": "working",
-  "task": "Final review: ep06 laugh clip swapped in; studio brain set up",
+  "task": "Approved 2 strategy proposals; waiting on the owner's decisions",
   "note": "Every clip we pay for plays in the cut. New rule, new check (check_assets.py)."
  },
  "pipeline": [
@@ -266,6 +266,30 @@
      "task": "All work pushed"
     }
    ]
+  },
+  {
+   "name": "Strategy",
+   "color": "#2ee6a6",
+   "manager": {
+    "name": "Strategy Manager",
+    "status": "done",
+    "task": "2 proposals sent to the Director",
+    "new": true
+   },
+   "lead": {
+    "name": "Compilation Strategist",
+    "status": "done",
+    "task": "Vol 1 plan: 11.5 min, Dec 23, 0 credits",
+    "new": true
+   },
+   "agents": [
+    {
+     "name": "Gameplay Strategist",
+     "status": "done",
+     "task": "Gameplay Stories plan: test 3 Shorts",
+     "new": true
+    }
+   ]
   }
  ],
  "numbers": [
@@ -293,9 +317,27 @@
  "numbers_note": "YouTube Studio Realtime, last 48 h, 11:21 AM ET Dec 17",
  "brain": {
   "lessons": 23,
-  "decisions_open": 4,
+  "decisions_open": 6,
   "hit_rate": "0/0 scored (first checks Dec 18)",
   "latest_lesson": "Every clip we pay for plays in the final cut (owner, Dec 17)",
   "latest_feedback": "→ Animation Manager: Zack laugh clip was paid for but not in the cut. Fixed + check added."
- }
+ },
+ "proposals": [
+  {
+   "id": "P1",
+   "title": "In This World compilation, Vol 1 (~11.5 min)",
+   "owner": "Compilation Strategist",
+   "status": "director approved",
+   "file": "studio/strategy/compilation.md",
+   "summary": "Build Tue Dec 22, upload Private Wed Dec 23. 0 credits. Needs your call on the music rights + 'made for kids'."
+  },
+  {
+   "id": "P2",
+   "title": "Gameplay Stories: Liam's stories over real Roblox obby gameplay",
+   "owner": "Gameplay Strategist",
+   "status": "director approved",
+   "file": "studio/strategy/gameplay.md",
+   "summary": "0 credits per Short. Test 3 in week 1. Needs you to record ~1.5 h/week."
+  }
+ ]
 }

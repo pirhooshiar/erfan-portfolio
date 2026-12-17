@@ -11,3 +11,5 @@ Before a new call on a topic, read the earlier calls on it. Change a call only w
 | D2 | Dec 17 | ep07 onward fully animated with Grok Video Lite, 60–70 s | ep07 average % viewed ≥ ep05's (needs owner's Studio export) | When the owner sends ep07 data | — |
 | D3 | Dec 17 | Titles start "In This World, …" | Videos with it out-view those without, over the next 5 uploads | Dec 22 | — |
 | D4 | Dec 17 | ep06 laugh: Grok clip replaces the 2 stills | No drop-off spike at 44–46 s in ep06's retention graph | When the owner sends ep06 retention | — |
+| D5 | Dec 17 | Approve compilation Vol 1 (ep03, ep02, ep06, ep05+07, 08, 10, 09+11), ~11.5 min, Private first | ≥ 25 watch hours and avg view ≥ 2:30 in 14 days | Jan 6 | — |
+| D6 | Dec 17 | Gameplay Stories test: 3 Shorts week 1, 3 more if ratio ≥ 0.5 (waits on owner's yes) | Gameplay median 48 h views ≥ 0.5 × AI episodes' | 2 weeks after first upload | — |
