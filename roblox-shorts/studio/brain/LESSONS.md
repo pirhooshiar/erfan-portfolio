@@ -49,6 +49,12 @@ owner or the Director's weekly review removes one.
   simple Roblox maps, default Roblox lighting (night scenes add fog + moonlight). End every image
   prompt with the style line in PRODUCTION §4c. Refs: `episodes/ep07/jobs.json` REF_hero / REF_jax /
   REF_monster. Grok Lite keeps this look on-model (34/34 clips, Dec 17).
+- **BIG BLOCKY ARMS (owner, Dec 17 evening): "the arms need to be a lot bigger."** Real Roblox R6:
+  each arm is a wide rectangular block, as wide as a leg and as long as the torso; hands are flat
+  blocks with no fingers. Even pointing is done with the whole arm, never a finger. Our scenes drift
+  to thinner arms and finger-pointing; rival frames (Bloxy) show huge block arms. Use the hero ref
+  v2 (job f1696a3b-fb2e-4398-99bf-849c59a7a3bf) and put the arm line in every prompt (PRODUCTION §4c).
+  Test Dec 17: v2 arms are clearly wider than the ep07 scenes, still a bit slimmer than the rival's. *(owner)*
 - Look C ("Roblox + cinematic", Pixar-ish light) is **parked**: ep08 (birthday swap) is the last one.
   The owner may test it again later, once the channel picks up; not before. *(owner, Dec 17)*
 - Modern Roblox look of ep02/ep03 with **natural skin tones. Never yellow skin. Never LEGO** (studs,

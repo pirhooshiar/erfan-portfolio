@@ -305,6 +305,9 @@ reference once, save it in `assets/characters/`, upload it and add it here.
 - **LOOK = PURE ROBLOX, the default for every episode (owner, Dec 17 evening).** "Make it as Robloxy as
   we can." Overrides the older "ep02 look" and look C notes below and in §2. End every image prompt with:
   "Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no logos, no blood."
+  Every prompt with a character also adds (owner, Dec 17: "the arms need to be a lot bigger"): "Classic
+  Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square
+  torso, flat blocky hands with no fingers; point with the whole arm." Hero ref: f1696a3b… (v2, bigger arms).
   Night/horror scenes add: "Spooky night: dark blue-purple palette, light fog, moonlight, still clearly lit."
   Look C (cinematic/Pixar-ish) is parked; ep08 is the last one; maybe a test later once the channel picks up.
 - **FULLY ANIMATED, Grok Video Lite (owner approved Dec 17, from ep07).** Every shot is a real AI clip:
