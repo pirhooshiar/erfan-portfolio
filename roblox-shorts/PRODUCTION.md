@@ -54,20 +54,22 @@ Rules:
 
 The Manager checks every rule at gate 1 (script) and gate 3 (final video).
 
-**Schedule (owner, Dec 17; replaces the A/B alternation).** Four kinds of video, in a repeating cycle:
+**Schedule (owner, Dec 17; replaces the A/B alternation).** Four kinds of video, in a repeating cycle
+**A → B Part 1 → C → B Part 2** (a different video always sits between the two Blokko parts):
 1. **Type A, original:** our own new world and hook (rules 1–4).
-2. **Type C, borrowed hook:** take a proven hook/premise from a top Roblox-story Short (see
+2. **Type B, Blokko Part 1:** opens one Blokko story, ends on a cliffhanger.
+3. **Type C, borrowed hook:** take a proven hook/premise from a top Roblox-story Short (see
    `HOOKS.md`, built from the hook research), then tell a **completely different story** with our own
    characters, twist and ending. Never reuse their plot beats, names, lines or visuals. Same rules as Type A.
-3. **Type B, Blokko Part 1:** opens one Blokko story, ends on a cliffhanger.
 4. **Type B, Blokko Part 2:** finishes that story with its own hook (no recap) and a full payoff.
 
 Calendar (dates are US Eastern; the daily run makes EVERY episode listed for its date):
 | Date | Episodes |
 |---|---|
+| (done) | ep04 = A (the empty mirror) |
 | Thu Dec 17 | ep05 = Blokko Part 1, then ep06 = Type C (borrowed hook) |
 | Fri Dec 18 | ep07 = Blokko Part 2 (finishes ep05's story) |
-| Sat Dec 19 onward | one per day, cycling **A → C → B Part 1 → B Part 2** (Sat ep08 = A, Sun ep09 = C, Mon ep10 = B1, Tue ep11 = B2, Wed ep12 = A, …) |
+| Sat Dec 19 onward | one per day, cycling **A → B1 → C → B2** (Sat ep08 = A, Sun ep09 = B1, Mon ep10 = C, Tue ep11 = B2, Wed ep12 = A, …) |
 
 Two episodes on one day: make them one after the other, fully finishing and delivering the first before
 starting the second, each within its own budget. If credits run short, finish the first one well.
