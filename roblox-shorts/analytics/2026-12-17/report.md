@@ -55,3 +55,17 @@ comes after that.
 ## What would make this accurate
 The Studio export (Advanced mode → Content → Lifetime → download CSV) plus the retention chart of
 ep02, ep03 and ep04. Then this report gets exact drop-off seconds and average view time per video.
+
+## Update 11:21 AM ET: Studio Realtime, last 48 h (owner screenshot, saved next to this file)
+- 3,104 views in 48 h. Shadow 1.2K, Snail 1.1K, Powers 387, Every Lie 236, Mirror 32.
+- **All real traction came 9 AM–3 PM ET on Wed:** the bars rise from ~9 AM, peak ~570/h around 1 PM, and
+  fall to ~20/h by 4 PM. Shadow (posted 8:42 AM) and Snail (posted 10:08 PM the night before) surged in
+  the SAME hours. Snail sat near zero overnight for ~11 h and then took off with Shadow.
+- Evenings and nights are dead: Tue 8–11 PM ~30–55/h (Powers + Snail launch), then ~0–20/h overnight,
+  Mirror (posted 6:43 PM Wed) got 32 views total.
+- Every Lie (posted 8:37 AM today): ~50 views at 9 AM, ~185 at 10 AM, the 11 AM hour is on a ~100/h pace
+  (21 minutes in). So far that's about half Wednesday's 10 AM bar (which was two videos at once). Not a
+  breakout yet, not dead: Shorts come in waves.
+- **Posting window (medium confidence, 2 days of data): 8:30 AM–12:30 PM ET.** Avoid evenings for now.
+- **Overlap:** two of our videos surging in the same hours lifted each other, no sign of cannibalising.
+  Posting ep06 the same morning as ep05 is fine and may help.
