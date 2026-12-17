@@ -19,3 +19,4 @@ Owner stats (Dec 17): ep02 and ep03 performed best; ep01 low (stills, rough grap
 | 06 | 11:57 AM | Thu Dec 17 | D1 check: first 24 h vs ep05's, Fri 12 PM |
 | 07 | planned 10:00 AM | Fri Dec 18 | look C (matte) test; compare stayed % vs ep06's 71.3% |
 | 08 | planned ~12:00 PM (Release Scheduler confirms) | Fri Dec 18 | Blokko Part 2, pure Roblox look |
+| 09 | TBD (Fri or Sat) | — | **2:30 TEST**: first horror + superpower story, pure Roblox look (D9) |
