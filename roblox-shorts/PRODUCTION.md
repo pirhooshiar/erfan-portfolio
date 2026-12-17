@@ -229,6 +229,9 @@ Character references are already uploaded to Higgsfield (reuse these media IDs, 
 | **Mia** (Blokko's little sister: pigtails, yellow scarf, purple tee) | `assets/characters/mia.png` | job `d501e55c-768d-48fd-a8a4-06cada58c85c` |
 | **Tim** (bully: black hair, white shirt, brown suspenders, name badge) | `assets/characters/tim.png` | job `0453e386-275f-42d0-add5-03e0bba6e7f6` |
 | Kai (ep03 hero) | `assets/characters/kai.png` | job `54e94523-e961-49d0-8ccb-993c65eabc15` (ep02/03 look, OK to reuse) |
+| Leo Abbott (ep06 hero) | `assets/characters/leo.png` | job `3625a10c-9297-492d-b6e0-bceea3b0b93c` (lime-green power-button hoodie, curly dark hair) |
+| Zack Zimmerman (ep06 bully) | `assets/characters/zack.png` | job `d356839f-b071-49d7-ad0d-03c95a5dc2d1` (spiky blond hair, red/gold track jacket) |
+| Leo's dad (ep06) | `assets/characters/leo_dad.png` | job `bf219e95-0aa6-43ca-977a-02c84896eda4` (glasses, beard, green overalls, tool belt) |
 | Nova, Theo (ep04) | `assets/characters/nova.png`, `theo.png` | jobs `13e1cbb0-aedc-4972-bdcb-41c9f3b7e445`, `473a6867-a9c9-4dfc-80a3-979211e3fa4e` (LEGO-ish, retired) |
 | Rex (old style, retired) | `assets/characters/rex.jpg` | `f28120e4-8d27-4e53-8795-3a038bd7657f` |
 | Old sister (retired: NOT Mia, wrong style) | `assets/characters/sister.jpg` | `2e06bfa5-3d08-4b0f-bb25-7f7ceadf7cd3` |

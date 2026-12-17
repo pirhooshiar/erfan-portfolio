@@ -1,0 +1,458 @@
+[
+ {
+  "index": 0,
+  "name": "s01_powers",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Wide shot of a bright Roblox town square full of kids using superpowers: one flies, one shoots fire, one makes lightning, one lifts a car, each kid has one big glowing capital letter floating above their head. Explosive, energetic, colourful. Modern Roblox avatar style like the reference images: blocky Roblox bodies, real Roblox hair accessories, modern clothes, BIG expressive cartoon faces with strong eyebrows, natural skin tones (never yellow). Bright colourful Roblox game-map world with voxel trees and simple blocky buildings. Glossy high-quality 3D game render, cinematic lighting, vivid colors, vertical composition. Not LEGO: no studs, no claw hands. No text, no logos.",
+   "medias": [
+    {
+     "value": "392736a4-12a1-4a6e-9ed2-fb63679e3b58",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 1,
+  "name": "s02_punch",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Zack (the big blond bully from the reference image: spiky blond hair, red and gold track jacket) punches a huge rocky mountain and it cracks and splits in half with a giant explosion of rocks and dust, a glowing letter Z above his head, epic low angle. Modern Roblox avatar style like the reference images: blocky Roblox bodies, real Roblox hair accessories, modern clothes, BIG expressive cartoon faces with strong eyebrows, natural skin tones (never yellow). Bright colourful Roblox game-map world with voxel trees and simple blocky buildings. Glossy high-quality 3D game render, cinematic lighting, vivid colors, vertical composition. Not LEGO: no studs, no claw hands. No text, no logos.",
+   "medias": [
+    {
+     "value": "d356839f-b071-49d7-ad0d-03c95a5dc2d1",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 2,
+  "name": "s03_leo",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Leo (the boy from the reference image: curly dark hair, lime-green hoodie with a power-button symbol, grey joggers) stands in a Roblox schoolyard and gives an awkward little wave at the camera, a tiny dim flickering letter A floats above his head, sheepish smile. Modern Roblox avatar style like the reference images: blocky Roblox bodies, real Roblox hair accessories, modern clothes, BIG expressive cartoon faces with strong eyebrows, natural skin tones (never yellow). Bright colourful Roblox game-map world with voxel trees and simple blocky buildings. Glossy high-quality 3D game render, cinematic lighting, vivid colors, vertical composition. Not LEGO: no studs, no claw hands. No text, no logos.",
+   "medias": [
+    {
+     "value": "3625a10c-9297-492d-b6e0-bceea3b0b93c",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 3,
+  "name": "s05_bathroom",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Leo (the boy from the reference image: curly dark hair, lime-green hoodie with a power-button symbol, grey joggers) in rubber gloves scrubbing a giant fancy golden toilet in a disgusting school bathroom, green stink clouds, flies buzzing, gagging face. Modern Roblox avatar style like the reference images: blocky Roblox bodies, real Roblox hair accessories, modern clothes, BIG expressive cartoon faces with strong eyebrows, natural skin tones (never yellow). Bright colourful Roblox game-map world with voxel trees and simple blocky buildings. Glossy high-quality 3D game render, cinematic lighting, vivid colors, vertical composition. Not LEGO: no studs, no claw hands. No text, no logos.",
+   "medias": [
+    {
+     "value": "3625a10c-9297-492d-b6e0-bceea3b0b93c",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 4,
+  "name": "s06_power",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Leo (the boy from the reference image: curly dark hair, lime-green hoodie with a power-button symbol, grey joggers) points a finger at a desk lamp and it clicks on with a tiny spark, a toaster and a TV nearby, his cozy Roblox bedroom, mildly proud face. Modern Roblox avatar style like the reference images: blocky Roblox bodies, real Roblox hair accessories, modern clothes, BIG expressive cartoon faces with strong eyebrows, natural skin tones (never yellow). Bright colourful Roblox game-map world with voxel trees and simple blocky buildings. Glossy high-quality 3D game render, cinematic lighting, vivid colors, vertical composition. Not LEGO: no studs, no claw hands. No text, no logos.",
+   "medias": [
+    {
+     "value": "3625a10c-9297-492d-b6e0-bceea3b0b93c",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 5,
+  "name": "s07_toaster",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Leo (the boy from the reference image: curly dark hair, lime-green hoodie with a power-button symbol, grey joggers) in a Roblox kitchen, toast popping out of a toaster and a TV switching on behind him, he shrugs with a small proud smile. Modern Roblox avatar style like the reference images: blocky Roblox bodies, real Roblox hair accessories, modern clothes, BIG expressive cartoon faces with strong eyebrows, natural skin tones (never yellow). Bright colourful Roblox game-map world with voxel trees and simple blocky buildings. Glossy high-quality 3D game render, cinematic lighting, vivid colors, vertical composition. Not LEGO: no studs, no claw hands. No text, no logos.",
+   "medias": [
+    {
+     "value": "3625a10c-9297-492d-b6e0-bceea3b0b93c",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 6,
+  "name": "s08_dad",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Leo's dad (from the reference image: glasses, short beard, green overalls, tool belt) stands proudly in a Roblox living room holding up his finger like a TV remote, big grin. Modern Roblox avatar style like the reference images: blocky Roblox bodies, real Roblox hair accessories, modern clothes, BIG expressive cartoon faces with strong eyebrows, natural skin tones (never yellow). Bright colourful Roblox game-map world with voxel trees and simple blocky buildings. Glossy high-quality 3D game render, cinematic lighting, vivid colors, vertical composition. Not LEGO: no studs, no claw hands. No text, no logos.",
+   "medias": [
+    {
+     "value": "bf219e95-0aa6-43ca-977a-02c84896eda4",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 7,
+  "name": "s09_tower",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "A giant glowing Power Tower in the middle of a Roblox town, crackling with blue energy, beams of power flowing to every house, kids' glowing letters connected to it, dramatic sky. Modern Roblox avatar style like the reference images: blocky Roblox bodies, real Roblox hair accessories, modern clothes, BIG expressive cartoon faces with strong eyebrows, natural skin tones (never yellow). Bright colourful Roblox game-map world with voxel trees and simple blocky buildings. Glossy high-quality 3D game render, cinematic lighting, vivid colors, vertical composition. Not LEGO: no studs, no claw hands. No text, no logos.",
+   "medias": [
+    {
+     "value": "392736a4-12a1-4a6e-9ed2-fb63679e3b58",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 8,
+  "name": "s10_switch",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Leo's dad (from the reference image: glasses, short beard, green overalls, tool belt) inside the Power Tower control room flips a giant lever switch with one finger, casual relaxed face, holding a coffee mug, big glowing machines around him. Modern Roblox avatar style like the reference images: blocky Roblox bodies, real Roblox hair accessories, modern clothes, BIG expressive cartoon faces with strong eyebrows, natural skin tones (never yellow). Bright colourful Roblox game-map world with voxel trees and simple blocky buildings. Glossy high-quality 3D game render, cinematic lighting, vivid colors, vertical composition. Not LEGO: no studs, no claw hands. No text, no logos.",
+   "medias": [
+    {
+     "value": "bf219e95-0aa6-43ca-977a-02c84896eda4",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 9,
+  "name": "s11_thrones",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "A Roblox classroom: kids with Z letters sit on golden thrones in the back, Zack (the big blond bully from the reference image: spiky blond hair, red and gold track jacket) on the biggest throne; at the front Leo (the boy from the reference image: curly dark hair, lime-green hoodie with a power-button symbol, grey joggers) and other kids sit on the bare floor, Leo looking sad. Modern Roblox avatar style like the reference images: blocky Roblox bodies, real Roblox hair accessories, modern clothes, BIG expressive cartoon faces with strong eyebrows, natural skin tones (never yellow). Bright colourful Roblox game-map world with voxel trees and simple blocky buildings. Glossy high-quality 3D game render, cinematic lighting, vivid colors, vertical composition. Not LEGO: no studs, no claw hands. No text, no logos.",
+   "medias": [
+    {
+     "value": "3625a10c-9297-492d-b6e0-bceea3b0b93c",
+     "role": "image_references"
+    },
+    {
+     "value": "d356839f-b071-49d7-ad0d-03c95a5dc2d1",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 10,
+  "name": "s12_flick",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "School hallway: Zack (the big blond bully from the reference image: spiky blond hair, red and gold track jacket) flicks Leo (the boy from the reference image: curly dark hair, lime-green hoodie with a power-button symbol, grey joggers)'s ear with his finger, Zack smirking, Leo wincing, lockers behind. Modern Roblox avatar style like the reference images: blocky Roblox bodies, real Roblox hair accessories, modern clothes, BIG expressive cartoon faces with strong eyebrows, natural skin tones (never yellow). Bright colourful Roblox game-map world with voxel trees and simple blocky buildings. Glossy high-quality 3D game render, cinematic lighting, vivid colors, vertical composition. Not LEGO: no studs, no claw hands. No text, no logos.",
+   "medias": [
+    {
+     "value": "3625a10c-9297-492d-b6e0-bceea3b0b93c",
+     "role": "image_references"
+    },
+    {
+     "value": "d356839f-b071-49d7-ad0d-03c95a5dc2d1",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 11,
+  "name": "s13_bus",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Letter Day in a Roblox stadium: Zack (the big blond bully from the reference image: spiky blond hair, red and gold track jacket) lifts a big yellow school bus over his head with both arms, a huge crowd in the stands screaming and cheering, confetti, spotlights. Modern Roblox avatar style like the reference images: blocky Roblox bodies, real Roblox hair accessories, modern clothes, BIG expressive cartoon faces with strong eyebrows, natural skin tones (never yellow). Bright colourful Roblox game-map world with voxel trees and simple blocky buildings. Glossy high-quality 3D game render, cinematic lighting, vivid colors, vertical composition. Not LEGO: no studs, no claw hands. No text, no logos.",
+   "medias": [
+    {
+     "value": "d356839f-b071-49d7-ad0d-03c95a5dc2d1",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 12,
+  "name": "s14_yara",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Letter Day stadium swimming pool: a girl with icy white-blue hair and a light-blue puffer jacket shoots ice from her hands and freezes the whole pool solid, with surprised kids frozen in the ice up to their necks, sparkling ice. Modern Roblox avatar style like the reference images: blocky Roblox bodies, real Roblox hair accessories, modern clothes, BIG expressive cartoon faces with strong eyebrows, natural skin tones (never yellow). Bright colourful Roblox game-map world with voxel trees and simple blocky buildings. Glossy high-quality 3D game render, cinematic lighting, vivid colors, vertical composition. Not LEGO: no studs, no claw hands. No text, no logos.",
+   "medias": [
+    {
+     "value": "392736a4-12a1-4a6e-9ed2-fb63679e3b58",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 13,
+  "name": "s15_lamp",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Leo (the boy from the reference image: curly dark hair, lime-green hoodie with a power-button symbol, grey joggers) alone on a big stadium stage holding a small desk lamp that is switched on, hopeful nervous smile, huge silent crowd watching. Modern Roblox avatar style like the reference images: blocky Roblox bodies, real Roblox hair accessories, modern clothes, BIG expressive cartoon faces with strong eyebrows, natural skin tones (never yellow). Bright colourful Roblox game-map world with voxel trees and simple blocky buildings. Glossy high-quality 3D game render, cinematic lighting, vivid colors, vertical composition. Not LEGO: no studs, no claw hands. No text, no logos.",
+   "medias": [
+    {
+     "value": "3625a10c-9297-492d-b6e0-bceea3b0b93c",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 14,
+  "name": "s16_zack_laugh",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Zack (the big blond bully from the reference image: spiky blond hair, red and gold track jacket) in the stadium stands laughing hysterically, pointing at the stage, mouth wide open. Modern Roblox avatar style like the reference images: blocky Roblox bodies, real Roblox hair accessories, modern clothes, BIG expressive cartoon faces with strong eyebrows, natural skin tones (never yellow). Bright colourful Roblox game-map world with voxel trees and simple blocky buildings. Glossy high-quality 3D game render, cinematic lighting, vivid colors, vertical composition. Not LEGO: no studs, no claw hands. No text, no logos.",
+   "medias": [
+    {
+     "value": "d356839f-b071-49d7-ad0d-03c95a5dc2d1",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 15,
+  "name": "s17_throw",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Zack (the big blond bully from the reference image: spiky blond hair, red and gold track jacket) throws the yellow school bus through the air like a ball, showing off, the bus flying toward a giant glowing Power Tower in the background. Modern Roblox avatar style like the reference images: blocky Roblox bodies, real Roblox hair accessories, modern clothes, BIG expressive cartoon faces with strong eyebrows, natural skin tones (never yellow). Bright colourful Roblox game-map world with voxel trees and simple blocky buildings. Glossy high-quality 3D game render, cinematic lighting, vivid colors, vertical composition. Not LEGO: no studs, no claw hands. No text, no logos.",
+   "medias": [
+    {
+     "value": "d356839f-b071-49d7-ad0d-03c95a5dc2d1",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 16,
+  "name": "s18_blackout",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "The yellow school bus smashes into the giant glowing Power Tower with a massive BOOM explosion of sparks and blue energy, the whole Roblox town at dusk, lights starting to go out. Modern Roblox avatar style like the reference images: blocky Roblox bodies, real Roblox hair accessories, modern clothes, BIG expressive cartoon faces with strong eyebrows, natural skin tones (never yellow). Bright colourful Roblox game-map world with voxel trees and simple blocky buildings. Glossy high-quality 3D game render, cinematic lighting, vivid colors, vertical composition. Not LEGO: no studs, no claw hands. No text, no logos.",
+   "medias": [
+    {
+     "value": "392736a4-12a1-4a6e-9ed2-fb63679e3b58",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 17,
+  "name": "s19_zack_lift",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Night, power is out: Zack (the big blond bully from the reference image: spiky blond hair, red and gold track jacket) strains with all his might trying to lift the crashed school bus, it does not budge, face red, veins popping, dark town. Modern Roblox avatar style like the reference images: blocky Roblox bodies, real Roblox hair accessories, modern clothes, BIG expressive cartoon faces with strong eyebrows, natural skin tones (never yellow). Bright colourful Roblox game-map world with voxel trees and simple blocky buildings. Glossy high-quality 3D game render, cinematic lighting, vivid colors, vertical composition. Not LEGO: no studs, no claw hands. No text, no logos.",
+   "medias": [
+    {
+     "value": "d356839f-b071-49d7-ad0d-03c95a5dc2d1",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 18,
+  "name": "s20_melt",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Night, power is out: the frozen pool melts into splashing water, a girl with icy white-blue hair and a light-blue puffer jacket looks at her hands in shock, kids in the water cheering and splashing. Modern Roblox avatar style like the reference images: blocky Roblox bodies, real Roblox hair accessories, modern clothes, BIG expressive cartoon faces with strong eyebrows, natural skin tones (never yellow). Bright colourful Roblox game-map world with voxel trees and simple blocky buildings. Glossy high-quality 3D game render, cinematic lighting, vivid colors, vertical composition. Not LEGO: no studs, no claw hands. No text, no logos.",
+   "medias": [
+    {
+     "value": "392736a4-12a1-4a6e-9ed2-fb63679e3b58",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 19,
+  "name": "s21_punch",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Night, power is out: Zack (the big blond bully from the reference image: spiky blond hair, red and gold track jacket) punches the dark Power Tower with his fist, nothing happens, determined angry face. Modern Roblox avatar style like the reference images: blocky Roblox bodies, real Roblox hair accessories, modern clothes, BIG expressive cartoon faces with strong eyebrows, natural skin tones (never yellow). Bright colourful Roblox game-map world with voxel trees and simple blocky buildings. Glossy high-quality 3D game render, cinematic lighting, vivid colors, vertical composition. Not LEGO: no studs, no claw hands. No text, no logos.",
+   "medias": [
+    {
+     "value": "d356839f-b071-49d7-ad0d-03c95a5dc2d1",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 20,
+  "name": "s22_dad_bus",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Night: Leo's dad (from the reference image: glasses, short beard, green overalls, tool belt) is stuck behind the crashed yellow school bus at the base of the dark Power Tower, pushing against it, strained face. Modern Roblox avatar style like the reference images: blocky Roblox bodies, real Roblox hair accessories, modern clothes, BIG expressive cartoon faces with strong eyebrows, natural skin tones (never yellow). Bright colourful Roblox game-map world with voxel trees and simple blocky buildings. Glossy high-quality 3D game render, cinematic lighting, vivid colors, vertical composition. Not LEGO: no studs, no claw hands. No text, no logos.",
+   "medias": [
+    {
+     "value": "bf219e95-0aa6-43ca-977a-02c84896eda4",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 21,
+  "name": "s23_leo_think",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Night, dark town: Leo (the boy from the reference image: curly dark hair, lime-green hoodie with a power-button symbol, grey joggers) stands in front of the dark Power Tower, looking at his own hand, thinking hard, lit by moonlight. Modern Roblox avatar style like the reference images: blocky Roblox bodies, real Roblox hair accessories, modern clothes, BIG expressive cartoon faces with strong eyebrows, natural skin tones (never yellow). Bright colourful Roblox game-map world with voxel trees and simple blocky buildings. Glossy high-quality 3D game render, cinematic lighting, vivid colors, vertical composition. Not LEGO: no studs, no claw hands. No text, no logos.",
+   "medias": [
+    {
+     "value": "3625a10c-9297-492d-b6e0-bceea3b0b93c",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 22,
+  "name": "s24_click",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Close-up: Leo (the boy from the reference image: curly dark hair, lime-green hoodie with a power-button symbol, grey joggers) presses his hand on the dark Power Tower and a bright spark of light bursts from his palm, CLICK, energy starting to glow up the tower. Modern Roblox avatar style like the reference images: blocky Roblox bodies, real Roblox hair accessories, modern clothes, BIG expressive cartoon faces with strong eyebrows, natural skin tones (never yellow). Bright colourful Roblox game-map world with voxel trees and simple blocky buildings. Glossy high-quality 3D game render, cinematic lighting, vivid colors, vertical composition. Not LEGO: no studs, no claw hands. No text, no logos.",
+   "medias": [
+    {
+     "value": "3625a10c-9297-492d-b6e0-bceea3b0b93c",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 23,
+  "name": "s25_lights",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "The whole Roblox town lights up again in a wave of light, the Power Tower blazing, the school bus floating in the air, Leo (the boy from the reference image: curly dark hair, lime-green hoodie with a power-button symbol, grey joggers) in the middle with arms raised, kids cheering, fireworks. Modern Roblox avatar style like the reference images: blocky Roblox bodies, real Roblox hair accessories, modern clothes, BIG expressive cartoon faces with strong eyebrows, natural skin tones (never yellow). Bright colourful Roblox game-map world with voxel trees and simple blocky buildings. Glossy high-quality 3D game render, cinematic lighting, vivid colors, vertical composition. Not LEGO: no studs, no claw hands. No text, no logos.",
+   "medias": [
+    {
+     "value": "3625a10c-9297-492d-b6e0-bceea3b0b93c",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 24,
+  "name": "s26_zack_how",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Zack (the big blond bully from the reference image: spiky blond hair, red and gold track jacket) stares at the camera, jaw dropped, stunned, lit by the glowing tower behind him. Modern Roblox avatar style like the reference images: blocky Roblox bodies, real Roblox hair accessories, modern clothes, BIG expressive cartoon faces with strong eyebrows, natural skin tones (never yellow). Bright colourful Roblox game-map world with voxel trees and simple blocky buildings. Glossy high-quality 3D game render, cinematic lighting, vivid colors, vertical composition. Not LEGO: no studs, no claw hands. No text, no logos.",
+   "medias": [
+    {
+     "value": "d356839f-b071-49d7-ad0d-03c95a5dc2d1",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 25,
+  "name": "s27_leo",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Leo (the boy from the reference image: curly dark hair, lime-green hoodie with a power-button symbol, grey joggers) stands confidently in front of the glowing Power Tower, arms crossed, smug little smile, light rays behind him. Modern Roblox avatar style like the reference images: blocky Roblox bodies, real Roblox hair accessories, modern clothes, BIG expressive cartoon faces with strong eyebrows, natural skin tones (never yellow). Bright colourful Roblox game-map world with voxel trees and simple blocky buildings. Glossy high-quality 3D game render, cinematic lighting, vivid colors, vertical composition. Not LEGO: no studs, no claw hands. No text, no logos.",
+   "medias": [
+    {
+     "value": "3625a10c-9297-492d-b6e0-bceea3b0b93c",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 26,
+  "name": "s28_throne",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "A Roblox classroom: Leo (the boy from the reference image: curly dark hair, lime-green hoodie with a power-button symbol, grey joggers) and other A-kids sit on the golden thrones now, Leo grinning big, the Z kids sit on the floor. Modern Roblox avatar style like the reference images: blocky Roblox bodies, real Roblox hair accessories, modern clothes, BIG expressive cartoon faces with strong eyebrows, natural skin tones (never yellow). Bright colourful Roblox game-map world with voxel trees and simple blocky buildings. Glossy high-quality 3D game render, cinematic lighting, vivid colors, vertical composition. Not LEGO: no studs, no claw hands. No text, no logos.",
+   "medias": [
+    {
+     "value": "3625a10c-9297-492d-b6e0-bceea3b0b93c",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 27,
+  "name": "s29_mop",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Zack (the big blond bully from the reference image: spiky blond hair, red and gold track jacket) mops a school hallway floor with a mop and bucket, wearing a janitor apron over his track jacket, grumpy face. Modern Roblox avatar style like the reference images: blocky Roblox bodies, real Roblox hair accessories, modern clothes, BIG expressive cartoon faces with strong eyebrows, natural skin tones (never yellow). Bright colourful Roblox game-map world with voxel trees and simple blocky buildings. Glossy high-quality 3D game render, cinematic lighting, vivid colors, vertical composition. Not LEGO: no studs, no claw hands. No text, no logos.",
+   "medias": [
+    {
+     "value": "d356839f-b071-49d7-ad0d-03c95a5dc2d1",
+     "role": "image_references"
+    }
+   ]
+  }
+ }
+]

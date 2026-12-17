@@ -57,7 +57,7 @@ Never copy their lines, plot beats, names, titles or visuals. Mark a hook `[used
 
 ## Queue for Type C (pick top-down, add our own twist)
 1. **Ranking: your last name's first letter decides your power (Z strongest, A weakest).** Owner's pick;
-   same proven shape as "number on your chest" (10.3M) and "I'm copper" (8.6M). → **ep06**
+   same proven shape as "number on your chest" (10.3M) and "I'm copper" (8.6M). → **USED: ep06**
 2. "In this world, your voice matches who you really are." (28.1M)
 3. "My brother can't feel pain." (44.8M) → our version: a different family member and a different weakness.
 4. "In this world, every lie makes your hair fall out." (16.3M)

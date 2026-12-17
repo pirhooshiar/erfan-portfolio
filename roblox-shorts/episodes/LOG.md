@@ -9,3 +9,4 @@
 
 | 05 | 2026-12-17 | Every Lie Shrinks You… I Had to Lie 😱🤏 (Blokko story, first half) | Every lie shrinks you; giants believe everything | Cliffhanger: Mia's scarf on a matchbox, three tiny knocks from inside | lime green/yellow |
 Owner stats (Dec 17): ep02 and ep03 performed best; ep01 low (stills, rough graphics); ep04 worst.
+| 06 | 2026-12-17 | My Last Name Starts With A… The Weakest Power 😭⚡ | Last names decide your power (Z strongest, A weakest) | Bully's bus blacks out the Power Tower; only an A (who starts things) can restart it, so A kids get the thrones and Zack gets a mop | royal blue/gold |
