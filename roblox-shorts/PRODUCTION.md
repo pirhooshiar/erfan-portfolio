@@ -111,7 +111,10 @@ with YouTube stats.
 
 **Body**
 16. Visuals and beats change constantly: no shot longer than 3 s, 28+ shots per episode.
-17. Short sentences, simple words.
+17. **Every sentence is hooky and short (owner rule, Dec 17). Nothing long.** Max ~10 words per sentence,
+    most 4–8. Each line should make people want the next one: a surprise, a danger, a question, a reveal.
+    Cut filler ("and then", "you see", "basically"). Hook line ≤ 8 words. Manager gate 1 rejects any
+    sentence over 12 words and rewrites flat lines into punchier ones.
 18. Raise one question early and don't answer it until the end.
 19. Tone leans dramatic and suspenseful, not just cute (still kid-safe: no gore, no real brands/people).
 20. Burned-in captions on every line (the renderer does this).
