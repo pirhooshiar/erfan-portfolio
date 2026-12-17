@@ -12,6 +12,11 @@ owner or the Director's weekly review removes one.
   their money. *(owner, Dec 17: "Don't just agree with me")*
 
 ## Writers' Room
+- **The opening must match the picture, in order (owner, Dec 17: "the unibrow part makes no sense… the
+  beginning is shit").** ep08 said "woke up with a unibrow" over a shot with no unibrow, before the viewer
+  knew he had swapped. State the rule plainly first ("on your birthday, you swap bodies with another
+  kid"), then show what the hero sees, in the order the clips show it. Never reference a detail the
+  picture doesn't show. Hype Editor: watch the first 10 s muted, then with sound. *(owner)*
 - **Dumb jokes kids like, all the way through (owner, Dec 17 evening).** The rival's stories are
   "jokes, dumb jokes that kids like" and they never stall. Aim for a joke or a silly picture at least
   every ~10 s, in the middle too, not only in the first 30 s (ep08 v1 stopped joking at 28 s). *(owner)*
