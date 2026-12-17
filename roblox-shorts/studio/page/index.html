@@ -407,7 +407,9 @@ const HIRES=[
  ["Dec 17","Channel Researcher","Owner: study how Bloxy Productions and TeamDeam write and grow so fast"],
  ["Dec 17","Hype Editor","Owner: someone who keeps the script and narration moving and hyped, with the CTA in it"],
  ["Dec 17","Test Planner","Owner: one A/B test at a time, so every episode teaches us something"],
- ["Dec 17","Roblox Trend Researcher","Owner: find the hot new Roblox gameplay we could turn into stories"]
+ ["Dec 17","Roblox Trend Researcher","Owner: find the hot new Roblox gameplay we could turn into stories"],
+ ["Dec 17","Script Factory (Writers’ Room)","10 scripts a round, a kid audience panel, critics and a Head Critic, a 7-day slate"],
+ ["Dec 17","Genre Desks, Genre Critics, Punch-up Writer, Story Researcher, Kid Viewer 11–13, Comedy Scout","Writers’ Room upgrade: better stories, a joke every 10 s, rival playbook"]
 ];
 const BRIEF={
  "Studio Director":"Runs the studio. Opens each day by reading the Studio Brain and setting each Manager’s goal, does the final review of every episode (APPROVE or SEND BACK, one round), routes every note to ONE Manager in <code>brain/FEEDBACK.md</code>, logs scored predictions in <code>brain/DECISIONS.md</code>, and closes by updating agents.json, DAILY.md and this page. Hires and retires. Brief: <code>managers/studio_director.md</code>.",
@@ -450,6 +452,21 @@ const BRIEF={
  "Hype Editor":"Watches the Script Writer and the Voice so the story keeps moving and gets more exciting. Every script follows the beat map: hook → what’s going on → who’s the bad guy → hype it up → BOOM → the trade-off → hidden call to action. Gate 1 checks the script before credits are spent, gate 2 checks the narration’s pace. Can send a script or narration back once per episode with exact line fixes. Tool: <code>pipeline/check_story.py</code>. Reports to the Writers’ Room Manager. Brief: <code>managers/hype_editor.md</code>.",
  "Test Planner":"Comes up with the studio’s A/B tests and runs them one at a time: each episode changes ONE thing (an “In my town” opening, a hook style, a post time…), with a prediction and a 48 h check. Owns <code>studio/brain/AB_TESTS.md</code> (rules plus the test backlog). Reports to the Growth Manager.",
  "Roblox Trend Researcher":"Every Sunday finds what kids are playing and watching on Roblox right now (public YouTube data) and turns the mechanic or feeling of each trend into “In this world” story ideas. 3 of every 10 factory scripts are trend-based. Never uses a game’s name, characters, logos, maps or catchphrases. Reports to the Strategy Manager. Output: <code>studio/research/roblox_trends.md</code>.",
+ "Genre Desks (5×2)":"Ten writers in five genre desks (Comedy, Spooky, Heart, Superpower, Villain), two per desk. Each writes one new script per round from an outline table, with its own forced constraint, the hidden-CTA header and the beat map. Part of the Script Factory (<code>managers/script_factory.md</code>).",
+ "Genre Critics (5)":"One critic per genre desk. Scores each script on a weighted table and gives the 3 most valuable fixes as rewritten lines, never a full rewrite.",
+ "Punch-up Writer":"The jokes pass: makes sure there’s a dumb joke kids like at least every 10 seconds, middle included.",
+ "Story Researcher":"Every Sunday pulls rival transcripts and keeps <code>studio/research/rival_playbook.md</code> current, so the writers work from what the top channels actually do.",
+ "Kid Viewer":"Reads every script as an 8–10-year-old who plays Roblox every day: where would I swipe away, what’s funny, what’s confusing, which words are too hard.",
+ "Kid Viewer 11–13":"Reads every script as an 11–13-year-old: flags anything cringe or babyish, and where they’d swipe away.",
+ "Comedy Scout":"Lists every joke with its second-mark and flags any gap over 10 seconds.",
+ "Story Analyst":"Checks plot logic, the beat map timing and that every setup pays off.",
+ "Retention Analyst":"Checks the first 3 seconds, the 30–40 s danger zone (where our first episodes lost ~40%), the pace and the ending loop.",
+ "Production Analyst":"Checks each script can be animated in the pure Roblox look on budget, and flags storyboard risks.",
+ "Shortlister":"Ranks the 10 scripts by the panel’s FRESH votes (<code>pipeline/tomatometer.py</code>) and keeps the top 3, mixing themes.",
+ "Story Critic":"Picks 2 of the 3 shortlisted scripts, with the genre critics’ scores.",
+ "Script Editor":"Applies the critics’ fixes, rewrites every join to “but / so / except” (never “and then”) and fills any sagging stretch with a new beat.",
+ "Head Critic":"Final read. Certifies a script only if every story criterion scores 8 or more, and ranks main vs backup.",
+ "Slate Keeper":"Keeps <code>studio/scripts/SLATE.md</code> 7 days ahead: a main and a backup script for each day, themes spread across the week.",
  "Archivist":"Commits text files and thumbnails only, never videos or the Numbers track; pushes."
 };
 const SKIN=["#f3cfb3","#e8b48f","#d19a6e","#b07a52","#8d5a3b","#6b4129","#f0c3a0","#c58c63"];
@@ -834,18 +851,20 @@ function drawHall(g){
 
 // ---------------- interiors ----------------
 function buildHouseInterior(h){
- const W=20,H=12,s=mkScene(h.id,W,H,h.name),col=h.color,r=rng(hash(h.name));
+ const crew=h.dep?[h.dep.manager,h.dep.lead,...(h.dep.agents||[])].filter(Boolean).length:0,rows=Math.max(1,Math.ceil((crew-3)/4));
+ const W=20,H=8+rows*4,s=mkScene(h.id,W,H,h.name),col=h.color,r=rng(hash(h.name));
  block(s,0,0,W-1,1);block(s,0,0,0,H-1);block(s,W-1,0,W-1,H-1);block(s,0,H-1,W-1,H-1);block(s,9,H-1,10,H-1,0);
  s.doors.push({c:9,r:H-1,to:"village",house:h},{c:10,r:H-1,to:"village",house:h});
  s.exitIn=[10*TS,(H-1)*TS+12];s.entry=[10*TS,(H-2)*TS+10];
  // desks: [tileX, tileY, width]
- const desks=[{x:8,y:3,w:4,mgr:true},{x:2,y:3,w:3},{x:2,y:7,w:3},{x:6,y:7,w:3},{x:11,y:7,w:3},{x:15,y:7,w:3},{x:15,y:3,w:3}];
+ const desks=[{x:8,y:3,w:4,mgr:true},{x:2,y:3,w:3},{x:15,y:3,w:3}];
+ for(let k=0;k<rows;k++)for(const x of [2,6,11,15])desks.push({x,y:7+k*4,w:3});
  s.desks=desks.map(d=>{block(s,d.x,d.y,d.x+d.w-1,d.y+1);return {...d,seat:[d.x*TS+d.w*TS/2,(d.y+2)*TS+12],owner:null}});
  for(let y=2;y<H-1;y++)for(let x=1;x<W-1;x++)if(free(s,x,y))s.spots.push([x*TS+8,y*TS+10]);
  const bg=document.createElement("canvas");bg.width=W*TS;bg.height=H*TS;const g=bg.getContext("2d");
  const fl=mix(col,"#c8a77e",.7),fl2=shade(fl,.92);
  for(let y=2;y<H;y++)for(let x=0;x<W;x++){R(g,x*TS,y*TS,TS,TS,(y%2)?fl:fl2);R(g,x*TS,y*TS+15,TS,1,shade(fl,.82));if((x+y*3)%5===0)R(g,x*TS+((y*7)%13),y*TS,1,TS,shade(fl,.85))}
- R(g,TS*3,TS*6,TS*14,TS*4-6,mix(col,"#ffffff",.25));R(g,TS*3+3,TS*6+3,TS*14-6,TS*4-12,mix(col,"#ffffff",.4));
+ R(g,TS*3,TS*6,TS*14,TS*(H-8)-6,mix(col,"#ffffff",.25));R(g,TS*3+3,TS*6+3,TS*14-6,TS*(H-8)-12,mix(col,"#ffffff",.4));
  const wall=mix(col,"#f4efe6",.55);R(g,0,0,W*TS,2*TS,wall);R(g,0,2*TS-4,W*TS,4,shade(wall,.7));for(let x=0;x<W*TS;x+=8)R(g,x,0,1,2*TS-4,mix(wall,"#000",.05));
  R(g,0,0,TS,H*TS,"#3a2c22");R(g,(W-1)*TS,0,TS,H*TS,"#3a2c22");R(g,0,(H-1)*TS,W*TS,TS,"#3a2c22");R(g,9*TS,(H-1)*TS,2*TS,TS,"#6b5a48");R(g,9*TS+2,(H-1)*TS+2,2*TS-4,TS-4,shade(col,.8));
  for(const wx of [3*TS,15*TS]){R(g,wx,5,28,18,"#5e3b26");R(g,wx+2,7,24,14,"#9fd3ff");R(g,wx+2,7,24,5,"#cfeeff");R(g,wx+13,7,2,14,"#5e3b26")}
@@ -853,7 +872,7 @@ function buildHouseInterior(h){
  R(g,9*TS-6,4,2*TS+12,18,"#3a2a1c");R(g,9*TS-5,5,2*TS+10,16,col);icon(g,h.theme,9*TS+8,5,col);
  s.bg=bg;
  s.desks.forEach((d,k)=>{s.items.push({y:(d.y+2)*TS,draw(c,t){drawDesk(c,d,t)}});s.items.push({y:(d.y+2)*TS+13,draw(c){const [sx,sy]=d.seat;R(c,sx-7,sy-8,14,6,d.mgr?"#5a2f3a":"#3d4260");R(c,sx-7,sy-8,14,1,d.mgr?"#7a4552":"#545a80");R(c,sx-6,sy-2,2,2,INK);R(c,sx+4,sy-2,2,2,INK)}})});
- for(const [x,y] of [[1,2],[18,2],[1,10],[18,10]]){block(s,x,y,x,y);s.items.push(plantItem(x,y))}
+ for(const [x,y] of [[1,2],[18,2],[1,H-2],[18,H-2]]){block(s,x,y,x,y);s.items.push(plantItem(x,y))}
  return s;
 }
 function decorate(g,theme,col){
