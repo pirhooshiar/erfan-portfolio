@@ -1,0 +1,52 @@
+{"analyst": "Kid Viewer 8–10", "scripts": {
+"06_sneeze_teleport_v2": {"theme": "comedy",
+ "scores": {"hook": 8, "clarity": 8, "bad_guy": 5, "momentum": 6, "jokes": 8, "boom": 6, "outcome": 7, "finish": 8, "makes_sense": 6, "can_make": 6},
+ "verdict": "ROTTEN",
+ "swipe_at": "It worked. Except Friday came.",
+ "sag": "Stops changing at 'Monday, the Bless-Bot vacuumed every speck of dust in town.' (vacuum and cats are the same 'ACHOO. Gary. Spit.' twice) and the bubble part is confusing (is Max outside the school? at the window?). Picks up at 'He only stared. Gary never blinks. Ever.'",
+ "switch": [
+  "Get the robot in way sooner (by line 4): 'The mailman sneezed once. Now he delivers mail from a raft. So the mayor built the Bless-Bot. It beeps \"Bless you\"... and grabs.'",
+  "Make Tuesday different, not a copy of Monday: 'Tuesday, it shaved every cat in town. ACHOO. I landed in the cat pile. Sixty bald cats. Sixty bald, ANGRY cats.'",
+  "Fix the bubble so I can picture it: 'The bubble rolled me to school, but it got stuck in the door. I watched Pip through the glass. His trick failed. The crowd giggled.' and swap 'The fine print' for 'The secret:' (fine print is a grown-up word)"
+ ]},
+"09_shush_monster_v2": {"theme": "spooky comedy",
+ "scores": {"hook": 9, "clarity": 8, "bad_guy": 7, "momentum": 7, "jokes": 8, "boom": 8, "outcome": 8, "finish": 8, "makes_sense": 6, "can_make": 7},
+ "verdict": "FRESH",
+ "swipe_at": "none",
+ "sag": "Slows at 'Stone face. Statue mode.' through 'I made it. I grabbed Tia's book.' (just sniffing and waiting). Picks up at 'Except the monster tripped on its own bookmark.'",
+ "switch": [
+  "Make the Rulemaker do something scary, not just talk: 'The Rulemaker clicked his glowing pen. A new rule glowed on the wall: SMILING COUNTS TOO.'",
+  "Explain how the monster hears me from inside a book: 'I cupped my hands and yelled up out of the page, loud as I could.'",
+  "Cut the 'fine print' word, say it like a kid: 'But the rule said ANYONE. Even monsters.' and give the monster a funnier laugh: 'It snorted so hard a book fell on its head.'"
+ ]},
+"s2_p1_we_knocked": {"theme": "horror mystery",
+ "scores": {"hook": 8, "clarity": 7, "bad_guy": 6, "momentum": 8, "jokes": 7, "boom": 9, "outcome": 5, "finish": 7, "makes_sense": 7, "can_make": 7},
+ "verdict": "FRESH",
+ "swipe_at": "none",
+ "sag": "Little dip at 'Me. Juno, who believes nothing. Dex, who dares everyone.' (confusing: Dex dares everyone but I dare Dex?) and at 'Juno counted. \"Forty steps. The house is ten wide.\"' (math line). Picks up at 'Portraits lined the walls. Kids, all of them.'",
+ "switch": [
+  "Fix the who-dares-who mix-up: 'Me. Juno, who believes nothing. And Dex, who says he's scared of nothing.'",
+  "Make the hallway easy to get: 'The hallway was longer than the house. Way longer. Like, the house is tiny and the hall never ends.' and say 'paintings' not 'portraits'",
+  "Make the ending CTA punchier: 'Dex is right-handed. So who is this? ... Part 2 tomorrow.'"
+ ]},
+"s2_p2_dex_isnt_dex": {"theme": "horror mystery",
+ "scores": {"hook": 6, "clarity": 6, "bad_guy": 5, "momentum": 8, "jokes": 8, "boom": 8, "outcome": 7, "finish": 7, "makes_sense": 6, "can_make": 6},
+ "verdict": "ROTTEN",
+ "swipe_at": "none",
+ "sag": "Short stall at 'Snow fell up. Clocks ran the wrong way.' through 'Faded kids stood on every corner.' (just looking around). Picks up at 'We found Dex on a bench. One sneaker.'",
+ "switch": [
+  "Make the first line work if I missed Part 1: 'My best friend Dex walked into a haunted mirror. Something came back. It's not Dex.'",
+  "Give the bad guy a face before the end: 'Past a dusty desk. A glowing pen was writing by itself. It was drawing MY face.'",
+  "Explain why knocking works so I don't comment 'that makes no sense': 'The house knocks back when you knock. So if we knock from inside... the door has to answer.'"
+ ]},
+"s2_p3_rulemakers_house": {"theme": "horror mystery",
+ "scores": {"hook": 6, "clarity": 5, "bad_guy": 8, "momentum": 7, "jokes": 6, "boom": 6, "outcome": 7, "finish": 7, "makes_sense": 5, "can_make": 5},
+ "verdict": "ROTTEN",
+ "swipe_at": "Yesterday, we got Dex back. My reflection stayed inside.",
+ "sag": "Stops changing at '\"I built the fear. Scared people obey.\"' (grown-up talk, 'obey' is a hard word) and the back half after the conga line has almost no jokes. Picks up at 'Dex raised his arm. \"I have a question.\" \"No.\"'",
+ "switch": [
+  "Open on the funny problem, not the recap: 'My cereal pours UP. I say bye when I mean hi. Because my own reflection is writing rules about me.'",
+  "Say the villain line like a kid gets it: 'I built the scary. Scared kids do what I say.'",
+  "Fix the confusing ending (who is Mia? what door?): 'On the coat rack hung a yellow scarf. My little cousin Mia's. She went missing last summer.' and plant the bedroom door earlier: 'That night, the door in my bedroom wall knocked. Three times.'"
+ ]}
+}}

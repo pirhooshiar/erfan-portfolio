@@ -1,0 +1,120 @@
+{
+  "analyst": "Retention Analyst",
+  "scripts": {
+    "06_sneeze_teleport_v2": {
+      "theme": "comedy",
+      "scores": {
+        "hook": 8,
+        "clarity": 8,
+        "bad_guy": 6,
+        "momentum": 6,
+        "jokes": 8,
+        "boom": 6,
+        "outcome": 7,
+        "finish": 8,
+        "makes_sense": 5,
+        "can_make": 7
+      },
+      "verdict": "ROTTEN",
+      "swipe_at": "I'm allergic to bald cats too. ACHOO. Gary. Spit.",
+      "sag": "Stops changing at 'Monday, the Bless-Bot vacuumed every speck of dust in town.' (~38 s): Monday and Tuesday are the same beat twice ending on the same 'ACHOO. Gary. Spit.' Picks up at 'The bubble was too big for the school door.' (~60 s).",
+      "switch": [
+        "Fold Monday and Tuesday into one beat (saves ~6 s): 'Monday it sucked up every speck of dust. Tuesday it shaved every cat. Sixty bald, furious cats. ACHOO. ACHOO. Gary. Spit. Spit.'",
+        "Fix the hole a 10-year-old will comment on (from Gary's farm he can't see the stage): cut 'Eyes shut. Gary. No spit this time.' and go straight to 'My nose tickled. I remembered Gary. Gary never blinks. Ever. So I stared through the window at Pip's box. No blinking. Eyes burning.'",
+        "Give the bot a real grab before 20 s so the bad guy has a face early: 'The mayor built the Bless-Bot. It beeps \"Bless you\"... and grabs. It grabbed me four times before lunch.'"
+      ]
+    },
+    "09_shush_monster_v2": {
+      "theme": "spooky comedy",
+      "scores": {
+        "hook": 8,
+        "clarity": 8,
+        "bad_guy": 8,
+        "momentum": 7,
+        "jokes": 7,
+        "boom": 7,
+        "outcome": 8,
+        "finish": 8,
+        "makes_sense": 7,
+        "can_make": 7
+      },
+      "verdict": "FRESH",
+      "swipe_at": "none",
+      "sag": "Slight dip at 'The Rulemaker wrote that rule.' through 'So at midnight, I snuck into the library.' (~20-28 s, three setup lines with no laugh). Picks up at 'A book flopped open. A cat in a tiny hat.' (~32 s).",
+      "switch": [
+        "Swap the stale cracker-barrel jokes (older kids call them cringe) for dumb-specific ones: '\"What does a noob say in the library? OOF... quietly.\"' and '\"Why did the skeleton skip the party? No body to go with.\"'",
+        "Explain the pen so the payoff lands: 'The Rulemaker scribbled a new rule: no laughing for monsters. His pen sputtered. Out of ink.'",
+        "Tighten the villain intro into one action line to kill the 20-28 s dip: 'The Rulemaker wrote that rule. He clicked his glowing pen at me. \"Rules are rules. Zero giggles.\"'"
+      ]
+    },
+    "s2_p1_we_knocked": {
+      "theme": "horror mystery",
+      "scores": {
+        "hook": 7,
+        "clarity": 8,
+        "bad_guy": 6,
+        "momentum": 7,
+        "jokes": 7,
+        "boom": 8,
+        "outcome": 6,
+        "finish": 8,
+        "makes_sense": 5,
+        "can_make": 6
+      },
+      "verdict": "ROTTEN",
+      "swipe_at": "none",
+      "sag": "Stops changing at 'The hallway was longer than the house.' (~48 s): hallway count, stairs-to-basement and the sweater are mood with no plot move. Picks up at 'Portraits lined the walls. Kids, all of them.' (~60 s).",
+      "switch": [
+        "Sharpen the first 3 s with a promise: 'Nobody knocks on the last house on Crow Hill. Last night, we did.'",
+        "Fix the biggest comment-bait hole (they just watched Dex get dragged into a mirror, then hug the copy): 'But the mirror Dex waved. \"Guys! I pulled free!\" Same goofy grin. Juno didn't believe it. I wanted to.'",
+        "Cut 'Juno counted. \"Forty steps. The house is ten wide.\"' and make the hall a threat that moves the plot: 'Every step, the front door got farther away. Behind us, the portraits started blinking.'"
+      ]
+    },
+    "s2_p2_dex_isnt_dex": {
+      "theme": "horror mystery",
+      "scores": {
+        "hook": 7,
+        "clarity": 6,
+        "bad_guy": 6,
+        "momentum": 6,
+        "jokes": 8,
+        "boom": 8,
+        "outcome": 6,
+        "finish": 8,
+        "makes_sense": 6,
+        "can_make": 6
+      },
+      "verdict": "ROTTEN",
+      "swipe_at": "none",
+      "sag": "Stops changing at 'We were in our town. Backwards.' (~55 s): snow up, clocks, backwards man are world-building only. Picks up at 'We found Dex on a bench. One sneaker.' (~63 s).",
+      "switch": [
+        "Make the cold open work for a new viewer (clarity): 'Yesterday, a mirror swallowed my best friend Dex. Something else walked home in his hoodie.'",
+        "Let the hero, not Juno, crack the escape (outcome): 'Juno panicked. \"No mirror. No door.\" I held up the sneaker. \"Everything here is flipped. The house knocks back. So we knock back.\"'",
+        "Answer 'why'd you leave the other kids?' before the comments do, and set up Part 3: 'A faded kid grabbed my sleeve. My hand went right through. \"I'll come back for you,\" I said. I meant it.'"
+      ]
+    },
+    "s2_p3_rulemakers_house": {
+      "theme": "horror mystery",
+      "scores": {
+        "hook": 6,
+        "clarity": 5,
+        "bad_guy": 8,
+        "momentum": 7,
+        "jokes": 8,
+        "boom": 7,
+        "outcome": 7,
+        "finish": 7,
+        "makes_sense": 5,
+        "can_make": 5
+      },
+      "verdict": "ROTTEN",
+      "swipe_at": "none",
+      "sag": "Winds down at 'Tomorrow, my cereal pours down again. Mostly.' through 'The house slid back up the hill.' (~78-84 s). Picks up at 'On it hung a yellow scarf. Mia's.' (~86 s).",
+      "switch": [
+        "Plant the bedroom-wall door early or the ending twist makes no sense to anyone: after 'Rule three...Into a pole.' add 'And every night, something knocks inside my bedroom wall. Three times.'",
+        "Fix the order hole (Dex's knock fails BEFORE the rule is written): 'The Rulemaker tapped the page. \"Wrote that one an hour ago. No more knocking.\" Dex knocked anyway. Nothing knocked back.'",
+        "Explain why the fine print exists so the win feels earned: 'The Rulemaker writes fast. Too fast. He never reads his own fine print. I did.'"
+      ]
+    }
+  }
+}

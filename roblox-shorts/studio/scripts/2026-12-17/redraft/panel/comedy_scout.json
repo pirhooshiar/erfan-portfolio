@@ -1,0 +1,120 @@
+{
+  "analyst": "Comedy Scout",
+  "scripts": {
+    "06_sneeze_teleport_v2": {
+      "theme": "comedy",
+      "scores": {
+        "hook": 8,
+        "clarity": 8,
+        "bad_guy": 6,
+        "momentum": 6,
+        "jokes": 7,
+        "boom": 6,
+        "outcome": 8,
+        "finish": 8,
+        "makes_sense": 6,
+        "can_make": 7
+      },
+      "verdict": "FRESH",
+      "swipe_at": "none",
+      "sag": "Jokes: ~2s mom in fridge, ~4.5s half a haircut, ~7s mail raft, ~17s allergic to socks/loud colors, ~21s wedding cake top layer, ~25s 'Gary spits', ~39s towel cape, ~42s vacuum/Gary spit, ~46s sixty furious bald cats, ~48s Gary spit, ~55s happy beep (weak), ~67s 'No spit this time', ~73s stare like Gary, ~78s towel cape in face, ~87s BEEP-CHOO, ~89s Gary spits on robots. GAPS >10s: 25-39s (Bless-Bot setup, ~14s, right in the 30s danger zone) and 55-67s (~12s, Pip's sad beat). Sag: 40-50s Monday/Tuesday repeat the same 'bot fix -> ACHOO -> Gary spit' beat twice; picks up at 51s (bubble).",
+      "switch": [
+        "At ~32s give the bot a gag: 'It rolls up, beeps \"Bless you,\" and grabs. It grabbed the mayor. He hadn't sneezed. He was just yawning.'",
+        "Cut Tuesday's repeat line and make the escalation funnier: 'Tuesday, it shaved every cat in town. Sixty bald cats. One of them was Gary. Gary is not a cat. Gary spits.'",
+        "Fill the 55-67s gap inside Pip's sad beat: 'Through the window, Pip waved his wand at the box. Nothing vanished. Except his towel cape. It fell off.'"
+      ]
+    },
+    "09_shush_monster_v2": {
+      "theme": "spooky comedy",
+      "scores": {
+        "hook": 8,
+        "clarity": 8,
+        "bad_guy": 8,
+        "momentum": 7,
+        "jokes": 7,
+        "boom": 8,
+        "outcome": 9,
+        "finish": 8,
+        "makes_sense": 6,
+        "can_make": 7
+      },
+      "verdict": "FRESH",
+      "swipe_at": "none",
+      "sag": "Jokes: ~10s cookbook kid 'Chapter: beans', ~15s 'pickle', ~19s duck wearing pants, ~29s cheeks sucked in like a fish, ~31s cat in a tiny hat, ~38s Tia crosses her eyes, ~48s left eye twitched (weak), ~56s monster faceplants on its own bookmark, ~69s 'felt crummy', ~73s 'dino-snore', ~80s Tia's 'Pickle.', ~85s cookbook kid holding a bean. GAPS >10s: 38-56s (~18s: monster reveal + 'Smiling counts too' + statue mode, no real laugh line). Sag: 45-53s ('Smiling counts too' -> statue mode -> monster turns away) is mood, and the smiling rule never matters again; picks up at 54s with the bookmark faceplant.",
+      "switch": [
+        "Make the new rule pay off with a gag at ~47s: 'Behind it, the Rulemaker clicked his pen. \"Smiling counts too.\" The monster smiled at that. The lights flickered. The Rulemaker didn't notice.'",
+        "Put a joke inside the reveal at ~43s: 'The Shush Monster. Ten feet of old books. Two reading lamps for eyes. Its breath smelled like overdue fines.'",
+        "Give the empty pen a reason: 'The Rulemaker scribbled a new rule: no jokes. His pen ran out of ink on the J.'"
+      ]
+    },
+    "s2_p1_we_knocked": {
+      "theme": "horror mystery",
+      "scores": {
+        "hook": 7,
+        "clarity": 8,
+        "bad_guy": 5,
+        "momentum": 8,
+        "jokes": 6,
+        "boom": 8,
+        "outcome": 6,
+        "finish": 7,
+        "makes_sense": 6,
+        "can_make": 8
+      },
+      "verdict": "ROTTEN",
+      "swipe_at": "\"Portraits lined the walls. Kids, all of them.\" (~50s; 4 straight mood lines after the sweater joke with no gag or new move until the mirror)",
+      "sag": "Jokes: ~5s pizza by slingshot, ~6.5s dog came back meowing, ~20s 'I'm not scared. I'm stretching.', ~21s stretched ten minutes, ~24.5s 'That's a mailbox, Dex.', ~46s coat rack sneezed, ~49s 'Also, my size.', ~58s goofy face at the mirror, ~64s 'I'm being stretched!', ~81s 'Perfect shot' (twist, not joke). GAPS >10s: 25-46s (~21s, the house-knocks-back scare; OK for horror but too long) and 64-81s (~17s). Sag: 50-58s portraits/mirror setup is mood-only; picks up at 60s when the reflection doesn't make it back. Logic hole: Blokko WATCHES the copy step out of the mirror and they all hug it and go home anyway.",
+      "switch": [
+        "Fix the hole at ~71s: 'The glass rippled. Dex tumbled back out. Missing one sneaker. \"Told you. Stretching.\"' (so the kids think it's really Dex, and the running gag lands again)",
+        "Joke in the 25-46s gap: 'KNOCK. KNOCK. KNOCK. Behind us. Dex whispered, \"Who's there?\" Juno hit him.'",
+        "Give the house a face in the first 20s so the bad guy lands early: 'Ask why, and the crossing guard points at the top window. Something up there writes with a glowing pen.'"
+      ]
+    },
+    "s2_p2_dex_isnt_dex": {
+      "theme": "horror mystery",
+      "scores": {
+        "hook": 6,
+        "clarity": 6,
+        "bad_guy": 5,
+        "momentum": 8,
+        "jokes": 8,
+        "boom": 7,
+        "outcome": 7,
+        "finish": 7,
+        "makes_sense": 6,
+        "can_make": 7
+      },
+      "verdict": "ROTTEN",
+      "swipe_at": "\"But how do we get out? No mirror. No door.\" (~57s; once the jokes stop after 'Long day', there's 18s of plain plot)",
+      "sag": "Jokes: ~6.5s soup with a fork, ~11s 'Nice cat.', ~13.5s 'You ate your broccoli!', ~21s sneaker on the wrong foot, ~33.5s 'cold pudding', ~42.5s man waving 'bye' as he arrives, ~51s tiny fuzzy kid beard, ~56s 'Long day.', ~75s fake Dex pops like a soap bubble, ~77.5s 'His mom didn't notice that either.' Best joke density of the series up to 56s. GAPS >10s: 56-75s (~19s: escape + pen desk + knock). Sag: 57-70s is all mechanics; picks up at 73s when the door bursts. Hook opens on a recap, so a new viewer is lost; Juno solves the escape, not Blokko.",
+      "switch": [
+        "Open on the weird, not the recap: 'My best friend Dex just ate soup with a fork. Yesterday he knocked on the house nobody knocks on.'",
+        "Let Blokko (not Juno) crack it, with a joke inside the gap: 'I stared at Dex's beard. \"The house knocks back... so we knock back. From inside.\" Dex: \"Can I shave first?\"'",
+        "Make the desk beat scarier and set up the cost: 'A fresh page. My face, drawn on top. The pen was still writing. It was drawing my hoodie.'"
+      ]
+    },
+    "s2_p3_rulemakers_house": {
+      "theme": "horror mystery",
+      "scores": {
+        "hook": 6,
+        "clarity": 6,
+        "bad_guy": 8,
+        "momentum": 7,
+        "jokes": 7,
+        "boom": 7,
+        "outcome": 8,
+        "finish": 8,
+        "makes_sense": 5,
+        "can_make": 6
+      },
+      "verdict": "ROTTEN",
+      "swipe_at": "\"Behind it, a door. Same as the one in my bedroom.\" (~85s; a bedroom door that was never set up and a Mia I don't know, so I'm lost right at the end)",
+      "sag": "Jokes: ~8.5s cereal pours up, ~10s 'bye' for 'hi', ~12s walk backwards into a pole, ~18s 'You smell like the Backwards.', ~20s house parked outside like a car, ~36.5s 'I have a question.' 'No.', ~46s house spits Dex and Juno onto the lawn, ~65.5s hundred-kid conga line, ~74s meowing dog finally barks, ~76s cereal pours down 'Mostly.' GAPS >10s: 20-36.5s (~16s, reveal build), 46-65.5s (~19s, alone + fine print), 76-92s (~16s ending, acceptable). Sag: 49-58s (bricks, alone, knees to jelly) is mood; picks up at 59.8s with '...alone.' Holes: the bedroom wall door and Mia were never planted in Parts 1-2; 5 main characters.",
+      "switch": [
+        "Plant the wall door early so the ending clicks: 'Rule four. The wall in my bedroom knocks. Three times. Every night.' (at ~14s, replace 'At school, nobody knew my name')",
+        "Joke in the 46-65s gap: 'I was alone. With a hundred faded kids staring. One of them waved. \"Hi.\" Then, \"Sorry. Bye.\" Rule two got him too.'",
+        "Replace the unknown Mia with a known payoff: 'On it hung a red hoodie. My size. Behind it, a door. Same as the one in my bedroom.'"
+      ]
+    }
+  }
+}
