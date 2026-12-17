@@ -38,10 +38,6 @@
   "birthday",
   "again"
  ],
- "hook": {
-  "text": "In this world, birthdays swap your body.",
-  "until": 1.84
- },
  "shots": [
   [
    0,

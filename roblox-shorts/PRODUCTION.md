@@ -92,7 +92,7 @@ should mix a superpower with a spooky world rule. Kid-safe guardrails (audience 
   spooky and suspenseful, never gory. Monsters, haunted places, creepy rules, dark-but-lit scenes, one
   jump-scare-style reveal. NO blood, gore, injury close-ups, death of kids, real-world violence or weapons
   used on people. The hero always wins or escapes with his power; the scare stays fun, not traumatic.
-Look: same modern Roblox look and natural skin, just a darker palette and fog; the hook card stays bright
+Look: same modern Roblox look and natural skin, just a darker palette and fog; the captions stay bright
 and readable. Length rule unchanged (owner still deciding 80 s vs 60–70 s).
 
 **Schedule (owner, Dec 17; replaces the A/B alternation).** Four kinds of video, in a repeating cycle
@@ -109,7 +109,7 @@ Calendar (dates are US Eastern; the daily run makes EVERY episode listed for its
 |---|---|
 | (done) | ep04 = A (the empty mirror) |
 | Thu Dec 17 | ep05 = Blokko Part 1, then ep06 = Type C (borrowed hook) |
-| Fri Dec 18 | ep07 = Type A original "birthdays swap your body" (made Thu, look C matte), owner posts **10:00 AM ET**. **The 7:41 AM run makes Blokko Part 2 FIRST as ep08** (owner, Dec 17 ~1:20 PM: "do it for tmrw noonish"): reuse the approved script + 64 s audio in `episodes/parked_blokko_part2/` (move it to `episodes/ep08/`), redo refs + 12 scenes in the **PURE ROBLOX look** (owner told the Director directly "lets do roblox style for 8"; this replaces PARKED.md's matte note), Grok Lite clips, all gates, thumbnail, metadata. Deliver by **~11:30 AM ET**; Release Scheduler checks spacing after ep07's 10:00 AM post and gives ONE time, recommended ~12:00 PM ET. Then **ep09 = first horror + superpower episode** (HOOKS.md horror list; darker palette + fog, bright hook card). **ep09 is a one-episode 90 s TEST** (owner, Dec 17: "lets keep it to 90 seconds", for ep09 only; replaces the 2:30 test; D9): target 85–95 s by words.json real time (~290–320 words), rivals' engine from studio/research/rival_storytelling.md (rule in sentence 1 → 2–3 one-line world jokes → the catch → "everyone except me" by ~15 s → deadline → 2 planted clues → twist that re-reads them → loophole wins in public, bully paid back → hidden-CTA last line), re-hooks every ~15 s, nothing held > 4 s, horror guardrails. **Budget ≤ 160 (expect ~130–140 with 3 s clips).** Every other episode stays 60–70 s. Quote the cost in the report before spending, made in the same run if the two-episode budget rules (§1) allow, otherwise Saturday's run; the daily report says which. Length 60–70 s. |
+| Fri Dec 18 | ep07 = Type A original "birthdays swap your body" (made Thu, look C matte), owner posts **10:00 AM ET**. **The 7:41 AM run makes Blokko Part 2 FIRST as ep08** (owner, Dec 17 ~1:20 PM: "do it for tmrw noonish"): reuse the approved script + 64 s audio in `episodes/parked_blokko_part2/` (move it to `episodes/ep08/`), redo refs + 12 scenes in the **PURE ROBLOX look** (owner told the Director directly "lets do roblox style for 8"; this replaces PARKED.md's matte note), Grok Lite clips, all gates, thumbnail, metadata. Deliver by **~11:30 AM ET**; Release Scheduler checks spacing after ep07's 10:00 AM post and gives ONE time, recommended ~12:00 PM ET. Then **ep09 = first horror + superpower episode** (HOOKS.md horror list; darker palette + fog, no hook card). **ep09 is a one-episode 90 s TEST** (owner, Dec 17: "lets keep it to 90 seconds", for ep09 only; replaces the 2:30 test; D9): target 85–95 s by words.json real time (~290–320 words), rivals' engine from studio/research/rival_storytelling.md (rule in sentence 1 → 2–3 one-line world jokes → the catch → "everyone except me" by ~15 s → deadline → 2 planted clues → twist that re-reads them → loophole wins in public, bully paid back → hidden-CTA last line), re-hooks every ~15 s, nothing held > 4 s, horror guardrails. **Budget ≤ 160 (expect ~130–140 with 3 s clips).** Every other episode stays 60–70 s. Quote the cost in the report before spending, made in the same run if the two-episode budget rules (§1) allow, otherwise Saturday's run; the daily report says which. Length 60–70 s. |
 | Sat Dec 19 onward | one per day, cycling **A → B1 → C → B2** (ep09 = horror Type A (Fri run if budget allows, else Sat), then ep10 = B1 (Blokko Part 1 of the next world), ep11 = C, ep12 = B2, ep13 = A, …) |
 
 Two episodes on one day: make them one after the other, fully finishing and delivering the first before
@@ -190,11 +190,12 @@ with YouTube stats.
     shot 1: it must be ≥ 20 (ep04's still opening scored 11; good action clips score ~30). If it is
     lower, use a later clip offset where the action is happening, or redo the hook clip (the 1 allowed
     clip redo). Visual Manager B checks this.
-14. **On-screen hook text = ONLY the "In this world, ___." line** (owner rule, Dec 17), never a paragraph.
-    Max 8 words including "In this world," so it fits in 2 lines (Type B too: name the world behind the door); the second sentence ("Mine is empty.") is spoken, not printed
-    on the hook card. Set `"hook": {"text": "In this world, <rule>.", "until": <end of that line in
-    words.json>}`. It pops in at the top; keep the hero's face in the lower two thirds. Preview the opening
-    with `PREVIEW=3 python3 pipeline/render.py episodes/epNN` (writes `preview.mp4`, cheap).
+14. **NO hook card (owner, Dec 17, 2 PM; replaces the earlier hook-card rule).** Our two best Shorts
+    (Shadow 1,285 views, Snail 1,165) never showed the whole hook at once: the captions said "in this world"
+    alone, then revealed the rule word by word, so the viewer must keep watching to hear it. From ep04 we
+    flashed the full sentence as a card in second 1 and the views dropped. So: **leave `"hook"` out of
+    shots.json**; the normal word captions reveal the line. The script still opens "In this world, <rule>."
+    Preview the opening with `PREVIEW=3 python3 pipeline/render.py episodes/epNN` (writes `preview.mp4`, cheap).
 
 **Get to the conflict fast (owner, Dec 17):** "trim a few seconds of setup so you get to the main
 conflict (like Zack breaking the Power Tower) even faster." After the hook line, at most 2 short setup

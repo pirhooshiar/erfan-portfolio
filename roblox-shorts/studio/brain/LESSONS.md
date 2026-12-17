@@ -61,6 +61,7 @@ owner or the Director's weekly review removes one.
   with the tears, not before). *(Dec 17)*
 
 ## Sound & Edit
+- **No hook card.** Captions reveal "in this world" alone, then the rule word by word (how Shadow and Snail opened). Leave `hook` out of shots.json. *(owner, Dec 17, 2 PM)*
 - "Numbers" the whole video, never switched. *(owner)*
 - The hook card shows the whole "In this world, ___" line; never drop words. *(ep06 bug, fixed in
   render.py)*
