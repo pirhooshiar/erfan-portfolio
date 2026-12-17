@@ -119,6 +119,9 @@ header.top .clock{margin:0}
 @media (max-width:640px){header.top{padding-top:8px}header.top h1{font-size:24px}header.top .clock{display:none}.tabs{gap:0;margin-top:4px}.tabs button{padding:0 10px;font-size:15px}
  #p-village .hud{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(4vw,16px));padding-inline:max(4vw,16px)}#p-village .hud button{flex:none;font-size:13px;padding:0 12px}}
 #clock2{display:grid;gap:4px;margin:10px 0 0;font-size:14px;color:var(--dim)}
+.rgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 18px;margin-top:12px;border-radius:10px;background:#2ee6a6;color:#06281f;font:800 15px/44px Nunito,sans-serif}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 /* village */
 .vbox[hidden],.vcall[hidden],.todo[hidden],[hidden]{display:none!important}
 .floorband{padding-bottom:0}
@@ -350,6 +353,10 @@ header.top .clock{margin:0}
 
 <section class="tabp band" id="p-studio" role="tabpanel" aria-labelledby="t-studio" hidden><div class="wrap sgrid">
  <div class="card wide"><h2>What’s going on</h2><p class="today" id="today">Loading…</p><p class="note" id="upd"></p><p class="clock" id="clock2"></p><div id="dirnote"></div><h3 class="h3">Today’s episode pipeline</h3><ol class="pipe" id="pipe"></ol></div>
+ <div class="card wide research"><h2>Rival research: Bloxy Productions &amp; TeamDeam</h2>
+  <div class="rgrid"><div><div class="big" style="color:#2ee6a6">496k</div><p class="note" style="margin-top:2px">Bloxy subscribers in 10 weeks</p></div><div><div class="big" style="color:#2ee6a6">2:30–3:00</div><p class="note" style="margin-top:2px">their Short length (ours 60–70 s)</p></div><div><div class="big" style="color:#2ee6a6">1–5 a day</div><p class="note" style="margin-top:2px">uploads, plus compilations</p></div></div>
+  <ul class="howl" style="margin-top:12px"><li><b>Story engine:</b> strange rule → 15–25 s of jokes about the world → “everyone except me” → deadline → planted clues → twist that re-reads them → the rule’s loophole wins in public.</li><li><b>Hidden call to action:</b> the last line sends the viewer to act in real life (send it to mom, check your own name). Nobody says “subscribe”.</li></ul>
+  <button type="button" class="btn" id="rsbtn">Read the full report</button></div>
  <div class="card"><h2>How the studio works</h2><ul class="howl">
   <li><b>You own it.</b> The Studio Director runs it as your chief of staff: Director → 8 Managers → Leads → agents.</li>
   <li><b>Every morning at 7:41 AM ET</b> the daily run makes the episode: data, script, art, animation, sound, packaging, comments, then the Director’s final review.</li>
@@ -541,7 +548,8 @@ function renderProposals(list){window._props=Array.isArray(list)?list:[];const b
   bt.append(st,t,m,sm);bt.onclick=()=>{last=bt;openProposal(pr)};li.append(bt);ul.append(li)})}
 function mdToHtml(src){const out=[];let list=false,tbl=[];const inl=x=>esc(x).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>").replace(/`(.+?)`/g,"<code>$1</code>");
  const flushT=()=>{if(!tbl.length)return;const rows=tbl.filter(r=>!/^\|?\s*:?-{2,}/.test(r)).map(r=>r.replace(/^\||\|$/g,"").split("|").map(c=>c.trim()));out.push(`<div class="scroll"><table>${rows.map((r,i)=>`<tr>${r.map(c=>i?`<td>${inl(c)}</td>`:`<th>${inl(c)}</th>`).join("")}</tr>`).join("")}</table></div>`);tbl=[]};
- for(const line of String(src).split("\n")){
+ const L0=[];for(const ln of String(src).split("\n")){const prev=L0[L0.length-1];if(ln.trim()&&prev&&prev.trim()&&!/^\s*([-*]\s|\d+\.\s|#|\|)/.test(ln)&&!/^\s*(#|\|)/.test(prev))L0[L0.length-1]=prev+" "+ln.trim();else L0.push(ln)}
+ for(const line of L0){
   if(/^\s*\|/.test(line)){if(list){out.push("</ul>");list=false}tbl.push(line.trim());continue}flushT();
   const h=line.match(/^(#{1,4})\s+(.*)/);if(h){if(list){out.push("</ul>");list=false}out.push(`<${h[1].length<=2?"h3":"h4"}>${inl(h[2])}</${h[1].length<=2?"h3":"h4"}>`);continue}
   const li=line.match(/^\s*(?:[-*]|\d+\.)\s+(.*)/);if(li){if(!list){out.push("<ul>");list=true}out.push(`<li>${inl(li[1])}</li>`);continue}
@@ -583,6 +591,7 @@ function tickClock(){try{const {h,m}=etNow(),now=h*60+m;const toWatch=(14-m+60)%
  const c=document.getElementById("clock"),a=`Episode run daily at 7:41 AM ET (next in ${mins(toRun)})`,w=`Community Watch every hour at :14, 24/7 (next in ${mins(toWatch)})`;c.children[1].textContent=a;c.children[2].textContent=w;
  const c2=document.getElementById("clock2");if(c2){c2.textContent="";for(const t of [a,w]){const sp=document.createElement("span");sp.textContent=t;c2.append(sp)}}}catch(e){}}
 tickClock();setInterval(tickClock,30000);
+document.getElementById("rsbtn").onclick=e=>{last=e.currentTarget;openProposal({title:"Rival research: Bloxy Productions & TeamDeam",status:"",owner:"Channel Researcher",file:"studio/research/rival_storytelling.md",summary:"How the two fastest-growing rivals write, pace and end their stories, and what Blokko should test."})};
 window.studioBrief=n=>BRIEF[n]||"";window.studioLessons=d=>LESSONS[d==="Bridge"?"Whole studio":d]||[];
 function open(i){
  const {a,dept,color,role,up}=AG[i],s=stat(a.status);
