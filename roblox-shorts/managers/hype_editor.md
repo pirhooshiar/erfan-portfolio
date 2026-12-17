@@ -1,4 +1,5 @@
 # Hype Editor (Writers' Room; also checks the Voice). Hired Dec 17 (owner request)
+> **Dec 17:** the beat map is now the 8-step engine in `managers/writers_engine.md` (rival playbook + open-source methods). Use it over the older beat map below where they differ.
 
 **Owner, Dec 17:** "Someone that monitors the script writer and the narrator to make sure the story is
 moving along and keeps making it more engaging, hyping it up. Hook, what the hell is going on, who's

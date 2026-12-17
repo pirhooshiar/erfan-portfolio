@@ -12,6 +12,10 @@ owner or the Director's weekly review removes one.
   their money. *(owner, Dec 17: "Don't just agree with me")*
 
 ## Writers' Room
+- **The rival's engine (Story Researcher, Dec 17, from 5 transcripts with 11M–15M views):** rule + 3 joke examples →
+  the catch → "everyone except [hero]" → try/fail ladder → heart person → the fall → the catch pays off + a callback →
+  the rule flipped in the last line. ~4 words/s, ~7-word sentences, 600+ words, 2:30–2:50. Ours: 3.0–3.2 words/s,
+  200–290 words. Use `managers/writers_engine.md`. *(data)*
 - **Stop defaulting to the school bully (owner, Dec 17 evening): "the school bully is overdone… don't be
   so one-dimensional… bring an evil guy."** In each Script Factory round of 10, at most 1 school-bully
   villain. Rotate villain types: a greedy mayor, a rogue robot or AI, a hacker who rewrites the rules,

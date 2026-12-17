@@ -9,16 +9,31 @@ plus a backup for the days we post 2. All the managers make sure it happens; the
 
 **Cost: 0 credits** (text only). Voice, images and clips are made only for a script on the slate, on its day.
 
+**Dec 17 upgrade (owner: "put more people on, create better agents, make the story flow… don't wait for me"):**
+every writer, critic and editor works from **`managers/writers_engine.md`** (the 8-step engine, outline first,
+try/fail ladder, but/so lines, joke kit). The Writers' Pool is now **5 genre desks × 2 writers**, and the
+Story Critic step uses **the genre critic for each script**.
+
+## The genre desks (10 writers, 2 per desk; each writer gets a different forced constraint)
+| Desk | Writes | Genre critic (on call) |
+|---|---|---|
+| Comedy | dumb-funny worlds, number jokes, ragdoll-style chaos | Comedy Critic: joke every ≤ 10 s? does the running gag pay off? |
+| Spooky | kid-safe horror, "something in the house isn't right" | Spooky Critic: scary but safe? a fair-play twist? |
+| Heart | sibling / friend / lonely-kid stories with a twist | Heart Critic: is the loss real? is the ending earned, not sappy? |
+| Superpower | powers with a price, trend mechanics (grow, steal, escape) | Power Critic: are the rules of the power clear? does the price bite? |
+| Villain | **The Rulemaker** episodes; the hero-is-the-problem arcs | Villain Critic: does he want something specific and get cleverer each move? |
+Desks rotate who takes the 3 trend-based slots. Max 1 school-bully villain across all 10.
+
 ## The line (runs every day in the 7:41 AM run, before production)
 | Step | Who | Does | Output |
 |---|---|---|---|
-| 1 | **Writers' Pool** (10 Script Writers, one script each) | 10 new scripts. Each starts with `# Action: ___ (lever: ___)`, ~200–300 words, follows the beat map (`managers/hype_editor.md`) and LESSONS → Writers' Room. **Variety rule:** the 10 cover at least 5 themes (funny, spooky, heart, superpower, school, family, mystery…), no premise from `IDEAS.md [used]` or past episodes, at least 3 from the IDEAS bank and at least 3 brand new. **At least 3 built on a current trend** from `studio/research/roblox_trends.md` (mechanic, never a game's name). **At most 1 school-bully villain**; rotate villain types (LESSONS → Writers' Room); 1–2 feature the recurring main villain, **The Rulemaker** (D12; BLOKKO_SERIES.md). | `studio/scripts/<date>/drafts/NN_slug.txt` |
+| 1 | **Writers' Pool** (5 genre desks × 2, one script each) | **Outline table first** (`writers_engine.md` §1), then the narration. 10 new scripts. Each starts with `# Action: ___ (lever: ___)`, ~200–300 words, follows the beat map (`managers/hype_editor.md`) and LESSONS → Writers' Room. **Variety rule:** the 10 cover at least 5 themes (funny, spooky, heart, superpower, school, family, mystery…), no premise from `IDEAS.md [used]` or past episodes, at least 3 from the IDEAS bank and at least 3 brand new. **At least 3 built on a current trend** from `studio/research/roblox_trends.md` (mechanic, never a game's name). **At most 1 school-bully villain**; rotate villain types (LESSONS → Writers' Room); 1–2 feature the recurring main villain, **The Rulemaker** (D12; BLOKKO_SERIES.md). | `studio/scripts/<date>/drafts/NN_slug.txt` |
 | 2 | **`check_story.py`** | Filler, repeats, CTA rules. A FAIL goes back to its writer once, then is dropped. | — |
-| 3 | **Audience Panel** (4 Script Analysts: Kid Viewer, Story Analyst, Retention Analyst, Production Analyst) | Each scores every script on the 10-point rubric below, votes **FRESH or ROTTEN**, and writes the top 3 "switch this" notes. | `studio/scripts/<date>/panel/<analyst>.json` |
+| 3 | **Audience Panel** (6 Script Analysts, each in its **own subagent with only its brief + the scripts, no other notes**: Kid Viewer 8–10, Kid Viewer 11–13, Story Analyst, Retention Analyst, Production Analyst, Comedy Scout) | Each scores every script on the 10-point rubric below, votes **FRESH or ROTTEN**, names the **swipe line** (the exact line where they'd leave, or "none") and **the sag** (where it stops changing and where it picks up), and writes the top 3 "switch this" notes. | `studio/scripts/<date>/panel/<analyst>.json` |
 | 4 | **Shortlister** | `python3 pipeline/tomatometer.py studio/scripts/<date>` ranks by Tomatometer (% FRESH), then average score; keeps the **top 3** (breaks ties for variety: not 3 of one theme). | `shortlist.md` |
-| 5 | **Story Critic** | Deep review of the 3: what's best, what's weak, line by line. Picks **2**. | `critic.md` |
-| 6 | **Script Editor** | Rewrites the 2 with every critic note + the panel's "switch" notes. Runs `check_story.py`. | `final/<slug>.txt` |
-| 7 | **Head Critic** | Final read. **Certified Fresh** only if all 9 story criteria score ≥ 8 (great hook, great plot, great story building, great outcome, great finish). Otherwise back to the Editor (max 2 rounds; then the script goes to the bank as "almost"). Ranks the 2: **main** vs **backup**, and says whether a 3rd post that day is worth it. | `verdict.md` |
+| 5 | **Genre Critics** (the one for each script's desk) + **Story Critic** | Each genre critic answers with the **weighted table + total + the 3 most valuable fixes as rewritten lines** (never a whole rewrite). Weights: Hook ×2, Momentum ×2, Jokes ×1.5, Finish ×1.5, rest ×1. The Story Critic compares and picks **2**. | `critic.md` |
+| 6 | **Script Editor** + **Punch-up Writer** | Editor: applies the critic fixes; rewrites every join to But / So / Except; fills a sag with an inserted beat (`writers_engine.md` §4); checks each outline row really happens. Punch-up Writer: one pass for jokes only (≤ 10 s apart, running gag pays off). Runs `check_story.py`. | `final/<slug>.txt` |
+| 7 | **Head Critic** | Final read. **Certified Fresh** only if the weighted total ≥ 8.0, no line below 6, and all 9 story criteria score ≥ 8 (great hook, great plot, great story building, great outcome, great finish). Otherwise back to the Editor (max 2 rounds; then the script goes to the bank as "almost"). Ranks the 2: **main** vs **backup**, and says whether a 3rd post that day is worth it. | `verdict.md` |
 | 8 | **Slate Keeper** | Puts Certified Fresh scripts on `studio/scripts/SLATE.md`: next 7 days, each day **main + backup**. Best ones first; spreads themes across the week; keeps the A/B test plan (`AB_TESTS.md`) in mind. | `SLATE.md` |
 
 When the slate is full 7 days ahead, the pool still writes 10 a day; new winners replace weaker slate
@@ -40,7 +55,8 @@ entries or go to the bank (`studio/scripts/BANK.md`). Unused Certified Fresh scr
 **FRESH** = the analyst would watch to the end and the average is ≥ 7. **Tomatometer** = % of the panel voting FRESH.
 
 ## The panel (different jobs on purpose, so they don't just agree)
-- **Kid Viewer (age 9–12, plays Roblox every day):** where would I swipe away? What's funny? What's confusing?
+- **Kid Viewer 8–10 and Kid Viewer 11–13 (play Roblox every day):** where would I swipe away? What's funny? What's confusing? The younger one flags words that are too hard; the older one flags anything "cringe" or babyish.
+- **Comedy Scout:** quotes every joke with its second-mark; flags any gap over 10 s.
 - **Story Analyst:** plot logic, beat map timing, setup → payoff.
 - **Retention Analyst:** first 3 s, the 30–40 s danger zone (where ep01–06 lost ~40%), pace, the ending loop.
 - **Production Analyst:** can we animate it in the pure Roblox look on budget; storyboard risks (lines that

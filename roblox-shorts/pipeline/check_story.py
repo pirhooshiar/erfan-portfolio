@@ -11,12 +11,18 @@ Reads script.txt (+ words.json if the narration exists) and fails on:
   - filler words ("just", "really", "suddenly", "then I remembered", ...)
   - slow middle: words per second from 30 s to 70 s < 85% of the first 30 s
   - dead air: a gap over 1.3 s between narrated words (0.9-1.3 s is noted)
+  - long sentences: average over 10 words per sentence (rival engine: ~7; Dec 17 playbook)
+Notes (not fails) for the 8-step engine (studio/research/rival_playbook.md): "everyone except" hero
+beat by ~25% of the script, overall pace under 3.6 words/s.
+Also accepts a bare .txt path (Script Factory drafts): python3 pipeline/check_story.py drafts/01_x.txt
 Owner rule (Dec 17): "Keep it moving. The first 20-30 s is good, then the middle is dull."
 """
 import json, os, re, sys
 
 EP = sys.argv[1]
-lines = open(f'{EP}/script.txt').read().splitlines()
+SP = EP if EP.endswith('.txt') else f'{EP}/script.txt'
+lines = open(SP).read().splitlines()
+if EP.endswith('.txt'): EP = os.path.dirname(EP) or '.'
 head = [l for l in lines if l.startswith('#')]
 body = [l.strip() for l in lines if l.strip() and not l.startswith('#')]
 text = ' '.join(body)
@@ -59,8 +65,17 @@ for a, b in zip(toks, toks[1:]):   # word echo: "And closer." after "It crawled 
     if len(b) <= 3 and b and a and b[-1] == a[-1] and len(b[-1]) > 3:
         problems.append(f'echo line "{" ".join(b)}" repeats the line before: cut it')
 
+sents = [s for s in re.split(r'[.!?…]+', text) if re.search(r'\w', s)]
+avg = sum(len(re.findall(r"[\w']+", s)) for s in sents) / max(1, len(sents))
+notes.append(f'sentences: {len(sents)}, average {avg:.1f} words (rival engine ~7)')
+if avg > 10: problems.append(f'sentences too long (average {avg:.1f} words): cut to <= 10, rival engine runs ~7')
+words = re.findall(r"[\w']+", text.lower())
+cut = ' '.join(words[:max(40, len(words) // 4)])
+if not re.search(r'\b(except|but not|everyone but|nobody but|all but)\b', cut):
+    notes.append('engine step 3: no "everyone... except [hero]" beat in the first quarter (fine if the hero is set apart another way)')
+
 wp = f'{EP}/words.json'
-if os.path.exists(wp):
+if SP == f'{EP}/script.txt' and os.path.exists(wp):   # timing only for a real episode
     W = [w for w in json.load(open(wp))['words'] if w.get('type') == 'word']
     end = W[-1]['end'] if W else 0
     def rate(a, b):
@@ -68,6 +83,7 @@ if os.path.exists(wp):
         return n / max(0.1, min(b, end) - a)
     r1, r2 = rate(0, 30), rate(30, 70)
     notes.append(f'pace: {r1:.2f} words/s in 0-30 s, {r2:.2f} words/s in 30-70 s, length {end:.1f} s')
+    if end and len(W) / end < 3.6: notes.append(f'overall pace {len(W)/end:.2f} words/s: rival engine runs ~4.1; tighten lines or speed the voice')
     if end > 45 and r2 < 0.85 * r1:
         problems.append(f'slow middle: {r2:.2f} words/s vs {r1:.2f} in the opening (want >= 85%)')
     for a, b in zip(W, W[1:]):

@@ -1,5 +1,5 @@
 {
-  "updated": "Dec 17, 2026 · 5:55 PM ET",
+  "updated": "Dec 17, 2026 · 6:40 PM ET",
   "today": "Thu Dec 17: SWAP done. ep07 = horror + superpower 90 s TEST (pure Roblox, no hook card, hidden CTA 'what's under YOUR bed?'), 151 credits, owner posts Fri 10:00 AM ET. ep08 = birthday swap (look C), post TBD after ep07. Fri 7:41 AM run: Blokko Part 2 in pure Roblox look; owner posts it sometime Fri. 3 s clips cost 3 credits (~105 per normal episode). New hire: Hype Editor (keeps stories moving; check_story.py). Look decision: pure Roblox is the default from now on. Length: up to ~90 s is fine (D11). ep08 + Blokko Pt 2 narration rewritten (keep it moving). New hire: Test Planner (A/B tests). New: Script Factory (10 scripts/day → panel → 3 → 2 → Certified Fresh → SLATE.md, 0 credits); round 1 done: 2 Certified Fresh (Sneeze Teleport → Sun Dec 20, Shush Monster → Mon Dec 21).",
   "credits": {
     "left": 2038.75,
@@ -84,12 +84,6 @@
           "task": "Part 2 must pay off Mia + the matchbox"
         },
         {
-          "name": "Writers' Pool (10)",
-          "status": "done",
-          "task": "Round 1 done: 10 scripts, all passed check_story",
-          "new": true
-        },
-        {
           "name": "Kid Viewer",
           "status": "done",
           "task": "Round 1: 6 FRESH / 4 ROTTEN",
@@ -141,6 +135,42 @@
           "name": "Slate Keeper",
           "status": "done",
           "task": "Sun Dec 20 Sneeze, Mon Dec 21 Shush",
+          "new": true
+        },
+        {
+          "name": "Genre Desks (5×2)",
+          "status": "idle",
+          "task": "Round 2 at 7:41 AM: Comedy, Spooky, Heart, Superpower, Villain (Rulemaker); outline first",
+          "new": true
+        },
+        {
+          "name": "Genre Critics (5)",
+          "status": "idle",
+          "task": "On call for round 2: weighted score + 3 fixes as rewritten lines",
+          "new": true
+        },
+        {
+          "name": "Punch-up Writer",
+          "status": "idle",
+          "task": "Jokes pass on the 2 finals: a joke every ≤ 10 s",
+          "new": true
+        },
+        {
+          "name": "Story Researcher",
+          "status": "done",
+          "task": "Read 5 rival transcripts (11M–15M views): 8-step engine, ~4 words/s, 600+ words",
+          "new": true
+        },
+        {
+          "name": "Kid Viewer 11–13",
+          "status": "idle",
+          "task": "Joins the panel in round 2",
+          "new": true
+        },
+        {
+          "name": "Comedy Scout",
+          "status": "idle",
+          "task": "Joins the panel in round 2: quotes every joke with its second-mark",
           "new": true
         }
       ]

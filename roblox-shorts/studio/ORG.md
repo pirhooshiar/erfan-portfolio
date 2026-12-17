@@ -18,7 +18,7 @@
 
 | Department | Manager (brief) | Lead | Agents | Output |
 |---|---|---|---|---|
-| Writers' Room | Writers' Room Manager (`managers/story_manager.md`) | Head Writer | Hook Scout, **Writers' Pool (10 Script Writers)**, **Audience Panel (Kid Viewer, Story Analyst, Retention Analyst, Production Analyst)**, **Shortlister**, **Story Critic**, **Script Editor**, **Head Critic**, **Slate Keeper**, **Hype Editor** (also checks the Voice), Series Keeper | `script.txt`, HOOKS.md, BLOKKO_SERIES.md |
+| Writers' Room | Writers' Room Manager (`managers/story_manager.md`) | Head Writer | Hook Scout, **Writers' Pool (5 genre desks × 2: Comedy, Spooky, Heart, Superpower, Villain)**, **Audience Panel (Kid Viewer 8–10, Kid Viewer 11–13, Story Analyst, Retention Analyst, Production Analyst, Comedy Scout)**, **Shortlister**, **Genre Critics (5)**, **Story Critic**, **Punch-up Writer**, **Story Researcher**, **Script Editor**, **Head Critic**, **Slate Keeper**, **Hype Editor** (also checks the Voice), Series Keeper | `script.txt`, HOOKS.md, BLOKKO_SERIES.md |
 | Art | Art Manager (`managers/visual_manager.md`) | Art Lead | Character Keeper, Scene Painter, Face Artist | images, character refs |
 | Animation | Animation Manager (`managers/animation_manager.md`) | Animation Lead | Clip Animator, Motion QA | clips (`images/*.mp4`) |
 | Sound & Edit | Sound & Edit Manager (`managers/post_manager.md`) | Post Lead | Voice, Music Mixer, Editor | `audio_mix.mp3`, `final.mp4` |
@@ -47,6 +47,10 @@ Community (comments) → Operations pre-check (rules + `check_assets`, `check_pa
   Critic picks 2; the Script Editor refines them; the Head Critic certifies (all story criteria ≥ 8) and ranks
   main vs backup; the Slate Keeper keeps `studio/scripts/SLATE.md` 7 days ahead (main + backup per day).
   Brief: `managers/script_factory.md`.
+- **Writers' Room upgrade (owner, Dec 17: "put more people on, create better agents… don't wait for me"):** everyone works from
+  `managers/writers_engine.md`. New: 5 genre desks, 5 genre critics, a Punch-up Writer (jokes pass), 2 more panelists
+  (a younger Kid Viewer, a Comedy Scout), and a **Story Researcher** who pulls rival transcripts every Sunday and keeps
+  `studio/research/rival_playbook.md` current (structure only; transcripts never committed).
 - **Roblox Trend Researcher (Strategy, reports to the Strategy Manager; owner request Dec 17):** every Sunday
   pulls the most-viewed Roblox videos of the last 30 days (Apify YouTube scraper) and turns the hot gameplay
   mechanics into story seeds in `studio/research/roblox_trends.md`. Mechanics only: never a game's name, characters

@@ -40,6 +40,16 @@
 |---|---|---|
 | Hype Editor | Writers' Room (under the Writers' Room Manager; also checks the Voice) | Owner: "monitors the script writer and the narrator to make sure the story is moving along… hook, what's going on, who's the bad guy, hype it up, boom, then the trade-off… making sure the CTA is in it." Our openings are strong but middles go dull. Tool: `pipeline/check_story.py`. Brief: `managers/hype_editor.md`. |
 
+## Dec 17, night: Writers' Room upgrade (owner: "put more people on, create better agents… don't wait for me to approve")
+| Hire | Department | Why |
+|---|---|---|
+| 5 genre desks (Comedy, Spooky, Heart, Superpower, Villain), 2 writers each | Writers' Room | Replaces the generalist pool, so scripts aren't one-dimensional. Each writer gets a forced constraint. |
+| 5 Genre Critics (on call) | Writers' Room | One per desk; a weighted score + the 3 best fixes as rewritten lines. |
+| Punch-up Writer | Writers' Room | One jokes-only pass: a joke every ≤ 10 s; the running gag pays off. |
+| Kid Viewer 11–13, Comedy Scout | Audience Panel | A second age and a joke counter; every panelist names the swipe line and the sag. |
+| Story Researcher | Writers' Room | Reads rival transcripts weekly; keeps `rival_playbook.md` (the 8-step engine) current. |
+Tools: methods adapted from 4 vetted open-source repos (Dramatron, story-skills, claude-shorts-skills, DOC v2); credits are in `writers_engine.md`. Nothing downloaded or run. One repo was rejected (it uses a real creator's name and its stars came from an older project).
+
 ## Dec 17, night: Roblox Trend Researcher + villain variety (owner request)
 | Hire | Department | Why |
 |---|---|---|
