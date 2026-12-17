@@ -22,8 +22,11 @@ Read this whole file before doing anything. Follow it in order. Do not improvise
   0. **Data Manager** (`managers/data_manager.md`): every morning, BEFORE the script: pulls the channel's
      numbers and comments, reads any Studio retention export, and hands the Main Manager ONE change to
      make today (uses the /yt-* skills in `.claude/skills/`).
+  5. **Comment Manager** (`managers/comment_manager.md`): writes `episodes/epNN/comments.md` for every
+     episode (pinned comment, follow-ups, reply bank, timing) and drafts replies to new comments each
+     morning. The owner posts; Claude never posts.
 - Order per episode: **Data Manager** → script → **Story Manager** → shot plan → **Visual Manager A** → generate → render →
-  **Visual Manager B** → **Main Manager** → deliver.
+  **Visual Manager B** → **Main Manager** → **Comment Manager** → deliver (send comments.md too).
 - Each manager allows **at most one rewrite/fix round**. After that the Main Manager decides: ship and list
   the problem, or cut the weak part. Never loop. Managers cost no credits (they only read).
 
