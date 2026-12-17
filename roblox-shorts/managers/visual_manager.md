@@ -12,8 +12,8 @@ Read `episodes/epNN/shots.json` (or the shot plan) and the image/clip prompts.
 - Every sentence in the action/climax has its own picture that shows exactly what is said.
 - The opening shot is a motion clip with a big action from frame 0, tied to the story.
 - Clips go to the opening, the re-hooks and the climax.
-- Every prompt has the Roblox style line (yellow blocky avatars, colourful, NOT LEGO) and "no text, no logos".
-- Character references are attached for recurring characters (Blokko = `blokko_yellow.png`).
+- Every prompt has the ep02 style line (blocky toy avatars, natural skin tone, NOT yellow, NOT LEGO) and "no text, no logos".
+- Character references are attached (Blokko = `kid.jpg`, be51d10a…; also as style ref for crowds/kings/giants).
 
 ## Gate B: the render (before delivery)
 Make a contact sheet yourself from `images/*.png` and frame strips of each `images/*.mp4` (ffmpeg), then look
@@ -25,7 +25,7 @@ midpoint of every shot** in shots.json. ffmpeg/ffprobe and python3 (opencv, PIL,
 - `python3 pipeline/check_pacing.py episodes/epNN` prints "pacing OK" on the final shots.json: no image or
   clip on screen over 4 s in a row (counting the same clip at different offsets), and no clip overruns.
 - Clip overrun: offset + shot length must be ≤ the clip length (5.04 s), or the frame freezes.
-- Same character design in every shot; **yellow skin**; no LEGO look (studs, C-claw hands, cylinder heads,
+- Same character design in every shot; **normal skin tones, never yellow** (owner rule); no LEGO look (studs, C-claw hands, cylinder heads,
   stud baseplates), crowds included; bright colours.
 - No warped faces or hands, no jitter. A bad clip is replaced by its still with a slow eased camera move.
 - No text, logos or brand marks inside the images; captions readable and never covering faces or hair.

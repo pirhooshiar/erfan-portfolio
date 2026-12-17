@@ -8,7 +8,7 @@ You oversee the whole day. You see the files and the other managers' reports, no
   report "connector not attached" and use the < 20 path. Two-episode day: follow the two-episode split in
   section 1 rule 1 (decide each episode's mode from the balance left when it starts).
 - Confirm what each episode is about: the Blokko world (BLOKKO_SERIES.md "Next worlds") and the Type C hook
-  (HOOKS.md queue). Confirm a yellow-style reference exists for every recurring character in it (or is
+  (HOOKS.md queue). Confirm a reference in the ep02 look (normal skin, never yellow) exists for every recurring character in it (or is
   planned in the budget, e.g. Mia). Confirm `assets/music/private/numbers.mp3` exists (mix.sh can copy it
   from the owner's upload); if not, tell the owner at once.
 
@@ -17,7 +17,7 @@ You oversee the whole day. You see the files and the other managers' reports, no
   ship it and list the problem, or drop one weak scene).
 - Owner rules all met: every item in PRODUCTION.md section 2 (owner rules + rules 11–27) and section 7,
   including: boy lead, story makes sense, lines ≤ 12 words, one-line "In this world" hook card, opening
-  motion score ≥ 20, check_pacing passes (≤ 4 s per image), 70–100 s, yellow Roblox look, "Numbers" whole
+  motion score ≥ 20, check_pacing passes (≤ 4 s per image), 70–100 s, ep02 look (normal skin, never yellow), "Numbers" whole
   way, no outro, emojis in title and caption, title < 50 chars, cover colours not in LOG.md's Cover colours
   column, Type C not a copy of its source, Blokko on screen at frame 0 + PART tag + cliffhanger (Part 1).
 - Credits spent are written in `ledger.csv`; nothing went over budget; no loops or auto-retries happened.

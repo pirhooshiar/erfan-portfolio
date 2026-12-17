@@ -96,7 +96,8 @@ with YouTube stats.
   based on the first letter of their last name. Z is the strongest. A is the weakest." (see IDEAS.md).
 - **Animation: smooth and clean over busy.** No jittery or warping motion; if a clip warps faces or
   hands, use the still with a slow, eased camera move instead. Fewer, cleaner movements beat many messy ones.
-- **Look: Roblox, colourful** (see sec. 4): yellow blocky avatars in bright, colourful outfits and worlds.
+- **Look: the ep02 look, colourful** (see sec. 4): blocky toy avatars with NORMAL skin tones (never yellow:
+  owner rejected yellow on Dec 17 as "LEGO"), expressive faces, bright colourful outfits and worlds.
 
 **What our own numbers say (owner's YouTube stats, Dec 17). Read before writing any episode.**
 - Best: **ep02 (snail) and ep03 (shadow)**. Both had a strong hook AND moving clips.
@@ -131,8 +132,8 @@ with YouTube stats.
 4. The story is complete in one video.
 
 ### Type B: Blokko series (two-part stories)
-5. Blokko is the main character in every episode. Same look (`assets/characters/blokko_yellow.png`,
-   yellow Roblox style), same voice, same personality.
+5. Blokko is the main character in every episode. Same look (`assets/characters/kid.jpg`,
+   the original skin-tone Blokko from ep02 and the profile picture), same voice, same personality.
 6. Told by Blokko in first person, present tense.
 7. Blokko is on screen in the first frame.
 8. Each Blokko story comes in **Part 1 and Part 2** on back-to-back days (read and update
@@ -219,12 +220,12 @@ Character references are already uploaded to Higgsfield (reuse these media IDs, 
 
 | Character | File | Higgsfield media_id or job_id (both work as `image_references`) |
 |---|---|---|
-| **Blokko (USE THIS, yellow Roblox style)** | `assets/characters/blokko_yellow.png` | job `8bd2ba9c-8db6-4e6f-8d8a-fee3c04bec4c` |
-| Old Blokko (skin-tone, retired) | `assets/characters/kid.jpg` | `be51d10a-aac7-4717-b570-b19c80aa427b` |
-| **Mia** (Blokko's little sister, yellow scarf) | `assets/characters/mia_yellow.png` | **not made yet**: generate it yellow-style on the first Blokko episode that shows her, then fill this in |
-| Kai (ep03 hero) | `assets/characters/kai.png` | job `54e94523-e961-49d0-8ccb-993c65eabc15` (old style) |
+| **Blokko (USE THIS: original, skin-tone, ep02 look)** | `assets/characters/kid.jpg` | `be51d10a-aac7-4717-b570-b19c80aa427b` |
+| Yellow Blokko (REJECTED by owner Dec 17: looks LEGO, never use) | `assets/characters/blokko_yellow.png` | job `8bd2ba9c-8db6-4e6f-8d8a-fee3c04bec4c` |
+| **Mia** (Blokko's little sister, yellow scarf, same style as kid.jpg) | `assets/characters/mia.png` | job `fe5d0f03-9fe3-4c5d-82b3-5fca3eda89d7` |
+| Kai (ep03 hero) | `assets/characters/kai.png` | job `54e94523-e961-49d0-8ccb-993c65eabc15` (ep02/03 look, OK to reuse) |
 | Nova, Theo (ep04) | `assets/characters/nova.png`, `theo.png` | jobs `13e1cbb0-aedc-4972-bdcb-41c9f3b7e445`, `473a6867-a9c9-4dfc-80a3-979211e3fa4e` (LEGO-ish, retired) |
-| Rex (old style, retired: regenerate yellow if used) | `assets/characters/rex.jpg` | `f28120e4-8d27-4e53-8795-3a038bd7657f` |
+| Rex (old style, retired) | `assets/characters/rex.jpg` | `f28120e4-8d27-4e53-8795-3a038bd7657f` |
 | Old sister (retired: NOT Mia, wrong style) | `assets/characters/sister.jpg` | `2e06bfa5-3d08-4b0f-bb25-7f7ceadf7cd3` |
 
 If an ID stops working, re-upload: `media_upload` → curl PUT (headers `Content-Type` and
@@ -239,13 +240,14 @@ reference once, save it in `assets/characters/`, upload it and add it here.
    `medias: [{value: <character media_id>, role: "image_references"}]` for each recurring character in the
    shot (none for scenes without them). Prompt rules:
    - Start with "The exact same blocky toy avatar from the reference image (describe outfit) …".
-   - **Look: Roblox-style, NOT LEGO (owner rule, Dec 16).** Ep04 came out looking like LEGO minifigs. Every
-     character, crowds included, is a classic blocky game avatar: bright solid **yellow** skin, square block
-     head with a simple printed face (dot eyes, small smile), rectangular block torso, arms and legs,
-     rounded fingerless hands. Worlds are smooth low-poly blocky game maps. Put this in every prompt (new heroes too: generate them yellow-skinned in this style):
-     "All characters are classic blocky game avatars with bright yellow skin, square block heads and simple
-     printed faces, rectangular block arms and legs. Smooth plastic, no studs, NOT LEGO minifigures (no
-     claw hands, no cylinder heads)." Visual Manager B rejects any LEGO-looking shot (studs, C-claw hands).
+   - **Look: the ep02 look (owner rule, Dec 17).** ep02 (snail) is the reference: blocky toy avatars with
+     NORMAL skin tones, expressive faces with eyebrows, colourful blocky worlds. **Never yellow skin**: the
+     owner rejected yellow avatars twice as "LEGO" ("I told you don't make it look like lego", "Nooo it's
+     yellow", "like how we had it before"). Attach `kid.jpg` (be51d10a…) even to shots without Blokko, as
+     the style reference for crowds, kings and giants. Put this in every prompt:
+     "All characters are blocky toy avatars like the reference image: natural skin tone (not yellow), simple
+     friendly printed faces with eyebrows. Vertical composition." Visual Manager B rejects any yellow-skinned
+     or LEGO-looking shot (studs, C-claw hands).
    - End with "Glossy high-quality 3D game render, cinematic lighting, vivid colors. No text, no logos."
    - For an expression change on the same shot, pass that shot's image job as a reference with
      "Keep this exact scene … only change: the face now shows …".

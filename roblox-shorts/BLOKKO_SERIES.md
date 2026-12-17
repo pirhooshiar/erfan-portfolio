@@ -10,12 +10,12 @@ back out. And every time he comes home, something small in his own world has cha
 
 - **What Blokko wants:** to find Mia and bring her home. **What he can lose:** if the door closes while he
   is inside, he stays, and his own world forgets him too.
-- **Blokko:** 12, red hoodie, messy brown hair, bright yellow blocky Roblox-style avatar (`assets/characters/blokko_yellow.png`). Dry, funny, stubborn, scared but goes anyway. Never quits.
+- **Blokko:** 12, red hoodie, messy brown hair, blocky toy avatar with normal skin, the ep02/profile-picture look (`assets/characters/kid.jpg`; never yellow). Dry, funny, stubborn, scared but goes anyway. Never quits.
 - **Each two-part story:** one new world behind the door + its rule + one clue about Mia (her yellow scarf is
   the recurring object). Each part works on its own: the hook is that world's problem, never a recap.
   The hook card is "In this world, ___." naming the world's rule (≤ 8 words).
-- **Mia:** Blokko's little sister, about 7, yellow blocky avatar, pigtails, **yellow scarf**. Her reference
-  (`assets/characters/mia_yellow.png`) is made on ep05 (the old `sister.jpg` is a different, retired style).
+- **Mia:** Blokko's little sister, about 7, same style as Blokko (normal skin), pigtails, **yellow scarf**. Her reference
+  (`assets/characters/mia.png`) is made on ep05 (the old `sister.jpg` is a different, retired style).
 - **Hit formula applies here too:** jokes every few lines, a bully or rude ruler in each world who gets
   paid back, Blokko as the underdog who wins with something only he has.
 - **Running mystery (answer slowly, never all at once):** who built the door, why it chose Blokko's wall,

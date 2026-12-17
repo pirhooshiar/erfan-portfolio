@@ -1,0 +1,28 @@
+{
+ "s06_town": "7a948c58-028e-4513-bdca-e3587d561112",
+ "s07_giants": "486143f6-8b2e-4071-aeb9-6e577c728792",
+ "s10_plumber": "252fb765-a349-42ba-aa56-fd852b096701",
+ "s11_shrink": "bc8dcb38-7545-4673-918c-05b62fcaa0dd",
+ "s12_tim_REDO": "9f4144d8-ac84-4a1a-a446-4152ac246f4a",
+ "s13_peanut": "e8f0758a-2d20-4ddf-a024-377dbd4e5414",
+ "s08_sign": "d01d09a4-6131-4183-88d0-c8a0860f8dbc",
+ "s09_giantface": "e5124d28-f84f-4ff6-af6c-07832f00c549",
+ "s15_king_throne": "fc90eea5-fa2f-413c-b4f5-2eb393b8f526",
+ "s16_grab": "fd860de6-8c9d-4e3d-b23a-905f978b7726",
+ "s17_spin": "f1ed6e69-05b0-48d5-ab87-604b8f59b02c",
+ "s18_mouse": "8f2d7770-7a3b-4842-802a-da65ceebc46a",
+ "s19_tiny": "28a168ed-97b4-4ae6-8ea9-6d4790009a02",
+ "s20_door_far": "e818c73b-3322-44d1-889b-44e3eab9fa04",
+ "s21_cat": "7415a661-537e-4a07-94f4-9cde2b4ede47",
+ "s22_spoon": "dbd424df-b3d0-4f2f-aa87-4d6c70489c04",
+ "s23_scarf": "74d28c2a-0c11-4c48-a42d-7faa899225ec",
+ "s24_whisper": "94f27904-f144-49ae-89f3-16d805bb513d",
+ "s25_matchbox": "67a9536b-027d-46c5-8060-530dfcb7e2a2",
+ "FAILED": {
+  "mia_ref": "fe5d0f03-9fe3-4c5d-82b3-5fca3eda89d7",
+  "s01_hook": "e5f48eba-39b8-4c19-9ff0-51965417aae0",
+  "s02_king": "50f38a09-4bdd-4276-855a-c564bceee2dd",
+  "s04_slam": "edb86ac4-4dc5-491d-bf78-f7649469d942",
+  "s05_stakes": "0f81e2a1-6d34-4001-abcd-b1f897248e48"
+ }
+}
