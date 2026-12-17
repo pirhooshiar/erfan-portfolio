@@ -4,3 +4,4 @@ episodes/*/*.mp4
 episodes/*/review_sheet.jpg
 assets/music/private/
 episodes/*/images_v2/
+episodes/*/tests/*.mp4
