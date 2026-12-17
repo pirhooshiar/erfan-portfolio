@@ -222,7 +222,8 @@ Character references are already uploaded to Higgsfield (reuse these media IDs, 
 |---|---|---|
 | **Blokko (USE THIS: original, skin-tone, ep02 look)** | `assets/characters/kid.jpg` | `be51d10a-aac7-4717-b570-b19c80aa427b` |
 | Yellow Blokko (REJECTED by owner Dec 17: looks LEGO, never use) | `assets/characters/blokko_yellow.png` | job `8bd2ba9c-8db6-4e6f-8d8a-fee3c04bec4c` |
-| **Mia** (Blokko's little sister, yellow scarf, same style as kid.jpg) | `assets/characters/mia.png` | job `fe5d0f03-9fe3-4c5d-82b3-5fca3eda89d7` |
+| **Mia** (Blokko's little sister: pigtails, yellow scarf, purple tee) | `assets/characters/mia.png` | job `d501e55c-768d-48fd-a8a4-06cada58c85c` |
+| **Tim** (bully: black hair, white shirt, brown suspenders, name badge) | `assets/characters/tim.png` | job `0453e386-275f-42d0-add5-03e0bba6e7f6` |
 | Kai (ep03 hero) | `assets/characters/kai.png` | job `54e94523-e961-49d0-8ccb-993c65eabc15` (ep02/03 look, OK to reuse) |
 | Nova, Theo (ep04) | `assets/characters/nova.png`, `theo.png` | jobs `13e1cbb0-aedc-4972-bdcb-41c9f3b7e445`, `473a6867-a9c9-4dfc-80a3-979211e3fa4e` (LEGO-ish, retired) |
 | Rex (old style, retired) | `assets/characters/rex.jpg` | `f28120e4-8d27-4e53-8795-3a038bd7657f` |

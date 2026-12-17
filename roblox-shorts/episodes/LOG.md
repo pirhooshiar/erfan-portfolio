@@ -7,4 +7,5 @@
 | 03 | 2026-12-16 | In This World, Your Shadow Does What You Secretly Want… Mine Never Moved | Shadows act out your secret wishes; once every 100 years an eclipse frees them | The still shadow becomes a giant that holds every runaway shadow: the hero's only secret wish was for everyone he loves to be safe | deep purple/violet |
 | 04 | 2026-12-16 | My Mirror Shows Nothing. Tomorrow Everyone Sees. | Mirrors show who you will be in 20 years | Nova's empty mirror means her future is not written yet; she breaks the great mirror and frees everyone to choose their own | cyan/teal |
 
+| 05 | 2026-12-17 | Every Lie Shrinks You… I Had to Lie 😱🤏 (Blokko Part 1) | Every lie shrinks you; giants believe everything | Cliffhanger: Mia's scarf on a matchbox, three tiny knocks from inside | lime green/yellow |
 Owner stats (Dec 17): ep02 and ep03 performed best; ep01 low (stills, rough graphics); ep04 worst.
