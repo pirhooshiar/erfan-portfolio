@@ -10,6 +10,8 @@ Read: `episodes/epNN/script.txt`, `PRODUCTION.md` section 2 (rules + "What our o
 `HOOKS.md` (what hits do), `episodes/LOG.md` (past stories), and for Blokko episodes `BLOKKO_SERIES.md`.
 
 ## Basics (all must pass)
+- Main conflict by ~8–10 s (owner, Dec 17): after the hook line, at most 2 short setup lines. Check it
+  against the timed script (words.json, or 3.4 words/s).
 - New premise AND new twist compared with every story in `episodes/LOG.md`; don't reuse the same story
   shape three times in a row (e.g. "everyone has X... mine is empty/never moved/is a snail").
 - The world rule is strange enough to make people curious ("oh, that's cool" in one line).

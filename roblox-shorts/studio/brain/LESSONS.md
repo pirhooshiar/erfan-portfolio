@@ -12,6 +12,10 @@ owner or the Director's weekly review removes one.
   their money. *(owner, Dec 17: "Don't just agree with me")*
 
 ## Writers' Room
+- **Get to the main conflict faster.** Owner: "In future story Shorts, try trimming a few seconds of
+  setup so you get to the main conflict (like Zack breaking the Power Tower) even faster." Check: after
+  the hook line, at most 2 short setup lines; the main conflict is on screen by ~8–10 s (check the timed
+  script). *(owner, Dec 17, about ep06)*
 - Short hooky lines (≤ 12 words), boy lead, the story must make sense. *(owner)*
 - Never a passive list of chaos in the middle: ep03 lost viewers at 44–56 s there. Keep the hero
   acting every 5 s. *(data, Dec 17 report)*

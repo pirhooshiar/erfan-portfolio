@@ -175,6 +175,10 @@ with YouTube stats.
     words.json>}`. It pops in at the top; keep the hero's face in the lower two thirds. Preview the opening
     with `PREVIEW=3 python3 pipeline/render.py episodes/epNN` (writes `preview.mp4`, cheap).
 
+**Get to the conflict fast (owner, Dec 17):** "trim a few seconds of setup so you get to the main
+conflict (like Zack breaking the Power Tower) even faster." After the hook line, at most 2 short setup
+lines; the main conflict is on screen by ~8–10 s.
+
 **Stakes**
 15. Right after the hook, state what the main character wants or stands to lose.
 
