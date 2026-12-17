@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <title>Blokko Studio</title>
 <link rel="artifact-thumbnail" href="thumb.png">
-<meta name="claude:search" content="Blokko Studio as a pixel RPG village: a Town Hall and plaza in the middle and one themed house per department of an AI cartoon studio. You walk around, your chief of staff follows you, managers wait in their yards and workers in yellow vests work at desks or wander and chat; talk to anyone, call a manager over, hold a town hall meeting or hand out tasks. Below sit the chain of command, Studio Brain, pipeline, credits, views and hiring log. Like an AI agent village or office sim.">
+<meta name="claude:search" content="Blokko Studio in four tabs: a pixel RPG village, the agents working right now, what needs the owner, and a studio explainer. The village is a Town Hall and plaza in the middle and one themed house per department of an AI cartoon studio. You walk around, your chief of staff follows you, managers wait in their yards and workers in yellow vests work at desks or wander and chat; talk to anyone, call a manager over, hold a town hall meeting or hand out tasks. Below sit the chain of command, Studio Brain, pipeline, credits, views and hiring log. Like an AI agent village or office sim.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
@@ -83,6 +83,42 @@ h1{font-size:clamp(34px,6vw,52px);font-weight:700}
 .director .bubble{font-size:14px;-webkit-line-clamp:4}
 .director{width:min(210px,42vw)}
 
+/* tabs + layout */
+header.top{position:sticky;top:0;z-index:5;background:#060a19ee;border-bottom:2px solid var(--line);padding:10px max(4vw,16px) 0;backdrop-filter:blur(6px)}
+header.top .brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}
+header.top h1{font-size:clamp(26px,4vw,36px)}
+header.top .clock{margin:0}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:8px;scrollbar-width:none}
+.tabs button{all:unset;box-sizing:border-box;cursor:pointer;flex:none;min-height:44px;padding:0 16px;border-radius:12px 12px 0 0;font:700 16px/44px Fredoka,Nunito,sans-serif;color:var(--dim);border:2px solid transparent;border-bottom:0}
+.tabs button[aria-selected=true]{color:var(--ink);background:var(--hull2);border-color:var(--line)}
+.tabs button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.tb{display:inline-block;min-width:20px;padding:2px 6px;border-radius:999px;background:#ffffff1c;font:800 12px/16px Nunito,sans-serif;text-align:center;vertical-align:2px}
+.tb.hot{background:var(--accent);color:#22200a}.tb:empty{display:none}
+.tabp{padding-top:16px}
+.lead2{font-size:16px;margin:0 0 8px}
+.empty2{color:var(--dim);font-size:17px}
+.grp{margin-top:18px}
+.grp h3{font:600 20px/1.1 Fredoka,sans-serif;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.cards{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.ac{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 10px;align-items:start;background:var(--hull);border:2px solid var(--line);border-left:5px solid var(--c);border-radius:12px;padding:10px 12px}
+.ac:hover{background:var(--hull2)}.ac:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ac svg.av{position:static;width:34px;height:48px;grid-row:span 2;animation:none}
+.ac>span{min-width:0}.ac .at{grid-column:2}
+.ac b{font-size:15px;line-height:1.2}.ac .ar{display:block;font-size:12px;color:var(--dim);font-weight:700}
+.ac .at{font-size:14px;line-height:1.35}
+.ac .chip{margin-left:4px}
+.sgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}
+.sgrid .hirec .hire{columns:3 260px;column-gap:24px;display:block}.sgrid .hirec .hire li{break-inside:avoid;margin-bottom:10px}
+.sgrid .wide{grid-column:1/-1}
+.h3{font:600 16px Fredoka,sans-serif;color:var(--accent);margin:14px 0 4px}
+.howl{margin:0;padding-left:18px;display:grid;gap:8px;font-size:15px}
+#dirnote .change{margin-top:10px}
+.todo .sect{margin-top:8px}
+#p-needs .sect{margin-top:8px}
+#props-band,#inbox-band{margin-bottom:24px}
+@media (max-width:640px){header.top{padding-top:8px}header.top h1{font-size:24px}header.top .clock{display:none}.tabs{gap:0;margin-top:4px}.tabs button{padding:0 10px;font-size:15px}
+ #p-village .hud{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(4vw,16px));padding-inline:max(4vw,16px)}#p-village .hud button{flex:none;font-size:13px;padding:0 12px}}
+#clock2{display:grid;gap:4px;margin:10px 0 0;font-size:14px;color:var(--dim)}
 /* village */
 .vbox[hidden],.vcall[hidden],.todo[hidden],[hidden]{display:none!important}
 .floorband{padding-bottom:0}
@@ -244,29 +280,24 @@ h1{font-size:clamp(34px,6vw,52px);font-weight:700}
 @media (max-width:520px){.bridge-in{grid-template-columns:1fr;justify-items:center}.bridge-in>div{width:100%}}
 </style>
 
-<header class="band"><div class="wrap">
- <h1>Blokko Studio</h1>
- <p class="today" id="today">Loading today's roster…</p>
- <div class="meta"><span id="upd"></span><span id="count"></span></div>
- <p class="clock" id="clock"><b>Studio clock</b> <span>Episode run daily at 7:41 AM ET</span><span>Community Watch every hour at :14, 24/7</span></p>
- <div class="legend" aria-label="Status lights">
-  <span><i class="dot working"></i>Working</span><span><i class="dot done"></i>Done</span><span><i class="dot waiting"></i>Waiting</span><span><i class="dot"></i>Idle</span><span><i class="dot blocked"></i>Blocked</span>
- </div>
+<header class="top"><div class="wrap">
+ <div class="brand"><h1>Blokko Studio</h1><p class="clock" id="clock"><b>Studio clock</b> <span>Episode run daily at 7:41 AM ET</span><span>Community Watch every hour at :14, 24/7</span></p></div>
+ <nav class="tabs" role="tablist" aria-label="Studio views">
+  <button role="tab" id="t-village" aria-controls="p-village" aria-selected="true">Village</button>
+  <button role="tab" id="t-agents" aria-controls="p-agents" aria-selected="false">Agents <span class="tb" id="b-agents"></span></button>
+  <button role="tab" id="t-needs" aria-controls="p-needs" aria-selected="false">Needs you <span class="tb hot" id="b-needs"></span></button>
+  <button role="tab" id="t-studio" aria-controls="p-studio" aria-selected="false">Studio</button>
+ </nav>
 </div></header>
 
-<section class="band floorband" aria-label="Blokko Village"><div class="wrap">
- <div class="floorhead"><h2>Blokko Village</h2>
-  <div class="hud" role="toolbar" aria-label="Village controls">
-   <button id="vcallbtn" type="button">Call someone (C)</button>
-   <button id="vmeet" type="button" aria-pressed="false">Meeting (M)</button>
-   <button id="vtodo" type="button" aria-expanded="false" aria-controls="vtodopanel">To-do</button>
-   <button id="vnames" type="button" aria-pressed="true">Names</button>
-   <button id="vtasks" type="button" aria-pressed="false">Tasks overhead</button>
-  </div></div>
- <div id="vtodopanel" class="todo" hidden>
-  <form id="vtaskform"><label for="vtaskin">New task for the studio</label><div class="row"><input id="vtaskin" maxlength="500" autocomplete="off" placeholder="e.g. Make ep08 a Halloween story"><button type="submit">Hand it out</button></div></form>
-  <p id="vtaskmsg" class="tmsg">The Director routes it to the right manager. Saved tasks are picked up by the next daily run.</p>
-  <ul id="vtasklist" class="tlist"></ul>
+<section class="tabp band floorband" id="p-village" role="tabpanel" aria-labelledby="t-village"><div class="wrap">
+ <div class="hud" role="toolbar" aria-label="Village controls">
+  <button id="vzoom" type="button" aria-pressed="false">Zoom out (Z)</button>
+  <button id="vcallbtn" type="button">Call someone (C)</button>
+  <button id="vmeet" type="button" aria-pressed="false">Meeting (M)</button>
+  <button id="vtodo" type="button">Hand out a task</button>
+  <button id="vnames" type="button" aria-pressed="true">Names</button>
+  <button id="vtasks" type="button" aria-pressed="false">Tasks overhead</button>
  </div>
  <div class="floorwrap vwrap">
   <canvas id="village" tabindex="0" role="img" aria-label="Pixel village: the Town Hall and plaza in the middle, one house per department around it; you walk around and talk to the studio's managers and workers"></canvas>
@@ -284,30 +315,56 @@ h1{font-size:clamp(34px,6vw,52px);font-weight:700}
   </div>
  </div>
  <p id="vhint" class="floornote">Walk up to someone to talk</p>
- <p class="floornote">Move with arrow keys or WASD (Shift runs), or tap where to go. Your chief of staff, the Studio Director, follows you. Workers in yellow vests sit inside when they’re working and wander town when they’re not; managers wait in their yards. Who exists, their status and their task are real (from the daily run). Talking gives a real Claude answer in character from each person’s brief, task and lessons, on your Claude account. Tasks you hand out are saved for the next run.</p>
  <ul id="vnotes" class="vnotes" aria-label="Village notes"></ul>
+ <p class="floornote">Arrow keys or WASD to walk (Shift runs), or tap where to go. T talks, C calls a manager, M holds a meeting, Z zooms out. Your chief of staff, the Studio Director, follows you.</p>
 </div></section>
 
-<section class="band props" aria-label="Proposals" id="props-band" hidden><div class="wrap">
- <h2 class="sect">Proposals waiting for you</h2>
- <ul class="plist" id="props"></ul>
-</div></section>
-
-<section class="band props" aria-label="Reply inbox" id="inbox-band" hidden><div class="wrap">
- <h2 class="sect">Reply inbox</h2>
- <p class="floornote" style="margin:-4px 0 12px">New YouTube comments with a reply the Community Lead drafted. Copy it, post it from the channel yourself, then it’s marked posted on the next run. Claude never posts.</p>
- <ul class="ilist" id="inbox"></ul>
-</div></section>
-
-<main class="band" style="padding-top:8px"><div class="wrap">
- <h2 class="sect">Chain of command</h2>
+<section class="tabp band" id="p-agents" role="tabpanel" aria-labelledby="t-agents" hidden><div class="wrap">
+ <p class="lead2" id="count"></p>
+ <div class="legend" aria-label="Status lights">
+  <span><i class="dot working"></i>Working</span><span><i class="dot blocked"></i>Blocked</span><span><i class="dot waiting"></i>Waiting</span><span><i class="dot done"></i>Done</span><span><i class="dot"></i>Idle</span>
+ </div>
+ <div id="board"></div>
+ <h2 class="sect" style="margin-top:28px">By department</h2>
  <div class="ship" id="ship"></div>
-</div></main>
+</div></section>
 
-<section class="band" style="padding-top:0"><div class="wrap lower">
+<section class="tabp band" id="p-needs" role="tabpanel" aria-labelledby="t-needs" hidden><div class="wrap">
+ <p class="empty2" id="needs-empty" hidden>Nothing needs you right now.</p>
+ <div id="props-band" hidden>
+  <h2 class="sect">Proposals waiting for your yes</h2>
+  <ul class="plist" id="props"></ul>
+ </div>
+ <div id="inbox-band" hidden>
+  <h2 class="sect">Reply inbox</h2>
+  <p class="floornote" style="margin:-4px 0 12px">New YouTube comments with a reply the Community Lead drafted. Copy it and post it from the channel yourself; it’s marked posted on the next run. Claude never posts.</p>
+  <ul class="ilist" id="inbox"></ul>
+ </div>
+ <div id="vtodopanel" class="todo">
+  <h2 class="sect">Your to-do list for the studio</h2>
+  <form id="vtaskform"><label for="vtaskin">New task</label><div class="row"><input id="vtaskin" maxlength="500" autocomplete="off" placeholder="e.g. Make ep08 a Halloween story"><button type="submit">Hand it out</button></div></form>
+  <p id="vtaskmsg" class="tmsg">The Director routes it to the right manager. Saved tasks are picked up by the next daily run.</p>
+  <ul id="vtasklist" class="tlist"></ul>
+ </div>
+</div></section>
+
+<section class="tabp band" id="p-studio" role="tabpanel" aria-labelledby="t-studio" hidden><div class="wrap sgrid">
+ <div class="card wide"><h2>What’s going on</h2><p class="today" id="today">Loading…</p><p class="note" id="upd"></p><p class="clock" id="clock2"></p><div id="dirnote"></div><h3 class="h3">Today’s episode pipeline</h3><ol class="pipe" id="pipe"></ol></div>
+ <div class="card"><h2>How the studio works</h2><ul class="howl">
+  <li><b>You own it.</b> The Studio Director runs it as your chief of staff: Director → 8 Managers → Leads → agents.</li>
+  <li><b>Every morning at 7:41 AM ET</b> the daily run makes the episode: data, script, art, animation, sound, packaging, comments, then the Director’s final review.</li>
+  <li><b>Every hour at :14</b> the Community Watch drafts replies to new comments for you to post.</li>
+  <li><b>The Studio Brain</b> keeps lessons, scored decisions and feedback, so nothing you correct gets corrected twice.</li>
+  <li><b>You decide</b> anything public, anything that costs money, and every proposal.</li></ul></div>
+ <div class="card"><h2>Rules</h2><ul class="howl" id="rules">
+  <li>Nothing is posted, sent or spent without your yes. Claude never posts.</li>
+  <li>Natural skin tones, modern Roblox look. Never yellow skin, never LEGO.</li>
+  <li>60–70 s, fully animated, “Numbers” the whole way, title starts “In This World”.</li>
+  <li>Never auto-retry a failed generation; one fix round per gate.</li></ul></div>
  <div class="card"><h2>Credits</h2><div id="credits"></div></div>
  <div class="card"><h2>Views, last 48 h</h2><div id="views"></div></div>
- <div class="card"><h2>Hiring log</h2><ul class="hire" id="hire"></ul></div>
+ <div class="card"><h2>Studio Brain</h2><div id="brainc"></div></div>
+ <div class="card wide hirec"><h2>Hiring log</h2><ul class="hire" id="hire"></ul></div>
 </div></section>
 
 <div class="scrim" id="scrim" hidden></div>
@@ -418,42 +475,47 @@ function station(a,dept,color,role,up){
 function render(d){
  AG=[];
  document.getElementById("today").textContent=d.today||"";
- document.getElementById("upd").textContent=d.updated?"Updated "+d.updated:"";
+ document.getElementById("upd").textContent=d.updated?"Roster updated "+d.updated:"";
  const deps=d.departments||[];
- const all=deps.flatMap(x=>[x.manager,x.lead,...(x.agents||[])]).filter(Boolean);
- const n=k=>all.filter(a=>stat(a.status)===k).length;
- document.getElementById("count").textContent=`${all.length+1} on board · ${deps.filter(x=>x.manager).length} managers · ${n("working")+(stat(d.director?.status)==="working"?1:0)} working · ${n("waiting")} waiting · ${all.filter(a=>a.new).length} new today`;
  const dir=d.director||{name:"Studio Director",status:"idle",task:""};
- const pipe=(d.pipeline||[]).map((p,k)=>`<li class="${esc(p.state)}"><b>${k+1}. ${esc(p.step)}</b><i>${esc(p.state)}</i></li>`).join("");
- const br=d.brain;
- const brain=br?`<div class="brain" aria-label="Studio Brain"><h2>Studio Brain</h2>
-  <div class="bstats"><span><b>${esc(br.lessons??"–")}</b>lessons</span><span><b>${esc(br.decisions_open??"–")}</b>open decisions</span><span class="hr"><b>${esc(br.hit_rate??"–")}</b>hit rate</span></div>
-  ${br.latest_lesson?`<p><b>Latest lesson:</b> ${esc(br.latest_lesson)}</p>`:""}${br.latest_feedback?`<p><b>Latest feedback:</b> ${esc(br.latest_feedback)}</p>`:""}</div>`:"";
- const bridge=`<section class="bridge" aria-label="Bridge"><div class="bridge-in">
-  ${station(dir,"Bridge","#ffd23f","director","Owner")}
-  <div><h2>Bridge</h2>${dir.note?`<p class="change"><b>Director’s note:</b> ${esc(dir.note)}</p>`:""}
-  <ol class="pipe" aria-label="Episode pipeline">${pipe}</ol>${brain}
-  <p class="chainnote"><span>Director → Manager → Lead → agents</span><span>Wires: reports go up, feedback comes down</span></p></div></div></section><div class="spine"></div>`;
+ const people=[{a:dir,dept:"Bridge",color:"#ffd23f",role:"director",up:"Owner"}];
+ deps.forEach(x=>{const m=x.manager,l=x.lead;if(m)people.push({a:m,dept:x.name,color:x.color,role:"manager",up:dir.name});if(l)people.push({a:l,dept:x.name,color:x.color,role:"lead",up:m?m.name:dir.name});(x.agents||[]).forEach(a=>people.push({a,dept:x.name,color:x.color,role:"agent",up:(l||m||dir).name}))});
+ const n=k=>people.filter(p=>stat(p.a.status)===k).length;
+ document.getElementById("count").textContent=`${people.length} on the team · ${n("working")} working right now · ${n("waiting")} waiting · ${n("blocked")} blocked · ${people.filter(p=>p.a.new).length} new today`;
+ document.getElementById("b-agents").textContent=n("working")||"";
+ // status board
+ const GROUPS=[["working","Working right now"],["blocked","Blocked"],["waiting","Waiting"],["done","Done today"],["idle","Idle"]];
+ document.getElementById("board").innerHTML=GROUPS.map(([k,title])=>{const g=people.filter(p=>stat(p.a.status)===k);if(!g.length)return "";
+  return `<section class="grp"><h3><i class="dot ${k}"></i>${title} <span class="tb">${g.length}</span></h3><div class="cards">${g.map(p=>{const i=AG.push(p)-1;
+   return `<button class="ac" style="--c:${esc(p.color)}" data-i="${i}" aria-haspopup="dialog">${avatar(p.a.name,p.color,p.role==="director"?"#ffd23f":p.role==="manager"?"#10142a":"")}<span><b>${esc(p.a.name)}</b>${ROLE[p.role]?`<span class="chip ${p.role}c" style="--c:${esc(p.color)}">${ROLE[p.role]}</span>`:""}${p.a.new?`<span class="chip newh">New hire</span>`:""}<span class="ar">${esc(p.dept==="Bridge"?"Runs the studio":p.dept)}</span></span><span class="at">${esc(p.a.task||"")}</span></button>`}).join("")}</div></section>`}).join("");
+ // by department
  const mods=deps.map(x=>{const m=x.manager,l=x.lead;
   return `<section class="mod" style="--c:${esc(x.color)}" aria-label="${esc(x.name)}">
   <header><h3>${esc(x.name)}</h3><small>${[m,l,...(x.agents||[])].filter(Boolean).length} crew</small></header>
   ${m?`<div class="mrow">${station(m,x.name,x.color,"manager",dir.name)}</div>`:""}
   <div class="floor">${l?station(l,x.name,x.color,"lead",m?m.name:dir.name):""}${(x.agents||[]).map(a=>station(a,x.name,x.color,"agent",(l||m||dir).name)).join("")}</div></section>`}).join("");
- document.getElementById("ship").innerHTML=bridge+`<div class="deck">${mods}</div><svg class="wires" id="wires" aria-hidden="true"></svg>`;
- requestAnimationFrame(wires);
+ document.getElementById("ship").innerHTML=`<div class="deck">${mods}</div>`;
+ // studio tab
+ document.getElementById("dirnote").innerHTML=dir.note?`<p class="change"><b>Director’s note:</b> ${esc(dir.note)}</p>`:"";
+ document.getElementById("pipe").innerHTML=(d.pipeline||[]).map((p,k)=>`<li class="${esc(p.state)}"><b>${k+1}. ${esc(p.step)}</b><i>${esc(p.state)}</i></li>`).join("");
+ const br=d.brain;
+ document.getElementById("brainc").innerHTML=br?`<div class="bstats"><span><b>${esc(br.lessons??"–")}</b>lessons</span><span><b>${esc(br.decisions_open??"–")}</b>open decisions</span><span class="hr"><b>${esc(br.hit_rate??"–")}</b>hit rate</span></div>
+  ${br.latest_lesson?`<p class="note"><b>Latest lesson:</b> ${esc(br.latest_lesson)}</p>`:""}${br.latest_feedback?`<p class="note"><b>Latest feedback:</b> ${esc(br.latest_feedback)}</p>`:""}`:`<p class="note">No brain data yet.</p>`;
  window.studioFloor?.set(d,AG);
  renderProposals(d.proposals);
-
  const c=d.credits||{},left=+c.left||0,mo=+c.month||1,per=+c.per_episode||0;
  document.getElementById("credits").innerHTML=`<div class="big">${left.toLocaleString("en-US")}</div>
   <div class="gauge" role="img" aria-label="${Math.round(left/mo*100)}% of the month left"><i style="width:${Math.max(0,Math.min(100,left/mo*100))}%"></i></div>
-  <div class="kv"><span>of <b>${mo.toLocaleString("en-US")}</b> this month</span><span><b>${per}</b> per episode</span>${per?`<span>about <b>${Math.floor(left/per)}</b> episodes left</span>`:""}</div>`;
-
- const nums=d.numbers||[],mx=Math.max(1,...nums.map(v=>+v.views||0));
- document.getElementById("views").innerHTML=`<div class="bars">${nums.map((v,k)=>{const w=(+v.views||0)/mx*100;const lab=(+v.views||0).toLocaleString("en-US");
+  <div class="kv"><span>left of <b>${mo.toLocaleString("en-US")}</b> this month</span><span><b>${Math.max(0,mo-left).toLocaleString("en-US")}</b> spent</span><span><b>${per}</b> per episode</span>${per?`<span>about <b>${Math.floor(left/per)}</b> episodes left at one a day</span>`:""}</div>`;
+ const nums=d.numbers||[],mx=Math.max(1,...nums.map(v=>+v.views||0)),tot=nums.reduce((a,v)=>a+(+v.views||0),0);
+ document.getElementById("views").innerHTML=`<div class="big" style="color:#4be08a">${tot.toLocaleString("en-US")}</div><p class="note" style="margin-top:2px">views across ${nums.length} Shorts</p><div class="bars" style="margin-top:10px">${nums.map((v,k)=>{const w=(+v.views||0)/mx*100;const lab=(+v.views||0).toLocaleString("en-US");
   return `<div class="bar"><span title="${esc(v.ep)}">${esc(v.ep)}</span><span class="track"><i class="${k===0?"top":""}" style="width:${w}%"></i><em style="left:${w>70?0:w}%;${w>70?"color:#10142a":""}">${lab}</em></span></div>`}).join("")}</div>
   ${d.numbers_note?`<p class="note">${esc(d.numbers_note)}</p>`:""}`;
+ needsBadge();
 }
+function needsBadge(){const pr=(window._props||[]).filter(x=>x.status==="director approved").length,ib=(window.studioInbox?.()||[]).length,tk=window._newTasks||0,t=pr+ib+tk;
+ document.getElementById("b-needs").textContent=t||"";const e=document.getElementById("needs-empty");if(e)e.hidden=!!(pr+ib)}
+window.needsBadge=needsBadge;
 document.getElementById("hire").innerHTML=HIRES.slice().reverse().map(h=>`<li><time>${esc(h[0])}</time><div><b>${esc(h[1])}</b><span>${esc(h[2])}</span></div></li>`).join("");
 
 const panel=document.getElementById("panel"),scrim=document.getElementById("scrim");
@@ -467,7 +529,7 @@ function lessonsFor(dept){const L=LESSONS[dept==="Bridge"?"Whole studio":dept];i
  return `<h3 style="margin-top:16px">What ${dept==="Bridge"?"the whole studio":"this department"} has learned</h3><ul class="lessons">${L.slice(0,6).map(x=>`<li>${md(x)}</li>`).join("")}</ul>`}
 const PST={"draft":"Draft","director approved":"Director approved: needs your yes","owner yes":"You said yes","owner no":"You said no","live":"Live","scored":"Scored"};
 function servedPath(f){const m=String(f||"").match(/(?:^|\/)studio\/(.+\.md)$/)||String(f||"").match(/^([\w\-\/]+\.md)$/);const p=m?m[1]:"";return /^[\w\-]+(\/[\w\-]+)*\.md$/.test(p)?p:""}
-function renderProposals(list){const band=document.getElementById("props-band"),ul=document.getElementById("props");
+function renderProposals(list){window._props=Array.isArray(list)?list:[];const band=document.getElementById("props-band"),ul=document.getElementById("props");
  if(!Array.isArray(list)||!list.length){band.hidden=true;return}band.hidden=false;ul.textContent="";
  const order=x=>x.status==="director approved"?0:x.status==="draft"?1:2;
  list.slice().sort((a,b)=>order(a)-order(b)).forEach(pr=>{const li=document.createElement("li");if(pr.status==="director approved")li.className="hot";
@@ -502,7 +564,7 @@ fetch("reply_inbox.md",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{
  const H=rows[0].map(h=>h.toLowerCase()),col=k=>H.findIndex(h=>h.includes(k));
  const iF=col("found"),iV=col("video"),iC=col("commenter"),iT=col("their"),iR=col("repl"),iS=col("status");
  INBOX=rows.slice(1).filter(r=>!/^:?-{2,}/.test(r[0]||"")).map(r=>({found:r[iF]||"",video:linkOf(r[iV]||""),who:r[iC]||"",text:r[iT]||"",reply:r[iR]||"",status:r[iS]||""}));
- renderInbox()}).catch(()=>{});
+ renderInbox();window.needsBadge?.()}).catch(()=>{});
 function renderInbox(){const band=document.getElementById("inbox-band"),ul=document.getElementById("inbox");
  const open=INBOX.filter(x=>!/^posted\b/i.test(x.status));if(!open.length){band.hidden=true;return}band.hidden=false;ul.textContent="";
  open.forEach(x=>{const li=document.createElement("li");
@@ -518,7 +580,8 @@ window.studioInbox=()=>INBOX.filter(x=>!/^posted\b/i.test(x.status));
 function etNow(){const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value]));return {h:+p.hour,m:+p.minute}}
 function mins(n){return n<60?`${n} min`:`${Math.floor(n/60)} h ${n%60} min`}
 function tickClock(){try{const {h,m}=etNow(),now=h*60+m;const toWatch=(14-m+60)%60||60;const toRun=((7*60+41)-now+1440)%1440||1440;
- const c=document.getElementById("clock");c.children[1].textContent=`Episode run daily at 7:41 AM ET (next in ${mins(toRun)})`;c.children[2].textContent=`Community Watch every hour at :14, 24/7 (next in ${mins(toWatch)})`}catch(e){}}
+ const c=document.getElementById("clock"),a=`Episode run daily at 7:41 AM ET (next in ${mins(toRun)})`,w=`Community Watch every hour at :14, 24/7 (next in ${mins(toWatch)})`;c.children[1].textContent=a;c.children[2].textContent=w;
+ const c2=document.getElementById("clock2");if(c2){c2.textContent="";for(const t of [a,w]){const sp=document.createElement("span");sp.textContent=t;c2.append(sp)}}}catch(e){}}
 tickClock();setInterval(tickClock,30000);
 window.studioBrief=n=>BRIEF[n]||"";window.studioLessons=d=>LESSONS[d==="Bridge"?"Whole studio":d]||[];
 function open(i){
@@ -532,28 +595,16 @@ function open(i){
 }
 window.studioOpen=i=>{last=document.activeElement;open(i)};
 function close(){panel.hidden=scrim.hidden=true;last?.focus()}
-document.getElementById("ship").addEventListener("click",e=>{const b=e.target.closest(".st");if(b){last=b;open(+b.dataset.i)}});
+for(const id of ["ship","board"])document.getElementById(id).addEventListener("click",e=>{const b=e.target.closest(".st,.ac");if(b){last=b;open(+b.dataset.i)}});
+const TABS=["village","agents","needs","studio"];
+function showTab(t,push){if(!TABS.includes(t))t="village";for(const k of TABS){document.getElementById("t-"+k).setAttribute("aria-selected",String(k===t));document.getElementById("p-"+k).hidden=k!==t}
+ if(push&&location.hash!=="#"+t)history.replaceState(null,"","#"+t);window.dispatchEvent(new Event("tabchange"))}
+window.showTab=showTab;window.currentTab=()=>TABS.find(k=>!document.getElementById("p-"+k).hidden);
+TABS.forEach((k,i)=>{const b=document.getElementById("t-"+k);b.onclick=()=>showTab(k,true);b.onkeydown=e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const n=TABS[(i+(e.key==="ArrowRight"?1:TABS.length-1))%TABS.length];showTab(n,true);document.getElementById("t-"+n).focus()}}});
+showTab(location.hash.slice(1),false);addEventListener("hashchange",()=>showTab(location.hash.slice(1),false));
 document.getElementById("px").onclick=close;scrim.onclick=close;
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden)close()});
 
-function wires(){
- const ship=document.getElementById("ship"),svg=document.getElementById("wires"),bridge=ship.querySelector(".bridge"),dirEl=ship.querySelector(".st.director"),deckEl=ship.querySelector(".deck");
- if(!svg||!bridge||!dirEl||!deckEl)return;
- const R=ship.getBoundingClientRect(),rel=r=>({l:r.left-R.left,t:r.top-R.top,r:r.right-R.left,b:r.bottom-R.top});
- const B=rel(bridge.getBoundingClientRect()),F=rel(dirEl.querySelector(".fig").getBoundingClientRect()),K=rel(deckEl.getBoundingClientRect());
- const px=Math.round((F.l+F.r)/2),py=Math.round(B.b);
- let paths="",k=0;
- for(const m of ship.querySelectorAll(".mod")){
-  const st=m.querySelector(".st.manager")||m.querySelector(".st.lead");if(!st)continue;
-  const M=rel(m.getBoundingClientRect()),G=rel(st.getBoundingClientRect()),c=m.style.getPropertyValue("--c")||"#fff";
-  const yh=py+7+k*1.8,tx=Math.round(K.l-4-k*1.6),gy=Math.round(M.t-5-(k%3)*3),gx=Math.round((G.l+G.r)/2);
-  const d=`M${px} ${py} V${yh} H${tx} V${gy} H${gx} V${Math.round(G.t)+2}`;
-  paths+=`<path class="under" d="${d}"/><path class="wire" stroke="${esc(c)}" d="${d}"/><path class="flow" d="${d}"/>`;k++;
- }
- svg.innerHTML=paths+`<circle cx="${px}" cy="${py}" r="5" fill="#ffd23f" stroke="#060a19" stroke-width="2"/>`;
-}
-const wireObs=new ResizeObserver(()=>wires());wireObs.observe(document.getElementById("ship"));
-document.fonts?.ready.then(wires);
 
 fetch("agents.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(render).catch(err=>{
  document.getElementById("today").textContent="";
@@ -911,21 +962,25 @@ addEventListener("keydown",e=>{if(typing(e)||!ready)return;const k=e.key.toLower
  if(["arrowup","arrowdown","arrowleft","arrowright","w","a","s","d"].includes(k)){if(inView()){keys.add(k);e.preventDefault()}return}
  if(k==="shift")keys.add("shift");
  if(!inView())return;
- if(k==="t"){e.preventDefault();talkNearest()}else if(k==="c"){e.preventDefault();openCall()}else if(k==="m"){e.preventDefault();meeting?endMeeting():startMeeting()}else if(k==="escape")closeBox()});
+ if(k==="t"){e.preventDefault();talkNearest()}else if(k==="c"){e.preventDefault();openCall()}else if(k==="m"){e.preventDefault();meeting?endMeeting():startMeeting()}else if(k==="z"){e.preventDefault();setZoom(!zoom)}else if(k==="escape")closeBox()});
 addEventListener("keyup",e=>keys.delete(e.key.toLowerCase()));
 addEventListener("blur",()=>keys.clear());
-function inView(){const r=cv.getBoundingClientRect();return r.bottom>60&&r.top<innerHeight-60}
+function inView(){if(window.currentTab&&window.currentTab()!=="village")return false;const r=cv.getBoundingClientRect();return r.bottom>60&&r.top<innerHeight-60}
 document.querySelectorAll("#vpad [data-d]").forEach(b=>{const d=b.dataset.d,on=e=>{e.preventDefault();padDir=d;owner.legs=[];owner.path=[]},off=()=>{if(padDir===d)padDir=null};
  b.addEventListener("pointerdown",on);b.addEventListener("pointerup",off);b.addEventListener("pointerleave",off);b.addEventListener("pointercancel",off)});
 $("vtalk").onclick=()=>talkNearest();
 
 // ---------------- canvas ----------------
 const cv=$("village"),ctx=cv.getContext("2d"),buf=document.createElement("canvas"),b=buf.getContext("2d");
-let VW=416,VH=240,S=2,DPR=1,cam=[0,0];
-function resize(){const wrap=cv.parentElement,cw=wrap.clientWidth||800;DPR=window.devicePixelRatio||1;
- if(cw<560){VW=288;VH=320}else if(cw<900){VW=352;VH=240}else{VW=416;VH=240}
+let VW=416,VH=240,S=2,DPR=1,cam=[0,0],zoom=false;
+function resize(){const wrap=cv.parentElement,cw=wrap.clientWidth;if(!cw)return;DPR=window.devicePixelRatio||1;
+ const sc=scenes[view.scene];
+ if(zoom&&sc){VW=sc.w*TS;VH=sc.h*TS}
+ else{VW=cw<560?288:cw<900?352:416;const want=Math.max(300,Math.min(innerHeight-230,cw*(cw<560?1.15:.72)));VH=Math.round(VW*want/cw)}
  buf.width=VW;buf.height=VH;S=cw*DPR/VW;cv.width=Math.round(cw*DPR);cv.height=Math.round(VH*S);cv.style.width=cw+"px";cv.style.height=Math.round(VH*S/DPR)+"px"}
-const vObs=new ResizeObserver(resize);vObs.observe(cv.parentElement);
+const vObs=new ResizeObserver(resize);vObs.observe(cv.parentElement);addEventListener("resize",resize);
+function setZoom(z){zoom=z;$("vzoom").setAttribute("aria-pressed",String(zoom));$("vzoom").textContent=zoom?"Zoom in (Z)":"Zoom out (Z)";resize()}
+$("vzoom").onclick=()=>setZoom(!zoom);
 const P=(x,y,w,h,c)=>{b.fillStyle=c;b.fillRect(Math.round(x),Math.round(y),w,h)};
 function rowFor(p,f){
  if(p.pose==="walk")return [{down:1,up:2,left:3,right:4}[p.dir],f];
@@ -935,6 +990,7 @@ function rowFor(p,f){
 }
 function render(t){
  const s=scenes[view.scene];if(!s)return;
+ if(zoom&&(VW!==s.w*TS||VH!==s.h*TS))resize();
  let cx=owner.x-VW/2,cy=owner.y-12-VH/2;
  cx=s.w*TS<=VW?(s.w*TS-VW)/2:Math.max(0,Math.min(s.w*TS-VW,cx));cy=s.h*TS<=VH?(s.h*TS-VH)/2:Math.max(0,Math.min(s.h*TS-VH,cy));
  cam=[Math.round(cx),Math.round(cy)];
@@ -971,10 +1027,10 @@ function render(t){
  // names
  const here=people.filter(p=>p.scene===s.id);
  if(showNames){ctx.font=`700 ${Math.round(fs*.82)}px Nunito,sans-serif`;ctx.textAlign="center";
-  for(const p of here){const lab2=p===owner?"You":p.role==="manager"?"★ "+p.name:p.name,w=ctx.measureText(lab2).width+fs*.5,x=sx(p.x),y=sy(p.y+2)+fs*.45;
+  for(const p of here){if(zoom&&!(p===owner||p.role==="manager"||p.role==="director"))continue;const lab2=p===owner?"You":p.role==="manager"?"★ "+p.name:p.name,w=ctx.measureText(lab2).width+fs*.5,x=sx(p.x),y=sy(p.y+2)+fs*.45;
    const gold=p.role==="manager"||p.role==="director"||p===owner;ctx.fillStyle=gold?"rgba(255,210,63,.95)":"rgba(18,20,38,.8)";ctx.fillRect(Math.round(x-w/2),Math.round(y-fs*.5),Math.round(w),Math.round(fs));ctx.fillStyle=gold?"#10142a":"#fff";ctx.fillText(lab2,x,y+1)}}
  ctx.font=`700 ${fs}px Nunito,sans-serif`;
- for(const p of here){if(p.bubble&&p.bubble.until>t)bubble(p,p.bubble.text,3,false,sx,sy);else if(showTasks&&p.task&&p!==owner&&!p.path.length)bubble(p,p.task,1,true,sx,sy)}
+ for(const p of here){if(zoom&&p!==talking&&!showTasks)continue;if(p.bubble&&p.bubble.until>t)bubble(p,p.bubble.text,3,false,sx,sy);else if(showTasks&&p.task&&p!==owner&&!p.path.length)bubble(p,p.task,1,true,sx,sy)}
  // talk hint
  const n=nearest();$("vtalk").disabled=!n;$("vhint").textContent=n?`Press T or tap Talk to speak with ${n.name}`:"Walk up to someone to talk";
 }
@@ -1203,7 +1259,7 @@ function renderTasks(){const ul=$("vtasklist");if(!ul)return;ul.textContent="";
  tasks.slice(0,20).forEach(t=>{const li=document.createElement("li");const s=document.createElement("b");s.textContent=t.text;const m=document.createElement("span");
   m.textContent=`${t.manager||"Unrouted"} · ${t.status||"new"}${t.plan?" · "+t.plan:""}`;li.append(s,m);ul.append(li)})}
 $("vtaskform").addEventListener("submit",e=>{e.preventDefault();const v=$("vtaskin").value;$("vtaskin").value="";addTask(v)});
-$("vtodo").onclick=()=>{const d=$("vtodopanel");d.hidden=!d.hidden;$("vtodo").setAttribute("aria-expanded",String(!d.hidden));if(!d.hidden)$("vtaskin").focus()};
+$("vtodo").onclick=()=>{window.showTab?.("needs",true);$("vtaskin").focus()};
 (async()=>{const db=await getDb();if(!db)return;let timer=setTimeout(()=>{$("vtaskmsg").textContent="Can't reach saved tasks yet."},10000);
  db.collection("tasks").orderBy("created","desc").limit(30).onSnapshot(snap=>{if(!snap.metadata?.fromCache){clearTimeout(timer)}tasks=snap.docs.map(d=>({id:d.id,...d.data()}));renderTasks()},()=>{clearTimeout(timer);$("vtaskmsg").textContent="Saved tasks aren't available here."})})();
 
@@ -1217,7 +1273,7 @@ cv.addEventListener("click",e=>{if(!ready)return;const r=cv.getBoundingClientRec
 });
 
 let last=performance.now();
-function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(ready){update(dt,t);render(t)}requestAnimationFrame(loop)}
+function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(ready){update(dt,t);if(!window.currentTab||window.currentTab()==="village")render(t)}requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 window.studioFloor={set};
 }

@@ -67,10 +67,11 @@ Community (comments) → Operations pre-check (rules + `check_assets`, `check_pa
 - **Archivist:** commits text files and thumbnails only, never videos or the Numbers track; pushes.
 
 ## Studio page
-Live view of this org chart as **Blokko Village**: a pixel RPG village (Town Hall in the middle, one
-themed house per department) where the owner walks around, talks to anyone (real Claude answers in
-character, on the viewer's own Claude account), calls managers over, holds Town Hall meetings and hands
-out tasks; below it the chain-of-command roster (bridge, Studio Brain, Manager → Lead → agents). Artifact slug: **`LhUNg5Wz4wYNU8Y1ko9L6D`**
+Live view of the studio in four tabs (link with #village, #agents, #needs, #studio): **Village** (a
+walkable pixel RPG village with a zoom-out view; talk to anyone with real Claude answers in character,
+call managers over, hold Town Hall meetings), **Agents** (everyone grouped by status, then by
+department), **Needs you** (proposals, reply inbox, the owner's to-do list) and **Studio** (what's
+going on, how it works, rules, credits, last 48 h views, Studio Brain, hiring log). Artifact slug: **`LhUNg5Wz4wYNU8Y1ko9L6D`**
 (https://claude.ai/artifact/LhUNg5Wz4wYNU8Y1ko9L6D). Page source: `studio/page/index.html`; it
 loads `agents.json` from beside itself by relative path, so the daily run only refreshes the data.
 
