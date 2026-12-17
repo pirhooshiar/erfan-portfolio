@@ -92,11 +92,19 @@ with YouTube stats.
 **Hook**
 11. The first line creates a mystery or a problem. It never explains the whole story up front.
 12. The voice starts immediately. No intro, logo, fade or pause.
-13. The opening frame is the most dramatic image in the video, already in motion: shot 1 **must be a
-    motion clip**.
-14. The hook line is big on-screen text from frame 0: set `"hook": {"text": "<line 1>", "until": <end time
-    of line 1 from words.json>}` in `shots.json`. The text fills the top quarter of the frame, so keep the
-    main character's face in the lower two thirds of shot 1. Keep line 1 short enough to fit (≤ 14 words).
+13. **Opening animation (owner rule, Dec 17): the first second must grab people with a BIG, cool motion
+    tied to the story**: the camera rushing in, something exploding, cracking or transforming, the hero
+    running or falling toward the camera, powers bursting out. It must be moving from frame 0, never a
+    near-still picture. Make a dedicated hook clip for it, and write its prompt so the action starts
+    immediately ("from the very first frame, …"). `render.py` prints an `opening motion score` for
+    shot 1: it must be ≥ 20 (ep04's still opening scored 11; good action clips score ~30). If it is
+    lower, use a later clip offset where the action is happening, or redo the hook clip (the 1 allowed
+    clip redo). Manager gate 3 checks this.
+14. **On-screen hook text = ONLY the "In this world, ___." line** (owner rule, Dec 17), never a paragraph.
+    Max ~8 words so it fits in 2 lines; the second sentence ("Mine is empty.") is spoken, not printed
+    on the hook card. Set `"hook": {"text": "In this world, <rule>.", "until": <end of that line in
+    words.json>}`. It pops in at the top; keep the hero's face in the lower two thirds. Preview the opening
+    with `PREVIEW=3 python3 pipeline/render.py episodes/epNN` (writes `preview.mp4`, cheap).
 
 **Stakes**
 15. Right after the hook, state what the main character wants or stands to lose.

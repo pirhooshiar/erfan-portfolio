@@ -4,6 +4,9 @@ from PIL import Image, ImageDraw, ImageFont
 EP=sys.argv[1]; CFG=json.load(open(f'{EP}/shots.json'))
 W,H,FPS=1080,1920,30
 DUR=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f'{EP}/audio_mix.mp3']))
+# PREVIEW=4 renders only the first 4 s to preview.mp4 (to check the opening); no final.mp4 is touched.
+PREVIEW=float(os.environ.get('PREVIEW','0') or 0)
+if PREVIEW: DUR=min(DUR,PREVIEW)
 random.seed(7)
 def load(n):
     im=cv2.imread(f'{EP}/images/{n}.png'); assert im is not None, n; return im
@@ -124,32 +127,69 @@ def capimg(txt):
             x+=d.textlength(w_,font=font)+sp
         y+=112
     a=np.array(im); capcache[txt]=a; return a
-# Hook card: shots.json "hook": {"text": "Everyone got a dragon. I got a snail.", "until": 2.8}
-# The full hook line is on screen, big, from frame 0 until `until`; word captions start after it.
+# Hook card: shots.json "hook": {"text": "In this world, mirrors show your future.", "until": 2.5}
+# Owner rule (Dec 17): ONLY the "In this world, ..." line, never a paragraph. Max 2 lines on screen.
+# It pops in (scale with a small overshoot) so the opening feels alive; word captions start after it.
 HOOK=CFG.get('hook')
+# Owner rule (Dec 17): the opening must visibly MOVE. Measure the first shot's clip over its first second.
+def opening_motion():
+    sh=CFG['shots'][0]; clip=f"{EP}/images/{sh[2]}.mp4"
+    if not os.path.exists(clip): print('WARNING: shot 1 has no motion clip; the opening will look still'); return
+    off=sh[10] if len(sh)>10 else 0; cap=cv2.VideoCapture(clip); fps=cap.get(cv2.CAP_PROP_FPS) or 24
+    cap.set(cv2.CAP_PROP_POS_FRAMES,int(off*fps)); ok,a=cap.read()
+    cap.set(cv2.CAP_PROP_POS_FRAMES,int((off+1)*fps)); ok2,b=cap.read(); cap.release()
+    if not(ok and ok2): return
+    sc=float(np.mean(cv2.absdiff(cv2.resize(a,(180,320)),cv2.resize(b,(180,320)))))
+    print(f'opening motion score {sc:.1f} (want >= 20; ep04 was 11, good action clips ~30)')
+    if sc<20: print('WARNING: the first second barely moves. Use a bigger hook action or a later clip offset.')
+opening_motion()
 def hookimg():
-    f=ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Black.otf',104)
-    im=Image.new('RGBA',(W,760),(0,0,0,0)); d=ImageDraw.Draw(im)
-    sents=[x.strip() for x in HOOK['text'].upper().replace('. ','.|').split('|') if x.strip()]
-    lines=[]
-    for si,sn in enumerate(sents):
-        cur=[]
-        for w_ in sn.split():
-            if cur and d.textlength(' '.join(cur+[w_]),font=f)>W-120: lines.append((' '.join(cur),si)); cur=[w_]
+    txt=HOOK['text'].strip()
+    first=txt.replace('! ','.|').replace('? ','.|').replace('. ','.|').split('|')[0]
+    if first!=txt: print('WARNING: hook text cut to its first sentence:',first)
+    size=104
+    while True:
+        f=ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Black.otf',size)
+        im=Image.new('RGBA',(W,330),(0,0,0,0)); d=ImageDraw.Draw(im)
+        lines=[];cur=[]
+        for w_ in first.upper().split():
+            if cur and d.textlength(' '.join(cur+[w_]),font=f)>W-120: lines.append(' '.join(cur)); cur=[w_]
             else: cur.append(w_)
-        lines.append((' '.join(cur),si))
-    y=20
-    for ln,si in lines[:5]:
-        x=(W-d.textlength(ln,font=f))/2; col=(255,255,255) if si%2==0 else (255,224,64)
+        lines.append(' '.join(cur))
+        if len(lines)<=2 or size<=72: break
+        size-=8
+    if len(lines)>2: print('WARNING: hook line too long for 2 lines, shorten it:',first)
+    y=10
+    for i,ln in enumerate(lines[:2]):
+        x=(W-d.textlength(ln,font=f))/2
+        # "IN THIS WORLD," in white, the rule in yellow
         d.text((x+7,y+10),ln,font=f,fill=(0,0,0,130),stroke_width=16,stroke_fill=(0,0,0,130))
-        d.text((x,y),ln,font=f,fill=col,stroke_width=15,stroke_fill=(20,8,34))
-        y+=118
+        if i==0 and ln.startswith('IN THIS WORLD,'):
+            d.text((x,y),'IN THIS WORLD,',font=f,fill=(255,255,255),stroke_width=15,stroke_fill=(20,8,34))
+            rest=ln[len('IN THIS WORLD,'):]
+            d.text((x+d.textlength('IN THIS WORLD,',font=f),y),rest,font=f,fill=(255,224,64),stroke_width=15,stroke_fill=(20,8,34))
+        else:
+            col=(255,224,64) if (i>0 or not first.upper().startswith('IN THIS WORLD')) else (255,255,255)
+            d.text((x,y),ln,font=f,fill=col,stroke_width=15,stroke_fill=(20,8,34))
+        y+=int(size*1.14)
     return np.array(im)
 HIMG=hookimg() if HOOK else None
+def popscale(dt,dur=0.28):
+    if dt>=dur: return 1.0
+    u=dt/dur; return 0.55+0.45*(1+2.2*(u-1)**3+1.2*(u-1)**2) if u<1 else 1.0
+def paste_scaled(fr,a,sc,y0):
+    if abs(sc-1)>1e-3:
+        h,w=a.shape[:2]; a2=cv2.resize(a,(max(1,int(w*sc)),max(1,int(h*sc)))); pad=np.zeros_like(a)
+        if a2.shape[0]<=h and a2.shape[1]<=w:
+            oy=(h-a2.shape[0])//2; ox=(w-a2.shape[1])//2; pad[oy:oy+a2.shape[0],ox:ox+a2.shape[1]]=a2
+        else:
+            oy=(a2.shape[0]-h)//2; ox=(a2.shape[1]-w)//2; pad=a2[oy:oy+h,ox:ox+w]
+        a=pad
+    al=a[:,:,3:4]/255.0; rgb=a[:,:,2::-1]
+    reg=fr[y0:y0+a.shape[0]]; fr[y0:y0+a.shape[0]]=(reg*(1-al)+rgb*al).astype(np.uint8)
 def overlay(fr,t):
     if HOOK and t<HOOK['until']:
-        a=HIMG; y0=int(H*0.06); al=a[:,:,3:4]/255.0; rgb=a[:,:,2::-1]
-        reg=fr[y0:y0+a.shape[0]]; fr[y0:y0+a.shape[0]]=(reg*(1-al)+rgb*al).astype(np.uint8)
+        paste_scaled(fr,HIMG,popscale(t),int(H*0.07))
         return fr
     for s,e,txt in caps:
         if s<=t<e:
@@ -169,6 +209,9 @@ for n in range(N):
     p.stdin.write(fr.tobytes())
     if n%300==0: print(n,'/',N,flush=True)
 p.stdin.close(); p.wait()
+if PREVIEW:
+    subprocess.run(['ffmpeg','-v','error','-y','-i',out,'-i',f'{EP}/audio_mix.mp3','-c:v','copy','-c:a','aac','-shortest',f'{EP}/preview.mp4'],check=True)
+    os.remove(out); print('preview', f'{EP}/preview.mp4'); sys.exit()
 subprocess.run(['ffmpeg','-v','error','-y','-i',out,'-i',f'{EP}/audio_mix.mp3','-c:v','copy','-c:a','aac','-b:a','192k','-shortest',f'{EP}/final.mp4'],check=True)
 os.remove(out)
 subprocess.run(['ffmpeg','-v','error','-y','-i',f'{EP}/final.mp4','-vf',"fps=1/6,scale=180:-1,tile=8x2",'-frames:v','1',f'{EP}/review_sheet.jpg'])
