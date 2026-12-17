@@ -70,6 +70,16 @@ owner or the Director's weekly review removes one.
 - Under 50 characters, emojis, new colour scheme each time. *(owner + LOG.md)*
 
 ## Audience & Growth
+- **Early read, 6 Shorts (Dec 17, 2 PM ET; small sample, treat as hints):** Shadow 1,285 views / 6.3% likes,
+  Snail 1,165 / 4.2%, Power-at-10 371, Lies Pt 1 260, Mirror 33, Last names (2 h old) 6. 44 subs.
+  1. **The two winners never showed the whole hook at once.** Captions said "in this world" alone,
+     then the rule word by word, so the viewer has to keep watching to hear it. ep04 onward show the full
+     sentence as a card in second 1. *(owner spotted it)* Test: reveal it in pieces again.
+  2. **Wholesome everyday magic (pets, shadows) beats dark/sad premises.** Mirror ("no future") is the worst
+     at 33 views. Horror must stay fun-spooky, with a kid-wish feeling, not bleak.
+  3. **Titles that start "In This World, …" did better;** Mirror's title didn't and flopped.
+  4. **Part 1 of a series does mid (260):** a cliffhanger alone doesn't pull strangers in.
+  5. **Shares are still 0 everywhere**: the hidden-CTA rule targets this.
 - ONE post time per episode, a clock time. Current window 8:30 AM–12:30 PM ET; evenings are dead
   (Mirror, 6:43 PM, 32 views). *(Realtime 48 h, Dec 17)*
 - Never post publicly, never fake accounts or viewer comments, no links or giveaways, never ask kids
