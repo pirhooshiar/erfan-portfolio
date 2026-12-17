@@ -118,7 +118,10 @@ Artifact({
     "strategy/gameplay.md": "roblox-shorts/studio/strategy/gameplay.md",
     "strategy/style.md": "roblox-shorts/studio/strategy/style.md",
     "reply_inbox.md": "roblox-shorts/analytics/REPLY_INBOX.md",
-    "research/rival_storytelling.md": "roblox-shorts/studio/research/rival_storytelling.md"
+    "research/rival_storytelling.md": "roblox-shorts/studio/research/rival_storytelling.md",
+    "research/roblox_trends.md": "roblox-shorts/studio/research/roblox_trends.md",
+    "strategy/style.md": "roblox-shorts/studio/strategy/style.md",
+    "strategy/main_villain.md": "roblox-shorts/studio/strategy/main_villain.md"
   }
 })
 ```
