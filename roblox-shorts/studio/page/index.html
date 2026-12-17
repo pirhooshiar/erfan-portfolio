@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <title>Blokko Studio</title>
-<meta name="claude:search" content="A live view of an AI cartoon studio drawn as a spaceship seen side-on: a bridge with the studio director and seven coloured department modules full of small blocky avatars at their consoles. Each avatar has a name tag, a status light and a speech bubble with its current task; tap one to read its brief. Below the ship sit the episode pipeline, a credits gauge, a views chart and the hiring log. Like an agent-office or ant-farm simulation of a YouTube Shorts studio.">
+<meta name="claude:search" content="A live view of an AI cartoon studio drawn as a spaceship seen side-on: the studio director on the bridge, wired to a manager in each of seven coloured department modules, with leads and agents below. Every blocky avatar has a name tag, a status light and a speech bubble with its current task; tap one to read its brief and who it reports to. The bridge also shows the episode pipeline and the Studio Brain (lessons, open decisions, hit rate); below sit credits, views and the hiring log. Like an agent-office or org-chart simulation of a YouTube Shorts studio.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
@@ -82,6 +82,44 @@ h1{font-size:clamp(34px,6vw,52px);font-weight:700}
 .director .bubble{font-size:14px;-webkit-line-clamp:4}
 .director{width:min(210px,42vw)}
 
+/* studio floor */
+.floorband{padding-bottom:0}
+.floorhead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.floorhead h2,.sect{font-size:clamp(24px,3.5vw,32px)}
+.sect{margin:0 0 12px}
+#alltasks{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--line);background:var(--hull2);font:700 14px/44px Nunito,sans-serif}
+#alltasks[aria-pressed=true]{background:var(--accent);color:#22200a;border-color:var(--accent)}
+#alltasks:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.floorwrap{overflow-x:auto;border:3px solid var(--line);border-radius:16px;background:#0b0f22;box-shadow:0 14px 40px #0008}
+#floor{display:block;image-rendering:pixelated;image-rendering:crisp-edges;cursor:pointer}
+.floornote{color:var(--dim);font-size:14px;margin:10px 0 0;max-width:80ch}
+.lessons{margin:0;padding-left:18px;font-size:14px;display:grid;gap:6px}
+.lessons i{color:var(--dim)}
+/* chain of command */
+.ship>.bridge,.ship>.deck{position:relative;z-index:1}
+.mrow{position:relative;display:flex;justify-content:center;padding:12px 12px 2px;background:color-mix(in srgb,var(--c) 10%,transparent)}
+.mrow::after{content:"";position:absolute;left:50%;bottom:-12px;width:2px;height:14px;margin-left:-1px;background:var(--c);opacity:.7}
+.manager{width:min(210px,70%)}
+.manager .fig{width:92px;height:100px}
+.manager .av{left:20px;width:52px;height:73px;bottom:22px}
+.manager .desk{background:linear-gradient(180deg,#7d7aa8,#53507a)}
+.manager .bubble{font-size:14px}
+.managerc{background:#10142a;color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}
+.wires{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible}
+.wires path{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.wires .under{stroke:#060a19;stroke-width:5}
+.wires .wire{stroke-width:2}
+.wires .flow{stroke:#fff;stroke-width:2.5;stroke-dasharray:1.5 11;opacity:.85}
+.chainnote{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--dim);font-size:13px;margin:6px 0 0}
+.brain{margin-top:12px;background:#0b1230;border:1px solid var(--line);border-left:4px solid #b07cff;border-radius:12px;padding:10px 14px}
+.brain h2{color:#cdb2ff}
+.bstats{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:6px;font-size:13px;color:var(--dim)}
+.bstats b{display:block;font:700 24px/1.1 Fredoka,sans-serif;color:var(--ink)}
+.bstats .hr b{font-size:15px;line-height:1.3;padding-top:4px}
+.brain p{margin:6px 0 0;font-size:14px;line-height:1.4}
+.brain p b{color:#cdb2ff;font-family:Fredoka,sans-serif;font-weight:600}
+.preport{color:var(--dim);font-size:14px;margin:-4px 0 12px}
+.preport b{color:var(--ink)}
 /* motion */
 @media (prefers-reduced-motion:no-preference){
  .working .av{animation:bob 1.8s ease-in-out infinite}
@@ -90,6 +128,8 @@ h1{font-size:clamp(34px,6vw,52px);font-weight:700}
  .working .desk::after{animation:blink 1.2s steps(2) infinite}
  .waiting .av{animation:sway 3s ease-in-out infinite}
 }
+@media (prefers-reduced-motion:no-preference){.wires .flow{animation:flow 1.2s linear infinite}}
+@keyframes flow{to{stroke-dashoffset:12.5}}
 @keyframes bob{50%{transform:translateY(-3px)}}
 @keyframes type{to{transform:rotate(-14deg)}}
 @keyframes blink{50%{opacity:.45}}
@@ -146,7 +186,14 @@ h1{font-size:clamp(34px,6vw,52px);font-weight:700}
  </div>
 </div></header>
 
+<section class="band floorband" aria-label="Studio floor"><div class="wrap">
+ <div class="floorhead"><h2>Studio floor</h2><button id="alltasks" aria-pressed="false">Show every task</button></div>
+ <div class="floorwrap"><canvas id="floor" role="img" aria-label="Pixel map of Blokko Studio: the Studio Director's office in the middle, one office per department around it, and a lounge"></canvas></div>
+ <p class="floornote">Desks, names, status lights and tasks come from the studio's roster (agents.json, refreshed each daily run). The walking over to report up and the Director's feedback rounds are animated from that roster: the real agents run once a day. Tap anyone for their brief and what their department has learned.</p>
+</div></section>
+
 <main class="band" style="padding-top:8px"><div class="wrap">
+ <h2 class="sect">Chain of command</h2>
  <div class="ship" id="ship"></div>
 </div></main>
 
@@ -173,36 +220,49 @@ const HIRES=[
  ["Dec 17","Release Scheduler","Posting time was guessed; Realtime showed a 9 AM–3 PM window"],
  ["Dec 17","Trend Scout, Hook Scout","Type C needs a steady supply of proven hooks"],
  ["Dec 17","Pipeline Mechanic","The hook-card bug shipped once; someone must own tool bugs"],
- ["Dec 17","Packaging Lead","Titles and thumbnails had no owner; “In This World” wins"]
+ ["Dec 17","Packaging Lead","Titles and thumbnails had no owner; “In This World” wins"],
+ ["Dec 17","Animation Manager","Every department gets a full manager; owns “every paid clip plays in the cut”"],
+ ["Dec 17","Sound & Edit Manager","Owns hook card, captions and checks"],
+ ["Dec 17","Packaging Manager","Owns title, thumbnail and caption"],
+ ["Dec 17","Operations Manager (was Producer)","Does the pre-check; the Director now approves"],
+ ["Dec 17","Ops Lead","Runs Budget Keeper, Pipeline Mechanic and Archivist day to day"],
+ ["Dec 17","Renames","Writers’ Room, Art and Growth Managers; Art Lead; Community Lead"],
+ ["Dec 17","Studio Brain","Lessons, scored decisions and Director feedback in studio/brain/"]
 ];
 const BRIEF={
- "Studio Director":"Runs the studio. Opens each day by setting one goal per department and the ONE change from the Data report, unblocks leads during the run, and closes by updating every agent’s status, writing DAILY.md and republishing this page. Hires when a problem repeats twice or a task has no owner; retires agents that add nothing for a week. Brief: <code>managers/studio_director.md</code>.",
- "Head Writer":"Reviews one script before any credits are spent: new premise and twist versus every past story, a world rule strange enough to make people curious, kid-safe. Outputs <code>script.txt</code>, HOOKS.md, BLOKKO_SERIES.md. Brief: <code>managers/story_manager.md</code>.",
+ "Studio Director":"Runs the studio. Opens each day by reading the Studio Brain and setting each Manager’s goal, does the final review of every episode (APPROVE or SEND BACK, one round), routes every note to ONE Manager in <code>brain/FEEDBACK.md</code>, logs scored predictions in <code>brain/DECISIONS.md</code>, and closes by updating agents.json, DAILY.md and this page. Hires and retires. Brief: <code>managers/studio_director.md</code>.",
+ "Writers' Room Manager":"Owns script quality and reports to the Director. Reviews every script before credits are spent: new premise and twist, a world rule that makes people curious, kid-safe. Turns each Director note into a rule in LESSONS.md the same run. Brief: <code>managers/story_manager.md</code>.",
+ "Head Writer":"Leads the Writers’ Room day to day: runs the Hook Scout, Script Writer and Series Keeper and reports to the Writers’ Room Manager. Outputs <code>script.txt</code>, HOOKS.md, BLOKKO_SERIES.md.",
  "Hook Scout":"Each Sunday runs /yt-viral on 5–10 rival “In this world” / Roblox story channels (public data via Apify) and adds the top 3 outlier hooks to HOOKS.md with views and multiple.",
  "Script Writer":"Writes the script per PRODUCTION.md and voice.md: 205–240 words (60–70 s), hero acts at least every 5 s.",
  "Series Keeper":"Keeps BLOKKO_SERIES.md true: characters, looks, open threads, and what Part 2 must pay off.",
- "Art Director":"Reviews visuals twice: the plan before credits are spent (Gate A: budget, pacing) and the render before delivery (Gate B). Brief: <code>managers/visual_manager.md</code>.",
+ "Art Manager":"Owns the look and reports to the Director. Runs Gate A on the plan before credits (budget, pacing) and Gate B on the render before delivery. Brief: <code>managers/visual_manager.md</code>.",
+ "Art Lead":"Runs the Character Keeper, Scene Painter and Face Artist day to day; reports to the Art Manager.",
  "Character Keeper":"Owns <code>assets/characters/*</code> and the character table; rejects any off-model, yellow-skin or LEGO image.",
  "Scene Painter":"Makes the base scene images (PRODUCTION.md 4c).",
  "Face Artist":"Makes the face-swap variants (PRODUCTION.md 4c).",
- "Animation Lead":"Runs the 3-clip Grok Video Lite pilot, then the batch (PRODUCTION.md 4c). Owns the motion score check (every clip ≥ 20) and the still fallback. Never auto-retries.",
+ "Animation Manager":"Owns the motion of every episode and reports to the Director. Approves the clip plan before credits (about 22 Grok Video Lite clips, hero action every 5 s), runs the 3-clip pilot rule and owns “every paid clip plays in the cut”. Brief: <code>managers/animation_manager.md</code>.",
+ "Animation Lead":"Runs the 3-clip Grok Video Lite pilot, then the batch (PRODUCTION.md 4c). Owns the motion score check (every clip ≥ 20) and the still fallback. Never auto-retries. Reports to the Animation Manager.",
  "Clip Animator":"Writes full-body action prompts with camera moves for every clip.",
  "Motion QA":"Scores and frame-checks every clip: hands, faces, on-model. 20+ to pass.",
- "Post Lead":"Runs <code>pipeline/audio.sh</code>, <code>pipeline/mix.sh</code> and <code>pipeline/render.py</code>; checks pacing, that the hook card shows in full and captions are spelled right. Output: <code>audio_mix.mp3</code>, <code>final.mp4</code>.",
+ "Sound & Edit Manager":"Owns how the episode sounds and cuts together; reports to the Director. Before SHIP: Liam narration, “Numbers” the whole video, the hook card shows the whole line, captions spelled right. Brief: <code>managers/post_manager.md</code>.",
+ "Post Lead":"Runs Voice, Music Mixer and Editor: <code>pipeline/audio.sh</code>, <code>pipeline/mix.sh</code>, <code>pipeline/render.py</code>. Reports to the Sound & Edit Manager. Output: <code>audio_mix.mp3</code>, <code>final.mp4</code>.",
  "Voice":"Records the narration with <code>pipeline/audio.sh</code>.",
  "Music Mixer":"Mixes with <code>pipeline/mix.sh</code>: “Numbers” the whole way.",
  "Editor":"Renders with <code>pipeline/render.py</code>; pacing check, hook card fully shown, captions spelled right.",
- "Packaging Lead":"Owns title and thumbnail. Output: <code>metadata.md</code>, <code>thumbnail.jpg</code>.",
+ "Packaging Manager":"Owns what people see before they tap: title, thumbnail, caption. Title starts “In This World, …”, under 50 characters; 2–3 options linted with /yt-package. Reports to the Director. Brief: <code>managers/packaging_manager.md</code>.",
+ "Packaging Lead":"Runs the Title Writer and Thumbnail Designer day to day; reports to the Packaging Manager. Output: <code>metadata.md</code>, <code>thumbnail.jpg</code>.",
  "Title Writer":"Title starts “In This World, …” (the data says it wins), under 50 characters, emojis; linted with /yt-package title.py.",
  "Thumbnail Designer":"Thumbnail with 2–4 words plus a sticker and a new colour scheme each time; linted with /yt-package.",
- "Data Manager":"Reads the numbers and tells the Producer what to change. Never generates, uploads or comments publicly; costs no credits. Brief: <code>managers/data_manager.md</code>.",
- "Analyst":"The Data Manager’s morning pull and report.",
- "Comment Manager":"Writes comments and replies for every Short in the channel’s voice; the owner posts them (Claude never posts publicly). Kid-safe, no fake accounts. Output: <code>comments.md</code>. Brief: <code>managers/comment_manager.md</code>.",
+ "Growth Manager":"Owns the numbers and reports to the Director. Reads the data, gives the Director what is needed to score past calls in DECISIONS.md, never generates, uploads or comments publicly. Brief: <code>managers/data_manager.md</code>.",
+ "Community Lead":"Runs the comment section of every Short: writes comments and replies in the channel’s voice, the owner posts them. Kid-safe, no fake accounts. Reports to the Growth Manager. Output: <code>comments.md</code>. Brief: <code>managers/comment_manager.md</code>.",
+ "Analyst":"The Growth Manager’s morning pull and report.",
  "Trend Scout":"Weekly scan for outlier videos in the niche, on Sundays.",
- "Release Scheduler":"Recommends the post time from the Studio Realtime data (current window 8:30 AM–12:30 PM ET), logs actual post times in LOG.md, varies them on purpose to learn.",
- "Producer":"Oversees the day: applies the Data report’s one change, checks the calendar and the Higgsfield balance, picks the budget mode, and calls SHIP or HOLD. Brief: <code>managers/main_manager.md</code>.",
+ "Release Scheduler":"Gives ONE post time per episode and sticks to it, changing it only when new data arrives (and saying why). Uses the Studio Realtime data (window 8:30 AM–12:30 PM ET) and logs actual post times in LOG.md.",
+ "Operations Manager":"Runs Operations and the rules pre-check before the Director’s final review: every check must pass, including <code>check_assets.py</code> and <code>check_pacing.py</code>. Its SHIP/HOLD is a recommendation; the Director approves. Brief: <code>managers/main_manager.md</code>.",
+ "Ops Lead":"Runs the Budget Keeper, Pipeline Mechanic and Archivist day to day; reports to the Operations Manager.",
  "Budget Keeper":"Higgsfield balance before and after, <code>ledger.csv</code>, days of credits left.",
- "Pipeline Mechanic":"Fixes broken tools (example: the hook card that dropped “POWER.”) and adds a check so it can’t happen again.",
+ "Pipeline Mechanic":"Fixes broken tools (example: the hook card that dropped “POWER.”) and writes the check that enforces each lesson (example: <code>check_assets.py</code>).",
  "Archivist":"Commits text files and thumbnails only, never videos or the Numbers track; pushes."
 };
 const SKIN=["#f3cfb3","#e8b48f","#d19a6e","#b07a52","#8d5a3b","#6b4129","#f0c3a0","#c58c63"];
@@ -215,7 +275,7 @@ const stat=s=>ST.includes(s)?s:"idle";
 const LABEL={working:"Working",done:"Done",waiting:"Waiting",idle:"Idle",blocked:"Blocked"};
 
 function avatar(name,shirt,cap){
- const h=hash(name),sk=SKIN[h%SKIN.length],hr=HAIR[(h>>3)%HAIR.length],pa=PANTS[(h>>6)%PANTS.length],long=(h>>9)%3===0;
+ const h=hash(name),sk=SKIN[h%SKIN.length],hr=HAIR[(h>>>3)%HAIR.length],pa=PANTS[(h>>>6)%PANTS.length],long=(h>>>9)%3===0;
  return `<svg class="av" viewBox="0 0 40 56" aria-hidden="true">
  <ellipse cx="20" cy="55" rx="13" ry="2" fill="#0006"/>
  <rect x="12" y="38" width="7.5" height="16" fill="${pa}"/><rect x="20.5" y="38" width="7.5" height="16" fill="${pa}"/>
@@ -232,12 +292,13 @@ function avatar(name,shirt,cap){
 </svg>`}
 
 let AG=[];
-function station(a,dept,color,isLead,extra=""){
- const i=AG.push({a,dept,color,isLead})-1,s=stat(a.status);
- return `<button class="st ${s}${isLead?" lead":""}${extra}" style="--c:${esc(color)}" data-i="${i}" aria-haspopup="dialog">
+const ROLE={manager:"Manager",lead:"Lead"};
+function station(a,dept,color,role,up){
+ const i=AG.push({a,dept,color,role,up})-1,s=stat(a.status);
+ return `<button class="st ${s} ${role}" style="--c:${esc(color)}" data-i="${i}" aria-haspopup="dialog">
  <span class="bwrap"><span class="bubble">${esc(a.task)}</span></span>
- <span class="fig">${avatar(a.name,color,extra?"#ffd23f":"")}<span class="desk"></span></span>
- <span class="tag"><i class="dot"></i><span>${esc(a.name)}</span>${isLead?`<span class="chip leadc">Lead</span>`:""}${a.new?`<span class="chip newh">New hire</span>`:""}</span>
+ <span class="fig">${avatar(a.name,color,role==="director"?"#ffd23f":role==="manager"?"#10142a":"")}<span class="desk"></span></span>
+ <span class="tag"><i class="dot"></i><span>${esc(a.name)}</span>${ROLE[role]?`<span class="chip ${role}c">${ROLE[role]}</span>`:""}${a.new?`<span class="chip newh">New hire</span>`:""}</span>
  <span class="sr">${LABEL[s]}. Open brief.</span>
 </button>`}
 
@@ -246,19 +307,28 @@ function render(d){
  document.getElementById("today").textContent=d.today||"";
  document.getElementById("upd").textContent=d.updated?"Updated "+d.updated:"";
  const deps=d.departments||[];
- const all=deps.flatMap(x=>[x.lead,...(x.agents||[])]).filter(Boolean);
+ const all=deps.flatMap(x=>[x.manager,x.lead,...(x.agents||[])]).filter(Boolean);
  const n=k=>all.filter(a=>stat(a.status)===k).length;
- document.getElementById("count").textContent=`${all.length+1} on board · ${n("working")+(stat(d.director?.status)==="working"?1:0)} working · ${n("waiting")} waiting · ${all.filter(a=>a.new).length} new today`;
+ document.getElementById("count").textContent=`${all.length+1} on board · ${deps.filter(x=>x.manager).length} managers · ${n("working")+(stat(d.director?.status)==="working"?1:0)} working · ${n("waiting")} waiting · ${all.filter(a=>a.new).length} new today`;
  const dir=d.director||{name:"Studio Director",status:"idle",task:""};
  const pipe=(d.pipeline||[]).map((p,k)=>`<li class="${esc(p.state)}"><b>${k+1}. ${esc(p.step)}</b><i>${esc(p.state)}</i></li>`).join("");
+ const br=d.brain;
+ const brain=br?`<div class="brain" aria-label="Studio Brain"><h2>Studio Brain</h2>
+  <div class="bstats"><span><b>${esc(br.lessons??"–")}</b>lessons</span><span><b>${esc(br.decisions_open??"–")}</b>open decisions</span><span class="hr"><b>${esc(br.hit_rate??"–")}</b>hit rate</span></div>
+  ${br.latest_lesson?`<p><b>Latest lesson:</b> ${esc(br.latest_lesson)}</p>`:""}${br.latest_feedback?`<p><b>Latest feedback:</b> ${esc(br.latest_feedback)}</p>`:""}</div>`:"";
  const bridge=`<section class="bridge" aria-label="Bridge"><div class="bridge-in">
-  ${station(dir,"Bridge","#ffd23f",false," director")}
+  ${station(dir,"Bridge","#ffd23f","director","Owner")}
   <div><h2>Bridge</h2>${dir.note?`<p class="change"><b>Director’s note:</b> ${esc(dir.note)}</p>`:""}
-  <ol class="pipe" aria-label="Episode pipeline">${pipe}</ol></div></div></section><div class="spine"></div>`;
- const mods=deps.map(x=>`<section class="mod" style="--c:${esc(x.color)}" aria-label="${esc(x.name)}">
-  <header><h3>${esc(x.name)}</h3><small>${1+(x.agents||[]).length} crew</small></header>
-  <div class="floor">${x.lead?station(x.lead,x.name,x.color,true):""}${(x.agents||[]).map(a=>station(a,x.name,x.color,false)).join("")}</div></section>`).join("");
- document.getElementById("ship").innerHTML=bridge+`<div class="deck">${mods}</div>`;
+  <ol class="pipe" aria-label="Episode pipeline">${pipe}</ol>${brain}
+  <p class="chainnote"><span>Director → Manager → Lead → agents</span><span>Wires: reports go up, feedback comes down</span></p></div></div></section><div class="spine"></div>`;
+ const mods=deps.map(x=>{const m=x.manager,l=x.lead;
+  return `<section class="mod" style="--c:${esc(x.color)}" aria-label="${esc(x.name)}">
+  <header><h3>${esc(x.name)}</h3><small>${[m,l,...(x.agents||[])].filter(Boolean).length} crew</small></header>
+  ${m?`<div class="mrow">${station(m,x.name,x.color,"manager",dir.name)}</div>`:""}
+  <div class="floor">${l?station(l,x.name,x.color,"lead",m?m.name:dir.name):""}${(x.agents||[]).map(a=>station(a,x.name,x.color,"agent",(l||m||dir).name)).join("")}</div></section>`}).join("");
+ document.getElementById("ship").innerHTML=bridge+`<div class="deck">${mods}</div><svg class="wires" id="wires" aria-hidden="true"></svg>`;
+ requestAnimationFrame(wires);
+ window.studioFloor?.set(d,AG);
 
  const c=d.credits||{},left=+c.left||0,mo=+c.month||1,per=+c.per_episode||0;
  document.getElementById("credits").innerHTML=`<div class="big">${left.toLocaleString("en-US")}</div>
@@ -274,18 +344,46 @@ document.getElementById("hire").innerHTML=HIRES.slice().reverse().map(h=>`<li><t
 
 const panel=document.getElementById("panel"),scrim=document.getElementById("scrim");
 let last=null;
+let LESSONS={};
+fetch("lessons.md",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{let cur=null;
+ for(const line of t.split("\n")){const h=line.match(/^##\s+(.+)/);if(h){cur=h[1].trim();LESSONS[cur]=[];continue}
+  if(!cur)continue;if(/^- /.test(line))LESSONS[cur].push(line.slice(2));else if(/^\s+\S/.test(line)&&LESSONS[cur].length)LESSONS[cur][LESSONS[cur].length-1]+=" "+line.trim()}}).catch(()=>{});
+const md=x=>esc(x).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>").replace(/`(.+?)`/g,"<code>$1</code>");
+function lessonsFor(dept){const L=LESSONS[dept==="Bridge"?"Whole studio":dept];if(!L||!L.length)return "";
+ return `<h3 style="margin-top:16px">What ${dept==="Bridge"?"the whole studio":"this department"} has learned</h3><ul class="lessons">${L.slice(0,6).map(x=>`<li>${md(x)}</li>`).join("")}</ul>`}
 function open(i){
- const {a,dept,color,isLead}=AG[i],s=stat(a.status);
- document.getElementById("pbody").innerHTML=`<div class="ph">${avatar(a.name,color,dept==="Bridge"?"#ffd23f":"").replace('class="av"','')}<div><h2 id="pname">${esc(a.name)}</h2><p>${esc(dept)}${isLead?" · Lead":""}</p></div></div>
+ const {a,dept,color,role,up}=AG[i],s=stat(a.status);
+ document.getElementById("pbody").innerHTML=`<div class="ph">${avatar(a.name,color,role==="director"?"#ffd23f":role==="manager"?"#10142a":"").replace('class="av"','')}<div><h2 id="pname">${esc(a.name)}</h2><p>${esc(dept)}${ROLE[role]?" · "+ROLE[role]:""}</p></div></div>
+ <p class="preport">Reports to <b>${esc(up||"")}</b></p>
  <div class="pstat ${s}"><i class="dot"></i>${LABEL[s]}${a.new?` <span class="chip newh">New hire</span>`:""}</div>
  <p class="ptask">${esc(a.task)}</p>
- <h3>Brief</h3><p class="brief">${BRIEF[a.name]||"No brief yet in ORG.md."}</p>`;
+ <h3>Brief</h3><p class="brief">${BRIEF[a.name]||"No brief yet in ORG.md."}</p>${lessonsFor(dept)}`;
  panel.hidden=scrim.hidden=false;document.getElementById("px").focus();
 }
+window.studioOpen=i=>{last=document.activeElement;open(i)};
 function close(){panel.hidden=scrim.hidden=true;last?.focus()}
 document.getElementById("ship").addEventListener("click",e=>{const b=e.target.closest(".st");if(b){last=b;open(+b.dataset.i)}});
 document.getElementById("px").onclick=close;scrim.onclick=close;
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden)close()});
+
+function wires(){
+ const ship=document.getElementById("ship"),svg=document.getElementById("wires"),bridge=ship.querySelector(".bridge"),dirEl=ship.querySelector(".st.director"),deckEl=ship.querySelector(".deck");
+ if(!svg||!bridge||!dirEl||!deckEl)return;
+ const R=ship.getBoundingClientRect(),rel=r=>({l:r.left-R.left,t:r.top-R.top,r:r.right-R.left,b:r.bottom-R.top});
+ const B=rel(bridge.getBoundingClientRect()),F=rel(dirEl.querySelector(".fig").getBoundingClientRect()),K=rel(deckEl.getBoundingClientRect());
+ const px=Math.round((F.l+F.r)/2),py=Math.round(B.b);
+ let paths="",k=0;
+ for(const m of ship.querySelectorAll(".mod")){
+  const st=m.querySelector(".st.manager")||m.querySelector(".st.lead");if(!st)continue;
+  const M=rel(m.getBoundingClientRect()),G=rel(st.getBoundingClientRect()),c=m.style.getPropertyValue("--c")||"#fff";
+  const yh=py+7+k*1.8,tx=Math.round(K.l-4-k*1.6),gy=Math.round(M.t-5-(k%3)*3),gx=Math.round((G.l+G.r)/2);
+  const d=`M${px} ${py} V${yh} H${tx} V${gy} H${gx} V${Math.round(G.t)+2}`;
+  paths+=`<path class="under" d="${d}"/><path class="wire" stroke="${esc(c)}" d="${d}"/><path class="flow" d="${d}"/>`;k++;
+ }
+ svg.innerHTML=paths+`<circle cx="${px}" cy="${py}" r="5" fill="#ffd23f" stroke="#060a19" stroke-width="2"/>`;
+}
+const wireObs=new ResizeObserver(()=>wires());wireObs.observe(document.getElementById("ship"));
+document.fonts?.ready.then(wires);
 
 fetch("agents.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(render).catch(err=>{
  document.getElementById("today").textContent="";
@@ -293,3 +391,311 @@ fetch("agents.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.stat
 });
 }
 </script>
+<script>
+{
+// ===== Blokko Studio floor: pixel offices driven by agents.json =====
+const W=480,H=310,T=10,COLS=48,ROWS=31,FW=16,FH=24,FRAME_MS=150,SPEED=32,INK="#1d1b2a";
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const SLOTS={TL:[0,0,15,9],TC:[17,0,14,9],TR:[33,0,15,9],ML:[0,11,15,9],MR:[33,11,15,9],BL:[0,22,15,9],BR:[33,22,15,9]};
+const ORDER=["ML","TL","TC","TR","MR","BR","BL"]; // clockwise around the Director = pipeline order
+const PLACE={"Audience & Growth":"ML","Writers' Room":"TL","Art":"TC","Animation":"TR","Sound & Edit":"MR","Packaging":"BR","Operations":"BL"};
+const DOOR={TL:"b",TC:"b",TR:"b",ML:"r",MR:"l",BL:"t",BR:"t"};
+const DIR_R=[17,11,14,9],LOUNGE_R=[17,22,14,9];
+const DESK_SLOTS=[[9,1],[5,1],[1,4],[5,4],[9,4],[1,1]]; // manager, lead, agents…
+const SKIN=["#f3cfb3","#e8b48f","#d19a6e","#b07a52","#8d5a3b","#6b4129","#f0c3a0","#c58c63"];
+const HAIR=["#2b1d14","#4a2e1b","#6b4423","#1a1a1a","#a0522d","#d8b06a","#3b2a20","#7a3b1e"];
+const SC={working:"#4be08a",done:"#3ec7ff",waiting:"#ffb020",idle:"#9aa0b5",blocked:"#ff5470"};
+const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
+const hash=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h};
+const stat=s=>SC[s]?s:"idle";
+function shade(hex,f){const n=parseInt(hex.slice(1),16),m=v=>Math.max(0,Math.min(255,Math.round(f<1?v*f:v+(255-v)*(f-1))));return `rgb(${m(n>>16)},${m(n>>8&255)},${m(n&255)})`}
+function mix(a,b,t){const A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16),m=s=>Math.round(((A>>s)&255)*(1-t)+((B>>s)&255)*t);return `rgb(${m(16)},${m(8)},${m(0)})`}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+// ---------- sprites (same 64x192 sheet format as the agent office) ----------
+function drawChar(c,ox,oy,a,row,f){
+ const P=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(ox+x,oy+y,w,h)};
+ const sk=a.skin,sk2=shade(sk,.82),sh=a.shirt,sh2=shade(sh,.72),hr=a.hair,hr2=shade(hr,1.3),pa=a.pants||"#2f3552",pa2=shade(pa,.7);
+ let dir="down",leg=0,bob=0,arms="side",face="calm",jy=0,jx=0;
+ if(row===0)bob=f>=2?1:0;
+ else if(row<=4){dir=["","down","up","left","right"][row];leg=[0,1,0,-1][f]}
+ else if(row===5){dir="up";arms="type"}
+ else if(row===6){arms="up";face="happy";jy=[0,-2,-3,-1][f]}
+ else{arms="head";face="mad";jx=[0,1,0,-1][f]}
+ ox+=jx;oy+=jy;const Y=4,side=dir==="left"||dir==="right",b=bob;
+ if(!side){const lh=leg===1?3:4,rh=leg===-1?3:4;P(5,Y+15,2,lh,pa);P(9,Y+15,2,rh,pa);P(10,Y+15,1,rh,pa2);P(5,Y+14+lh,2,1,INK);P(9,Y+14+rh,2,1,INK)}
+ else{const L=leg===0?[6,8]:leg===1?[5,9]:[9,5];P(L[0],Y+15,2,4,pa2);P(L[1],Y+15,2,4,pa);P(L[0],Y+18,2,1,INK);P(L[1],Y+18,2,1,INK)}
+ if(!side){P(4,Y+9+b,8,6,sh);P(10,Y+9+b,2,6,sh2);P(4,Y+9+b,8,1,shade(sh,1.25));P(4,Y+14+b,8,1,pa2);if(a.badge&&dir==="down")P(5,Y+10+b,2,2,a.badge)}
+ else{P(5,Y+9+b,6,6,sh);P(dir==="left"?9:5,Y+9+b,2,6,sh2);P(5,Y+14+b,6,1,pa2)}
+ if(arms==="side"){if(!side){P(2,Y+9+b,2,2,sh);P(2,Y+11+b,2,3,sk);P(12,Y+9+b,2,2,sh2);P(12,Y+11+b,2,3,sk2)}else{const s=leg?-1:0;P(7,Y+10+b+s,2,2,sh2);P(7,Y+12+b+s,2,2,sk)}}
+ else if(arms==="type"){const l=f%2;P(2,Y+9,2,3,sh);P(12,Y+9,2,3,sh2);P(3,Y+7+l,2,2,sk);P(11,Y+8-l,2,2,sk2)}
+ else if(arms==="up"){const w=f%2;P(2,Y+3+w,2,6,sk);P(2,Y+9,2,2,sh);P(12,Y+4-w,2,6,sk2);P(12,Y+9,2,2,sh2)}
+ else{P(2,Y+9,2,2,sh);P(12,Y+9,2,2,sh2);P(2,Y+4,2,5,sk);P(12,Y+4,2,5,sk2)}
+ const hy=Y+2+b;P(4,hy,8,7,sk);P(10,hy,2,7,sk2);
+ if(dir==="up"){P(4,hy-1,8,8,hr);P(4,hy-1,8,1,hr2);if(a.long)P(4,hy+7,8,2,hr)}
+ else if(side){const L=dir==="left";P(4,hy-1,8,3,hr);P(4,hy-1,8,1,hr2);P(L?8:4,hy+2,4,4,hr);if(a.long)P(L?8:4,hy+6,4,3,hr);P(L?5:10,hy+3,1,2,INK);P(L?3:12,hy+4,1,1,sk)}
+ else{P(4,hy-1,8,3,hr);P(4,hy-1,8,1,hr2);P(4,hy+2,1,a.long?6:3,hr);P(11,hy+2,1,a.long?6:3,hr);
+  if(face==="mad"){P(5,hy+2,2,1,INK);P(9,hy+2,2,1,INK)}
+  P(6,hy+3,1,2,INK);P(9,hy+3,1,2,INK);
+  if(face==="happy"){P(6,hy+5,4,1,INK);P(7,hy+6,2,1,"#c0566b")}else if(face==="mad"){P(7,hy+5,2,1,INK);P(6,hy+6,1,1,INK);P(9,hy+6,1,1,INK)}else P(7,hy+5,2,1,shade(sk,.62))}
+ if(a.cap){P(3,hy-2,10,2,a.cap);P(4,hy-3,8,1,a.cap);if(dir==="down")P(4,hy,8,1,shade(a.cap,.75))}
+ if(arms==="head"){P(3,hy,2,2,sk);P(11,hy,2,2,sk2);P(f%2?1:13,Y-2-(f>>1),2,2,"#d8dbe8")}
+ if(row===6&&f%2){P(1,Y-2,1,1,"#ffd23f");P(14,Y,1,1,"#ffd23f")}
+}
+function sheetFor(p){const s=document.createElement("canvas");s.width=FW*4;s.height=FH*8;const c=s.getContext("2d");for(let r=0;r<8;r++)for(let f=0;f<4;f++)drawChar(c,f*FW,r*FH,p,r,f);return s}
+
+// ---------- grid ----------
+let grid=new Uint8Array(COLS*ROWS);
+const free=(c,r)=>c>=0&&r>=0&&c<COLS&&r<ROWS&&!grid[r*COLS+c];
+const block=(c0,r0,c1,r1,v=1)=>{for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++)if(c>=0&&r>=0&&c<COLS&&r<ROWS)grid[r*COLS+c]=v};
+function walls([x,y,w,h],doors){block(x,y,x+w-1,y);block(x,y+h-1,x+w-1,y+h-1);block(x,y,x,y+h-1);block(x+w-1,y,x+w-1,y+h-1);
+ const D=[];for(const d of doors){if(d==="b")D.push([x+6,y+h-1],[x+7,y+h-1]);if(d==="t")D.push([x+6,y],[x+7,y]);if(d==="r")D.push([x+w-1,y+3],[x+w-1,y+4]);if(d==="l")D.push([x,y+3],[x,y+4])}
+ D.forEach(([c,r])=>block(c,r,c,r,0));return D}
+function bfs(sc,sr,tc,tr){if(!free(tc,tr))return null;const prev=new Int16Array(COLS*ROWS).fill(-1),s=sr*COLS+sc,e=tr*COLS+tc,q=[s];prev[s]=s;
+ for(let i=0;i<q.length&&prev[e]<0;i++){const k=q[i],c=k%COLS,r=(k/COLS)|0;for(const [dc,dr] of [[1,0],[-1,0],[0,1],[0,-1]]){const nc=c+dc,nr=r+dr,nk=nr*COLS+nc;if(free(nc,nr)&&prev[nk]<0){prev[nk]=k;q.push(nk)}}}
+ if(prev[e]<0)return null;const out=[];for(let k=e;k!==s;k=prev[k])out.push([k%COLS,(k/COLS)|0]);return out.reverse()}
+
+// ---------- state ----------
+let people=[],furniture=[],rooms=[],doorsAll=[],packets=[],loungeSpots=[],dirRoom=null,director=null,brain=null,bg=null,ready=false,allTasks=false,scripts=0;
+const tileOf=p=>{let c=Math.floor(p.x/T),r=Math.floor((p.y-1)/T);if(free(c,r))return [c,r];
+ for(let d=1;d<6;d++)for(let dr=-d;dr<=d;dr++)for(let dc=-d;dc<=d;dc++)if(free(c+dc,r+dr))return [c+dc,r+dr];return null};
+function goPx(p,x,y){const s=tileOf(p);if(!s)return false;const tc=Math.floor(x/T),tr=Math.floor((y-1)/T),path=bfs(s[0],s[1],tc,tr);if(!path)return false;
+ p.path=path.map(([c,r])=>[c*T+5,r*T+8]);p.path.push([x,y]);p.pose="walk";return true}
+const walkTo=(p,pt,face)=>new Promise(res=>{if(!goPx(p,pt[0],pt[1])){res(false);return}p.onArrive=()=>{if(face)p.dir=face;res(true)}});
+const atHome=p=>Math.abs(p.x-p.home[0])<1&&Math.abs(p.y-p.home[1])<1;
+function goHome(p){if(atHome(p)){p.path=[];settle(p);return}p.onArrive=()=>settle(p);goPx(p,p.home[0],p.home[1])}
+function settle(p){
+ const s=p.status;p.dir="up";
+ if(!atHome(p)){p.pose="idle";p.dir="down";p.wait=performance.now()+rnd(3000,8000);return}
+ p.pose=s==="working"?"type":s==="blocked"?"error":s==="waiting"?"idle":"sit";
+ if(s==="waiting"||s==="blocked")p.dir="down";
+ p.wait=performance.now()+rnd(4000,12000);
+}
+const say=(p,text,ms)=>{if(text)p.bubble={text:String(text),until:performance.now()+ms}};
+function visitSpot(q){const [c,r]=[Math.floor(q.home[0]/T),Math.floor((q.home[1]-1)/T)];
+ for(const [dc,face] of [[1,"left"],[-1,"right"]])if(free(c+dc,r))return {pt:[(c+dc)*T+5,r*T+8],face};
+ if(free(c,r+1))return {pt:[c*T+5,(r+1)*T+8],face:"up"};return null}
+
+// ---------- build from agents.json ----------
+function set(d,AG){
+ const idx=new Map(AG.map((g,i)=>[g.a.name,i]));
+ grid=new Uint8Array(COLS*ROWS);people=[];furniture=[];rooms=[];packets=[];brain=d.brain||null;
+ const deps=(d.departments||[]).slice(0,7),used=new Set(),slotOf=new Map();
+ deps.forEach(dep=>{const s=PLACE[dep.name];if(s&&!used.has(s)){used.add(s);slotOf.set(dep,s)}});
+ deps.forEach(dep=>{if(!slotOf.has(dep)){const s=ORDER.find(o=>!used.has(o));used.add(s);slotOf.set(dep,s)}});
+ doorsAll=[];
+ doorsAll.push(...walls(DIR_R,["t","b","l","r"]),...walls(LOUNGE_R,["t","l","r"]));
+ // department rooms in pipeline order
+ const ordered=ORDER.map(s=>deps.find(dep=>slotOf.get(dep)===s)).filter(Boolean);
+ ORDER.forEach(s=>{const dep=deps.find(x=>slotOf.get(x)===s);const R=SLOTS[s];doorsAll.push(...walls(R,[DOOR[s]]));
+  const room={slot:s,R,dep,color:dep?dep.color||"#9aa0b5":null,name:dep?dep.name:"Spare office",people:[]};rooms.push(room);
+  DESK_SLOTS.forEach(([dx,dy],k)=>{const c=R[0]+dx,r=R[1]+dy;block(c,r,c+2,r+1);
+   const crew=dep?[dep.manager,dep.lead,...(dep.agents||[])]:[],m=dep&&dep.manager?0:-1;
+   // without a manager, the lead takes slot 0
+   const list=dep?(dep.manager?crew:[null,...crew]).filter((x,i)=>i===0||x):[];
+   const who=list[k]||null,role=!who?null:(dep.manager&&k===0)?"manager":who===dep.lead?"lead":"agent";
+   furniture.push(deskItem(c,r,room,k===0,()=>who?people.find(p=>p.src===who):null));
+   if(who){const h=hash(who.name),p={src:who,name:who.name,role,room,dept:dep.name,status:stat(who.status),task:who.task||"",ag:idx.get(who.name),
+     skin:SKIN[h%SKIN.length],hair:HAIR[(h>>>3)%HAIR.length],long:(h>>>9)%3===0,shirt:room.color,badge:role==="manager"?"#ffd23f":role==="lead"?"#ffffff":null,
+     home:[(c+1)*T+5,(r+2)*T+8],path:[],dir:"up",pose:"sit",bubble:null,busy:false,wait:0};
+    p.sheet=sheetFor(p);people.push(p);room.people.push(p)}
+   furniture.push(chairItem((c+1)*T+5,(r+2)*T+8));
+  });
+  room.spots=[];for(let r=R[1]+1;r<R[1]+R[3]-1;r++)for(let c=R[0]+1;c<R[0]+R[2]-1;c++)if(free(c,r))room.spots.push([c*T+5,r*T+8]);
+ });
+ rooms.ordered=ordered.map(dep=>rooms.find(r=>r.dep===dep));
+ // director office
+ const [dx,dy]=DIR_R;block(dx+5,dy+3,dx+8,dy+4);
+ dirRoom={R:DIR_R};
+ const dd=d.director||{name:"Studio Director",status:"idle",task:""};
+ director={src:dd,name:dd.name||"Studio Director",role:"director",room:dirRoom,dept:"Bridge",status:stat(dd.status),task:dd.task||"",ag:idx.get(dd.name),
+  skin:"#d19a6e",hair:"#2b1d14",shirt:"#2b2f55",cap:"#ffd23f",badge:"#ffd23f",pants:"#1f2238",home:[(dx+7)*T,(dy+5)*T+8],path:[],dir:"up",pose:"sit",bubble:null,busy:false,wait:0};
+ director.sheet=sheetFor(director);people.push(director);
+ furniture.push(bigDeskItem(dx+5,dy+3),chairItem((dx+7)*T,(dy+5)*T+8,true));
+ dirRoom.visit=[{pt:[(dx+6)*T+5,(dy+2)*T+8],face:"down"},{pt:[(dx+7)*T+5,(dy+2)*T+8],face:"down"}];
+ for(const [c,r] of [[dx+1,dy+1],[dx+12,dy+1],[dx+1,dy+7],[dx+12,dy+7]]){block(c,r,c,r);furniture.push(plantItem(c,r))}
+ // lounge
+ const [lx,ly]=LOUNGE_R;block(lx+2,ly+1,lx+7,ly+2);block(lx+9,ly+1,lx+12,ly+1);block(lx+4,ly+4,lx+6,ly+5);block(lx+1,ly+7,lx+1,ly+7);block(lx+12,ly+7,lx+12,ly+7);
+ furniture.push(sofaItem(lx+2,ly+1),counterItem(lx+9,ly+1),tableItem(lx+4,ly+4),plantItem(lx+1,ly+7),plantItem(lx+12,ly+7));
+ loungeSpots=[];for(let r=ly+2;r<ly+8;r++)for(let c=lx+1;c<lx+13;c++)if(free(c,r))loungeSpots.push([c*T+5,r*T+8]);
+ // place everyone: idle people start in the lounge, everyone else at their desk
+ for(const p of people){if(p.status==="idle"&&p!==director&&loungeSpots.length){[p.x,p.y]=pick(loungeSpots);p.pose="idle";p.dir="down";p.wait=performance.now()+rnd(1000,6000)}else{[p.x,p.y]=p.home;settle(p)}}
+ bg=drawBg();ready=true;resize();
+}
+
+// ---------- furniture ----------
+function deskItem(c,r,room,isMgr,occ){const x=c*T,y=r*T;return{y:y+20,draw(P,t){const p=occ(),st=p?p.status:"none",here=p&&atHome(p);
+ const top=isMgr?"#8a5a3c":"#d9a066",front=isMgr?"#5e3b26":"#a8743f";
+ P(x,y,30,13,top);P(x,y,30,2,shade(top.startsWith("#")?top:"#d9a066",1.15));P(x,y+13,30,6,front);P(x+2,y+19,28,2,"rgba(0,0,0,.25)");
+ if(isMgr&&p){P(x+11,y+14,8,3,"#ffd23f");P(x+12,y+15,6,1,"#8a6a10")}
+ P(x+2,y+4,5,6,"#f4f5f8");P(x+3,y+6,3,1,"#c9ccd8");
+ P(x+9,y,12,9,"#23263a");P(x+14,y+9,2,1,"#23263a");P(x+9,y+10,12,2,"#c9ccd8");
+ const S=(xx,yy,w,h,cc)=>P(x+10+xx,y+1+yy,w,h,cc);
+ if(st==="working"&&here){S(0,0,10,7,"#0f2a3a");const k=Math.floor(t/260);for(let l=0;l<3;l++)S(1,1+l*2,2+((l*7+k*3+c)%7),1,l%2?"#4be08a":"#3ec7ff")}
+ else if(st==="done"){S(0,0,10,7,"#12351f");S(2,3,2,2,"#4be08a");S(4,5,2,1,"#4be08a");S(5,4,2,1,"#4be08a");S(7,2,2,2,"#4be08a")}
+ else if(st==="blocked"){S(0,0,10,7,Math.floor(t/400)%2?"#5a1420":"#3d0f17");S(4,1,2,4,"#ff5470");S(4,6,2,1,"#ff5470")}
+ else if(st==="waiting"){S(0,0,10,7,"#3a2a08");const k=Math.floor(t/400)%4;for(let i=0;i<3;i++)S(2+i*2,3,1,1,i<k?"#ffb020":"#6a5020")}
+ else{S(0,0,10,7,"#1b1e30");S(7,1,2,1,"#2c3150")}
+ if(!isMgr){P(x+24,y+3,3,4,"#f4f5f8");P(x+27,y+4,1,2,"#f4f5f8")}else{P(x+23,y+1,4,5,"#3f9a52");P(x+24,y+6,2,3,"#9b5c35")}
+}}}
+function chairItem(x,y,big){return{y:y+1,draw(P){const w=big?14:12;P(x-w/2,y-6,w,5,big?"#5a2f3a":"#3d4260");P(x-w/2,y-6,w,1,big?"#7a4552":"#545a80");P(x-5,y-1,2,1,INK);P(x+3,y-1,2,1,INK)}}}
+function bigDeskItem(c,r){const x=c*T,y=r*T;return{y:y+20,draw(P,t){P(x,y,40,13,"#6b3f2a");P(x,y,40,2,"#8a5a3c");P(x,y+13,40,6,"#4a2a1c");P(x+2,y+19,38,2,"rgba(0,0,0,.3)");
+ P(x+14,y,14,9,"#23263a");P(x+15,y+1,12,7,director&&director.status==="working"&&atHome(director)?"#2a1a4a":"#1b1e30");
+ if(director&&director.status==="working"&&atHome(director)){const k=Math.floor(t/300);for(let l=0;l<3;l++)P(x+16,y+2+l*2,2+((l*5+k)%9),1,"#cdb2ff")}
+ P(x+3,y+3,7,7,"#f4f5f8");P(x+4,y+5,5,1,"#c9ccd8");P(x+31,y+3,4,4,"#ffd23f");P(x+16,y+14,10,3,"#ffd23f")}}}
+function plantItem(c,r){const x=c*T,y=r*T;return{y:y+9,draw(P){P(x+2,y+5,6,5,"#9b5c35");P(x+2,y+5,6,1,"#b8743f");P(x+1,y-2,8,7,"#3f9a52");P(x+3,y-4,4,3,"#57c06a");P(x+6,y,3,3,"#2f7d40")}}}
+function sofaItem(c,r){const x=c*T,y=r*T;return{y:y+19,draw(P){P(x,y,60,8,"#4f5ec4");P(x,y,60,2,"#6c7ce6");P(x+2,y+8,56,8,"#6c7ce6");P(x+20,y+8,1,8,"#5b6bd6");P(x+39,y+8,1,8,"#5b6bd6");P(x-2,y+2,5,16,"#4352ad");P(x+57,y+2,5,16,"#4352ad");P(x,y+16,60,3,"#3a479a")}}}
+function counterItem(c,r){const x=c*T,y=r*T;return{y:y+9,draw(P){P(x,y,40,4,"#d5d8e3");P(x,y+4,40,6,"#7a809e");P(x+4,y-8,8,12,"#2b2e42");P(x+6,y-6,4,3,"#4a4f6b");P(x+10,y-7,1,1,"#ff5470");P(x+16,y-3,3,3,"#f4f5f8");P(x+22,y-3,3,3,"#ffd23f");P(x+28,y-6,9,6,"#d9dde8")}}}
+function tableItem(c,r){const x=c*T,y=r*T;return{y:y+19,draw(P){P(x,y,30,14,"#e1b07a");P(x,y,30,2,"#efc48f");P(x,y+14,30,4,"#a8743f");P(x+5,y+4,4,4,"#f4f5f8");P(x+14,y+3,10,7,"#3ec7ff");P(x+15,y+4,8,1,"#fff")}}}
+
+// ---------- static background ----------
+function drawBg(){const c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d"),P=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
+ // corridors
+ for(let y=0;y<H;y+=10)for(let x=0;x<W;x+=10){P(x,y,10,10,((x+y)/10)%2?"#a3abbe":"#9ea6ba");P(x,y,10,1,"#aeb6c8")}
+ const floor=(R,a,b)=>{for(let r=R[1];r<R[1]+R[3];r++)for(let cc=R[0];cc<R[0]+R[2];cc++)P(cc*T,r*T,T,T,(r+cc)%2?a:b)};
+ for(const rm of rooms){const base=rm.color||"#9aa0b5";floor(rm.R,mix(base,"#7f8aa6",.72),mix(base,"#7f8aa6",.66));}
+ floor(DIR_R,"#39407a","#353c74");const [dx,dy]=DIR_R;P((dx+3)*T,(dy+2)*T,80,50,"#ffd23f");P((dx+3)*T+2,(dy+2)*T+2,76,46,"#4a3f8a");P((dx+3)*T+5,(dy+2)*T+5,70,40,"#5a4fa0");
+ for(let y=LOUNGE_R[1]*T;y<(LOUNGE_R[1]+LOUNGE_R[3])*T;y+=5){P(LOUNGE_R[0]*T,y,LOUNGE_R[2]*T,5,(y/5)%2?"#b5835a":"#ad7b53");P(LOUNGE_R[0]*T,y+4,LOUNGE_R[2]*T,1,"#94653f")}
+ P((LOUNGE_R[0]+3)*T,(LOUNGE_R[1]+3)*T,60,40,"#a8455a");P((LOUNGE_R[0]+3)*T+2,(LOUNGE_R[1]+3)*T+2,56,36,"#e7c06a");P((LOUNGE_R[0]+3)*T+4,(LOUNGE_R[1]+3)*T+4,52,32,"#c0566b");
+ // walls (blocked border tiles of every room)
+ const wallRects=[...rooms.map(r=>({R:r.R,glass:false})),{R:DIR_R,glass:true},{R:LOUNGE_R,glass:false}];
+ for(const {R,glass} of wallRects){const [x,y,w,h]=R;for(let r=y;r<y+h;r++)for(let cc=x;cc<x+w;cc++){const edge=r===y||r===y+h-1||cc===x||cc===x+w-1;if(!edge||!grid[r*COLS+cc])continue;
+  if(glass){P(cc*T,r*T,T,T,"#2a2c45");P(cc*T+3,r*T+3,4,4,"#9fc3ea");P(cc*T+3,r*T+3,1,1,"#e8f4ff")}
+  else{P(cc*T,r*T,T,T,"#2a2c45");P(cc*T,r*T,T,2,"#4b5180");P(cc*T,r*T+9,T,1,"#1b1c30")}}}
+ for(const [cc,r] of doorsAll)P(cc*T+1,r*T+1,8,8,"#6b5a48");
+ // brain screen on the Director's wall
+ P((dx+9)*T,(dy)*T+1,30,8,"#23263a");P((dx+9)*T+1,(dy)*T+2,28,6,"#2a1a4a");for(let i=0;i<5;i++)P((dx+9)*T+3+i*5,(dy)*T+4,3,2,i%2?"#cdb2ff":"#b07cff");
+ return c}
+
+// ---------- canvas ----------
+const cv=document.getElementById("floor"),ctx=cv.getContext("2d"),buf=document.createElement("canvas");buf.width=W;buf.height=H;const b=buf.getContext("2d");
+const P=(x,y,w,h,c)=>{b.fillStyle=c;b.fillRect(Math.round(x),Math.round(y),w,h)};
+let S=2,DPR=1;
+function resize(){const wrap=cv.parentElement,cw=wrap.clientWidth||W*2;DPR=window.devicePixelRatio||1;const css=Math.max(cw,600);
+ cv.style.width=css+"px";cv.style.height=Math.round(css*H/W)+"px";cv.width=Math.round(css*DPR);cv.height=Math.round(css*H/W*DPR);S=cv.width/W}
+const floorObs=new ResizeObserver(resize);floorObs.observe(cv.parentElement);
+
+function rowFor(p,f){
+ if(p.pose==="walk")return [{down:1,up:2,left:3,right:4}[p.dir],f];
+ if(p.pose==="type")return [5,f];if(p.pose==="celebrate")return [6,f];if(p.pose==="error")return [7,f];
+ if(p.pose==="sit")return [2,0];
+ return p.dir==="down"?[0,f]:[{up:2,left:3,right:4}[p.dir],0];
+}
+function render(t){
+ if(!ready)return;
+ b.drawImage(bg,0,0);
+ const f=RM?0:Math.floor(t/FRAME_MS)%4,list=[...furniture.map(o=>({y:o.y,o})),...people.map(p=>({y:p.y,p}))].sort((a,c)=>a.y-c.y);
+ for(const it of list){if(it.o){it.o.draw(P,t);continue}
+  const p=it.p,[row,col]=rowFor(p,f),x=Math.round(p.x),y=Math.round(p.y);
+  P(x-5,y-1,10,2,"rgba(0,0,0,.25)");b.drawImage(p.sheet,col*FW,row*FH,FW,FH,x-8,y-23,FW,FH);
+  const dc=p.status==="blocked"&&Math.floor(t/300)%2?"#ffb3c0":SC[p.status];P(x+5,y-24,5,5,INK);P(x+6,y-23,3,3,dc);
+ }
+ for(const k of packets){for(let i=0;i<k.trail.length;i++){const [tx,ty]=k.trail[i];b.globalAlpha=(i+1)/k.trail.length*.6;P(tx-1,ty-1,2,2,"#ffd23f")}b.globalAlpha=1;if(k.pos){P(k.pos[0]-2,k.pos[1]-2,5,5,"#fff3b0");P(k.pos[0]-1,k.pos[1]-1,3,3,"#ffd23f")}}
+ ctx.imageSmoothingEnabled=false;ctx.drawImage(buf,0,0,cv.width,cv.height);
+ const fs=Math.max(Math.round(10*DPR),Math.round(3.6*S));
+ ctx.textBaseline="middle";
+ // room signs on the top wall
+ ctx.font=`600 ${Math.round(Math.min(fs*1.05,8*S))}px Fredoka,Nunito,sans-serif`;ctx.textAlign="left";
+ const sign=(text,R,col)=>{const x=(R[0]+1)*T*S,y=(R[1]*T+5)*S,w=ctx.measureText(text).width+fs*.8;ctx.fillStyle=col;ctx.fillRect(x,y-fs*.62,w,fs*1.24);ctx.fillStyle="#10142a";ctx.fillText(text,x+fs*.4,y+1)};
+ for(const rm of rooms)sign(rm.name,rm.R,rm.color||"#9aa0b5");
+ sign("Studio Director",DIR_R,"#ffd23f");sign("Lounge",LOUNGE_R,"#e7c06a");
+ // names
+ ctx.font=`700 ${Math.round(fs*.82)}px Nunito,sans-serif`;ctx.textAlign="center";
+ for(const p of people){const lab=p.role==="manager"?"★ "+p.name:p.name,w=ctx.measureText(lab).width+fs*.5,x=p.x*S,y=(p.y+1)*S+fs*.5;
+  ctx.fillStyle=p.role==="director"||p.role==="manager"?"rgba(255,210,63,.95)":"rgba(18,20,38,.8)";ctx.fillRect(Math.round(x-w/2),Math.round(y-fs*.5),Math.round(w),Math.round(fs));
+  ctx.fillStyle=p.role==="director"||p.role==="manager"?"#10142a":"#fff";ctx.fillText(lab,x,y+1)}
+ // bubbles
+ ctx.font=`700 ${fs}px Nunito,sans-serif`;
+ for(const p of people){if(p.bubble&&p.bubble.until>t)bubble(p,p.bubble.text,2,p.bubble.kind);else if(allTasks&&p.task&&!p.path.length)bubble(p,p.task,1,"task")}
+}
+function wrap(text,max,n){const words=text.split(/\s+/),lines=[];let cur="";
+ for(const w of words){const x=cur?cur+" "+w:w;if(ctx.measureText(x).width<=max||!cur)cur=x;else{lines.push(cur);cur=w}}if(cur)lines.push(cur);
+ if(lines.length>n){lines.length=n;let l=lines[n-1];while(l&&ctx.measureText(l+"…").width>max)l=l.slice(0,-1);lines[n-1]=l+"…"}
+ return lines.map(l=>{while(ctx.measureText(l).width>max&&l.length>1)l=l.slice(0,-2)+"…";return l})}
+function bubble(p,text,n,kind){
+ const small=kind==="task",fsz=small?Math.round(parseFloat(ctx.font.match(/(\d+)px/)[1])*.85):0;
+ const save=ctx.font;if(small)ctx.font=`700 ${fsz}px Nunito,sans-serif`;
+ const fs=parseFloat(ctx.font.match(/(\d+)px/)[1]),max=small?44*S:84*S,lines=wrap(text,max,n),lh=fs*1.18,pad=Math.round(fs*.4),
+  w=Math.ceil(Math.max(...lines.map(l=>ctx.measureText(l).width)))+pad*2,h=Math.ceil(lines.length*lh)+pad*2,bw=Math.max(2,Math.round(S/2));
+ let x=Math.round(p.x*S-w/2);x=Math.max(2,Math.min(cv.width-w-2,x));
+ const tail=Math.round(2.5*S),y=Math.max(2,Math.round((p.y-25)*S-h-tail));
+ const edge=p.status==="blocked"?"#ff5470":p.role==="director"?"#b8860b":small?"#6a7090":INK;
+ ctx.fillStyle=edge;ctx.fillRect(x-bw,y-bw,w+bw*2,h+bw*2);ctx.fillStyle=small?"#eef1fb":"#fff";ctx.fillRect(x,y,w,h);
+ const tx=Math.round(Math.max(x+tail,Math.min(x+w-tail*2,p.x*S-tail/2)));ctx.fillRect(tx,y+h,tail,tail);ctx.fillStyle=edge;ctx.fillRect(tx-bw,y+h+tail,tail+bw*2,bw);
+ ctx.fillStyle=INK;ctx.textAlign="left";lines.forEach((l,i)=>ctx.fillText(l,x+pad,y+pad+lh*(i+.5)+1));ctx.textAlign="center";ctx.font=save;
+}
+
+// ---------- simulation ----------
+function update(dt,t){
+ for(const p of people){
+  if(p.path.length){const [tx,ty]=p.path[0],dx=tx-p.x,dy=ty-p.y,d=Math.hypot(dx,dy),st=SPEED*dt;
+   if(Math.abs(dx)>Math.abs(dy))p.dir=dx>0?"right":"left";else if(d>0)p.dir=dy>0?"down":"up";
+   p.pose="walk";if(d<=st){p.x=tx;p.y=ty;p.path.shift();if(!p.path.length){p.pose="idle";const fn=p.onArrive;p.onArrive=null;if(fn)fn();else settle(p)}}else{p.x+=dx/d*st;p.y+=dy/d*st}
+   continue}
+  if(p.busy||RM)continue;
+  if(p.pose==="celebrate"&&t>p.wait){settle(p);continue}
+  if(t>p.wait){
+   if(p.status==="idle"&&p!==director){p.wait=t+rnd(4000,9000);const spots=Math.random()<.7&&loungeSpots.length?loungeSpots:p.room.spots;const pt=pick(spots);if(pt)goPx(p,pt[0],pt[1])}
+   else if(!atHome(p))goHome(p);
+   else p.wait=t+rnd(4000,12000);
+  }
+ }
+ for(let i=packets.length-1;i>=0;i--){const k=packets[i],u=Math.min(1,(t-k.t0)/k.dur),e=u<.5?2*u*u:1-(-2*u+2)**2/2,m=1-e;
+  k.pos=[m*m*k.x0+2*m*e*k.cx+e*e*k.x1,m*m*k.y0+2*m*e*k.cy+e*e*k.y1];k.trail.push(k.pos);if(k.trail.length>12)k.trail.shift();if(u>=1)packets.splice(i,1)}
+}
+
+// ---------- interactions: reports go up, feedback comes down ----------
+const AGENT_LINE={done:"Done: ",working:"Update: ",waiting:"Waiting on: ",blocked:"Blocked: ",idle:"Next up: "};
+const LEAD_REPLY=["Logged. Passing it up.","Checks pass? Then good.","Nice work.","Fix one thing, then ship."];
+const MGR_REPLY=["Approved for the Director.","Good. Ship it.","Add the check, then go.","Noted, I'll take it up."];
+const DIR_REPLY=["Approved.","Show me the number.","One fix round, then ship.","Write it in LESSONS.md."];
+const freeAt=p=>p&&!p.busy&&!p.path.length&&atHome(p);
+function feedbackFor(name){const fb=brain&&brain.latest_feedback;if(!fb)return null;const m=fb.match(/→\s*([^:]+):\s*(.+)/);
+ if(m&&(!name||m[1].trim()===name))return {to:m[1].trim(),text:m[2].trim()};return null}
+async function visit(a,b,text,reply,spotOverride){
+ scripts++;a.busy=b.busy=true;
+ try{const spot=spotOverride||visitSpot(b);if(!spot)return;
+  const ok=await walkTo(a,spot.pt,spot.face);if(!ok)return;a.pose="idle";
+  say(a,text,3600);await sleep(1500);
+  if(b.pose==="sit"||b.pose==="type"){b.dir="down";b.pose="idle"}
+  say(b,reply,3400);await sleep(2800);
+ }finally{a.busy=b.busy=false;scripts--;goHome(a);if(atHome(b))settle(b)}
+}
+function handoffPacket(){const R=rooms.ordered;if(!R||R.length<2)return;const i=Math.floor(Math.random()*R.length),A=R[i],B=R[(i+1)%R.length];
+ const pa=A.people[0],pb=B.people[1]||B.people[0];if(!pa||!pb)return;
+ const x0=pa.home[0],y0=pa.home[1]-28,x1=pb.home[0],y1=pb.home[1]-28;
+ packets.push({x0,y0,x1,y1,cx:(x0+x1)/2+(W/2-(x0+x1)/2)*.4,cy:(y0+y1)/2+(H/2-(y0+y1)/2)*.4,t0:performance.now(),dur:1600+Math.hypot(x1-x0,y1-y0)*4,trail:[]})}
+function tick(){
+ if(ready&&!RM&&!document.hidden&&scripts<4){
+  const r=Math.random();
+  if(r<.4){const a=pick(people.filter(p=>p.role==="agent"&&freeAt(p)&&p.status!=="idle"));const l=a&&a.room.people.find(p=>p.role==="lead");
+   if(a&&freeAt(l))visit(a,l,(AGENT_LINE[a.status]||"")+a.task,pick(LEAD_REPLY))}
+  else if(r<.6){const l=pick(people.filter(p=>p.role==="lead"&&freeAt(p)));const m=l&&l.room.people.find(p=>p.role==="manager");
+   if(l&&freeAt(m))visit(l,m,l.task,pick(MGR_REPLY))}
+  else if(r<.75){const m=pick(people.filter(p=>p.role==="manager"&&freeAt(p)));
+   if(m&&freeAt(director)){const fb=feedbackFor(m.name);visit(m,director,`${m.dept}: ${m.task}`,fb?fb.text:pick(DIR_REPLY),pick(dirRoom.visit))}}
+  else if(r<.85){const fb=feedbackFor();const mgrs=people.filter(p=>p.role==="manager"&&freeAt(p));
+   const m=(fb&&mgrs.find(p=>p.name===fb.to))||pick(mgrs);
+   if(m&&freeAt(director)){const f2=feedbackFor(m.name);visit(director,m,f2?f2.text:(brain&&brain.latest_lesson?"Rule: "+brain.latest_lesson:"Show me the number next time."),"Adding it to LESSONS.md now.")}}
+  else handoffPacket();
+  // spotlight: someone says what they're on
+  const s=pick(people.filter(p=>!p.busy&&!p.path.length&&(p.status==="working"||p.status==="waiting")&&!(p.bubble&&p.bubble.until>performance.now())));
+  if(s&&!allTasks)say(s,s.task,3200);
+ }
+ setTimeout(tick,rnd(1600,2800));
+}
+setTimeout(tick,1500);
+
+let last=performance.now();
+function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(ready){update(dt,t);render(t)}requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+
+cv.addEventListener("click",e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;
+ let best=null,bd=14;for(const p of people){const d=Math.hypot(p.x-x,p.y-12-y);if(d<bd){bd=d;best=p}}
+ if(best){say(best,best.task||best.name,3500);if(best.ag!=null&&window.studioOpen)window.studioOpen(best.ag)}});
+const at=document.getElementById("alltasks");
+at.onclick=()=>{allTasks=!allTasks;at.setAttribute("aria-pressed",String(allTasks))};
+window.studioFloor={set};
+}
+</script>
+

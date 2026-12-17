@@ -60,8 +60,8 @@ Community (comments) → Operations pre-check (rules + `check_assets`, `check_pa
 - **Archivist:** commits text files and thumbnails only, never videos or the Numbers track; pushes.
 
 ## Studio page
-Live view of this org chart as a spaceship studio floor (bridge + one module per department, every
-agent with status light, task bubble and brief). Artifact slug: **`LhUNg5Wz4wYNU8Y1ko9L6D`**
+Live view of this org chart: a pixel studio floor (Director's office in the middle, one office per
+department, a lounge) plus the chain-of-command roster (bridge, Studio Brain, Manager → Lead → agents). Artifact slug: **`LhUNg5Wz4wYNU8Y1ko9L6D`**
 (https://claude.ai/artifact/LhUNg5Wz4wYNU8Y1ko9L6D). Page source: `studio/page/index.html`; it
 loads `agents.json` from beside itself by relative path, so the daily run only refreshes the data.
 
@@ -73,11 +73,21 @@ Artifact({
   "action": "publish",
   "url": "https://claude.ai/artifact/LhUNg5Wz4wYNU8Y1ko9L6D",
   "file_path": "roblox-shorts/studio/page/index.html",
-  "files": { "agents.json": "roblox-shorts/studio/agents.json" }
+  "files": {
+    "agents.json": "roblox-shorts/studio/agents.json",
+    "lessons.md": "roblox-shorts/studio/brain/LESSONS.md"
+  }
 })
 ```
 In a new conversation, first `Artifact({"action":"read","url":"https://claude.ai/artifact/LhUNg5Wz4wYNU8Y1ko9L6D"})`
 (a publish to an artifact the conversation hasn't read is refused). Keep agents.json's shape: `today`,
-`updated`, `credits`, `director`, `pipeline` (state: done / now / next / blocked), `departments`
-(lead + agents, each with `status`, `task`, optional `"new": true`), `numbers`, `numbers_note`.
+`updated`, `credits`, `director` (name, status, task, note), `pipeline` (state: done / now / next /
+blocked), `departments` (each: `name`, `color`, optional `manager`, `lead`, `agents`; every person has
+`name`, `status` working / done / waiting / idle / blocked, `task`, optional `"new": true`), `numbers`,
+`numbers_note`, and optional `brain` (`lessons`, `decisions_open`, `hit_rate`, `latest_lesson`,
+`latest_feedback` written as "→ <Manager name>: <note>" so the Director walks to that manager).
+The page also reads `lessons.md` (a copy of `brain/LESSONS.md`; `## <department name>` sections, `- `
+bullets) for "what this department has learned", so republish it with agents.json.
+Department names place the offices on the studio floor (Audience & Growth, Writers' Room, Art,
+Animation, Sound & Edit, Packaging, Operations; any other name takes a free office, max 7, 6 desks each).
 New hires added to HIRING.md also go in the `HIRES` list in `page/index.html` (then republish the page).
