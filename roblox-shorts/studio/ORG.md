@@ -84,7 +84,9 @@ Artifact({
   "file_path": "roblox-shorts/studio/page/index.html",
   "files": {
     "agents.json": "roblox-shorts/studio/agents.json",
-    "lessons.md": "roblox-shorts/studio/brain/LESSONS.md"
+    "lessons.md": "roblox-shorts/studio/brain/LESSONS.md",
+    "strategy/compilation.md": "roblox-shorts/studio/strategy/compilation.md",
+    "strategy/gameplay.md": "roblox-shorts/studio/strategy/gameplay.md"
   }
 })
 ```
@@ -94,11 +96,16 @@ In a new conversation, first `Artifact({"action":"read","url":"https://claude.ai
 blocked), `departments` (each: `name`, `color`, optional `manager`, `lead`, `agents`; every person has
 `name`, `status` working / done / waiting / idle / blocked, `task`, optional `"new": true`), `numbers`,
 `numbers_note`, and optional `brain` (`lessons`, `decisions_open`, `hit_rate`, `latest_lesson`,
-`latest_feedback` written as "→ <Manager name>: <note>" so the Director walks to that manager).
+`latest_feedback` written as "→ <Manager name>: <note>" so the Director walks to that manager), and
+optional `proposals` (each `{id, title, owner, status, file, summary}`; status draft / director approved
+/ owner yes / owner no / live / scored; "director approved" ones are highlighted as waiting for the
+owner). A proposal's `file` (e.g. `studio/strategy/compilation.md`) is shown when tapped, served at the
+part after `studio/` (`strategy/compilation.md`): add every proposal file to the `files` map above,
+and a new one there too.
 The page also reads `lessons.md` (a copy of `brain/LESSONS.md`; `## <department name>` sections, `- `
 bullets) for "what this department has learned", so republish it with agents.json.
 Department names place the offices on the studio floor (Audience & Growth, Writers' Room, Art,
-Animation, Sound & Edit, Packaging, Operations; any other name takes a free office, max 7, 6 desks each).
+Animation, Sound & Edit, Packaging, Strategy, Operations; any other name takes a free house, max 8 houses, 7 desks each).
 New hires added to HIRING.md also go in the `HIRES` list in `page/index.html` (then republish the page).
 
 **Owner's to-do list (read it every run).** Tasks the owner hands out in the village are saved in the

@@ -129,6 +129,24 @@ h1{font-size:clamp(34px,6vw,52px);font-weight:700}
 .vnotes{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:2px;color:var(--dim);font-size:13px}
 .lessons{margin:0;padding-left:18px;font-size:14px;display:grid;gap:6px}
 .lessons i{color:var(--dim)}
+/* proposals */
+.props{padding-bottom:0}
+.plist{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.plist button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:6px;width:100%;height:100%;background:var(--hull);border:2px solid var(--line);border-radius:14px;padding:14px 16px}
+.plist button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.plist button:hover{border-color:#2ee6a6}
+.plist .hot button{border-color:#2ee6a6;background:linear-gradient(180deg,#123a33,var(--hull));box-shadow:0 0 0 2px #2ee6a644}
+.plist b{font:600 19px/1.2 Fredoka,sans-serif}
+.plist .pm{font-size:13px;color:var(--dim)}
+.plist .pst{display:inline-block;font:800 12px/1 Nunito,sans-serif;border-radius:999px;padding:4px 8px;background:#ffffff18;color:var(--ink)}
+.plist .hot .pst{background:#2ee6a6;color:#06281f}
+.plist p{margin:0;font-size:15px}
+.md{font-size:15px;line-height:1.5}
+.md h3,.md h4{font-family:Fredoka,sans-serif;font-weight:600;margin:14px 0 6px;color:var(--accent)}
+.md h3{font-size:19px}.md h4{font-size:16px}
+.md p{margin:6px 0}.md ul{margin:6px 0;padding-left:20px}
+.md table{border-collapse:collapse;font-size:13px}.md td,.md th{border:1px solid var(--line);padding:4px 6px;text-align:left}
+.md .scroll{overflow-x:auto}
 /* chain of command */
 .ship>.bridge,.ship>.deck{position:relative;z-index:1}
 .mrow{position:relative;display:flex;justify-content:center;padding:12px 12px 2px;background:color-mix(in srgb,var(--c) 10%,transparent)}
@@ -254,6 +272,11 @@ h1{font-size:clamp(34px,6vw,52px);font-weight:700}
  <ul id="vnotes" class="vnotes" aria-label="Village notes"></ul>
 </div></section>
 
+<section class="band props" aria-label="Proposals" id="props-band" hidden><div class="wrap">
+ <h2 class="sect">Proposals waiting for you</h2>
+ <ul class="plist" id="props"></ul>
+</div></section>
+
 <main class="band" style="padding-top:8px"><div class="wrap">
  <h2 class="sect">Chain of command</h2>
  <div class="ship" id="ship"></div>
@@ -289,7 +312,10 @@ const HIRES=[
  ["Dec 17","Operations Manager (was Producer)","Does the pre-check; the Director now approves"],
  ["Dec 17","Ops Lead","Runs Budget Keeper, Pipeline Mechanic and Archivist day to day"],
  ["Dec 17","Renames","Writers’ Room, Art and Growth Managers; Art Lead; Community Lead"],
- ["Dec 17","Studio Brain","Lessons, scored decisions and Director feedback in studio/brain/"]
+ ["Dec 17","Studio Brain","Lessons, scored decisions and Director feedback in studio/brain/"],
+ ["Dec 17","Strategy Manager","Someone thinking about where the channel goes next, not just today’s Short"],
+ ["Dec 17","Compilation Strategist","10–12 min “In This World” compilations from our Shorts"],
+ ["Dec 17","Gameplay Strategist","Works out what a gameplay strategy looks like for Blokko"]
 ];
 const BRIEF={
  "Studio Director":"Runs the studio. Opens each day by reading the Studio Brain and setting each Manager’s goal, does the final review of every episode (APPROVE or SEND BACK, one round), routes every note to ONE Manager in <code>brain/FEEDBACK.md</code>, logs scored predictions in <code>brain/DECISIONS.md</code>, and closes by updating agents.json, DAILY.md and this page. Hires and retires. Brief: <code>managers/studio_director.md</code>.",
@@ -325,6 +351,9 @@ const BRIEF={
  "Ops Lead":"Runs the Budget Keeper, Pipeline Mechanic and Archivist day to day; reports to the Operations Manager.",
  "Budget Keeper":"Higgsfield balance before and after, <code>ledger.csv</code>, days of credits left.",
  "Pipeline Mechanic":"Fixes broken tools (example: the hook card that dropped “POWER.”) and writes the check that enforces each lesson (example: <code>check_assets.py</code>).",
+ "Strategy Manager":"Head of Strategy: where the channel goes next, beyond today’s Short. Writes proposals in <code>studio/strategy/</code> (5-line summary, options with evidence, ONE recommendation with a test, a start date and the number that decides it, and the cost in credits, money and owner hours). Never posts or spends on tests without the owner’s yes. Brief: <code>managers/strategy_manager.md</code>.",
+ "Compilation Strategist":"Plans long-form “In This World” compilations (10–12 min) from our Shorts: when there’s enough footage, 16:9 format, order, chapters, music rights, title and thumbnail. Owns <code>studio/strategy/compilation.md</code>.",
+ "Gameplay Strategist":"Works out what gameplay content means for Blokko (story over real gameplay, our own game, etc.) and proposes one test. Owns <code>studio/strategy/gameplay.md</code>.",
  "Archivist":"Commits text files and thumbnails only, never videos or the Numbers track; pushes."
 };
 const SKIN=["#f3cfb3","#e8b48f","#d19a6e","#b07a52","#8d5a3b","#6b4129","#f0c3a0","#c58c63"];
@@ -391,6 +420,7 @@ function render(d){
  document.getElementById("ship").innerHTML=bridge+`<div class="deck">${mods}</div><svg class="wires" id="wires" aria-hidden="true"></svg>`;
  requestAnimationFrame(wires);
  window.studioFloor?.set(d,AG);
+ renderProposals(d.proposals);
 
  const c=d.credits||{},left=+c.left||0,mo=+c.month||1,per=+c.per_episode||0;
  document.getElementById("credits").innerHTML=`<div class="big">${left.toLocaleString("en-US")}</div>
@@ -413,6 +443,35 @@ fetch("lessons.md",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{let cu
 const md=x=>esc(x).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>").replace(/`(.+?)`/g,"<code>$1</code>");
 function lessonsFor(dept){const L=LESSONS[dept==="Bridge"?"Whole studio":dept];if(!L||!L.length)return "";
  return `<h3 style="margin-top:16px">What ${dept==="Bridge"?"the whole studio":"this department"} has learned</h3><ul class="lessons">${L.slice(0,6).map(x=>`<li>${md(x)}</li>`).join("")}</ul>`}
+const PST={"draft":"Draft","director approved":"Director approved: needs your yes","owner yes":"You said yes","owner no":"You said no","live":"Live","scored":"Scored"};
+function servedPath(f){const m=String(f||"").match(/(?:^|\/)studio\/(.+\.md)$/)||String(f||"").match(/^([\w\-\/]+\.md)$/);const p=m?m[1]:"";return /^[\w\-]+(\/[\w\-]+)*\.md$/.test(p)?p:""}
+function renderProposals(list){const band=document.getElementById("props-band"),ul=document.getElementById("props");
+ if(!Array.isArray(list)||!list.length){band.hidden=true;return}band.hidden=false;ul.textContent="";
+ const order=x=>x.status==="director approved"?0:x.status==="draft"?1:2;
+ list.slice().sort((a,b)=>order(a)-order(b)).forEach(pr=>{const li=document.createElement("li");if(pr.status==="director approved")li.className="hot";
+  const bt=document.createElement("button");bt.type="button";
+  const st=document.createElement("span");st.className="pst";st.textContent=PST[pr.status]||pr.status||"";
+  const t=document.createElement("b");t.textContent=pr.title||pr.id||"Proposal";
+  const m=document.createElement("span");m.className="pm";m.textContent=pr.owner?"From "+pr.owner:"";
+  const sm=document.createElement("p");sm.textContent=pr.summary||"";
+  bt.append(st,t,m,sm);bt.onclick=()=>{last=bt;openProposal(pr)};li.append(bt);ul.append(li)})}
+function mdToHtml(src){const out=[];let list=false,tbl=[];const inl=x=>esc(x).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>").replace(/`(.+?)`/g,"<code>$1</code>");
+ const flushT=()=>{if(!tbl.length)return;const rows=tbl.filter(r=>!/^\|?\s*:?-{2,}/.test(r)).map(r=>r.replace(/^\||\|$/g,"").split("|").map(c=>c.trim()));out.push(`<div class="scroll"><table>${rows.map((r,i)=>`<tr>${r.map(c=>i?`<td>${inl(c)}</td>`:`<th>${inl(c)}</th>`).join("")}</tr>`).join("")}</table></div>`);tbl=[]};
+ for(const line of String(src).split("\n")){
+  if(/^\s*\|/.test(line)){if(list){out.push("</ul>");list=false}tbl.push(line.trim());continue}flushT();
+  const h=line.match(/^(#{1,4})\s+(.*)/);if(h){if(list){out.push("</ul>");list=false}out.push(`<${h[1].length<=2?"h3":"h4"}>${inl(h[2])}</${h[1].length<=2?"h3":"h4"}>`);continue}
+  const li=line.match(/^\s*(?:[-*]|\d+\.)\s+(.*)/);if(li){if(!list){out.push("<ul>");list=true}out.push(`<li>${inl(li[1])}</li>`);continue}
+  if(!line.trim()){if(list){out.push("</ul>");list=false}continue}
+  if(list){out.push("</ul>");list=false}out.push(`<p>${inl(line)}</p>`)}
+ flushT();if(list)out.push("</ul>");return out.join("")}
+async function openProposal(pr){
+ const path=servedPath(pr.file);
+ document.getElementById("pbody").innerHTML=`<div class="ph" style="padding-right:44px"><div><h2 id="pname">${esc(pr.title||"Proposal")}</h2><p>${esc(PST[pr.status]||pr.status||"")}${pr.owner?" · from "+esc(pr.owner):""}</p></div></div><p class="ptask">${esc(pr.summary||"")}</p><div class="md" id="pmd">${path?"Loading…":"No document attached."}</div>`;
+ panel.hidden=scrim.hidden=false;document.getElementById("px").focus();
+ if(!path)return;
+ try{const r=await fetch(path,{cache:"no-store"});if(!r.ok)throw 0;const t=await r.text();const el=document.getElementById("pmd");if(el)el.innerHTML=mdToHtml(t)}
+ catch(e){const el=document.getElementById("pmd");if(el)el.textContent="The full document isn't published yet; the next daily run adds it."}
+}
 window.studioBrief=n=>BRIEF[n]||"";window.studioLessons=d=>LESSONS[d==="Bridge"?"Whole studio":d]||[];
 function open(i){
  const {a,dept,color,role,up}=AG[i],s=stat(a.status);
@@ -464,9 +523,9 @@ const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const SKIN=["#f3cfb3","#e8b48f","#d19a6e","#b07a52","#8d5a3b","#6b4129","#f0c3a0","#c58c63"];
 const HAIR=["#2b1d14","#4a2e1b","#6b4423","#1a1a1a","#a0522d","#d8b06a","#3b2a20","#7a3b1e"];
 const SC={working:"#4be08a",done:"#3ec7ff",waiting:"#ffb020",idle:"#9aa0b5",blocked:"#ff5470"};
-const THEME={"Writers' Room":"write","Art":"art","Animation":"anim","Sound & Edit":"sound","Packaging":"pack","Audience & Growth":"growth","Operations":"ops"};
-const HOUSE_ORDER=["Writers' Room","Art","Animation","Sound & Edit","Packaging","Audience & Growth","Operations"];
-const HOUSES=[{x:3,y:3},{x:3,y:16},{x:3,y:29},{x:24,y:29},{x:45,y:29},{x:45,y:16},{x:45,y:3}];
+const THEME={"Writers' Room":"write","Art":"art","Animation":"anim","Sound & Edit":"sound","Packaging":"pack","Audience & Growth":"growth","Operations":"ops","Strategy":"strat"};
+const HOUSE_ORDER=["Writers' Room","Art","Animation","Sound & Edit","Packaging","Audience & Growth","Strategy","Operations"];
+const HOUSES=[{x:3,y:3},{x:3,y:16},{x:3,y:29},{x:16,y:29},{x:32,y:29},{x:45,y:29},{x:45,y:16},{x:45,y:3}];
 const HALL={x:22,y:2,w:12,h:8};
 const stat=s=>SC[s]?s:"idle";
 const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a&&a.length?a[Math.floor(Math.random()*a.length)]:null;
@@ -539,6 +598,7 @@ function icon(g,theme,x,y,col){ // 16x16 job icon
  else if(theme==="sound"){R(g,x+3,y+3,10,2,"#23263a");R(g,x+2,y+4,2,6,"#23263a");R(g,x+12,y+4,2,6,"#23263a");R(g,x+1,y+8,4,6,col);R(g,x+11,y+8,4,6,col);R(g,x+1,y+8,4,1,"#fff8")}
  else if(theme==="pack"){R(g,x+1,y+3,14,10,"#23263a");R(g,x+2,y+4,12,8,"#3ec7ff");R(g,x+2,y+9,12,3,"#4be08a");R(g,x+9,y+5,3,3,"#ffd23f");R(g,x+3,y+5,5,2,"#fff")}
  else if(theme==="growth"){R(g,x+2,y+10,3,4,"#4be08a");R(g,x+6,y+7,3,7,"#4be08a");R(g,x+10,y+3,3,11,"#4be08a");R(g,x+1,y+14,14,1,"#23263a")}
+ else if(theme==="strat"){blob(g,x+8,y+8,7,"#ff5470");blob(g,x+8,y+8,5,"#f4f5f8");blob(g,x+8,y+8,3,"#ff5470");blob(g,x+8,y+8,1,"#f4f5f8");R(g,x+9,y+2,6,1,"#23263a");R(g,x+13,y+1,2,3,"#ffd23f")}
  else if(theme==="ops"){blob(g,x+8,y+8,6,"#8b90a8");R(g,x+7,y+1,2,14,"#8b90a8");R(g,x+1,y+7,14,2,"#8b90a8");blob(g,x+8,y+8,2,"#23263a")}
  else{R(g,x+3,y+3,10,10,col)}
 }
@@ -563,7 +623,7 @@ function buildVillage(depts){
   h.yard=[[(h.x+1)*TS+8,(h.y+7)*TS+10],[(h.x+6)*TS+8,(h.y+7)*TS+10],[(h.x+2)*TS+8,(h.y+8)*TS+10],[(h.x+5)*TS+8,(h.y+8)*TS+10]];
   // spur path from door
   setRoad(h.x+3,h.y+6,h.x+4,h.y+8);
-  if(h.x<20)setRoad(h.x+3,h.y+8,13,h.y+8);else if(h.x>40)setRoad(41,h.y+8,h.x+4,h.y+8);else setRoad(h.x+3,h.y+6,h.x+4,28);
+  if(h.x<20)setRoad(h.x+3,h.y+8,13,h.y+8);else if(h.x>40)setRoad(41,h.y+8,h.x+4,h.y+8);else{setRoad(h.x+3,h.y+6,h.x+4,h.y+7);if(h.x<28)setRoad(13,h.y+7,h.x+4,h.y+7);else setRoad(h.x+3,h.y+7,42,h.y+7)}
  });
  // town hall
  block(s,HALL.x,HALL.y,HALL.x+HALL.w-1,HALL.y+HALL.h-1);block(s,HALL.x+5,HALL.y+7,HALL.x+6,HALL.y+7,0);
@@ -637,6 +697,7 @@ function drawHouse(g,h){
  else if(h.theme==="sound"){R(g,ox+4,oy+2,26,4,"#23263a");R(g,ox+2,oy+4,4,14,"#23263a");R(g,ox+28,oy+4,4,14,"#23263a");R(g,ox-2,oy+12,10,12,"#23263a");R(g,ox+26,oy+12,10,12,"#23263a");R(g,ox,oy+14,6,8,col);R(g,ox+28,oy+14,6,8,col)}
  else if(h.theme==="pack"){R(g,ox-2,oy+2,38,24,"#23263a");R(g,ox,oy+4,34,20,"#3ec7ff");R(g,ox,oy+16,34,8,"#4be08a");blob(g,ox+26,oy+9,3,"#ffd23f");R(g,ox+3,oy+6,14,4,"#fff");R(g,ox+3,oy+11,9,3,"#ff5c8a")}
  else if(h.theme==="growth"){R(g,ox+2,oy+16,6,10,"#4be08a");R(g,ox+11,oy+10,6,16,"#4be08a");R(g,ox+20,oy+3,6,23,"#4be08a");R(g,ox,oy+26,30,2,"#23263a");R(g,ox+30,oy-4,2,30,"#8b90a8");blob(g,ox+31,oy-5,4,"#c9ccd8");R(g,ox+30,oy-6,2,2,"#ff5470")}
+ else if(h.theme==="strat"){blob(g,ox+14,oy+14,13,"#ff5470");blob(g,ox+14,oy+14,10,"#f4f5f8");blob(g,ox+14,oy+14,7,"#ff5470");blob(g,ox+14,oy+14,4,"#f4f5f8");blob(g,ox+14,oy+14,2,"#ff5470");R(g,ox+15,oy+12,20,2,"#3a2a1c");R(g,ox+31,oy+9,3,3,"#ffd23f");R(g,ox+31,oy+14,3,3,"#ffd23f")}
  else if(h.theme==="ops"){blob(g,ox+16,oy+14,12,"#8b90a8");for(const [a,b] of [[14,0],[14,24],[2,12],[26,12],[5,3],[23,3],[5,21],[23,21]])R(g,ox+a,oy+b,5,5,"#8b90a8");blob(g,ox+16,oy+14,5,roof);blob(g,ox+16,oy+14,2,"#c9ccd8")}
 }
 function drawHall(g){
@@ -684,6 +745,7 @@ function decorate(g,theme,col){
  else if(theme==="sound"){for(const x of [TS*5,TS*14]){R(g,x,4,16,24,"#23263a");blob(g,x+8,12,5,"#4a4f6b");blob(g,x+8,12,2,"#16182a");blob(g,x+8,23,3,"#4a4f6b")}R(g,TS*12-8,8,30,10,"#23263a");for(let i=0;i<6;i++)R(g,TS*12-6+i*5,10+(i%3)*2,2,4,"#b07cff")}
  else if(theme==="pack"){for(let i=0;i<5;i++){const x=TS*4+i*30+(i>2?TS*3:0);R(g,x,6,24,16,"#23263a");R(g,x+1,7,22,14,["#3ec7ff","#ff5c8a","#ffd23f","#4be08a","#b07cff"][i]);R(g,x+3,9,10,3,"#fff")}}
  else if(theme==="growth"){R(g,TS*4,4,TS*4,24,"#f4f5f8");for(let i=0;i<6;i++)R(g,TS*4+6+i*10,24-i*3-4,6,i*3+4,"#4be08a");R(g,TS*12,4,TS*4,24,"#23263a");let yy=22;for(let i=0;i<30;i++){yy=Math.max(6,Math.min(24,yy+(i%5===0?-3:(i%3?1:-1))));R(g,TS*12+3+i*2,yy,2,2,"#ffd23f")}}
+ else if(theme==="strat"){R(g,TS*4,4,TS*5,24,"#f4f5f8");R(g,TS*4,4,TS*5,2,"#c9ccd8");for(let i=0;i<3;i++){R(g,TS*4+6+i*24,12,14,10,["#ff5470","#3ec7ff","#ffd23f"][i]);if(i<2)R(g,TS*4+20+i*24,16,10,2,"#23263a")}R(g,TS*12,6,TS*3,TS*3-12,"#23263a");for(let i=0;i<6;i++)for(let j=0;j<4;j++)if((i+j)%2)R(g,TS*12+2+i*7,8+j*6,7,6,"#f4f5f8")}
  else if(theme==="ops"){for(const x of [TS*5,TS*13]){R(g,x,3,22,26,"#23263a");for(let i=0;i<5;i++){R(g,x+2,5+i*5,18,3,"#3a3f5c");R(g,x+16,6+i*5,2,1,i%2?"#4be08a":"#ffd23f")}}R(g,TS*17,8,14,14,"#8b90a8")}
 }
 function plantItem(x,y){return{y:y*TS+15,draw(c){const px=x*TS,py=y*TS;R(c,px+4,py+8,8,7,"#9b5c35");R(c,px+4,py+8,8,1,"#b8743f");blob(c,px+8,py+4,6,"#3f9a52");blob(c,px+7,py+1,3,"#57c06a")}}}
@@ -738,7 +800,7 @@ function set(d,AG){
  D=d;AGI=new Map(AG.map((g,i)=>[g.a.name,i]));
  for(const k in scenes)delete scenes[k];people=[];
  const deps=d.departments||[],byName=new Map(deps.map(x=>[x.name,x]));
- const order=[...HOUSE_ORDER.map(n=>byName.get(n)).filter(Boolean),...deps.filter(x=>!HOUSE_ORDER.includes(x.name))].slice(0,7);
+ const order=[...HOUSE_ORDER.map(n=>byName.get(n)).filter(Boolean),...deps.filter(x=>!HOUSE_ORDER.includes(x.name))].slice(0,8);
  buildVillage(order);houses.forEach(h=>buildHouseInterior(h));buildHall();
  houses.forEach(h=>{const s=scenes[h.id];s.desks.forEach(dk=>dk.scene=h.id);if(!h.dep)return;
   const crew=[h.dep.manager,h.dep.lead,...(h.dep.agents||[])].filter(Boolean);
@@ -984,6 +1046,7 @@ ${L?"Rules your department has learned:\n"+L:""}
 Studio today: ${D.today||""}
 Director's note: ${D.director?.note||""}
 Latest Studio Brain feedback: ${D.brain?.latest_feedback||""}
+${(p.dept==="Strategy"||p.role==="director")&&Array.isArray(D.proposals)&&D.proposals.length?"Proposals on the table:\n"+D.proposals.slice(0,8).map(x=>`- ${x.title} (${x.status}, by ${x.owner}): ${x.summary}`).join("\n"):""}
 How to answer: stay in character, 1–3 short plain sentences, friendly and direct, no lists or markdown. Use only the facts above. If asked for numbers, files or results that aren't listed, say you'll check in the next daily run instead of guessing. You cannot post, spend credits or send anything without the owner's yes; say so if asked. If the owner gives you a task, say it goes on the to-do list for the next run. If the owner is wrong, say so kindly with the reason.`;
 }
 function openTalk(p){
