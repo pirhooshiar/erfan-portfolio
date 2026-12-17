@@ -1,5 +1,9 @@
 # Blokko series bible (Type B episodes)
 
+> **Owner, Dec 17 night (D13):** Blokko's lane is **horror mystery**, told in 3-part arcs on back-to-back days with a
+> "Part 2… tomorrow" CTA. **Season 2 pitch: "The House Nobody Knocks On"** (Blokko + friends Dex and Juno; the Rulemaker
+> built the house; it connects to the Door and Mia's scarf). Full plot: `studio/strategy/series_plan.md`.
+
 Read this before writing a Type B episode. Update the "Story so far" table after each one.
 
 ## The big story: THE DOOR

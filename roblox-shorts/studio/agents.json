@@ -1,5 +1,5 @@
 {
-  "updated": "Dec 17, 2026 · 6:40 PM ET",
+  "updated": "Dec 17, 2026 · 7:05 PM ET",
   "today": "Thu Dec 17: SWAP done. ep07 = horror + superpower 90 s TEST (pure Roblox, no hook card, hidden CTA 'what's under YOUR bed?'), 151 credits, owner posts Fri 10:00 AM ET. ep08 = birthday swap (look C), post TBD after ep07. Fri 7:41 AM run: Blokko Part 2 in pure Roblox look; owner posts it sometime Fri. 3 s clips cost 3 credits (~105 per normal episode). New hire: Hype Editor (keeps stories moving; check_story.py). Look decision: pure Roblox is the default from now on. Length: up to ~90 s is fine (D11). ep08 + Blokko Pt 2 narration rewritten (keep it moving). New hire: Test Planner (A/B tests). New: Script Factory (10 scripts/day → panel → 3 → 2 → Certified Fresh → SLATE.md, 0 credits); round 1 done: 2 Certified Fresh (Sneeze Teleport → Sun Dec 20, Shush Monster → Mon Dec 21).",
   "credits": {
     "left": 2038.75,
@@ -399,8 +399,8 @@
         },
         {
           "name": "Roblox Trend Researcher",
-          "status": "done",
-          "task": "First pull: 120 top Roblox videos (30 days) → 9 hot mechanics → story seeds in roblox_trends.md",
+          "status": "blocked",
+          "task": "Blocked: Apify monthly usage limit hit (Dec 17). Weekly pulls resume when the limit resets or the plan is raised",
           "new": true
         }
       ]
@@ -468,6 +468,14 @@
       "status": "decided: owner chose The Rulemaker (D12)",
       "file": "studio/strategy/main_villain.md",
       "summary": "Owner asked for an evil guy instead of school bullies. Options: The Rulemaker (recommended; writes every 'In this world' rule, kids flip them by reading the fine print), Mayor Grin (sells the town), Null (a faceless copy). The pick gets a character ref (~1 credit) and cameos at the end of episodes."
+    },
+    {
+      "id": "P5",
+      "title": "Blokko Season 2: 'The House Nobody Knocks On' (3 parts)",
+      "owner": "Series Keeper + Spooky/Villain desks",
+      "status": "pitch: scripts in the next factory round; owner OKs the plot",
+      "file": "studio/strategy/series_plan.md",
+      "summary": "Forbidden house on Crow Hill (a Rulemaker rule). Blokko, Dex and Juno knock 3 times; the house knocks back; Dex is pulled through a mirror and a copy comes home; Part 3 reveals the Rulemaker and Mia's scarf. ~3 × 130 credits, back-to-back days."
     }
   ]
 }

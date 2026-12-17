@@ -12,6 +12,9 @@ owner or the Director's weekly review removes one.
   their money. *(owner, Dec 17: "Don't just agree with me")*
 
 ## Writers' Room
+- **Owner, Dec 17 night: series + two lanes.** Good long ideas become 2–3 part series with a "Part 2… tomorrow"
+  ending. Blokko = horror mystery (a forbidden house, friends knock, monsters, a friend taken to another dimension).
+  The other lane is dumb-funny stories that make no sense on purpose, with kid-meme energy. *(owner)*
 - **The rival's engine (Story Researcher, Dec 17, from 5 transcripts with 11M–15M views):** rule + 3 joke examples →
   the catch → "everyone except [hero]" → try/fail ladder → heart person → the fall → the catch pays off + a callback →
   the rule flipped in the last line. ~4 words/s, ~7-word sentences, 600+ words, 2:30–2:50. Ours: 3.0–3.2 words/s,

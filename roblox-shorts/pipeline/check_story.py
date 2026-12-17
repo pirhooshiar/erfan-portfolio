@@ -36,7 +36,7 @@ for l in body[-3:]:
     if ask.search(l):
         problems.append(f'CTA is not hidden, the narrator asks for it: "{l}"')
 last = body[-1] if body else ''
-loop = any(re.search(r'lever:\s*part two', l, re.I) for l in head)   # a part-two cliffhanger may end on an open loop
+loop = any(re.search(r'lever:\s*(part two|next part)', l, re.I) for l in head)   # a part-two cliffhanger may end on an open loop
 if not loop and '?' not in last and not re.search(r'\byou(r)?\b', last, re.I):
     problems.append(f'last line does not turn to the viewer (no question, no "you/your"): "{last}"')
 

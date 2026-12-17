@@ -17,12 +17,14 @@ Story Critic step uses **the genre critic for each script**.
 ## The genre desks (10 writers, 2 per desk; each writer gets a different forced constraint)
 | Desk | Writes | Genre critic (on call) |
 |---|---|---|
-| Comedy | dumb-funny worlds, number jokes, ragdoll-style chaos | Comedy Critic: joke every ≤ 10 s? does the running gag pay off? |
+| Meme Comedy | dumb-funny worlds that make no sense, told dead serious; sound gags, number jokes, ragdoll-style chaos; our own silly characters, never famous meme characters; at most 1 slang word per script (`studio/strategy/series_plan.md` Lane B) | Comedy Critic: joke every ≤ 10 s? does the running gag pay off? |
 | Spooky | kid-safe horror, "something in the house isn't right" | Spooky Critic: scary but safe? a fair-play twist? |
 | Heart | sibling / friend / lonely-kid stories with a twist | Heart Critic: is the loss real? is the ending earned, not sappy? |
 | Superpower | powers with a price, trend mechanics (grow, steal, escape) | Power Critic: are the rules of the power clear? does the price bite? |
 | Villain | **The Rulemaker** episodes; the hero-is-the-problem arcs | Villain Critic: does he want something specific and get cleverer each move? |
-Desks rotate who takes the 3 trend-based slots. Max 1 school-bully villain across all 10.
+Desks rotate who takes the 3 trend-based slots. **Series (D13):** the Spooky + Villain desks also write the Blokko
+horror-mystery arcs (3 parts, back-to-back days; `series_plan.md`). The Head Critic may mark any great script
+"series" if it can't fit in ~90 s; all its parts must be Certified Fresh before Part 1 gets credits. Max 1 school-bully villain across all 10.
 
 ## The line (runs every day in the 7:41 AM run, before production)
 | Step | Who | Does | Output |
