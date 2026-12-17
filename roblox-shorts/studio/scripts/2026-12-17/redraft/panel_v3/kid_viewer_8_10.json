@@ -1,0 +1,120 @@
+{
+  "analyst": "Kid Viewer 8–10",
+  "scripts": {
+    "06_sneeze_teleport_v3": {
+      "theme": "comedy",
+      "scores": {
+        "hook": 9,
+        "clarity": 8,
+        "bad_guy": 8,
+        "momentum": 7,
+        "jokes": 8,
+        "boom": 7,
+        "outcome": 8,
+        "finish": 8,
+        "makes_sense": 6,
+        "can_make": 7
+      },
+      "verdict": "FRESH",
+      "swipe_at": "none",
+      "sag": "Monday/Tuesday list ('Monday, the robot vacuumed all the dust in town.' to 'Bald cats are worse.') feels like the same joke twice before the bubble",
+      "switch": [
+        "So Wednesday, the robot sealed me in a bubble with zero dust inside. Zero sneezes, and the robot beeped happily. (explains why I didn't sneeze in the bubble for two days)",
+        "I pressed my nose to the bubble glass. It squeaked. I'm allergic to squeaky. ACHOO, eyes shut. (new allergy so it's not 'why didn't you sneeze Wednesday?')",
+        "Tuesday, it shaved every cat bald. They looked like angry potatoes. ACHOO. Gary. Double spit."
+      ]
+    },
+    "09_shush_monster_v3": {
+      "theme": "spooky comedy",
+      "scores": {
+        "hook": 8,
+        "clarity": 7,
+        "bad_guy": 8,
+        "momentum": 7,
+        "jokes": 9,
+        "boom": 8,
+        "outcome": 8,
+        "finish": 9,
+        "makes_sense": 7,
+        "can_make": 7
+      },
+      "verdict": "FRESH",
+      "swipe_at": "none",
+      "sag": "'I went full statue, not even a smile.' / 'It sniffed me, then turned away.' / 'I grabbed Tia's book and tiptoed off.' is slow, then 'Except it tripped' sounds weird",
+      "switch": [
+        "Then it tripped on its own bookmark and faceplanted. I cracked up. Laugh three. WHOOSH.",
+        "The Rulemaker's pen ran out of ink. He shook it. Nothing. (instead of 'sputtered', I don't know that word)",
+        "That pen wrote ninety-nine rules today. Rule ninety-nine: no sneezing on Tuesdays."
+      ]
+    },
+    "s2_p1_we_knocked_v3": {
+      "theme": "horror mystery",
+      "scores": {
+        "hook": 8,
+        "clarity": 7,
+        "bad_guy": 8,
+        "momentum": 8,
+        "jokes": 7,
+        "boom": 9,
+        "outcome": 6,
+        "finish": 9,
+        "makes_sense": 7,
+        "can_make": 7
+      },
+      "verdict": "FRESH",
+      "swipe_at": "none",
+      "sag": "inside the house: 'Every step, the exit got farther away.' to 'For once, Juno didn't argue.' is mostly spooky mood, only the coat rack is funny",
+      "switch": [
+        "The crossing guard says a tall man built it. Long dark coat, glowing pen, and one creepy rule. (I don't know what 'fine print' means)",
+        "Every step, the exit got farther away. Dex started running. He didn't move. 'I'm moonwalking,' he said.",
+        "Dex was gone, and it was my fault. I bet him a pizza. (say the pizza again so it hurts)"
+      ]
+    },
+    "s2_p2_dex_isnt_dex_v3": {
+      "theme": "horror mystery",
+      "scores": {
+        "hook": 6,
+        "clarity": 7,
+        "bad_guy": 6,
+        "momentum": 7,
+        "jokes": 8,
+        "boom": 7,
+        "outcome": 7,
+        "finish": 8,
+        "makes_sense": 6,
+        "can_make": 7
+      },
+      "verdict": "ROTTEN",
+      "swipe_at": "\"You knocked from outside. Here, you knock from inside.\"",
+      "sag": "the explaining part: 'I pointed at the snow falling up' to 'Their hands go through everything.' is four talking lines in a row and I got lost",
+      "switch": [
+        "Yesterday, a creepy mirror ate my best friend Dex. Today, something else came to school in his hoodie. (start with the creepy thing, not the rule again)",
+        "Snow falls up here, so the door works backwards too. Dex knocked from outside. We knock from INSIDE. (one easy line instead of three)",
+        "At the desk sat the tall man in the long coat, drawing me with his glowing pen. He looked up and smiled. (show him earlier too, like in the mirror at lunch, so the bad guy isn't missing for a minute)"
+      ]
+    },
+    "s2_p3_rulemakers_house_v3": {
+      "theme": "horror mystery",
+      "scores": {
+        "hook": 6,
+        "clarity": 5,
+        "bad_guy": 7,
+        "momentum": 6,
+        "jokes": 5,
+        "boom": 6,
+        "outcome": 6,
+        "finish": 8,
+        "makes_sense": 5,
+        "can_make": 6
+      },
+      "verdict": "ROTTEN",
+      "swipe_at": "\"My little sister Mia walked through that door and never came back.\"",
+      "sag": "'It was still partly me, so I wrote in the air.' to 'They crumbled, because the rule had to let us out.' — I didn't get how writing in the air beats the rule",
+      "switch": [
+        "I wrote 'ALONE' in the air with my finger. My reflection copied me with the glowing pen, and the word lit up: 'Blokko never leaves… alone.' (show it so I get it)",
+        "My little sister Mia went to bed one night, and in the morning there was a door in her wall and no Mia. (Mia needs to be in Part 1 or 2, she came out of nowhere)",
+        "Outside, Dex yelled, 'Can I knock with my head?' BONK. 'Ow. No.' (more dumb jokes, this part is too serious)"
+      ]
+    }
+  }
+}

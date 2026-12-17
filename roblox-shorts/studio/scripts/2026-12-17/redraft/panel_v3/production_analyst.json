@@ -1,0 +1,120 @@
+{
+  "analyst": "Production Analyst",
+  "scripts": {
+    "06_sneeze_teleport_v3": {
+      "theme": "comedy",
+      "scores": {
+        "hook": 8,
+        "clarity": 8,
+        "bad_guy": 7,
+        "momentum": 7,
+        "jokes": 8,
+        "boom": 6,
+        "outcome": 8,
+        "finish": 7,
+        "makes_sense": 6,
+        "can_make": 6
+      },
+      "verdict": "FRESH",
+      "swipe_at": "none",
+      "sag": "38-50 s: vacuum/bald-cat/bubble days are three new sets (every dust spot in town, a street of bald cats, the bubble) for one repeated beat; 'allergic to dust, socks, and loud colors' (line 30) names three things a picture can't show in one shot",
+      "switch": [
+        "Line 30: \"I'm allergic to everything. Even sneezing.\" (one gag, no three-prop insert shot to storyboard)",
+        "Lines 32-33: \"Sneeze one: the mayor's office, right onto his desk.\" / \"Sneezes two through thirty-nine: the same llama farm.\" (drops the mayor-in-bathtub shot: kid-safe/awkward risk and an extra set)",
+        "Lines 52-53: \"Gary's farm sits right behind the school, and the gym window was wide open.\" / \"Pip's box sat on the stage, lid up.\" (one wide shot that shows farm, window and box together so the payoff reads without a cut-away)"
+      ]
+    },
+    "09_shush_monster_v3": {
+      "theme": "spooky comedy",
+      "scores": {
+        "hook": 8,
+        "clarity": 7,
+        "bad_guy": 8,
+        "momentum": 7,
+        "jokes": 7,
+        "boom": 8,
+        "outcome": 7,
+        "finish": 7,
+        "makes_sense": 6,
+        "can_make": 6
+      },
+      "verdict": "FRESH",
+      "swipe_at": "none",
+      "sag": "46-50 s: 'I grabbed Tia's book and tiptoed off' then 'I landed by Tia, and the book fell open on the floor' needs a scale-change set (characters standing inside a book page on the floor) that is the single costliest shot; the pen 'ran out of ink' needs a pen close-up (hand close-up risk)",
+      "switch": [
+        "Line 33: \"That pen wrote ninety-nine rules today. It was almost out of ink.\" (plants the dry pen so the payoff isn't luck, and the payoff can be heard, not shown in a hand close-up)",
+        "Line 49: \"I landed by Tia, inside a giant pirate ship, and our book lay open on the floor.\" (tells storyboard the book interior is a normal Roblox ship set, not a 2D page)",
+        "Line 35: \"A book flopped open, and a cat in a tiny hat meowed at me.\" (the gag is a 3D cat popping out, not a picture on a page, which would read as illustrated text art)"
+      ]
+    },
+    "s2_p1_we_knocked_v3": {
+      "theme": "horror mystery",
+      "scores": {
+        "hook": 8,
+        "clarity": 7,
+        "bad_guy": 7,
+        "momentum": 7,
+        "jokes": 7,
+        "boom": 8,
+        "outcome": 5,
+        "finish": 8,
+        "makes_sense": 6,
+        "can_make": 7
+      },
+      "verdict": "FRESH",
+      "swipe_at": "none",
+      "sag": "12-18 s: the crossing guard info dump ('Long dark coat, glowing pen, and fine print') is three lines of telling with no new image; 'fine print' implies readable text the picture can't show",
+      "switch": [
+        "Lines 25-26: \"Long dark coat, glowing pen. He only has one rule:\" / \"'Knock three times, and the house knocks back.'\" (removes 'fine print', which storyboard would draw as readable text)",
+        "Line 31: \"Last night, I bet Dex a pizza he wouldn't knock.\" (fixes 'Last night' vs 'Tonight' tense hole)",
+        "Line 28: \"Everyone stays away, even in the snow. Except us.\" (establishes the snow early so the snowball-fight/worm-in-snow ending isn't a sudden new set)"
+      ]
+    },
+    "s2_p2_dex_isnt_dex_v3": {
+      "theme": "horror mystery",
+      "scores": {
+        "hook": 7,
+        "clarity": 7,
+        "bad_guy": 6,
+        "momentum": 8,
+        "jokes": 7,
+        "boom": 6,
+        "outcome": 7,
+        "finish": 8,
+        "makes_sense": 6,
+        "can_make": 6
+      },
+      "verdict": "ROTTEN",
+      "swipe_at": "none",
+      "sag": "none (but the Rulemaker doesn't appear until ~56 s, and the copy-test gags at 8-30 s are hand/prop close-ups: soup with a fork, sneaker on his hand, pen hand-off)",
+      "switch": [
+        "Line 23: \"At lunch, it tried to drink its soup through its ear.\" (a wide, readable full-body gag instead of a fork-in-hand close-up)",
+        "Lines 33-34: \"That night, we climbed Crow Hill again.\" / \"In the top window, the tall man clicked his pen, waiting.\" (gets the villain on screen by ~22 s instead of 56 s)",
+        "Line 57: \"His glowing pen was tracing my shadow on the wall.\" (a drawing 'of me' must show a recognizable picture on paper; a shadow trace is one wide shot and reads instantly)"
+      ]
+    },
+    "s2_p3_rulemakers_house_v3": {
+      "theme": "horror mystery",
+      "scores": {
+        "hook": 6,
+        "clarity": 5,
+        "bad_guy": 7,
+        "momentum": 7,
+        "jokes": 5,
+        "boom": 6,
+        "outcome": 6,
+        "finish": 7,
+        "makes_sense": 4,
+        "can_make": 6
+      },
+      "verdict": "ROTTEN",
+      "swipe_at": "Line 29: \"My little sister Mia walked through that door and never came back.\" (a brand-new character and a wall door in the final part, after three rules; new viewers are lost and returning viewers ask 'since when?')",
+      "sag": "42-48 s: the Rulemaker tosses the pen back and leaves (villain hands the hero the win), then 'I wrote in the air' forces a glowing-text-in-air shot that breaks the no-readable-text rule, and 'read them out loud' has no clear 'them'",
+      "switch": [
+        "Line 42: \"The Rulemaker set the pen on the desk, smirked, and walked upstairs. Rules can't be unwritten.\" (gives a reason he leaves it; no toss/catch hand shot)",
+        "Lines 46-48: \"It was still partly me, so I mimed writing, big and slow.\" / \"My reflection copied me with the glowing pen, a glowing streak, no letters.\" / \"Then it winked and said, 'Blokko never leaves\u2026 alone.'\" (no readable air-text; the new rule is spoken)",
+        "Line 29: \"Last year, my little sister Mia went through that wall door. Nobody remembers her either.\" (ties Mia to the forgetting rule so she isn't a random new reveal; or cut Mia and end on the wall door knocking)"
+      ]
+    }
+  }
+}

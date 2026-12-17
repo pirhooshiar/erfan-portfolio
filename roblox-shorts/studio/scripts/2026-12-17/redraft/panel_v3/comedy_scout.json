@@ -1,0 +1,75 @@
+{"analyst": "Comedy Scout",
+ "method": "~4 words/s, cumulative over narrated lines only (# lines skipped).",
+ "scripts": {
+  "06_sneeze_teleport_v3": {
+   "theme": "comedy",
+   "jokes": ["~4.5s mom in the fridge", "~7.5s half a haircut on the roof", "~10s mail by raft", "~19s tissue burrito", "~27s mayor's bathtub with the mayor in it", "~29-31s same llama farm / Gary spits", "~42s Gary. Spit.", "~46s bald cats are worse / double spit", "~54s hamster ball", "~55s stuck in the door", "~60s only the towel cape vanished", "~65s allergic to bubbles", "~67s saved-up SPLAT", "~69s Gary never blinks", "~81s towel cape on my face", "~83s 'Bless you!'", "~90s BEEP-CHOO", "~91s Gary spits on robots too"],
+   "gaps_over_10s": ["~31s to ~42s (11s): Pip's magic-show setup, no joke", "~69s to ~81s (12s): plan beat (farm behind school, practice, staring) is all setup"],
+   "scores": {"hook": 8, "clarity": 8, "bad_guy": 8, "momentum": 7, "jokes": 8, "boom": 6, "outcome": 7, "finish": 8, "makes_sense": 6, "can_make": 6},
+   "verdict": "FRESH",
+   "swipe_at": "none",
+   "sag": "~31-42s: 'So the mayor sent the Bless-Bot after me. / But Friday was my little brother Pip's magic show. / His big trick...' is three straight setup lines with no laugh",
+   "switch": [
+    "His big trick: I climb in his box, sneeze, and vanish. Last rehearsal I vanished into Gary's water bucket.",
+    "So I stared like Gary, eyes burning, no blinking. Gary was proud. He spat anyway.",
+    "Sneezes two through thirty-nine: the same llama farm. Sneeze forty: also the llama farm. (kills the 'why always the farm?' comment by owning it as a gag)"
+   ]
+  },
+  "09_shush_monster_v3": {
+   "theme": "spooky comedy",
+   "jokes": ["~11s bean-cookbook kid", "~17.5s burps, socks, and 'pickle'", "~20.5s wig in the fish tank", "~28.5s ninety-nine rules today", "~31s serious fish face", "~34s cat in a tiny hat", "~38s Tia crosses her eyes", "~46s pickle breath / eye twitch", "~51s the monster smiles because it loves rules", "~58s trips on its own bookmark, faceplant", "~71s loudest armpit toot", "~73s book falls on its head", "~79s pen out of ink", "~83s serious 'Pickle.'", "~86.5s tiny board book about ducks", "~90.5s beans kid holding a bean", "~92.5s 'Rules are rules.' turned back"],
+   "gaps_over_10s": ["~59s to ~71s (12s): landing in the book, lip wobble, 'the rule said anyone' logic line"],
+   "scores": {"hook": 8, "clarity": 7, "bad_guy": 8, "momentum": 8, "jokes": 8, "boom": 8, "outcome": 7, "finish": 8, "makes_sense": 7, "can_make": 6},
+   "verdict": "FRESH",
+   "swipe_at": "none",
+   "sag": "~62-68s: 'I landed by Tia... Her lip wobbled... But the rule said anyone' - mood + logic with no laugh, right after the big faceplant",
+   "switch": [
+    "I landed by Tia, face-first in a pile of pirate gold. Chocolate coins. Tia had eaten half.",
+    "The catch: the rule counts anyone who laughs. Anyone. Even the librarian's goldfish. (plants 'anyone' with a laugh instead of a flat rule line)",
+    "Its laugh two: every book whispered its name, which is Gerald. (gives laugh two a punchline instead of a repeat)"
+   ]
+  },
+  "s2_p1_we_knocked_v3": {
+   "theme": "horror mystery",
+   "jokes": ["~6s mail lady throws letters", "~7.5s pizza by slingshot", "~9.5s dog came back meowing", "~25s worm like a fish on a dock", "~30s 'I'm not scared, I'm stretching.'", "~31s stretched for ten minutes", "~33-35s knocked on the mailbox / 'That's a mailbox, Dex.'", "~40s worm on the porch", "~46.5s 'Who's there?' / punch", "~55-57s coat rack sneezes a sweater / 'Coat racks don't sneeze.'", "~60s kid stuck mid-sneeze forever", "~74s 'I'm being stretched!'", "~83s 'Told you, I was stretching.'", "~91s smooth as butter"],
+   "gaps_over_10s": ["~9.5s to ~25s (15.5s): crossing guard, fine print, top window, crew intro - no joke", "~60s to ~74s (14s): paintings, mirror, Rulemaker, reflection grab - scary but no laugh"],
+   "scores": {"hook": 8, "clarity": 7, "bad_guy": 7, "momentum": 7, "jokes": 7, "boom": 8, "outcome": 5, "finish": 8, "makes_sense": 6, "can_make": 7},
+   "verdict": "FRESH",
+   "swipe_at": "none (closest risk ~11-18s: 'The crossing guard says a tall man built it.' - exposition right after the hook)",
+   "sag": "~11-22s: crossing guard / coat and pen / fine print / top window / 'Me, Juno...' is five setup lines with zero jokes",
+   "switch": [
+    "The crossing guard says a tall man built it. She won't cross that street. She's a crossing guard.",
+    "Tonight, I bet Dex a pizza he wouldn't knock. (fix: line 2 says 'Last night, we did' - make both the same night: 'Last night, I bet Dex a pizza he wouldn't knock.')",
+    "Dex made a goofy face. His reflection didn't copy it. It made a better one."
+   ]
+  },
+  "s2_p2_dex_isnt_dex_v3": {
+   "theme": "horror mystery",
+   "jokes": ["~11s soup with a fork", "~12.5s laughs one second late", "~14s 'Nice cat.'", "~20s 'Maybe he took lessons.'", "~25s sneaker on his hand like a puppet, 'Fits great.'", "~26s Juno's eyebrow", "~31s glass like cold pudding", "~40.5s man waves 'bye' as he arrives", "~51.5s tiny fuzzy kid beard", "~53-56s 'a whole year' / 'one day' / 'Long day.'", "~70s 'Can I shave first?' / 'No.'", "~87s 'His mom didn't notice that either.'"],
+   "gaps_over_10s": ["~0s to ~11s (11s): recap opening, no joke", "~41s to ~51.5s (11s): faded kids on the swings, promise", "~56s to ~70s (14s): see-through arm + the 'flipped / knock from inside' explanation", "~70s to ~87s (17s): desk, drawing, knock, door bursts - the climax has no laugh"],
+   "scores": {"hook": 7, "clarity": 8, "bad_guy": 6, "momentum": 7, "jokes": 7, "boom": 7, "outcome": 6, "finish": 8, "makes_sense": 6, "can_make": 7},
+   "verdict": "ROTTEN",
+   "swipe_at": "none (soft risk ~0-9s: 'Knock three times, and the house knocks back.' is a recap line before anything new happens)",
+   "sag": "~57-70s: 'his arm was turning see-through... I knocked on that house a hundred times... Everything here is flipped... You knocked from outside...' is four lines of explaining; the Rulemaker then just sits and draws while we escape",
+   "switch": [
+    "At a dusty desk sat the tall man who built this house. He looked up, and his pen started writing 'the door won't open.' (villain acts against us during the climax instead of drawing)",
+    "I pounded the door from inside. Knock, knock, knock. Dex knocked too. With his beard.",
+    "Yesterday, its mirror swallowed my best friend Dex. Something else walked home in his hoodie, and it ate soup with a fork. (merge recap into the first joke so a laugh lands by ~6s)"
+   ]
+  },
+  "s2_p3_rulemakers_house_v3": {
+   "theme": "horror mystery",
+   "jokes": ["~13.5s cereal pours up", "~16s 'bye' for 'hi'", "~20s 'You smell like the Backwards.'", "~30s house parked crooked", "~33s door held with a trash can", "~52.5s 'Can I knock with my head?'", "~59s 'Bye.' 'Sorry. Hi.'", "~72s wobbly chain (weak)", "~82.5s cereal pours down. 'Mostly.'"],
+   "gaps_over_10s": ["~0s to ~13.5s (13.5s): recap + Rulemaker description, no joke", "~33s to ~52.5s (19.5s): desk, failed knock, two new rules, bricks - longest dry stretch in the set", "~59s to ~82.5s (23s): the whole solve (nose scratch, writing in air, 'alone', chain, colors back) has no real laugh", "~82.5s to end (14s): cliffhanger, no joke (acceptable for a finale tag)"],
+   "scores": {"hook": 6, "clarity": 6, "bad_guy": 8, "momentum": 7, "jokes": 5, "boom": 6, "outcome": 7, "finish": 7, "makes_sense": 5, "can_make": 6},
+   "verdict": "ROTTEN",
+   "swipe_at": "~5-9s: 'Yesterday, I knocked my way out, but my reflection stayed inside. / The Rulemaker, the tall man who built that house, gave it his glowing pen.' - two recap lines before anything new",
+   "sag": "~33-52s and ~59-82s: no laughs for 20+ s twice; 'It was still partly me, so I wrote in the air' / 'Blokko never leaves... alone' is a lawyer-word trick a 10-year-old won't follow (why does 'never leaves alone' make the bricks crumble?). Mia is brand new at ~28s in the last part.",
+   "switch": [
+    "Rule one: my cereal pours up. I've been eating breakfast off the ceiling. (open the episode on this joke at ~3s, push the recap after it)",
+    "I wrote 'Blokko leaves' in the air. My reflection copied me with the pen, but it can't spell. 'Blokko leevs.' Close enough. The bricks crumbled. (simpler, funnier solve than 'never leaves... alone')",
+    "The Rulemaker wrote one more rule. Outside, Dex knocked with his head. Twice. 'Still nothing,' he said. 'Also, ow.' (fills the 20s dry stretch inside the trap)"
+   ]
+  }
+ }
+}
