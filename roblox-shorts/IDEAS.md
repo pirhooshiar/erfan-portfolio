@@ -40,3 +40,12 @@ Every idea needs a strange world rule **and** a twist. Keep it visual and kid-fr
 - Vary the opening phrase: "In my town, …" / "In this town, …" / "At my school, …" instead of always
   "In this world, …". Owner: viewers may expect a Roblox thing from "in this world"; change it up here
   and there. Run it as A/B test T1 (studio/brain/AB_TESTS.md), not before ep10.
+
+## Trend-based seeds (Roblox Trend Researcher, Dec 17): mechanics only, our own stories
+- In this world, whatever you steal becomes yours forever. Someone stole my sister's laugh.
+- In this world, when you trip, you go full ragdoll for an hour. (physical comedy)
+- In this world, the last kid out of the building at 3 PM is locked in forever. (escape, ticking clock)
+- In this world, you grow one block every time someone says your name. (+1 growth)
+- In this world, at night one person in your house is a copy. Tonight there are two moms. (spot-the-difference)
+- In this world, every Friday the town votes on a disaster. The ducks voted tsunami.
+- Villain episodes: The Rulemaker writes a new rule; a kid reads the fine print (see studio/strategy/main_villain.md).

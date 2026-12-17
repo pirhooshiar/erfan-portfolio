@@ -40,6 +40,13 @@
 |---|---|---|
 | Hype Editor | Writers' Room (under the Writers' Room Manager; also checks the Voice) | Owner: "monitors the script writer and the narrator to make sure the story is moving along… hook, what's going on, who's the bad guy, hype it up, boom, then the trade-off… making sure the CTA is in it." Our openings are strong but middles go dull. Tool: `pipeline/check_story.py`. Brief: `managers/hype_editor.md`. |
 
+## Dec 17, night: Roblox Trend Researcher + villain variety (owner request)
+| Hire | Department | Why |
+|---|---|---|
+| Roblox Trend Researcher | Strategy (under the Strategy Manager) | Owner: "Have a researcher that does themes on the game. What is the new gameplay stuff that's going on that's super popular? Maybe we could animate that stuff." Weekly pull to `studio/research/roblox_trends.md`; 3 of every 10 factory scripts are trend-based; mechanics only, no game names or characters. |
+
+Plus the rule change: at most 1 school-bully villain per factory round, and a recurring main villain (`studio/strategy/main_villain.md`; the owner picks).
+
 ## Dec 17, evening: Test Planner (owner request)
 | Hire | Department | Why |
 |---|---|---|

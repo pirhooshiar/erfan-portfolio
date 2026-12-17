@@ -12,6 +12,16 @@ owner or the Director's weekly review removes one.
   their money. *(owner, Dec 17: "Don't just agree with me")*
 
 ## Writers' Room
+- **Stop defaulting to the school bully (owner, Dec 17 evening): "the school bully is overdone… don't be
+  so one-dimensional… bring an evil guy."** In each Script Factory round of 10, at most 1 school-bully
+  villain. Rotate villain types: a greedy mayor, a rogue robot or AI, a hacker who rewrites the rules,
+  a witch or wizard, a sneaky shopkeeper, a monster with a rule, a pirate or space captain, a cursed toy,
+  a copy of someone you love, the hero's own clone, the weather itself, a rival family. Plus a recurring
+  main villain across episodes (see `studio/strategy/main_villain.md`). Every villain wants something
+  specific, so the stakes are clear. *(owner)*
+- **Use what kids are playing now (owner, Dec 17).** 3 of every 10 factory scripts are built on a current
+  Roblox trend from `studio/research/roblox_trends.md` (the mechanic or feeling, never a game's name or
+  characters). *(owner)*
 - **The opening must match the picture, in order (owner, Dec 17: "the unibrow part makes no sense… the
   beginning is shit").** ep08 said "woke up with a unibrow" over a shot with no unibrow, before the viewer
   knew he had swapped. State the rule plainly first ("on your birthday, you swap bodies with another

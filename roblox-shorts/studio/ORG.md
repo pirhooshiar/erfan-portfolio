@@ -25,7 +25,7 @@
 | Packaging | Packaging Manager (`managers/packaging_manager.md`) | Packaging Lead | Title Writer, Thumbnail Designer | `metadata.md`, `thumbnail.jpg` |
 | Audience & Growth | Growth Manager (`managers/data_manager.md`) | Community Lead (`managers/comment_manager.md`, hourly 24/7 Community Watch) | Analyst, Trend Scout, Release Scheduler, **Test Planner** | reports, `comments.md`, post time |
 | Operations | Operations Manager (`managers/main_manager.md`) | Ops Lead | Budget Keeper, Pipeline Mechanic, Archivist | ledger, checks, commits |
-| Strategy | Strategy Manager (`managers/strategy_manager.md`) | Compilation Strategist | Gameplay Strategist, Channel Researcher | `studio/strategy/*.md` proposals |
+| Strategy | Strategy Manager (`managers/strategy_manager.md`) | Compilation Strategist | Gameplay Strategist, Channel Researcher, **Roblox Trend Researcher** | `studio/strategy/*.md` proposals |
 
 ## Daily flow
 Director opens (reads the brain, sets each Manager's goal) → **Script Factory** (`managers/script_factory.md`: 10 scripts → panel → 3 → critic → 2 → editor → Head Critic → SLATE.md; 0 credits) → Growth (report, post time) → Writers'
@@ -47,6 +47,11 @@ Community (comments) → Operations pre-check (rules + `check_assets`, `check_pa
   Critic picks 2; the Script Editor refines them; the Head Critic certifies (all story criteria ≥ 8) and ranks
   main vs backup; the Slate Keeper keeps `studio/scripts/SLATE.md` 7 days ahead (main + backup per day).
   Brief: `managers/script_factory.md`.
+- **Roblox Trend Researcher (Strategy, reports to the Strategy Manager; owner request Dec 17):** every Sunday
+  pulls the most-viewed Roblox videos of the last 30 days (Apify YouTube scraper) and turns the hot gameplay
+  mechanics into story seeds in `studio/research/roblox_trends.md`. Mechanics only: never a game's name, characters
+  or logos. Feeds the Script Factory (3 of every 10 scripts are trend-based) and a quick daily top-20 check for
+  anything brand new.
 - **Test Planner (Audience & Growth, reports to the Growth Manager; owner request Dec 17):** comes up
   with small A/B tests from our numbers so the owner doesn't have to. One change per test, prediction
   written first (DECISIONS.md), decided at 48 h on the owner's Studio numbers, no extra credits without
