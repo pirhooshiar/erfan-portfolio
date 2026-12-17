@@ -356,7 +356,7 @@ header.top .clock{margin:0}
  <div class="card wide research"><h2>Rival research: Bloxy Productions &amp; TeamDeam</h2>
   <div class="rgrid"><div><div class="big" style="color:#2ee6a6">496k</div><p class="note" style="margin-top:2px">Bloxy subscribers in 10 weeks</p></div><div><div class="big" style="color:#2ee6a6">2:30–3:00</div><p class="note" style="margin-top:2px">their Short length (ours 60–70 s)</p></div><div><div class="big" style="color:#2ee6a6">1–5 a day</div><p class="note" style="margin-top:2px">uploads, plus compilations</p></div></div>
   <ul class="howl" style="margin-top:12px"><li><b>Story engine:</b> strange rule → 15–25 s of jokes about the world → “everyone except me” → deadline → planted clues → twist that re-reads them → the rule’s loophole wins in public.</li><li><b>Hidden call to action:</b> the last line sends the viewer to act in real life (send it to mom, check your own name). Nobody says “subscribe”.</li></ul>
-  <button type="button" class="btn" id="rsbtn">Read the full report</button></div>
+  <button type="button" class="btn" id="rsbtn">Read the full report</button> <button type="button" class="btn" id="rtbtn" style="background:#ffd23f;color:#22200a">Roblox trends report</button></div>
  <div class="card"><h2>How the studio works</h2><ul class="howl">
   <li><b>You own it.</b> The Studio Director runs it as your chief of staff: Director → 8 Managers → Leads → agents.</li>
   <li><b>Every morning at 7:41 AM ET</b> the daily run makes the episode: data, script, art, animation, sound, packaging, comments, then the Director’s final review.</li>
@@ -406,7 +406,8 @@ const HIRES=[
  ["Dec 17","Gameplay Strategist","Works out what a gameplay strategy looks like for Blokko"],
  ["Dec 17","Channel Researcher","Owner: study how Bloxy Productions and TeamDeam write and grow so fast"],
  ["Dec 17","Hype Editor","Owner: someone who keeps the script and narration moving and hyped, with the CTA in it"],
- ["Dec 17","Test Planner","Owner: one A/B test at a time, so every episode teaches us something"]
+ ["Dec 17","Test Planner","Owner: one A/B test at a time, so every episode teaches us something"],
+ ["Dec 17","Roblox Trend Researcher","Owner: find the hot new Roblox gameplay we could turn into stories"]
 ];
 const BRIEF={
  "Studio Director":"Runs the studio. Opens each day by reading the Studio Brain and setting each Manager’s goal, does the final review of every episode (APPROVE or SEND BACK, one round), routes every note to ONE Manager in <code>brain/FEEDBACK.md</code>, logs scored predictions in <code>brain/DECISIONS.md</code>, and closes by updating agents.json, DAILY.md and this page. Hires and retires. Brief: <code>managers/studio_director.md</code>.",
@@ -448,6 +449,7 @@ const BRIEF={
  "Channel Researcher":"Studies the two fastest-growing rivals, Bloxy Productions and TeamDeam: every Sunday pulls their newest Shorts and videos (public data via Apify), tracks subs, views per video, upload rate and outliers, breaks the top 3 new outliers into hook, setup, conflict, re-hooks, twist and loop, and adds what transfers to HOOKS.md and LESSONS.md as “rival research”. Never copies a story, character or line. Reports to the Strategy Manager. Output: <code>studio/research/rival_storytelling.md</code>.",
  "Hype Editor":"Watches the Script Writer and the Voice so the story keeps moving and gets more exciting. Every script follows the beat map: hook → what’s going on → who’s the bad guy → hype it up → BOOM → the trade-off → hidden call to action. Gate 1 checks the script before credits are spent, gate 2 checks the narration’s pace. Can send a script or narration back once per episode with exact line fixes. Tool: <code>pipeline/check_story.py</code>. Reports to the Writers’ Room Manager. Brief: <code>managers/hype_editor.md</code>.",
  "Test Planner":"Comes up with the studio’s A/B tests and runs them one at a time: each episode changes ONE thing (an “In my town” opening, a hook style, a post time…), with a prediction and a 48 h check. Owns <code>studio/brain/AB_TESTS.md</code> (rules plus the test backlog). Reports to the Growth Manager.",
+ "Roblox Trend Researcher":"Every Sunday finds what kids are playing and watching on Roblox right now (public YouTube data) and turns the mechanic or feeling of each trend into “In this world” story ideas. 3 of every 10 factory scripts are trend-based. Never uses a game’s name, characters, logos, maps or catchphrases. Reports to the Strategy Manager. Output: <code>studio/research/roblox_trends.md</code>.",
  "Archivist":"Commits text files and thumbnails only, never videos or the Numbers track; pushes."
 };
 const SKIN=["#f3cfb3","#e8b48f","#d19a6e","#b07a52","#8d5a3b","#6b4129","#f0c3a0","#c58c63"];
@@ -600,6 +602,7 @@ function tickClock(){try{const {h,m}=etNow(),now=h*60+m;const toWatch=(14-m+60)%
  const c2=document.getElementById("clock2");if(c2){c2.textContent="";for(const t of [a,w]){const sp=document.createElement("span");sp.textContent=t;c2.append(sp)}}}catch(e){}}
 tickClock();setInterval(tickClock,30000);
 document.getElementById("rsbtn").onclick=e=>{last=e.currentTarget;openProposal({title:"Rival research: Bloxy Productions & TeamDeam",status:"",owner:"Channel Researcher",file:"studio/research/rival_storytelling.md",summary:"How the two fastest-growing rivals write, pace and end their stories, and what Blokko should test."})};
+document.getElementById("rtbtn").onclick=e=>{last=e.currentTarget;openProposal({title:"Roblox trends: what kids are playing right now",status:"",owner:"Roblox Trend Researcher",file:"studio/research/roblox_trends.md",summary:"Hot Roblox gameplay this month, turned into story mechanics we can use (no game names or characters)."})};
 window.studioBrief=n=>BRIEF[n]||"";window.studioLessons=d=>LESSONS[d==="Bridge"?"Whole studio":d]||[];
 function open(i){
  const {a,dept,color,role,up}=AG[i],s=stat(a.status);
