@@ -1,0 +1,295 @@
+<meta charset="utf-8">
+<title>Blokko Studio</title>
+<meta name="claude:search" content="A live view of an AI cartoon studio drawn as a spaceship seen side-on: a bridge with the studio director and seven coloured department modules full of small blocky avatars at their consoles. Each avatar has a name tag, a status light and a speech bubble with its current task; tap one to read its brief. Below the ship sit the episode pipeline, a credits gauge, a views chart and the hiring log. Like an agent-office or ant-farm simulation of a YouTube Shorts studio.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--space:#060a19;--space2:#0d1533;--hull:#18213f;--hull2:#222d52;--line:#33406c;--ink:#eef2ff;--dim:#a9b4d6;--accent:#ffd23f;--working:#4be08a;--done:#3ec7ff;--waiting:#ffb020;--idle:#8b95b4;--blocked:#ff5470;--bubble:#ffffff;--bubbleInk:#121a33}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--space)}
+body{margin:0;background:
+ radial-gradient(1.2px 1.2px at 12% 8%,#fff8 50%,transparent),radial-gradient(1px 1px at 78% 4%,#fff9 50%,transparent),
+ radial-gradient(1.4px 1.4px at 44% 16%,#fffa 50%,transparent),radial-gradient(1px 1px at 90% 30%,#fff7 50%,transparent),
+ radial-gradient(1px 1px at 6% 42%,#fff6 50%,transparent),radial-gradient(1.3px 1.3px at 64% 55%,#fff6 50%,transparent),
+ radial-gradient(1px 1px at 24% 70%,#fff5 50%,transparent),radial-gradient(1px 1px at 86% 82%,#fff6 50%,transparent),
+ radial-gradient(900px 500px at 85% -10%,#2a2f7a66,transparent),linear-gradient(180deg,var(--space),var(--space2) 60%,var(--space));
+ background-attachment:fixed;color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;margin:0;line-height:1.05}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:8px}
+h1{font-size:clamp(34px,6vw,52px);font-weight:700}
+.today{font-size:17px;max-width:70ch;margin:10px 0 4px}
+.meta{color:var(--dim);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 16px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--idle);box-shadow:0 0 0 2px #0006}
+.working .dot,.dot.working{background:var(--working);box-shadow:0 0 8px var(--working)}
+.done .dot,.dot.done{background:var(--done)}
+.waiting .dot,.dot.waiting{background:var(--waiting);box-shadow:0 0 6px var(--waiting)}
+.blocked .dot,.dot.blocked{background:var(--blocked);box-shadow:0 0 8px var(--blocked)}
+
+/* ship */
+.ship{position:relative;margin-top:8px}
+.bridge{position:relative;border-radius:min(220px,40vw) min(220px,40vw) 22px 22px/140px 140px 22px 22px;background:linear-gradient(180deg,var(--hull2),var(--hull));border:2px solid var(--line);padding:clamp(56px,9vw,90px) clamp(14px,3vw,32px) 22px;overflow:hidden}
+.bridge::before{content:"";position:absolute;left:12%;right:12%;top:14px;height:clamp(70px,12vw,120px);border-radius:999px 999px 18px 18px;background:radial-gradient(120px 120px at 80% 70%,#ff7a45 0,#b8336a 45%,transparent 47%),radial-gradient(1px 1px at 20% 40%,#fff 50%,transparent),radial-gradient(1px 1px at 50% 20%,#fff 50%,transparent),radial-gradient(1.5px 1.5px at 35% 70%,#fff 50%,transparent),linear-gradient(180deg,#05081a,#1a2160);border:3px solid #3b4a80;opacity:.9}
+.bridge-in{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 22px;align-items:end}
+.bridge h2{font-size:15px;color:var(--accent);font-weight:600;margin-bottom:6px}
+.change{background:#0b1230cc;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:10px 14px;font-size:15px}
+.change b{color:var(--accent);font-family:Fredoka,sans-serif;font-weight:600}
+.pipe{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:6px}
+.pipe li{background:#0b1230;border:1px solid var(--line);border-radius:10px;padding:8px 8px 7px;font-size:13px;line-height:1.2;display:flex;flex-direction:column;gap:4px}
+.pipe li i{font-style:normal;color:var(--dim);font-size:12px}
+.pipe li.done{border-color:var(--done);background:#0d2340}.pipe li.done i{color:var(--done)}
+.pipe li.working,.pipe li.now{border-color:var(--working);background:#0e2b26}.pipe li.working i,.pipe li.now i{color:var(--working)}
+.pipe li.blocked{border-color:var(--blocked)}.pipe li.blocked i{color:var(--blocked)}
+.pipe li b{font-weight:800}
+.spine{width:46px;height:26px;margin:0 auto;background:repeating-linear-gradient(180deg,var(--hull2) 0 6px,var(--hull) 6px 9px);border-inline:2px solid var(--line)}
+.deck{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.mod{--c:#888;position:relative;border-radius:22px;background:linear-gradient(180deg,var(--hull2),var(--hull) 40%);border:2px solid var(--line);overflow:hidden;display:flex;flex-direction:column}
+.mod>header{background:var(--c);color:#10142a;padding:10px 14px 9px 46px;position:relative;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.mod>header::before{content:"";position:absolute;left:12px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#c6e6ff,#2b4b8a 70%);border:3px solid #10142a55}
+.mod h3{font-size:20px}
+.mod header small{font-weight:800;font-size:13px;opacity:.8;white-space:nowrap}
+.floor{flex:1;padding:14px 12px 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:12px 10px;background:linear-gradient(180deg,transparent 0 70%,color-mix(in srgb,var(--c) 14%,transparent)),repeating-linear-gradient(90deg,transparent 0 47px,#ffffff08 47px 48px)}
+
+/* station */
+.st{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;border-radius:14px;padding:6px 4px 8px;min-height:44px;-webkit-tap-highlight-color:transparent}
+.st:hover{background:#ffffff0d}
+.st:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bubble{position:relative;background:var(--bubble);color:var(--bubbleInk);font-size:13px;line-height:1.25;font-weight:700;border-radius:12px;padding:6px 8px;width:100%;text-align:center;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em}
+.bwrap{position:relative;width:100%}
+.bwrap::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--bubble)}
+.idle .bubble,.done .bubble{background:#dfe5f5}
+.idle .bwrap::after,.done .bwrap::after{border-top-color:#dfe5f5}
+.fig{position:relative;width:76px;height:84px;margin-top:2px}
+.av{position:absolute;left:18px;bottom:20px;width:40px;height:56px;overflow:visible}
+.desk{position:absolute;left:0;right:0;bottom:0;height:26px;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,#56607f,#3a4262);box-shadow:0 6px 0 #0005}
+.desk::before{content:"";position:absolute;left:4px;top:-17px;width:24px;height:16px;border-radius:3px;background:#0b1230;border:2px solid #56607f}
+.desk::after{content:"";position:absolute;left:8px;top:-12px;width:14px;height:6px;border-radius:1px;background:linear-gradient(90deg,var(--c) 0 60%,#ffffff55 60%);opacity:.9}
+.idle .desk::after{opacity:.25}
+.lead .desk{background:linear-gradient(180deg,#6d6a4a,#4a4836)}
+.tag{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 6px;font-weight:800;font-size:13px;line-height:1.2;text-align:center}
+.tag .dot{width:9px;height:9px}
+.chip{font:700 12px/1 Nunito,sans-serif;border-radius:999px;padding:3px 7px;white-space:nowrap}
+.newh{background:var(--accent);color:#2a2000}
+.leadc{background:var(--c);color:#10142a}
+.st .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.director .fig{width:96px;height:104px}
+.director .av{left:20px;width:56px;height:78px;bottom:22px}
+.director .bubble{font-size:14px;-webkit-line-clamp:4}
+.director{width:min(210px,42vw)}
+
+/* motion */
+@media (prefers-reduced-motion:no-preference){
+ .working .av{animation:bob 1.8s ease-in-out infinite}
+ .working .arm{animation:type .32s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}
+ .working .arm.r{animation-delay:.16s}
+ .working .desk::after{animation:blink 1.2s steps(2) infinite}
+ .waiting .av{animation:sway 3s ease-in-out infinite}
+}
+@keyframes bob{50%{transform:translateY(-3px)}}
+@keyframes type{to{transform:rotate(-14deg)}}
+@keyframes blink{50%{opacity:.45}}
+@keyframes sway{50%{transform:rotate(3deg)}}
+
+/* lower deck */
+.lower{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:#0e1634e6;border:2px solid var(--line);border-radius:18px;padding:16px 18px}
+.card h2{font-size:22px;margin-bottom:10px}
+.big{font:700 clamp(32px,5vw,44px)/1 Fredoka,sans-serif;color:var(--accent)}
+.gauge{height:16px;border-radius:999px;background:#0006;border:1px solid var(--line);overflow:hidden;margin:12px 0 8px}
+.gauge i{display:block;height:100%;background:linear-gradient(90deg,#ffb020,var(--accent));border-radius:999px}
+.kv{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--dim);font-size:14px}
+.kv b{color:var(--ink)}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.bar span:first-child{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track{position:relative;height:24px}
+.track i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--done)}
+.track i.top{background:var(--working)}
+.track em{position:absolute;top:2px;font-style:normal;font-weight:800;font-size:13px;padding-left:6px;white-space:nowrap}
+.note{color:var(--dim);font-size:13px;margin-top:10px}
+.hire{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hire li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;font-size:14px;line-height:1.35}
+.hire time{color:var(--dim);font-weight:700;font-size:13px}
+.hire b{display:block}
+.hire span{color:var(--dim)}
+.err{background:#3a1020;border:1px solid var(--blocked);border-radius:12px;padding:12px 14px}
+
+/* panel */
+.scrim{position:fixed;inset:0;background:#0009;z-index:9}
+.panel{position:fixed;z-index:10;right:0;top:0;bottom:0;width:min(380px,100%);background:var(--hull);border-left:2px solid var(--line);padding:20px 20px calc(24px + env(safe-area-inset-bottom,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-top:calc(20px + env(safe-area-inset-top,0px));overflow:auto;box-shadow:-20px 0 40px #0008}
+@media (max-width:600px){.panel{top:auto;left:0;width:100%;max-height:78vh;border-left:0;border-top:2px solid var(--line);border-radius:22px 22px 0 0;padding-left:max(20px,env(safe-area-inset-left,0px))}}
+.panel .x{all:unset;position:absolute;right:12px;top:calc(10px + env(safe-area-inset-top,0px));width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 24px/1 Fredoka,sans-serif;cursor:pointer;background:#ffffff12}
+.panel .x:focus-visible{outline:3px solid var(--accent)}
+.ph{display:flex;gap:14px;align-items:center;margin-bottom:12px;padding-right:44px}
+.ph svg{width:56px;height:78px;flex:none}
+.ph h2{font-size:26px}
+.ph p{margin:4px 0 0;color:var(--dim);font-size:14px}
+.pstat{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px;font-weight:800;font-size:14px}
+.ptask{background:var(--bubble);color:var(--bubbleInk);border-radius:12px;padding:10px 12px;font-weight:700;margin:0 0 14px}
+.panel h3{font-size:16px;color:var(--accent);margin:0 0 6px}
+.panel .brief{margin:0;font-size:15px}
+.panel code{font-size:13px;background:#0006;border-radius:4px;padding:1px 4px;overflow-wrap:anywhere}
+@media (max-width:520px){.bridge-in{grid-template-columns:1fr;justify-items:center}.bridge-in>div{width:100%}}
+</style>
+
+<header class="band"><div class="wrap">
+ <h1>Blokko Studio</h1>
+ <p class="today" id="today">Loading today's roster…</p>
+ <div class="meta"><span id="upd"></span><span id="count"></span></div>
+ <div class="legend" aria-label="Status lights">
+  <span><i class="dot working"></i>Working</span><span><i class="dot done"></i>Done</span><span><i class="dot waiting"></i>Waiting</span><span><i class="dot"></i>Idle</span><span><i class="dot blocked"></i>Blocked</span>
+ </div>
+</div></header>
+
+<main class="band" style="padding-top:8px"><div class="wrap">
+ <div class="ship" id="ship"></div>
+</div></main>
+
+<section class="band" style="padding-top:0"><div class="wrap lower">
+ <div class="card"><h2>Credits</h2><div id="credits"></div></div>
+ <div class="card"><h2>Views, last 48 h</h2><div id="views"></div></div>
+ <div class="card"><h2>Hiring log</h2><ul class="hire" id="hire"></ul></div>
+</div></section>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="pname" hidden>
+ <button class="x" id="px" aria-label="Close">×</button>
+ <div id="pbody"></div>
+</aside>
+
+<script>
+{
+const HIRES=[
+ ["Dec 16","Head Writer, Art Director, Producer","First managers: owner asked for review gates"],
+ ["Dec 17","Data Manager + Analyst","Owner wants decisions from data"],
+ ["Dec 17","Comment Manager","Comments drive engagement"],
+ ["Dec 17","Studio Director","A big manager who hires and keeps everyone on track"],
+ ["Dec 17","Animation Lead, Clip Animator, Motion QA","Fully animated format needs its own owner and quality gate"],
+ ["Dec 17","Release Scheduler","Posting time was guessed; Realtime showed a 9 AM–3 PM window"],
+ ["Dec 17","Trend Scout, Hook Scout","Type C needs a steady supply of proven hooks"],
+ ["Dec 17","Pipeline Mechanic","The hook-card bug shipped once; someone must own tool bugs"],
+ ["Dec 17","Packaging Lead","Titles and thumbnails had no owner; “In This World” wins"]
+];
+const BRIEF={
+ "Studio Director":"Runs the studio. Opens each day by setting one goal per department and the ONE change from the Data report, unblocks leads during the run, and closes by updating every agent’s status, writing DAILY.md and republishing this page. Hires when a problem repeats twice or a task has no owner; retires agents that add nothing for a week. Brief: <code>managers/studio_director.md</code>.",
+ "Head Writer":"Reviews one script before any credits are spent: new premise and twist versus every past story, a world rule strange enough to make people curious, kid-safe. Outputs <code>script.txt</code>, HOOKS.md, BLOKKO_SERIES.md. Brief: <code>managers/story_manager.md</code>.",
+ "Hook Scout":"Each Sunday runs /yt-viral on 5–10 rival “In this world” / Roblox story channels (public data via Apify) and adds the top 3 outlier hooks to HOOKS.md with views and multiple.",
+ "Script Writer":"Writes the script per PRODUCTION.md and voice.md: 205–240 words (60–70 s), hero acts at least every 5 s.",
+ "Series Keeper":"Keeps BLOKKO_SERIES.md true: characters, looks, open threads, and what Part 2 must pay off.",
+ "Art Director":"Reviews visuals twice: the plan before credits are spent (Gate A: budget, pacing) and the render before delivery (Gate B). Brief: <code>managers/visual_manager.md</code>.",
+ "Character Keeper":"Owns <code>assets/characters/*</code> and the character table; rejects any off-model, yellow-skin or LEGO image.",
+ "Scene Painter":"Makes the base scene images (PRODUCTION.md 4c).",
+ "Face Artist":"Makes the face-swap variants (PRODUCTION.md 4c).",
+ "Animation Lead":"Runs the 3-clip Grok Video Lite pilot, then the batch (PRODUCTION.md 4c). Owns the motion score check (every clip ≥ 20) and the still fallback. Never auto-retries.",
+ "Clip Animator":"Writes full-body action prompts with camera moves for every clip.",
+ "Motion QA":"Scores and frame-checks every clip: hands, faces, on-model. 20+ to pass.",
+ "Post Lead":"Runs <code>pipeline/audio.sh</code>, <code>pipeline/mix.sh</code> and <code>pipeline/render.py</code>; checks pacing, that the hook card shows in full and captions are spelled right. Output: <code>audio_mix.mp3</code>, <code>final.mp4</code>.",
+ "Voice":"Records the narration with <code>pipeline/audio.sh</code>.",
+ "Music Mixer":"Mixes with <code>pipeline/mix.sh</code>: “Numbers” the whole way.",
+ "Editor":"Renders with <code>pipeline/render.py</code>; pacing check, hook card fully shown, captions spelled right.",
+ "Packaging Lead":"Owns title and thumbnail. Output: <code>metadata.md</code>, <code>thumbnail.jpg</code>.",
+ "Title Writer":"Title starts “In This World, …” (the data says it wins), under 50 characters, emojis; linted with /yt-package title.py.",
+ "Thumbnail Designer":"Thumbnail with 2–4 words plus a sticker and a new colour scheme each time; linted with /yt-package.",
+ "Data Manager":"Reads the numbers and tells the Producer what to change. Never generates, uploads or comments publicly; costs no credits. Brief: <code>managers/data_manager.md</code>.",
+ "Analyst":"The Data Manager’s morning pull and report.",
+ "Comment Manager":"Writes comments and replies for every Short in the channel’s voice; the owner posts them (Claude never posts publicly). Kid-safe, no fake accounts. Output: <code>comments.md</code>. Brief: <code>managers/comment_manager.md</code>.",
+ "Trend Scout":"Weekly scan for outlier videos in the niche, on Sundays.",
+ "Release Scheduler":"Recommends the post time from the Studio Realtime data (current window 8:30 AM–12:30 PM ET), logs actual post times in LOG.md, varies them on purpose to learn.",
+ "Producer":"Oversees the day: applies the Data report’s one change, checks the calendar and the Higgsfield balance, picks the budget mode, and calls SHIP or HOLD. Brief: <code>managers/main_manager.md</code>.",
+ "Budget Keeper":"Higgsfield balance before and after, <code>ledger.csv</code>, days of credits left.",
+ "Pipeline Mechanic":"Fixes broken tools (example: the hook card that dropped “POWER.”) and adds a check so it can’t happen again.",
+ "Archivist":"Commits text files and thumbnails only, never videos or the Numbers track; pushes."
+};
+const SKIN=["#f3cfb3","#e8b48f","#d19a6e","#b07a52","#8d5a3b","#6b4129","#f0c3a0","#c58c63"];
+const HAIR=["#2b1d14","#4a2e1b","#6b4423","#1a1a1a","#a0522d","#d8b06a","#3b2a20","#7a3b1e"];
+const PANTS=["#2a3350","#33405f","#1f2a3d","#3d3550"];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const hash=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h};
+const ST=["working","done","waiting","idle","blocked"];
+const stat=s=>ST.includes(s)?s:"idle";
+const LABEL={working:"Working",done:"Done",waiting:"Waiting",idle:"Idle",blocked:"Blocked"};
+
+function avatar(name,shirt,cap){
+ const h=hash(name),sk=SKIN[h%SKIN.length],hr=HAIR[(h>>3)%HAIR.length],pa=PANTS[(h>>6)%PANTS.length],long=(h>>9)%3===0;
+ return `<svg class="av" viewBox="0 0 40 56" aria-hidden="true">
+ <ellipse cx="20" cy="55" rx="13" ry="2" fill="#0006"/>
+ <rect x="12" y="38" width="7.5" height="16" fill="${pa}"/><rect x="20.5" y="38" width="7.5" height="16" fill="${pa}"/>
+ <rect x="16.5" y="38" width="3" height="16" fill="#0002"/><rect x="25" y="38" width="3" height="16" fill="#0003"/>
+ <rect x="10" y="22" width="20" height="17" fill="${esc(shirt)}"/><rect x="24" y="22" width="6" height="17" fill="#0003"/><rect x="10" y="22" width="20" height="2" fill="#fff3"/>
+ <g class="arm"><rect x="3" y="22" width="7" height="15" fill="${sk}"/><rect x="3" y="22" width="7" height="6" fill="${esc(shirt)}"/><rect x="3" y="22" width="2" height="15" fill="#fff2"/></g>
+ <g class="arm r"><rect x="30" y="22" width="7" height="15" fill="${sk}"/><rect x="30" y="22" width="7" height="6" fill="${esc(shirt)}"/><rect x="34" y="22" width="3" height="15" fill="#0002"/></g>
+ <rect x="11" y="4" width="18" height="17" rx="2" fill="${sk}"/><rect x="24" y="4" width="5" height="17" rx="1" fill="#0001"/>
+ <rect x="10" y="2" width="20" height="5.5" rx="1.5" fill="${hr}"/><rect x="10" y="2" width="3" height="${long?16:9}" fill="${hr}"/><rect x="27" y="2" width="3" height="${long?16:8}" fill="${hr}"/>
+ ${cap?`<rect x="9" y="0" width="22" height="5" rx="2" fill="${cap}"/><rect x="22" y="4" width="11" height="2" rx="1" fill="${cap}"/><rect x="18" y="1" width="4" height="3" fill="#fff8"/>`:""}
+ <rect x="15" y="10.5" width="2.6" height="3.6" rx=".6" fill="#1b1b1b"/><rect x="22.4" y="10.5" width="2.6" height="3.6" rx=".6" fill="#1b1b1b"/>
+ <rect x="15.5" y="11" width="1" height="1" fill="#fff"/><rect x="22.9" y="11" width="1" height="1" fill="#fff"/>
+ <path d="M16 16.2q4 3 8 0" stroke="#3a2015" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+</svg>`}
+
+let AG=[];
+function station(a,dept,color,isLead,extra=""){
+ const i=AG.push({a,dept,color,isLead})-1,s=stat(a.status);
+ return `<button class="st ${s}${isLead?" lead":""}${extra}" style="--c:${esc(color)}" data-i="${i}" aria-haspopup="dialog">
+ <span class="bwrap"><span class="bubble">${esc(a.task)}</span></span>
+ <span class="fig">${avatar(a.name,color,extra?"#ffd23f":"")}<span class="desk"></span></span>
+ <span class="tag"><i class="dot"></i><span>${esc(a.name)}</span>${isLead?`<span class="chip leadc">Lead</span>`:""}${a.new?`<span class="chip newh">New hire</span>`:""}</span>
+ <span class="sr">${LABEL[s]}. Open brief.</span>
+</button>`}
+
+function render(d){
+ AG=[];
+ document.getElementById("today").textContent=d.today||"";
+ document.getElementById("upd").textContent=d.updated?"Updated "+d.updated:"";
+ const deps=d.departments||[];
+ const all=deps.flatMap(x=>[x.lead,...(x.agents||[])]).filter(Boolean);
+ const n=k=>all.filter(a=>stat(a.status)===k).length;
+ document.getElementById("count").textContent=`${all.length+1} on board · ${n("working")+(stat(d.director?.status)==="working"?1:0)} working · ${n("waiting")} waiting · ${all.filter(a=>a.new).length} new today`;
+ const dir=d.director||{name:"Studio Director",status:"idle",task:""};
+ const pipe=(d.pipeline||[]).map((p,k)=>`<li class="${esc(p.state)}"><b>${k+1}. ${esc(p.step)}</b><i>${esc(p.state)}</i></li>`).join("");
+ const bridge=`<section class="bridge" aria-label="Bridge"><div class="bridge-in">
+  ${station(dir,"Bridge","#ffd23f",false," director")}
+  <div><h2>Bridge</h2>${dir.note?`<p class="change"><b>Director’s note:</b> ${esc(dir.note)}</p>`:""}
+  <ol class="pipe" aria-label="Episode pipeline">${pipe}</ol></div></div></section><div class="spine"></div>`;
+ const mods=deps.map(x=>`<section class="mod" style="--c:${esc(x.color)}" aria-label="${esc(x.name)}">
+  <header><h3>${esc(x.name)}</h3><small>${1+(x.agents||[]).length} crew</small></header>
+  <div class="floor">${x.lead?station(x.lead,x.name,x.color,true):""}${(x.agents||[]).map(a=>station(a,x.name,x.color,false)).join("")}</div></section>`).join("");
+ document.getElementById("ship").innerHTML=bridge+`<div class="deck">${mods}</div>`;
+
+ const c=d.credits||{},left=+c.left||0,mo=+c.month||1,per=+c.per_episode||0;
+ document.getElementById("credits").innerHTML=`<div class="big">${left.toLocaleString("en-US")}</div>
+  <div class="gauge" role="img" aria-label="${Math.round(left/mo*100)}% of the month left"><i style="width:${Math.max(0,Math.min(100,left/mo*100))}%"></i></div>
+  <div class="kv"><span>of <b>${mo.toLocaleString("en-US")}</b> this month</span><span><b>${per}</b> per episode</span>${per?`<span>about <b>${Math.floor(left/per)}</b> episodes left</span>`:""}</div>`;
+
+ const nums=d.numbers||[],mx=Math.max(1,...nums.map(v=>+v.views||0));
+ document.getElementById("views").innerHTML=`<div class="bars">${nums.map((v,k)=>{const w=(+v.views||0)/mx*100;const lab=(+v.views||0).toLocaleString("en-US");
+  return `<div class="bar"><span title="${esc(v.ep)}">${esc(v.ep)}</span><span class="track"><i class="${k===0?"top":""}" style="width:${w}%"></i><em style="left:${w>70?0:w}%;${w>70?"color:#10142a":""}">${lab}</em></span></div>`}).join("")}</div>
+  ${d.numbers_note?`<p class="note">${esc(d.numbers_note)}</p>`:""}`;
+}
+document.getElementById("hire").innerHTML=HIRES.slice().reverse().map(h=>`<li><time>${esc(h[0])}</time><div><b>${esc(h[1])}</b><span>${esc(h[2])}</span></div></li>`).join("");
+
+const panel=document.getElementById("panel"),scrim=document.getElementById("scrim");
+let last=null;
+function open(i){
+ const {a,dept,color,isLead}=AG[i],s=stat(a.status);
+ document.getElementById("pbody").innerHTML=`<div class="ph">${avatar(a.name,color,dept==="Bridge"?"#ffd23f":"").replace('class="av"','')}<div><h2 id="pname">${esc(a.name)}</h2><p>${esc(dept)}${isLead?" · Lead":""}</p></div></div>
+ <div class="pstat ${s}"><i class="dot"></i>${LABEL[s]}${a.new?` <span class="chip newh">New hire</span>`:""}</div>
+ <p class="ptask">${esc(a.task)}</p>
+ <h3>Brief</h3><p class="brief">${BRIEF[a.name]||"No brief yet in ORG.md."}</p>`;
+ panel.hidden=scrim.hidden=false;document.getElementById("px").focus();
+}
+function close(){panel.hidden=scrim.hidden=true;last?.focus()}
+document.getElementById("ship").addEventListener("click",e=>{const b=e.target.closest(".st");if(b){last=b;open(+b.dataset.i)}});
+document.getElementById("px").onclick=close;scrim.onclick=close;
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden)close()});
+
+fetch("agents.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(render).catch(err=>{
+ document.getElementById("today").textContent="";
+ document.getElementById("ship").innerHTML=`<p class="err">Couldn’t load agents.json (${esc(err.message)}). The daily run republishes it next to this page.</p>`;
+});
+}
+</script>

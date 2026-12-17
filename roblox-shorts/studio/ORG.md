@@ -43,3 +43,26 @@ Comment Manager → Producer (SHIP/HOLD) → Director closes (agents.json, DAILY
 - **Pipeline Mechanic:** fixes broken tools (example: the hook card that dropped "POWER.") and adds a
   check so it can't happen again.
 - **Archivist:** commits text files and thumbnails only, never videos or the Numbers track; pushes.
+
+## Studio page
+Live view of this org chart as a spaceship studio floor (bridge + one module per department, every
+agent with status light, task bubble and brief). Artifact slug: **`LhUNg5Wz4wYNU8Y1ko9L6D`**
+(https://claude.ai/artifact/LhUNg5Wz4wYNU8Y1ko9L6D). Page source: `studio/page/index.html`; it
+loads `agents.json` from beside itself by relative path, so the daily run only refreshes the data.
+
+Daily run, at Director close, after writing `studio/agents.json` (patch mode: publish only
+agents.json, which is served as `agents.json`; the page and its other files are kept):
+
+```
+Artifact({
+  "action": "publish",
+  "url": "https://claude.ai/artifact/LhUNg5Wz4wYNU8Y1ko9L6D",
+  "file_path": "roblox-shorts/studio/page/index.html",
+  "files": { "agents.json": "roblox-shorts/studio/agents.json" }
+})
+```
+In a new conversation, first `Artifact({"action":"read","url":"https://claude.ai/artifact/LhUNg5Wz4wYNU8Y1ko9L6D"})`
+(a publish to an artifact the conversation hasn't read is refused). Keep agents.json's shape: `today`,
+`updated`, `credits`, `director`, `pipeline` (state: done / now / next / blocked), `departments`
+(lead + agents, each with `status`, `task`, optional `"new": true`), `numbers`, `numbers_note`.
+New hires added to HIRING.md also go in the `HIRES` list in `page/index.html` (then republish the page).
