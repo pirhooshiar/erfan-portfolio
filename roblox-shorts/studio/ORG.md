@@ -25,7 +25,7 @@
 | Packaging | Packaging Manager (`managers/packaging_manager.md`) | Packaging Lead | Title Writer, Thumbnail Designer | `metadata.md`, `thumbnail.jpg` |
 | Audience & Growth | Growth Manager (`managers/data_manager.md`) | Community Lead (`managers/comment_manager.md`, hourly 24/7 Community Watch) | Analyst, Trend Scout, Release Scheduler | reports, `comments.md`, post time |
 | Operations | Operations Manager (`managers/main_manager.md`) | Ops Lead | Budget Keeper, Pipeline Mechanic, Archivist | ledger, checks, commits |
-| Strategy | Strategy Manager (`managers/strategy_manager.md`) | Compilation Strategist | Gameplay Strategist | `studio/strategy/*.md` proposals |
+| Strategy | Strategy Manager (`managers/strategy_manager.md`) | Compilation Strategist | Gameplay Strategist, Channel Researcher | `studio/strategy/*.md` proposals |
 
 ## Daily flow
 Director opens (reads the brain, sets each Manager's goal) → Growth (report, post time) → Writers'
@@ -41,6 +41,14 @@ Community (comments) → Operations pre-check (rules + `check_assets`, `check_pa
   to make.
 - **Gameplay Strategist:** works out what gameplay content means for Blokko (story over real
   gameplay, our own game, etc.), proposes one test. Owns `studio/strategy/gameplay.md`.
+- **Channel Researcher (reports to the Strategy Manager; owner request Dec 17):** studies the two
+  fastest-growing rivals' storytelling: The Bloxy Productions (@TheBloxyProductions) and Team Deam.
+  Every Sunday pulls both channels' newest Shorts and videos via Apify (public data only,
+  streamers~youtube-scraper with subtitles); tracks subs, views per video, upload rate and outliers
+  (views ÷ channel median); breaks the top 3 new outliers into hook / setup / conflict / re-hooks /
+  twist / loop with transcript timestamps; adds transferable patterns to HOOKS.md and LESSONS.md
+  (Writers' Room) as "rival research" with evidence. **Never copies a story, character or line.**
+  Owns `studio/research/rival_storytelling.md`.
 - **Hook Scout:** each Sunday runs `/yt-viral` on 5–10 rival "In this world" / Roblox story channels
   (public data via Apify), adds the top 3 outlier hooks to HOOKS.md with views and multiple.
 - **Script Writer:** writes the script per PRODUCTION.md and voice.md; 205–240 words (60–70 s); hero

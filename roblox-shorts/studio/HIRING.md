@@ -29,3 +29,8 @@
 | Strategy Manager | Strategy (new) | Owner wants someone thinking about where the channel goes next, not just today's Short. |
 | Compilation Strategist | Strategy | Owner: 10–12 min "In This World" compilations from our Shorts. |
 | Gameplay Strategist | Strategy | Owner: a gameplay strategy; the studio should come up with what that looks like. |
+
+## Dec 17, 1:30 PM ET: Channel Researcher (owner request)
+| Hire | Department | Why |
+|---|---|---|
+| Channel Researcher | Strategy (under Strategy Manager) | Owner asked to study the two fastest-growing rivals' storytelling (The Bloxy Productions, ~0→500K subs in ~2.5 months; Team Deam): how they keep viewers invested, keep a story going, and how fast they grew. Weekly Sunday pull; output `studio/research/rival_storytelling.md`. |
