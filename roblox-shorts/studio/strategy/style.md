@@ -31,3 +31,6 @@
 ## Owner decisions
 1. Try look C on ep08? (It replaces the "ep02/ep03 look" rule only if it wins.)
 2. Test one evening post (8 PM ET) on a later episode, to check our "evenings are dead" rule?
+
+
+## Update (Dec 17, 1 PM): owner said test it on ep07. Director agreed. ep07 is being made in look C now.

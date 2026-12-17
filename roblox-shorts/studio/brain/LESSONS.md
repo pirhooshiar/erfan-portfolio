@@ -20,6 +20,10 @@ owner or the Director's weekly review removes one.
   *(ep06 caption bug, Dec 17)*
 
 ## Art
+- **From ep07: look C, "Roblox + cinematic"** (owner, Dec 17): classic blocky Roblox (R6) heads and
+  bodies, smooth plastic, expressive drawn-on Roblox faces, real Roblox hair accessories, plus our
+  cinematic lighting and colour. Natural skin. Not Pixar-style human kids (our prompts drifted there),
+  not LEGO. Refs: `episodes/ep07/jobs.json` REF_* . *(owner test, Dec 17; see strategy/style.md)*
 - Modern Roblox look of ep02/ep03 with **natural skin tones. Never yellow skin. Never LEGO** (studs,
   claw hands, knights, castle sets). *(owner, repeated many times; Dec 17 "yellow is Lego, man")*
 - Frame 1 is bright, faces to camera, the world's rule visible. ep04 (dark, backs to camera, text

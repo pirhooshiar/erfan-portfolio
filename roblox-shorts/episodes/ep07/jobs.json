@@ -1,0 +1,20 @@
+{
+ "REF_blokko": "3061b9b9-6fd7-4848-9c3b-e0d9bc62f1d3",
+ "REF_mia": "b938fb52-8267-433a-bdff-d890237ff979",
+ "REF_king": "fe07fcce-f358-4960-b9f8-afffe7b225c3",
+ "REF_guard": "33238a55-e517-4ea9-8c84-1ec75e846773",
+ "s01_tiny": "a587d07b-aa4b-44a1-8310-2dda41cbc607",
+ "s02_shrug": "b2599df0-4e65-4c7a-92a1-f174d95edbd4",
+ "s03_matchbox": "39ee7371-2cb3-4c96-bf07-50a2dc8b5711",
+ "s04_mia_pops": "eafa66a0-fb12-412c-be77-194e65cffddf",
+ "s05_hug": "2702c0ea-36fc-481c-86c3-7a45e32efc7b",
+ "s06_mia_guilty": "ceb9e657-f094-45ac-996c-aeeaf93356a6",
+ "s07_boots": "8860c09f-2329-4861-8314-5cf15112541f",
+ "s08_throne": "516f42f4-f8db-4945-8a4e-dad5e94bb31d",
+ "s09_king_shouts": "464acb20-4706-4d15-bb37-31386fbdbc21",
+ "s10_door": "f303ef23-4726-4aca-bc76-c2cdc082afe0",
+ "s11_idea": "65969a62-1826-4082-a5c8-60bae18f8eb5",
+ "s12_grow1": "ac0139e9-34ae-4de5-bfa8-681cd51dd954",
+ "LOOK_matte_hallway": "1297cc54-2967-4ce2-9abd-8add2e83a0eb",
+ "LOOK_matte_town": "e2f86c12-3fe7-43c0-b84c-dec80199ef21"
+}
