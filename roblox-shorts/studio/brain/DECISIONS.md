@@ -13,3 +13,4 @@ Before a new call on a topic, read the earlier calls on it. Change a call only w
 | D4 | Dec 17 | ep06 laugh: Grok clip replaces the 2 stills | No drop-off spike at 44–46 s in ep06's retention graph | When the owner sends ep06 retention | — |
 | D5 | Dec 17 | Approve compilation Vol 1 (ep03, ep02, ep06, ep05+07, 08, 10, 09+11), ~11.5 min, Private first | ≥ 25 watch hours and avg view ≥ 2:30 in 14 days | Jan 6 | — |
 | D6 | Dec 17 | Gameplay Stories test: 3 Shorts week 1, 3 more if ratio ≥ 0.5 (waits on owner's yes) | Gameplay median 48 h views ≥ 0.5 × AI episodes' | 2 weeks after first upload | — |
+| D7 | Dec 17 | Shadow stopped because of the wave system + early swipes, not because it is bad. Next: a Shadow sequel goes to the Writers' Room, and Shadow's Related video points to the newest episode | A Shadow sequel beats our median Short (48 h views) | When the sequel ships | — |

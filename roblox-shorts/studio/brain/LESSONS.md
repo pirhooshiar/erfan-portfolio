@@ -52,6 +52,12 @@ owner or the Director's weekly review removes one.
 - Never post publicly, never fake accounts or viewer comments, no links or giveaways, never ask kids
   for personal info. *(owner + YouTube rules)*
 
+- Shadow (ep03) is our best real performer, from the owner's Studio numbers on Dec 17: 822 engaged
+  views, 81 likes (9.9%), 22 subscribers (2.7% of engaged views), and a 55 s average view of 86 s (64%).
+  Its views stopped after day 1 anyway. Shorts get pushed in waves, and the next wave depends mostly
+  on how many people stay vs swipe away in the first seconds (about 37% of plays didn't become engaged
+  views). Ask for "viewed vs swiped away" before judging any Short. *(owner data, Dec 17)*
+
 ## Operations
 - Never commit videos or the Numbers track (the repo is public). *(owner)*
 - A bug found once gets a check so it can't happen twice. *(Dec 17)*
