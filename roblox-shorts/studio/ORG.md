@@ -37,7 +37,8 @@ Comment Manager → Producer (SHIP/HOLD) → Director closes (agents.json, DAILY
 - **Packaging Lead (Title Writer, Thumbnail Designer):** title starts "In This World, …" (data), under
   50 chars, emojis; thumbnail 2–4 words + sticker, new colour scheme, lint with `/yt-package` title.py.
 - **Analyst:** the Data Manager's morning pull and report.
-- **Release Scheduler:** recommends the post time from the Studio Realtime data (current window:
+- **Release Scheduler:** gives ONE post time per episode (a clock time, not a range) and sticks to it.
+  It changes only when new data arrives, and then says what changed and why. Recommends the post time from the Studio Realtime data (current window:
   8:30 AM–12:30 PM ET), logs actual post times in LOG.md, varies them on purpose to learn.
 - **Budget Keeper:** Higgsfield balance before/after, ledger.csv, days of credits left.
 - **Pipeline Mechanic:** fixes broken tools (example: the hook card that dropped "POWER.") and adds a
