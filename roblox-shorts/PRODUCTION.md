@@ -8,14 +8,21 @@ Read this whole file before doing anything. Follow it in order. Do not improvise
 
 ---
 
-## 0. Roles
+## 0. Roles (owner, Dec 17)
 
-- **Producer** (the session running this file): writes, generates and assembles.
-- **Manager** (a separate reviewer subagent the producer must spawn with the Agent tool at each gate below):
-  approves or rejects with specific fixes, and keeps the budget honest. The producer gives the manager
-  the files to inspect, **not** its own opinion. The manager's decision is final for that gate.
-- Each gate allows **at most one revision round**. If the second attempt still fails, ship the best
-  version anyway and list the problem in the daily report. Never loop.
+- **Producer** (the session running this file): writes the script, plans shots, generates and edits.
+- **Three managers**, each a separate reviewer subagent spawned with the Agent tool. Give each one only the
+  file paths and its brief (`managers/*.md`), **never** your own opinion of the work.
+  1. **Story Manager** (`managers/story_manager.md`): reviews the script BEFORE any credits are spent:
+     hook, the 8 hit points (6+), makes sense, keeps people watching, short lines, re-hooks every 15 s.
+  2. **Visual Manager** (`managers/visual_manager.md`): Gate A reviews the shot plan and credit quote BEFORE
+     generating (budget, ≤ 4 s per image, moving opening, Roblox style); Gate B reviews the render.
+  3. **Main Manager** (`managers/main_manager.md`): starts the day (calendar, budget split), and gives the
+     final SHIP/HOLD with the daily report after the other two approve.
+- Order per episode: script → **Story Manager** → shot plan → **Visual Manager A** → generate → render →
+  **Visual Manager B** → **Main Manager** → deliver.
+- Each manager allows **at most one rewrite/fix round**. After that the Main Manager decides: ship and list
+  the problem, or cut the weak part. Never loop. Managers cost no credits (they only read).
 
 ## 1. Budget (hard limits, per episode)
 
