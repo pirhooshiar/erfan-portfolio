@@ -27,9 +27,9 @@ mouth opening) is enough.
 | Resource | Limit | Notes |
 |---|---|---|
 | **Total Higgsfield credits** | **≤ 140 per episode** | Owner asked for more movement (Dec 16). ~4,200/month at one a day: watch the balance |
-| Scene images | ≤ 11 images + up to 2 character refs | `generate_image_batch`, model `auto`, aspect 9:16 (≈ 2.5 each with references; ep02 measured) |
+| Scene images | **≈ 22 images (one per 3–4 s, never > 4 s on screen)** + up to 2 character refs | `generate_image_batch` (max 12 per call, so 2 calls), model `auto`, 9:16, ≈ 1.5 each. Owner data: ep03 lost viewers where one image was held 11 s |
 | Thumbnail art | 1 image (≈ 2.5 credits) | see section 6 |
-| **Motion clips** | **one clip for EVERY scene image** (10–11 clips, ≈ 10 each) | `generate_video_batch`, model `happy_wan`, 720p, 5 s, no audio (≈ 10 each); see 4b |
+| **Motion clips** | **5–7 clips** for the opening, the re-hooks and the climax (≈ 10 each) | the other images move with smooth eased camera moves and expression swaps; see 4b |
 | Redos | ≤ 2 images + ≤ 1 clip per episode | Only when the manager rejects one |
 | ElevenLabs TTS | 1 narration (≤ 2,600 chars) + at most 1 redo | Voice: Liam `TX3LPaxmHKxFdv7VOQHJ` |
 | ElevenLabs music | **0** | Reuse `assets/music/` beds |
