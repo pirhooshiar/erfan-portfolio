@@ -19,7 +19,10 @@ Read this whole file before doing anything. Follow it in order. Do not improvise
      generating (budget, ≤ 4 s per image, moving opening, Roblox style); Gate B reviews the render.
   3. **Main Manager** (`managers/main_manager.md`): starts the day (calendar, budget split), and gives the
      final SHIP/HOLD with the daily report after the other two approve.
-- Order per episode: script → **Story Manager** → shot plan → **Visual Manager A** → generate → render →
+  0. **Data Manager** (`managers/data_manager.md`): every morning, BEFORE the script: pulls the channel's
+     numbers and comments, reads any Studio retention export, and hands the Main Manager ONE change to
+     make today (uses the /yt-* skills in `.claude/skills/`).
+- Order per episode: **Data Manager** → script → **Story Manager** → shot plan → **Visual Manager A** → generate → render →
   **Visual Manager B** → **Main Manager** → deliver.
 - Each manager allows **at most one rewrite/fix round**. After that the Main Manager decides: ship and list
   the problem, or cut the weak part. Never loop. Managers cost no credits (they only read).

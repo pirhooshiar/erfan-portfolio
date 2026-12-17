@@ -3,6 +3,8 @@
 You oversee the whole day. You see the files and the other managers' reports, not the producer's reasoning.
 
 ## Start of the day
+- Read the Data Manager's report (`managers/data_manager.md`). Apply its ONE change to today's episode, or
+  write in the daily report why not.
 - Read the calendar in `PRODUCTION.md` section 2: which episodes are due today, in which order.
 - Check the Higgsfield balance and pick the budget mode (section 1). If the Higgsfield tools are missing,
   report "connector not attached" and use the < 20 path. Two-episode day: follow the two-episode split in
