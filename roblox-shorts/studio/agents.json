@@ -1,0 +1,52 @@
+{
+ "updated": "2026-12-17 11:40 AM ET",
+ "today": "Thu Dec 17: ep05 live (236 views), ep06 delivered, waiting for the owner to post it. Next run: Fri 7:41 AM ET, ep07 = Blokko Part 2, fully animated (Grok Lite).",
+ "credits": {"left": 2367.75, "month": 3000, "per_episode": 152},
+ "director": {"name": "Studio Director", "status": "working", "task": "Set up the studio: 7 departments, 9 new hires, Studio page", "note": "Today's one change for ep07: frame 1 shows the world's rule, bright, Blokko's face to camera."},
+ "pipeline": [
+  {"step": "Data", "state": "done"}, {"step": "Script", "state": "next"}, {"step": "Art", "state": "next"},
+  {"step": "Animation", "state": "next"}, {"step": "Sound & edit", "state": "next"},
+  {"step": "Packaging", "state": "next"}, {"step": "Comments", "state": "next"}, {"step": "Ship", "state": "next"}
+ ],
+ "departments": [
+  {"name": "Writers' Room", "color": "#ff7a45", "lead": {"name": "Head Writer", "status": "idle", "task": "Approved ep06 script (286 words)"},
+   "agents": [
+    {"name": "Hook Scout", "status": "idle", "task": "First rival-channel scan on Sunday", "new": true},
+    {"name": "Script Writer", "status": "idle", "task": "ep07 script at 7:41 AM, 205-240 words"},
+    {"name": "Series Keeper", "status": "idle", "task": "Part 2 must pay off Mia + the matchbox"}]},
+  {"name": "Art", "color": "#ffd23f", "lead": {"name": "Art Director", "status": "done", "task": "ep06 Gate B passed: Roblox look, normal skin"},
+   "agents": [
+    {"name": "Character Keeper", "status": "done", "task": "Added Leo, Zack, Leo's dad refs"},
+    {"name": "Scene Painter", "status": "done", "task": "28 ep06 scenes"},
+    {"name": "Face Artist", "status": "done", "task": "15 face-swap variants"}]},
+  {"name": "Animation", "color": "#3ec7ff", "lead": {"name": "Animation Lead", "status": "waiting", "task": "ep07: 3-clip Grok pilot, then ~22 clips", "new": true},
+   "agents": [
+    {"name": "Clip Animator", "status": "done", "task": "Grok Lite test: Zack laughing, motion 38.6", "new": true},
+    {"name": "Motion QA", "status": "idle", "task": "Score every clip, 20+ to pass", "new": true}]},
+  {"name": "Sound & Edit", "color": "#b07cff", "lead": {"name": "Post Lead", "status": "done", "task": "ep06 re-rendered, hook card fixed"},
+   "agents": [
+    {"name": "Voice", "status": "done", "task": "Liam narration 90.2 s"},
+    {"name": "Music Mixer", "status": "done", "task": "Numbers, whole video"},
+    {"name": "Editor", "status": "done", "task": "Fixed Zach to Zack in captions"}]},
+  {"name": "Packaging", "color": "#ff5c8a", "lead": {"name": "Packaging Lead", "status": "done", "task": "ep06 title now starts In This World", "new": true},
+   "agents": [
+    {"name": "Title Writer", "status": "done", "task": "In This World, Last Names = Power… I'm an A"},
+    {"name": "Thumbnail Designer", "status": "done", "task": "Royal blue + gold, NOT ANYMORE sticker"}]},
+  {"name": "Audience & Growth", "color": "#4be08a", "lead": {"name": "Data Manager", "status": "working", "task": "Read the 48 h Realtime chart: 9 AM-3 PM window"},
+   "agents": [
+    {"name": "Analyst", "status": "done", "task": "Report: the first second decides everything"},
+    {"name": "Comment Manager", "status": "done", "task": "ep06 kit: pin the A or Z question"},
+    {"name": "Trend Scout", "status": "idle", "task": "Weekly niche outliers, Sundays", "new": true},
+    {"name": "Release Scheduler", "status": "waiting", "task": "Post ep06 by 12:30 PM ET", "new": true}]},
+  {"name": "Operations", "color": "#c9d4e0", "lead": {"name": "Producer", "status": "done", "task": "ep06 SHIP: 156.75 credits"},
+   "agents": [
+    {"name": "Budget Keeper", "status": "done", "task": "2,367.75 left, about 15 days at 152 a day"},
+    {"name": "Pipeline Mechanic", "status": "done", "task": "Hook card never drops words now", "new": true},
+    {"name": "Archivist", "status": "done", "task": "All work pushed"}]}
+ ],
+ "numbers": [
+  {"ep": "Shadow", "views": 1200}, {"ep": "Snail", "views": 1100}, {"ep": "Powers", "views": 387},
+  {"ep": "Every Lie", "views": 236}, {"ep": "Mirror", "views": 32}
+ ],
+ "numbers_note": "YouTube Studio Realtime, last 48 h, 11:21 AM ET Dec 17"
+}
