@@ -52,11 +52,14 @@ owner or the Director's weekly review removes one.
 - Never post publicly, never fake accounts or viewer comments, no links or giveaways, never ask kids
   for personal info. *(owner + YouTube rules)*
 
-- Shadow (ep03) is our best real performer, from the owner's Studio numbers on Dec 17: 822 engaged
-  views, 81 likes (9.9%), 22 subscribers (2.7% of engaged views), and a 55 s average view of 86 s (64%).
-  Its views stopped after day 1 anyway. Shorts get pushed in waves, and the next wave depends mostly
-  on how many people stay vs swipe away in the first seconds (about 37% of plays didn't become engaged
-  views). Ask for "viewed vs swiped away" before judging any Short. *(owner data, Dec 17)*
+- Shadow (ep03), from Studio on Dec 17: 822 engaged views, **71.3% stayed to watch / 28.7% swiped**,
+  81 likes (9.9%), 22 subscribers, **0 shares**, 55 s average view of 86 s (64%). Its views flattened
+  about 6 h after posting (around 3 PM on posting day) and never came back. Swiping was NOT the main
+  problem. The weak numbers are shares (0) and finishing: at 86 s few people reach the end or loop it.
+  Fix: 60–70 s episodes, an ending worth sharing, and a share/tag-a-friend line in the pinned comment.
+  *(owner data, Dec 17)*
+- "Views minus engaged views" is not the swipe rate. Read "Stayed to watch" in Studio → Engagement
+  → "How viewers engaged". *(Director's mistake, Dec 17)*
 
 ## Operations
 - Never commit videos or the Numbers track (the repo is public). *(owner)*
