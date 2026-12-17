@@ -147,6 +147,21 @@ h1{font-size:clamp(34px,6vw,52px);font-weight:700}
 .md p{margin:6px 0}.md ul{margin:6px 0;padding-left:20px}
 .md table{border-collapse:collapse;font-size:13px}.md td,.md th{border:1px solid var(--line);padding:4px 6px;text-align:left}
 .md .scroll{overflow-x:auto}
+/* clock + inbox */
+.clock{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;font-size:14px;color:var(--dim)}
+.clock b{color:#4be08a;font-family:Fredoka,sans-serif;font-weight:600}
+.clock span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#4be08a;margin-right:6px;vertical-align:1px}
+.ilist{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.ilist li{background:var(--hull);border:2px solid var(--line);border-left:5px solid #4be08a;border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+.ilist .im{font-size:13px;color:var(--dim)}
+.ilist .im a{color:#9fd3ff}
+.ilist q{font-size:15px;quotes:none;color:var(--ink)}
+.ilist .ir{background:#fff;color:#121a33;border-radius:12px;padding:8px 10px;font-weight:700;font-size:15px}
+.ilist .ia{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ilist button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 16px;border-radius:10px;background:#4be08a;color:#06281f;font:800 14px/44px Nunito,sans-serif}
+.ilist button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ilist .ist{font:800 12px/1 Nunito,sans-serif;border-radius:999px;padding:4px 8px;background:#ffffff18}
+.ilist input{flex:1 1 100%;font:15px Nunito,sans-serif;background:#0b0f22;color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:8px}
 /* chain of command */
 .ship>.bridge,.ship>.deck{position:relative;z-index:1}
 .mrow{position:relative;display:flex;justify-content:center;padding:12px 12px 2px;background:color-mix(in srgb,var(--c) 10%,transparent)}
@@ -233,6 +248,7 @@ h1{font-size:clamp(34px,6vw,52px);font-weight:700}
  <h1>Blokko Studio</h1>
  <p class="today" id="today">Loading today's roster…</p>
  <div class="meta"><span id="upd"></span><span id="count"></span></div>
+ <p class="clock" id="clock"><b>Studio clock</b> <span>Episode run daily at 7:41 AM ET</span><span>Community Watch every hour at :14, 24/7</span></p>
  <div class="legend" aria-label="Status lights">
   <span><i class="dot working"></i>Working</span><span><i class="dot done"></i>Done</span><span><i class="dot waiting"></i>Waiting</span><span><i class="dot"></i>Idle</span><span><i class="dot blocked"></i>Blocked</span>
  </div>
@@ -275,6 +291,12 @@ h1{font-size:clamp(34px,6vw,52px);font-weight:700}
 <section class="band props" aria-label="Proposals" id="props-band" hidden><div class="wrap">
  <h2 class="sect">Proposals waiting for you</h2>
  <ul class="plist" id="props"></ul>
+</div></section>
+
+<section class="band props" aria-label="Reply inbox" id="inbox-band" hidden><div class="wrap">
+ <h2 class="sect">Reply inbox</h2>
+ <p class="floornote" style="margin:-4px 0 12px">New YouTube comments with a reply the Community Lead drafted. Copy it, post it from the channel yourself, then it’s marked posted on the next run. Claude never posts.</p>
+ <ul class="ilist" id="inbox"></ul>
 </div></section>
 
 <main class="band" style="padding-top:8px"><div class="wrap">
@@ -472,6 +494,32 @@ async function openProposal(pr){
  try{const r=await fetch(path,{cache:"no-store"});if(!r.ok)throw 0;const t=await r.text();const el=document.getElementById("pmd");if(el)el.innerHTML=mdToHtml(t)}
  catch(e){const el=document.getElementById("pmd");if(el)el.textContent="The full document isn't published yet; the next daily run adds it."}
 }
+let INBOX=[];
+function mdCells(line){return line.trim().replace(/^\||\|$/g,"").split("|").map(c=>c.trim())}
+function linkOf(cell){const m=cell.match(/\[([^\]]+)\]\((https:\/\/(?:www\.)?(?:youtube\.com|youtu\.be)\/[^)\s]+)\)(.*)/);return m?{text:m[1]+(m[3]||""),url:m[2]}:{text:cell.replace(/\[|\]\([^)]*\)/g,""),url:""}}
+fetch("reply_inbox.md",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{
+ const rows=t.split("\n").filter(l=>/^\s*\|/.test(l)).map(mdCells);if(rows.length<3)return;
+ const H=rows[0].map(h=>h.toLowerCase()),col=k=>H.findIndex(h=>h.includes(k));
+ const iF=col("found"),iV=col("video"),iC=col("commenter"),iT=col("their"),iR=col("repl"),iS=col("status");
+ INBOX=rows.slice(1).filter(r=>!/^:?-{2,}/.test(r[0]||"")).map(r=>({found:r[iF]||"",video:linkOf(r[iV]||""),who:r[iC]||"",text:r[iT]||"",reply:r[iR]||"",status:r[iS]||""}));
+ renderInbox()}).catch(()=>{});
+function renderInbox(){const band=document.getElementById("inbox-band"),ul=document.getElementById("inbox");
+ const open=INBOX.filter(x=>!/^posted\b/i.test(x.status));if(!open.length){band.hidden=true;return}band.hidden=false;ul.textContent="";
+ open.forEach(x=>{const li=document.createElement("li");
+  const m=document.createElement("span");m.className="im";m.append(`${x.found} · ${x.who} on `);
+  if(x.video.url){const a=document.createElement("a");a.href=x.video.url;a.target="_blank";a.rel="noopener";a.textContent=x.video.text;m.append(a)}else m.append(x.video.text);
+  const q=document.createElement("q");q.textContent="“"+x.text+"”";
+  const r=document.createElement("div");r.className="ir";r.textContent=x.reply;
+  const act=document.createElement("div");act.className="ia";const st=document.createElement("span");st.className="ist";st.textContent=x.status||"to post";
+  const bt=document.createElement("button");bt.type="button";bt.textContent="Copy reply";
+  bt.onclick=async()=>{try{await navigator.clipboard.writeText(x.reply);bt.textContent="Copied"}catch(e){let inp=act.querySelector("input");if(!inp){inp=document.createElement("input");inp.readOnly=true;inp.value=x.reply;inp.setAttribute("aria-label","Reply to copy");act.append(inp)}inp.focus();inp.select();bt.textContent="Selected: copy it"}setTimeout(()=>{bt.textContent="Copy reply"},2500)};
+  act.append(bt,st);li.append(m,q,r,act);ul.append(li)})}
+window.studioInbox=()=>INBOX.filter(x=>!/^posted\b/i.test(x.status));
+function etNow(){const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value]));return {h:+p.hour,m:+p.minute}}
+function mins(n){return n<60?`${n} min`:`${Math.floor(n/60)} h ${n%60} min`}
+function tickClock(){try{const {h,m}=etNow(),now=h*60+m;const toWatch=(14-m+60)%60||60;const toRun=((7*60+41)-now+1440)%1440||1440;
+ const c=document.getElementById("clock");c.children[1].textContent=`Episode run daily at 7:41 AM ET (next in ${mins(toRun)})`;c.children[2].textContent=`Community Watch every hour at :14, 24/7 (next in ${mins(toWatch)})`}catch(e){}}
+tickClock();setInterval(tickClock,30000);
 window.studioBrief=n=>BRIEF[n]||"";window.studioLessons=d=>LESSONS[d==="Bridge"?"Whole studio":d]||[];
 function open(i){
  const {a,dept,color,role,up}=AG[i],s=stat(a.status);
@@ -1046,7 +1094,7 @@ ${L?"Rules your department has learned:\n"+L:""}
 Studio today: ${D.today||""}
 Director's note: ${D.director?.note||""}
 Latest Studio Brain feedback: ${D.brain?.latest_feedback||""}
-${(p.dept==="Strategy"||p.role==="director")&&Array.isArray(D.proposals)&&D.proposals.length?"Proposals on the table:\n"+D.proposals.slice(0,8).map(x=>`- ${x.title} (${x.status}, by ${x.owner}): ${x.summary}`).join("\n"):""}
+${(p.dept==="Audience & Growth"||p.role==="director")&&window.studioInbox?.().length?"Reply inbox (drafts waiting for the owner to post):\n"+window.studioInbox().slice(0,6).map(x=>`- ${x.who} on ${x.video.text}: \"${x.text}\" → draft: \"${x.reply}\" (${x.status})`).join("\n")+"\n":""}${(p.dept==="Strategy"||p.role==="director")&&Array.isArray(D.proposals)&&D.proposals.length?"Proposals on the table:\n"+D.proposals.slice(0,8).map(x=>`- ${x.title} (${x.status}, by ${x.owner}): ${x.summary}`).join("\n"):""}
 How to answer: stay in character, 1–3 short plain sentences, friendly and direct, no lists or markdown. Use only the facts above. If asked for numbers, files or results that aren't listed, say you'll check in the next daily run instead of guessing. You cannot post, spend credits or send anything without the owner's yes; say so if asked. If the owner gives you a task, say it goes on the to-do list for the next run. If the owner is wrong, say so kindly with the reason.`;
 }
 function openTalk(p){

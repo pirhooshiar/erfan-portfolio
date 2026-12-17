@@ -86,7 +86,8 @@ Artifact({
     "agents.json": "roblox-shorts/studio/agents.json",
     "lessons.md": "roblox-shorts/studio/brain/LESSONS.md",
     "strategy/compilation.md": "roblox-shorts/studio/strategy/compilation.md",
-    "strategy/gameplay.md": "roblox-shorts/studio/strategy/gameplay.md"
+    "strategy/gameplay.md": "roblox-shorts/studio/strategy/gameplay.md",
+    "reply_inbox.md": "roblox-shorts/analytics/REPLY_INBOX.md"
   }
 })
 ```
@@ -102,6 +103,13 @@ optional `proposals` (each `{id, title, owner, status, file, summary}`; status d
 owner). A proposal's `file` (e.g. `studio/strategy/compilation.md`) is shown when tapped, served at the
 part after `studio/` (`strategy/compilation.md`): add every proposal file to the `files` map above,
 and a new one there too.
+The **Reply inbox** section reads `reply_inbox.md` (a copy of `analytics/REPLY_INBOX.md`): a Markdown
+table with columns Found (ET) | Video (`[name](https://youtube.com/...)`) | Commenter | Their comment |
+Drafted reply | Status; rows whose status starts with "posted" are hidden, the rest get a Copy button.
+The hourly **Community Watch** republishes just that file after updating the inbox:
+`Artifact({"action":"publish","url":"https://claude.ai/artifact/LhUNg5Wz4wYNU8Y1ko9L6D","file_path":"roblox-shorts/studio/page/index.html","files":{"reply_inbox.md":"roblox-shorts/analytics/REPLY_INBOX.md"}})`.
+The **Studio clock** in the header is fixed text with live countdowns: the daily run at 7:41 AM ET and
+the Community Watch at :14 every hour; change it in `page/index.html` if either schedule moves.
 The page also reads `lessons.md` (a copy of `brain/LESSONS.md`; `## <department name>` sections, `- `
 bullets) for "what this department has learned", so republish it with agents.json.
 Department names place the offices on the studio floor (Audience & Growth, Writers' Room, Art,
