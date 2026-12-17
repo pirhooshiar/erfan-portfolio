@@ -87,6 +87,20 @@ with YouTube stats.
   hands, use the still with a slow, eased camera move instead. Fewer, cleaner movements beat many messy ones.
 - **Look: Roblox, colourful** (see sec. 4): yellow blocky avatars in bright, colourful outfits and worlds.
 
+**What our own numbers say (owner's YouTube stats, Dec 17). Read before writing any episode.**
+- Best: **ep02 (snail) and ep03 (shadow)**. Both had a strong hook AND moving clips.
+- ep01 (powerless kid) was a funny, good story, but stills only and rough graphics: people dropped off. **Motion is required.**
+- **Worst: ep04 (mirror)**, despite the most motion: girl lead, a wall of hook text, a still first second,
+  LEGO look, no jokes, soft ending. **Motion does not save a weak story.**
+- Formula: **ep02's energy (funny underdog, jokes, mockers get paid back) + ep03's hook strength and one
+  huge visual moment**, in short punchy lines, with smooth motion and a moving opening.
+- Hits from the hook research (HOOKS.md) share: jokes every few seconds, an underdog or secret power that
+  wins, school/home settings, a family member, a guy lead, a bully or rude adult getting payback.
+  Manager gate 1 scores each script on these (aim for 6+ of 8: jokes, underdog wins, school/home, family,
+  guy lead, payback, short sharp first line, ending that pops) and rewrites until it gets there.
+- Remake idea: ep01's story with the new look, short lines, Rex as a real threat and a payback beat,
+  posted fresh in an "original" (Type A) slot. Ask the owner before using it.
+
 ### Type A: standalone
 1. A new main character and a new world in every video (make a new character reference first, see sec. 4).
 2. Open with "In this world," followed straight away by the rule of that world.
