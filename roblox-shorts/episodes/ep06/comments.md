@@ -32,5 +32,3 @@
 | +1–3 h | Follow-up #1 |
 | +24 h | Follow-up #2 (fill in the letter); morning pull drafts replies to every real comment |
 | +24–48 h | If a viewer's letter/power comment is funnier, pin theirs instead |
-
-Post it, or change it?
