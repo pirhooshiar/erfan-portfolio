@@ -11,6 +11,7 @@ Read: `episodes/epNN/script.txt`, `PRODUCTION.md` section 2 (rules + "What our o
 
 ## Basics (all must pass)
 - Hidden call to action (owner, Dec 17): the script names ONE action (share / comment / follow / rewatch) and its lever at the top; the story builds the reason and the last line triggers it. Fail if the narrator asks for likes/subs/comments/follows, or if the ending gives the viewer no reason to act.
+- Keep it moving (owner, Dec 17): the hero has a clear stake before 0:30, and every line from 0:30 to 1:10 moves the plot. Fail on repeats ("closer. And closer."), recaps ("Then I remembered…"), mood-only lines or filler. Read the middle out loud before approving; it must feel as fast as the hook.
 - Main conflict by ~8–10 s (owner, Dec 17): after the hook line, at most 2 short setup lines. Check it
   against the timed script (words.json, or 3.4 words/s).
 - New premise AND new twist compared with every story in `episodes/LOG.md`; don't reuse the same story
