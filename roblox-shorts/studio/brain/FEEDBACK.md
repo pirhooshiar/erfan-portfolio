@@ -9,3 +9,11 @@ marks it DONE here.
 - **Dec 17 · ep06 · → Sound & Edit Manager:** Hook card dropped "POWER." Fixed in render.py. DONE
 - **Dec 17 · ep06 · → Writers' Room Manager:** Captions said "Zach". Names are set in the script and
   used everywhere. DONE
+- **Dec 17 · ep07 · Director: APPROVE.** 64.0 s, opening score 22.2, pacing OK, check_assets PASS
+  (24 clips all in cut), main conflict ("I'm Brock") on screen by ~8 s. Look C reads Roblox, matte,
+  natural skin, no LEGO.
+- **Dec 17 · ep07 · → Animation Manager:** the s11 clip "two kids shove the small boy into a locker and
+  slam the door" was blocked by the safety filter (refunded). Not retried; s11 ran as a 2.5 s still.
+  Lesson: for bullying beats, animate the reaction (laughing, door swinging) not the shove itself. LOGGED
+- **Dec 17 · ep07 · → Art Manager:** two close-ups of a hand (phone, cupcake) came out with human
+  fingers. Rerolled as medium shots with "mitten hands, no fingers". Avoid hand-only close-ups. LOGGED

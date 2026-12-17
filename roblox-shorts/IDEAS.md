@@ -19,7 +19,7 @@ Every idea needs a strange world rule **and** a twist. Keep it visual and kid-fr
 - [ ] Every school has a teacher who can freeze time. Ours is the lunch lady.
 - [ ] When you sneeze you teleport. I have allergies.
 - [ ] Your height is based on how many people believe in you. I'm 2 blocks tall.
-- [ ] Every birthday, you swap bodies with a random kid for one day. This year I got the school bully.
+- [x] Every birthday, you swap bodies with a random kid for one day. This year I got the school bully. (used: ep07)
 - [ ] Clouds rain whatever the town is feeling. Today it's raining spaghetti.
 - [ ] You can see a timer over everyone's head counting down to their next big mistake. My mom's says 3 seconds.
 - [used: ep04] Mirrors show who you'll be in 20 years. My mirror is empty.

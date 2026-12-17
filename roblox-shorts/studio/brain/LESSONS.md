@@ -35,6 +35,10 @@ owner or the Director's weekly review removes one.
 - Thumbnail stickers never cover a face. *(ep06, Dec 17)*
 
 ## Animation
+- **Animate the reaction, not the shove.** Clip prompts showing kids pushing a kid into a locker get
+  safety-blocked (ep07 s11). Show laughing, a swinging door, the aftermath. *(ep07, Dec 17)*
+- **No hand-only close-ups.** They come out with human fingers; use medium shots with "mitten hands,
+  no fingers". *(ep07, Dec 17)*
 - **Every clip we pay for plays in the final cut**, at the moment the narration describes it.
   A test clip is not a test: if it passes, it replaces the still. *(owner, Dec 17, Zack laugh;
   enforced by `pipeline/check_assets.py`)*

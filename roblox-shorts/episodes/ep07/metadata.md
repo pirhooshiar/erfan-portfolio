@@ -1,0 +1,17 @@
+# Episode 07 (Type A original, look C "Roblox + cinematic", matte): Birthdays Swap Your Body
+
+**Title:** In This World, Birthdays Swap Your Body… I Got the BULLY 😭🎂
+
+**Caption:**
+In this world, birthdays swap your body 🎂🔄 I turned 12 and woke up as Brock, the school bully 😳 Payback, right?… until I saw his house 🏠💔 Whose body would YOU want on your birthday? 👇
+
+**Hashtags:**
+#shorts #roblox #robloxstory #robloxanimation #animation #storytime #bodyswap #birthday #bully #inthisworld
+
+**Thumbnail:** thumbnail.jpg (s04 mirror shot; title "I WOKE UP AS THE BULLY", sticker "ON MY BIRTHDAY", orange accent)
+
+**Post time:** Fri Dec 18, **10:00 AM ET** (one time, Release Scheduler rule)
+
+**Length:** 64.0 s, 25 shots, 24 Grok Lite clips + 1 still (s11, 2.5 s; its clip was blocked by Higgsfield's safety filter, not retried)
+
+**Look test:** first episode in look C (matte Roblox + cinematic). Compare 24 h stayed-to-watch % vs ep06 (71.3%).

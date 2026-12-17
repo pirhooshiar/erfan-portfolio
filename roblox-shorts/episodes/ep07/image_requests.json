@@ -1,0 +1,416 @@
+[
+ {
+  "index": 0,
+  "name": "s01_swap",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Night over a colourful Roblox town: two glowing birthday-candle light streams shoot out of two houses' windows and swirl around each other high in the sky in a burst of sparkles, magical, dramatic. Style: in-game look of a modern Roblox roleplay game, made cinematic. Classic Roblox R15 avatars like the reference images: square heads with flat drawn-on Roblox face decals (very expressive eyes, eyebrows, mouths), plain rounded mitten hands, real Roblox hair accessories, natural skin tones. Matte surfaces like the Roblox game engine (not shiny plastic, not a toy, not a figurine), Roblox Future lighting with cinematic soft shadows, gentle bloom, depth of field, vivid colours, map built from simple Roblox parts. Vertical 9:16. Not LEGO, no studs, no toy photography, no real human hands, no yellow skin, no text, no logos.",
+   "medias": [
+    {
+     "value": "6384012f-bd56-4ae5-925c-7dda68e7803c",
+     "role": "image_references"
+    },
+    {
+     "value": "3e67c881-f1c7-4a43-8118-7e010b588ac1",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 1,
+  "name": "s02_unibrow",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Brock (big tall bully, spiky blond-tipped hair, warm brown skin, black jacket, grey t-shirt, ripped jeans) sitting up in bed in the morning, touching his own thick unibrow with both hands, eyes wide in horror, a birthday balloon tied to the bed. Style: in-game look of a modern Roblox roleplay game, made cinematic. Classic Roblox R15 avatars like the reference images: square heads with flat drawn-on Roblox face decals (very expressive eyes, eyebrows, mouths), plain rounded mitten hands, real Roblox hair accessories, natural skin tones. Matte surfaces like the Roblox game engine (not shiny plastic, not a toy, not a figurine), Roblox Future lighting with cinematic soft shadows, gentle bloom, depth of field, vivid colours, map built from simple Roblox parts. Vertical 9:16. Not LEGO, no studs, no toy photography, no real human hands, no yellow skin, no text, no logos.",
+   "medias": [
+    {
+     "value": "3e67c881-f1c7-4a43-8118-7e010b588ac1",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 2,
+  "name": "s03_magic",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Brock (big tall bully, spiky blond-tipped hair, warm brown skin, black jacket, grey t-shirt, ripped jeans) in pyjamas standing in a bedroom as glowing golden birthday sparkles swirl around his body, looking down at his huge hands in shock. Style: in-game look of a modern Roblox roleplay game, made cinematic. Classic Roblox R15 avatars like the reference images: square heads with flat drawn-on Roblox face decals (very expressive eyes, eyebrows, mouths), plain rounded mitten hands, real Roblox hair accessories, natural skin tones. Matte surfaces like the Roblox game engine (not shiny plastic, not a toy, not a figurine), Roblox Future lighting with cinematic soft shadows, gentle bloom, depth of field, vivid colours, map built from simple Roblox parts. Vertical 9:16. Not LEGO, no studs, no toy photography, no real human hands, no yellow skin, no text, no logos.",
+   "medias": [
+    {
+     "value": "3e67c881-f1c7-4a43-8118-7e010b588ac1",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 3,
+  "name": "s04_mirror",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Bathroom mirror shot: Brock (big tall bully, spiky blond-tipped hair, warm brown skin, black jacket, grey t-shirt, ripped jeans) staring into the mirror, horrified, both hands on his cheeks, toothbrush falling. Style: in-game look of a modern Roblox roleplay game, made cinematic. Classic Roblox R15 avatars like the reference images: square heads with flat drawn-on Roblox face decals (very expressive eyes, eyebrows, mouths), plain rounded mitten hands, real Roblox hair accessories, natural skin tones. Matte surfaces like the Roblox game engine (not shiny plastic, not a toy, not a figurine), Roblox Future lighting with cinematic soft shadows, gentle bloom, depth of field, vivid colours, map built from simple Roblox parts. Vertical 9:16. Not LEGO, no studs, no toy photography, no real human hands, no yellow skin, no text, no logos.",
+   "medias": [
+    {
+     "value": "3e67c881-f1c7-4a43-8118-7e010b588ac1",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 4,
+  "name": "s05_locker",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "School hallway with blue lockers: Brock (big tall bully, spiky blond-tipped hair, warm brown skin, black jacket, grey t-shirt, ripped jeans) laughing while shoving small Max (small skinny boy, curly black hair, round glasses, green hoodie, beige cargo shorts) into a locker, Max's glasses crooked. Style: in-game look of a modern Roblox roleplay game, made cinematic. Classic Roblox R15 avatars like the reference images: square heads with flat drawn-on Roblox face decals (very expressive eyes, eyebrows, mouths), plain rounded mitten hands, real Roblox hair accessories, natural skin tones. Matte surfaces like the Roblox game engine (not shiny plastic, not a toy, not a figurine), Roblox Future lighting with cinematic soft shadows, gentle bloom, depth of field, vivid colours, map built from simple Roblox parts. Vertical 9:16. Not LEGO, no studs, no toy photography, no real human hands, no yellow skin, no text, no logos.",
+   "medias": [
+    {
+     "value": "3e67c881-f1c7-4a43-8118-7e010b588ac1",
+     "role": "image_references"
+    },
+    {
+     "value": "6384012f-bd56-4ae5-925c-7dda68e7803c",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 5,
+  "name": "s06_tiny",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Max (small skinny boy, curly black hair, round glasses, green hoodie, beige cargo shorts) sitting up in a small cozy bedroom, staring at his own tiny hands, furious angry face, fists shaking. Style: in-game look of a modern Roblox roleplay game, made cinematic. Classic Roblox R15 avatars like the reference images: square heads with flat drawn-on Roblox face decals (very expressive eyes, eyebrows, mouths), plain rounded mitten hands, real Roblox hair accessories, natural skin tones. Matte surfaces like the Roblox game engine (not shiny plastic, not a toy, not a figurine), Roblox Future lighting with cinematic soft shadows, gentle bloom, depth of field, vivid colours, map built from simple Roblox parts. Vertical 9:16. Not LEGO, no studs, no toy photography, no real human hands, no yellow skin, no text, no logos.",
+   "medias": [
+    {
+     "value": "6384012f-bd56-4ae5-925c-7dda68e7803c",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 6,
+  "name": "s07_run",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Bright Roblox school hallway: kids running away screaming in every direction from Brock (big tall bully, spiky blond-tipped hair, warm brown skin, black jacket, grey t-shirt, ripped jeans), who waves a hand awkwardly with a nervous smile. Style: in-game look of a modern Roblox roleplay game, made cinematic. Classic Roblox R15 avatars like the reference images: square heads with flat drawn-on Roblox face decals (very expressive eyes, eyebrows, mouths), plain rounded mitten hands, real Roblox hair accessories, natural skin tones. Matte surfaces like the Roblox game engine (not shiny plastic, not a toy, not a figurine), Roblox Future lighting with cinematic soft shadows, gentle bloom, depth of field, vivid colours, map built from simple Roblox parts. Vertical 9:16. Not LEGO, no studs, no toy photography, no real human hands, no yellow skin, no text, no logos.",
+   "medias": [
+    {
+     "value": "3e67c881-f1c7-4a43-8118-7e010b588ac1",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 7,
+  "name": "s08_plant",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "A school teacher avatar with a tie hiding behind a tall potted plant in a Roblox school hallway, only his scared eyes peeking out between the leaves. Funny. Style: in-game look of a modern Roblox roleplay game, made cinematic. Classic Roblox R15 avatars like the reference images: square heads with flat drawn-on Roblox face decals (very expressive eyes, eyebrows, mouths), plain rounded mitten hands, real Roblox hair accessories, natural skin tones. Matte surfaces like the Roblox game engine (not shiny plastic, not a toy, not a figurine), Roblox Future lighting with cinematic soft shadows, gentle bloom, depth of field, vivid colours, map built from simple Roblox parts. Vertical 9:16. Not LEGO, no studs, no toy photography, no real human hands, no yellow skin, no text, no logos."
+  }
+ },
+ {
+  "index": 8,
+  "name": "s09_storm",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Max (small skinny boy, curly black hair, round glasses, green hoodie, beige cargo shorts) storming down the school hallway toward the camera, tiny fists clenched, furious face, backpack bouncing. Style: in-game look of a modern Roblox roleplay game, made cinematic. Classic Roblox R15 avatars like the reference images: square heads with flat drawn-on Roblox face decals (very expressive eyes, eyebrows, mouths), plain rounded mitten hands, real Roblox hair accessories, natural skin tones. Matte surfaces like the Roblox game engine (not shiny plastic, not a toy, not a figurine), Roblox Future lighting with cinematic soft shadows, gentle bloom, depth of field, vivid colours, map built from simple Roblox parts. Vertical 9:16. Not LEGO, no studs, no toy photography, no real human hands, no yellow skin, no text, no logos.",
+   "medias": [
+    {
+     "value": "6384012f-bd56-4ae5-925c-7dda68e7803c",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 9,
+  "name": "s10_yell",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Low angle: small Max (small skinny boy, curly black hair, round glasses, green hoodie, beige cargo shorts) yelling up at big Brock (big tall bully, spiky blond-tipped hair, warm brown skin, black jacket, grey t-shirt, ripped jeans), pointing a finger up at his face, Brock leaning back surprised. Style: in-game look of a modern Roblox roleplay game, made cinematic. Classic Roblox R15 avatars like the reference images: square heads with flat drawn-on Roblox face decals (very expressive eyes, eyebrows, mouths), plain rounded mitten hands, real Roblox hair accessories, natural skin tones. Matte surfaces like the Roblox game engine (not shiny plastic, not a toy, not a figurine), Roblox Future lighting with cinematic soft shadows, gentle bloom, depth of field, vivid colours, map built from simple Roblox parts. Vertical 9:16. Not LEGO, no studs, no toy photography, no real human hands, no yellow skin, no text, no logos.",
+   "medias": [
+    {
+     "value": "6384012f-bd56-4ae5-925c-7dda68e7803c",
+     "role": "image_references"
+    },
+    {
+     "value": "3e67c881-f1c7-4a43-8118-7e010b588ac1",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 10,
+  "name": "s11_gang",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Two tough kid avatars in hoodies shoving small Max (small skinny boy, curly black hair, round glasses, green hoodie, beige cargo shorts) into a blue school locker and slamming the door, laughing. Style: in-game look of a modern Roblox roleplay game, made cinematic. Classic Roblox R15 avatars like the reference images: square heads with flat drawn-on Roblox face decals (very expressive eyes, eyebrows, mouths), plain rounded mitten hands, real Roblox hair accessories, natural skin tones. Matte surfaces like the Roblox game engine (not shiny plastic, not a toy, not a figurine), Roblox Future lighting with cinematic soft shadows, gentle bloom, depth of field, vivid colours, map built from simple Roblox parts. Vertical 9:16. Not LEGO, no studs, no toy photography, no real human hands, no yellow skin, no text, no logos.",
+   "medias": [
+    {
+     "value": "6384012f-bd56-4ae5-925c-7dda68e7803c",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 11,
+  "name": "s12_guilt",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Close-up of Brock (big tall bully, spiky blond-tipped hair, warm brown skin, black jacket, grey t-shirt, ripped jeans) in the school hallway, his smile fading into a guilty, uneasy look, glancing at a closed locker. Style: in-game look of a modern Roblox roleplay game, made cinematic. Classic Roblox R15 avatars like the reference images: square heads with flat drawn-on Roblox face decals (very expressive eyes, eyebrows, mouths), plain rounded mitten hands, real Roblox hair accessories, natural skin tones. Matte surfaces like the Roblox game engine (not shiny plastic, not a toy, not a figurine), Roblox Future lighting with cinematic soft shadows, gentle bloom, depth of field, vivid colours, map built from simple Roblox parts. Vertical 9:16. Not LEGO, no studs, no toy photography, no real human hands, no yellow skin, no text, no logos.",
+   "medias": [
+    {
+     "value": "3e67c881-f1c7-4a43-8118-7e010b588ac1",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 12,
+  "name": "s13_phone",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Close-up of Brock (big tall bully, spiky blond-tipped hair, warm brown skin, black jacket, grey t-shirt, ripped jeans)'s big hand holding a buzzing phone, screen glowing with a message bubble (no readable text), dramatic light. Style: in-game look of a modern Roblox roleplay game, made cinematic. Classic Roblox R15 avatars like the reference images: square heads with flat drawn-on Roblox face decals (very expressive eyes, eyebrows, mouths), plain rounded mitten hands, real Roblox hair accessories, natural skin tones. Matte surfaces like the Roblox game engine (not shiny plastic, not a toy, not a figurine), Roblox Future lighting with cinematic soft shadows, gentle bloom, depth of field, vivid colours, map built from simple Roblox parts. Vertical 9:16. Not LEGO, no studs, no toy photography, no real human hands, no yellow skin, no text, no logos.",
+   "medias": [
+    {
+     "value": "3e67c881-f1c7-4a43-8118-7e010b588ac1",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 13,
+  "name": "s14_read",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Close-up of Brock (big tall bully, spiky blond-tipped hair, warm brown skin, black jacket, grey t-shirt, ripped jeans) reading his phone, face falling, shocked and sad, school hallway blurred behind. Style: in-game look of a modern Roblox roleplay game, made cinematic. Classic Roblox R15 avatars like the reference images: square heads with flat drawn-on Roblox face decals (very expressive eyes, eyebrows, mouths), plain rounded mitten hands, real Roblox hair accessories, natural skin tones. Matte surfaces like the Roblox game engine (not shiny plastic, not a toy, not a figurine), Roblox Future lighting with cinematic soft shadows, gentle bloom, depth of field, vivid colours, map built from simple Roblox parts. Vertical 9:16. Not LEGO, no studs, no toy photography, no real human hands, no yellow skin, no text, no logos.",
+   "medias": [
+    {
+     "value": "3e67c881-f1c7-4a43-8118-7e010b588ac1",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 14,
+  "name": "s15_house",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "A plain grey house at dusk in a Roblox suburb, one dim window light, cloudy sky, lonely mood. Style: in-game look of a modern Roblox roleplay game, made cinematic. Classic Roblox R15 avatars like the reference images: square heads with flat drawn-on Roblox face decals (very expressive eyes, eyebrows, mouths), plain rounded mitten hands, real Roblox hair accessories, natural skin tones. Matte surfaces like the Roblox game engine (not shiny plastic, not a toy, not a figurine), Roblox Future lighting with cinematic soft shadows, gentle bloom, depth of field, vivid colours, map built from simple Roblox parts. Vertical 9:16. Not LEGO, no studs, no toy photography, no real human hands, no yellow skin, no text, no logos."
+  }
+ },
+ {
+  "index": 15,
+  "name": "s16_room",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Inside a bare bedroom with grey walls: no posters, a worn punching bag hanging in the corner, Brock (big tall bully, spiky blond-tipped hair, warm brown skin, black jacket, grey t-shirt, ripped jeans) picking up a small silver trophy from a shelf, reading it, sad. Style: in-game look of a modern Roblox roleplay game, made cinematic. Classic Roblox R15 avatars like the reference images: square heads with flat drawn-on Roblox face decals (very expressive eyes, eyebrows, mouths), plain rounded mitten hands, real Roblox hair accessories, natural skin tones. Matte surfaces like the Roblox game engine (not shiny plastic, not a toy, not a figurine), Roblox Future lighting with cinematic soft shadows, gentle bloom, depth of field, vivid colours, map built from simple Roblox parts. Vertical 9:16. Not LEGO, no studs, no toy photography, no real human hands, no yellow skin, no text, no logos.",
+   "medias": [
+    {
+     "value": "3e67c881-f1c7-4a43-8118-7e010b588ac1",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 16,
+  "name": "s17_shove",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Inside a house hallway: Brock's big brother (very tall teen, black buzz cut, warm brown skin, red varsity jacket) roughly shoving Brock (big tall bully, spiky blond-tipped hair, warm brown skin, black jacket, grey t-shirt, ripped jeans) aside with his shoulder, sneering, Brock stumbling. Style: in-game look of a modern Roblox roleplay game, made cinematic. Classic Roblox R15 avatars like the reference images: square heads with flat drawn-on Roblox face decals (very expressive eyes, eyebrows, mouths), plain rounded mitten hands, real Roblox hair accessories, natural skin tones. Matte surfaces like the Roblox game engine (not shiny plastic, not a toy, not a figurine), Roblox Future lighting with cinematic soft shadows, gentle bloom, depth of field, vivid colours, map built from simple Roblox parts. Vertical 9:16. Not LEGO, no studs, no toy photography, no real human hands, no yellow skin, no text, no logos.",
+   "medias": [
+    {
+     "value": "3e67c881-f1c7-4a43-8118-7e010b588ac1",
+     "role": "image_references"
+    },
+    {
+     "value": "d78d85c0-adda-439b-9341-f288c5c283dc",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 17,
+  "name": "s18_realize",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Close-up of Brock (big tall bully, spiky blond-tipped hair, warm brown skin, black jacket, grey t-shirt, ripped jeans) with sad wide eyes and a soft realizing face, dim hallway light, a single tear forming. Style: in-game look of a modern Roblox roleplay game, made cinematic. Classic Roblox R15 avatars like the reference images: square heads with flat drawn-on Roblox face decals (very expressive eyes, eyebrows, mouths), plain rounded mitten hands, real Roblox hair accessories, natural skin tones. Matte surfaces like the Roblox game engine (not shiny plastic, not a toy, not a figurine), Roblox Future lighting with cinematic soft shadows, gentle bloom, depth of field, vivid colours, map built from simple Roblox parts. Vertical 9:16. Not LEGO, no studs, no toy photography, no real human hands, no yellow skin, no text, no logos.",
+   "medias": [
+    {
+     "value": "3e67c881-f1c7-4a43-8118-7e010b588ac1",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 18,
+  "name": "s19_pancakes",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Bright cozy kitchen: Mom (brown hair bun, pink cardigan, white apron) flipping a pancake shaped like a dinosaur in a pan, smiling warmly at small Max (small skinny boy, curly black hair, round glasses, green hoodie, beige cargo shorts) sitting at the table with a fork. Style: in-game look of a modern Roblox roleplay game, made cinematic. Classic Roblox R15 avatars like the reference images: square heads with flat drawn-on Roblox face decals (very expressive eyes, eyebrows, mouths), plain rounded mitten hands, real Roblox hair accessories, natural skin tones. Matte surfaces like the Roblox game engine (not shiny plastic, not a toy, not a figurine), Roblox Future lighting with cinematic soft shadows, gentle bloom, depth of field, vivid colours, map built from simple Roblox parts. Vertical 9:16. Not LEGO, no studs, no toy photography, no real human hands, no yellow skin, no text, no logos.",
+   "medias": [
+    {
+     "value": "5fc6f08c-76e5-49cb-841b-41954d9b1a10",
+     "role": "image_references"
+    },
+    {
+     "value": "6384012f-bd56-4ae5-925c-7dda68e7803c",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 19,
+  "name": "s20_syrup",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Small Max (small skinny boy, curly black hair, round glasses, green hoodie, beige cargo shorts) crying big happy tears over a plate of dinosaur pancakes with syrup, Mom (brown hair bun, pink cardigan, white apron) hugging him from the side. Style: in-game look of a modern Roblox roleplay game, made cinematic. Classic Roblox R15 avatars like the reference images: square heads with flat drawn-on Roblox face decals (very expressive eyes, eyebrows, mouths), plain rounded mitten hands, real Roblox hair accessories, natural skin tones. Matte surfaces like the Roblox game engine (not shiny plastic, not a toy, not a figurine), Roblox Future lighting with cinematic soft shadows, gentle bloom, depth of field, vivid colours, map built from simple Roblox parts. Vertical 9:16. Not LEGO, no studs, no toy photography, no real human hands, no yellow skin, no text, no logos.",
+   "medias": [
+    {
+     "value": "6384012f-bd56-4ae5-925c-7dda68e7803c",
+     "role": "image_references"
+    },
+    {
+     "value": "5fc6f08c-76e5-49cb-841b-41954d9b1a10",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 20,
+  "name": "s21_midnight",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "A clock striking midnight on a kid's bedroom wall, then golden birthday-candle light streams swirling out the window into the night sky over a Roblox town. Magical. Style: in-game look of a modern Roblox roleplay game, made cinematic. Classic Roblox R15 avatars like the reference images: square heads with flat drawn-on Roblox face decals (very expressive eyes, eyebrows, mouths), plain rounded mitten hands, real Roblox hair accessories, natural skin tones. Matte surfaces like the Roblox game engine (not shiny plastic, not a toy, not a figurine), Roblox Future lighting with cinematic soft shadows, gentle bloom, depth of field, vivid colours, map built from simple Roblox parts. Vertical 9:16. Not LEGO, no studs, no toy photography, no real human hands, no yellow skin, no text, no logos."
+  }
+ },
+ {
+  "index": 21,
+  "name": "s22_walk",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Morning school hallway: Brock (big tall bully, spiky blond-tipped hair, warm brown skin, black jacket, grey t-shirt, ripped jeans) walking toward small Max (small skinny boy, curly black hair, round glasses, green hoodie, beige cargo shorts) standing at his locker, all the other students frozen and staring, tense. Style: in-game look of a modern Roblox roleplay game, made cinematic. Classic Roblox R15 avatars like the reference images: square heads with flat drawn-on Roblox face decals (very expressive eyes, eyebrows, mouths), plain rounded mitten hands, real Roblox hair accessories, natural skin tones. Matte surfaces like the Roblox game engine (not shiny plastic, not a toy, not a figurine), Roblox Future lighting with cinematic soft shadows, gentle bloom, depth of field, vivid colours, map built from simple Roblox parts. Vertical 9:16. Not LEGO, no studs, no toy photography, no real human hands, no yellow skin, no text, no logos.",
+   "medias": [
+    {
+     "value": "3e67c881-f1c7-4a43-8118-7e010b588ac1",
+     "role": "image_references"
+    },
+    {
+     "value": "6384012f-bd56-4ae5-925c-7dda68e7803c",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 22,
+  "name": "s23_cupcake",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Close-up of Brock (big tall bully, spiky blond-tipped hair, warm brown skin, black jacket, grey t-shirt, ripped jeans)'s hand opening a blue school locker and placing a cupcake with one lit candle inside. Style: in-game look of a modern Roblox roleplay game, made cinematic. Classic Roblox R15 avatars like the reference images: square heads with flat drawn-on Roblox face decals (very expressive eyes, eyebrows, mouths), plain rounded mitten hands, real Roblox hair accessories, natural skin tones. Matte surfaces like the Roblox game engine (not shiny plastic, not a toy, not a figurine), Roblox Future lighting with cinematic soft shadows, gentle bloom, depth of field, vivid colours, map built from simple Roblox parts. Vertical 9:16. Not LEGO, no studs, no toy photography, no real human hands, no yellow skin, no text, no logos.",
+   "medias": [
+    {
+     "value": "3e67c881-f1c7-4a43-8118-7e010b588ac1",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 23,
+  "name": "s24_mumble",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Brock (big tall bully, spiky blond-tipped hair, warm brown skin, black jacket, grey t-shirt, ripped jeans) looking away shyly and rubbing the back of his neck, mumbling, while small Max (small skinny boy, curly black hair, round glasses, green hoodie, beige cargo shorts) beside him smiles in surprise. Style: in-game look of a modern Roblox roleplay game, made cinematic. Classic Roblox R15 avatars like the reference images: square heads with flat drawn-on Roblox face decals (very expressive eyes, eyebrows, mouths), plain rounded mitten hands, real Roblox hair accessories, natural skin tones. Matte surfaces like the Roblox game engine (not shiny plastic, not a toy, not a figurine), Roblox Future lighting with cinematic soft shadows, gentle bloom, depth of field, vivid colours, map built from simple Roblox parts. Vertical 9:16. Not LEGO, no studs, no toy photography, no real human hands, no yellow skin, no text, no logos.",
+   "medias": [
+    {
+     "value": "3e67c881-f1c7-4a43-8118-7e010b588ac1",
+     "role": "image_references"
+    },
+    {
+     "value": "6384012f-bd56-4ae5-925c-7dda68e7803c",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 24,
+  "name": "s25_end",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Close-up of Max (small skinny boy, curly black hair, round glasses, green hoodie, beige cargo shorts) smiling at the camera, holding a cupcake with one lit candle, warm candle glow on his face, school hallway behind. Style: in-game look of a modern Roblox roleplay game, made cinematic. Classic Roblox R15 avatars like the reference images: square heads with flat drawn-on Roblox face decals (very expressive eyes, eyebrows, mouths), plain rounded mitten hands, real Roblox hair accessories, natural skin tones. Matte surfaces like the Roblox game engine (not shiny plastic, not a toy, not a figurine), Roblox Future lighting with cinematic soft shadows, gentle bloom, depth of field, vivid colours, map built from simple Roblox parts. Vertical 9:16. Not LEGO, no studs, no toy photography, no real human hands, no yellow skin, no text, no logos.",
+   "medias": [
+    {
+     "value": "6384012f-bd56-4ae5-925c-7dda68e7803c",
+     "role": "image_references"
+    }
+   ]
+  }
+ }
+]

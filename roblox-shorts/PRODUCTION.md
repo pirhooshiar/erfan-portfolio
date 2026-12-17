@@ -88,7 +88,7 @@ Calendar (dates are US Eastern; the daily run makes EVERY episode listed for its
 |---|---|
 | (done) | ep04 = A (the empty mirror) |
 | Thu Dec 17 | ep05 = Blokko Part 1, then ep06 = Type C (borrowed hook) |
-| Fri Dec 18 | ep07 = Blokko Part 2 (made Thu Dec 17 afternoon in look C; the Fri run only delivers/checks it, then makes ep08) |
+| Fri Dec 18 | ep07 = Type A original "birthdays swap your body" (made Thu Dec 17 afternoon, look C: Roblox + cinematic, matte). Blokko Part 2 is parked (`episodes/parked_blokko_part2/`). The Fri run checks/delivers ep07, then makes **ep08 in PURE ROBLOX look (owner, Dec 17)**: real in-game Roblox look like the niche leader, see studio/strategy/style.md look B |
 | Sat Dec 19 onward | one per day, cycling **A → B1 → C → B2** (ep08 = A is made Fri Dec 18 for Sat, Sun ep09 = B1, Mon ep10 = C, Tue ep11 = B2, Wed ep12 = A, …) |
 
 Two episodes on one day: make them one after the other, fully finishing and delivering the first before

@@ -17,3 +17,4 @@ Owner stats (Dec 17): ep02 and ep03 performed best; ep01 low (stills, rough grap
 | 04 | evening (exact time unknown) | Wed Dec 16 | 27 views |
 | 05 | 8:37 AM | Thu Dec 17 | ~236 views by 11:20 AM |
 | 06 | 11:57 AM | Thu Dec 17 | D1 check: first 24 h vs ep05's, Fri 12 PM |
+| 07 | planned 10:00 AM | Fri Dec 18 | look C (matte) test; compare stayed % vs ep06's 71.3% |
