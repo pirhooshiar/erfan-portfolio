@@ -12,6 +12,9 @@ owner or the Director's weekly review removes one.
   their money. *(owner, Dec 17: "Don't just agree with me")*
 
 ## Writers' Room
+- **Dumb jokes kids like, all the way through (owner, Dec 17 evening).** The rival's stories are
+  "jokes, dumb jokes that kids like" and they never stall. Aim for a joke or a silly picture at least
+  every ~10 s, in the middle too, not only in the first 30 s (ep08 v1 stopped joking at 28 s). *(owner)*
 - **KEEP IT MOVING (owner, Dec 17, top rule for the middle).** Our openings are strong, then the
   middle (~30 s to 1:10) goes dull: build-up, going back and forth, repeating, filler. Fix:
   1. The hero needs a clear stake before the middle (ep07 v2: "Nightmare Night. My last chance.").
@@ -93,6 +96,11 @@ owner or the Director's weekly review removes one.
 - Under 50 characters, emojis, new colour scheme each time. *(owner + LOG.md)*
 
 ## Audience & Growth
+- **Length isn't the problem, stalling is (owner read of the stats, Dec 17 evening).** Our two big
+  ones (Shadow, Snail) kept 70–80% of viewers past the opening, then lost ~40% after 30–40 s, where
+  the story stalls. The rival's 2:30 stories keep people because they keep moving, with dumb jokes kids
+  like. So up to ~90 s is fine; every second after 0:30 has to earn its place (Hype Editor, check_story.py).
+  Possible second cause: characters changing look between shots (keep refs locked). *(owner)*
 - **Early read, 6 Shorts (Dec 17, 2 PM ET; small sample, treat as hints):** Shadow 1,285 views / 6.3% likes,
   Snail 1,165 / 4.2%, Power-at-10 371, Lies Pt 1 260, Mirror 33, Last names (2 h old) 6. 44 subs.
   1. **The two winners never showed the whole hook at once.** Captions said "in this world" alone,

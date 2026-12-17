@@ -23,7 +23,7 @@
 | Animation | Animation Manager (`managers/animation_manager.md`) | Animation Lead | Clip Animator, Motion QA | clips (`images/*.mp4`) |
 | Sound & Edit | Sound & Edit Manager (`managers/post_manager.md`) | Post Lead | Voice, Music Mixer, Editor | `audio_mix.mp3`, `final.mp4` |
 | Packaging | Packaging Manager (`managers/packaging_manager.md`) | Packaging Lead | Title Writer, Thumbnail Designer | `metadata.md`, `thumbnail.jpg` |
-| Audience & Growth | Growth Manager (`managers/data_manager.md`) | Community Lead (`managers/comment_manager.md`, hourly 24/7 Community Watch) | Analyst, Trend Scout, Release Scheduler | reports, `comments.md`, post time |
+| Audience & Growth | Growth Manager (`managers/data_manager.md`) | Community Lead (`managers/comment_manager.md`, hourly 24/7 Community Watch) | Analyst, Trend Scout, Release Scheduler, **Test Planner** | reports, `comments.md`, post time |
 | Operations | Operations Manager (`managers/main_manager.md`) | Ops Lead | Budget Keeper, Pipeline Mechanic, Archivist | ledger, checks, commits |
 | Strategy | Strategy Manager (`managers/strategy_manager.md`) | Compilation Strategist | Gameplay Strategist, Channel Researcher | `studio/strategy/*.md` proposals |
 
@@ -41,6 +41,10 @@ Community (comments) → Operations pre-check (rules + `check_assets`, `check_pa
   to make.
 - **Gameplay Strategist:** works out what gameplay content means for Blokko (story over real
   gameplay, our own game, etc.), proposes one test. Owns `studio/strategy/gameplay.md`.
+- **Test Planner (Audience & Growth, reports to the Growth Manager; owner request Dec 17):** comes up
+  with small A/B tests from our numbers so the owner doesn't have to. One change per test, prediction
+  written first (DECISIONS.md), decided at 48 h on the owner's Studio numbers, no extra credits without
+  approval, max 2 at once. Proposes the next 1–2 tests every Sunday. Owns `studio/brain/AB_TESTS.md`.
 - **Hype Editor (Writers' Room, reports to the Writers' Room Manager; owner request Dec 17):** keeps
   every story moving and hyped. Holds the beat map: hook → what's going on → who's the bad guy → hype
   it up → BOOM → the trade-off → hidden CTA. Checks the Script Writer before credits and the Voice

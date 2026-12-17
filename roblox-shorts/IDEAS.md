@@ -35,3 +35,8 @@ Every idea needs a strange world rule **and** a twist. Keep it visual and kid-fr
 - [ ] At 11, a color is assigned to you and you can only see that color. Mine is the color no one's ever seen.
 - [ ] Animals can vote. The ducks just won the election.
 - [ ] Every kid's drawings come to life at midnight. I drew a monster as a joke.
+
+## Saved for ep10+ (owner, Dec 17 evening)
+- Vary the opening phrase: "In my town, …" / "In this town, …" / "At my school, …" instead of always
+  "In this world, …". Owner: viewers may expect a Roblox thing from "in this world"; change it up here
+  and there. Run it as A/B test T1 (studio/brain/AB_TESTS.md), not before ep10.

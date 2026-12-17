@@ -1,8 +1,8 @@
 {
  "updated": "2026-12-17 12:16 PM ET",
- "today": "Thu Dec 17: SWAP done. ep07 = horror + superpower 90 s TEST (pure Roblox, no hook card, hidden CTA 'what's under YOUR bed?'), 151 credits, owner posts Fri 10:00 AM ET. ep08 = birthday swap (look C), post TBD after ep07. Fri 7:41 AM run: Blokko Part 2 in pure Roblox look; owner posts it sometime Fri. 3 s clips cost 3 credits (~105 per normal episode). New hire: Hype Editor (keeps stories moving; check_story.py). Look decision: pure Roblox is the default from now on.",
+ "today": "Thu Dec 17: SWAP done. ep07 = horror + superpower 90 s TEST (pure Roblox, no hook card, hidden CTA 'what's under YOUR bed?'), 151 credits, owner posts Fri 10:00 AM ET. ep08 = birthday swap (look C), post TBD after ep07. Fri 7:41 AM run: Blokko Part 2 in pure Roblox look; owner posts it sometime Fri. 3 s clips cost 3 credits (~105 per normal episode). New hire: Hype Editor (keeps stories moving; check_story.py). Look decision: pure Roblox is the default from now on. Length: up to ~90 s is fine (D11). ep08 + Blokko Pt 2 narration rewritten (keep it moving). New hire: Test Planner (A/B tests).",
  "credits": {
-  "left": 2041.75,
+  "left": 2039.75,
   "month": 3000,
   "per_episode": 105
  },
@@ -75,7 +75,7 @@
     {
      "name": "Hype Editor",
      "status": "done",
-     "task": "Checked ep07 v2: beat map OK, check_story PASS; flagged ep08 (no CTA, filler)",
+     "task": "Rewrote narration: ep07 v2, ep08 v2 (goal at 28 s + CTA), Blokko Pt 2 v2 (new-viewer opening); all PASS",
      "new": true
     },
     {
@@ -235,6 +235,12 @@
      "name": "Release Scheduler",
      "status": "waiting",
      "task": "Post ep06 by 12:30 PM ET",
+     "new": true
+    },
+    {
+     "name": "Test Planner",
+     "status": "done",
+     "task": "A/B backlog: 9 tests; T1 'In my town' saved for ep10+",
      "new": true
     }
    ]

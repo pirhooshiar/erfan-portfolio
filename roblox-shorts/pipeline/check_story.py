@@ -5,7 +5,8 @@ Usage: python3 pipeline/check_story.py episodes/epNN
 Reads script.txt (+ words.json if the narration exists) and fails on:
   - no '# Action: ___ (lever: ___)' header                    (hidden CTA rule, Dec 17)
   - the narrator asking for likes / subs / comments / follows  (CTA must be hidden)
-  - last line with no question mark or "you/your"              (the ending must turn to the viewer)
+  - last line with no question mark or "you/your" (the ending must turn to the viewer; a
+    '(lever: part two)' episode may end on an open loop instead)
   - a 3-word phrase repeated within 2 lines, or an echo line     (owner: "repeating, filler")
   - filler words ("just", "really", "suddenly", "then I remembered", ...)
   - slow middle: words per second from 30 s to 70 s < 85% of the first 30 s
@@ -29,7 +30,8 @@ for l in body[-3:]:
     if ask.search(l):
         problems.append(f'CTA is not hidden, the narrator asks for it: "{l}"')
 last = body[-1] if body else ''
-if '?' not in last and not re.search(r'\byou(r)?\b', last, re.I):
+loop = any(re.search(r'lever:\s*part two', l, re.I) for l in head)   # a part-two cliffhanger may end on an open loop
+if not loop and '?' not in last and not re.search(r'\byou(r)?\b', last, re.I):
     problems.append(f'last line does not turn to the viewer (no question, no "you/your"): "{last}"')
 
 filler = ['just', 'really', 'very', 'suddenly', 'basically', 'actually', 'kind of', 'sort of',

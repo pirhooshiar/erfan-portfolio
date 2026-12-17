@@ -39,3 +39,8 @@
 | Hire | Department | Why |
 |---|---|---|
 | Hype Editor | Writers' Room (under the Writers' Room Manager; also checks the Voice) | Owner: "monitors the script writer and the narrator to make sure the story is moving along… hook, what's going on, who's the bad guy, hype it up, boom, then the trade-off… making sure the CTA is in it." Our openings are strong but middles go dull. Tool: `pipeline/check_story.py`. Brief: `managers/hype_editor.md`. |
+
+## Dec 17, evening: Test Planner (owner request)
+| Hire | Department | Why |
+|---|---|---|
+| Test Planner | Audience & Growth (under the Growth Manager) | Owner: "a new agent that runs these A/B tests, comes up with little A/B tests, so I don't have to keep coming up with fresh new ideas based on stats and data." Owns `studio/brain/AB_TESTS.md` (rules + backlog; first backlog item: "In my town" opening, ep10+). |

@@ -1,6 +1,6 @@
 # Daily Roblox-style Shorts: production runbook
 
-One or two episodes per day (see the calendar in section 2): a 60–70 second (aim 65 s), FULLY ANIMATED vertical (1080×1920) story video, plus title, caption and hashtags.
+One or two episodes per day (see the calendar in section 2): **up to ~90 s is fine (owner, Dec 17 evening: "1.5 shouldn't be an issue… it's the storytelling")**; the story sets the length (ep08 66 s, Part 2 59 s, ep07 84 s). FULLY ANIMATED vertical (1080×1920) story video, plus title, caption and hashtags.
 Format: **"In this world, ___. But I ___."** Blocky toy-avatar characters, narrator voice (Liam, sped up and
 pitched up), word-by-word captions, the "Numbers" song the whole way, faces that blink and change expression.
 
@@ -93,7 +93,7 @@ should mix a superpower with a spooky world rule. Kid-safe guardrails (audience 
   jump-scare-style reveal. NO blood, gore, injury close-ups, death of kids, real-world violence or weapons
   used on people. The hero always wins or escapes with his power; the scare stays fun, not traumatic.
 Look: same modern Roblox look and natural skin, just a darker palette and fog; the captions stay bright
-and readable. Length rule unchanged (owner still deciding 80 s vs 60–70 s).
+and readable. Length: owner decided Dec 17 evening: up to ~90 s is fine; the problem is stalling, not length.
 
 **Schedule (owner, Dec 17; replaces the A/B alternation).** Four kinds of video, in a repeating cycle
 **A → B Part 1 → C → B Part 2** (a different video always sits between the two Blokko parts):
@@ -228,7 +228,7 @@ lines; the main conflict is on screen by ~8–10 s.
     art prompt; check the Cover colours column in `episodes/LOG.md` so none repeats).
 27. Type B covers always show Blokko clearly.
 
-**Still applies:** about 205–240 words (60–70 s; Liam reads ~3.4 words/s), Liam's voice for every video, never repeat a premise or twist
+**Still applies:** about 200–300 words (60–90 s; Liam reads ~3.3 words/s; story sets the length, owner Dec 17), Liam's voice for every video, never repeat a premise or twist
 from `episodes/LOG.md`. Write `episodes/epNN/script.txt`; mark the idea used in `IDEAS.md` / `HOOKS.md`.
 Then send it to the **Story Manager** (section 0) before spending any credits.
 
@@ -238,7 +238,7 @@ Then send it to the **Story Manager** (section 0) before spending any credits.
 pip install -q opencv-python-headless scipy
 pipeline/audio.sh episodes/epNN
 ```
-Output: `narration.mp3`, `words.json`, `audio_mix.mp3`. Duration must be 60–70 s; if not, trim or
+Output: `narration.mp3`, `words.json`, `audio_mix.mp3`. Duration 55–90 s (owner, Dec 17); if over, trim or
 extend the script once and rerun (this is the 1 allowed TTS redo).
 
 **Music (owner rule, Dec 16): EVERY episode uses "Numbers", the owner's original song, from start

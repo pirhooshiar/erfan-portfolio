@@ -12,6 +12,6 @@ In this world, birthdays swap your body 🎂🔄 I turned 12 and woke up as Broc
 
 **Post time:** TBD, after ep07 (swapped Dec 17: the horror episode took the Fri 10:00 AM slot)
 
-**Length:** 64.0 s, 25 shots, 24 Grok Lite clips + 1 still (s11, 2.5 s; its clip was blocked by Higgsfield's safety filter, not retried)
+**Length:** 66.2 s (v2 narration Dec 17: hero gets a goal at 28 s, hidden CTA ending "Whose would YOU wake up in?"; was 64.0 s), 25 shots, 24 Grok Lite clips + 1 still (s11, 2.5 s; its clip was blocked by Higgsfield's safety filter, not retried)
 
 **Look test:** first episode in look C (matte Roblox + cinematic). Compare 24 h stayed-to-watch % vs ep06 (71.3%).
