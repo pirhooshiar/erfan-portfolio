@@ -12,6 +12,15 @@ owner or the Director's weekly review removes one.
   their money. *(owner, Dec 17: "Don't just agree with me")*
 
 ## Writers' Room
+- **KEEP IT MOVING (owner, Dec 17, top rule for the middle).** Our openings are strong, then the
+  middle (~30 s to 1:10) goes dull: build-up, going back and forth, repeating, filler. Fix:
+  1. The hero needs a clear stake before the middle (ep07 v2: "Nightmare Night. My last chance.").
+  2. Every line must move the story forward, so a reader can't cut it without losing a plot step.
+  3. No repeats ("closer. And closer.", "Breathing. The same breathing."), no "Then I remembered…"
+     recaps, no rule explanations longer than one line.
+  4. Middle check: read 0:30–1:10 out loud; if any line only adds mood, cut it or merge it.
+  5. Keep the pace the same from start to end; the middle should feel as fast as the hook.
+  *(owner, Dec 17; ep07 narration rewritten 87.7 s → 83.3 s, visuals kept)*
 - **Hide the call to action in the story.** Owner (Dec 17): "The whole video's purpose needs to be a
   reason for them to do something… through emotion, connection, a reward, a challenge, a part two… not
   just because they've been asked to." One action per video, chosen before writing; the last line triggers

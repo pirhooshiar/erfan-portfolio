@@ -12,7 +12,7 @@ In this world, your worst nightmare becomes your superpower 😱⚡ Everyone got
 
 **Post time:** Fri Dec 18, **10:00 AM ET**
 
-**Length:** 88.1 s, 35 shots, 34 Grok Lite clips (29 × 3 s + 5 × 5 s), 0 stills; s01 eyes clip comes back as the last shot. Opening motion score 29.8.
+**Length:** 83.7 s (v2 narration: middle tightened per owner, same clips), 36 shots, 34 Grok Lite clips (29 × 3 s + 5 × 5 s), 0 stills; s01 eyes clip comes back as the last shot. Opening motion score 29.8.
 
 **Hidden call to action:** comment (lever: challenge). The last line "So… what's under YOUR bed? In this world, that's your power." The pinned comment carries the same question on.
 
