@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-17 4:45 PM ET",
- "today": "Thu Dec 17: SWAP done. ep07 = horror + superpower 90 s TEST (pure Roblox, no hook card, hidden CTA 'what's under YOUR bed?'), 151 credits, owner posts Fri 10:00 AM ET. ep08 = birthday swap (look C), post TBD after ep07. Fri 7:41 AM run: Blokko Part 2 in pure Roblox look; owner posts it sometime Fri. 3 s clips cost 3 credits (~105 per normal episode). New hire: Hype Editor (keeps stories moving; check_story.py). Look decision: pure Roblox is the default from now on. Length: up to ~90 s is fine (D11). ep08 + Blokko Pt 2 narration rewritten (keep it moving). New hire: Test Planner (A/B tests). New: Script Factory (10 scripts/day → panel → 3 → 2 → Certified Fresh → SLATE.md, 0 credits); round 1 running.",
+ "updated": "2026-12-17 5:30 PM ET",
+ "today": "Thu Dec 17: SWAP done. ep07 = horror + superpower 90 s TEST (pure Roblox, no hook card, hidden CTA 'what's under YOUR bed?'), 151 credits, owner posts Fri 10:00 AM ET. ep08 = birthday swap (look C), post TBD after ep07. Fri 7:41 AM run: Blokko Part 2 in pure Roblox look; owner posts it sometime Fri. 3 s clips cost 3 credits (~105 per normal episode). New hire: Hype Editor (keeps stories moving; check_story.py). Look decision: pure Roblox is the default from now on. Length: up to ~90 s is fine (D11). ep08 + Blokko Pt 2 narration rewritten (keep it moving). New hire: Test Planner (A/B tests). New: Script Factory (10 scripts/day → panel → 3 → 2 → Certified Fresh → SLATE.md, 0 credits); round 1 done: 2 Certified Fresh (Sneeze Teleport → Sun Dec 20, Shush Monster → Mon Dec 21).",
  "credits": {
   "left": 2039.75,
   "month": 3000,
@@ -85,62 +85,62 @@
     },
     {
      "name": "Writers' Pool (10)",
-     "status": "working",
-     "task": "Round 1: writing 10 scripts",
+     "status": "done",
+     "task": "Round 1 done: 10 scripts, all passed check_story",
      "new": true
     },
     {
      "name": "Kid Viewer",
-     "status": "waiting",
-     "task": "Audience Panel: waiting for drafts",
+     "status": "done",
+     "task": "Round 1: 6 FRESH / 4 ROTTEN",
      "new": true
     },
     {
      "name": "Story Analyst",
-     "status": "waiting",
-     "task": "Audience Panel: waiting for drafts",
+     "status": "done",
+     "task": "Round 1: 5/5; caught 'twist not planted' pattern",
      "new": true
     },
     {
      "name": "Retention Analyst",
-     "status": "waiting",
-     "task": "Audience Panel: waiting for drafts",
+     "status": "done",
+     "task": "Round 1: 5/5; named swipe seconds",
      "new": true
     },
     {
      "name": "Production Analyst",
-     "status": "waiting",
-     "task": "Audience Panel: waiting for drafts",
+     "status": "done",
+     "task": "Round 1: 4/6; caught 3 storyboard risks",
      "new": true
     },
     {
      "name": "Shortlister",
-     "status": "waiting",
-     "task": "10 → 3",
+     "status": "done",
+     "task": "10 → 3: Shush, Sneeze, Lunch",
      "new": true
     },
     {
      "name": "Story Critic",
-     "status": "waiting",
-     "task": "3 → 2",
+     "status": "done",
+     "task": "3 → 2: Shush, Sneeze",
      "new": true
     },
     {
      "name": "Script Editor",
-     "status": "waiting",
-     "task": "refines the 2",
+     "status": "done",
+     "task": "Refined 2; both pass",
      "new": true
     },
     {
      "name": "Head Critic",
-     "status": "waiting",
-     "task": "certifies + ranks main/backup",
+     "status": "done",
+     "task": "Both CERTIFIED FRESH; Shush main, Sneeze backup",
      "new": true
     },
     {
      "name": "Slate Keeper",
-     "status": "waiting",
-     "task": "SLATE.md: 7 days ahead",
+     "status": "done",
+     "task": "Sun Dec 20 Sneeze, Mon Dec 21 Shush",
      "new": true
     }
    ]
