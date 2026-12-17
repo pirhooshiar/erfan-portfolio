@@ -269,6 +269,8 @@ reference once, save it in `assets/characters/`, upload it and add it here.
    (shoes and shirts too), story readable from images alone. At most 2 image redos total.
 
 ## 4c. Look and life (owner rules, Dec 17 afternoon) — READ BEFORE PLANNING SHOTS
+- **No fake motion on stills** (owner, Dec 17): no 2.5D parallax / depth-warp, no auto effects that
+  stretch or bend our images. It made the quality look cheap. Movement comes from real AI clips only.
 
 **1. Roblox, like ep02 and ep03 — not LEGO.** The owner: "episodes 2 and 3 were more like Roblox-looking…
 let's stay to the Roblox theme." What made ep02/03 Roblox and ep05 feel LEGO:
