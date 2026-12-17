@@ -45,11 +45,14 @@ owner or the Director's weekly review removes one.
 - Thumbnail stickers never cover a face. *(ep06, Dec 17)*
 
 ## Animation
+- **Pure Roblox horror look works on Grok Lite:** 34/34 clips came back on-model, none blocked
+  (night fog + friendly monster, no violence). Start the first clip at the moment it moves most:
+  s01 eyes scored 15.3 at offset 0 and 29.8 at offset 0.8. Score offsets before rendering. *(ep07 horror, Dec 17)*
 - **Order clips by shot length:** Grok Lite 3 s = 3 credits, 5 s = 5 credits. Most shots are 1.5–3 s, so 3 s clips cut ~40% of clip cost. The art style doesn't change the price; the number of generations does. *(Dec 17, owner asked about cost)*
 - **Animate the reaction, not the shove.** Clip prompts showing kids pushing a kid into a locker get
-  safety-blocked (ep07 s11). Show laughing, a swinging door, the aftermath. *(ep07, Dec 17)*
+  safety-blocked (birthday swap, now ep08, s11). Show laughing, a swinging door, the aftermath. *(birthday swap ep08, Dec 17)*
 - **No hand-only close-ups.** They come out with human fingers; use medium shots with "mitten hands,
-  no fingers". *(ep07, Dec 17)*
+  no fingers". *(birthday swap ep08, Dec 17)*
 - **Every clip we pay for plays in the final cut**, at the moment the narration describes it.
   A test clip is not a test: if it passes, it replaces the still. *(owner, Dec 17, Zack laugh;
   enforced by `pipeline/check_assets.py`)*

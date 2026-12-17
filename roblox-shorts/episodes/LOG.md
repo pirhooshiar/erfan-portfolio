@@ -17,6 +17,6 @@ Owner stats (Dec 17): ep02 and ep03 performed best; ep01 low (stills, rough grap
 | 04 | evening (exact time unknown) | Wed Dec 16 | 27 views |
 | 05 | 8:37 AM | Thu Dec 17 | ~236 views by 11:20 AM |
 | 06 | 11:57 AM | Thu Dec 17 | D1 check: first 24 h vs ep05's, Fri 12 PM |
-| 07 | planned 10:00 AM | Fri Dec 18 | look C (matte) test; compare stayed % vs ep06's 71.3% |
-| 08 | planned ~12:00 PM (Release Scheduler confirms) | Fri Dec 18 | Blokko Part 2, pure Roblox look |
-| 09 | TBD (Fri or Sat) | — | **90 s TEST**: first horror + superpower story, pure Roblox look (D9) |
+| 07 | planned 10:00 AM | Fri Dec 18 | **Horror + superpower, 90 s TEST, pure Roblox look** ("your worst nightmare becomes your superpower"); DONE Dec 17: 88.1 s, 34 clips, 151 credits, opening 29.8; no hook card, hidden CTA (D9) |
+| 08 | TBD (after ep07) | — | Birthday swap (look C matte), was ep07; no hook card |
+| Blokko Pt 2 | owner posts sometime Fri | Fri Dec 18 | made in Fri 7:41 AM run, pure Roblox look; numbered when posted |

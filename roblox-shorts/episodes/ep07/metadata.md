@@ -1,17 +1,21 @@
-# Episode 07 (Type A original, look C "Roblox + cinematic", matte): Birthdays Swap Your Body
+# Episode 07 (Type A original, PURE Roblox look, horror + superpower, 90 s TEST): Your Worst Nightmare Becomes Your Superpower
 
-**Title:** In This World, Birthdays Swap Your Body… I Got the BULLY 😭🎂
+**Title:** In This World, Your Worst Nightmare Becomes Your Superpower… 😱👀
 
 **Caption:**
-In this world, birthdays swap your body 🎂🔄 I turned 12 and woke up as Brock, the school bully 😳 Payback, right?… until I saw his house 🏠💔 Whose body would YOU want on your birthday? 👇
+In this world, your worst nightmare becomes your superpower 😱⚡ Everyone got theirs at 12… except me. Then Jax locked me in the old gym on Nightmare Night 🌙 and something under the bleachers was breathing 👀 So… what's under YOUR bed? 🛏️👇
 
 **Hashtags:**
-#shorts #roblox #robloxstory #robloxanimation #animation #storytime #bodyswap #birthday #bully #inthisworld
+#shorts #roblox #robloxstory #robloxanimation #animation #storytime #superpower #spooky #monster #inthisworld
 
-**Thumbnail:** thumbnail.jpg (s04 mirror shot; title "I WOKE UP AS THE BULLY", sticker "ON MY BIRTHDAY", orange accent)
+**Thumbnail:** thumbnail.jpg (s27 reveal shot; title "MY NIGHTMARE IS MY POWER", sticker "UNDER MY BED", purple accent)
 
-**Post time:** Fri Dec 18, **10:00 AM ET** (one time, Release Scheduler rule)
+**Post time:** Fri Dec 18, **10:00 AM ET**
 
-**Length:** 64.0 s, 25 shots, 24 Grok Lite clips + 1 still (s11, 2.5 s; its clip was blocked by Higgsfield's safety filter, not retried)
+**Length:** 88.1 s, 35 shots, 34 Grok Lite clips (29 × 3 s + 5 × 5 s), 0 stills; s01 eyes clip comes back as the last shot. Opening motion score 29.8.
 
-**Look test:** first episode in look C (matte Roblox + cinematic). Compare 24 h stayed-to-watch % vs ep06 (71.3%).
+**Hidden call to action:** comment (lever: challenge). The last line "So… what's under YOUR bed? In this world, that's your power." The pinned comment carries the same question on.
+
+**Tests:** D9 90 s TEST (average % viewed ≥55% and 48 h views ≥1.3× our 60–70 s median). First horror + superpower story; first video with no hook card from the start.
+
+**Cost:** 151 credits (3 refs + 34 images + 34 clips). Balance 2041.75.
