@@ -97,7 +97,8 @@ Artifact({
     "strategy/compilation.md": "roblox-shorts/studio/strategy/compilation.md",
     "strategy/gameplay.md": "roblox-shorts/studio/strategy/gameplay.md",
     "strategy/style.md": "roblox-shorts/studio/strategy/style.md",
-    "reply_inbox.md": "roblox-shorts/analytics/REPLY_INBOX.md"
+    "reply_inbox.md": "roblox-shorts/analytics/REPLY_INBOX.md",
+    "research/rival_storytelling.md": "roblox-shorts/studio/research/rival_storytelling.md"
   }
 })
 ```
