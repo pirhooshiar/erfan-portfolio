@@ -3,6 +3,13 @@
 Mark an idea `[used: epNN]` when it's made. Add new ideas whenever you think of better ones.
 Every idea needs a strange world rule **and** a twist. Keep it visual and kid-friendly.
 
+### Superpowers + horror (owner, Dec 17: lean into these; kid-safe, spooky not gory)
+- [ ] In this world, powers come from your nightmares. Mine was the worst one.
+- [ ] In this world, lights out means hide. I forgot to hide.
+- [ ] In this world, monsters guard every kid. Mine quit.
+- [ ] In this world, the school bell summons something. Today it rang twice.
+- (see also below: drawings come to life at midnight, I drew a monster as a joke)
+
 - [x] **USED: ep06 (Type C, see HOOKS.md) (owner's idea, make it better):** Everyone's power depends on the first letter of their last name. Z is the strongest, A is the weakest. My last name starts with A: the weakest power in town. Twist idea: "A" goes first; A is the only letter that can start everything (my power starts/creates things, the others only make them stronger), or the Z family has been hiding that the ranking was flipped on purpose.
 - [used: ep01] Everyone gets a power at 10; I didn't. Twist: I'm the only one immune to the kid who cancels powers.
 - [used: ep03] Your shadow does what you really want to do. Mine has been sitting perfectly still for 3 years. Twist: it's been holding something back.

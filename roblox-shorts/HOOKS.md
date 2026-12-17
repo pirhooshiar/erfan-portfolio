@@ -55,6 +55,13 @@ Never copy their lines, plot beats, names, titles or visuals. Mark a hook `[used
 | 7.6M | Custki | Everyone who likes you gives you a superpower. | world rule |
 | 7.5M | Custki | Your eye colour is your power. No one has ever seen mine. | ranking |
 
+## Horror + superpower hooks (owner direction Dec 17; checked against LOG.md / IDEAS.md for repeats)
+- "In this world, powers come from your nightmares." / "Mine was the worst one."
+- "In this world, lights out means hide." / "I forgot to hide."
+- "In this world, monsters guard every kid." / "Mine quit."
+- "In this world, the school bell summons something." / "Today it rang twice."
+- "In this world, drawings come to life at midnight." / "I drew a monster as a joke." (from IDEAS.md)
+
 ## Queue for Type C (pick top-down, add our own twist)
 1. **Ranking: your last name's first letter decides your power (Z strongest, A weakest).** Owner's pick;
    same proven shape as "number on your chest" (10.3M) and "I'm copper" (8.6M). → **USED: ep06**

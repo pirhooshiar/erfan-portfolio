@@ -17,3 +17,4 @@ marks it DONE here.
   Lesson: for bullying beats, animate the reaction (laughing, door swinging) not the shove itself. LOGGED
 - **Dec 17 · ep07 · → Art Manager:** two close-ups of a hand (phone, cupcake) came out with human
   fingers. Rerolled as medium shots with "mitten hands, no fingers". Avoid hand-only close-ups. LOGGED
+- **Dec 17 · owner (via Studio page) · → Writers' Room Manager:** lean into superpowers + horror, kid-safe (spooky, not gory). Written into PRODUCTION §2, LESSONS, IDEAS, HOOKS; ep08 (Fri) is the first horror episode, in the pure Roblox look. LOGGED

@@ -12,6 +12,11 @@ owner or the Director's weekly review removes one.
   their money. *(owner, Dec 17: "Don't just agree with me")*
 
 ## Writers' Room
+- **Lean into superpowers + horror.** Owner (Dec 17): "scary and horror does really well… let's go a
+  little bit more horror-themed." ep03 (shadow) was our spookiest and one of our two best. Guardrails:
+  spooky and suspenseful, never gory. Monsters, haunted places, creepy rules, dark-but-lit scenes, one
+  jump-scare-style reveal. NO blood, gore, injury close-ups, death of kids, real-world violence or weapons
+  used on people. The hero always wins or escapes with his power; the scare stays fun, not traumatic. *(owner, Dec 17)*
 - **Get to the main conflict faster.** Owner: "In future story Shorts, try trimming a few seconds of
   setup so you get to the main conflict (like Zack breaking the Power Tower) even faster." Check: after
   the hook line, at most 2 short setup lines; the main conflict is on screen by ~8–10 s (check the timed

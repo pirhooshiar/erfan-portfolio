@@ -74,6 +74,16 @@ Rules:
 
 The Writers' Room Manager checks every story rule before credits are spent; Operations re-checks and the Studio Director approves.
 
+**Lean into superpowers + horror (owner, Dec 17).** Owner: "Implementing more superpowers, scary stuff.
+I think scary and horror does really well… Let's go a little bit more horror-themed… We haven't tried
+horror." ep03 (shadow), one of our two best, was already the spookiest. Most new stories (Type A and C)
+should mix a superpower with a spooky world rule. Kid-safe guardrails (audience is mostly kids):
+  spooky and suspenseful, never gory. Monsters, haunted places, creepy rules, dark-but-lit scenes, one
+  jump-scare-style reveal. NO blood, gore, injury close-ups, death of kids, real-world violence or weapons
+  used on people. The hero always wins or escapes with his power; the scare stays fun, not traumatic.
+Look: same modern Roblox look and natural skin, just a darker palette and fog; the hook card stays bright
+and readable. Length rule unchanged (owner still deciding 80 s vs 60–70 s).
+
 **Schedule (owner, Dec 17; replaces the A/B alternation).** Four kinds of video, in a repeating cycle
 **A → B Part 1 → C → B Part 2** (a different video always sits between the two Blokko parts):
 1. **Type A, original:** our own new world and hook (rules 1–4).
@@ -88,7 +98,7 @@ Calendar (dates are US Eastern; the daily run makes EVERY episode listed for its
 |---|---|
 | (done) | ep04 = A (the empty mirror) |
 | Thu Dec 17 | ep05 = Blokko Part 1, then ep06 = Type C (borrowed hook) |
-| Fri Dec 18 | ep07 = Type A original "birthdays swap your body" (made Thu Dec 17 afternoon, look C: Roblox + cinematic, matte). Blokko Part 2 is parked (`episodes/parked_blokko_part2/`). The Fri run checks/delivers ep07, then makes **ep08 in PURE ROBLOX look (owner, Dec 17)**: real in-game Roblox look like the niche leader, see studio/strategy/style.md look B |
+| Fri Dec 18 | ep07 = Type A original "birthdays swap your body" (made Thu Dec 17 afternoon, look C: Roblox + cinematic, matte). Blokko Part 2 is parked (`episodes/parked_blokko_part2/`). The Fri run checks/delivers ep07, then makes **ep08 in PURE ROBLOX look (owner, Dec 17)**: real in-game Roblox look like the niche leader, see studio/strategy/style.md look B. **Story: first horror + superpower episode** (pick from the HOOKS.md horror list; darker palette + fog, bright hook card) |
 | Sat Dec 19 onward | one per day, cycling **A → B1 → C → B2** (ep08 = A is made Fri Dec 18 for Sat, Sun ep09 = B1, Mon ep10 = C, Tue ep11 = B2, Wed ep12 = A, …) |
 
 Two episodes on one day: make them one after the other, fully finishing and delivering the first before
