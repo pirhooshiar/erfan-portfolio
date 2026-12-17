@@ -5,11 +5,11 @@
 set -euo pipefail
 EP="$1"; BED="${2:-$(dirname "$0")/../assets/music/bed_mellow_92bpm.mp3}"
 VOICE=TX3LPaxmHKxFdv7VOQHJ   # Liam
-python3 - "$EP/script.txt" > "$EP/.tts.json" <<'PY'
+SPEED="${SPEED:-1.2}" python3 - "$EP/script.txt" > "$EP/.tts.json" <<'PY'
 import json,sys
-t='\n'.join(l for l in open(sys.argv[1]).read().splitlines() if not l.startswith('#')).strip()  # '# Action:' header is not narrated
+t='\n'.join(l for l in open(sys.argv[1]).read().splitlines() if l.strip() and not l.startswith('#')).strip()  # blank lines add ~0.3 s of pause each: dropped (Dec 17)  # '# Action:' header is not narrated
 assert len(t)<4000, "script too long for budget"
-print(json.dumps({"text":t,"model_id":"eleven_multilingual_v2","voice_settings":{"stability":0.45,"similarity_boost":0.8,"style":0.3,"speed":1.1}}))
+print(json.dumps({"text":t,"model_id":"eleven_multilingual_v2","voice_settings":{"stability":0.45,"similarity_boost":0.8,"style":0.3,"speed":float(__import__("os").environ.get("SPEED","1.2"))}}))
 PY
 curl -sf -o "$EP/.raw.mp3" "https://api.elevenlabs.io/v1/text-to-speech/$VOICE?output_format=mp3_44100_192" \
   -H "xi-api-key: dummy" -H "Content-Type: application/json" -d @"$EP/.tts.json"

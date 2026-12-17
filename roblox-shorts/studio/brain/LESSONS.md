@@ -12,6 +12,9 @@ owner or the Director's weekly review removes one.
   their money. *(owner, Dec 17: "Don't just agree with me")*
 
 ## Writers' Room
+- **Pace comes from the voice too (Dec 17 voice note test).** At speed 1.1, with a blank line after every line,
+  Liam ran ~3.2 words/s and the parts came out 107–121 s. At speed **1.2 (now the `audio.sh` default)** with
+  blank lines dropped: 3.6–4.1 words/s, 91–100 s, the rival's pace. Write flowing lines, not 3-word fragments. *(data)*
 - **Owner, Dec 17 night: series + two lanes.** Good long ideas become 2–3 part series with a "Part 2… tomorrow"
   ending. Blokko = horror mystery (a forbidden house, friends knock, monsters, a friend taken to another dimension).
   The other lane is dumb-funny stories that make no sense on purpose, with kid-meme energy. *(owner)*
