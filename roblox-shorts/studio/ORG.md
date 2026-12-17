@@ -88,6 +88,7 @@ Artifact({
     "lessons.md": "roblox-shorts/studio/brain/LESSONS.md",
     "strategy/compilation.md": "roblox-shorts/studio/strategy/compilation.md",
     "strategy/gameplay.md": "roblox-shorts/studio/strategy/gameplay.md",
+    "strategy/style.md": "roblox-shorts/studio/strategy/style.md",
     "reply_inbox.md": "roblox-shorts/analytics/REPLY_INBOX.md"
   }
 })

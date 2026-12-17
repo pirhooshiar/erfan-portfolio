@@ -338,6 +338,14 @@
    "status": "director approved",
    "file": "studio/strategy/gameplay.md",
    "summary": "0 credits per Short. Test 3 in week 1. Needs you to record ~1.5 h/week."
+  },
+  {
+   "id": "P3",
+   "title": "Style: 'Roblox + cinematic' look (test on ep08)",
+   "owner": "Strategy Manager",
+   "status": "director approved",
+   "file": "studio/strategy/style.md",
+   "summary": "Rival at 496K subs uses real Roblox shapes. Test look C on ep08; ep07 stays as is."
   }
  ]
 }
