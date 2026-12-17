@@ -59,6 +59,17 @@ The Manager checks every rule at gate 1 (script) and gate 3 (final video).
 After ep13, give the owner a summary table (episode, type, title, hook line, cover colours) to compare
 with YouTube stats.
 
+**Owner rules (Dec 17):**
+- **The main character is a boy/guy** (most viewers are guys and want to relate). Girls appear when the
+  story is about a group of friends, or as side characters. Blokko stays the lead of Type B.
+- **Stories must be interesting AND make sense.** The world rule should make a viewer think "oh, that's
+  pretty cool" in one line, have clear logic (a ranking, a cost, a limit), and a payoff that follows
+  from that logic. Curious, open, clean. Owner's example of the bar: "Everyone in this town has powers
+  based on the first letter of their last name. Z is the strongest. A is the weakest." (see IDEAS.md).
+- **Animation: smooth and clean over busy.** No jittery or warping motion; if a clip warps faces or
+  hands, use the still with a slow, eased camera move instead. Fewer, cleaner movements beat many messy ones.
+- **Look: Roblox, colourful** (see sec. 4): yellow blocky avatars in bright, colourful outfits and worlds.
+
 ### Type A: standalone
 1. A new main character and a new world in every video (make a new character reference first, see sec. 4).
 2. Open with "In this world," followed straight away by the rule of that world.

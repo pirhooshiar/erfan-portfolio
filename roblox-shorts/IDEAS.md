@@ -3,6 +3,7 @@
 Mark an idea `[used: epNN]` when it's made. Add new ideas whenever you think of better ones.
 Every idea needs a strange world rule **and** a twist. Keep it visual and kid-friendly.
 
+- [ ] **NEXT (owner's idea, make it better):** Everyone's power depends on the first letter of their last name. Z is the strongest, A is the weakest. My last name starts with A: the weakest power in town. Twist idea: "A" goes first; A is the only letter that can start everything (my power starts/creates things, the others only make them stronger), or the Z family has been hiding that the ranking was flipped on purpose.
 - [used: ep01] Everyone gets a power at 10; I didn't. Twist: I'm the only one immune to the kid who cancels powers.
 - [used: ep03] Your shadow does what you really want to do. Mine has been sitting perfectly still for 3 years. Twist: it's been holding something back.
 - [used: ep02] At 12 you get a pet that matches your personality. Everyone gets dragons and wolves. I got a snail. Twist: the snail is the only one that can't be stopped.
