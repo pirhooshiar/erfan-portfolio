@@ -18,7 +18,7 @@
 
 | Department | Manager (brief) | Lead | Agents | Output |
 |---|---|---|---|---|
-| Writers' Room | Writers' Room Manager (`managers/story_manager.md`) | Head Writer | Hook Scout, Script Writer, **Hype Editor** (also checks the Voice), Series Keeper | `script.txt`, HOOKS.md, BLOKKO_SERIES.md |
+| Writers' Room | Writers' Room Manager (`managers/story_manager.md`) | Head Writer | Hook Scout, **Writers' Pool (10 Script Writers)**, **Audience Panel (Kid Viewer, Story Analyst, Retention Analyst, Production Analyst)**, **Shortlister**, **Story Critic**, **Script Editor**, **Head Critic**, **Slate Keeper**, **Hype Editor** (also checks the Voice), Series Keeper | `script.txt`, HOOKS.md, BLOKKO_SERIES.md |
 | Art | Art Manager (`managers/visual_manager.md`) | Art Lead | Character Keeper, Scene Painter, Face Artist | images, character refs |
 | Animation | Animation Manager (`managers/animation_manager.md`) | Animation Lead | Clip Animator, Motion QA | clips (`images/*.mp4`) |
 | Sound & Edit | Sound & Edit Manager (`managers/post_manager.md`) | Post Lead | Voice, Music Mixer, Editor | `audio_mix.mp3`, `final.mp4` |
@@ -28,7 +28,7 @@
 | Strategy | Strategy Manager (`managers/strategy_manager.md`) | Compilation Strategist | Gameplay Strategist, Channel Researcher | `studio/strategy/*.md` proposals |
 
 ## Daily flow
-Director opens (reads the brain, sets each Manager's goal) → Growth (report, post time) → Writers'
+Director opens (reads the brain, sets each Manager's goal) → **Script Factory** (`managers/script_factory.md`: 10 scripts → panel → 3 → critic → 2 → editor → Head Critic → SLATE.md; 0 credits) → Growth (report, post time) → Writers'
 Room (**Hype Editor gate 1:** beat map + `check_story.py` before any credits) → Art (Gate A) → **Storyboard gate** (`storyboard.py`: every line under its picture; Hype Editor + Art Manager sign PASS, else fix the line or the one image) → Animation (pilot, then batch) → Sound & Edit (**Hype Editor gate 2:** narration pace) → Art (Gate B) → Packaging →
 Community (comments) → Operations pre-check (rules + `check_assets`, `check_pacing`) →
 **Director final review: APPROVE or SEND BACK** (one round) → feedback routed → Director closes
@@ -41,6 +41,12 @@ Community (comments) → Operations pre-check (rules + `check_assets`, `check_pa
   to make.
 - **Gameplay Strategist:** works out what gameplay content means for Blokko (story over real
   gameplay, our own game, etc.), proposes one test. Owns `studio/strategy/gameplay.md`.
+- **Script Factory (Writers' Room; owner request Dec 17):** the Writers' Pool writes 10 scripts a day (text only, 0
+  credits). The Audience Panel (4 Script Analysts with different jobs) scores each on a 10-point rubric and
+  votes FRESH/ROTTEN with "switch this" notes; the Shortlister keeps 3 (`pipeline/tomatometer.py`); the Story
+  Critic picks 2; the Script Editor refines them; the Head Critic certifies (all story criteria ≥ 8) and ranks
+  main vs backup; the Slate Keeper keeps `studio/scripts/SLATE.md` 7 days ahead (main + backup per day).
+  Brief: `managers/script_factory.md`.
 - **Test Planner (Audience & Growth, reports to the Growth Manager; owner request Dec 17):** comes up
   with small A/B tests from our numbers so the owner doesn't have to. One change per test, prediction
   written first (DECISIONS.md), decided at 48 h on the owner's Studio numbers, no extra credits without

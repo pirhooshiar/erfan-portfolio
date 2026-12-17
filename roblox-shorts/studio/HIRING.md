@@ -44,3 +44,14 @@
 | Hire | Department | Why |
 |---|---|---|
 | Test Planner | Audience & Growth (under the Growth Manager) | Owner: "a new agent that runs these A/B tests, comes up with little A/B tests, so I don't have to keep coming up with fresh new ideas based on stats and data." Owns `studio/brain/AB_TESTS.md` (rules + backlog; first backlog item: "In my town" opening, ep10+). |
+
+## Dec 17, evening: the Script Factory (owner request)
+| Hire | Department | Why |
+|---|---|---|
+| Writers' Pool (10 Script Writers) | Writers' Room | Owner: "instead of the writers sitting on their ass… create 10 scripts a day, just the script." |
+| Audience Panel: Kid Viewer, Story Analyst, Retention Analyst, Production Analyst | Writers' Room | "Audience agents, like Rotten Tomatoes… check the flow, story, plot… feedback on what to switch." Different jobs so they don't just agree. |
+| Shortlister | Writers' Room | "Another one decides which out of these 10 are the best… bring it down to 3." (`pipeline/tomatometer.py`) |
+| Story Critic | Writers' Room | "Out of the 3… decide 2." |
+| Script Editor | Writers' Room | "The editor will refine it again." |
+| Head Critic | Writers' Room | "Thumbs up: great hook, great plot, great story building, great outcome, great finish"; ranks main vs backup, says if a 3rd post is worth it. |
+| Slate Keeper | Writers' Room | "Next week's main plots, the first one for each day… and the second one as a backup." Owns `studio/scripts/SLATE.md`. |
