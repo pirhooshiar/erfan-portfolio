@@ -252,6 +252,9 @@ Reuse each clip across 3–4 shots with different crops and offsets (11th field)
 ## 7. Title, caption, hashtags
 
 Write `episodes/epNN/metadata.md`:
+- **Emojis (owner rule, Dec 17): the title AND the caption each include at least one emoji** that fits
+  the story (🪞 mirror, 🔥 power, 😱 shock, 👀 mystery, ⚡ energy). Title: 1–2 emojis, ideally at the end;
+  they count toward the 50 characters. Caption: 1–3 emojis. Never a wall of emojis.
 - **Title**: rule 25 in section 2 (under 50 chars, built around the hook; never "Part 1/2").
 - **Caption** (1–2 short lines that tease the twist without spoiling it, no "like/subscribe/follow" line; Type B adds "Blokko's story, episode N.").
 - **Hashtags**: 3 in the caption + up to 12 total, mixing broad and niche, e.g.
