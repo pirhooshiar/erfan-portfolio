@@ -1,0 +1,225 @@
+{
+ "analyst": "Kid Viewer",
+ "scripts": {
+  "01_midnight_monster": {
+   "theme": "spooky",
+   "scores": {
+    "hook": 8,
+    "clarity": 8,
+    "bad_guy": 7,
+    "momentum": 7,
+    "jokes": 6,
+    "boom": 8,
+    "outcome": 8,
+    "finish": 8,
+    "makes_sense": 7,
+    "can_make": 7
+   },
+   "verdict": "FRESH",
+   "swipe_at": "~36s: 'The paint cans popped open. Purple everywhere.' (just mood, nothing happens)",
+   "switch": [
+    "'The paint cans popped open. Purple everywhere.' -> cut it, or make it a joke: 'The dragon sneezed. Purple paint on Brock's face.'",
+    "'Me? I'm the worst artist in the whole school.' -> plant the twist so it's fair: 'I press so hard I rip the paper. Every time.'",
+    "'Brock locked the door. \"Nobody leaves until your scribble is gone.\"' -> make it a stake for ME: 'Brock grabbed the eraser. \"Your monster's gone. Then your homework.\"' (and maybe rename Brock, 06 uses Brock too)"
+   ]
+  },
+  "02_lunch_lady_freeze": {
+   "theme": "school",
+   "scores": {
+    "hook": 7,
+    "clarity": 5,
+    "bad_guy": 5,
+    "momentum": 6,
+    "jokes": 6,
+    "boom": 6,
+    "outcome": 7,
+    "finish": 7,
+    "makes_sense": 6,
+    "can_make": 6
+   },
+   "verdict": "ROTTEN",
+   "swipe_at": "~15s: 'Anyone wearing her hairnet can move while time is frozen.' (too many rules, I don't get it yet)",
+   "switch": [
+    "'At noon, she freezes us and serves five hundred kids. Ten seconds.' -> show it funny: 'She freezes us at noon. Ten seconds later, five hundred pizzas. On five hundred trays.'",
+    "'And one kid was moving. Vance, the eighth grader.' -> the bad guy shows up too late (~33s); put Vance in by 15s: 'Vance, the eighth grader, wears a stolen hairnet. And he's hungry.'",
+    "'So I made a plan. A cheesy one.' -> replace with a line that moves: 'This time I'd be ready. Under the serving cart.'"
+   ]
+  },
+  "03_name_power": {
+   "theme": "superpower",
+   "scores": {
+    "hook": 9,
+    "clarity": 9,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 6,
+    "boom": 8,
+    "outcome": 7,
+    "finish": 7,
+    "makes_sense": 3,
+    "can_make": 7
+   },
+   "verdict": "FRESH",
+   "swipe_at": "~30s: 'I tried to tell everyone my name. The bell rang over it.' (weak, rushed)",
+   "switch": [
+    "BIG HOLE: if he's named Kade, everyone saying 'Kade' all year should have made him strong. Add early: 'It only counts if they know it's YOU.' Then 'I'm Kade too' works.",
+    "'I tried to tell everyone my name. The bell rang over it.' -> make it funny: 'I wrote my name on the board. The janitor erased it.'",
+    "'Guess which one they chant louder.' -> end the joke clearer: 'Guess which one can reach the cafeteria cookies on the top shelf.'"
+   ]
+  },
+  "04_sandwich_wish": {
+   "theme": "family",
+   "scores": {
+    "hook": 6,
+    "clarity": 7,
+    "bad_guy": 4,
+    "momentum": 5,
+    "jokes": 4,
+    "boom": 6,
+    "outcome": 6,
+    "finish": 5,
+    "makes_sense": 4,
+    "can_make": 7
+   },
+   "verdict": "ROTTEN",
+   "swipe_at": "~40s: '\"When I was your age, our whole street was hungry.\"' (Grandpa talking for a long time, boring)",
+   "switch": [
+    "'Preston, the mansion kid, throws pickles at our window every morning.' -> make him meaner and funnier: 'Preston sprays our house with his water slide. Every morning.'",
+    "'\"I wish for a sandwich shop.\"' -> but the sandwich already never runs out, why wish for a shop? Make the wish bigger: 'I wish every kid's lunchbox never runs out.'",
+    "'That explains the pickles.' -> confusing, I don't get it. Cut it or say: 'His dad ate Grandpa's pickles for ten years. Preston's been giving them back.'"
+   ]
+  },
+  "05_glowing_footprints": {
+   "theme": "mystery",
+   "scores": {
+    "hook": 7,
+    "clarity": 8,
+    "bad_guy": 6,
+    "momentum": 7,
+    "jokes": 5,
+    "boom": 7,
+    "outcome": 6,
+    "finish": 8,
+    "makes_sense": 6,
+    "can_make": 6
+   },
+   "verdict": "ROTTEN",
+   "swipe_at": "~25s: 'I always come early. I'd walked past it at seven.' (explaining, nothing funny)",
+   "switch": [
+    "'Max, the hall monitor, pointed at the glow.' -> bad guy comes late and isn't mean enough; give him a mean move by 20s: 'Max stuck a WANTED poster of me on every locker.'",
+    "'Somebody walked in my steps, landing exactly where I landed.' -> a detective would see size-ten glowing prints right away; add 'His giant prints covered mine perfectly. Like a sticker.'",
+    "'Max carried it behind me. On his head.' -> needs one more joke in the middle: add after 'Someone threw a juice box.' -> 'My dog followed me. In circles.'"
+   ]
+  },
+  "06_sneeze_teleport": {
+   "theme": "funny",
+   "scores": {
+    "hook": 9,
+    "clarity": 9,
+    "bad_guy": 8,
+    "momentum": 8,
+    "jokes": 9,
+    "boom": 7,
+    "outcome": 8,
+    "finish": 9,
+    "makes_sense": 7,
+    "can_make": 6
+   },
+   "verdict": "FRESH",
+   "swipe_at": null,
+   "switch": [
+    "'Then I noticed. Every sneeze, my eyes slammed shut.' -> plant it earlier so the twist is fair: after 'Nobody knows where you'll land' add 'Because everyone closes their eyes.'",
+    "'Brock, the class bully' -> rename (01 also uses Brock) so the week doesn't feel copy-paste.",
+    "Too many places for one short (cooking show, roof, trash can, pool, cafeteria, llama farm, principal) -> cut 'Grandma... cooking show' and the trash can, keep the llama, it pays off at the end."
+   ]
+  },
+  "07_lunch_powers": {
+   "theme": "school",
+   "scores": {
+    "hook": 9,
+    "clarity": 9,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 8,
+    "boom": 7,
+    "outcome": 7,
+    "finish": 9,
+    "makes_sense": 6,
+    "can_make": 7
+   },
+   "verdict": "FRESH",
+   "swipe_at": "~42s: 'Round one: Max breathed fire and melted our dodgeballs.' (round list feels slow)",
+   "switch": [
+    "'Five lunches, five powers. Fire, noodle arms and bean flying. All at once.' -> numbers don't match; say 'Three lunches, three powers.'",
+    "'Round three was the last round. We were losing by a mile.' -> cut 'Round three was the last round,' just: 'Last round. We were losing by a mile.'",
+    "'Nobody has eaten it in forty years. It wiggles.' -> add why Max never ate it: 'Even Max is scared of it.' so kids don't ask why the lunch thief skipped it."
+   ]
+  },
+  "08_belief_height": {
+   "theme": "heart",
+   "scores": {
+    "hook": 8,
+    "clarity": 8,
+    "bad_guy": 6,
+    "momentum": 7,
+    "jokes": 6,
+    "boom": 4,
+    "outcome": 7,
+    "finish": 6,
+    "makes_sense": 5,
+    "can_make": 6
+   },
+   "verdict": "ROTTEN",
+   "swipe_at": "~33s: 'Here's the scary part. Zero believers means zero blocks. You vanish.' (another rule in the middle, slows it down)",
+   "switch": [
+    "'The crowd laughed. I shrank to one block.' -> Mom and Pip still believe, so why shrink? Say: 'The crowd laughed. Even Pip looked down. I shrank to one block.'",
+    "No real BOOM, Pip cheering is what I expected. Make the twist something surprising: Rex's believers are all fake, 'Rex paid them in candy.' and they switch to me.",
+    "'I told him, \"I believe you can be nicer.\"' -> feels babyish; make it funny: 'I let him borrow my ladder. For the sink.'"
+   ]
+  },
+  "09_shush_monster": {
+   "theme": "spooky",
+   "scores": {
+    "hook": 8,
+    "clarity": 9,
+    "bad_guy": 7,
+    "momentum": 8,
+    "jokes": 9,
+    "boom": 9,
+    "outcome": 8,
+    "finish": 9,
+    "makes_sense": 8,
+    "can_make": 7
+   },
+   "verdict": "FRESH",
+   "swipe_at": null,
+   "switch": [
+    "'Then I thought: the rule works on everyone. Even monsters.' -> it gives the twist away early; change to 'Then I saw it. The monster's mouth was twitching.'",
+    "'Why are skeletons so calm? Nothing gets under their skin.' -> that one's not funny to kids; swap for a dumber one: 'What do you call a cow with no legs? Ground beef.'",
+    "'Kai, the class clown, loves making me laugh.' -> make him meaner so I want him to lose: 'Kai, the class clown, wants me in a book. He thinks it's funny.'"
+   ]
+  },
+  "10_duck_election": {
+   "theme": "wild",
+   "scores": {
+    "hook": 8,
+    "clarity": 7,
+    "bad_guy": 9,
+    "momentum": 7,
+    "jokes": 8,
+    "boom": 6,
+    "outcome": 7,
+    "finish": 8,
+    "makes_sense": 6,
+    "can_make": 6
+   },
+   "verdict": "FRESH",
+   "swipe_at": "~35s: 'First, the cats. I promised a nap law.' (promise list gets long)",
+   "switch": [
+    "'Biscuit wagged his tail and pressed my button.' -> what button? Say 'Biscuit put his paw on my picture.'",
+    "'Day one, he made bread the only money.' -> bread money is confusing; swap for 'Day one, he banned homework. Then he banned bathtubs.' (pays off the bathtub ending)",
+    "'Pigeons wanted their own statue. Done.' -> cut it so the list is shorter and gets to the bread fight faster."
+   ]
+  }
+ }
+}
