@@ -150,17 +150,18 @@ def hookimg():
     size=104
     while True:
         f=ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Black.otf',size)
-        im=Image.new('RGBA',(W,330),(0,0,0,0)); d=ImageDraw.Draw(im)
+        im=Image.new('RGBA',(W,420),(0,0,0,0)); d=ImageDraw.Draw(im)
         lines=[];cur=[]
         for w_ in first.upper().split():
             if cur and d.textlength(' '.join(cur+[w_]),font=f)>W-120: lines.append(' '.join(cur)); cur=[w_]
             else: cur.append(w_)
         lines.append(' '.join(cur))
-        if len(lines)<=2 or size<=72: break
+        if len(lines)<=2 or size<=80: break
         size-=8
-    if len(lines)>2: print('WARNING: hook line too long for 2 lines, shorten it:',first)
+    # never drop words (ep06 lost "POWER."): a 3rd line is drawn if needed
+    if len(lines)>2: print('NOTE: hook needs 3 lines; consider a shorter line:',first)
     y=10
-    for i,ln in enumerate(lines[:2]):
+    for i,ln in enumerate(lines):
         x=(W-d.textlength(ln,font=f))/2
         # "IN THIS WORLD," in white, the rule in yellow
         d.text((x+7,y+10),ln,font=f,fill=(0,0,0,130),stroke_width=16,stroke_fill=(0,0,0,130))
