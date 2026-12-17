@@ -187,10 +187,23 @@ def paste_scaled(fr,a,sc,y0):
         a=pad
     al=a[:,:,3:4]/255.0; rgb=a[:,:,2::-1]
     reg=fr[y0:y0+a.shape[0]]; fr[y0:y0+a.shape[0]]=(reg*(1-al)+rgb*al).astype(np.uint8)
+# Optional corner tag, e.g. shots.json "tag": "PART 1" (Blokko two-parters). Shown after the hook card.
+TAG=CFG.get('tag')
+def tagimg():
+    f=ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Black.otf',46)
+    d0=ImageDraw.Draw(Image.new('RGBA',(10,10))); tw=int(d0.textlength(TAG.upper(),font=f))
+    im=Image.new('RGBA',(tw+56,84),(0,0,0,0)); d=ImageDraw.Draw(im)
+    d.rounded_rectangle((4,4,tw+52,80),radius=22,fill=(255,214,10,235),outline=(20,8,34,255),width=5)
+    d.text((28,13),TAG.upper(),font=f,fill=(20,8,34))
+    return np.array(im)
+TIMG=tagimg() if TAG else None
 def overlay(fr,t):
     if HOOK and t<HOOK['until']:
         paste_scaled(fr,HIMG,popscale(t),int(H*0.07))
         return fr
+    if TAG:
+        a=TIMG; x0=W-a.shape[1]-40; y0=int(H*0.045); al=a[:,:,3:4]/255.0; rgb=a[:,:,2::-1]
+        reg=fr[y0:y0+a.shape[0],x0:x0+a.shape[1]]; fr[y0:y0+a.shape[0],x0:x0+a.shape[1]]=(reg*(1-al)+rgb*al).astype(np.uint8)
     for s,e,txt in caps:
         if s<=t<e:
             a=capimg(txt); dt=t-s; sc=0.82+0.18*ease(min(1,dt/0.12))

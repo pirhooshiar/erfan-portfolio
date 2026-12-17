@@ -54,8 +54,23 @@ Rules:
 
 The Manager checks every rule at gate 1 (script) and gate 3 (final video).
 
-**Schedule.** Two kinds of video, alternating: **even episode numbers = Type A (standalone)**,
-**odd episode numbers = Type B (Blokko series)**. ep04 = A, ep05 = B (series episode 1), ep06 = A, …
+**Schedule (owner, Dec 17; replaces the A/B alternation).** Four kinds of video, in a repeating cycle:
+1. **Type A, original:** our own new world and hook (rules 1–4).
+2. **Type C, borrowed hook:** take a proven hook/premise from a top Roblox-story Short (see
+   `HOOKS.md`, built from the hook research), then tell a **completely different story** with our own
+   characters, twist and ending. Never reuse their plot beats, names, lines or visuals. Same rules as Type A.
+3. **Type B, Blokko Part 1:** opens one Blokko story, ends on a cliffhanger.
+4. **Type B, Blokko Part 2:** finishes that story with its own hook (no recap) and a full payoff.
+
+Calendar (dates are US Eastern; the daily run makes EVERY episode listed for its date):
+| Date | Episodes |
+|---|---|
+| Thu Dec 17 | ep05 = Blokko Part 1, then ep06 = Type C (borrowed hook) |
+| Fri Dec 18 | ep07 = Blokko Part 2 (finishes ep05's story) |
+| Sat Dec 19 onward | one per day, cycling **A → C → B Part 1 → B Part 2** (Sat ep08 = A, Sun ep09 = C, Mon ep10 = B1, Tue ep11 = B2, Wed ep12 = A, …) |
+
+Two episodes on one day: make them one after the other, fully finishing and delivering the first before
+starting the second, each within its own budget. If credits run short, finish the first one well.
 After ep13, give the owner a summary table (episode, type, title, hook line, cover colours) to compare
 with YouTube stats.
 
@@ -77,16 +92,18 @@ with YouTube stats.
    Good: "In this world, your shadow does what you secretly want." Weak: "In this world, everyone gets a power."
 4. The story is complete in one video.
 
-### Type B: Blokko series
-5. Blokko is the main character in every episode. Same look (`assets/characters/kid.jpg`), same voice,
-   same personality.
+### Type B: Blokko series (two-part stories)
+5. Blokko is the main character in every episode. Same look (`assets/characters/blokko_yellow.png`,
+   yellow Roblox style), same voice, same personality.
 6. Told by Blokko in first person, present tense.
 7. Blokko is on screen in the first frame.
-8. Each episode continues the bigger story (read and then update `BLOKKO_SERIES.md`) but must make sense
-   to someone who has seen no other episode.
+8. Each Blokko story comes in **Part 1 and Part 2** on back-to-back days (read and update
+   `BLOKKO_SERIES.md`). Part 1 ends on a strong cliffhanger (this replaces the loop line). Part 2 opens
+   with its own fresh hook, never a recap or "last time", makes sense alone, and ends with the full payoff.
 9. Never open with a recap or "last time."
-10. Never put "Part 1" or "Part 2" in the title. Put the series episode number in the description only
-    (e.g. "Blokko's story, episode 3.").
+10. Titles stay hooky with no "Part 1/2" (owner's earlier rule). The description says "Blokko's story,
+    Part 1 👇" / "Part 2", and a small "PART 1" / "PART 2" tag sits in the top corner of the video after
+    the hook card. (If the owner asks for "Part 1" in titles, add it at the end.)
 
 ### Both types
 **Hook**
