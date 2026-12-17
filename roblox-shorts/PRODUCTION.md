@@ -74,6 +74,17 @@ Rules:
 
 The Writers' Room Manager checks every story rule before credits are spent; Operations re-checks and the Studio Director approves.
 
+**Hide the call to action in the story (owner, Dec 17).** Owner: "we need to create a call to action…
+disguise the call to action in the whole video story. The whole video's purpose needs to be a reason for
+them to do something, and use human psychology to make them do it… through emotion, through connection,
+through a reward, through a challenge, through a part two… not just because they've been asked to."
+1. Pick ONE viewer action **before** writing: share, comment, follow or rewatch. Write it at the top of the script file as `# Action: ___ (lever: emotion / connection / challenge / reward / part two)`.
+2. The whole story builds the reason; the **last line** triggers it (e.g. turn the feeling into a real-life
+   action, a rule the viewer can test on themselves, a hidden clue a character asks about, or for Part 1 an
+   open loop + the hero's promise). Playbook: `studio/research/rival_storytelling.md`.
+3. Never say "like", "subscribe", "comment" or "follow"; never fake or bait-and-switch (kid audience).
+4. The Community Lead's pinned comment continues the same action.
+
 **Lean into superpowers + horror (owner, Dec 17).** Owner: "Implementing more superpowers, scary stuff.
 I think scary and horror does really well… Let's go a little bit more horror-themed… We haven't tried
 horror." ep03 (shadow), one of our two best, was already the spookiest. Most new stories (Type A and C)

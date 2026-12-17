@@ -7,7 +7,7 @@ EP="$1"; BED="${2:-$(dirname "$0")/../assets/music/bed_mellow_92bpm.mp3}"
 VOICE=TX3LPaxmHKxFdv7VOQHJ   # Liam
 python3 - "$EP/script.txt" > "$EP/.tts.json" <<'PY'
 import json,sys
-t=open(sys.argv[1]).read().strip()
+t='\n'.join(l for l in open(sys.argv[1]).read().splitlines() if not l.startswith('#')).strip()  # '# Action:' header is not narrated
 assert len(t)<4000, "script too long for budget"
 print(json.dumps({"text":t,"model_id":"eleven_multilingual_v2","voice_settings":{"stability":0.45,"similarity_boost":0.8,"style":0.3,"speed":1.1}}))
 PY

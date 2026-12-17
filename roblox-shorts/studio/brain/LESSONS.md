@@ -12,6 +12,11 @@ owner or the Director's weekly review removes one.
   their money. *(owner, Dec 17: "Don't just agree with me")*
 
 ## Writers' Room
+- **Hide the call to action in the story.** Owner (Dec 17): "The whole video's purpose needs to be a
+  reason for them to do something… through emotion, connection, a reward, a challenge, a part two… not
+  just because they've been asked to." One action per video, chosen before writing; the last line triggers
+  it; never say like/subscribe/comment/follow. Evidence: both fastest-growing rivals end this way
+  (studio/research/rival_storytelling.md). *(owner, Dec 17)*
 - **Lean into superpowers + horror.** Owner (Dec 17): "scary and horror does really well… let's go a
   little bit more horror-themed." ep03 (shadow) was our spookiest and one of our two best. Guardrails:
   spooky and suspenseful, never gory. Monsters, haunted places, creepy rules, dark-but-lit scenes, one

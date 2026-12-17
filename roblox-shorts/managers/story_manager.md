@@ -10,6 +10,7 @@ Read: `episodes/epNN/script.txt`, `PRODUCTION.md` section 2 (rules + "What our o
 `HOOKS.md` (what hits do), `episodes/LOG.md` (past stories), and for Blokko episodes `BLOKKO_SERIES.md`.
 
 ## Basics (all must pass)
+- Hidden call to action (owner, Dec 17): the script names ONE action (share / comment / follow / rewatch) and its lever at the top; the story builds the reason and the last line triggers it. Fail if the narrator asks for likes/subs/comments/follows, or if the ending gives the viewer no reason to act.
 - Main conflict by ~8–10 s (owner, Dec 17): after the hook line, at most 2 short setup lines. Check it
   against the timed script (words.json, or 3.4 words/s).
 - New premise AND new twist compared with every story in `episodes/LOG.md`; don't reuse the same story
