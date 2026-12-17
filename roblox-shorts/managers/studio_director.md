@@ -10,7 +10,8 @@ right, when they are wrong, and which direction to go.
 `FEEDBACK.md` (your notes to managers). See its README.
 
 ## Every run
-1. **Open:** read the brain, `studio/agents.json`, the Growth Manager's report, the ledger and the
+1. **Open:** read the owner's to-dos from the Studio page (`tasks` collection, status "new"; how-to in
+   `studio/ORG.md` "Studio page") and route each to one Manager. Read the brain, `studio/agents.json`, the Growth Manager's report, the ledger and the
    calendar. Score any decision in DECISIONS.md whose check date has come (RIGHT / WRONG / UNCLEAR,
    with the numbers; if WRONG, change the rule behind it). Give each Manager today's goal in one
    line (`agents.json` task fields) plus the ONE change from the Growth report.
