@@ -36,7 +36,7 @@ Score each hit point **0 or 1 (a partial counts as 0)**. Need **6 or more**.
   Each must be a reveal, joke, threat or twist. Any mark with only setup fails.
 - The biggest action lands by ~0:40–0:45 (about word 135–155).
 - Sentences: most 4–8 words. **Any sentence over 12 words fails**; list every 11–12-word one as a fix. No filler.
-- 70–100 s: about **240–330 words** (~3.4 words/s). If `words.json` exists, judge by its real time.
+- 60–70 s: about **205–240 words** (~3.4 words/s). If `words.json` exists, judge by its real time.
 
 **Type-specific:** Type C is clearly a DIFFERENT story from the hook's source (HOOKS.md) — no copied lines,
 plot beats, names or twists. Blokko episodes follow BLOKKO_SERIES.md (Part 1 ends on a cliffhanger,

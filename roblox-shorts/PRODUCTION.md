@@ -1,6 +1,6 @@
 # Daily Roblox-style Shorts: production runbook
 
-One or two episodes per day (see the calendar in section 2): a 70–100 second vertical (1080×1920) story video, plus title, caption and hashtags.
+One or two episodes per day (see the calendar in section 2): a 60–70 second (aim 65 s), FULLY ANIMATED vertical (1080×1920) story video, plus title, caption and hashtags.
 Format: **"In this world, ___. But I ___."** Blocky toy-avatar characters, narrator voice (Liam, sped up and
 pitched up), word-by-word captions, the "Numbers" song the whole way, faces that blink and change expression.
 
@@ -40,7 +40,7 @@ mouth opening) is enough.
 | **Total Higgsfield credits** | **≤ 160 per episode** | Raised Dec 17 for more motion (sec. 4c). ~4,800/month at one a day: watch the balance |
 | Scene images | **≈ 14 base images** + **≈ 16 face-swap variants** (sec. 4c) + up to 2 character refs; nothing > 4 s on screen | `generate_image_batch` (max 12 per call, so 2 calls), model `auto`, 9:16, ≈ 1.5 each. Owner data: ep03 lost viewers where one image was held 11 s |
 | Thumbnail art | 1 image (≈ 2.5 credits) | see section 6 |
-| **Motion clips** | **11–13 clips** (≈ 10 each): **every shot in the first 15 s**, then every action beat | the other images get face swaps + camera moves; see 4b/4c |
+| **Motion clips** | **~22 Grok Lite clips** (5 each): **every shot** (see 4c, from ep07) | max 2 calm stills; failed clips fall back to still + face swaps |
 | Redos | ≤ 2 images + ≤ 1 clip per episode | Only when the manager rejects one |
 | ElevenLabs TTS | 1 narration (≤ 2,600 chars) + at most 1 redo | Voice: Liam `TX3LPaxmHKxFdv7VOQHJ` |
 | ElevenLabs music | **0** | Reuse `assets/music/` beds |
@@ -48,7 +48,7 @@ mouth opening) is enough.
 Rules:
 1. First call: Higgsfield `balance`. Before submitting anything, quote the plan with
    `estimate_image_cost` / `estimate_video_cost` (free). Decide the mode **once**:
-   - balance **≥ 160** → full episode: ~14 images + ~16 face swaps + 11–13 clips.
+   - balance **≥ 160** → full episode: ~22 images + ~22 Grok Lite clips (4c).
    - **100–159** → same images + 6–8 clips (the whole first 15 s first, then the biggest moment).
    - **20–99** → stills-only episode (no clips) and say "Higgsfield credits low, today's episode has no motion".
    - **< 20** → no generation: write the script, make the audio and metadata, commit, and report
@@ -122,7 +122,7 @@ with YouTube stats.
     there is never a stretch of plain setup. The 45–60 s stretch is the danger zone: put the biggest
     action there, not a build-up.
   - **Get to the big moment by ~0:40–0:45**, then pay off fast. Top Xenost hits are only 35–61 s long;
-    ours are 70–100 s by owner choice, so the middle must be packed.
+    ours are 60–70 s by owner choice (Dec 17), so the middle must be packed.
   - `pipeline/check_pacing.py episodes/epNN` flags any image held over 4 s (run before rendering).
 - Remake idea: ep01's story with the new look, short lines, Rex as a real threat and a payback beat,
   posted fresh in an "original" (Type A) slot. Ask the owner before using it.
@@ -195,7 +195,7 @@ with YouTube stats.
     art prompt; check the Cover colours column in `episodes/LOG.md` so none repeats).
 27. Type B covers always show Blokko clearly.
 
-**Still applies:** about 240–330 words (70–100 s; Liam reads ~3.4 words/s), Liam's voice for every video, never repeat a premise or twist
+**Still applies:** about 205–240 words (60–70 s; Liam reads ~3.4 words/s), Liam's voice for every video, never repeat a premise or twist
 from `episodes/LOG.md`. Write `episodes/epNN/script.txt`; mark the idea used in `IDEAS.md` / `HOOKS.md`.
 Then send it to the **Story Manager** (section 0) before spending any credits.
 
@@ -205,7 +205,7 @@ Then send it to the **Story Manager** (section 0) before spending any credits.
 pip install -q opencv-python-headless scipy
 pipeline/audio.sh episodes/epNN
 ```
-Output: `narration.mp3`, `words.json`, `audio_mix.mp3`. Duration must be 70–100 s; if not, trim or
+Output: `narration.mp3`, `words.json`, `audio_mix.mp3`. Duration must be 60–70 s; if not, trim or
 extend the script once and rerun (this is the 1 allowed TTS redo).
 
 **Music (owner rule, Dec 16): EVERY episode uses "Numbers", the owner's original song, from start
@@ -269,6 +269,16 @@ reference once, save it in `assets/characters/`, upload it and add it here.
    (shoes and shirts too), story readable from images alone. At most 2 image redos total.
 
 ## 4c. Look and life (owner rules, Dec 17 afternoon) — READ BEFORE PLANNING SHOTS
+- **FULLY ANIMATED, Grok Video Lite (owner approved Dec 17, from ep07).** Every shot is a real AI clip:
+  model `grok_video_v15_lite`, 720p, duration 5, 9:16, role `start_image` = the shot's image job_id
+  (5 credits per clip). ~22 clips for 65 s (~3 s per shot, 4–5 cuts per 10 s). Max 2 calm stills
+  (≤ 2.5 s each). Wan (`happy_wan`) only for the opening shot if it beats Grok in the pilot.
+  Budget for 65 s: ~22 images + ~110 clips + 5 refs/thumb + 10 spare ≈ 152 (cap 160).
+- **Pilot first, every new episode type until proven:** submit 3 Grok clips (the opening action, a
+  two-character shot with hands, the hero close-up vs his reference). If 2+ pass (motion ≥ 20, on-model,
+  no broken hands/faces) batch the rest in Grok. Else fall back to the old setup (Wan for the first 15 s
+  and the action beats, stills + face swaps). A failed clip becomes its still + face swaps; no auto-retry.
+- A hero action at least every 5 s (no passive stretch: ep03 lost viewers at ~50 s).
 - **No fake motion on stills** (owner, Dec 17): no 2.5D parallax / depth-warp, no auto effects that
   stretch or bend our images. It made the quality look cheap. Movement comes from real AI clips only.
 
@@ -334,7 +344,7 @@ then every action beat (sec. 4c); every other image moves with a slow eased came
    `python3 pipeline/find_eyes.py <image> x0 y0 x1 y1`, verify with a crop, add to `eyes`, then
    `python3 pipeline/blink.py episodes/epNN`. Set `blink` to 1 on those shots.
 3. `python3 pipeline/render.py episodes/epNN` → `final.mp4` + `review_sheet.jpg`.
-4. **Visual Manager B**, then the **Main Manager** (section 0): duration 70–100 s, captions in sync, every
+4. **Visual Manager B**, then the **Main Manager** (section 0): duration 60–70 s, every shot a real clip (max 2 calm stills ≤ 2.5 s), captions in sync, every
    beat has a matching image, no black frames, metadata ready. One fix round each.
 
 ## 6. Thumbnail (every episode)

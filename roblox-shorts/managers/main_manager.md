@@ -19,7 +19,7 @@ You oversee the whole day. You see the files and the other managers' reports, no
   ship it and list the problem, or drop one weak scene).
 - Owner rules all met: every item in PRODUCTION.md section 2 (owner rules + rules 11–27) and section 7,
   including: boy lead, story makes sense, lines ≤ 12 words, one-line "In this world" hook card, opening
-  motion score ≥ 20, check_pacing passes (≤ 4 s per image), 70–100 s, ep02 look (normal skin, never yellow), "Numbers" whole
+  motion score ≥ 20, check_pacing passes (≤ 4 s per image), 60–70 s fully animated (4c), ep02 look (normal skin, never yellow), "Numbers" whole
   way, no outro, emojis in title and caption, title < 50 chars, cover colours not in LOG.md's Cover colours
   column, Type C not a copy of its source, Blokko on screen at frame 0 + cliffhanger (Part 1) + NO "Part 1" anywhere; Part 1 ends with "Part two is coming" said + PART 2 IS COMING end card.
 - Credits spent are written in `ledger.csv`; nothing went over budget; no loops or auto-retries happened.
