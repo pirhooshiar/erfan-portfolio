@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Agent office</title>
+<meta name="claude:search" content="A pixel-art office seen from above where each AI agent is a little character: they walk to their desk and type when working, celebrate with a speech bubble when done, hold their heads when something fails, and wander to the lounge when idle. Glowing packets fly between desks on handoffs, a kanban wall tracks everyone, and a side panel shows a live activity feed and counts. Like a top-down retro office sim driven by a demo mode or a WebSocket feed.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#15172b;--panel:#21243f;--panel2:#2a2e52;--line:#3a3f6e;--ink:#eef0ff;--dim:#a6abcf;--accent:#ffd23f;--working:#4be08a;--done:#3ec7ff;--idle:#9aa0b5;--error:#ff5470;--handoff:#ffd23f}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;padding:16px max(4vw,16px,env(safe-area-inset-right,0px)) 32px max(4vw,16px,env(safe-area-inset-left,0px))}
+h1,h2{font-family:"Pixelify Sans",ui-monospace,monospace;font-weight:700;margin:0;line-height:1.05}
+h1{font-size:clamp(30px,5vw,44px)}
+h2{font-size:18px;margin-bottom:10px}
+.wrap{max-width:1400px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+header p{margin:6px 0 0;color:var(--dim);max-width:60ch}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select{font:600 14px/1 system-ui,sans-serif;color:var(--ink);background:var(--panel2);border:2px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+select{font-size:16px;padding:0 10px}
+button:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button[aria-pressed=true]{background:var(--accent);color:#22200a;border-color:var(--accent)}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:2px solid var(--line);border-radius:8px;font-size:13px;color:var(--dim)}
+.pill i,.feed i,.cnt i{width:10px;height:10px;border-radius:2px;flex:none;background:var(--idle)}
+.pill.live i{background:var(--working);box-shadow:0 0 8px var(--working)}
+.pill.wait i{background:var(--handoff)}
+.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media (min-width:1100px){.grid{grid-template-columns:minmax(0,1fr) 340px}}
+.stage{background:#0d0f1f;border:3px solid var(--line);border-radius:14px;padding:10px;box-shadow:inset 0 0 0 3px #0008,0 10px 30px #0006}
+.stage>div{display:flex;justify-content:center}
+canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:manipulation;border-radius:4px}
+aside{display:grid;gap:16px;align-content:start}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:14px 16px}
+.cnts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cnt{background:var(--panel2);border-radius:10px;padding:8px 8px 6px;display:flex;flex-direction:column;gap:2px}
+.cnt b{font:700 28px/1 "Pixelify Sans",monospace}
+.cnt span{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--dim)}
+.feed{list-style:none;margin:0;padding:0;display:grid;gap:2px;max-height:460px;overflow:auto}
+.feed li{display:grid;grid-template-columns:auto 10px minmax(0,1fr);gap:4px 8px;align-items:baseline;padding:6px 4px;border-bottom:1px solid #ffffff10;font-size:14px}
+.feed li i{align-self:center}
+.feed time{font:12px ui-monospace,monospace;color:var(--dim)}
+.feed b{font-weight:700}
+.feed .new{animation:flash 1.2s ease-out}
+@keyframes flash{from{background:#ffd23f33}}
+.empty{color:var(--dim);font-size:14px}
+.try{display:grid;gap:8px}
+.try .row{display:flex;flex-wrap:wrap;gap:6px}
+.try .row>*{flex:1 1 auto}
+.note{color:var(--dim);font-size:13px;margin:8px 0 0}
+code{font:12px ui-monospace,monospace;background:#0006;padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){.feed .new{animation:none}}
+</style>
+</head><body>
+<div class="wrap">
+<header>
+ <div><h1>Agent office</h1><p>Every agent has a desk. Working agents type, finished ones celebrate, failing ones hold their heads, idle ones head for the lounge.</p></div>
+ <div class="ctl">
+  <button id="demo" aria-pressed="true">Demo mode</button>
+  <span class="pill" id="ws"><i></i><span>WebSocket: connecting…</span></span>
+ </div>
+</header>
+
+<div class="grid">
+ <section class="stage" aria-label="Office floor"><div id="host"><canvas id="cv" width="320" height="180" role="img" aria-label="Pixel office with agents at their desks"></canvas></div></section>
+ <aside>
+  <div class="card">
+   <h2>Right now</h2>
+   <div class="cnts">
+    <div class="cnt"><b id="n-working">0</b><span><i style="background:var(--working)"></i>Working</span></div>
+    <div class="cnt"><b id="n-idle">0</b><span><i style="background:var(--idle)"></i>Idle</span></div>
+    <div class="cnt"><b id="n-done">0</b><span><i style="background:var(--done)"></i>Done</span></div>
+    <div class="cnt"><b id="n-error">0</b><span><i style="background:var(--error)"></i>Error</span></div>
+   </div>
+  </div>
+  <div class="card">
+   <h2>Activity</h2>
+   <ul class="feed" id="feed" aria-live="polite"></ul>
+   <p class="empty" id="feed-empty">Waiting for the first event…</p>
+  </div>
+  <div class="card try">
+   <h2>Send an event</h2>
+   <div class="row"><select id="who" aria-label="Agent"></select></div>
+   <div class="row">
+    <button data-s="working">Working</button><button data-s="done">Done</button><button data-s="error">Error</button><button data-s="idle">Idle</button>
+   </div>
+   <div class="row"><select id="to" aria-label="Hand off to"></select><button id="ho">Hand off</button></div>
+   <p class="note">Pipelines send <code>{"agent":"writer","state":"working","message":"…"}</code> to <code id="wsurl">ws://localhost:8080</code>. A live message pauses the demo.</p>
+  </div>
+ </aside>
+</div>
+</div>
+
+<script>
+{
+// ---------- config ----------
+const W=320,H=180,T=10,COLS=32,ROWS=18,FW=16,FH=24,FRAME_MS=150,SPEED=30;
+// Sprite sheet: 4 frames x 8 rows of 16x24 px (64x192). Rows: idle, walk down, walk up, walk left,
+// walk right, typing (back view), celebrate, error. Missing or broken PNG -> drawn procedurally.
+const AGENTS=[
+ {id:"writer",name:"Head Writer",role:"Writers' Room",desk:0,sprite:"assets/writer.png",shirt:"#ff7a45",skin:"#e8b48f",hair:"#3b2a20",
+  work:["Drafting ep07 script","Punching up the hook","Checking 205–240 words"],done:["Script approved, 228 words","Hook scored 8.4","Part 2 pays off Mia"],fail:["Script runs 286 words","Same twist as ep03"]},
+ {id:"art",name:"Art Director",role:"Art",desk:1,sprite:"assets/art.png",shirt:"#ffd23f",skin:"#8d5a3b",hair:"#1a1a1a",long:true,
+  work:["Gate A: 22 scenes","Checking faces on-model","Gate B on the render"],done:["Gate A passed, 22 images","Gate B passed","Scenes on-model"],fail:["Off-model face in shot 9","Over budget by 30 credits"]},
+ {id:"anim",name:"Animation Lead",role:"Animation",desk:2,sprite:"assets/anim.png",shirt:"#3ec7ff",skin:"#f3cfb3",hair:"#a0522d",
+  work:["3-clip Grok pilot","Batch: clip 7 of 22","Scoring motion"],done:["Pilot motion 38.6","22 clips, all ≥ 20","Still fallback not needed"],fail:["Clip 12 motion 14 < 20","Hands melted in clip 4"]},
+ {id:"post",name:"Post Lead",role:"Sound & Edit",desk:3,sprite:"assets/post.png",shirt:"#b07cff",skin:"#c58c63",hair:"#2b1d14",long:true,
+  work:["Mixing the Numbers track","Rendering final.mp4","Checking captions"],done:["final.mp4 rendered, 64 s","Narration 62.1 s","Captions spelled right"],fail:["Hook card dropped a word","Render failed at 41 s"]},
+ {id:"pack",name:"Packaging Lead",role:"Packaging",desk:4,sprite:"assets/pack.png",shirt:"#ff5c8a",skin:"#6b4129",hair:"#1a1a1a",
+  work:["Writing 5 titles","Thumbnail: new colours","Linting title"],done:["In This World, Snails Rule…","Thumbnail: 3 words + sticker","Title lint 9/10"],fail:["Title over 50 chars","Thumbnail too busy"]},
+ {id:"data",name:"Data Manager",role:"Audience & Growth",desk:5,sprite:"assets/data.png",shirt:"#4be08a",skin:"#d19a6e",hair:"#d8b06a",
+  work:["Pulling 48 h Realtime","Reading retention","Picking post time"],done:["Post at 9:10 AM ET","First second decides it","Report sent"],fail:["Realtime export missing","Analytics timeout"]},
+];
+const DESKS=[[2,4],[8,4],[14,4],[2,11],[8,11],[14,11]]; // tile col,row of each desk's top-left (4x2 tiles)
+const COLORS={working:"#4be08a",done:"#3ec7ff",idle:"#9aa0b5",error:"#ff5470",handoff:"#ffd23f"};
+const INK="#1d1b2a";
+
+// ---------- helpers ----------
+const $=id=>document.getElementById(id);
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function shade(hex,f){const n=parseInt(hex.slice(1),16),m=v=>Math.max(0,Math.min(255,Math.round(f<1?v*f:v+(255-v)*(f-1))));return `rgb(${m(n>>16)},${m(n>>8&255)},${m(n&255)})`}
+
+// ---------- tile grid + pathfinding ----------
+const grid=new Uint8Array(COLS*ROWS);
+const block=(c0,r0,c1,r1)=>{for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++)grid[r*COLS+c]=1};
+const free=(c,r)=>c>=0&&r>=0&&c<COLS&&r<ROWS&&!grid[r*COLS+c];
+block(0,0,31,2);                                  // top wall
+DESKS.forEach(([c,r])=>block(c,r,c+3,r+1));       // desks
+block(20,3,20,7);block(20,11,20,17);              // divider with a door at rows 8-10
+block(23,3,28,4);                                 // sofa
+block(24,7,27,8);                                 // coffee table
+block(30,7,30,7);block(30,10,30,10);              // beanbags
+block(26,16,31,17);                               // kitchen counter
+const PLANTS=[[0,3],[19,3],[21,16],[31,3],[0,17]];
+PLANTS.forEach(([c,r])=>block(c,r,c,r));
+const LOUNGE=[];for(let r=5;r<=15;r++)for(let c=21;c<=31;c++)if(free(c,r))LOUNGE.push([c,r]);
+const ANYWHERE=[];for(let r=3;r<ROWS;r++)for(let c=0;c<COLS;c++)if(free(c,r))ANYWHERE.push([c,r]);
+
+function bfs(sc,sr,tc,tr){
+ if(!free(tc,tr))return null;
+ const prev=new Int16Array(COLS*ROWS).fill(-1),s=sr*COLS+sc,e=tr*COLS+tc,q=[s];prev[s]=s;
+ for(let i=0;i<q.length&&prev[e]<0;i++){const k=q[i],c=k%COLS,r=(k/COLS)|0;
+  for(const [dc,dr] of [[1,0],[-1,0],[0,1],[0,-1]]){const nc=c+dc,nr=r+dr,nk=nr*COLS+nc;if(free(nc,nr)&&prev[nk]<0){prev[nk]=k;q.push(nk)}}}
+ if(prev[e]<0)return null;
+ const out=[];for(let k=e;k!==s;k=prev[k])out.push([k%COLS,(k/COLS)|0]);return out.reverse();
+}
+function tileOf(a){let c=Math.floor(a.x/T),r=Math.floor((a.y-1)/T);if(free(c,r))return [c,r];
+ let best=null,bd=1e9;for(const [tc,tr] of ANYWHERE){const d=Math.abs(tc-c)+Math.abs(tr-r);if(d<bd){bd=d;best=[tc,tr]}}return best}
+const seatPx=i=>{const [c,r]=DESKS[i];return [c*T+20,(r+2)*T+8]};
+const deskCenter=i=>{const [c,r]=DESKS[i];return [c*T+20,r*T+6]};
+
+// ---------- sprites ----------
+function drawChar(c,ox,oy,a,row,f){
+ const P=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(ox+x,oy+y,w,h)};
+ const sk=a.skin,sk2=shade(sk,.82),sh=a.shirt,sh2=shade(sh,.72),hr=a.hair,hr2=shade(hr,1.3),pa=a.pants||"#2f3552",pa2=shade(pa,.7);
+ let dir="down",leg=0,bob=0,arms="side",face="calm",jy=0,jx=0;
+ if(row===0)bob=f>=2?1:0;
+ else if(row<=4){dir=["","down","up","left","right"][row];leg=[0,1,0,-1][f]}
+ else if(row===5){dir="up";arms="type"}
+ else if(row===6){arms="up";face="happy";jy=[0,-2,-3,-1][f]}
+ else {arms="head";face="mad";jx=[0,1,0,-1][f]}
+ ox+=jx;oy+=jy;const Y=4,side=dir==="left"||dir==="right",b=bob;
+ // legs + shoes
+ if(!side){const lh=leg===1?3:4,rh=leg===-1?3:4;
+  P(5,Y+15,2,lh,pa);P(9,Y+15,2,rh,pa);P(10,Y+15,1,rh,pa2);P(5,Y+14+lh,2,1,INK);P(9,Y+14+rh,2,1,INK)}
+ else{const L=leg===0?[6,8]:leg===1?[5,9]:[9,5];P(L[0],Y+15,2,4,pa2);P(L[1],Y+15,2,4,pa);P(L[0],Y+18,2,1,INK);P(L[1],Y+18,2,1,INK)}
+ // torso
+ if(!side){P(4,Y+9+b,8,6,sh);P(10,Y+9+b,2,6,sh2);P(4,Y+9+b,8,1,shade(sh,1.25));P(4,Y+14+b,8,1,pa2)}
+ else{P(5,Y+9+b,6,6,sh);P(dir==="left"?9:5,Y+9+b,2,6,sh2);P(5,Y+14+b,6,1,pa2)}
+ // arms (behind head where needed)
+ if(arms==="side"){
+  if(!side){P(2,Y+9+b,2,2,sh);P(2,Y+11+b,2,3,sk);P(12,Y+9+b,2,2,sh2);P(12,Y+11+b,2,3,sk2)}
+  else{const s=leg?-1:0;P(7,Y+10+b+s,2,2,sh2);P(7,Y+12+b+s,2,2,sk)}
+ }else if(arms==="type"){const l=f%2;P(2,Y+9,2,3,sh);P(12,Y+9,2,3,sh2);P(3,Y+7+l,2,2,sk);P(11,Y+8-l,2,2,sk2)}
+ else if(arms==="up"){const w=f%2;P(2,Y+3+w,2,6,sk);P(2,Y+9,2,2,sh);P(12,Y+4-w,2,6,sk2);P(12,Y+9,2,2,sh2)}
+ else{P(2,Y+9,2,2,sh);P(12,Y+9,2,2,sh2);P(2,Y+4,2,5,sk);P(12,Y+4,2,5,sk2)}
+ // head
+ const hy=Y+2+b;P(4,hy,8,7,sk);P(10,hy,2,7,sk2);
+ if(dir==="up"){P(4,hy-1,8,8,hr);P(4,hy-1,8,1,hr2);if(a.long)P(4,hy+7,8,2,hr)}
+ else if(side){const L=dir==="left";P(4,hy-1,8,3,hr);P(4,hy-1,8,1,hr2);P(L?8:4,hy+2,4,4,hr);if(a.long)P(L?8:4,hy+6,4,3,hr);P(L?5:10,hy+3,1,2,INK);P(L?3:12,hy+4,1,1,sk)}
+ else{P(4,hy-1,8,3,hr);P(4,hy-1,8,1,hr2);P(4,hy+2,1,a.long?6:3,hr);P(11,hy+2,1,a.long?6:3,hr);
+  if(face==="mad"){P(5,hy+2,2,1,INK);P(9,hy+2,2,1,INK)}
+  P(6,hy+3,1,2,INK);P(9,hy+3,1,2,INK);
+  if(face==="happy"){P(6,hy+5,4,1,INK);P(7,hy+6,2,1,"#c0566b")}
+  else if(face==="mad"){P(7,hy+5,2,1,INK);P(6,hy+6,1,1,INK);P(9,hy+6,1,1,INK)}
+  else P(7,hy+5,2,1,shade(sk,.62))}
+ if(arms==="head"){P(3,hy,2,2,sk);P(11,hy,2,2,sk2);P(f%2?1:13,Y-2-(f>>1),2,2,"#d8dbe8");P(f%2?13:1,Y-(f>>1),1,1,"#d8dbe8")}
+ if(row===6&&f%2){P(1,Y-2,1,1,"#ffd23f");P(14,Y,1,1,"#ffd23f");P(0,Y+3,1,1,"#ff7a45")}
+}
+function buildSheet(a){const s=document.createElement("canvas");s.width=FW*4;s.height=FH*8;const c=s.getContext("2d");
+ for(let r=0;r<8;r++)for(let f=0;f<4;f++)drawChar(c,f*FW,r*FH,a,r,f);return s}
+
+// ---------- agents ----------
+const byKey=new Map();
+const now=()=>performance.now();
+AGENTS.forEach(a=>{
+ a.sheet=buildSheet(a);a.custom=false;
+ if(a.sprite){const img=new Image();img.onload=()=>{if(img.naturalWidth>=FW*4&&img.naturalHeight>=FH*8){a.sheet=img;a.custom=true}};img.src=a.sprite}
+ const [c,r]=pick(LOUNGE);Object.assign(a,{x:c*T+5,y:r*T+8,path:[],dir:"down",pose:"idle",state:"idle",msg:"",bubble:null,wait:now()+rnd(500,3000),poseUntil:0,flash:0,goal:null});
+ byKey.set(a.id.toLowerCase(),a);byKey.set(a.name.toLowerCase(),a);
+});
+const find=k=>byKey.get(String(k??"").toLowerCase().trim());
+
+function goTo(a,c,r,final){const s=tileOf(a);if(!s)return false;const p=bfs(s[0],s[1],c,r);if(!p)return false;
+ a.path=p.map(([tc,tr])=>[tc*T+5,tr*T+8]);if(final)a.path.push(final);a.pose="walk";return true}
+function goSeat(a){const [x,y]=seatPx(a.desk);a.goal="seat";if(Math.abs(a.x-x)<1&&Math.abs(a.y-y)<1){a.path=[];arrive(a);return}
+ goTo(a,Math.floor(x/T),Math.floor(y/T),[x,y])}
+function goLounge(a){const taken=new Set(AGENTS.filter(o=>o!==a&&o.spot).map(o=>o.spot));
+ const opts=LOUNGE.filter(([c,r])=>!taken.has(c+","+r)),[c,r]=pick(opts.length?opts:LOUNGE);a.spot=c+","+r;a.goal="lounge";goTo(a,c,r)}
+function atSeat(a){const [x,y]=seatPx(a.desk);return Math.abs(a.x-x)<1&&Math.abs(a.y-y)<1}
+function arrive(a){
+ if(a.state==="working"){a.pose=atSeat(a)?"type":"idle";a.dir="up"}
+ else if(a.state==="done"){a.pose="celebrate";a.poseUntil=now()+3000;a.dir="down"}
+ else if(a.state==="error"){a.pose="error";a.dir="down"}
+ else{a.pose="idle";a.dir="down";a.wait=now()+rnd(2000,6000)}
+}
+const say=(a,text,ms,kind)=>{if(text)a.bubble={text:String(text),until:ms===Infinity?Infinity:now()+ms,kind:kind||a.state}};
+
+const ALIAS={working:"working",work:"working",busy:"working",running:"working",start:"working",started:"working",
+ done:"done",success:"done",complete:"done",completed:"done",finished:"done",ok:"done",
+ error:"error",failed:"error",fail:"error",failure:"error",blocked:"error",idle:"idle",waiting:"idle",ready:"idle"};
+
+function updateAgent(id,state,message){
+ const a=find(id),s=ALIAS[String(state||"").toLowerCase()];
+ if(!a){log(null,"error",`Unknown agent “${id}”`);return false}
+ if(!s){log(a,"error",`Unknown state “${state}”`);return false}
+ a.state=s;a.msg=message||"";a.spot=null;
+ if(s==="working"){goSeat(a);say(a,message,4000)}
+ else if(s==="idle"){a.bubble=null;goLounge(a)}
+ else if(s==="done"){if(a.goal!=="seat"||!a.path.length){a.path=[];arrive(a)}say(a,message||"Done!",8000)}
+ else{a.path=[];arrive(a);say(a,message||"Something broke",Infinity)}
+ log(a,s,message||({working:"started work",done:"finished",error:"hit an error",idle:"is idle"})[s]);
+ counts();return true;
+}
+
+// ---------- handoffs ----------
+const packets=[],sparks=[];
+function handoff(fromId,toId,message){
+ const A=find(fromId),B=find(toId);
+ if(!A||!B||A===B){log(null,"error",`Can’t hand off ${fromId} → ${toId}`);return false}
+ const [x0,y0]=deskCenter(A.desk),[x1,y1]=deskCenter(B.desk);
+ packets.push({A,B,x0,y0,x1,y1,cx:(x0+x1)/2,cy:Math.min(y0,y1)-30-Math.abs(x1-x0)*.15,t0:now(),dur:1300+Math.hypot(x1-x0,y1-y0)*3,trail:[]});
+ A.flash=now()+500;
+ log(A,"handoff",`→ ${B.name}${message?": "+message:""}`);return true;
+}
+
+// ---------- feed + counts ----------
+const feed=[];
+function log(a,kind,text){
+ const t=new Date(),ts=[t.getHours(),t.getMinutes(),t.getSeconds()].map(n=>String(n).padStart(2,"0")).join(":");
+ feed.unshift({ts,name:a?a.name:"Office",kind,text:String(text||"")});feed.length=Math.min(feed.length,20);
+ const ul=$("feed");ul.textContent="";$("feed-empty").hidden=true;
+ feed.forEach((e,i)=>{const li=document.createElement("li");if(i===0)li.className="new";
+  const tm=document.createElement("time");tm.textContent=e.ts;const dot=document.createElement("i");dot.style.background=COLORS[e.kind]||COLORS.idle;
+  const sp=document.createElement("span");const b=document.createElement("b");b.textContent=e.name;sp.append(b," "+e.text);
+  li.append(tm,dot,sp);ul.append(li)});
+}
+function counts(){for(const k of ["working","idle","done","error"])$("n-"+k).textContent=AGENTS.filter(a=>a.state===k).length}
+
+// ---------- static background ----------
+const bg=document.createElement("canvas");bg.width=W;bg.height=H;
+{const g=bg.getContext("2d"),P=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
+ // office carpet
+ for(let y=30;y<H;y+=10)for(let x=0;x<200;x+=10){P(x,y,10,10,((x+y)/10)%2?"#8e9ab2":"#8894ad");P(x,y,10,1,"#97a3ba")}
+ // lounge wood
+ for(let y=30;y<H;y+=5){P(210,y,110,5,(y/5)%2?"#b5835a":"#ad7b53");P(210,y+4,110,1,"#94653f");for(let x=210+((y*7)%40);x<W;x+=40)P(x,y,1,4,"#94653f")}
+ // rug
+ P(222,52,80,70,"#a8455a");P(224,54,76,66,"#e7c06a");P(226,56,72,62,"#c0566b");for(let x=230;x<296;x+=8)P(x,58,4,2,"#e7c06a"),P(x,114,4,2,"#e7c06a");
+ // door threshold + divider
+ P(200,80,10,30,"#6b5a48");
+ for(const [y0,y1] of [[30,80],[110,180]]){P(200,y0,10,y1-y0,"#2a2c45");P(200,y0,1,y1-y0,"#5a5f8a");P(209,y0,1,y1-y0,"#1b1c30")}
+ // wall
+ P(0,0,W,30,"#4b5180");P(0,0,W,3,"#23253c");for(let x=0;x<W;x+=40)P(x,3,1,24,"#474d7a");P(0,27,W,3,"#33375a");P(0,30,W,2,"rgba(0,0,0,.22)");
+ // kanban board frame
+ P(14,4,110,24,"#8b90a8");P(15,5,108,22,"#f4f5f8");
+ [["#9aa0b5",16],["#ffb020",52],["#4be08a",88]].forEach(([c,x])=>{P(x,6,34,5,c)});P(51,6,1,20,"#d4d7e2");P(87,6,1,20,"#d4d7e2");P(60,28,22,2,"#8b90a8");
+ // window
+ P(138,5,52,20,"#c9ccd8");P(140,7,48,16,"#8fd3ff");P(140,15,48,8,"#cfeeff");P(150,10,8,2,"#fff");P(154,9,6,1,"#fff");P(173,13,9,2,"#fff");P(163,7,1,16,"#c9ccd8");P(140,14,48,1,"#c9ccd8");P(136,25,56,2,"#a2a6bd");
+ // lounge wall: poster, tv, clock
+ P(214,6,16,18,"#ffd23f");P(217,9,3,12,INK);P(220,9,5,2,INK);P(220,14,5,2,INK);P(220,19,5,2,INK);P(224,11,2,3,INK);P(224,16,2,3,INK);
+ P(240,5,44,20,"#23263a");P(242,7,40,16,"#16314a");[[246,18,3],[251,16,5],[256,13,8],[261,15,6],[266,11,10],[271,9,12],[276,10,11]].forEach(([x,y,h])=>P(x,y,4,h-(y+h>23?y+h-23:0),"#4be08a"));
+ P(300,8,12,12,"#f4f5f8");P(301,7,10,1,"#f4f5f8");P(301,20,10,1,"#f4f5f8");P(305,10,2,5,INK);P(306,14,4,1,INK);
+}
+
+// ---------- furniture (y-sorted with agents) ----------
+const furniture=[];
+const plant=(c,r)=>furniture.push({y:r*T+9,draw(g,P){const x=c*T,y=r*T;P(x+2,y+5,6,5,"#9b5c35");P(x+2,y+5,6,1,"#b8743f");P(x+1,y-2,8,7,"#3f9a52");P(x+3,y-4,4,3,"#57c06a");P(x+6,y,3,3,"#2f7d40");P(x+2,y+9,6,1,"rgba(0,0,0,.25)")}});
+PLANTS.forEach(([c,r])=>plant(c,r));
+furniture.push({y:49,draw(g,P){P(230,30,60,9,"#4f5ec4");P(230,30,60,2,"#6c7ce6");P(232,38,56,8,"#6c7ce6");P(250,38,1,8,"#5b6bd6");P(269,38,1,8,"#5b6bd6");P(228,32,5,16,"#4352ad");P(287,32,5,16,"#4352ad");P(230,46,60,4,"#3a479a");P(230,50,60,1,"rgba(0,0,0,.3)")}});
+furniture.push({y:89,draw(g,P){P(240,70,40,15,"#e1b07a");P(240,70,40,2,"#efc48f");P(240,85,40,4,"#a8743f");P(246,74,4,4,"#f4f5f8");P(249,75,1,2,"#f4f5f8");P(258,73,10,7,"#3ec7ff");P(259,74,8,1,"#fff");P(272,76,4,4,"#ff5c8a");P(240,89,40,1,"rgba(0,0,0,.3)")}});
+[[300,70,"#ff7a45"],[300,100,"#3ec7ff"]].forEach(([x,y,c])=>furniture.push({y:y+9,draw(g,P){P(x,y+2,10,7,c);P(x+1,y+1,8,1,c);P(x+2,y+3,6,2,shade(c,1.3));P(x,y+8,10,1,shade(c,.7));P(x+1,y+9,9,1,"rgba(0,0,0,.25)")}}));
+furniture.push({y:179,draw(g,P){P(260,160,60,6,"#d5d8e3");P(260,166,60,14,"#7a809e");for(let x=268;x<320;x+=15)P(x,169,1,8,"#5f6584");P(266,148,10,13,"#2b2e42");P(268,151,6,3,"#4a4f6b");P(273,149,2,1,"#ff5470");P(269,157,4,3,"#f4f5f8");P(284,155,4,5,"#f4f5f8");P(290,156,4,4,"#ffd23f");P(300,150,12,10,"#d9dde8");P(301,151,10,8,"#bfc4d4")}});
+DESKS.forEach((d,i)=>{const [c,r]=d,x=c*T,y=r*T;
+ furniture.push({y:y+20,draw(g,P,t){const a=AGENTS.find(o=>o.desk===i),st=a?a.state:"idle";
+  if(a&&a.flash>t)P(x-1,y-1,42,22,"#ffd23f");
+  P(x,y,40,14,"#d9a066");P(x,y,40,2,"#e8b47a");P(x,y+14,40,6,"#a8743f");P(x+2,y+20,38,2,"rgba(0,0,0,.25)");
+  P(x+3,y+4,6,7,"#f4f5f8");P(x+4,y+6,4,1,"#c9ccd8");P(x+4,y+8,3,1,"#c9ccd8");
+  if(i%2){P(x+33,y+5,3,4,"#f4f5f8");P(x+36,y+6,1,2,"#f4f5f8")}else{P(x+32,y+2,4,5,"#3f9a52");P(x+33,y+7,2,3,"#9b5c35")}
+  P(x+12,y,16,11,"#23263a");P(x+18,y+11,4,1,"#23263a");P(x+13,y+12,14,2,"#c9ccd8");
+  const S=(xx,yy,w,h,cc)=>P(x+13+xx,y+1+yy,w,h,cc);
+  if(st==="working"){S(0,0,14,9,"#0f2a3a");const k=Math.floor(t/260);for(let l=0;l<4;l++)S(1+(l%2),1+l*2,2+((l*7+k*3+i)%10),1,l%2?"#4be08a":"#3ec7ff")}
+  else if(st==="done"){S(0,0,14,9,"#12351f");S(4,4,2,2,"#4be08a");S(6,6,2,1,"#4be08a");S(7,5,2,1,"#4be08a");S(9,3,2,2,"#4be08a");S(11,2,1,1,"#4be08a")}
+  else if(st==="error"){S(0,0,14,9,Math.floor(t/400)%2?"#5a1420":"#3d0f17");S(6,1,2,5,"#ff5470");S(6,7,2,1,"#ff5470")}
+  else{S(0,0,14,9,"#1b1e30");S(10,1,2,1,"#2c3150")}
+ }});
+ const [sx,sy]=seatPx(i);
+ furniture.push({y:sy+1,draw(g,P){P(sx-6,sy-6,12,5,"#3d4260");P(sx-6,sy-6,12,1,"#545a80");P(sx-5,sy-1,2,1,INK);P(sx+3,sy-1,2,1,INK)}});
+});
+
+// ---------- rendering ----------
+const cv=$("cv"),ctx=cv.getContext("2d"),buf=document.createElement("canvas");buf.width=W;buf.height=H;const b=buf.getContext("2d");
+const P=(x,y,w,h,c)=>{b.fillStyle=c;b.fillRect(Math.round(x),Math.round(y),w,h)};
+let S=2,DPR=1;
+function resize(){const host=$("host"),cw=host.clientWidth||W;DPR=window.devicePixelRatio||1;S=Math.max(1,Math.floor(cw*DPR/W));
+ cv.width=W*S;cv.height=H*S;cv.style.width=W*S/DPR+"px";cv.style.height=H*S/DPR+"px"}
+new ResizeObserver(resize).observe($("host"));resize();
+
+function rowFor(a,f){
+ if(a.pose==="walk")return [{down:1,up:2,left:3,right:4}[a.dir],f];
+ if(a.pose==="type")return [5,f];if(a.pose==="celebrate")return [6,f];if(a.pose==="error")return [7,f];
+ return a.dir==="down"?[0,f]:[{up:2,left:3,right:4}[a.dir],0];
+}
+function drawKanban(t){
+ const cols={idle:16,working:52,error:52,done:88},used={16:0,52:0,88:0};
+ for(const a of AGENTS){const cx=cols[a.state],n=used[cx]++,x=cx+3+(n%4)*8,y=13+Math.floor(n/4)*7;
+  if(a.state==="error"){P(x-1,y-1,8,7,"#ff5470")}P(x,y,6,5,a.shirt);P(x,y+4,6,1,shade(a.shirt,.75));P(x+2,y,2,1,INK)}
+}
+function render(t){
+ b.drawImage(bg,0,0);drawKanban(t);
+ const f=Math.floor(t/FRAME_MS)%4,list=[...furniture.map(o=>({y:o.y,o})),...AGENTS.map(a=>({y:a.y,a}))].sort((p,q)=>p.y-q.y);
+ for(const it of list){
+  if(it.o){it.o.draw(b,P,t);continue}
+  const a=it.a,[row,col]=rowFor(a,f),x=Math.round(a.x),y=Math.round(a.y);
+  P(x-5,y-1,10,2,"rgba(0,0,0,.25)");
+  b.drawImage(a.sheet,col*FW,row*FH,FW,FH,x-8,y-23,FW,FH);
+  const dc=a.state==="error"&&Math.floor(t/300)%2?"#ffb3c0":COLORS[a.state];P(x+5,y-24,5,5,INK);P(x+6,y-23,3,3,dc);
+ }
+ for(const p of packets){for(let i=0;i<p.trail.length;i++){const [tx,ty]=p.trail[i];b.globalAlpha=(i+1)/p.trail.length*.6;P(tx-1,ty-1,2,2,"#ffd23f")}b.globalAlpha=1;
+  const [px,py]=p.pos||[p.x0,p.y0];P(px-2,py-2,5,5,"#fff3b0");P(px-1,py-1,3,3,"#ffd23f")}
+ for(const s of sparks){b.globalAlpha=Math.max(0,s.life/500);P(s.x,s.y,1,1,s.c)}b.globalAlpha=1;
+
+ ctx.imageSmoothingEnabled=false;ctx.drawImage(buf,0,0,W*S,H*S);
+ // crisp text layer at device resolution
+ const fs=Math.max(Math.round(10*DPR),Math.round(4.6*S));
+ ctx.textBaseline="middle";
+ if(S>=2){ctx.font=`700 ${Math.round(Math.min(fs,4.4*S))}px "Pixelify Sans",monospace`;ctx.fillStyle=INK;ctx.textAlign="center";
+  [["TO DO",33],["DOING",69],["DONE",105]].forEach(([s,x])=>ctx.fillText(s,x*S,8.6*S))}
+ ctx.font=`600 ${Math.round(fs*.9)}px "Pixelify Sans",monospace`;ctx.textAlign="center";
+ for(const a of AGENTS){const w=ctx.measureText(a.name).width+fs*.6,x=a.x*S,y=(a.y+1.5)*S+fs*.55;
+  ctx.fillStyle="rgba(18,20,38,.78)";ctx.fillRect(Math.round(x-w/2),Math.round(y-fs*.6),Math.round(w),Math.round(fs*1.15));
+  ctx.fillStyle="#fff";ctx.fillText(a.name,x,y+1)}
+ ctx.font=`600 ${fs}px "Pixelify Sans",monospace`;
+ for(const a of AGENTS)if(a.bubble&&a.bubble.until>t)bubble(a,fs);
+}
+function wrap(text,max){const words=text.split(/\s+/),lines=[];let cur="";
+ for(const w of words){const n=cur?cur+" "+w:w;if(ctx.measureText(n).width<=max||!cur)cur=n;else{lines.push(cur);cur=w}}
+ if(cur)lines.push(cur);
+ if(lines.length>2){lines.length=2;let l=lines[1];while(l&&ctx.measureText(l+"…").width>max)l=l.slice(0,-1);lines[1]=l+"…"}
+ return lines.map(l=>{while(ctx.measureText(l).width>max&&l.length>1)l=l.slice(0,-2)+"…";return l})}
+function bubble(a,fs){
+ const k=a.bubble.kind,max=Math.max(72*S,fs*7),lines=wrap(a.bubble.text,max),lh=fs*1.15,pad=Math.round(fs*.45),
+  w=Math.ceil(Math.max(...lines.map(l=>ctx.measureText(l).width)))+pad*2,h=Math.ceil(lines.length*lh)+pad*2,bw=Math.max(2,Math.round(S/2));
+ let x=Math.round(a.x*S-w/2);x=Math.max(2,Math.min(cv.width-w-2,x));
+ const tail=Math.round(3*S),y=Math.max(2,Math.round((a.y-26)*S-h-tail));
+ const edge=k==="error"?"#ff5470":k==="done"?"#2fa3d6":INK;
+ ctx.fillStyle=edge;ctx.fillRect(x-bw,y-bw,w+bw*2,h+bw*2);ctx.fillStyle="#fff";ctx.fillRect(x,y,w,h);
+ const tx=Math.round(Math.max(x+tail,Math.min(x+w-tail*2,a.x*S-tail/2)));
+ for(let i=0;i<3;i++){const s=Math.round(S);ctx.fillStyle=edge;ctx.fillRect(tx+i*s-bw,y+h+i*s,tail-i*s*2+bw*2,s+bw);ctx.fillStyle="#fff";ctx.fillRect(tx+i*s,y+h+i*s-bw,tail-i*s*2,s)}
+ ctx.fillStyle=INK;ctx.textAlign="left";lines.forEach((l,i)=>ctx.fillText(l,x+pad,y+pad+lh*(i+.5)+1));ctx.textAlign="center";
+}
+
+// ---------- simulation ----------
+function update(dt,t){
+ for(const a of AGENTS){
+  if(a.path.length){const [tx,ty]=a.path[0],dx=tx-a.x,dy=ty-a.y,d=Math.hypot(dx,dy),st=SPEED*dt;
+   if(Math.abs(dx)>Math.abs(dy))a.dir=dx>0?"right":"left";else if(d>0)a.dir=dy>0?"down":"up";
+   a.pose="walk";if(d<=st){a.x=tx;a.y=ty;a.path.shift();if(!a.path.length)arrive(a)}else{a.x+=dx/d*st;a.y+=dy/d*st}
+   continue}
+  if(a.state==="idle"&&t>a.wait){a.wait=t+rnd(2500,7000);
+   if(Math.random()<.3){const [c,r]=pick(ANYWHERE);a.spot=null;goTo(a,c,r)}else goLounge(a)}
+  else if(a.state==="working"&&!atSeat(a)&&a.goal!=="seat")goSeat(a);
+  else if(a.state==="done"&&a.pose==="celebrate"&&t>a.poseUntil){a.pose="idle";a.dir="down"}
+ }
+ for(let i=packets.length-1;i>=0;i--){const p=packets[i],u=Math.min(1,(t-p.t0)/p.dur),e=u<.5?2*u*u:1-(-2*u+2)**2/2,m=1-e;
+  p.pos=[m*m*p.x0+2*m*e*p.cx+e*e*p.x1,m*m*p.y0+2*m*e*p.cy+e*e*p.y1];p.trail.push(p.pos);if(p.trail.length>10)p.trail.shift();
+  if(u>=1){packets.splice(i,1);p.B.flash=t+700;say(p.B,`Got it from ${p.A.name}`,3000,"handoff");
+   for(let k=0;k<14;k++){const ang=Math.random()*Math.PI*2,v=rnd(20,60);sparks.push({x:p.x1,y:p.y1,vx:Math.cos(ang)*v,vy:Math.sin(ang)*v,life:500,c:pick(["#ffd23f","#fff3b0","#ff7a45"])})}}}
+ for(let i=sparks.length-1;i>=0;i--){const s=sparks[i];s.x+=s.vx*dt;s.y+=s.vy*dt;s.life-=dt*1000;if(s.life<=0)sparks.splice(i,1)}
+}
+let last=now();
+function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;update(dt,t);render(t);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+
+// ---------- demo mode ----------
+let demo=true,demoTimer=null;
+function demoStep(){
+ const r=Math.random();
+ if(r<.22){const i=Math.floor(Math.random()*AGENTS.length),A=AGENTS[i],B=AGENTS[(i+1)%AGENTS.length];
+  if(A.state==="working")updateAgent(A.id,"done",pick(A.done));
+  handoff(A.id,B.id);setTimeout(()=>{if(demo)updateAgent(B.id,"working",pick(B.work))},1600)}
+ else{const a=pick(AGENTS),q=Math.random();
+  if(a.state==="idle")updateAgent(a.id,"working",pick(a.work));
+  else if(a.state==="working"){if(q<.65)updateAgent(a.id,"done",pick(a.done));else if(q<.85)updateAgent(a.id,"error",pick(a.fail));else updateAgent(a.id,"working",pick(a.work))}
+  else if(a.state==="done")updateAgent(a.id,q<.6?"idle":"working",q<.6?"":pick(a.work));
+  else updateAgent(a.id,q<.6?"working":"idle",q<.6?"Retrying: "+pick(a.work).toLowerCase():"")}
+ demoTimer=setTimeout(demoStep,rnd(2200,4200));
+}
+function setDemo(on){demo=!!on;$("demo").setAttribute("aria-pressed",String(demo));clearTimeout(demoTimer);if(demo)demoTimer=setTimeout(demoStep,800)}
+$("demo").onclick=()=>setDemo(!demo);
+
+// ---------- WebSocket ----------
+const WS_URL=new URLSearchParams(location.search).get("ws")||"ws://localhost:8080";
+$("wsurl").textContent=WS_URL;
+let wsDelay=2000,sawLive=false;
+function wsStatus(cls,text){const p=$("ws");p.className="pill "+cls;p.lastElementChild.textContent=text}
+function handleMsg(m){
+ if(Array.isArray(m)){m.forEach(handleMsg);return}
+ if(!m||typeof m!=="object")return;
+ if(!sawLive){sawLive=true;if(demo){setDemo(false);log(null,"working","Live feed connected, demo paused")}}
+ if(m.type==="handoff"||m.state==="handoff")handoff(m.from||m.agent,m.to,m.message);
+ else updateAgent(m.agent||m.id,m.state,m.message);
+}
+function connect(){
+ let ws;try{ws=new WebSocket(WS_URL)}catch(e){wsStatus("","WebSocket: unavailable");return}
+ wsStatus("wait","WebSocket: connecting…");
+ ws.onopen=()=>{wsDelay=2000;wsStatus("live","WebSocket: live")};
+ ws.onmessage=e=>{try{handleMsg(JSON.parse(e.data))}catch(err){log(null,"error","Bad message: "+String(e.data).slice(0,60))}};
+ ws.onclose=()=>{wsStatus("",`WebSocket: offline, retry in ${Math.round(wsDelay/1000)} s`);setTimeout(connect,wsDelay);wsDelay=Math.min(30000,wsDelay*2)};
+ ws.onerror=()=>{};
+}
+connect();
+
+// ---------- manual controls + canvas taps ----------
+const opts=AGENTS.map(a=>`<option value="${a.id}">${a.name}</option>`).join("");
+$("who").innerHTML=opts;$("to").innerHTML=opts;$("to").selectedIndex=1;
+document.querySelectorAll("[data-s]").forEach(btn=>btn.onclick=()=>{const a=find($("who").value),s=btn.dataset.s;
+ updateAgent(a.id,s,s==="working"?pick(a.work):s==="done"?pick(a.done):s==="error"?pick(a.fail):"")});
+$("ho").onclick=()=>handoff($("who").value,$("to").value);
+cv.addEventListener("click",e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;
+ let best=null,bd=14;for(const a of AGENTS){const d=Math.hypot(a.x-x,a.y-12-y);if(d<bd){bd=d;best=a}}
+ if(best)say(best,`${best.role} · ${best.state}${best.msg?": "+best.msg:""}`,3500)});
+
+// ---------- public API ----------
+function exportSheet(id){const a=find(id);return a?buildSheet(a).toDataURL("image/png"):null}
+window.updateAgent=updateAgent;window.handoff=handoff;
+window.office={updateAgent,handoff,setDemo,exportSheet,agents:AGENTS};
+
+// opening scene: two at work, everyone else in the lounge
+updateAgent("writer","working",AGENTS[0].work[0]);
+updateAgent("anim","working",AGENTS[2].work[0]);
+AGENTS.filter(a=>a.state==="working").forEach(a=>{const [x,y]=seatPx(a.desk);a.x=x;a.y=y;a.path=[];arrive(a)});
+counts();setDemo(true);
+}
+</script>
+</body></html>
