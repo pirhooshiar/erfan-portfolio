@@ -1,3 +1,5 @@
+> **DECIDED (owner, Dec 17): The Rulemaker (D12).** Ref: `assets/characters/rulemaker.jpg`, Higgsfield job `2e5e2506-c224-4802-8da9-bdbcd3e2adfb`.
+
 # A recurring main villain (Writers' Room + Series Keeper proposal, Dec 17)
 
 Owner: "I want to have a main villain or something… bring an evil guy… don't be so one-dimensional."

@@ -38,3 +38,10 @@ back out. And every time he comes home, something small in his own world has cha
 ## Story so far
 | Story / part | Episode | World behind the door | Clue about Mia | What changed at home | Ending |
 |---|---|---|---|---|---|
+
+## Recurring villain: The Rulemaker (D12, Dec 17)
+- **Look:** a tall pure-Roblox R6 man in a long dark charcoal coat with a high collar, grey slicked hair, a narrow smirk, natural pale skin. Big block arms, block hands, no fingers. Holds a giant glowing cyan pen. Ref: `assets/characters/rulemaker.jpg` (job 2e5e2506-c224-4802-8da9-bdbcd3e2adfb).
+- **Wants:** to write rules so strict that nobody has fun and everyone obeys only him.
+- **Rule:** every weird "In this world…" rule is his writing. **Weakness:** any rule can be flipped by a kid who reads the fine print.
+- **Use:** 1–2 Rulemaker scripts per factory round. A cameo (silhouette + glowing pen) in the last shot of normal episodes builds a slow mystery. Never reveal everything; he wins a little sometimes.
+- **Don't:** in-image text (the model writes gibberish; keep glowing lines abstract or crop them out).
