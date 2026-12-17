@@ -24,7 +24,7 @@ back out. And every time he comes home, something small in his own world has cha
 - Do not resolve the series before the owner says so.
 
 ## Next worlds (use top-down; the Story Manager may approve a better one)
-1. **→ ep05 (Part 1) / ep07 (Part 2): "In this world, every lie shrinks you."** Behind the door is a town
+1. **→ ep05 (Part 1) / ep08 (Part 2, ships Fri Dec 18 ~12 PM ET, pure Roblox look; was parked as ep07): "In this world, every lie shrinks you."** Behind the door is a town
    where each lie makes you one block smaller. The king is tiny from lying and the guards are giants who never
    lie. Blokko must lie to get past the guards, shrinking each time. Part 1 cliffhanger: thumb-sized now, he
    finds Mia's yellow scarf wrapped around a matchbox... and the matchbox moves. Part 2: Mia is tiny too

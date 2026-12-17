@@ -6,3 +6,5 @@ audio_mix.mp3 (64 s), 4 character refs, 12 scene images (shiny look). No clips y
 Spent: 4 refs + 12 scenes + 2 matte look samples ≈ 18 credits.
 When it comes back: redo the scenes in the matte in-game look (see studio/strategy/look_matte_vs_shiny.jpg),
 reuse the script and audio. Renumber it to the episode slot it ships in.
+
+**UNPARKED (owner, Dec 17 ~1:20 PM): ships Fri Dec 18 ~noon as ep08, in the PURE ROBLOX look (owner: "lets do roblox style for 8"), not matte. Refs + 12 scenes are redone; script and audio reused.**
