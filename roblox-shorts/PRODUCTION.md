@@ -34,10 +34,10 @@ mouth opening) is enough.
 
 | Resource | Limit | Notes |
 |---|---|---|
-| **Total Higgsfield credits** | **≤ 140 per episode** | Owner asked for more movement (Dec 16). ~4,200/month at one a day: watch the balance |
-| Scene images | **≈ 22 images (one per 3–4 s, never > 4 s on screen)** + up to 2 character refs | `generate_image_batch` (max 12 per call, so 2 calls), model `auto`, 9:16, ≈ 1.5 each. Owner data: ep03 lost viewers where one image was held 11 s |
+| **Total Higgsfield credits** | **≤ 160 per episode** | Raised Dec 17 for more motion (sec. 4c). ~4,800/month at one a day: watch the balance |
+| Scene images | **≈ 14 base images** + **≈ 16 face-swap variants** (sec. 4c) + up to 2 character refs; nothing > 4 s on screen | `generate_image_batch` (max 12 per call, so 2 calls), model `auto`, 9:16, ≈ 1.5 each. Owner data: ep03 lost viewers where one image was held 11 s |
 | Thumbnail art | 1 image (≈ 2.5 credits) | see section 6 |
-| **Motion clips** | **5–7 clips** for the opening, the re-hooks and the climax (≈ 10 each) | the other images move with smooth eased camera moves and expression swaps; see 4b |
+| **Motion clips** | **11–13 clips** (≈ 10 each): **every shot in the first 15 s**, then every action beat | the other images get face swaps + camera moves; see 4b/4c |
 | Redos | ≤ 2 images + ≤ 1 clip per episode | Only when the manager rejects one |
 | ElevenLabs TTS | 1 narration (≤ 2,600 chars) + at most 1 redo | Voice: Liam `TX3LPaxmHKxFdv7VOQHJ` |
 | ElevenLabs music | **0** | Reuse `assets/music/` beds |
@@ -45,15 +45,15 @@ mouth opening) is enough.
 Rules:
 1. First call: Higgsfield `balance`. Before submitting anything, quote the plan with
    `estimate_image_cost` / `estimate_video_cost` (free). Decide the mode **once**:
-   - balance **≥ 140** → full episode: ~22 images + 5–7 clips.
-   - **100–139** → ~22 images + 3–4 clips (opening, biggest moment, ending).
+   - balance **≥ 160** → full episode: ~14 images + ~16 face swaps + 11–13 clips.
+   - **100–159** → same images + 6–8 clips (the whole first 15 s first, then the biggest moment).
    - **20–99** → stills-only episode (no clips) and say "Higgsfield credits low, today's episode has no motion".
    - **< 20** → no generation: write the script, make the audio and metadata, commit, and report
      "Higgsfield credits low (N left): top up to get today's video".
    - If the Higgsfield tools are missing in this session, report "Higgsfield connector not attached to the
      scheduled task" and do the < 20 path.
    - **Two-episode day:** decide each episode's mode from the balance left when that episode starts.
-     Balance ≥ 280: each gets up to 140. 140–279: episode 1 gets a full 140, episode 2 gets the mode of
+     Balance ≥ 320: each gets up to 160. 160–319: episode 1 gets a full 160, episode 2 gets the mode of
      what is left. Under 140: episode 1 only, episode 2 = script + audio + metadata.
 2. Write every credit spent to `ledger.csv` (date, episode, item, credits, balance_after). Check
    `balance` after the images and after the clips. Never go over the budget.
@@ -262,10 +262,41 @@ reference once, save it in `assets/characters/`, upload it and add it here.
 4. Make a contact sheet and check it yourself: same character design across shots, no text or logos
    (shoes and shirts too), story readable from images alone. At most 2 image redos total.
 
+## 4c. Look and life (owner rules, Dec 17 afternoon) — READ BEFORE PLANNING SHOTS
+
+**1. Roblox, like ep02 and ep03 — not LEGO.** The owner: "episodes 2 and 3 were more like Roblox-looking…
+let's stay to the Roblox theme." What made ep02/03 Roblox and ep05 feel LEGO:
+- ep02/03: **modern Roblox avatars** with real hair accessories (spiky, ponytails, white hair), modern
+  clothes (hoodies, track suits, bomber jackets, cargo pants, sneakers), **big expressive cartoon faces**
+  (angry eyebrows, open mouths, tears), worlds that look like a **Roblox game map** (school, town, voxel
+  trees, obby mountains, neon).
+- ep05: medieval castle, knights in plate armour, a king, cobblestones = a LEGO Castle set; calm dot-eye faces.
+- So: worlds are Roblox game maps (even fantasy ones: "a Roblox castle roleplay map", bright, blocky
+  parts, voxel trees), side characters are Roblox avatars in modern or costume-shop outfits (a guard is
+  a big avatar in a simple guard costume, not a plate-armour knight figure). Every prompt says
+  "modern Roblox avatar style like ep02, expressive cartoon face". Never: plate armour knights,
+  cobblestone LEGO towns, minifigure hands, studs, yellow skin.
+
+**2. Nothing sits still.** "They get mad, or they're confused, like their face switches around… We
+could keep them still for very boring scenes, but that's about it."
+- **First 15 s: every shot is its own clip** (no stills, no reusing the same clip twice). The opening
+  check measures ALL of 0–15 s, not just second one.
+- After 15 s: every action line (slam, fall, run, grab, explode, scream…) gets a clip.
+- **Every still with a character gets face swaps:** generate 1–2 variants of the same image with a
+  different expression (pass the base image's job_id as reference: "Keep this exact image, same pose,
+  same scene, same camera. Only change the face: now FURIOUS / CONFUSED / SHOCKED / CRYING / SMUG.").
+  ≈ 1 credit each. In shots.json cut between base and variant on the word that changes the feeling,
+  keeping the camera move continuous (variant shot starts at the zoom the base shot ended on).
+  A still with a character never holds the same face more than ~1.5 s.
+- Only truly calm shots (an empty hallway, a sign) may be plain stills, max 2.5 s.
+- Clip prompts: full-body action + camera moving with it; never "slowly leans", "gentle push-in" alone.
+- Visual Manager B scores the motion of EVERY clip (same method as the opening score); a clip under 20
+  is replaced by its still + face swaps, not regenerated.
+
 ## 4b. Motion clips (the characters move)
 
-**Owner rules (Dec 16–17): movement, but smooth and clean.** 5–7 clips for the opening, re-hooks and
-climax; every other image moves with a slow eased camera move. Clip prompts ask for BIG, clear actions
+**Owner rules (Dec 16–17): movement, but smooth and clean.** 11–13 clips: every shot of the first 15 s,
+then every action beat (sec. 4c); every other image moves with a slow eased camera move. Clip prompts ask for BIG, clear actions
 (jumping, running, pointing, gasping, things exploding, cracking, flying) plus ONE smooth camera move
 (push-in or slow track; the opening clip may rush in). No shaky handheld. One or two actions per clip.
 

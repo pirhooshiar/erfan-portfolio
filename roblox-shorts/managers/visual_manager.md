@@ -11,6 +11,9 @@ Read `episodes/epNN/shots.json` (or the shot plan) and the image/clip prompts.
 - `python3 pipeline/check_pacing.py episodes/epNN` passes: no image over 4 s on screen.
 - Every sentence in the action/climax has its own picture that shows exactly what is said.
 - The opening shot is a motion clip with a big action from frame 0, tied to the story.
+- **Every shot in 0–15 s is its own clip** (no stills, no clip reused). Every action line after that has a clip.
+- Every still with a character has 1–2 face-swap variants planned (FURIOUS/CONFUSED/SHOCKED…); same face never > ~1.5 s.
+- Roblox look like ep02/03 (sec. 4c): modern Roblox avatars, expressive faces, Roblox game-map worlds. Reject plate-armour knights, LEGO-castle towns, calm dot-eye faces.
 - Clips go to the opening, the re-hooks and the climax.
 - Every prompt has the ep02 style line (blocky toy avatars, natural skin tone, NOT yellow, NOT LEGO) and "no text, no logos".
 - Character references are attached (Blokko = `kid.jpg`, be51d10a…; also as style ref for crowds/kings/giants).
@@ -19,6 +22,7 @@ Read `episodes/epNN/shots.json` (or the shot plan) and the image/clip prompts.
 Make a contact sheet yourself from `images/*.png` and frame strips of each `images/*.mp4` (ffmpeg), then look
 at `review_sheet.jpg`, frames at 0.0, 0.03, 0.5, 1 s and the end of `final.mp4`, and **one frame at the
 midpoint of every shot** in shots.json. ffmpeg/ffprobe and python3 (opencv, PIL, numpy) are available.
+- Motion score of EVERY clip ≥ 20 (a weak clip falls back to its still + face swaps), and 0–15 s is 100% clips.
 - Opening motion score ≥ 20: compute it (mean absolute difference of shot 1's clip frames at its offset and
   offset+1 s, both resized to 180x320, as in render.py `opening_motion()`), or read it from the render log.
 - Hook card: ONE sentence, ≤ 8 words, ≤ 2 lines, pops in (not full size at 0.03 s), does not cover the key prop.
