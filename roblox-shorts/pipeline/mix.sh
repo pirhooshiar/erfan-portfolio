@@ -2,13 +2,18 @@
 # Usage: pipeline/mix.sh episodes/epNN [numbers|piano]
 # Rebuilds audio_mix.mp3 with ONE song for the whole episode (owner rule: never switch mid-video).
 # Owner rule (2026-12-16): every episode uses "Numbers", the original song. No piano, no alternating.
-# Levels: music sits clearly under the voice but loud enough to keep energy (piano is boosted more).
+# Levels: music sits clearly under the voice but loud enough to keep energy.
 set -euo pipefail
 EP="$1"; D0="$(dirname "$0")/../assets/music"
 N=$(basename "$EP" | tr -dc '0-9'); N=$((10#$N))
-PICK="${2:-numbers}"  # owner rule: ALWAYS "Numbers" (the original song). Piano only if numbers.mp3 is missing.
-if [ "$PICK" = numbers ] && [ -f "$D0/private/numbers.mp3" ]; then T="$D0/private/numbers.mp3"; V=0.42
-elif [ "$PICK" = numbers ]; then echo "WARNING: Numbers missing, using piano"; T="$D0/piano_loop.mp3"; V=0.5
+PICK="${2:-numbers}"  # owner rule: ALWAYS "Numbers" (the original song). Never falls back to the piano.
+if [ "$PICK" = numbers ]; then
+  T="$D0/private/numbers.mp3"; V=0.42
+  if [ ! -f "$T" ]; then
+    U=$(ls /root/.claude/uploads/*/*Numbers* 2>/dev/null | head -1 || true)
+    if [ -n "$U" ]; then mkdir -p "$D0/private"; cp "$U" "$T"; echo "copied Numbers from the owner's upload"
+    else echo "ERROR: Numbers song missing (assets/music/private/numbers.mp3). HOLD the audio and ask the owner to re-upload it. No piano fallback." >&2; exit 1; fi
+  fi
 else T="$D0/piano_loop.mp3"; V=0.5; fi
 D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$EP/narration.mp3")
 # Loop-friendly tail (rule 15): 0.35 s after the last word, no long fade-out.

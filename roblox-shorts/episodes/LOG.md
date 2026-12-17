@@ -1,10 +1,10 @@
 # Episode log (read before writing a new story: never repeat a premise or twist)
 
-| # | Date | Title | World rule | Twist |
-|---|---|---|---|---|
-| 01 | 2026-12-15 | In This World, Everyone Gets a Power at 10… Except Me | Every kid gets a power on their 10th birthday | The powerless kid is the only one immune to Rex, who cancels everyone's powers when scared; he hugs Rex and becomes his "off switch" |
-| 02 | 2026-12-16 | In This World, Your Pet Matches You… I Got a Snail | On your 12th birthday a pet that matches your personality shows up | The slow snail is the only pet that never gives up; it wins the Pet Race up the mountain through a 3-day storm |
-| 03 | 2026-12-16 | In This World, Your Shadow Does What You Secretly Want… Mine Never Moved | Shadows act out your secret wishes; once every 100 years an eclipse frees them | The still shadow becomes a giant that holds every runaway shadow: the hero's only secret wish was for everyone he loves to be safe |
-| 04 | 2026-12-16 | My Mirror Shows Nothing. Tomorrow Everyone Sees. | Mirrors show who you will be in 20 years | Nova's empty mirror means her future is not written yet; she breaks the great mirror and frees everyone to choose their own |
+| # | Date | Title | World rule | Twist | Cover colours |
+|---|---|---|---|---|---|
+| 01 | 2026-12-15 | In This World, Everyone Gets a Power at 10… Except Me | Every kid gets a power on their 10th birthday | The powerless kid is the only one immune to Rex, who cancels everyone's powers when scared; he hugs Rex and becomes his "off switch" | red/orange on purple |
+| 02 | 2026-12-16 | In This World, Your Pet Matches You… I Got a Snail | On your 12th birthday a pet that matches your personality shows up | The slow snail is the only pet that never gives up; it wins the Pet Race up the mountain through a 3-day storm | red/orange |
+| 03 | 2026-12-16 | In This World, Your Shadow Does What You Secretly Want… Mine Never Moved | Shadows act out your secret wishes; once every 100 years an eclipse frees them | The still shadow becomes a giant that holds every runaway shadow: the hero's only secret wish was for everyone he loves to be safe | deep purple/violet |
+| 04 | 2026-12-16 | My Mirror Shows Nothing. Tomorrow Everyone Sees. | Mirrors show who you will be in 20 years | Nova's empty mirror means her future is not written yet; she breaks the great mirror and frees everyone to choose their own | cyan/teal |
 
 Owner stats (Dec 17): ep02 and ep03 performed best; ep01 low (stills, rough graphics); ep04 worst.

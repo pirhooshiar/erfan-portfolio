@@ -1,10 +1,19 @@
 #!/usr/bin/env python3
 """Flag pacing problems in shots.json before rendering (owner feedback: ep03 lost viewers at ~50 s
 because one image stayed on screen for 11 s). Usage: python3 pipeline/check_pacing.py episodes/epNN"""
-import json, sys
+import json, os, subprocess, sys
 ep = sys.argv[1]
 shots = json.load(open(f'{ep}/shots.json'))['shots']
 bad = 0
+end_t = None
+for f in ('audio_mix.mp3', 'narration.mp3'):
+    if os.path.exists(f'{ep}/{f}'):
+        end_t = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration',
+                                               '-of', 'csv=p=0', f'{ep}/{f}']))
+        break
+shots = [list(x) for x in shots]
+if shots and shots[-1][1] == 'end' and end_t:
+    shots[-1][1] = end_t
 i = 0
 while i < len(shots):
     j = i

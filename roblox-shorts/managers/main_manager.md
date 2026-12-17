@@ -4,18 +4,27 @@ You oversee the whole day. You see the files and the other managers' reports, no
 
 ## Start of the day
 - Read the calendar in `PRODUCTION.md` section 2: which episodes are due today, in which order.
-- Check the Higgsfield balance and pick the budget mode (section 1). Two episodes today: split the budget
-  so the first one is never starved.
+- Check the Higgsfield balance and pick the budget mode (section 1). If the Higgsfield tools are missing,
+  report "connector not attached" and use the < 20 path. Two-episode day: follow the two-episode split in
+  section 1 rule 1 (decide each episode's mode from the balance left when it starts).
+- Confirm what each episode is about: the Blokko world (BLOKKO_SERIES.md "Next worlds") and the Type C hook
+  (HOOKS.md queue). Confirm a yellow-style reference exists for every recurring character in it (or is
+  planned in the budget, e.g. Mia). Confirm `assets/music/private/numbers.mp3` exists (mix.sh can copy it
+  from the owner's upload); if not, tell the owner at once.
 
 ## Before delivery (each episode)
 - Story Manager and Visual Manager both approved (or their one rewrite round is done; then you decide:
   ship it and list the problem, or drop one weak scene).
-- Owner rules all met: boy lead, short hooky lines, "In this world" one-line hook card, moving opening,
-  yellow Roblox look, "Numbers" whole way, emojis in title and caption, under-50-character title, new
-  thumbnail colours, `metadata.md` complete, Blokko part tag and description line where needed.
+- Owner rules all met: every item in PRODUCTION.md section 2 (owner rules + rules 11–27) and section 7,
+  including: boy lead, story makes sense, lines ≤ 12 words, one-line "In this world" hook card, opening
+  motion score ≥ 20, check_pacing passes (≤ 4 s per image), 70–100 s, yellow Roblox look, "Numbers" whole
+  way, no outro, emojis in title and caption, title < 50 chars, cover colours not in LOG.md's Cover colours
+  column, Type C not a copy of its source, Blokko on screen at frame 0 + PART tag + cliffhanger (Part 1).
 - Credits spent are written in `ledger.csv`; nothing went over budget; no loops or auto-retries happened.
 - LOG.md row added; BLOKKO_SERIES.md / IDEAS.md / HOOKS.md updated (mark used items).
 
 ## Your answer
-`SHIP` or `HOLD` with the reason, and the one-paragraph daily report for the owner (title, type,
-length, clips, credits spent and left, anything the owner should know).
+`SHIP` or `HOLD` with the reason. **HOLD** = do not send that episode; report why; still start the next
+episode if its budget is intact. Then and the one-paragraph daily report for the owner (title, type,
+length, clips, hit-point score, opening motion score, cover colours, "Numbers" confirmed, credits spent
+and left, days of credits left at this pace, anything the owner should know).

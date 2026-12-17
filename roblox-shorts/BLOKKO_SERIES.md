@@ -11,12 +11,29 @@ back out. And every time he comes home, something small in his own world has cha
 - **What Blokko wants:** to find Mia and bring her home. **What he can lose:** if the door closes while he
   is inside, he stays, and his own world forgets him too.
 - **Blokko:** 12, red hoodie, messy brown hair, bright yellow blocky Roblox-style avatar (`assets/characters/blokko_yellow.png`). Dry, funny, stubborn, scared but goes anyway. Never quits.
-- **Each episode:** one new world behind the door + its rule + one clue about Mia (her yellow scarf is the
-  recurring object). The episode works on its own: the hook is that world's problem, never a recap.
+- **Each two-part story:** one new world behind the door + its rule + one clue about Mia (her yellow scarf is
+  the recurring object). Each part works on its own: the hook is that world's problem, never a recap.
+  The hook card is "In this world, ___." naming the world's rule (≤ 8 words).
+- **Mia:** Blokko's little sister, about 7, yellow blocky avatar, pigtails, **yellow scarf**. Her reference
+  (`assets/characters/mia_yellow.png`) is made on ep05 (the old `sister.jpg` is a different, retired style).
+- **Hit formula applies here too:** jokes every few lines, a bully or rude ruler in each world who gets
+  paid back, Blokko as the underdog who wins with something only he has.
 - **Running mystery (answer slowly, never all at once):** who built the door, why it chose Blokko's wall,
   and why his own world keeps changing. Something is following him back through it.
 - **Two-part stories:** each world behind the door is one story told in Part 1 (ends on a cliffhanger) and Part 2 the next day (fresh hook, no recap, full payoff for that world, plus a new hint for the big mystery).
 - Do not resolve the series before the owner says so.
+
+## Next worlds (use top-down; the Story Manager may approve a better one)
+1. **→ ep05 (Part 1) / ep07 (Part 2): "In this world, every lie shrinks you."** Behind the door is a town
+   where each lie makes you one block smaller. The king is tiny from lying and the guards are giants who never
+   lie. Blokko must lie to get past the guards, shrinking each time. Part 1 cliffhanger: thumb-sized now, he
+   finds Mia's yellow scarf wrapped around a matchbox... and the matchbox moves. Part 2: Mia is tiny too
+   (she lied to protect him); Blokko wins by telling the giant guards one huge, embarrassing TRUTH in front
+   of everyone, which makes him grow; the lying king shrinks to an ant. Mia isn't there anymore, but her scarf
+   points to the next door. Something follows him home.
+2. "In this world, grown-ups go to school and kids run the town." (Mia is "mayor" for a day; a kid tyrant.)
+3. "In this world, gravity follows the loudest kid." (A bully who never stops shouting controls the sky.)
+4. "In this world, your reflection does chores for you." (The reflections are planning to switch places.)
 
 ## Story so far
 | Story / part | Episode | World behind the door | Clue about Mia | What changed at home | Ending |

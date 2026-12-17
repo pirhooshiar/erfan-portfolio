@@ -1,8 +1,8 @@
 # Daily Roblox-style Shorts: production runbook
 
-One new episode per day: a 70–100 second vertical (1080×1920) story video, plus title, caption and hashtags.
+One or two episodes per day (see the calendar in section 2): a 70–100 second vertical (1080×1920) story video, plus title, caption and hashtags.
 Format: **"In this world, ___. But I ___."** Blocky toy-avatar characters, narrator voice (Liam, sped up and
-pitched up), word-by-word captions, mellow music bed, faces that blink and change expression.
+pitched up), word-by-word captions, the "Numbers" song the whole way, faces that blink and change expression.
 
 Read this whole file before doing anything. Follow it in order. Do not improvise extra steps.
 
@@ -26,7 +26,8 @@ Read this whole file before doing anything. Follow it in order. Do not improvise
 
 ## 1. Budget (hard limits, per episode)
 
-Generator: **Higgsfield** (MCP connector `Higgsfield`, Ultra plan, 3,000 credits/month ≈ 100/day).
+Generator: **Higgsfield** (MCP connector `Higgsfield`, Ultra plan, 3,000 credits/month ≈ 100/day). At ~100–140 per
+episode and two on some days, this runs over the plan: the Main Manager reports days of credits left.
 Kling is retired (0 credits). Owner feedback (Dec 16): **characters must move.** Graphics don't need
 to be perfect, but no more all-still episodes. Simple movement (waving, walking, falling, turning,
 mouth opening) is enough.
@@ -44,22 +45,25 @@ mouth opening) is enough.
 Rules:
 1. First call: Higgsfield `balance`. Before submitting anything, quote the plan with
    `estimate_image_cost` / `estimate_video_cost` (free). Decide the mode **once**:
-   - balance **≥ 140** → full episode, every scene a motion clip.
-   - **100–139** → full episode with 7 clips (the best beats) and moving stills for the rest.
+   - balance **≥ 140** → full episode: ~22 images + 5–7 clips.
+   - **100–139** → ~22 images + 3–4 clips (opening, biggest moment, ending).
    - **20–99** → stills-only episode (no clips) and say "Higgsfield credits low, today's episode has no motion".
    - **< 20** → no generation: write the script, make the audio and metadata, commit, and report
      "Higgsfield credits low (N left): top up to get today's video".
    - If the Higgsfield tools are missing in this session, report "Higgsfield connector not attached to the
      scheduled task" and do the < 20 path.
+   - **Two-episode day:** decide each episode's mode from the balance left when that episode starts.
+     Balance ≥ 280: each gets up to 140. 140–279: episode 1 gets a full 140, episode 2 gets the mode of
+     what is left. Under 140: episode 1 only, episode 2 = script + audio + metadata.
 2. Write every credit spent to `ledger.csv` (date, episode, item, credits, balance_after). Check
    `balance` after the images and after the clips. Never go over the budget.
 3. Never resubmit a failed job automatically. One failure is noted, that shot falls back to the still.
 4. If anything fails twice, stop that step, deliver what exists and report it. Never retry in a loop.
 5. Always pass `max_credits` equal to the quote when a tool accepts it.
 
-## 2. Story — SCRIPT RULES FOR THE BLOKKO CHANNEL (owner, Dec 16; replaces all earlier story rules)
+## 2. Story — SCRIPT RULES FOR THE BLOKKO CHANNEL (owner, Dec 16–17; replaces all earlier story rules)
 
-The Manager checks every rule at gate 1 (script) and gate 3 (final video).
+The Story Manager checks every story rule before credits are spent; the Main Manager re-checks before SHIP.
 
 **Schedule (owner, Dec 17; replaces the A/B alternation).** Four kinds of video, in a repeating cycle
 **A → B Part 1 → C → B Part 2** (a different video always sits between the two Blokko parts):
@@ -103,8 +107,8 @@ with YouTube stats.
   huge visual moment**, in short punchy lines, with smooth motion and a moving opening.
 - Hits from the hook research (HOOKS.md) share: jokes every few seconds, an underdog or secret power that
   wins, school/home settings, a family member, a guy lead, a bully or rude adult getting payback.
-  Manager gate 1 scores each script on these (aim for 6+ of 8: jokes, underdog wins, school/home, family,
-  guy lead, payback, short sharp first line, ending that pops) and rewrites until it gets there.
+  The Story Manager scores each script on these (6+ of 8: jokes, underdog wins, school/home, family,
+  guy lead, payback, short sharp first line, ending that pops); the producer does its one rewrite.
 - **ep03 lost viewers at ~50 s** (owner's retention graph). Cause: from 0:45 to 0:56 the SAME image
   (s08_chaos) was on screen for 11 s while the narration described lots of action, and the big moment
   (the shadow moves) only came at 0:56. Rules from this:
@@ -150,9 +154,9 @@ with YouTube stats.
     immediately ("from the very first frame, …"). `render.py` prints an `opening motion score` for
     shot 1: it must be ≥ 20 (ep04's still opening scored 11; good action clips score ~30). If it is
     lower, use a later clip offset where the action is happening, or redo the hook clip (the 1 allowed
-    clip redo). Manager gate 3 checks this.
+    clip redo). Visual Manager B checks this.
 14. **On-screen hook text = ONLY the "In this world, ___." line** (owner rule, Dec 17), never a paragraph.
-    Max ~8 words so it fits in 2 lines; the second sentence ("Mine is empty.") is spoken, not printed
+    Max 8 words including "In this world," so it fits in 2 lines (Type B too: name the world behind the door); the second sentence ("Mine is empty.") is spoken, not printed
     on the hook card. Set `"hook": {"text": "In this world, <rule>.", "until": <end of that line in
     words.json>}`. It pops in at the top; keep the hero's face in the lower two thirds. Preview the opening
     with `PREVIEW=3 python3 pipeline/render.py episodes/epNN` (writes `preview.mp4`, cheap).
@@ -161,11 +165,12 @@ with YouTube stats.
 15. Right after the hook, state what the main character wants or stands to lose.
 
 **Body**
-16. Visuals and beats change constantly: no shot longer than 3 s, 28+ shots per episode.
+16. Visuals and beats change constantly: shots 1.5–4 s, about 25–30 shots, and never the same image or clip
+    on screen for more than 4 s in a row (`pipeline/check_pacing.py`).
 17. **Every sentence is hooky and short (owner rule, Dec 17). Nothing long.** Max ~10 words per sentence,
     most 4–8. Each line should make people want the next one: a surprise, a danger, a question, a reveal.
-    Cut filler ("and then", "you see", "basically"). Hook line ≤ 8 words. Manager gate 1 rejects any
-    sentence over 12 words and rewrites flat lines into punchier ones.
+    Cut filler ("and then", "you see", "basically"). Hook line ≤ 8 words. The Story Manager rejects any
+    sentence over 12 words and flags flat lines; the producer rewrites them.
 18. Raise one question early and don't answer it until the end.
 19. Tone leans dramatic and suspenseful, not just cute (still kid-safe: no gore, no real brands/people).
 20. Burned-in captions on every line (the renderer does this).
@@ -179,13 +184,12 @@ with YouTube stats.
 **Title and cover**
 25. Title under 50 characters, built around the hook.
 26. Each video gets a different cover colour scheme (`--accent` plus a different palette in the thumbnail
-    art prompt; check `episodes/LOG.md` so none repeats).
+    art prompt; check the Cover colours column in `episodes/LOG.md` so none repeats).
 27. Type B covers always show Blokko clearly.
 
-**Still applies:** 300–400 words (70–100 s), Liam's voice for every video, never repeat a premise or twist
-from `episodes/LOG.md`. Write `episodes/epNN/script.txt`; mark the idea used in `IDEAS.md`.
-4. **Manager gate 1 (script)**: manager checks novelty vs LOG.md, hook strength in first 2 seconds,
-   escalation, twist, word count, kid-safety. Approve or one revision.
+**Still applies:** about 240–330 words (70–100 s; Liam reads ~3.4 words/s), Liam's voice for every video, never repeat a premise or twist
+from `episodes/LOG.md`. Write `episodes/epNN/script.txt`; mark the idea used in `IDEAS.md` / `HOOKS.md`.
+Then send it to the **Story Manager** (section 0) before spending any credits.
 
 ## 3. Audio
 
@@ -205,29 +209,33 @@ energetic, a bit louder than a normal background bed, but the voice must always 
 pipeline/mix.sh episodes/epNN        # always "Numbers", sets the levels
 ```
 This overwrites `audio_mix.mp3`. "Numbers" lives at `assets/music/private/numbers.mp3`, which is
-git-ignored (copyrighted, the repo is public). If it is missing, `mix.sh` falls back to the piano: treat that as a problem and flag it loudly in
-the daily report. Never generate new music; reuse these files.
+git-ignored (copyrighted, the repo is public). If it is missing, `mix.sh` copies it from the owner's upload in
+`/root/.claude/uploads/` if that is there; otherwise it **stops with an error** (no piano fallback). Then HOLD
+the audio step and tell the owner to re-upload the song. Never generate or swap in other music.
 
-## 4. Visuals (≤ 10 images)
+## 4. Visuals (~22 images + 5–7 clips)
 
 Character references are already uploaded to Higgsfield (reuse these media IDs, no re-upload needed):
 
-| Character | File | Higgsfield media_id |
+| Character | File | Higgsfield media_id or job_id (both work as `image_references`) |
 |---|---|---|
 | **Blokko (USE THIS, yellow Roblox style)** | `assets/characters/blokko_yellow.png` | job `8bd2ba9c-8db6-4e6f-8d8a-fee3c04bec4c` |
 | Old Blokko (skin-tone, retired) | `assets/characters/kid.jpg` | `be51d10a-aac7-4717-b570-b19c80aa427b` |
-| Rex | `assets/characters/rex.jpg` | `f28120e4-8d27-4e53-8795-3a038bd7657f` |
-| Sister | `assets/characters/sister.jpg` | `2e06bfa5-3d08-4b0f-bb25-7f7ceadf7cd3` |
+| **Mia** (Blokko's little sister, yellow scarf) | `assets/characters/mia_yellow.png` | **not made yet**: generate it yellow-style on the first Blokko episode that shows her, then fill this in |
+| Kai (ep03 hero) | `assets/characters/kai.png` | job `54e94523-e961-49d0-8ccb-993c65eabc15` (old style) |
+| Nova, Theo (ep04) | `assets/characters/nova.png`, `theo.png` | jobs `13e1cbb0-aedc-4972-bdcb-41c9f3b7e445`, `473a6867-a9c9-4dfc-80a3-979211e3fa4e` (LEGO-ish, retired) |
+| Rex (old style, retired: regenerate yellow if used) | `assets/characters/rex.jpg` | `f28120e4-8d27-4e53-8795-3a038bd7657f` |
+| Old sister (retired: NOT Mia, wrong style) | `assets/characters/sister.jpg` | `2e06bfa5-3d08-4b0f-bb25-7f7ceadf7cd3` |
 
 If an ID stops working, re-upload: `media_upload` → curl PUT (headers `Content-Type` and
 `If-None-Match: *`) → `media_confirm`, and update this table. New recurring characters: generate a
 reference once, save it in `assets/characters/`, upload it and add it here.
 
-1. Plan **18–30 shots** from `words.json` timings: fast cuts, **1.5–4 s each**, cut on sentence starts
-   (the genre cuts every 1–2 s). One image can serve several shots with different crops/zooms, and one
-   motion clip can serve 2–3 shots (use the clip offset field). Mark which 7 beats get motion: the hook,
-   the funniest action, the turning point, the climax, the ending.
-2. Generate all scene images in **one** `generate_image_batch` call: model `auto`, aspect ratio 9:16,
+1. Plan **25–30 shots** from `words.json` timings: **1.5–4 s each**, cut on sentence starts, and never the
+   same image or clip on screen for more than 4 s in a row. Use ~22 images. A clip can be reused across
+   2–3 non-adjacent shots via the offset field. Mark which 5–7 beats get motion: the opening, the re-hooks,
+   the climax, the ending. Run `python3 pipeline/check_pacing.py episodes/epNN`, then **Visual Manager A**.
+2. Generate the scene images in **two** `generate_image_batch` calls (max 12 per call): model `auto`, aspect ratio 9:16,
    `medias: [{value: <character media_id>, role: "image_references"}]` for each recurring character in the
    shot (none for scenes without them). Prompt rules:
    - Start with "The exact same blocky toy avatar from the reference image (describe outfit) …".
@@ -237,23 +245,22 @@ reference once, save it in `assets/characters/`, upload it and add it here.
      rounded fingerless hands. Worlds are smooth low-poly blocky game maps. Put this in every prompt (new heroes too: generate them yellow-skinned in this style):
      "All characters are classic blocky game avatars with bright yellow skin, square block heads and simple
      printed faces, rectangular block arms and legs. Smooth plastic, no studs, NOT LEGO minifigures (no
-     claw hands, no cylinder heads)." Manager gate 2 rejects any LEGO-looking shot (studs, C-claw hands).
+     claw hands, no cylinder heads)." Visual Manager B rejects any LEGO-looking shot (studs, C-claw hands).
    - End with "Glossy high-quality 3D game render, cinematic lighting, vivid colors. No text, no logos."
    - For an expression change on the same shot, pass that shot's image job as a reference with
      "Keep this exact scene … only change: the face now shows …".
 3. `jobs_wait` (timeout ≤ 15 s per call, repeat until done; give up on a job after ~10 minutes). Download
    each result URL to `episodes/epNN/images/<shot>.png` right away with curl. Keep each image's **job_id**
    in `episodes/epNN/jobs.json` (`{"shot_name": "job_id"}`): clips need it.
-4. Make a contact sheet and run **Manager gate 2 (visuals)**: same character design across shots, no
-   text or logos (check shoes and shirts for brand marks), story readable from images alone.
-   At most 2 redos total.
+4. Make a contact sheet and check it yourself: same character design across shots, no text or logos
+   (shoes and shirts too), story readable from images alone. At most 2 image redos total.
 
 ## 4b. Motion clips (the characters move)
 
-**Owner rule (Dec 16): more movement.** Every scene image gets a motion clip, so no shot is a still.
-Prompts ask for BIG, clear actions plus a camera move (push in, track, orbit, shaky handheld for chaos):
-jumping, running, pointing, gasping, things exploding, cracking, flying. One or two actions per clip.
-Reuse each clip across 3–4 shots with different crops and offsets (11th field) so cuts stay fast.
+**Owner rules (Dec 16–17): movement, but smooth and clean.** 5–7 clips for the opening, re-hooks and
+climax; every other image moves with a slow eased camera move. Clip prompts ask for BIG, clear actions
+(jumping, running, pointing, gasping, things exploding, cracking, flying) plus ONE smooth camera move
+(push-in or slow track; the opening clip may rush in). No shaky handheld. One or two actions per clip.
 
 1. Animate the approved images of the motion beats in **one** `generate_video_batch` call: model
    `happy_wan`, resolution 720p, duration 5, aspect 9:16, `generate_audio: false`,
@@ -262,10 +269,10 @@ Reuse each clip across 3–4 shots with different crops and offsets (11th field)
    arms in excitement, then jumps once. His printed face switches to a big open-mouth smile. Stiff,
    bouncy, stylized toy-game animation, camera mostly still." Good actions: waving, pointing, walking
    toward camera, falling over, jumping, turning head, shaking, hugging, mouth opening (talking/shouting),
-   crying, running. Keep the camera mostly still. No new characters appearing.
+   crying, running. One smooth camera move at most. No new characters appearing.
 3. `jobs_wait`, then download each clip immediately to `episodes/epNN/images/<shot_name>.mp4` (same name
    as its still). The renderer automatically plays the clip for any shot whose image has an `.mp4` next to it.
-4. Manager gate 2 also covers clips: character stays recognizable, no melting/morphing faces, no text.
+4. Visual Manager B also covers clips: character stays recognizable, no melting/morphing faces, no text.
    Any shot whose image has an `.mp4` plays the clip (from the offset, else 0), so reuse clips freely across shots.
    A broken clip is simply dropped (the shot uses the still), no regeneration loops.
 
@@ -281,8 +288,8 @@ Reuse each clip across 3–4 shots with different crops and offsets (11th field)
    `python3 pipeline/find_eyes.py <image> x0 y0 x1 y1`, verify with a crop, add to `eyes`, then
    `python3 pipeline/blink.py episodes/epNN`. Set `blink` to 1 on those shots.
 3. `python3 pipeline/render.py episodes/epNN` → `final.mp4` + `review_sheet.jpg`.
-4. **Manager gate 3 (final)**: duration 70–100 s, captions in sync, every beat has a matching image, no
-   black frames, metadata ready. Approve or one fix round.
+4. **Visual Manager B**, then the **Main Manager** (section 0): duration 70–100 s, captions in sync, every
+   beat has a matching image, no black frames, metadata ready. One fix round each.
 
 ## 6. Thumbnail (every episode)
 
@@ -297,7 +304,7 @@ Reuse each clip across 3–4 shots with different crops and offsets (11th field)
    (optional `--arrow X,Y` pointing at something surprising, `--accent "#hex"` sticker colour,
    `--sticker-at X,Y --sticker-scale 0.7` to move the sticker off the key prop: never cover the face or the prop).
    Title = the setup ("EVERYONE GOT POWERS…"), sticker = the twist tease ("EXCEPT ME!"). Never spoil the ending.
-3. The Manager checks it at gate 3: readable at phone-thumbnail size, face not covered, no logos.
+3. Visual Manager B checks it: readable at phone-thumbnail size, face not covered, no logos.
 4. Commit `thumbnail.jpg` (it's small) and send it to the owner with the video.
 
 ## 7. Title, caption, hashtags
@@ -307,18 +314,21 @@ Write `episodes/epNN/metadata.md`:
   the story (🪞 mirror, 🔥 power, 😱 shock, 👀 mystery, ⚡ energy). Title: 1–2 emojis, ideally at the end;
   they count toward the 50 characters. Caption: 1–3 emojis. Never a wall of emojis.
 - **Title**: rule 25 in section 2 (under 50 chars, built around the hook; never "Part 1/2").
-- **Caption** (1–2 short lines that tease the twist without spoiling it, no "like/subscribe/follow" line; Type B adds "Blokko's story, episode N.").
+- **Caption** (1–2 short lines that tease the twist without spoiling it, no "like/subscribe/follow" line; Type B adds "Blokko's story, Part 1 👇" or "Blokko's story, Part 2").
 - **Hashtags**: 3 in the caption + up to 12 total, mixing broad and niche, e.g.
   `#shorts #roblox #robloxstory #blokko #animation #storytime` plus 3–5 specific to the episode.
 
 ## 8. Deliver
 
 0. Shorts tip for the owner: in the YouTube app, pick a custom thumbnail for the Short with `thumbnail.jpg`, or use it as the cover for TikTok/Reels.
-1. Append the episode to `episodes/LOG.md` (number, date, title, premise, twist) and update `ledger.csv`.
-2. Commit **only** text files and the thumbnail (script, shots.json, words.json, metadata.md, thumbnail.jpg, LOG.md, IDEAS.md, ledger.csv).
+1. Before the Main Manager's SHIP: append the episode to `episodes/LOG.md` (number, date, title, world rule,
+   twist, cover colours), update `ledger.csv`, and for Blokko episodes the `BLOKKO_SERIES.md` table.
+2. Commit **only** text files and the thumbnail (script, shots.json, words.json, jobs.json, metadata.md, thumbnail.jpg, LOG.md, IDEAS.md, HOOKS.md,
+   BLOKKO_SERIES.md, ledger.csv).
    Images and mp4/mp3 files are git-ignored. Push to the branch named in the scheduled task.
 3. Send `final.mp4`, `thumbnail.jpg` and `metadata.md` to the owner with SendUserFile, and finish with a short report:
-   episode title, duration, Higgsfield credits spent today, credits left, anything the manager flagged.
+   the Main Manager's daily report (title, type, duration, clips, hit-point score, opening motion score,
+   cover colours, credits spent and left, days of credits left at this pace, anything flagged).
 4. Do not post to YouTube. The owner reviews and uploads.
 
-Music note: see section 3. "Numbers" may get a Content ID claim; the piano track is original and claim-free.
+Music note: see section 3. "Numbers" may get a Content ID claim (the owner knows and chose it).
