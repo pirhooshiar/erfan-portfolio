@@ -24,5 +24,14 @@ while i < len(shots):
         bad += 1
         print(f'TOO LONG: {shots[i][2]} held {held:.1f}s ({shots[i][0]:.1f}-{shots[j][1]:.1f}s). Use a new image/clip.')
     i = j + 1
+for sh in shots:
+    clip = f'{ep}/images/{sh[2]}.mp4'
+    if os.path.exists(clip) and isinstance(sh[1], (int, float)):
+        cl = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration',
+                                            '-of', 'csv=p=0', clip]))
+        off = sh[10] if len(sh) > 10 else 0
+        if off + (sh[1] - sh[0]) > cl + 0.05:
+            bad += 1
+            print(f'CLIP OVERRUN: {sh[2]} at {sh[0]:.1f}s, offset {off} + {sh[1]-sh[0]:.1f}s > {cl:.2f}s clip (freezes). Lower the offset.')
 print('pacing OK' if not bad else f'{bad} pacing problem(s): fix before rendering')
 sys.exit(1 if bad else 0)
