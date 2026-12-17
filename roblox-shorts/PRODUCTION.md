@@ -126,7 +126,8 @@ with YouTube stats.
   based on the first letter of their last name. Z is the strongest. A is the weakest." (see IDEAS.md).
 - **Animation: smooth and clean over busy.** No jittery or warping motion; if a clip warps faces or
   hands, use the still with a slow, eased camera move instead. Fewer, cleaner movements beat many messy ones.
-- **Look: the ep02 look, colourful** (see sec. 4): blocky toy avatars with NORMAL skin tones (never yellow:
+- **Look: PURE ROBLOX (owner, Dec 17 evening; see §4c, overrides the line below).**
+- *(older)* **Look: the ep02 look, colourful** (see sec. 4): blocky toy avatars with NORMAL skin tones (never yellow:
   owner rejected yellow on Dec 17 as "LEGO"), expressive faces, bright colourful outfits and worlds.
 
 **What our own numbers say (owner's YouTube stats, Dec 17). Read before writing any episode.**
@@ -301,6 +302,11 @@ reference once, save it in `assets/characters/`, upload it and add it here.
    (shoes and shirts too), story readable from images alone. At most 2 image redos total.
 
 ## 4c. Look and life (owner rules, Dec 17 afternoon) — READ BEFORE PLANNING SHOTS
+- **LOOK = PURE ROBLOX, the default for every episode (owner, Dec 17 evening).** "Make it as Robloxy as
+  we can." Overrides the older "ep02 look" and look C notes below and in §2. End every image prompt with:
+  "Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no logos, no blood."
+  Night/horror scenes add: "Spooky night: dark blue-purple palette, light fog, moonlight, still clearly lit."
+  Look C (cinematic/Pixar-ish) is parked; ep08 is the last one; maybe a test later once the channel picks up.
 - **FULLY ANIMATED, Grok Video Lite (owner approved Dec 17, from ep07).** Every shot is a real AI clip:
   model `grok_video_v15_lite`, 720p, duration 5, 9:16, role `start_image` = the shot's image job_id
   (5 credits per clip). ~22 clips for 65 s (~3 s per shot, 4–5 cuts per 10 s). Max 2 calm stills

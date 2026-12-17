@@ -43,10 +43,14 @@ owner or the Director's weekly review removes one.
   *(ep06 caption bug, Dec 17)*
 
 ## Art
-- **From ep07: look C, "Roblox + cinematic"** (owner, Dec 17): classic blocky Roblox (R6) heads and
-  bodies, smooth plastic, expressive drawn-on Roblox faces, real Roblox hair accessories, plus our
-  cinematic lighting and colour. Natural skin. Not Pixar-style human kids (our prompts drifted there),
-  not LEGO. Refs: `episodes/ep07/jobs.json` REF_* . *(owner test, Dec 17; see strategy/style.md)*
+- **DEFAULT LOOK = PURE ROBLOX (owner, Dec 17 evening, after seeing the horror ep07):** "I like this
+  visualization more. Make it as Robloxy as we can… the Pixar thing is a whole other genre." Every
+  episode uses the ep07 horror look: real Roblox in-game screenshot, R6 avatars, flat decal faces,
+  simple Roblox maps, default Roblox lighting (night scenes add fog + moonlight). End every image
+  prompt with the style line in PRODUCTION §4c. Refs: `episodes/ep07/jobs.json` REF_hero / REF_jax /
+  REF_monster. Grok Lite keeps this look on-model (34/34 clips, Dec 17).
+- Look C ("Roblox + cinematic", Pixar-ish light) is **parked**: ep08 (birthday swap) is the last one.
+  The owner may test it again later, once the channel picks up; not before. *(owner, Dec 17)*
 - Modern Roblox look of ep02/ep03 with **natural skin tones. Never yellow skin. Never LEGO** (studs,
   claw hands, knights, castle sets). *(owner, repeated many times; Dec 17 "yellow is Lego, man")*
 - Frame 1 is bright, faces to camera, the world's rule visible. ep04 (dark, backs to camera, text

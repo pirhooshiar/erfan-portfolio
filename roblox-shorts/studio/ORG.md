@@ -18,7 +18,7 @@
 
 | Department | Manager (brief) | Lead | Agents | Output |
 |---|---|---|---|---|
-| Writers' Room | Writers' Room Manager (`managers/story_manager.md`) | Head Writer | Hook Scout, Script Writer, Series Keeper | `script.txt`, HOOKS.md, BLOKKO_SERIES.md |
+| Writers' Room | Writers' Room Manager (`managers/story_manager.md`) | Head Writer | Hook Scout, Script Writer, **Hype Editor** (also checks the Voice), Series Keeper | `script.txt`, HOOKS.md, BLOKKO_SERIES.md |
 | Art | Art Manager (`managers/visual_manager.md`) | Art Lead | Character Keeper, Scene Painter, Face Artist | images, character refs |
 | Animation | Animation Manager (`managers/animation_manager.md`) | Animation Lead | Clip Animator, Motion QA | clips (`images/*.mp4`) |
 | Sound & Edit | Sound & Edit Manager (`managers/post_manager.md`) | Post Lead | Voice, Music Mixer, Editor | `audio_mix.mp3`, `final.mp4` |
@@ -29,7 +29,7 @@
 
 ## Daily flow
 Director opens (reads the brain, sets each Manager's goal) → Growth (report, post time) → Writers'
-Room → Art (Gate A) → Animation (pilot, then batch) → Sound & Edit → Art (Gate B) → Packaging →
+Room (**Hype Editor gate 1:** beat map + `check_story.py` before any credits) → Art (Gate A) → Animation (pilot, then batch) → Sound & Edit (**Hype Editor gate 2:** narration pace) → Art (Gate B) → Packaging →
 Community (comments) → Operations pre-check (rules + `check_assets`, `check_pacing`) →
 **Director final review: APPROVE or SEND BACK** (one round) → feedback routed → Director closes
 (brain, agents.json, DAILY.md, Studio page).
@@ -41,6 +41,11 @@ Community (comments) → Operations pre-check (rules + `check_assets`, `check_pa
   to make.
 - **Gameplay Strategist:** works out what gameplay content means for Blokko (story over real
   gameplay, our own game, etc.), proposes one test. Owns `studio/strategy/gameplay.md`.
+- **Hype Editor (Writers' Room, reports to the Writers' Room Manager; owner request Dec 17):** keeps
+  every story moving and hyped. Holds the beat map: hook → what's going on → who's the bad guy → hype
+  it up → BOOM → the trade-off → hidden CTA. Checks the Script Writer before credits and the Voice
+  after narration with `pipeline/check_story.py`; can send either back once with exact line fixes.
+  Brief: `managers/hype_editor.md`.
 - **Channel Researcher (reports to the Strategy Manager; owner request Dec 17):** studies the two
   fastest-growing rivals' storytelling: The Bloxy Productions (@TheBloxyProductions) and Team Deam.
   Every Sunday pulls both channels' newest Shorts and videos via Apify (public data only,

@@ -34,3 +34,8 @@
 | Hire | Department | Why |
 |---|---|---|
 | Channel Researcher | Strategy (under Strategy Manager) | Owner asked to study the two fastest-growing rivals' storytelling (The Bloxy Productions, ~0→500K subs in ~2.5 months; Team Deam): how they keep viewers invested, keep a story going, and how fast they grew. Weekly Sunday pull; output `studio/research/rival_storytelling.md`. |
+
+## Dec 17, evening: Hype Editor (owner request)
+| Hire | Department | Why |
+|---|---|---|
+| Hype Editor | Writers' Room (under the Writers' Room Manager; also checks the Voice) | Owner: "monitors the script writer and the narrator to make sure the story is moving along… hook, what's going on, who's the bad guy, hype it up, boom, then the trade-off… making sure the CTA is in it." Our openings are strong but middles go dull. Tool: `pipeline/check_story.py`. Brief: `managers/hype_editor.md`. |

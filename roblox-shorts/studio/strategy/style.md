@@ -1,5 +1,9 @@
 # Style strategy: our look vs "real Roblox" (Dec 17)
 
+> **DECIDED (owner, Dec 17 evening): PURE ROBLOX is the default look** (the horror ep07 look: real
+> Roblox in-game screenshot, R6 avatars, decal faces). Look C below was tested on the birthday swap
+> (now ep08) and is parked; the owner may test it again once the channel picks up. Decision D10.
+
 ## Proposal in 5 lines
 1. The biggest channel in our niche (Bloxy Productions: 496K subs, 401M views, opened Oct 6) uses
    authentic Roblox in-game looks: blocky R6 bodies, flat drawn faces, simple Roblox sets.

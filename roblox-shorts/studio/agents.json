@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-17 12:16 PM ET",
- "today": "Thu Dec 17: SWAP done. ep07 = horror + superpower 90 s TEST (pure Roblox, no hook card, hidden CTA 'what's under YOUR bed?'), 151 credits, owner posts Fri 10:00 AM ET. ep08 = birthday swap (look C), post TBD after ep07. Fri 7:41 AM run: Blokko Part 2 in pure Roblox look; owner posts it sometime Fri. 3 s clips cost 3 credits (~105 per normal episode).",
+ "today": "Thu Dec 17: SWAP done. ep07 = horror + superpower 90 s TEST (pure Roblox, no hook card, hidden CTA 'what's under YOUR bed?'), 151 credits, owner posts Fri 10:00 AM ET. ep08 = birthday swap (look C), post TBD after ep07. Fri 7:41 AM run: Blokko Part 2 in pure Roblox look; owner posts it sometime Fri. 3 s clips cost 3 credits (~105 per normal episode). New hire: Hype Editor (keeps stories moving; check_story.py). Look decision: pure Roblox is the default from now on.",
  "credits": {
   "left": 2041.75,
   "month": 3000,
@@ -71,6 +71,12 @@
      "name": "Script Writer",
      "status": "idle",
      "task": "ep07 script at 7:41 AM, 205-240 words"
+    },
+    {
+     "name": "Hype Editor",
+     "status": "done",
+     "task": "Checked ep07 v2: beat map OK, check_story PASS; flagged ep08 (no CTA, filler)",
+     "new": true
     },
     {
      "name": "Series Keeper",
@@ -349,7 +355,7 @@
    "id": "P3",
    "title": "Style: 'Roblox + cinematic' look (test on ep08)",
    "owner": "Strategy Manager",
-   "status": "director approved",
+   "status": "decided: owner chose PURE Roblox (D10); look C parked",
    "file": "studio/strategy/style.md",
    "summary": "Rival at 496K subs uses real Roblox shapes. Test look C on ep08; ep07 stays as is."
   }
