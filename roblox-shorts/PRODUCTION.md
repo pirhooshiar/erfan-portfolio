@@ -46,7 +46,7 @@ mouth opening) is enough.
 | **Total Higgsfield credits** | **≤ 160 per episode** | Raised Dec 17 for more motion (sec. 4c). ~4,800/month at one a day: watch the balance |
 | Scene images | **≈ 14 base images** + **≈ 16 face-swap variants** (sec. 4c) + up to 2 character refs; nothing > 4 s on screen | `generate_image_batch` (max 12 per call, so 2 calls), model `auto`, 9:16, ≈ 1.5 each. Owner data: ep03 lost viewers where one image was held 11 s |
 | Thumbnail art | 1 image (≈ 2.5 credits) | see section 6 |
-| **Motion clips** | **~22 Grok Lite clips** (5 each): **every shot** (see 4c, from ep07) | max 2 calm stills; failed clips fall back to still + face swaps |
+| **Motion clips** | **~22 Grok Lite clips**: **every shot** (see 4c, from ep07). **Cost saver (Dec 17): order 3 s clips (3 credits) for shots ≤ 3 s, 5 s clips (5 credits) only for longer shots.** A 60–70 s episode then costs ~100–110 instead of ~150 | max 2 calm stills; failed clips fall back to still + face swaps |
 | Redos | ≤ 2 images + ≤ 1 clip per episode | Only when the manager rejects one |
 | ElevenLabs TTS | 1 narration (≤ 2,600 chars) + at most 1 redo | Voice: Liam `TX3LPaxmHKxFdv7VOQHJ` |
 | ElevenLabs music | **0** | Reuse `assets/music/` beds |

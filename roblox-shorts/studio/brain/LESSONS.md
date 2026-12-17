@@ -45,6 +45,7 @@ owner or the Director's weekly review removes one.
 - Thumbnail stickers never cover a face. *(ep06, Dec 17)*
 
 ## Animation
+- **Order clips by shot length:** Grok Lite 3 s = 3 credits, 5 s = 5 credits. Most shots are 1.5–3 s, so 3 s clips cut ~40% of clip cost. The art style doesn't change the price; the number of generations does. *(Dec 17, owner asked about cost)*
 - **Animate the reaction, not the shove.** Clip prompts showing kids pushing a kid into a locker get
   safety-blocked (ep07 s11). Show laughing, a swinging door, the aftermath. *(ep07, Dec 17)*
 - **No hand-only close-ups.** They come out with human fingers; use medium shots with "mitten hands,
