@@ -366,7 +366,8 @@ header.top .clock{margin:0}
  <div class="card"><h2>Rules</h2><ul class="howl" id="rules">
   <li>Nothing is posted, sent or spent without your yes. Claude never posts.</li>
   <li>Natural skin tones, modern Roblox look. Never yellow skin, never LEGO.</li>
-  <li>Pure Roblox look for every episode; ~60–90 s, fully animated, “Numbers” the whole way, title starts “In This World”.</li>
+  <li>Pure Roblox look for every episode (big blocky R6 arms); up to ~90 s, fully animated, “Numbers” the whole way, title starts “In This World”.</li>
+  <li>Dumb jokes kids like all the way through, about one every 10 s, middle included.</li>
   <li>Every story hides a call to action in its ending. The narrator never asks for likes, comments or subscribes.</li>
   <li>Never auto-retry a failed generation; one fix round per gate.</li></ul></div>
  <div class="card"><h2>Credits</h2><div id="credits"></div></div>
@@ -404,7 +405,8 @@ const HIRES=[
  ["Dec 17","Compilation Strategist","10–12 min “In This World” compilations from our Shorts"],
  ["Dec 17","Gameplay Strategist","Works out what a gameplay strategy looks like for Blokko"],
  ["Dec 17","Channel Researcher","Owner: study how Bloxy Productions and TeamDeam write and grow so fast"],
- ["Dec 17","Hype Editor","Owner: someone who keeps the script and narration moving and hyped, with the CTA in it"]
+ ["Dec 17","Hype Editor","Owner: someone who keeps the script and narration moving and hyped, with the CTA in it"],
+ ["Dec 17","Test Planner","Owner: one A/B test at a time, so every episode teaches us something"]
 ];
 const BRIEF={
  "Studio Director":"Runs the studio. Opens each day by reading the Studio Brain and setting each Manager’s goal, does the final review of every episode (APPROVE or SEND BACK, one round), routes every note to ONE Manager in <code>brain/FEEDBACK.md</code>, logs scored predictions in <code>brain/DECISIONS.md</code>, and closes by updating agents.json, DAILY.md and this page. Hires and retires. Brief: <code>managers/studio_director.md</code>.",
@@ -445,6 +447,7 @@ const BRIEF={
  "Gameplay Strategist":"Works out what gameplay content means for Blokko (story over real gameplay, our own game, etc.) and proposes one test. Owns <code>studio/strategy/gameplay.md</code>.",
  "Channel Researcher":"Studies the two fastest-growing rivals, Bloxy Productions and TeamDeam: every Sunday pulls their newest Shorts and videos (public data via Apify), tracks subs, views per video, upload rate and outliers, breaks the top 3 new outliers into hook, setup, conflict, re-hooks, twist and loop, and adds what transfers to HOOKS.md and LESSONS.md as “rival research”. Never copies a story, character or line. Reports to the Strategy Manager. Output: <code>studio/research/rival_storytelling.md</code>.",
  "Hype Editor":"Watches the Script Writer and the Voice so the story keeps moving and gets more exciting. Every script follows the beat map: hook → what’s going on → who’s the bad guy → hype it up → BOOM → the trade-off → hidden call to action. Gate 1 checks the script before credits are spent, gate 2 checks the narration’s pace. Can send a script or narration back once per episode with exact line fixes. Tool: <code>pipeline/check_story.py</code>. Reports to the Writers’ Room Manager. Brief: <code>managers/hype_editor.md</code>.",
+ "Test Planner":"Comes up with the studio’s A/B tests and runs them one at a time: each episode changes ONE thing (an “In my town” opening, a hook style, a post time…), with a prediction and a 48 h check. Owns <code>studio/brain/AB_TESTS.md</code> (rules plus the test backlog). Reports to the Growth Manager.",
  "Archivist":"Commits text files and thumbnails only, never videos or the Numbers track; pushes."
 };
 const SKIN=["#f3cfb3","#e8b48f","#d19a6e","#b07a52","#8d5a3b","#6b4129","#f0c3a0","#c58c63"];
