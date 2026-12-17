@@ -302,6 +302,11 @@ reference once, save it in `assets/characters/`, upload it and add it here.
    (shoes and shirts too), story readable from images alone. At most 2 image redos total.
 
 ## 4c. Look and life (owner rules, Dec 17 afternoon) — READ BEFORE PLANNING SHOTS
+- **STORYBOARD GATE before any animation credits (owner, Dec 17: "that was a big slip… we don't want
+  anything like that again").** After the scene images and narration: `python3 pipeline/storyboard.py
+  episodes/epNN` prints every narration line under its picture. Hype Editor + Art Manager check that each
+  line matches its picture, in order. A mismatch is fixed by changing the line (free) or remaking that one
+  image (1 credit). No clip is ordered until the storyboard says PASS. (It would have caught ep08's unibrow line.)
 - **LOOK = PURE ROBLOX, the default for every episode (owner, Dec 17 evening).** "Make it as Robloxy as
   we can." Overrides the older "ep02 look" and look C notes below and in §2. End every image prompt with:
   "Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no logos, no blood."

@@ -22,6 +22,11 @@ the bad guy, hype it up, boom, then the trade-off. Keeping people engaged, makin
 | 7 | **Hidden CTA** | last line | Turns the rule on the viewer ("what's under YOUR bed?"). Matches the `# Action:` header. |
 
 ## Your checks
+0. **Storyboard gate, BEFORE any animation credits (owner, Dec 17, after the ep08 unibrow slip):** with the
+   scene images and narration done, run `python3 pipeline/storyboard.py episodes/epNN`. Read every line
+   under its picture with the Art Manager. Any line that names something the picture doesn't show, or
+   comes before the picture that explains it, is fixed now: change the line (free) or remake that one
+   image (1 credit). Animation starts only when both of you sign `STORYBOARD: PASS` in the report.
 1. **Before credits (script):** run `python3 pipeline/check_story.py episodes/epNN` on script.txt.
    Then read it out loud with a timer and mark each beat's time. Fail if:
    - a beat is missing or late (no bad guy by 20 s, no stake by 30 s, no boom by 65 s);

@@ -29,7 +29,7 @@
 
 ## Daily flow
 Director opens (reads the brain, sets each Manager's goal) → Growth (report, post time) → Writers'
-Room (**Hype Editor gate 1:** beat map + `check_story.py` before any credits) → Art (Gate A) → Animation (pilot, then batch) → Sound & Edit (**Hype Editor gate 2:** narration pace) → Art (Gate B) → Packaging →
+Room (**Hype Editor gate 1:** beat map + `check_story.py` before any credits) → Art (Gate A) → **Storyboard gate** (`storyboard.py`: every line under its picture; Hype Editor + Art Manager sign PASS, else fix the line or the one image) → Animation (pilot, then batch) → Sound & Edit (**Hype Editor gate 2:** narration pace) → Art (Gate B) → Packaging →
 Community (comments) → Operations pre-check (rules + `check_assets`, `check_pacing`) →
 **Director final review: APPROVE or SEND BACK** (one round) → feedback routed → Director closes
 (brain, agents.json, DAILY.md, Studio page).
