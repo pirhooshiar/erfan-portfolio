@@ -24,3 +24,4 @@ date,episode,item,credits,balance_after,notes
 2026-12-18,ep11_var,VAR Checks Everything: 4 character refs (Theo, Ivy, Ref Rewind, Dad+Grandma+cat) (higgsfield seedream),4,1798.75,storyboard gate step 1; first mixed K/G episode
 2026-12-18,ep11_var,VAR Checks Everything: 19 storyboard stills (14 G + 5 K keyframes) + 2 rerolls (s12 salmon kit, s15 bald Theo + scribbles) (higgsfield seedream),21,1777.75,storyboard gate; waiting on owner OK before clips
 2026-12-18,ep11_var,VAR pilot K clip s05 booth: Kling 3.0 Omni multi-shot 9 s / 3 cuts (job bf7df161) (higgsfield kling_o3_image_reference),9,1768.75,owner OK; cut 3 can label trimmed in edit (free)
+2026-12-18,ep11_var,VAR full animation: 14 Grok Lite clips (G) + 4 Kling 3.0 Omni multi-shot clips (K: match 8 s / card 11 s / rewind 15 s / kick 12 s) + 1 K reroll of the kick (6 s: booth jump + fake ad-board text) (higgsfield),110.25,1658.5,actual from balance (estimate was ~102); fixes in edit free: s15 trimmed+slowed

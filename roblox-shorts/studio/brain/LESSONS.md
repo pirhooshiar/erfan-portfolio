@@ -167,3 +167,4 @@ owner or the Director's weekly review removes one.
 - Never commit videos or the Numbers track (the repo is public). *(owner)*
 - A bug found once gets a check so it can't happen twice. *(Dec 17)*
 - Animation (Dec 18): Kling never gets a packaged prop (can/box/bottle/poster) - it prints fake labels. Plain shapes only.
+- Animation (Dec 18): Kling ignores gag transformations (beards growing etc.) - put sight gags in a G still. Say 'plain solid-colour ad boards' or it writes fake text.

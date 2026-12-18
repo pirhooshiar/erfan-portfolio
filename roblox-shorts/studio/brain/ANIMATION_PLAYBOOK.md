@@ -126,3 +126,8 @@ Open question for the next test: do K and G clips cut together without looking l
 - FAIL (fixed free in edit): cut 3's "hand sets a soda can down" invented a can with fake brand writing. Trimmed at 6.4 s and held a slow push-in on a clean sticker frame for the last 2 s.
 - Lesson: never ask Kling for a packaged prop (can, box, bottle, poster): it prints fake labels. Use plain shapes ("plain silver cup") or no prop.
 - Lesson: pass the approved G still + the character sheet + any drawing as refs (3 refs): the K clip matched all three.
+
+**ep11 VAR full batch (Dec 18): 14 G + 4 K + 1 K reroll, 110.25 credits actual (estimate ~102: Kling multi-shot ran a little over 1 cr/s). First mixed episode, 89.1 s, ~1.6 cr per finished second.**
+- K got 13 of 16 cuts usable. Misses: crowd "grows beards" ignored twice (Kling won't do gag transformations; put the gag in a G still instead); kick cut turned into Theo jumping INTO the booth; stadium ad boards got fake writing (say "plain solid-colour boards, nothing written").
+- Fix pattern that worked: reroll only the bad cuts as a short K clip (6 s) and splice with the good half of the old clip (free in ffmpeg).
+- G: 13 of 14 clean on first try; one camera drift trimmed + slowed in edit.
