@@ -1,0 +1,54 @@
+# Action: comment (lever: Still cheating? Max saved the town, but with 300 fake votes. Kids argue "cheating" vs "hero".)
+# Title: In This World, the Town Votes on Disasters… and I Rig It
+# Pinned comment: Still cheating? 🗳️ / 🦆
+# Desk: Meme Comedy (writer 1, Dec 19)   Forced constraint: THE HERO IS THE VILLAIN AT FIRST (Max rigs the disaster vote to cancel school and wrecks his sister's science fair)
+# Genre: dumb world told dead serious + a little heart   Villain: Max himself at first; then the ducks (they want their pond back; they steal his fake ballots and vote tsunami: cleverer than him)   Trend: disasters + survival ("stop the tsunami", vote-for-a-disaster), mechanic only. Uses IDEAS bank seed "every Friday the town votes on a disaster / the ducks voted tsunami".
+# Logline: In this world, every Sunday the town votes on Monday's disaster. Everyone votes light drizzle, except the ducks (always tsunami) and Max, who rigs it to cancel school.
+# Catch (a CLUE by ~20 s, never explained): the school's name, Old Pond Elementary, and the worm's gym-sized hole. Max works it out when the ducks steal his ballots: they want their pond back.   Pays off at: beat 7 (fill the worm hole with water; the ducks switch to drizzle)
+# Heart person: little sister Nell, 8 (her science-fair volcano; she knows it was him)   Running gag: "Nobody knows what the ducks want." (pays off: "Now I knew what the ducks wanted.") + the vote count (98 to 2 -> two ducks, 300 tsunami ballots -> 401 to nothing)
+# That's-so-you line: "Nobody misses the gym."
+# Staging: 3 characters + 2 ducks (Max, Nell, the two voting ducks; Mom only as the car gag + one grounding line). Places: town-hall ballot box, duck pond, school with the gym hole, kitchen. Ducks wear nothing; the "webbed footprints" are a ground shot.
+# | # | sec | beat | outcome | joke |
+# | 1 | 0-10 | rule; drizzle / bees / tsunami; 98 to 2; the two are ducks | - | ducks vote tsunami |
+# | 3 | 10-16 | Max: canceled school six Mondays in a row; 300 fake ballots by the pond | hero = villain | - |
+# | 2 | 16-26 | pudding flood (Mom's car = dessert); worm ate the gym at Old Pond Elementary; nobody misses the gym | clue | dessert car / gym |
+# | 5 | 26-32 | this Monday: my math test + Nell's science fair volcano | stake | - |
+# | 4a | 32-40 | 300 votes for small meteors; school, fair, volcano: flattened; Nell stares; "Don't you dare" | yes-but (fall) | volcano flattened by a meteor |
+# | 4b | 40-48 | next Sunday morning: shoebox empty; webbed footprints to the town hall; two ducks, 300 ballots, all tsunami; count at midnight | villain move | two ducks, 300 ballots |
+# | 7 | 48-58 | Old Pond Elementary; they want their pond back; the worm's hole | catch pays off | - |
+# | 7b | 58-66 | Max + Nell fill the hole all day; ducks move in at sunset; midnight: drizzle, 401 to nothing | yes | 401 to nothing |
+# | 8 | 66-75 | Monday drizzle; Nell's volcano second; ducks' pond; Mom: rigging is rigging; 300 fake votes saved this town: still cheating? | debate | first place: a kid who built a duck |
+In this world, every Sunday, the town votes on Monday's disaster.
+This week: light drizzle, angry bees, or tsunami.
+Drizzle always wins. Ninety-eight votes to two.
+The two are ducks. The ducks always vote tsunami.
+Nobody knows what the ducks want.
+I'm Max. I've canceled school six Mondays in a row.
+I rig the vote. Three hundred fake ballots, hidden by the duck pond.
+I voted pudding flood. Mom's car became dessert.
+I voted giant worm. It ate the gym at Old Pond Elementary.
+Nobody misses the gym.
+This Monday was my math test.
+It was also my little sister Nell's science fair.
+She'd spent a month building a volcano.
+I voted three hundred times for small meteors.
+School: canceled. Science fair: canceled.
+Volcano: flattened by a meteor.
+Nell didn't cry. She stared at me. She knew.
+"The fair's next Monday," she said. "Don't you dare."
+Sunday morning, I went to the pond for my shoebox.
+Empty. Every ballot, gone.
+Webbed footprints led to the town hall.
+Two ducks. Three hundred ballots. All tsunami.
+The count was at midnight.
+Old Pond Elementary. The gym hole. The tsunami.
+Now I knew what the ducks wanted. Their pond back.
+So I made them a better one.
+Nell and I filled the worm's hole with hoses all day.
+She didn't talk to me once.
+At sunset, the ducks moved in.
+Midnight: drizzle, four hundred and one to nothing.
+Monday, it drizzled. Nell's volcano came second.
+First place went to a kid who built a duck.
+Mom grounded me. She says rigging is rigging.
+Three hundred fake votes saved this town. Still cheating?

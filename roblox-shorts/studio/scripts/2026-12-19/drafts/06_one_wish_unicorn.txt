@@ -1,0 +1,50 @@
+# Action: comment (lever: was Sam wrong to lie to his little sister to get the family wish? yes / no)
+# Desk: Family   Forced constraint: told about the little sister (Bea, 6, is the heart and the twist)   Theme: family, moral grey
+# Genre: family / sibling moral grey   Villain: the move itself (Dad's new job, boxes on Wednesday) + Sam's own flaw (he lies to win)   Trend: none
+# Logline: In this world, every family gets one wish per generation, said by the kids together. Everyone's wish goes to something big except Sam's family, whose last one went on a sandwich, and Sam needs his six-year-old sister to say "We never move again" instead of "unicorn."
+# Catch/clue (by 20 s, never explained): "Your eyebrow did the thing." (Bea can tell when Sam lies)   Pays off at: beat 7 (she knew he lied and said the wish anyway)
+# Heart person: Bea, 6, little sister (Sam could lose her trust)   Running gag: Bea's carrot at the window / Grandpa's 60-year-old sandwich
+# Callback line: "Your eyebrow did the thing." (Tue joke -> the reveal) and "Hi, I'm Sam" (mirror practice -> why she gave in)
+# | # | sec | beat | outcome | joke |
+# | 1 | 0-8 | rule + Grandpa's sandwich + Dad's back hair | - | both examples |
+# | 2-3 | 8-16 | our turn, same words same second; Sam wants to stay (moved 6 times); Bea wants a unicorn; Friday | stake set | unicorn |
+# | 4a | 16-20 | Mon: dessert for a year -> "Unicorn." | no | one-word answer |
+# | 4b | 20-25 | Tue: "unicorns bite" -> eyebrow clue | no | eyebrow |
+# | 4c | 25-31 | Wed: Grandpa stares at sandwich, "Let her have it"; no help | no-and | "wasted ours on lunch" |
+# | 5 | 31-38 | Dad brings boxes, leave Sunday; "Hi, I'm Sam" in the mirror, school seven | stake up | school number seven |
+# | 6 | 38-50 | Thu: Sam lies (forever home first); Fri: "We never move again"; boxes unpack; no unicorn; Bea at the window with a carrot | yes-but / false relief | boxes unpack themselves |
+# | 7 | 50-62 | Sam confesses; "I know. Your eyebrow did the thing." / "You were practising 'Hi, I'm Sam' again." | catch pays off | - |
+# | 8 | 62-68 | still at the window, "In case."; was I wrong? | debate | carrot |
+# Title: My Sister Wanted a Unicorn. I Lied to Her.
+# Pinned comment: Was Sam wrong? 🦄 yes / 🏠 no
+In this world, every family gets one wish per generation.
+Grandpa wished for a sandwich. It's still in the fridge, sixty years old and fresh.
+Dad wished for hair. It grew on his back.
+Now it's our turn: me and my little sister, Bea.
+One thing, out loud together. Same words, same second.
+I'm Sam. We've moved six times for Dad's job. I want to stay.
+Bea is six. She wants a unicorn.
+Wish night is Friday.
+Monday, I offered her my dessert for a year.
+"Unicorn."
+Tuesday, I told her unicorns bite.
+Bea stared at my face. "Your eyebrow did the thing."
+Wednesday, I begged Grandpa to talk to her.
+He looked at his sandwich for a long time. "Let her have it."
+Grandpa's no help. He wasted ours on lunch.
+That night, Dad came home with boxes. New job. We leave Sunday.
+I practised "Hi, I'm Sam" in the mirror. School number seven.
+So Thursday, I lied.
+I told Bea a unicorn needs a forever home first, or it runs away.
+"So we wish for the home. The unicorn comes after."
+She stared at my face. Then she nodded.
+Friday. Same words, same second: "We never move again."
+Dad's phone rang. The new job was cancelled. The boxes unpacked themselves.
+No unicorn came.
+Every night, Bea waits at the window with a carrot.
+Week three, I cracked. "Bea, there's no unicorn. I lied."
+"I know. Your eyebrow did the thing."
+"Then why did you say it?"
+"You were practising 'Hi, I'm Sam' again."
+She's still at the window with the carrot. "In case."
+I got my wish by lying to my little sister. Was I wrong?

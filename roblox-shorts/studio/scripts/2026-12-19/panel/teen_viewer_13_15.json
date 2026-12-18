@@ -1,0 +1,123 @@
+{"analyst": "Teen Viewer 13-15", "scripts": {
+"01_two_of_my_brother": {
+  "scores": {"hook":8,"clarity":8,"bad_guy":8,"momentum":8,"jokes":7,"boom":8,"outcome":8,"finish":6,"makes_sense":8,"can_make":8,"heart":9,"tell_a_friend":8},
+  "watch_to_end": true, "verdict": "FRESH",
+  "swipe_line": "none",
+  "sag": "Dips a little at 'Two AM. Nice Cal helped with my volcano project.' (another clock beat in the same pattern); picks up hard at 'Three AM. I woke up. Both of them stood over me.'",
+  "switch": [
+    "Cut the spoken last line 'Real brother or better brother: who would you point at?'. It's basically asking for comments and kills the sting. End on 'Real Cal still never says thanks.' and put the question in the pinned comment.",
+    "'Real Cal calls me Shrimp.' At 10 PM Owen can't know which one is real, and two lines later both say Shrimp anyway. Change it to 'Cal calls me Shrimp.'",
+    "'So: Nice Cal and Mean Cal.' is a slow line that just labels what we already saw. Cut it."
+  ],
+  "why": "Creepy, dry and actually sad. 'Mean all day. Light on all night.' is the line I'd screenshot, and the ending where the fake one was RIGHT is a real argument."},
+"02_i_always_win": {
+  "scores": {"hook":8,"clarity":8,"bad_guy":6,"momentum":7,"jokes":8,"boom":7,"outcome":8,"finish":6,"makes_sense":7,"can_make":8,"heart":8,"tell_a_friend":8},
+  "watch_to_end": true, "verdict": "FRESH",
+  "swipe_line": "none",
+  "sag": "Monday to Thursday is the same beat four times (win, Pip loses), and by 'Thursday, I won a goat' you've already guessed it; picks up at 'A trophy cost him an arm. What does a house cost?'",
+  "switch": [
+    "The hero never says his name. Make the entry line 'I'm Theo. Mine is winning. Anything.'",
+    "Cut one of the four days (the pizza or the goat). By Wednesday's cast we get it, so the fourth repeat is stalling.",
+    "Cut the spoken 'Would you have taken the house?' and end on 'She doesn't know I threw away a house.' That line already starts the fight."
+  ],
+  "why": "'I beat my own reflection at rock-paper-scissors' and 'lost a staring contest to our goldfish' are funny, and betting a cookie to lose on purpose is a smart win only he could pull off."},
+"03_lunch_tastes_like": {
+  "scores": {"hook":6,"clarity":6,"bad_guy":5,"momentum":6,"jokes":6,"boom":7,"outcome":7,"finish":5,"makes_sense":6,"can_make":8,"heart":7,"tell_a_friend":5},
+  "watch_to_end": false, "verdict": "ROTTEN",
+  "swipe_line": "Monday, I gave Jonah my pudding.",
+  "sag": "Mon to Wed is just Sam being sad at a table (pudding, joke, 'what's wrong'); picks up at 'Rex leaned over. \"Try his lunch.\"'",
+  "switch": [
+    "'Rex leaned over. \"Try his lunch.\"' How does Rex know how the rule works for someone else's lunch? Any 10-year-old will ask.",
+    "'It was sour. Lemon, old gum, and something mean.' We never actually see Sam being mean to Jonah, so 'three weeks' of mean comes out of nowhere. Show one mean thing early.",
+    "'Proud tastes like pizza. / Annoyed tastes like broccoli.' Whose feelings, whose lunch? The rule examples confuse it. Keep only the warm egg one."
+  ],
+  "why": "Too lovey and soft for me, a whole short about feelings at a lunch table. Rex's 'I am funnier' is the only bit I'd send anyone."},
+"04_ducks_vote_tsunami": {
+  "scores": {"hook":9,"clarity":8,"bad_guy":7,"momentum":7,"jokes":9,"boom":6,"outcome":7,"finish":6,"makes_sense":6,"can_make":7,"heart":6,"tell_a_friend":8},
+  "watch_to_end": true, "verdict": "FRESH",
+  "swipe_line": "none",
+  "sag": "Stalls a bit at 'This Monday was my math test. / It was also my little sister Nell's science fair. / She'd spent a month building a volcano.' (three setup lines in a row); picks up at 'Webbed footprints led to the town hall.'",
+  "switch": [
+    "'Old Pond Elementary. The gym hole. The tsunami.' is a jump I couldn't follow. Why does a tsunami get the ducks their pond back? One clear picture-line needed (the worm hole IS where the pond used to be).",
+    "'Midnight: drizzle, four hundred and one to nothing.' The ducks had 300 tsunami ballots. Did they re-vote, or did Max? Say who flipped them.",
+    "'She didn't talk to me once.' is mood-only. Swap it for a Nell joke or cut it."
+  ],
+  "why": "'The two are ducks. The ducks always vote tsunami.' is the best opening line of the batch, but the pond logic gets muddy right at the twist."},
+"05_whoever_steals_keeps": {
+  "scores": {"hook":8,"clarity":8,"bad_guy":8,"momentum":8,"jokes":8,"boom":9,"outcome":7,"finish":6,"makes_sense":7,"can_make":8,"heart":7,"tell_a_friend":9},
+  "watch_to_end": true, "verdict": "FRESH",
+  "swipe_line": "none",
+  "sag": "Barely sags; 'Tuesday in class: his hiccups. One-oh-one.' is the closest to filler; it peaks at 'I took it at my sixth birthday. You were singing. I'm sorry.'",
+  "switch": [
+    "'Monday at lunch, I got his pickle. One hundred.' A pickle isn't a talent, and the rule was 'You can't lock a talent.' Make it 'his pickle-eating speed' or similar so the count still makes sense.",
+    "'Every one feels like wearing someone else's shoes.' plus 'Mom says I sang before I could talk.' is two clues back to back. Kids will clock the twist early. Move one of them later.",
+    "Cut the spoken 'Who's the real thief?' and end on 'Kai hasn't asked for it back. I haven't offered.' That's colder and gets more comments."
+  ],
+  "why": "Hero is the bad guy, the twist flips it, and he still keeps the stolen thing at the end. That's the one I'd actually send a friend."},
+"06_one_wish_unicorn": {
+  "scores": {"hook":7,"clarity":7,"bad_guy":4,"momentum":7,"jokes":7,"boom":7,"outcome":6,"finish":4,"makes_sense":7,"can_make":8,"heart":8,"tell_a_friend":5},
+  "watch_to_end": false, "verdict": "ROTTEN",
+  "swipe_line": "Bea is six. She wants a unicorn.",
+  "sag": "Unicorn bargaining Mon to Wed is little-kid stuff; picks up at 'That night, Dad came home with boxes.'",
+  "switch": [
+    "'I got my wish by lying to my little sister. Was I wrong?' explains the moral out loud AND asks for comments. Cut it and end on 'She's still at the window with the carrot. \"In case.\"'",
+    "'Bea is six. She wants a unicorn.' is babyish for anyone over 11. Give her a weirder, funnier wish (a pet shark, a moat) so teens don't swipe.",
+    "'Grandpa's no help. He wasted ours on lunch.' repeats the sandwich joke we already got. Cut it."
+  ],
+  "why": "'Dad wished for hair. It grew on his back' is funny and the eyebrow payoff is sweet, but unicorn plus carrot at the window is a little-sister cartoon I wouldn't send."},
+"07_worst_kid_grade": {
+  "scores": {"hook":7,"clarity":7,"bad_guy":6,"momentum":6,"jokes":7,"boom":6,"outcome":6,"finish":5,"makes_sense":6,"can_make":8,"heart":6,"tell_a_friend":5},
+  "watch_to_end": false, "verdict": "ROTTEN",
+  "swipe_line": "Wednesday, the Rulemaker added fine print: you can swap partners until Thursday.",
+  "sag": "Wednesday and Thursday are two rounds of 'Jun says no' (six times, then a seventh); picks up at 'So I picked up a marker and drew it instead.'",
+  "switch": [
+    "'He smiled. He loves watching friends split up.' tells us the villain's motive instead of showing it. Cut the second sentence.",
+    "'Wednesday, the Rulemaker added fine print' is a rule explained early, the kind the brief bans. Either cut it or make the swap a surprise move.",
+    "'So, do I go?' is a flat, spoken comment ask. End on 'Up front, the Rulemaker was smiling.'"
+  ],
+  "why": "'We crawl to lunch now' and the aorta on his face are funny, but it's a school-project story and the drawing twist is guessable from 'Not of notes.'"},
+"08_trending_dance": {
+  "scores": {"hook":7,"clarity":7,"bad_guy":6,"momentum":7,"jokes":8,"boom":7,"outcome":7,"finish":5,"makes_sense":5,"can_make":7,"heart":4,"tell_a_friend":7},
+  "watch_to_end": true, "verdict": "ROTTEN",
+  "swipe_line": "none",
+  "sag": "The opening world gags run long ('The news lady did it mid-sentence.' to 'Nobody even knows who starts them.') before Ezra shows up; picks up at 'It went. Into the fridge.'",
+  "switch": [
+    "'I still think it's dumb. So am I a hater, or a legend?' Ezra never once said he hates the trend. He wanted to learn it. The 'hater' side comes from nowhere. Plant a hater line early.",
+    "'Nobody even knows who starts them.' basically explains the twist before it happens. Cut it.",
+    "Ollie ditching him with 'Maybe skip Friday' never gets paid off. Ollie just copies the dance. Give Ollie one line after the cake."
+  ],
+  "why": "'So does the bus' and 'It went. Into the fridge.' are actually funny, but I didn't care about Ezra, and the ending argument doesn't match the story."},
+"09_goat_in_earmuffs": {
+  "scores": {"hook":8,"clarity":7,"bad_guy":6,"momentum":7,"jokes":8,"boom":7,"outcome":8,"finish":6,"makes_sense":6,"can_make":6,"heart":6,"tell_a_friend":6},
+  "watch_to_end": true, "verdict": "ROTTEN",
+  "swipe_line": "none",
+  "sag": "Monday massage and Tuesday speaker are fine, but 'Saturday. Their fans are the loudest in the league.' takes a line to restart; picks up at 'Roar. Stiff. Goal. Three times by half-time.'",
+  "switch": [
+    "'Tuesday, I played her the club song on a speaker. / She fell over stiff.' is so on-the-nose that the fainting twist is obvious at 30 s. Make it a weirder noise, or don't show the fall.",
+    "'I'm Rafi... in my mum's pink earmuffs.' Why is he wearing them? One joke reason would make the payoff land instead of feeling convenient.",
+    "Cut the spoken 'Would you sell her?' and end on 'Ninety million for a goat in pink earmuffs.'"
+  ],
+  "why": "'When fans argue about the GOAT, they mean an actual goat' is a good pun and the sheep is funny, but it's a cute-animal story and I saw the twist coming."},
+"10_locked_in_friday": {
+  "scores": {"hook":8,"clarity":7,"bad_guy":8,"momentum":8,"jokes":8,"boom":9,"outcome":6,"finish":6,"makes_sense":6,"can_make":8,"heart":6,"tell_a_friend":9},
+  "watch_to_end": true, "verdict": "FRESH",
+  "swipe_line": "none",
+  "sag": "Three clue lines ('Every weekend, the gym lights stay on...' / 'nobody's ever seen our principal leave' / 'standing on a box') come before Arlo even says his name; from 'Three o'clock. Click.' it never stops.",
+  "switch": [
+    "'At home, I have a bedtime. Here, I make the rules.' So her parents just don't notice she's gone every weekend? Comments will rip this. Add one line that covers it.",
+    "Move 'I'm Arlo...' before the three clue lines. My problem and stake land at ~18 s, way past 10.",
+    "Arlo wins nothing himself. Grady just lets him out. Give him something only he has (the dollar, or the vent) that forces the deal."
+  ],
+  "why": "'She's eleven.' and 'Nobody asks the principal for ID' is a twist I'd 100% explain at school, and Dad's thumbs-up from the parking lot made me laugh."},
+"11_messi_steals_gold": {
+  "scores": {"hook":7,"clarity":3,"bad_guy":7,"momentum":5,"jokes":7,"boom":4,"outcome":3,"finish":5,"makes_sense":3,"can_make":3,"heart":4,"tell_a_friend":6},
+  "watch_to_end": false, "verdict": "ROTTEN",
+  "swipe_line": "Since I got Ronaldo's jump, Mom's cheese slides toward me.",
+  "sag": "Lost me at the cheese and grandma lines (17-24 s); 'Ronaldo peeled it. Then ate it.' was the last thing I got; nothing after the cape rip makes sense.",
+  "switch": [
+    "'Since I got Ronaldo's jump, Mom's cheese slides toward me.' only makes sense if you watched Part 1. A new viewer has no idea what the jump is or why cheese moves. That fails 'no recap needed'.",
+    "'I kept mine. Messi got his shelf back. All of it.' Why would Milo give the thief everything back? Then 'This morning, mine was gone.' So he lost anyway and nothing he did mattered.",
+    "GUARDRAIL FLAG: 'Half the internet says he earned every one. / The other half is still counting.' plus a whole plot of a real, named player stealing gold balls is a real person accused of stealing awards, even as a cartoon. It crosses the brief's 'never real people accused of anything' line and is a monetisation and likeness risk (can-make 3)."
+  ],
+  "why": "Messi stealing trophies in a cape would get comments, but it only makes sense if you saw Part 1, the ending throws away the win, and it's the one script that could actually get us in trouble."}
+}}

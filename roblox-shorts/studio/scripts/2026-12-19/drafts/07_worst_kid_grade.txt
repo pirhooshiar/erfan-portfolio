@@ -1,0 +1,49 @@
+# Action: comment (lever: should Nico leave his best friend for the group that wants him? stay / go)
+# Desk: Villain (Rulemaker) x School   Forced constraint: the Rulemaker wins a little (his rule splits best friends anyway)   Theme: school / social
+# Genre: school / social, moral grey   Villain: The Rulemaker (wants kids to pick partners by grades, never by friendship; "loves watching friends split up")   Trend: none
+# Logline: At my school, the Rulemaker's new rule gives every group project the grade of its worst kid. Every smart kid holds tryouts except Jun, who picks Nico, the worst student in school, and needs an A to keep his spot at science camp.
+# Catch/clue (by 20 s, never explained): "My notebooks are full. Not of notes." (Nico draws)   Pays off at: beat 7 (he draws the heart live and his part beats Jun's)
+# Heart person: Jun, best friend (Nico could cost him camp, then lose him to grades)   Running gag: Jun saying no (six times, then a seventh)
+# Callback line: "the worst kid" (the rule) -> "For the first time in his life, Jun was the worst kid in a group."
+# | # | sec | beat | outcome | joke |
+# | 1 | 0-10 | Rulemaker's Monday rules: no running, no walking, crawl to lunch; this week: worst kid's grade | - | crawl to lunch |
+# | 2-3 | 10-20 | tryouts; Nico's C in attendance; notebooks full, not of notes; only Jun picks him; camp stake | stake set | C in attendance |
+# | 4a | 20-26 | Mon: flashcards, wakes with the aorta stuck to his face | no | aorta |
+# | 4b | 26-31 | Tue: facts while asleep, yells "Left ventricle!" at Mom | no-and | yelling at Mom |
+# | 5 | 31-40 | Wed: Rulemaker's fine print, swap partners; he smiles; 6 offers, Jun says no 6 times | villain move | count |
+# | 6 | 40-47 | Thu: camp letter in Jun's bag; Nico tells him to swap him; no a seventh time | fall / wrong fix | seventh |
+# | 7 | 47-62 | Fri: facts fall out; Nico draws the heart; A-plus vs plain A; Jun is the worst kid | catch pays off | Jun not over it |
+# | 8 | 62-72 | Mon: every group wants Nico; Jun says go; Rulemaker smiling; should I go? | villain wins a little / debate | - |
+# Title: The Worst Kid's Grade Counts for Everyone
+# Pinned comment: Stay with Jun or go? 🤝 stay / 📈 go
+At my school, the Rulemaker writes a new rule every Monday.
+Last week: no running. The week before: no walking.
+We crawl to lunch now.
+This week: every group project gets the grade of its worst kid.
+By lunch, the smart kids were holding tryouts.
+I'm Nico. My best grade is a C, in attendance.
+My notebooks are full. Not of notes.
+Nobody picked me. Except Jun, the smartest kid in school, and my best friend.
+Jun needs an A, or he loses his spot at science camp.
+Our project: the human heart. We present Friday.
+Monday, I studied flashcards until I fell asleep on them.
+I woke up with the aorta stuck to my face.
+Tuesday, Jun played heart facts while I slept.
+At breakfast, I yelled "Left ventricle!" at my mom.
+Wednesday, the Rulemaker added fine print: you can swap partners until Thursday.
+He smiled. He loves watching friends split up.
+Six groups offered Jun a swap. He said no six times.
+Thursday, I saw the camp letter in Jun's bag.
+So I told him to swap me out.
+He said no a seventh time.
+Friday, I walked up to present. Every fact fell out of my head.
+So I picked up a marker and drew it instead.
+Every valve. Every vein. Four minutes.
+Nobody breathed.
+The Rulemaker graded us. My part: A-plus. Jun's: plain A.
+For the first time in his life, Jun was the worst kid in a group.
+He made camp. He's still not over it.
+Next Monday, every smart group in school wanted me.
+Jun shrugged. "Go. You're an A-plus now."
+Up front, the Rulemaker was smiling.
+So, do I go?

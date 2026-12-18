@@ -1,0 +1,291 @@
+{
+ "analyst": "Production Analyst",
+ "scripts": {
+  "01_two_of_my_brother": {
+   "scores": {
+    "hook": 8,
+    "clarity": 8,
+    "bad_guy": 7,
+    "momentum": 7,
+    "jokes": 7,
+    "boom": 8,
+    "outcome": 8,
+    "finish": 6,
+    "makes_sense": 7,
+    "can_make": 8,
+    "heart": 8,
+    "tell_a_friend": 8
+   },
+   "watch_to_end": true,
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "sag": "Sags at 'Eleven PM. I asked them my middle name. / Both said, \"Shrimp.\"' (a test that can't work on a perfect copy); picks back up at 'Three AM... One was smiling. One was drooling.'",
+   "switch": [
+    "PRODUCTION: the header wants 'a clock in shot at every stamp' - AI-drawn clock faces/digits are a READ risk (wrong numbers); let the VO carry 'Ten PM', 'Two AM', 'Five fifty' and add any time card in the edit, not in the generated frame.",
+    "FINISH: 'Real brother or better brother: who would you point at?' is the engagement question spoken aloud; the brief puts it in the pinned comment. End on 'Real Cal still never says thanks.'",
+    "OVER-EXPLAIN: 'Mean all day. Light on all night. It was always him.' - the light-switch shot already proves it; cut 'It was always him.' (also keep the switch as a medium shot of Cal walking past, no hand-on-switch close-up)."
+   ],
+   "why": "Cheapest strong script on the slate: one house, effectively two character models (Owen, Cal x2), clean clue-to-payoff, fully advertiser-safe."
+  },
+  "02_i_always_win": {
+   "scores": {
+    "hook": 8,
+    "clarity": 7,
+    "bad_guy": 5,
+    "momentum": 8,
+    "jokes": 7,
+    "boom": 8,
+    "outcome": 8,
+    "finish": 6,
+    "makes_sense": 7,
+    "can_make": 6,
+    "heart": 7,
+    "tell_a_friend": 8
+   },
+   "watch_to_end": true,
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "sag": "Mon-Thu win/loss pairs never stall; slight wobble at 'I signed it: \"Champion.\" He didn't laugh.'; picks up at 'Bike, chain. Pizza, slice. Trophy, arm.'",
+   "switch": [
+    "PRODUCTION (hands + text): 'I beat my own reflection at rock-paper-scissors' is a hand-gesture shot by definition, and 'My hands buzzed' invites a hand close-up; swap to a full-body staring-contest/coin-flip gag and 'My ears buzzed' or cut.",
+    "PRODUCTION (READ risk): 'I signed it: \"Champion.\"', 'I spelled \"rhythm\" with a Q' and 'Ticket eighty-eight' all tempt AI-drawn writing on a cast, a board and a ticket; keep the cast blank and let VO carry the words/number, or add them as edit overlays.",
+    "FINISH: 'Would you have taken the house?' is spoken; end on 'She doesn't know I threw away a house.' Also 5+ locations (claw machine, raffle, pizza, spelling bee, goat chase, town square drum) push this past 30 shots - merge Mon/Tue into one montage shot."
+   ],
+   "why": "Great irony engine and safe content, but it's the most location- and prop-hungry of the non-soccer scripts and has three hidden on-screen-text traps."
+  },
+  "03_lunch_tastes_like": {
+   "scores": {
+    "hook": 7,
+    "clarity": 8,
+    "bad_guy": 5,
+    "momentum": 7,
+    "jokes": 6,
+    "boom": 8,
+    "outcome": 7,
+    "finish": 6,
+    "makes_sense": 7,
+    "can_make": 9,
+    "heart": 8,
+    "tell_a_friend": 7
+   },
+   "watch_to_end": true,
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "sag": "Rule examples 'Proud tastes like pizza. / Annoyed tastes like broccoli.' are two slow lines before the hero; picks up at 'Last Friday, my sandwich tasted like a wet sock.'",
+   "switch": [
+    "LOGIC: 'Rex leaned over. \"Try his lunch.\"' - a kid will ask how Rex knows; give Rex one earlier beat (he's tasted it, or he sees Jonah chugging water) or the payoff looks handed over.",
+    "CONTRADICTION: 'Jonah says I was the villain. I say three's a crowd.' right after Sam confessed, Rex joked and it tasted like cake again - he just resolved the crowd problem; cut it and let the pinned comment run the debate.",
+    "PRODUCTION: 'Left on read tastes like a warm egg' will tempt a phone-screen insert with readable chat bubbles; keep it a face-reaction shot. Otherwise the cheapest shoot here: one table, 3 characters, face-only taste reactions."
+   ],
+   "why": "Easiest to make and fully safe, with a real heart payoff ('I ate every bite. I figured you'd stop.'), but the tacked-on 'three's a crowd' undercuts it."
+  },
+  "04_ducks_vote_tsunami": {
+   "scores": {
+    "hook": 9,
+    "clarity": 8,
+    "bad_guy": 7,
+    "momentum": 8,
+    "jokes": 8,
+    "boom": 7,
+    "outcome": 7,
+    "finish": 6,
+    "makes_sense": 7,
+    "can_make": 5,
+    "heart": 6,
+    "tell_a_friend": 8
+   },
+   "watch_to_end": true,
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "sag": "Never really stops; softest at 'Nell and I filled the worm's hole with hoses all day. / She didn't talk to me once.'",
+   "switch": [
+    "PRODUCTION: four disaster set pieces (pudding flood car, giant worm eating the gym, meteors flattening the school, plus the threatened tsunami) and five locations is the priciest VFX load on the slate; keep the worm and meteor, make 'Mom's car became dessert' one still.",
+    "ADVERTISER: the title 'the Town Votes on Disasters... and I Rig It' plus 'I rig the vote' puts vote-rigging language in metadata a brand-safety classifier reads as elections; say 'fake ballots' / 'I cheat it' - keep it obviously a duck-pond town vote.",
+    "READ risk: 'Ninety-eight votes to two' and 'four hundred and one to nothing' tempt an AI-drawn tally board; keep numbers in VO only, ballots blank, footprints as a ground shot as planned."
+   ],
+   "why": "Best hook and joke density of the slate and safe in content, but it's a VFX-heavy shoot and the 'rig' wording is the one metadata flag."
+  },
+  "05_whoever_steals_keeps": {
+   "scores": {
+    "hook": 8,
+    "clarity": 8,
+    "bad_guy": 7,
+    "momentum": 7,
+    "jokes": 7,
+    "boom": 8,
+    "outcome": 6,
+    "finish": 6,
+    "makes_sense": 6,
+    "can_make": 6,
+    "heart": 7,
+    "tell_a_friend": 8
+   },
+   "watch_to_end": true,
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "sag": "Sags on 'Monday at lunch, I got his pickle. One hundred. / Tuesday in class: his hiccups. One-oh-one.' (two filler steals); picks up at 'Kai opened his mouth. Nothing came out.'",
+   "switch": [
+    "PRODUCTION (biggest risk): 'Backstage, Kai held up a whiteboard. \"I took it at my sixth birthday. You were singing. I'm sorry.\"' - the twist lives in text the viewer must READ; AI will scramble it. Add the words as an edit overlay over a blank board, or let Kai's voice-crack/Mom deliver it.",
+    "LOGIC: 'Wednesday, choir. Kai hit the high note. I took it.' then 'Kai opened his mouth. Nothing came out.' - Jett took a note, Kai lost his whole speaking voice; but at six Kai took Jett's voice and Jett could still talk. Make the steal 'his singing voice' both times.",
+    "TONE: 'Kai hasn't asked for it back. I haven't offered.' ends on the hero keeping stolen goods with no cost - fine moral grey, but keep 'whatever you steal is yours forever' out of the title/thumbnail so it doesn't read as a stealing-is-rewarded message to kids."
+   ],
+   "why": "Strong twist, safe content, but the reveal depends on readable whiteboard text and the voice logic leaks."
+  },
+  "06_one_wish_unicorn": {
+   "scores": {
+    "hook": 8,
+    "clarity": 8,
+    "bad_guy": 5,
+    "momentum": 7,
+    "jokes": 7,
+    "boom": 8,
+    "outcome": 7,
+    "finish": 6,
+    "makes_sense": 7,
+    "can_make": 8,
+    "heart": 9,
+    "tell_a_friend": 7
+   },
+   "watch_to_end": true,
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "sag": "Sags at 'Grandpa's no help. He wasted ours on lunch.'; picks up at 'That night, Dad came home with boxes.'",
+   "switch": [
+    "CONTRADICTION: 'He wasted ours on lunch.' - the rule is one wish per generation, so Grandpa used his generation's, not 'ours'; and it just restates the opening joke. Cut the line.",
+    "OVER-EXPLAIN + FINISH: 'I got my wish by lying to my little sister. Was I wrong?' explains the moral and asks aloud; end on 'She's still at the window with the carrot. \"In case.\"'",
+    "PRODUCTION: no staging line in the header - lock it to 4 characters (Sam, Bea, Dad, Grandpa) and 2 sets (kitchen/fridge, Bea's window); 'Dad wished for hair. It grew on his back.' must be a cartoon back gag, not a shirtless close-up; 'Dad's phone rang' needs no screen shot."
+   ],
+   "why": "Most heart on the slate, cheap and safe; just needs two lines cut and the ending left unspoken."
+  },
+  "07_worst_kid_grade": {
+   "scores": {
+    "hook": 7,
+    "clarity": 7,
+    "bad_guy": 7,
+    "momentum": 7,
+    "jokes": 7,
+    "boom": 6,
+    "outcome": 7,
+    "finish": 6,
+    "makes_sense": 7,
+    "can_make": 7,
+    "heart": 7,
+    "tell_a_friend": 6
+   },
+   "watch_to_end": true,
+   "verdict": "ROTTEN",
+   "swipe_line": "none",
+   "sag": "Sags at 'He smiled. He loves watching friends split up.' (villain motive told, not shown); picks up at 'Friday, I walked up to present. Every fact fell out of my head.'",
+   "switch": [
+    "PRODUCTION (hands + read): 'So I picked up a marker and drew it instead. / Every valve. Every vein.' - a live accurate anatomical heart is a hand-drawing close-up AI can't do; show a wide on Nico at a big board and cut to the finished drawing as one still.",
+    "READ risk: 'I saw the camp letter in Jun's bag', 'My part: A-plus. Jun's: plain A.' and 'the aorta stuck to my face' (flashcard text) all tempt readable paper; keep letters/cards blank, grades in VO.",
+    "ONE-OFF: 'At breakfast, I yelled \"Left ventricle!\" at my mom.' adds Mom for one shot - make it Jun or a teacher to keep the cast at 3 (Nico, Jun, Rulemaker)."
+   ],
+   "why": "Solid and makeable, but the premise isn't twisty enough to retell at recess and the climax is a drawing AI will botch."
+  },
+  "08_trending_dance": {
+   "scores": {
+    "hook": 7,
+    "clarity": 7,
+    "bad_guy": 6,
+    "momentum": 7,
+    "jokes": 8,
+    "boom": 8,
+    "outcome": 6,
+    "finish": 6,
+    "makes_sense": 6,
+    "can_make": 5,
+    "heart": 5,
+    "tell_a_friend": 7
+   },
+   "watch_to_end": true,
+   "verdict": "ROTTEN",
+   "swipe_line": "Thursday, Ollie wouldn't look at me. \"Maybe skip Friday. Jet's coming.\"",
+   "sag": "Sags at 'Thursday, Ollie wouldn't look at me...' (best friend turns with no reason); picks up at 'The knot gave up.'",
+   "switch": [
+    "PRODUCTION: the whole script rests on a specific repeatable dance ('a hop, a wobble and a flop') copied by a town - AI clips won't keep choreography consistent across 8+ characters (news lady, bus driver, bus, Grandma, Ollie, Jet, party, town). Cut the news lady/bus one-offs or make them one montage still.",
+    "READ risk: 'He posted it: \"Worst dancer alive.\"' needs a readable phone/post caption; show the town laughing at their screens (no text) and let VO say it. 'I double-knotted my shoelace' = hand close-up; show it as a foot shot.",
+    "CONTRADICTION: 'Maybe skip Friday. Jet's coming.' makes the heart person disinvite his best friend with no motive and is never paid off; then Jet turns friendly ('Jet showed me where his first dance came from') - villain dissolves offscreen."
+   ],
+   "why": "Funny and safe, but the hardest non-soccer shoot (consistent dance across a crowd) and the friend/villain turns don't track."
+  },
+  "09_goat_in_earmuffs": {
+   "scores": {
+    "hook": 8,
+    "clarity": 7,
+    "bad_guy": 6,
+    "momentum": 7,
+    "jokes": 8,
+    "boom": 8,
+    "outcome": 8,
+    "finish": 6,
+    "makes_sense": 7,
+    "can_make": 6,
+    "heart": 7,
+    "tell_a_friend": 7
+   },
+   "watch_to_end": true,
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "sag": "Short sag at 'Wednesday, Coach's replacement goat arrived in a box. / It was a sheep.' (good joke, no plot); picks up at 'They roared. Doris went stiff and fell over. They scored.'",
+   "switch": [
+    "GUARDRAILS: SIGNED OFF. Fully fictional clubs/people (Puddlebury Town, 'the champions'), no real players, quotes, stats or misconduct; 'When fans argue about the GOAT, they mean an actual goat' is a pun, not a claim. Keep kits generic colours, no crests, no sponsor-like chest blocks.",
+    "PRODUCTION: match action (goals, roaring away end, 'Roar. Stiff. Goal. Three times by half-time.') is AI-clip heavy; build it from 3-4 reusable clips (crowd roar, goal net, Doris falling) and keep 'Four-three' in VO, never on a generated scoreboard.",
+    "FINISH: 'Would you sell her?' is spoken; end on 'Ninety million for a goat in pink earmuffs.' and move the question to the pinned comment."
+   ],
+   "why": "Clean soccer parody that passes the guardrails, warm and funny; costs more shots than the house/cafeteria scripts but is doable."
+  },
+  "10_locked_in_friday": {
+   "scores": {
+    "hook": 8,
+    "clarity": 8,
+    "bad_guy": 7,
+    "momentum": 7,
+    "jokes": 7,
+    "boom": 9,
+    "outcome": 6,
+    "finish": 6,
+    "makes_sense": 5,
+    "can_make": 7,
+    "heart": 6,
+    "tell_a_friend": 8
+   },
+   "watch_to_end": true,
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "sag": "Sags at '10 PM. I tried the air vent. I got stuck halfway.'; picks up at 'Midnight. A light under the principal's office door.'",
+   "switch": [
+    "SAFETY (kid-copy): 'I tried the air vent. I got stuck halfway.' shows a real thing kids imitate and get stuck in; swap for a harmless attempt (a window that only opens two inches, a mop-bucket ride) so nothing in it is copyable.",
+    "LOGIC (cap 6 -> 5): 'Dad watched the whole thing from the parking lot. Thumbs-up.' - a 10-year-old will ask why a dad watches his kid locked in a building for ten hours instead of calling anyone; give one line why (the lock is law in this world, 'the town has no spare key').",
+    "OPTICS: '\"Keep my secret, and you're home by one.\"' is an authority figure asking a child to keep a secret at midnight - a safeguarding red flag to brand-safety reviewers even though she's eleven; reword as a trade ('You saw nothing, I saw nothing') and keep her obviously a kid in pajamas."
+   ],
+   "why": "Best BOOM on the slate and cheap to shoot (3 characters, one dark school), but it has one copyable-danger beat and the dad hole."
+  },
+  "11_messi_steals_gold": {
+   "scores": {
+    "hook": 7,
+    "clarity": 5,
+    "bad_guy": 9,
+    "momentum": 7,
+    "jokes": 8,
+    "boom": 6,
+    "outcome": 5,
+    "finish": 7,
+    "makes_sense": 5,
+    "can_make": 3,
+    "heart": 4,
+    "tell_a_friend": 7
+   },
+   "watch_to_end": true,
+   "verdict": "ROTTEN",
+   "swipe_line": "Since I got Ronaldo's jump, Mom's cheese slides toward me.",
+   "sag": "Lost at 'Since I got Ronaldo's jump...' (Part 1 knowledge a cold viewer lacks); picks up at 'Messi dribbled around me twice. While I was falling.'",
+   "switch": [
+    "GUARDRAILS: NOT SIGNED OFF as written. The fan-opinion lines are allowed alone, but here the story answers them: we watch every gold ball 'fly straight at me' out of Messi's cape, then 'Half the stadium says he earned every one' / 'This morning, mine was gone. His cape had one more.' The script's thesis becomes 'a real, named player's awards are stolen' = a claim of real misconduct (theft). Fix: cut 'Half the internet says he earned every one. / The other half is still counting.' and its echo, or make the cape steal only Milo's fictional ball and never touch 'a whole shelf of them'.",
+    "PRODUCTION: a recognizable real-person likeness (beard, #10) is what most AI image/video tools refuse or flag, so the main villain may not generate; the '#10 pink kit' mimics a real club's trade dress - use a non-club colour. Cast is 7 (Milo, Messi, Ronaldo, Mom, 3 grandmas) plus 60,000 crowd, blackout and cape-burst VFX: over the 4-character, 30-shot budget.",
+    "ADVERTISER + LOGIC: the title 'Messi Steals Gold Balls... From Me' reads as a crude double meaning to a brand-safety reviewer - say 'Trophies'. And 'I kept mine. Messi got his shelf back. All of it.' hands the thief back balls the audience just saw him steal (whose?) - a kid will call that out."
+   ],
+   "why": "Funniest villain on the slate, but it fails my guardrail sign-off (it asserts a real player's awards are stolen), needs a real likeness the tools may refuse, and breaks the cast budget."
+  }
+ }
+}

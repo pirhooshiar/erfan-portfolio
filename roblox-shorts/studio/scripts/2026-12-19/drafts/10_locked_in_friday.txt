@@ -1,0 +1,46 @@
+# Action: comment (lever: would you keep the principal's secret? keep / tell)
+# Desk: Mystery / thriller   Forced constraint: a trend mechanic (escape the place: the school locks at three on Friday, whoever's inside stays till Monday; ticking clock, escape attempts)   Theme: mystery
+# Genre: mystery / thriller, fair-play twist   Villain: Principal Grady (wants to keep her secret; she's eleven, and school is the one place with no bedtime)   Trend: escape-the-school (mechanic only, no game named)
+# Logline: In this world, the school doors lock at three on Friday and whoever's inside stays till Monday. Everyone sprints out at 2:59 except Arlo, who goes back for the dollar the vending machine ate, and finds out he isn't alone.
+# Catch/clue (fair play, never explained): the gym lights stay on every weekend but nobody's ever missing on Monday; nobody's ever seen the principal leave; she does assembly standing on a box; the footsteps upstairs are small   Pays off at: beat 7 (it's the principal, and she's eleven)
+# Heart person: Dad (drove six hours for his weekend with Arlo, stuck outside the glass)   Running gag: Arlo's dollar (eaten -> gone with the snacks -> handed back) / Dad in the parking lot
+# Callback line: "the vending machine ate my dollar" -> "She handed me my dollar."
+# | # | sec | beat | outcome | joke |
+# | 1 | 0-10 | rule; teachers stretch at 2:59; slowest kid transferred to a school with no doors | - | examples |
+# | 2 | 10-18 | gym lights on every weekend, nobody missing; nobody's seen the principal leave; she stands on a box | clue | box |
+# | 3 | 18-26 | Arlo goes back for his dollar; click; Dad waves through the glass, six hours; sandwich under the door, most of it | stake set | most of it |
+# | 4a | 26-32 | 6 PM: lights out, footsteps upstairs, small ones | no | - |
+# | 4b | 32-38 | 8 PM: vending machine open, empty, my dollar too | no-and | dollar |
+# | 4c | 38-45 | 10 PM: vent, stuck halfway; Dad's thumbs-up from the parking lot | no-and | Dad |
+# | 7 | 45-60 | midnight: light under the office door; Principal Grady in dinosaur pajamas, juice box; she's eleven; "Nobody asks the principal for ID." bedtime motive | catch pays off | ID line |
+# | 8 | 60-70 | deal: keep my secret, home by one; dollar returned; Monday assembly, she looks at me; do I keep it? | debate | - |
+# Title: The School Locks at 3. I Wasn't Alone.
+# Pinned comment: Keep her secret? 🤐 keep / 📢 tell
+In this world, the school doors lock at three on Friday.
+Whoever's still inside stays till Monday.
+At 2:59, teachers stop teaching and start stretching.
+The slowest kid in school transferred to one with no doors.
+Every weekend, the gym lights stay on. But on Monday, nobody's ever missing.
+And nobody's ever seen our principal leave.
+She does assembly standing on a box.
+I'm Arlo. Friday at 2:58, the vending machine ate my dollar.
+Everyone ran. Except me. I went back for it.
+Three o'clock. Click.
+Dad waved through the glass doors. He'd driven six hours for our weekend.
+He slid a sandwich under the door. Most of it.
+6 PM. The lights went out. Footsteps upstairs. Small ones.
+8 PM. The vending machine was hanging open. Empty. My dollar, gone.
+10 PM. I tried the air vent. I got stuck halfway.
+Dad watched the whole thing from the parking lot. Thumbs-up.
+Midnight. A light under the principal's office door.
+I opened it.
+Principal Grady. Dinosaur pajamas. Juice box. Feet nowhere near the floor.
+She's eleven.
+"Nobody asks the principal for ID," she said.
+"At home, I have a bedtime. Here, I make the rules."
+She had the only key.
+"Keep my secret, and you're home by one."
+She handed me my dollar.
+Dad hugged me in the parking lot. He'd eaten the rest of the sandwich.
+Monday, she did assembly from her box. She looked straight at me.
+I got my dollar back. So do I keep her secret?

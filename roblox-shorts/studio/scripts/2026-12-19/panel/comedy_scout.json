@@ -1,0 +1,291 @@
+{
+ "analyst": "Comedy Scout",
+ "scripts": {
+  "01_two_of_my_brother": {
+   "scores": {
+    "hook": 8,
+    "clarity": 8,
+    "bad_guy": 7,
+    "momentum": 7,
+    "jokes": 7,
+    "boom": 8,
+    "outcome": 8,
+    "finish": 6,
+    "makes_sense": 8,
+    "can_make": 8,
+    "heart": 9,
+    "tell_a_friend": 8
+   },
+   "watch_to_end": true,
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "sag": "Joke run is dense 0-41 s (dishes 11s, 'Both of him.' 16s, 'Both said, \"Shrimp.\"' 27s, 'The other Cal drank it.' 30s, 'sad potato' 37s, 'One was drooling.' 41s), then a 31 s joke gap 41-72 s; it holds because the dark-hall payoff ('Night, Shrimp.' 60s) is the story's best moment.",
+   "switch": [
+    "41-72 s has no laugh: give Mean Cal one dry line in the 4 AM beat, e.g. after 'Your call, Shrimp.' (48s), so the gap breaks before the reveal.",
+    "Running gag 'Shrimp' pays off cleanly ('Night, Shrimp.' 60s); keep it. 'Dad still won't ask which one he is.' (13s) is dumb-funny and a little dark: perfect teen tone.",
+    "Cut the spoken ask 'Real brother or better brother: who would you point at?' (75s): the pinned comment already asks it; end on 'Real Cal still never says thanks.' (72s), which is the better button anyway."
+   ],
+   "why": "Funny up front, scary in the middle, and the light-switch payoff earns the ending; only the last 30 s go joke-free."
+  },
+  "02_i_always_win": {
+   "scores": {
+    "hook": 9,
+    "clarity": 8,
+    "bad_guy": 6,
+    "momentum": 8,
+    "jokes": 8,
+    "boom": 8,
+    "outcome": 9,
+    "finish": 6,
+    "makes_sense": 7,
+    "can_make": 8,
+    "heart": 9,
+    "tell_a_friend": 8
+   },
+   "watch_to_end": true,
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "sag": "Jokes about every 3-5 s to 44 s (reflection 12s, goldfish 16s, 400 cookies 19s, cheese side down 32s, 'rhythm' with a Q 35s, goat 42-44s); 20 s gap 44-64 s during the Friday draw (fine, it's the tension beat); picks up with '401' (64s), goldfish win (65s), 600 cookies (69s).",
+   "switch": [
+    "Both running gags pay off: cookie (400 at 19s -> 'Four hundred and one. That's all it cost him.' 64s) and goldfish (16s -> 'Pip beat the goldfish.' 65s). Best-built comedy in the round; don't touch.",
+    "'I'm up six hundred cookies' (69s) reads like Theo is still taking from Pip (200 more cookies off a kid he's protecting); a 10-year-old will call it out. Make it 'Pip's undefeated. I'm down six hundred cookies.'",
+    "Drop the spoken 'Would you have taken the house?' (74s); 'She doesn't know I threw away a house.' (73s) is a stronger, sadder last line."
+   ],
+   "why": "Every win/loss pair is a joke and a clue at once, the cookie bet is a genuinely clever win, and the gag payoffs land the heart."
+  },
+  "03_lunch_tastes_like": {
+   "scores": {
+    "hook": 7,
+    "clarity": 8,
+    "bad_guy": 5,
+    "momentum": 7,
+    "jokes": 6,
+    "boom": 7,
+    "outcome": 7,
+    "finish": 6,
+    "makes_sense": 7,
+    "can_make": 9,
+    "heart": 8,
+    "tell_a_friend": 7
+   },
+   "watch_to_end": true,
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "sag": "Opening gags fine ('Left on read tastes like a warm egg.' 8s, 'wet sock' 14s), then a 14 s joke gap 14-28 s (stake + water-bottle clue + Rex setup) until 'I hate that.' (28s); best laughs are late: 'Rex nodded. \"I am funnier.\"' (53s), water out the nose (55s), 'Slightly burnt.' (57s).",
+   "switch": [
+    "14-28 s gap: 'Jonah sat across from me, eating fine.' (18s) and 'He's done that every lunch for weeks.' (23s) are flat; fold the water-bottle clue into one line with a gag.",
+    "Running gag (Rex is funnier) pays off perfectly with 'I am funnier.' (53s); give Rex one more dry line in the middle (Tue, 33s 'Rex laughed. Jonah didn't.') so he's a character, not furniture.",
+    "'Jonah says I was the villain. I say three's a crowd.' (59s) is a lopsided debate: Sam just confessed jealousy, so 'three's a crowd' undoes his arc. Give Jonah's side a real point too."
+   ],
+   "why": "Great premise and a warm, funny confession, but the middle is short on jokes and the debate is one-sided."
+  },
+  "04_ducks_vote_tsunami": {
+   "scores": {
+    "hook": 8,
+    "clarity": 7,
+    "bad_guy": 7,
+    "momentum": 7,
+    "jokes": 8,
+    "boom": 7,
+    "outcome": 7,
+    "finish": 6,
+    "makes_sense": 6,
+    "can_make": 7,
+    "heart": 6,
+    "tell_a_friend": 8
+   },
+   "watch_to_end": true,
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "sag": "Very dense 0-22 s (ducks vote tsunami 9s, 'Nobody knows what the ducks want.' 10s, dessert car 18s, worm ate gym 21s, 'Nobody misses the gym.' 22s); 22-32 s is plot (math test, volcano); 15 s gap 44-59 s during the deduction and hose montage, then '401 to nothing' (59s) and 'a kid who built a duck' (63s).",
+   "switch": [
+    "'Old Pond Elementary. The gym hole. The tsunami.' (47s) is a leap a 10-year-old won't follow (tsunami -> pond in a gym hole); show it, or let a duck stand in the hole, so 'Now I knew what the ducks wanted' (49s) lands as a payoff, not a homework answer.",
+    "'Midnight: drizzle, four hundred and one to nothing.' (59s) is funny but unexplained: did the ducks flip their 300 stolen ballots? One shot of ducks stuffing drizzle ballots fixes the hole and adds a joke in the 44-59 s gap.",
+    "Running gag 'Nobody knows what the ducks want' pays off at 49s; good. 'Mom grounded me. She says rigging is rigging.' (65s) explains the moral; cut to 'Three hundred fake votes saved this town.' and let the pin ask 'still cheating?'"
+   ],
+   "why": "Dumb-funny world told straight with real duck logic, but the deduction and the vote count need one more beat to make sense."
+  },
+  "05_whoever_steals_keeps": {
+   "scores": {
+    "hook": 8,
+    "clarity": 7,
+    "bad_guy": 7,
+    "momentum": 7,
+    "jokes": 5,
+    "boom": 8,
+    "outcome": 6,
+    "finish": 6,
+    "makes_sense": 6,
+    "can_make": 8,
+    "heart": 7,
+    "tell_a_friend": 8
+   },
+   "watch_to_end": true,
+   "verdict": "ROTTEN",
+   "swipe_line": "Tuesday in class: his hiccups. One-oh-one.",
+   "sag": "Good opening gags (purse 5s, 'skipped straight to Wednesday' 7s, moonwalk 12s), then 15 s gap 12-27 s, pickle/hiccups (27-28s), another 15 s gap to the moonwalk callback (44s), then nothing for the last 19 s. Three gaps over 10 s.",
+   "switch": [
+    "Contradiction: 'Number one hundred is my best friend, Kai.' (19s) then 'I got his pickle. One hundred.' (27s); also he 'steals talents' and a pickle isn't one. Make it 'Monday I tried for his voice. Got his pickle. One hundred.'",
+    "'The principal tried to moonwalk. He can't anymore.' (44s) is the only mid-story laugh and it interrupts the big emotional moment; move it before 'Friday, I sang' or cut it.",
+    "'So my best friend stole from me first. And I stole it back.' (53-55s) explains the twist the viewer just saw; cut it and go straight to 'One hundred and two. One of them was always mine.'"
+   ],
+   "why": "Twist is strong and recess-worthy, but jokes thin out after 12 s and the count gag contradicts itself."
+  },
+  "06_one_wish_unicorn": {
+   "scores": {
+    "hook": 7,
+    "clarity": 7,
+    "bad_guy": 5,
+    "momentum": 7,
+    "jokes": 7,
+    "boom": 7,
+    "outcome": 7,
+    "finish": 6,
+    "makes_sense": 8,
+    "can_make": 8,
+    "heart": 9,
+    "tell_a_friend": 6
+   },
+   "watch_to_end": true,
+   "verdict": "ROTTEN",
+   "swipe_line": "none",
+   "sag": "Good gag pace to 33s (sandwich 6s, back hair 9s, '\"Unicorn.\"' 22s, eyebrow 26s, 'He wasted ours on lunch.' 33s), then 20 s joke gap 33-53 s (boxes, mirror, the lie) until 'The boxes unpacked themselves.' (53s); ends warm with the carrot (56s) and '\"In case.\"' (66s).",
+   "switch": [
+    "33-53 s gap: the lie section is all plot; give Bea a one-word deadpan reaction to 'a unicorn needs a forever home first' (43s) instead of 'She stared at my face. Then she nodded.' (48s).",
+    "Eyebrow callback (26s -> 60s) and 'Hi, I'm Sam' callback (39s -> 64s) both pay off: the best heart payoff in the round.",
+    "Unicorn premise reads young for a 15-year-old; the back-hair and 60-year-old sandwich gags carry the teen tone, so keep the carrot dry, not cute. The spoken 'Was I wrong?' (70s) should go to the pin."
+   ],
+   "why": "Biggest heart in the batch with clean callbacks, but the premise is too gentle to retell at recess."
+  },
+  "07_worst_kid_grade": {
+   "scores": {
+    "hook": 6,
+    "clarity": 7,
+    "bad_guy": 7,
+    "momentum": 6,
+    "jokes": 5,
+    "boom": 6,
+    "outcome": 7,
+    "finish": 6,
+    "makes_sense": 7,
+    "can_make": 8,
+    "heart": 7,
+    "tell_a_friend": 5
+   },
+   "watch_to_end": false,
+   "verdict": "ROTTEN",
+   "swipe_line": "Wednesday, the Rulemaker added fine print: you can swap partners until Thursday.",
+   "sag": "Jokes to 33 s ('We crawl to lunch now.' 6s, 'C, in attendance' 14s, aorta 29s, 'Left ventricle!' at Mom 33s), then a 28 s joke desert 33-61 s (fine print, six swaps, camp letter, the drawing) until 'Jun was the worst kid in a group' (61s) and 'He's still not over it.' (63s).",
+   "switch": [
+    "The 33-61 s gap is the worst in the round. 'He said no six times.' (41s) / 'He said no a seventh time.' (47s) is a count, not a joke; make each swap offer absurd (one group offers a hamster, one offers their own grades).",
+    "'He smiled. He loves watching friends split up.' (38s) explains the villain instead of showing him; cut and let him smile at the end only (68s) so it pays off.",
+    "Hook 'At my school, the Rulemaker writes a new rule every Monday.' is weaker than 'In this world'; open on 'We crawl to lunch now.'"
+   ],
+   "why": "Solid funny start and a good 'worst kid' callback, but the middle has no laughs and the ending debate is soft."
+  },
+  "08_trending_dance": {
+   "scores": {
+    "hook": 8,
+    "clarity": 8,
+    "bad_guy": 6,
+    "momentum": 8,
+    "jokes": 9,
+    "boom": 8,
+    "outcome": 8,
+    "finish": 5,
+    "makes_sense": 7,
+    "can_make": 7,
+    "heart": 6,
+    "tell_a_friend": 8
+   },
+   "watch_to_end": true,
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "sag": "Never goes 10 s without a joke: news lady 6s, 'So does the bus.' 9s, Grandma 12s, man missing a stair 29s, bed 32s, 'Into the fridge.' 36s, Grandma watched it twice 43s, face-first into cake 53s, curb 62s, bathtub 64s, 'A man on the stairs.' 65s, shoelace 69s. Longest gap ~12 s (12-29 s, setup only).",
+   "switch": [
+    "Callback chain pays off beautifully: 'a man missing a stair' (29s) -> 'Last Monday's? A man on the stairs.' (65s), and the Grandma gag runs three times. Keep all of it.",
+    "'I still think it's dumb. So am I a hater, or a legend?' (72s) contradicts the whole story: Ezra never hated the trend, he wanted to do it for Ollie. Plant it early ('Everybody dances. Except me, Ezra. I think it's dumb.' at 15s) or change the debate.",
+    "Jet is a one-and-done villain ('Worst dancer alive' 41s) who just copies at 56s; give him one sting at the end ('Jet's already selling Ezra lessons') to pay him off."
+   ],
+   "why": "The funniest script by density and the reveal (every dance started as a fall) is a great recess fact, but the 'hater' debate isn't set up."
+  },
+  "09_goat_in_earmuffs": {
+   "scores": {
+    "hook": 8,
+    "clarity": 8,
+    "bad_guy": 6,
+    "momentum": 7,
+    "jokes": 7,
+    "boom": 7,
+    "outcome": 8,
+    "finish": 6,
+    "makes_sense": 7,
+    "can_make": 7,
+    "heart": 7,
+    "tell_a_friend": 7
+   },
+   "watch_to_end": true,
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "sag": "Strong to 44 s (massage 6s, 'It ate its contract.' 9s, GOAT pun 11s, pink earmuffs 15s, 'Coach calls her lazy.' 21s, water bottles 29s, 'It was a sheep. Coach liked it better.' 36s, 'Coach was already holding the sheep.' 44s), then a 24 s gap 44-68 s (earmuffs fix, comeback, offer) with only a weak 'She stood up and wagged.' (52s).",
+   "switch": [
+    "44-68 s gap: bring the sheep back during the comeback (Coach quietly putting the sheep back in its box at 4-3) to pay off the sheep gag.",
+    "Running gag 'ninety million' pays off ('It ate its contract.' 9s -> 'offered ninety million for Doris' 61s); good. Add 'Doris ate the contract' at the end for a final laugh.",
+    "Plot hole a kid will ask: Doris faints 'every match' (20s) but 'Our fans roared for the first time all season' (57s); fine, but say it was the away crowds, or the hole shows. Soccer guardrails: clean, all fictional."
+   ],
+   "why": "Funny, safe, and earned, but the last third goes quiet and the sell/keep debate is a little easy (keep)."
+  },
+  "10_locked_in_friday": {
+   "scores": {
+    "hook": 8,
+    "clarity": 7,
+    "bad_guy": 6,
+    "momentum": 7,
+    "jokes": 7,
+    "boom": 8,
+    "outcome": 5,
+    "finish": 6,
+    "makes_sense": 5,
+    "can_make": 8,
+    "heart": 5,
+    "tell_a_friend": 8
+   },
+   "watch_to_end": true,
+   "verdict": "ROTTEN",
+   "swipe_line": "none",
+   "sag": "Opening gags good (stretching 6s, 'transferred to one with no doors' 9s, box 16s), 11 s gap 16-27 s, then 'Most of it.' (27s), Dad thumbs-up (38s), 'Feet nowhere near the floor.' (44s), 'Nobody asks the principal for ID' (46s), 11 s gap to 'He'd eaten the rest of the sandwich.' (57s). Short at ~62 s.",
+   "switch": [
+    "Plant never pays off: 'Every weekend, the gym lights stay on.' (12s) points at the gym, but she's in the office; either put her in the gym or cut the line.",
+    "Logic: 'nobody's ever seen our principal leave' (14s) vs '\"At home, I have a bedtime.\"' (49s); if she goes home weekdays someone has seen her leave. A 10-year-old will post that.",
+    "Arlo wins nothing with anything only he has: 'She had the only key. \"Keep my secret, and you're home by one.\"' (50-52s) is handed to him. Let Arlo bargain with the dollar or with what he saw."
+   ],
+   "why": "Twist is great recess material and the sandwich gag pays off, but the clues don't line up and the hero just gets let out."
+  },
+  "11_messi_steals_gold": {
+   "scores": {
+    "hook": 8,
+    "clarity": 5,
+    "bad_guy": 9,
+    "momentum": 8,
+    "jokes": 9,
+    "boom": 6,
+    "outcome": 5,
+    "finish": 8,
+    "makes_sense": 5,
+    "can_make": 6,
+    "heart": 5,
+    "tell_a_friend": 7
+   },
+   "watch_to_end": true,
+   "verdict": "ROTTEN",
+   "swipe_line": "Since I got Ronaldo's jump, Mom's cheese slides toward me.",
+   "sag": "Densest joke track in the round: shelf in a cape 8s, 'still counting' 11s, grandmas 22s, 'Ronaldo peeled it. Then ate it.' 26s, clinking 29s, 'One grandma.' 33s, crayon 36s, 'While I was falling.' 42s, cheese crawling 46s, grandma still counting 55s, half a cape 57s, 'still counting' 66s. No gap over 10 s. Counting gag pays off three times.",
+   "switch": [
+    "Clarity: 'Since I got Ronaldo's jump, Mom's cheese slides toward me.' (19s) only makes sense if you saw Part 1; a cold viewer is lost at the exact line that sets up the climax. Say it plainly: 'Ever since Ronaldo gave me his jump, gold slides toward me. Even Mom's nacho cheese.'",
+    "Outcome: 'I kept mine. Messi got his shelf back. All of it.' (63s) has no reason; and Milo wins with Ronaldo's jump, not something only he has. Give him a beat of why (he's a ball boy: he gives balls back), which also feeds the debate.",
+    "Guardrail flag: the joke structure 'Half the internet says he earned every one. The other half is still counting.' + a cartoon Messi literally stealing gold balls ties the theft gag to his real awards; it's framed as fan opinion and inside 'In this world', so it's inside the brief's line, but it's the closest to it. Keep 'gold ball' only, never imply real votes, and keep Ronaldo 'shook Messi's hand' (60s) so it reads as rivalry, not accusation."
+   ],
+   "why": "Funniest gag-for-gag and the counting gag is great, but a cold viewer won't follow the cheese/jump rule and the give-back ending isn't earned."
+  }
+ }
+}

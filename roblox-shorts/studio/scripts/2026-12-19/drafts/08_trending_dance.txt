@@ -1,0 +1,52 @@
+# Action: comment (lever: Ezra hates the trend and now he IS the trend: hater or legend?)
+# Desk: Meme Comedy, Roast lane   Forced constraint: no dialogue until 30 s (first quote is Ollie's "Stop thinking" at ~31 s)   Theme: funny / roast
+# Roast target: viral dance trends (a new dance every week, everyone copies, nobody knows who starts them). Roasts the THING, no real person, song, app or creator named.
+# Genre: roast comedy   Villain: Jet, who says he started three of the town's dances (wants to stay the town's trend king; posts "Worst dancer alive")   Trend: ragdoll chaos (the fall into the cake) + dance-emote culture
+# Logline: In this town, everybody does the trending dance. Except Ezra, who can't, and needs to do this week's at the door to get into his best friend's birthday.
+# Catch/clue (by 20 s, never explained): Ezra's shoelace won't stay tied; this week's dance "looked like a man missing a stair"; "nobody knows who starts them"   Pays off at: beat 7 (his fall becomes the dance; every dance started as a fall)
+# Heart person: Ollie, best friend (Ezra could lose the party and the friendship)   Running gag: Grandma can't stop dancing / the shoelace
+# Callback line: "a man missing a stair" -> "Last Monday's? A man on the stairs."
+# | # | sec | beat | outcome | joke |
+# | 1 | 0-12 | rule: new dance every Monday noon; news lady mid-sentence; bus at red lights; Grandma can't stop | - | the examples |
+# | 2-3 | 12-20 | nobody knows who starts them; everybody except Ezra: two left feet + shoelace | hero set apart | two left feet |
+# | 3b | 20-24 | Ollie's party: dance at the door, no dance no cake | stake set | - |
+# | 4a | 24-31 | Mon: hop, wobble, flop; looks like a man missing a stair; falls off bed twice | no | bed |
+# | 4b | 31-36 | Tue: Ollie "Let your body go." It went into the fridge | no-and | fridge |
+# | 5 | 36-44 | Wed: Jet posts "Worst dancer alive"; Grandma watched it twice, still dancing | villain move | Grandma |
+# | 6 | 44-50 | Thu: Ollie: "Maybe skip Friday. Jet's coming." Fri: double knot, goes anyway | fall / wrong fix | - |
+# | 7 | 50-62 | knot gives up; spins into the cake; silence; Ollie, Jet, whole party copy; the town does "the Ezra"; Jet's dance was a curb, Grandma's a bathtub, last Monday's a man on the stairs | catch pays off | curb / bathtub |
+# | 8 | 62-70 | the town wants a new one; everyone watches my shoelace; hater or legend? | debate | - |
+# Title: Everyone Does the Trending Dance. Except Me 🕺
+# Pinned comment: Is Ezra a hater or a legend? 🙄 hater / 👑 legend
+In this town, everybody does the trending dance.
+A new one drops every Monday at noon. Everyone stops.
+The news lady did it mid-sentence.
+The bus driver does it at red lights. So does the bus.
+Grandma's still doing last week's. Nobody knows how to stop her.
+Nobody even knows who starts them.
+Everybody dances. Except me, Ezra.
+I have two left feet and a shoelace that won't stay tied.
+But Friday is my best friend Ollie's birthday.
+To get in, you do this week's dance at the door.
+No dance, no cake.
+Monday at noon, it dropped: a hop, a wobble and a flop.
+It looked like a man missing a stair, in slow motion.
+I practised all night. I fell off my bed twice.
+Tuesday, Ollie tried to teach me.
+"Stop thinking," he said. "Let your body go."
+It went. Into the fridge.
+Wednesday, Jet, who says he started three of them, filmed me practising.
+He posted it: "Worst dancer alive."
+The whole town watched. Grandma watched it twice, still dancing.
+Thursday, Ollie wouldn't look at me. "Maybe skip Friday. Jet's coming."
+Friday, I double-knotted my shoelace and went anyway.
+At Ollie's door: hop. Wobble. The knot gave up.
+I tripped, spun three times and flopped face-first into the cake.
+Silence.
+Then Ollie did it. Then Jet. Then the whole party.
+By Monday noon, the whole town was doing my fall. They call it the Ezra.
+Jet showed me where his first dance came from: a curb.
+Grandma's came from the bathtub.
+Last Monday's? A man on the stairs.
+Now the town wants a new one by Monday, and everyone's staring at my shoelace.
+I still think it's dumb. So am I a hater, or a legend?

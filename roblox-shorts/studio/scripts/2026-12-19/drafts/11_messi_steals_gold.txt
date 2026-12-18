@@ -1,0 +1,58 @@
+# Action: comment (lever: earned or stolen? Opening and closing both put the fan debate in the narrator's mouth as opinion ("Half the internet says he earned every one. The other half is still counting."), and Milo makes a call half the viewers would make differently: he hands Messi his whole shelf back. Pinned comment asks the same.)
+# Ending (lever: next part): last line is an open loop into Part 3 (his cape has one more), no ask.
+# Title: In This World, Messi Steals Gold Balls… From Me
+# Pinned comment: Earned or stolen? 🏆 or 🦹
+# Desk: Soccer (Ronaldo vs Messi, PART 2 of ep12)   Forced constraint: a running number (the grandmas' count)   Theme: funny
+# Genre: dumb-funny cartoon heist   Villain: Messi, comic-book trophy thief (wants every gold ball; has never lost one, won't start with a ball boy)   Trend: none
+# Logline: In this world, the best player wins a gold ball, and this year it's Milo the ball boy. Everyone cheers for Messi, except the grandmas, who keep counting his cape, which gets one ball heavier every night.
+# Catch (CLUE by ~15 s, never explained): "Since I got Ronaldo's jump, Mom's cheese slides toward me." (gold follows whoever has the jump)   Pays off at: beat 7 (the cheese crawls to him; he jumps; every gold ball rips out of Messi's cape and flies to him)
+# Heart person: Mom (closed the nacho stand to watch; sits down when he loses, stands back up)   Running gag: counting (the internet, the grandmas, the stolen grandma still counting inside the cape, "still counting" at the end)
+# Callback line: "The other half is still counting." -> "The grandmas are still counting."   Loop: "Every night, there's one more." -> "His cape had one more."
+# Staging: 3 main characters (Milo, Messi, Ronaldo) + Mom + the three grandmas. Places: night stadium with a stage on the pitch, the nacho stand in the stands. Messi = #10 pink kit, purple cape (bulging, clinks), beard; Ronaldo = #7 yellow/blue. Gold balls = plain gold balls, no logos. Medium shots only (no hand close-ups).
+# | # | sec | beat | outcome | joke |
+# | 1 | 0-6 | rule; this year it's a ball boy (Milo, strong entry) | - | ball boy wins |
+# | 1b | 6-12 | Messi keeps a shelf of gold balls in his cape; internet earned vs still counting | - | shelf in a cape / still counting |
+# | 3/5 | 12-17 | Mom closed the stand to watch; Messi has never lost one, wants mine | stake by ~15 s | - |
+# | 2 | 17-24 | clue: Mom's cheese slides toward me; grandmas count his cape, one more every night | clue | cheese / one more |
+# | 4a | 24-29 | plan one: painted orange swap; Ronaldo peels it, eats it | no | ate it |
+# | 4b | 29-38 | plan two: blackout, ten seconds of clinking; my ball, Ronaldo's, whistle, nachos, a grandma | no-and | one grandma |
+# | 6 | 38-48 | Messi onstage with my ball, my name scribbled, his in crayon; crowd cheers; Mom sits down; I charge; he dribbles around me twice | fall + wrong fix | crayon / dribble while falling |
+# | 7 | 48-60 | face down: the cheese crawls 40 rows to me; I jump; cape rips; every gold ball flies to me, grandma still counting; Messi in half a cape; Mom stands | catch pays off | grandma still counting / half a cape |
+# | 8 | 60-70 | Ronaldo good sport; I keep mine, give Messi his shelf back; earned vs counting; mine gone, his cape one more | debate + Part 3 | still counting |
+# Guardrails: cartoon heist only (physical slapstick theft inside "In this world"); real debate only as fan opinion ("half the internet says"); no claim real awards were rigged/bought/voted unfairly; no voters, organisers or officials; no real quotes or real stats (no award counts); no family, bodies, nationality, injuries, money, bribes, gambling, "fraud"/crime words; "Ballon d'Or" not said, "gold ball(s)" only, never "golden balls"; no logos; Messi = booable cartoon schemer, Ronaldo = good sport; no swearing; no ask for likes/comments.
+In this world, the best player wins a gold ball.
+This year, that's me. Milo. The ball boy.
+Messi has a whole shelf of them. He keeps it in his cape.
+Half the internet says he earned every one.
+The other half is still counting.
+Mom closed the nacho stand to watch me get mine.
+Messi has never lost one. He's not starting with me.
+Since I got Ronaldo's jump, Mom's cheese slides toward me.
+The grandmas count Messi's cape every night.
+Every night, there's one more.
+Plan one: Messi swapped my gold ball for a painted orange.
+Ronaldo peeled it. Then ate it.
+Plan two: the stadium lights went out.
+Ten seconds of clinking.
+Lights on. My gold ball, gone. Ronaldo's, gone.
+The ref's whistle. Half the nachos. One grandma.
+Messi walked onstage holding mine.
+My name was scribbled out. His was in crayon.
+Sixty thousand people cheered. For him.
+Mom sat down.
+So I charged him.
+Messi dribbled around me twice. While I was falling.
+Face down in the grass, I saw it.
+Mom's cheese. Crawling down forty rows. Toward me.
+So I got up. I spun. I jumped.
+Messi's cape ripped open.
+Every gold ball inside flew straight at me.
+Mine. Ronaldo's. The whole shelf.
+Out fell the whistle. The nachos. And the grandma, still counting.
+Messi stood there in half a cape.
+Mom stood back up.
+Ronaldo took his own back. Then shook Messi's hand.
+I kept mine. Messi got his shelf back. All of it.
+Half the stadium says he earned every one.
+The grandmas are still counting.
+This morning, mine was gone. His cape had one more.

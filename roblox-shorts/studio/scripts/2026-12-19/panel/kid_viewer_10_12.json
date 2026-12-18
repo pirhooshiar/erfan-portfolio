@@ -1,0 +1,291 @@
+{
+ "analyst": "Kid Viewer 10-12",
+ "scripts": {
+  "01_two_of_my_brother": {
+   "scores": {
+    "hook": 8,
+    "clarity": 8,
+    "bad_guy": 7,
+    "momentum": 7,
+    "jokes": 7,
+    "boom": 8,
+    "outcome": 8,
+    "finish": 6,
+    "makes_sense": 8,
+    "can_make": 8,
+    "heart": 9,
+    "tell_a_friend": 8
+   },
+   "watch_to_end": true,
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "sag": "Two AM volcano / sad potato is the slowest stamp; it picks back up hard at 'Three AM. I woke up. Both of them stood over me.'",
+   "switch": [
+    "'Real brother or better brother: who would you point at?' is spoken out loud; end on 'Real Cal still never says thanks.' and leave the question for the pinned comment",
+    "'So: Nice Cal and Mean Cal.' is just naming what I already saw; cut it",
+    "'Two AM. Nice Cal helped with my volcano project.' is another nice-vs-mean round that doesn't move anything; merge with the hot chocolate or cut to the 3 AM drooling scare sooner"
+   ],
+   "why": "Creepy and funny ('Both said, \"Shrimp.\"'), and the light-switch payoff made me actually feel something; I'd send this to my brother."
+  },
+  "02_i_always_win": {
+   "scores": {
+    "hook": 9,
+    "clarity": 8,
+    "bad_guy": 7,
+    "momentum": 8,
+    "jokes": 8,
+    "boom": 8,
+    "outcome": 9,
+    "finish": 6,
+    "makes_sense": 7,
+    "can_make": 8,
+    "heart": 9,
+    "tell_a_friend": 9
+   },
+   "watch_to_end": true,
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "sag": "Never really sags; Thursday goat is the weakest day, it picks up at 'Bike, chain. Pizza, slice. Trophy, arm.'",
+   "switch": [
+    "'Now I bet a cookie against myself every game. Pip's undefeated. I'm up six hundred cookies.' confused me: if Pip loses cookies to me, how is he undefeated? Make it simpler",
+    "'Would you have taken the house?' is spoken; 'She doesn't know I threw away a house.' is the better last line",
+    "'laundromat' is a word some kids won't know; 'We live above a laundromat' could be 'We live above a washing machine shop' or just 'in one room'"
+   ],
+   "why": "Best first line of the batch, the 'cookie says I lose' trick is genius, and 'A trophy cost him an arm. What does a house cost?' gave me chills; I'd explain this at recess."
+  },
+  "03_lunch_tastes_like": {
+   "scores": {
+    "hook": 7,
+    "clarity": 6,
+    "bad_guy": 4,
+    "momentum": 6,
+    "jokes": 6,
+    "boom": 7,
+    "outcome": 7,
+    "finish": 5,
+    "makes_sense": 6,
+    "can_make": 9,
+    "heart": 7,
+    "tell_a_friend": 6
+   },
+   "watch_to_end": true,
+   "verdict": "ROTTEN",
+   "swipe_line": "Annoyed tastes like broccoli.",
+   "sag": "The three taste examples drag at the start; Monday-Wednesday is the same 'tastes worse' beat three times; picks up at 'Rex leaned over. \"Try his lunch.\"'",
+   "switch": [
+    "'Proud tastes like pizza. Annoyed tastes like broccoli.' is two slow examples before anything happens; keep only 'Left on read tastes like a warm egg.'",
+    "'Jonah says I was the villain. I say three's a crowd.' makes no sense after Sam already said sorry and it's cake again; 'three's a crowd' sounds like Sam wants Rex gone, which nobody set up",
+    "Rule is confusing: my lunch tastes like HIS feelings, but his tastes like MINE; I had to rewind to get why Jonah's sandwich was sour"
+   ],
+   "why": "Sweet and the water-bottle clue is clever, but it's quiet, no real bad guy, and the ending argument is muddy."
+  },
+  "04_ducks_vote_tsunami": {
+   "scores": {
+    "hook": 8,
+    "clarity": 6,
+    "bad_guy": 7,
+    "momentum": 7,
+    "jokes": 9,
+    "boom": 6,
+    "outcome": 6,
+    "finish": 7,
+    "makes_sense": 5,
+    "can_make": 6,
+    "heart": 5,
+    "tell_a_friend": 7
+   },
+   "watch_to_end": true,
+   "verdict": "ROTTEN",
+   "swipe_line": "none",
+   "sag": "Stalls a bit at 'This Monday was my math test.' (stake comes late, ~26 s); jumps too fast at 'Old Pond Elementary. The gym hole. The tsunami.'",
+   "switch": [
+    "'Old Pond Elementary. The gym hole. The tsunami.' is a jump I couldn't follow: why does a tsunami give ducks a pond? Show it, don't list it",
+    "'Midnight: drizzle, four hundred and one to nothing.' kids will do the math in the comments (98 + 2 + 300 = 400); make it add up or say 'every vote'",
+    "'ballots' and 'rigging' are grown-up words; also pudding flood, worm, meteors, tsunami is a LOT of disasters to animate"
+   ],
+   "why": "Funniest world ('The two are ducks.'), but the logic falls apart at the climax and I didn't care about Nell."
+  },
+  "05_whoever_steals_keeps": {
+   "scores": {
+    "hook": 8,
+    "clarity": 7,
+    "bad_guy": 8,
+    "momentum": 8,
+    "jokes": 7,
+    "boom": 9,
+    "outcome": 7,
+    "finish": 7,
+    "makes_sense": 6,
+    "can_make": 8,
+    "heart": 7,
+    "tell_a_friend": 9
+   },
+   "watch_to_end": true,
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "sag": "Pickle and hiccups days are a bit samey; picks up big at 'Kai opened his mouth. Nothing came out.'",
+   "switch": [
+    "'Number one hundred is my best friend, Kai.' then 'I got his pickle. One hundred.' contradicts itself: I thought 100 was going to be the voice; say 'his voice is my hundredth' or count the pickle as the joke on purpose",
+    "'Mom stood up crying. \"That's your voice. The one you had at six.\"' how does Mom know it was gone? Give one earlier hint Mom noticed",
+    "'So my best friend stole from me first. And I stole it back.' explains the twist I just got; cut it and go straight to 'One hundred and two. One of them was always mine.'"
+   ],
+   "why": "The twist that Kai stole it first is crazy and I'd tell my friends; 'Someone stole last Tuesday' is the best joke in the batch."
+  },
+  "06_one_wish_unicorn": {
+   "scores": {
+    "hook": 7,
+    "clarity": 8,
+    "bad_guy": 5,
+    "momentum": 7,
+    "jokes": 7,
+    "boom": 7,
+    "outcome": 8,
+    "finish": 6,
+    "makes_sense": 8,
+    "can_make": 9,
+    "heart": 9,
+    "tell_a_friend": 6
+   },
+   "watch_to_end": true,
+   "verdict": "ROTTEN",
+   "swipe_line": "Monday, I offered her my dessert for a year.",
+   "sag": "Mon/Tue/Wed tries feel small; picks up at 'That night, Dad came home with boxes.'",
+   "switch": [
+    "'Grandpa's no help. He wasted ours on lunch.' repeats the sandwich joke and is just a mood line; cut",
+    "'I got my wish by lying to my little sister. Was I wrong?' explains the moral and asks the question out loud; end on 'She's still at the window with the carrot. \"In case.\"'",
+    "Unicorn wish feels a bit little-kid; my older cousin would skip it. Make Bea's wish weirder or funnier"
+   ],
+   "why": "The carrot at the window made me sad in a good way, but there's no bad guy and it's not something I'd tell at recess."
+  },
+  "07_worst_kid_grade": {
+   "scores": {
+    "hook": 7,
+    "clarity": 7,
+    "bad_guy": 6,
+    "momentum": 7,
+    "jokes": 7,
+    "boom": 5,
+    "outcome": 6,
+    "finish": 6,
+    "makes_sense": 6,
+    "can_make": 9,
+    "heart": 6,
+    "tell_a_friend": 5
+   },
+   "watch_to_end": false,
+   "verdict": "ROTTEN",
+   "swipe_line": "Six groups offered Jun a swap. He said no six times.",
+   "sag": "Wednesday fine print through Thursday is slow; picks up a little at 'So I picked up a marker and drew it instead.'",
+   "switch": [
+    "'At my school, the Rulemaker writes a new rule every Monday.' who is the Rulemaker? A teacher? A kid? I never see his face or know why",
+    "'aorta', 'Left ventricle', 'Every valve' are hard words; the aorta-on-face joke works, the rest goes over my head",
+    "'So, do I go?' is a weak last line; the drawing twist I saw coming from 'My notebooks are full. Not of notes.'"
+   ],
+   "why": "Funny start ('We crawl to lunch now.') but it turns into a school project story and the twist is guessable."
+  },
+  "08_trending_dance": {
+   "scores": {
+    "hook": 8,
+    "clarity": 8,
+    "bad_guy": 6,
+    "momentum": 7,
+    "jokes": 9,
+    "boom": 7,
+    "outcome": 8,
+    "finish": 6,
+    "makes_sense": 6,
+    "can_make": 8,
+    "heart": 5,
+    "tell_a_friend": 7
+   },
+   "watch_to_end": true,
+   "verdict": "ROTTEN",
+   "swipe_line": "none",
+   "sag": "Monday practice night is slow; picks up at 'It went. Into the fridge.' and again at the cake fall",
+   "switch": [
+    "'I still think it's dumb. So am I a hater, or a legend?' contradicts the story: Ezra never said he hated dances, he just couldn't do them",
+    "'Jet showed me where his first dance came from: a curb.' why would the villain suddenly help him? Feels random",
+    "'Thursday, Ollie wouldn't look at me.' Ollie bails then copies the dance first; the friend part has no feelings, add one real moment"
+   ],
+   "why": "Super funny ('So does the bus.', Grandma), and every dance is a fall is a cool reveal, but I didn't feel anything and the ending question doesn't fit."
+  },
+  "09_goat_in_earmuffs": {
+   "scores": {
+    "hook": 8,
+    "clarity": 7,
+    "bad_guy": 6,
+    "momentum": 8,
+    "jokes": 8,
+    "boom": 8,
+    "outcome": 8,
+    "finish": 6,
+    "makes_sense": 8,
+    "can_make": 7,
+    "heart": 7,
+    "tell_a_friend": 7
+   },
+   "watch_to_end": true,
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "sag": "Monday massage is filler; picks up at 'It was a sheep. Coach liked it better.'",
+   "switch": [
+    "'Coach looked at me. The club is broke. The roof leaks on our fans.' comes out of nowhere at the very end; plant the broke club earlier so the sell/keep argument feels real",
+    "'Would you sell her?' is spoken; end on 'Ninety million for a goat in pink earmuffs.'",
+    "'One goat cost ninety million. It ate its contract.' is funny but goes fast; let it land with a beat"
+   ],
+   "why": "Fainting goat is a meme I already love, the earmuffs clue pays off, and 'they mean an actual goat' is a good joke; no real players, guardrails fine."
+  },
+  "10_locked_in_friday": {
+   "scores": {
+    "hook": 9,
+    "clarity": 8,
+    "bad_guy": 7,
+    "momentum": 8,
+    "jokes": 7,
+    "boom": 9,
+    "outcome": 6,
+    "finish": 7,
+    "makes_sense": 6,
+    "can_make": 9,
+    "heart": 6,
+    "tell_a_friend": 8
+   },
+   "watch_to_end": true,
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "sag": "8 PM vending machine is a little slow; picks up at 'Midnight. A light under the principal's office door.'",
+   "switch": [
+    "'At home, I have a bedtime. Here, I make the rules.' so she has parents who never notice she's gone every weekend? Kids will call that out",
+    "'She had the only key.' contradicts the rule 'Whoever's still inside stays till Monday'; if there's a key, the rule isn't a rule",
+    "'So do I keep her secret?' is spoken; end on 'She looked straight at me.'"
+   ],
+   "why": "Best hook and 'She's eleven' made me go WHAT, but the key breaks the rule and the ending feels too easy."
+  },
+  "11_messi_steals_gold": {
+   "scores": {
+    "hook": 7,
+    "clarity": 4,
+    "bad_guy": 7,
+    "momentum": 6,
+    "jokes": 8,
+    "boom": 6,
+    "outcome": 6,
+    "finish": 8,
+    "makes_sense": 4,
+    "can_make": 7,
+    "heart": 5,
+    "tell_a_friend": 8
+   },
+   "watch_to_end": false,
+   "verdict": "ROTTEN",
+   "swipe_line": "Since I got Ronaldo's jump, Mom's cheese slides toward me.",
+   "sag": "Lost me at 6-17 s (Part 1 stuff I never saw); picks up at 'Ronaldo peeled it. Then ate it.' and the grandma falling out of the cape",
+   "switch": [
+    "'Since I got Ronaldo's jump, Mom's cheese slides toward me.' makes zero sense if I didn't see Part 1; what jump? why cheese?",
+    "'Plan one: Messi swapped my gold ball for a painted orange.' sounds like Milo's plan; say 'Messi's plan one'",
+    "'Half the internet says he earned every one. The other half is still counting.' plus the title 'Messi Steals Gold Balls' will get comments, but it reads like saying his real awards are stolen; close to the soccer guardrail line, and 'I kept mine. Messi got his shelf back. All of it.' has no reason why"
+   ],
+   "why": "Messi fans and Ronaldo fans will fight in the comments and the grandma-in-the-cape is hilarious, but a new viewer can't follow it."
+  }
+ }
+}

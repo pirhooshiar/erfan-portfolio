@@ -1,0 +1,330 @@
+{
+  "01_two_of_my_brother": {
+    "lines_total": 36,
+    "flagged": [
+      {
+        "line": "So: Nice Cal and Mean Cal.",
+        "problem": "over-explain",
+        "why": "The two lines before already show it (one made cocoa, one drank it). It labels the joke.",
+        "fix": "CUT"
+      },
+      {
+        "line": "Mean all day. Light on all night. It was always him.",
+        "problem": "over-explain",
+        "why": "'It was always him' explains the payoff the flick and 'Night, Shrimp' just showed.",
+        "fix": "Mean all day. Light on all night."
+      },
+      {
+        "line": "Real brother or better brother: who would you point at?",
+        "problem": "over-explain",
+        "why": "Spoken engagement question: the brief puts the question in the pinned comment, never narrated. Saying it spells out the debate the ending already sets up. The ending already lands on 'Real Cal still never says thanks.'",
+        "fix": "CUT"
+      }
+    ],
+    "cut_words_estimate": 18,
+    "clean_score": 8,
+    "verdict": "tight"
+  },
+  "02_i_always_win": {
+    "lines_total": 33,
+    "flagged": [
+      {
+        "line": "Pip is seven. He's never won anything. Ever.",
+        "problem": "hole",
+        "why": "The power started at twelve, so why was Pip losing before Theo turned twelve? A counting kid will ask.",
+        "fix": "Pip is seven. Since my birthday, he hasn't won anything."
+      },
+      {
+        "line": "A trophy cost him an arm. What does a house cost?",
+        "problem": "ramble",
+        "why": "Repeats 'Trophy, arm' from two lines earlier.",
+        "fix": "What does a house cost?"
+      },
+      {
+        "line": "So I made Pip one last bet. A cookie says I lose this draw.",
+        "problem": "hole",
+        "why": "Top comment: 'why didn't he just rip up the ticket?' Close that door with one image before the bet.",
+        "fix": "I tried to rip up my ticket. It wouldn't rip. So I made Pip one last bet: a cookie says I lose."
+      },
+      {
+        "line": "Now I bet a cookie against myself every game. Pip's undefeated. I'm up six hundred cookies.",
+        "problem": "sense",
+        "why": "Three facts and two-step bet logic in one line. Too much for one listen.",
+        "fix": "Now I bet against myself every game. Pip's undefeated. I'm still winning cookies."
+      },
+      {
+        "line": "Would you have taken the house?",
+        "problem": "over-explain",
+        "why": "Spoken engagement question: the brief puts the question in the pinned comment, never narrated. Saying it spells out the debate the ending already sets up.",
+        "fix": "CUT (end on 'She doesn't know I threw away a house.')"
+      }
+    ],
+    "cut_words_estimate": 22,
+    "clean_score": 7,
+    "verdict": "needs trim"
+  },
+  "03_lunch_tastes_like": {
+    "lines_total": 32,
+    "flagged": [
+      {
+        "line": "It tasted like me. Every day since Rex sat down.",
+        "problem": "ramble",
+        "why": "Jonah's next line ('Three weeks… I ate every bite') says the same thing better.",
+        "fix": "It tasted like me."
+      },
+      {
+        "line": "Jonah says I was the villain. I say three's a crowd.",
+        "problem": "contradiction",
+        "why": "Sam just admitted he was jealous and they made up. 'Three's a crowd' undoes that change and isn't set up.",
+        "fix": "Jonah says I was the villain. I say Rex still took my seat."
+      },
+      {
+        "line": "Whose side are you on?",
+        "problem": "over-explain",
+        "why": "Spoken engagement question: the brief puts the question in the pinned comment, never narrated. Saying it spells out the debate the ending already sets up.",
+        "fix": "CUT"
+      }
+    ],
+    "cut_words_estimate": 12,
+    "clean_score": 8,
+    "verdict": "tight"
+  },
+  "04_ducks_vote_tsunami": {
+    "lines_total": 34,
+    "flagged": [
+      {
+        "line": "Midnight: drizzle, four hundred and one to nothing.",
+        "problem": "hole",
+        "why": "The ducks' 300 ballots were already marked tsunami, and 98 + 2 + 300 = 400, not 401. A kid who counts will comment.",
+        "fix": "At midnight, the ducks swapped every ballot. Drizzle, four hundred to nothing."
+      },
+      {
+        "line": "Three hundred fake votes saved this town. Still cheating?",
+        "problem": "contradiction",
+        "why": "His fake votes almost caused the tsunami, so 'saved this town' is false and gets called out. The spoken question also breaks the pinned-comment rule.",
+        "fix": "The ducks haven't voted tsunami since."
+      },
+      {
+        "line": "Old Pond Elementary. The gym hole. The tsunami.",
+        "problem": "sense",
+        "why": "Three nouns with no verb. On one listen it reads as a list, not a realization. The next line carries it.",
+        "fix": "Old Pond Elementary. The gym hole was where their pond used to be."
+      }
+    ],
+    "cut_words_estimate": 10,
+    "clean_score": 7,
+    "verdict": "needs trim"
+  },
+  "05_whoever_steals_keeps": {
+    "lines_total": 31,
+    "flagged": [
+      {
+        "line": "Monday at lunch, I got his pickle. One hundred.",
+        "problem": "sense",
+        "why": "The count is of talents. A pickle isn't one, and it isn't clear he was trying for the voice and missed. It also clashes with 'Number one hundred is my best friend, Kai.'",
+        "fix": "Monday at lunch, I went for his voice. Got his pickle. One hundred."
+      },
+      {
+        "line": "Tuesday in class: his hiccups. One-oh-one.",
+        "problem": "sense",
+        "why": "Same issue: show that it's a miss.",
+        "fix": "Tuesday, I tried again. Got his hiccups. One-oh-one."
+      },
+      {
+        "line": "So my best friend stole from me first.",
+        "problem": "over-explain",
+        "why": "The whiteboard line just said exactly this.",
+        "fix": "CUT (and change the next line to 'I just stole it back.')"
+      },
+      {
+        "line": "Kai hasn't asked for it back. I haven't offered.",
+        "problem": "hole",
+        "why": "In this world anyone can steal. The comment writes itself: 'why doesn't Kai just steal it back?'",
+        "fix": "Kai could steal it back any time. He hasn't."
+      },
+      {
+        "line": "Who's the real thief?",
+        "problem": "over-explain",
+        "why": "Spoken engagement question: the brief puts the question in the pinned comment, never narrated. Saying it spells out the debate the ending already sets up.",
+        "fix": "CUT"
+      }
+    ],
+    "cut_words_estimate": 14,
+    "clean_score": 7,
+    "verdict": "needs trim"
+  },
+  "06_one_wish_unicorn": {
+    "lines_total": 31,
+    "flagged": [
+      {
+        "line": "Grandpa's no help. He wasted ours on lunch.",
+        "problem": "ramble",
+        "why": "Repeats the sandwich joke from the opening and steps on Grandpa's quiet 'Let her have it' beat. 'Ours' is also confusing, since Dad's wish was the hair.",
+        "fix": "CUT"
+      },
+      {
+        "line": "No unicorn came.",
+        "problem": "over-explain",
+        "why": "The next line (Bea at the window with a carrot) shows it.",
+        "fix": "CUT"
+      },
+      {
+        "line": "I got my wish by lying to my little sister. Was I wrong?",
+        "problem": "over-explain",
+        "why": "Spells out the moral and asks the pinned question out loud. 'In case.' is the stronger last line.",
+        "fix": "CUT (end on '\"In case.\"')"
+      }
+    ],
+    "cut_words_estimate": 19,
+    "clean_score": 8,
+    "verdict": "tight"
+  },
+  "07_worst_kid_grade": {
+    "lines_total": 31,
+    "flagged": [
+      {
+        "line": "He smiled. He loves watching friends split up.",
+        "problem": "over-explain",
+        "why": "The smile plus the fine print already shows the motive.",
+        "fix": "He smiled."
+      },
+      {
+        "line": "Next Monday, every smart group in school wanted me.",
+        "problem": "hole",
+        "why": "Rules change every Monday, so the worst-kid rule should be over. A kid will ask why the groups still care.",
+        "fix": "Next Monday, the Rulemaker kept the rule. Every smart group wanted me."
+      },
+      {
+        "line": "So, do I go?",
+        "problem": "over-explain",
+        "why": "Spoken engagement question: the brief puts the question in the pinned comment, never narrated. Saying it spells out the debate the ending already sets up. End on the villain smiling.",
+        "fix": "CUT"
+      }
+    ],
+    "cut_words_estimate": 9,
+    "clean_score": 8,
+    "verdict": "tight"
+  },
+  "08_trending_dance": {
+    "lines_total": 32,
+    "flagged": [
+      {
+        "line": "The news lady did it mid-sentence.",
+        "problem": "ramble",
+        "why": "Six world lines before the hero, who arrives at ~12 s against the ~10 s target. The bus joke is stronger, so drop this one.",
+        "fix": "CUT"
+      },
+      {
+        "line": "Wednesday, Jet, who says he started three of them, filmed me practising.",
+        "problem": "sense",
+        "why": "The nested clause makes it hard to follow on one listen, and it's the villain's first appearance.",
+        "fix": "Wednesday, Jet filmed me practising. He says he started three dances."
+      },
+      {
+        "line": "Jet showed me where his first dance came from: a curb.",
+        "problem": "contradiction",
+        "why": "Jet wants to stay trend king, so he would never confess this. That breaks the villain's motive.",
+        "fix": "Jet's first dance? Turns out he tripped on a curb."
+      },
+      {
+        "line": "I still think it's dumb. So am I a hater, or a legend?",
+        "problem": "contradiction",
+        "why": "Ezra never said the dance was dumb. He just couldn't do it, so 'still' has nothing to point back to. The question also breaks the pinned-comment rule.",
+        "fix": "CUT (end on 'everyone's staring at my shoelace.')"
+      }
+    ],
+    "cut_words_estimate": 20,
+    "clean_score": 7,
+    "verdict": "needs trim"
+  },
+  "09_goat_in_earmuffs": {
+    "lines_total": 31,
+    "flagged": [
+      {
+        "line": "Roar. Stiff. Goal. Three times by half-time.",
+        "problem": "ramble",
+        "why": "Repeats the line before. Fine as rhythm, but merging the two saves a beat.",
+        "fix": "Roar. Stiff. Goal. Three times by half-time. (cut the line before: 'They roared. Doris went stiff and fell over. They scored.')"
+      },
+      {
+        "line": "Ninety million for a goat in pink earmuffs. Would you sell her?",
+        "problem": "over-explain",
+        "why": "Spoken engagement question: the brief puts the question in the pinned comment, never narrated. Saying it spells out the debate the ending already sets up.",
+        "fix": "Ninety million for a goat in pink earmuffs."
+      }
+    ],
+    "cut_words_estimate": 13,
+    "clean_score": 8,
+    "verdict": "tight"
+  },
+  "10_locked_in_friday": {
+    "lines_total": 28,
+    "flagged": [
+      {
+        "line": "Every weekend, the gym lights stay on. But on Monday, nobody's ever missing.",
+        "problem": "sense",
+        "why": "'Nobody's ever missing' is a confusing way to say nobody's ever been locked in. The clue gets lost.",
+        "fix": "Every weekend, the gym lights stay on. Nobody's ever been locked in."
+      },
+      {
+        "line": "\"At home, I have a bedtime. Here, I make the rules.\"",
+        "problem": "hole",
+        "why": "If she's at school every weekend, a kid will ask where her parents think she is. It's fine for her to just state the motive, but a light patch helps.",
+        "fix": "\"At home, I have a bedtime. My parents think this is sleepaway camp.\""
+      },
+      {
+        "line": "I got my dollar back. So do I keep her secret?",
+        "problem": "ramble",
+        "why": "Repeats 'She handed me my dollar' and asks the pinned question out loud. 'She looked straight at me.' is the better ending.",
+        "fix": "CUT"
+      }
+    ],
+    "cut_words_estimate": 12,
+    "clean_score": 8,
+    "verdict": "tight"
+  },
+  "11_messi_steals_gold": {
+    "lines_total": 36,
+    "flagged": [
+      {
+        "line": "This year, that's me. Milo. The ball boy.",
+        "problem": "hole",
+        "why": "A ball boy doesn't play. New viewers will ask how he's the best player, since the Part 1 context isn't given.",
+        "fix": "This year, that's me. Milo. The ball boy with Ronaldo's jump."
+      },
+      {
+        "line": "Since I got Ronaldo's jump, Mom's cheese slides toward me.",
+        "problem": "sense",
+        "why": "How he 'got' the jump is never explained, and nacho cheese isn't introduced. Two unknowns in one clue line.",
+        "fix": "Ever since Ronaldo taught me his jump, Mom's nacho cheese slides toward me."
+      },
+      {
+        "line": "The grandmas count Messi's cape every night.",
+        "problem": "sense",
+        "why": "'The grandmas' haven't been introduced. Which grandmas?",
+        "fix": "Three grandmas in row one count Messi's cape every night."
+      },
+      {
+        "line": "Plan one: Messi swapped my gold ball for a painted orange.",
+        "problem": "contradiction",
+        "why": "Told as Milo's 'plan one' but it's Messi's. And if the swap worked, Messi already has the ball, so plan two makes no sense.",
+        "fix": "Messi's plan one: swap my gold ball for a painted orange."
+      },
+      {
+        "line": "So I got up. I spun. I jumped.",
+        "problem": "sense",
+        "why": "Nothing links the cheese, the jump and the gold flying out. Kids won't know why jumping works. Telling the rule at the moment it's used is allowed.",
+        "fix": "Cheese is gold. Gold follows the jump. So I jumped."
+      },
+      {
+        "line": "Ronaldo took his own back. Then shook Messi's hand.",
+        "problem": "ramble",
+        "why": "A side beat in the last 10 s, between the climax and the debate line.",
+        "fix": "CUT (or keep only if Ronaldo's good-sport role is needed for Part 3)"
+      }
+    ],
+    "cut_words_estimate": 10,
+    "clean_score": 6,
+    "verdict": "needs trim"
+  }
+}

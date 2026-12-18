@@ -1,0 +1,54 @@
+# Action: comment (lever: Whose side are you on? Sam says three's a crowd; Jonah says Sam was the villain. Kids pick Sam or Jonah.) Share pull: the "left on read" line + "he ate every bite", sent to a best friend.
+# Title: In This World, Lunch Tastes Like How Your Best Friend Feels
+# Pinned comment: Who's right? Sam 🥪 / Jonah 🍋
+# Desk: Heart (writer 1, Dec 19)   Forced constraint: ONE LOCATION ONLY (the same cafeteria table, Monday to Friday; nothing happens anywhere else)
+# Genre: best-friend heart story, the hero is part of the problem   Villain: none on purpose (LESSONS: don't force one); the problem with a face is Sam's sandwich getting worse each day and Rex, the new kid in Sam's old seat   Trend: none
+# Logline: In this world, your lunch tastes like how your best friend feels about you. Everyone's lunch tastes fine, except Sam's, which went from birthday cake to wet sock the week the new kid started sitting with them.
+# Catch (a CLUE by ~20 s, never explained): Jonah finishes every bite of his lunch, then drinks a whole bottle of water.   Pays off at: beat 7 (Sam tastes Jonah's sandwich: sour, his own jealousy, for three weeks)
+# Heart person: best friend Jonah (Sam could lose him: "tastes like nothing" = not best friends)   Running gag: the taste ladder (sock, warm egg, cardboard, almost nothing) + Rex being funnier
+# Callback line: "Rex's jokes are better." -> "I am funnier." (Rex, at the confession)   That's-so-you line: "Left on read tastes like a warm egg."
+# Staging: 3 characters (Sam, Jonah, Rex). One location: the cafeteria table; each day = the same framing, a day card on screen. Taste reactions are face/body shots, never hand close-ups.
+# | # | sec | beat | outcome | joke |
+# | 1 | 0-9 | rule + 3 examples | - | left on read = warm egg |
+# | 2+5 | 9-17 | Jonah since five; six years of cake; last Friday, wet sock | hero problem | wet sock |
+# | 2b | 17-22 | stake: nothing at all = not best friends; the water-bottle clue | stake + clue | - |
+# | 3 | 22-30 | Rex in my seat, laughs at Jonah's jokes, his jokes are better | flaw shown, not explained | "I hate that." |
+# | 4a | 30-34 | Mon: gave Jonah my pudding / warm egg | no | - |
+# | 4b | 34-40 | Tue: my best joke; Rex laughed, Jonah didn't / cardboard | no-and | Rex laughed |
+# | 4c | 40-45 | Wed: "What's wrong?" "Nothing." / my apple tasted like almost nothing | no-and (fall) | - |
+# | 6 | 45-49 | Rex: "Try his lunch." | turn | - |
+# | 7 | 49-60 | Thu: Jonah's sandwich tastes sour: me, three weeks; "I ate every bite. I figured you'd stop." | catch pays off | - |
+# | 7b | 60-68 | the honest line: "I'm jealous of Rex. He's funnier than me." "I am funnier." Jonah laughs. Cake, slightly burnt | yes | burnt cake |
+# | 8 | 68-74 | Jonah: I was the villain. Me: three's a crowd. Whose side? | debate | - |
+In this world, your lunch tastes like how your best friend feels about you.
+Proud tastes like pizza.
+Annoyed tastes like broccoli.
+Left on read tastes like a warm egg.
+Jonah's been my best friend since we were five.
+For six years, my lunch tasted like birthday cake.
+Last Friday, my sandwich tasted like a wet sock.
+Nothing at all means you're not best friends anymore.
+Jonah sat across from me, eating fine.
+He finished every bite. Then a whole bottle of water.
+He's done that every lunch for weeks.
+Since Rex, the new kid, took my seat next to him.
+Rex laughs at Jonah's jokes. Rex's jokes are better.
+I hate that.
+Monday, I gave Jonah my pudding.
+My sandwich: warm egg.
+Tuesday, I told my best joke. Rex laughed. Jonah didn't.
+Cardboard.
+Wednesday, I asked Jonah what was wrong.
+"Nothing," he said.
+My apple tasted like almost nothing.
+Rex leaned over. "Try his lunch."
+Thursday, I took a bite of Jonah's sandwich.
+It was sour. Lemon, old gum, and something mean.
+It tasted like me. Every day since Rex sat down.
+"Three weeks," Jonah said. "I ate every bite. I figured you'd stop."
+So I said it. "I'm jealous of Rex. He's funnier than me."
+Rex nodded. "I am funnier."
+Jonah laughed so hard, water came out his nose.
+Friday: birthday cake. Slightly burnt.
+Jonah says I was the villain. I say three's a crowd.
+Whose side are you on?

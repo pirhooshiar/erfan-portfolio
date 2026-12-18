@@ -1,0 +1,52 @@
+# Action: comment (lever: Who's the real thief? Jett stole his best friend's voice for fame; it turns out Kai stole it from Jett at six. Kids pick Jett or Kai.)
+# Title: In This World, Whatever You Steal Is Yours Forever
+# Pinned comment: Who's the real thief? Jett 🎤 / Kai 🤐
+# Desk: Villain (writer 1, Dec 19)   Forced constraint: A RUNNING NUMBER (Jett's steal count, said at every steal: 99 -> 100 -> 101 -> 102)
+# Genre: villain / the hero is the problem, moral grey   Villain: Jett himself (wants his face on the water tower, where the talent show winner goes forever); the second villain is revealed at the end: Kai, who stole Jett's voice at six   Trend: steal-the-rare-thing (whatever you steal becomes yours), mechanic only
+# Logline: In this world, whatever you steal is yours forever. Everyone locks everything, except nobody can lock a talent, and Jett steals talents. Number one hundred is his best friend's voice.
+# Catch (CLUES by ~20 s, never explained): "every one feels like someone else's shoes" + "Mom says I sang before I could talk."   Pays off at: beat 7 (Kai's voice fits; Mom: "That's your voice." Kai took it at six)
+# Heart person: best friend Kai   Running gag: the steal count (a pickle is number 100, hiccups 101)
+# Callback line: "someone else's shoes" -> "No borrowed shoes."   That's-so-you line: "Someone stole last Tuesday. We skipped straight to Wednesday."
+# Staging: 3 characters (Jett, Kai, Mom in 2 shots). Places: town with locks (gags), school lunch table, classroom, choir room, talent-show stage with the water tower behind, backstage. Kai "writes" on a big whiteboard (medium shot, no hand close-ups). A stolen talent = a small glowing orb that flies into Jett.
+# | # | sec | beat | outcome | joke |
+# | 1 | 0-9 | rule + 6 locks, grandma's purse, Tuesday stolen | - | skipped to Wednesday |
+# | 3 | 9-16 | I steal talents, 99 so far; cartwheel, whistle, principal's moonwalk | hero = villain | moonwalk |
+# | 2 | 16-23 | clue: someone else's shoes; Mom says I sang before I could talk | clue | - |
+# | 5 | 23-33 | number 100: best friend Kai, best voice; talent show winner goes on the water tower; I want that tower | stake + motive | - |
+# | 4a | 33-37 | Mon lunch: got his pickle. 100 | no | pickle |
+# | 4b | 37-41 | Tue class: got his hiccups. 101 | no-and | hiccups |
+# | 4c | 41-49 | Wed choir: took the high note, all of it. 102. Kai opens his mouth: nothing. He looked at me. | yes-but | - |
+# | 7 | 49-60 | Fri: I sing; it fits, no borrowed shoes; crowd screams; principal can't moonwalk (callback joke); Mom: "That's your voice. The one you had at six." | catch pays off | - |
+# | 7b | 60-68 | backstage whiteboard: "I took it at my sixth birthday. You were singing." | twist | - |
+# | 8 | 68-76 | 102, one was mine; my face on the tower; Kai hasn't asked; I haven't offered; who's the real thief? | debate | - |
+In this world, whatever you steal is yours forever.
+Bikes have six locks. Grandma sleeps on her purse.
+Someone stole last Tuesday. We skipped straight to Wednesday.
+I'm Jett. You can lock a bike. You can't lock a talent.
+I've stolen ninety-nine.
+A cartwheel. A whistle. The principal's moonwalk.
+Every one feels like wearing someone else's shoes.
+Mom says I sang before I could talk. I don't remember that.
+Number one hundred is my best friend, Kai.
+Kai has the best voice in town.
+The talent show winner goes on the water tower. Forever.
+I want that tower.
+Monday at lunch, I got his pickle. One hundred.
+Tuesday in class: his hiccups. One-oh-one.
+Wednesday, choir. Kai hit the high note. I took it. All of it.
+One-oh-two.
+Kai opened his mouth. Nothing came out.
+He didn't look scared. He looked at me.
+Friday, I sang Kai's song on stage.
+And it fit. No borrowed shoes. Not even a little.
+The crowd went silent. Then they screamed.
+The principal tried to moonwalk. He can't anymore.
+Mom stood up crying. "That's your voice. The one you had at six."
+Backstage, Kai held up a whiteboard.
+"I took it at my sixth birthday. You were singing. I'm sorry."
+So my best friend stole from me first.
+And I stole it back.
+One hundred and two. One of them was always mine.
+My face is on the water tower now.
+Kai hasn't asked for it back. I haven't offered.
+Who's the real thief?

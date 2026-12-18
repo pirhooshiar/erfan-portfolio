@@ -1,0 +1,291 @@
+{
+ "analyst": "Retention Analyst",
+ "scripts": {
+  "01_two_of_my_brother": {
+   "scores": {
+    "hook": 8,
+    "clarity": 8,
+    "bad_guy": 7,
+    "momentum": 7,
+    "jokes": 8,
+    "boom": 8,
+    "outcome": 8,
+    "finish": 6,
+    "makes_sense": 7,
+    "can_make": 8,
+    "heart": 9,
+    "tell_a_friend": 8
+   },
+   "watch_to_end": true,
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "sag": "Sags 29-40 s: 'So: Nice Cal and Mean Cal.' (a label line) and 'One was smiling. One was drooling.' (a scare that changes nothing). Picks up at 4 AM with 'I'll be the brother you deserve.'",
+   "switch": [
+    "Cut 'So: Nice Cal and Mean Cal.' The hot chocolate already showed it; it is a slow line right at 31 s.",
+    "'Three AM... Both of them stood over me. / One was smiling. One was drooling.' is mood-only in the danger zone; make the copy act (e.g. Nice Cal blocks the hall switch) so it plants the light clue as a threat.",
+    "End on 'Real Cal still never says thanks.' and drop the spoken 'Real brother or better brother: who would you point at?' (the question belongs in the pinned comment)."
+   ],
+   "why": "Cold open is instantly scary and clear, the hall-light clue pays off at the right moment, and 'He was right. I pointed at him anyway.' is a real two-sided gut punch."
+  },
+  "02_i_always_win": {
+   "scores": {
+    "hook": 9,
+    "clarity": 7,
+    "bad_guy": 5,
+    "momentum": 8,
+    "jokes": 8,
+    "boom": 8,
+    "outcome": 8,
+    "finish": 6,
+    "makes_sense": 7,
+    "can_make": 7,
+    "heart": 8,
+    "tell_a_friend": 8
+   },
+   "watch_to_end": true,
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "sag": "Stake (free house) lands late at ~21-24 s after a goldfish/cookie stretch; from Monday on every line escalates. Picks up hard at 'What does a house cost?'.",
+   "switch": [
+    "Problem plus stake arrives at ~23 s ('Friday, the town draws one ticket for a free house.'); move it up into the first 10 s, e.g. right after 'Mine is winning. Anything.'",
+    "'Now I bet a cookie against myself every game. Pip's undefeated. I'm up six hundred cookies.' confuses kids: if Pip is undefeated, who is paying Theo 600 cookies? Simplify to one result.",
+    "Cut the spoken 'Would you have taken the house?'; 'She doesn't know I threw away a house.' already makes the argument."
+   ],
+   "why": "Twist-in-the-first-line hook plus a clean win/loss pattern the viewer decodes a beat before Theo: the best-built momentum on the slate."
+  },
+  "03_lunch_tastes_like": {
+   "scores": {
+    "hook": 8,
+    "clarity": 8,
+    "bad_guy": 5,
+    "momentum": 8,
+    "jokes": 6,
+    "boom": 8,
+    "outcome": 7,
+    "finish": 6,
+    "makes_sense": 8,
+    "can_make": 9,
+    "heart": 8,
+    "tell_a_friend": 8
+   },
+   "watch_to_end": true,
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "sag": "Barely sags; Mon-Wed tries are 1-2 lines each. Slight dip at 'I hate that.' (a filler beat) before Monday.",
+   "switch": [
+    "Sam never says who he is: the entry line 'Jonah's been my best friend since we were five.' needs a sting with his name, e.g. 'I'm Sam, and my lunch thinks my best friend hates me.'",
+    "Jokes dry up after 'Left on read tastes like a warm egg.' until 'I am funnier.' (~25 s gap); give Monday or Wednesday a taste gag.",
+    "'Jonah says I was the villain. I say three's a crowd.' undoes the make-up two lines earlier ('birthday cake'); either keep it as the sting and drop 'Whose side are you on?', or cut it."
+   ],
+   "why": "Relatable premise and the sour-sandwich reveal (the hero is the problem) is a real recess explainer; it is lean, just light on jokes."
+  },
+  "04_ducks_vote_tsunami": {
+   "scores": {
+    "hook": 9,
+    "clarity": 7,
+    "bad_guy": 7,
+    "momentum": 8,
+    "jokes": 9,
+    "boom": 7,
+    "outcome": 7,
+    "finish": 6,
+    "makes_sense": 7,
+    "can_make": 7,
+    "heart": 6,
+    "tell_a_friend": 8
+   },
+   "watch_to_end": true,
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "sag": "Holds through 40 s (meteor, Nell's stare, empty shoebox). Small dip at 'Old Pond Elementary. The gym hole. The tsunami.' (narrator lists the deduction).",
+   "switch": [
+    "Stake lands at ~25 s ('This Monday was my math test. / It was also my little sister Nell's science fair.'); lead Max's entry with Nell, e.g. 'I'm Max. I rig the vote. This week I wrecked my sister's science fair.'",
+    "'Old Pond Elementary. The gym hole. The tsunami.' spells the deduction out; show it (ducks staring into the gym hole) and keep only 'Now I knew what the ducks wanted.'",
+    "Cut the spoken 'Still cheating?'; end on 'Three hundred fake votes saved this town.'"
+   ],
+   "why": "'The ducks always vote tsunami' is the best scroll-stopper here and the joke density is the highest; the heart with Nell is thin."
+  },
+  "05_whoever_steals_keeps": {
+   "scores": {
+    "hook": 9,
+    "clarity": 7,
+    "bad_guy": 8,
+    "momentum": 6,
+    "jokes": 7,
+    "boom": 9,
+    "outcome": 6,
+    "finish": 7,
+    "makes_sense": 6,
+    "can_make": 8,
+    "heart": 6,
+    "tell_a_friend": 9
+   },
+   "watch_to_end": true,
+   "verdict": "FRESH",
+   "swipe_line": "Tuesday in class: his hiccups. One-oh-one.",
+   "sag": "Sags 26-31 s: pickle and hiccups are a stall right at the danger zone (and 'Number one hundred is my best friend' then becomes a pickle). Picks up at 'Kai opened his mouth. Nothing came out.'",
+   "switch": [
+    "'Monday at lunch, I got his pickle. One hundred. / Tuesday in class: his hiccups. One-oh-one.' stalls at 26-31 s and contradicts 'Number one hundred is my best friend, Kai.'; cut to one steal and go to the high note.",
+    "Logic hole: 'Mom stood up crying. \"That's your voice. The one you had at six.\"' Mom never recognised her son's voice coming out of his best friend for six years? Give her a reason (Kai only sang at choir / she'd never heard him).",
+    "'Kai hit the high note. I took it. All of it.' reads as one note, yet Kai goes fully silent and Jett gets the whole voice; say 'I took his voice. All of it.'"
+   ],
+   "why": "Strongest BOOM on the slate (the thief stole back his own voice) and very tell-a-friend, but the pickle/hiccups stall and the Mom logic hole cost it."
+  },
+  "06_one_wish_unicorn": {
+   "scores": {
+    "hook": 8,
+    "clarity": 7,
+    "bad_guy": 4,
+    "momentum": 6,
+    "jokes": 7,
+    "boom": 7,
+    "outcome": 7,
+    "finish": 5,
+    "makes_sense": 6,
+    "can_make": 8,
+    "heart": 9,
+    "tell_a_friend": 6
+   },
+   "watch_to_end": true,
+   "verdict": "ROTTEN",
+   "swipe_line": "Grandpa's no help. He wasted ours on lunch.",
+   "sag": "Sags 27-33 s on the Grandpa beat (two lines that change nothing); picks up at 36 s with Dad's boxes.",
+   "switch": [
+    "Cut the Grandpa beat ('Wednesday, I begged Grandpa... \"Let her have it.\" / Grandpa's no help. He wasted ours on lunch.'): it stalls the danger zone and 'ours' contradicts the rule (Grandpa's wish was his generation's, not theirs).",
+    "Problem plus stake only at ~17 s ('We've moved six times for Dad's job. I want to stay.'); put Sam and the move in the first 10 s and lose one wish-example line.",
+    "'I got my wish by lying to my little sister. Was I wrong?' explains the moral and asks aloud; end on '\"In case.\"'"
+   ],
+   "why": "Warmest ending of the round ('You were practising \"Hi, I'm Sam\" again.'), but the premise isn't twisty enough to retell and the middle stalls."
+  },
+  "07_worst_kid_grade": {
+   "scores": {
+    "hook": 7,
+    "clarity": 7,
+    "bad_guy": 7,
+    "momentum": 7,
+    "jokes": 7,
+    "boom": 6,
+    "outcome": 8,
+    "finish": 6,
+    "makes_sense": 7,
+    "can_make": 8,
+    "heart": 7,
+    "tell_a_friend": 6
+   },
+   "watch_to_end": true,
+   "verdict": "ROTTEN",
+   "swipe_line": "none",
+   "sag": "Steady but flat 38-47 s: 'He smiled. He loves watching friends split up.' tells the villain's motive; 'Nobody breathed.' is mood-only.",
+   "switch": [
+    "The hero's stake is Jun's: 'Jun needs an A, or he loses his spot at science camp.' at ~22 s. Give Nico a stake of his own by 10 s (lose his only friend).",
+    "Cut 'He smiled. He loves watching friends split up.' (tells instead of shows) and 'Nobody breathed.' (mood line).",
+    "'So, do I go?' is a spoken ask; end on 'Up front, the Rulemaker was smiling.'"
+   ],
+   "why": "Clean, sweet and it makes sense, the notebook clue pays off nicely, but nothing in it is twisty enough to explain at recess."
+  },
+  "08_trending_dance": {
+   "scores": {
+    "hook": 7,
+    "clarity": 6,
+    "bad_guy": 5,
+    "momentum": 6,
+    "jokes": 8,
+    "boom": 8,
+    "outcome": 7,
+    "finish": 5,
+    "makes_sense": 6,
+    "can_make": 7,
+    "heart": 5,
+    "tell_a_friend": 7
+   },
+   "watch_to_end": true,
+   "verdict": "ROTTEN",
+   "swipe_line": "Grandma's still doing last week's. Nobody knows how to stop her.",
+   "sag": "Five world-gag lines before the hero; Ezra enters at ~19 s and the stake at ~23 s. Middle holds on jokes; picks up at the cake fall.",
+   "switch": [
+    "The hero's entry is at ~19 s ('Everybody dances. Except me, Ezra.'); cut two of the five world gags and open with Ezra plus the party by 10 s.",
+    "'I still think it's dumb. So am I a hater, or a legend?' contradicts the setup: Ezra was never a hater, he just couldn't dance. The debate lever has nothing planted.",
+    "Jet arrives at ~39 s ('Wednesday, Jet, who says he started three of them...'); plant him by 20 s or his reveal at the end means nothing."
+   ],
+   "why": "Great fall-becomes-the-dance reveal and good gags, but the hero shows up late, the stake is a birthday entry, and the ending debate is invented in the last line."
+  },
+  "09_goat_in_earmuffs": {
+   "scores": {
+    "hook": 7,
+    "clarity": 7,
+    "bad_guy": 6,
+    "momentum": 8,
+    "jokes": 8,
+    "boom": 7,
+    "outcome": 8,
+    "finish": 6,
+    "makes_sense": 8,
+    "can_make": 7,
+    "heart": 7,
+    "tell_a_friend": 7
+   },
+   "watch_to_end": true,
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "sag": "Setup runs long (5 world lines before Rafi, stake at ~24 s); once Monday starts it never sags. 'Roar. Stiff. Goal. Three times by half-time.' is the best danger-zone line on the slate.",
+   "switch": [
+    "Stake at ~24 s ('Lose, and we go down. / And Coach sells Doris.'); cut 'The champions' goat gets a massage before every match.' (Monday's massage can show it) to pull it forward.",
+    "'I'm Rafi, ball boy and goat keeper at Puddlebury Town, in my mum's pink earmuffs.' is a crammed entry; split and add a sting about Doris.",
+    "Drop the spoken 'Would you sell her?'; 'Ninety million for a goat in pink earmuffs.' does the work."
+   ],
+   "why": "Fair-play fainting-goat clue, a clean earned win, and the sell-or-keep ending is a real argument; a slow first 20 s holds it back. Guardrails OK (fictional clubs)."
+  },
+  "10_locked_in_friday": {
+   "scores": {
+    "hook": 9,
+    "clarity": 7,
+    "bad_guy": 7,
+    "momentum": 7,
+    "jokes": 7,
+    "boom": 9,
+    "outcome": 5,
+    "finish": 6,
+    "makes_sense": 7,
+    "can_make": 8,
+    "heart": 6,
+    "tell_a_friend": 9
+   },
+   "watch_to_end": true,
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "sag": "Three clue lines (10-18 s) before the hero appears; 6/8/10 PM is slight (footsteps, empty machine, vent) but short. Picks up hard at 'She's eleven.'",
+   "switch": [
+    "Arlo enters at ~18 s after three clue lines in a row ('Every weekend, the gym lights stay on...', 'nobody's ever seen our principal leave', 'standing on a box'); stacking them reads as explanation. Put Arlo's dollar first and drop one clue into the 8 PM beat.",
+    "Arlo wins with nothing of his own: 'She had the only key. / \"Keep my secret, and you're home by one.\"' Give him a move (he has her secret, he holds the dollar/her juice box) so the outcome is earned.",
+    "Cut the spoken 'So do I keep her secret?'; end on 'She looked straight at me.'"
+   ],
+   "why": "'She's eleven' is the most retellable twist in the round and the hook is instant, but the hero is passive at the climax."
+  },
+  "11_messi_steals_gold": {
+   "scores": {
+    "hook": 8,
+    "clarity": 5,
+    "bad_guy": 9,
+    "momentum": 6,
+    "jokes": 8,
+    "boom": 6,
+    "outcome": 5,
+    "finish": 8,
+    "makes_sense": 5,
+    "can_make": 6,
+    "heart": 5,
+    "tell_a_friend": 7
+   },
+   "watch_to_end": false,
+   "verdict": "ROTTEN",
+   "swipe_line": "Since I got Ronaldo's jump, Mom's cheese slides toward me.",
+   "sag": "Opening 20 s is busy but fun; viewers who missed Part 1 hit a wall at 'Ronaldo's jump' (~18 s). Gags carry 24-40 s; the climax doesn't explain itself.",
+   "switch": [
+    "'Since I got Ronaldo's jump, Mom's cheese slides toward me.' needs Part 1; new viewers don't know the jump, and at the climax ('Mom's cheese. Crawling down forty rows.' -> 'Every gold ball inside flew straight at me.') nothing links cheese to gold. The catch doesn't land.",
+    "'I kept mine. Messi got his shelf back. All of it.' is unmotivated (why give back what he just won?) and isn't shown making Messi happy; give Milo a reason, then the loop 'His cape had one more.'",
+    "Guardrail flag: a real player as the story's thief plus 'Half the internet says he earned every one. / The other half is still counting.' twice reads as hinting his real awards weren't earned; the brief bans real people accused of anything. Keep the theft obviously about the fictional ball boy's ball, cut the 'still counting' insinuation from the narration and leave the debate to the pinned comment."
+   ],
+   "why": "Most commentable villain on the slate and the only clean no-ask loop ending, but it depends on Part 1, the cheese-to-gold catch doesn't make sense, and the real-person-thief framing is a demonetisation/defamation risk."
+  }
+ }
+}

@@ -1,0 +1,50 @@
+# Action: comment (lever: would you sell Doris for ninety million? sell / keep)
+# Desk: Soccer   Forced constraint: an animal sidekick (Doris the goat)   Theme: funny + heart
+# Soccer guardrails: fully fictional clubs and people (Puddlebury Town, "the champions"); no real players, clubs, crests, leagues, sponsors, quotes or stats. Parody of the GOAT debate and transfer fees only. Generic kits in club colours.
+# Genre: soccer comedy   Villain: Coach (wants to keep his job; thinks Doris is the problem and has a replacement ready) + the champions (buy every lucky goat)   Trend: none
+# Logline: In this league, every club keeps a lucky goat on the bench: happy goat, winning team. Every goat is pampered except Doris, Puddlebury Town's goat, who lies stiff for ninety minutes every match, and Rafi, her keeper, has one match to save her from being sold.
+# Catch/clue (by 20 s, never explained): Doris "lies stiff on her side for ninety minutes"; falls over stiff at the club song; Rafi wears his mum's pink earmuffs   Pays off at: beat 7 (she's fainting at the noise, not lazy; the earmuffs make her happy, the team comes back)
+# Heart person: Doris (Rafi could lose her)   Running gag: ninety million (the goat that ate its contract -> the offer for Doris); the pink earmuffs
+# Callback line: "One goat cost ninety million." -> "the champions offered ninety million for Doris."
+# | # | sec | beat | outcome | joke |
+# | 1 | 0-12 | rule; massage goat; 90-million goat ate its contract; the GOAT is an actual goat | - | the examples |
+# | 2-3 | 12-24 | Rafi, ball boy and goat keeper, pink earmuffs; Doris lies stiff, Coach calls her lazy; Saturday: champions, lose = relegated + Doris sold | stake set | earmuffs / lazy |
+# | 4a | 24-29 | Mon: massage like the champions' goat; she head-butts Rafi into the water bottles | no | water bottles |
+# | 4b | 29-33 | Tue: club song on a speaker; she falls over stiff | no-and (clue) | - |
+# | 5 | 33-40 | Wed: Coach's replacement goat arrives in a box; it's a sheep; he likes it better | villain move | sheep |
+# | 6 | 40-50 | Sat: their fans roar, Doris goes stiff, they score; three times; Coach already holding the sheep | fall | three times / sheep |
+# | 7 | 50-64 | realization: she's fainting; earmuffs on Doris; tail up; 4 goals; she stays standing; we stay up | catch pays off | - |
+# | 8 | 64-72 | champions offer ninety million; club broke, roof leaks; would you sell her? | debate | goat in pink earmuffs |
+# Title: Our Lucky Goat Is the Worst in the League 🐐
+# Pinned comment: Sell Doris for 90 million? 💰 sell / 🐐 keep
+In this league, every club keeps a lucky goat on the bench.
+Happy goat, winning team.
+The champions' goat gets a massage before every match.
+One goat cost ninety million. It ate its contract.
+When fans argue about the GOAT, they mean an actual goat.
+I'm Rafi, ball boy and goat keeper at Puddlebury Town, in my mum's pink earmuffs.
+We're last in the league.
+Our goat is Doris. Every match, she lies stiff on her side for ninety minutes.
+Coach calls her lazy.
+Saturday we play the champions. Lose, and we go down.
+And Coach sells Doris.
+Monday, I gave Doris a massage, like the champions' goat.
+She head-butted me into the water bottles.
+Tuesday, I played her the club song on a speaker.
+She fell over stiff.
+Wednesday, Coach's replacement goat arrived in a box.
+It was a sheep. Coach liked it better.
+Saturday. Their fans are the loudest in the league.
+They roared. Doris went stiff and fell over. They scored.
+Roar. Stiff. Goal. Three times by half-time.
+Coach was already holding the sheep.
+That's when I got it. Doris wasn't lazy. She was fainting.
+So I took off my mum's pink earmuffs and put them on Doris.
+She stood up and wagged.
+Second half, we scored. Then again. Then twice more.
+Our fans roared for the first time all season. Doris stayed standing.
+Four-three. We stayed up.
+At the final whistle, the champions offered ninety million for Doris.
+Coach looked at me. The club is broke. The roof leaks on our fans.
+Doris was still wearing my earmuffs.
+Ninety million for a goat in pink earmuffs. Would you sell her?

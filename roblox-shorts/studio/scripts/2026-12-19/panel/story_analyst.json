@@ -1,0 +1,123 @@
+{"analyst": "Story Analyst", "scripts": {
+"01_two_of_my_brother": {
+  "scores": {"hook":8,"clarity":8,"bad_guy":8,"momentum":8,"jokes":8,"boom":8,"outcome":9,"finish":7,"makes_sense":8,"can_make":8,"heart":9,"tell_a_friend":8},
+  "watch_to_end": true, "verdict": "FRESH",
+  "swipe_line": "none",
+  "sag": "Sags slightly at 'So: Nice Cal and Mean Cal.' (a labelling line) and the 3 AM mood beat; picks up hard at 'Point at him. I'll be the brother you deserve.'",
+  "switch": [
+    "The fair-play clue holds: the copy says 'It's only the dark, buddy.' because it can't know about the light, and Mean Cal flicks it on. Keep it exactly. But cut 'So: Nice Cal and Mean Cal.' The hot-chocolate gag already labels them.",
+    "'Tonight I'm home alone with my big brother, Cal.' Mom and Dad exist (the dishes gag), so a kid asks where they are on copy night. Add half a line, e.g. 'Mom and Dad locked themselves in the car.'",
+    "'Real brother or better brother: who would you point at?' The question belongs in the pinned comment. End on 'Real Cal still never says thanks.' That's the sting."
+  ],
+  "why": "Every plant pays off (Shrimp, the hall light, 'Your call, Shrimp' to 'Night, Shrimp'), the villain's motive never wobbles, and 'He was right. I pointed at him anyway.' gives a real two-sided ending."},
+"02_i_always_win": {
+  "scores": {"hook":9,"clarity":8,"bad_guy":6,"momentum":8,"jokes":8,"boom":8,"outcome":9,"finish":7,"makes_sense":7,"can_make":7,"heart":9,"tell_a_friend":9},
+  "watch_to_end": true, "verdict": "FRESH",
+  "swipe_line": "none",
+  "sag": "Never stops. The Mon to Thu win/loss ladder escalates every line, and it peaks at 'A trophy cost him an arm. What does a house cost?'",
+  "switch": [
+    "'Now I bet a cookie against myself every game. Pip's undefeated. I'm up six hundred cookies.' If Theo is up 600, Pip is still paying a cookie every game, so the fix still costs Pip. Is that intended? If so, say it ('That's the cheapest he's ever paid'). If not, flip it: Pip is up the cookies.",
+    "'Bike, chain. Pizza, slice. Trophy, arm.' No trophy was ever shown. Wednesday only says 'I won the spelling bee'. Plant it: 'I won the spelling bee trophy.'",
+    "'Would you have taken the house?' Spoken CTA. End on 'She doesn't know I threw away a house.' and keep the question in the pin."
+  ],
+  "why": "The cookie-bet loophole ('I have never lost a bet') is the cleverest payoff in the batch: he wins with the one thing only he has, and the house he gave up is a real recess debate."},
+"03_lunch_tastes_like": {
+  "scores": {"hook":8,"clarity":8,"bad_guy":5,"momentum":7,"jokes":7,"boom":8,"outcome":6,"finish":6,"makes_sense":7,"can_make":9,"heart":8,"tell_a_friend":8},
+  "watch_to_end": true, "verdict": "FRESH",
+  "swipe_line": "none",
+  "sag": "Monday to Wednesday is three 'no' beats with the same shape (action, then a taste). It picks up at 'Rex leaned over. \"Try his lunch.\"'",
+  "switch": [
+    "'Jonah says I was the villain. I say three's a crowd.' This contradicts the line before it: Sam just confessed jealousy and got the cake back. Here he reverts with no reason, so the debate feels bolted on. Give him a beat that earns it, e.g. Rex still sits in his seat.",
+    "'Rex leaned over. \"Try his lunch.\"' The side character solves the hero's problem. Let Sam notice the water bottle himself, so the clue he was shown actually pays off through him.",
+    "'Proud tastes like pizza. / Annoyed tastes like broccoli.' Two slow example lines. Keep only 'Left on read tastes like a warm egg.'"
+  ],
+  "why": "The reveal (Jonah's sour sandwich is Sam's jealousy, and the water bottle was the clue) is fair play and lands emotionally, but Rex hands over the answer and the last line undoes the arc."},
+"04_ducks_vote_tsunami": {
+  "scores": {"hook":9,"clarity":7,"bad_guy":7,"momentum":7,"jokes":8,"boom":7,"outcome":6,"finish":7,"makes_sense":6,"can_make":6,"heart":6,"tell_a_friend":8},
+  "watch_to_end": true, "verdict": "ROTTEN",
+  "swipe_line": "none",
+  "sag": "Holds through the meteor and Nell's 'Don't you dare'. It flattens at 'Old Pond Elementary. The gym hole. The tsunami.', a recap line that explains the clue aloud.",
+  "switch": [
+    "MAKES-SENSE BREAK: 'Three hundred fake ballots, hidden by the duck pond.' versus 'Now I knew what the ducks wanted. Their pond back.' The ducks already have a pond. A 10-year-old will comment it. Hide the ballots somewhere else, or call it 'the duck puddle'.",
+    "'Three hundred fake votes saved this town. Still cheating?' The fake votes nearly caused the tsunami. Hoses and a new pond saved the town. The debate line needs to match what happened, e.g. 'I rigged it six times and fixed it once.'",
+    "'Old Pond Elementary. The gym hole. The tsunami.' This explains the clue out loud. Show Max staring at the school sign and cut straight to 'So I made them a better one.'"
+  ],
+  "why": "Great dead-serious premise and the ducks out-rig the rigger, but the duck-pond contradiction and an ending line that misstates the plot cap it at 6 for sense."},
+"05_whoever_steals_keeps": {
+  "scores": {"hook":8,"clarity":8,"bad_guy":8,"momentum":8,"jokes":8,"boom":9,"outcome":7,"finish":8,"makes_sense":7,"can_make":8,"heart":7,"tell_a_friend":9},
+  "watch_to_end": true, "verdict": "FRESH",
+  "swipe_line": "none",
+  "sag": "No sag. The running count drives every beat, and it peaks at 'And it fit. No borrowed shoes.'",
+  "switch": [
+    "'Mom says I sang before I could talk. I don't remember that.' A kid would say he'd remember singing until he was six. Change it to 'Mom says I used to sing. I don't remember how.'",
+    "'Monday at lunch, I got his pickle. One hundred.' Why does the steal miss? One word helps: 'I reached for his voice. Got his pickle.' Then the miss reads as the power slipping, not as random.",
+    "'Kai hasn't asked for it back. I haven't offered.' Kai can't ask, because he has no voice. Make that grim joke deliberate ('Kai can't ask for it back. I haven't offered.'). It sharpens the 'real thief' debate."
+  ],
+  "why": "A double-thief twist with fair clues ('someone else's shoes', singing before talking): the best tell-a-friend premise of the batch, and the motive (the water tower) never wobbles."},
+"06_one_wish_unicorn": {
+  "scores": {"hook":7,"clarity":8,"bad_guy":5,"momentum":7,"jokes":7,"boom":8,"outcome":8,"finish":7,"makes_sense":7,"can_make":8,"heart":9,"tell_a_friend":7},
+  "watch_to_end": true, "verdict": "FRESH",
+  "swipe_line": "none",
+  "sag": "Dips at the Grandpa beat ('He looked at his sandwich for a long time.'). Picks up at 'Dad came home with boxes.'",
+  "switch": [
+    "'Grandpa's no help. He wasted ours on lunch.' Grandpa's wish was his generation's, not 'ours' (Dad had his own). Fix: 'He wasted his on lunch.'",
+    "'Was I wrong?' Bea chose with open eyes ('I know. Your eyebrow did the thing.'), so the answer is an easy 'no' and the debate is lopsided. Sharpen it by ending on her: 'She's still at the window with the carrot. \"In case.\"'",
+    "'One thing, out loud together. Same words, same second.' This is a rule, and it's needed, but merge it into 'Now it's our turn' to get the hero's entry in before 10 s."
+  ],
+  "why": "The eyebrow clue pays off perfectly and 'You were practising \"Hi, I'm Sam\" again.' is the biggest heart hit in the batch. It's slightly young for 15, and the debate leans one way."},
+"07_worst_kid_grade": {
+  "scores": {"hook":8,"clarity":7,"bad_guy":7,"momentum":7,"jokes":7,"boom":7,"outcome":7,"finish":6,"makes_sense":6,"can_make":8,"heart":7,"tell_a_friend":6},
+  "watch_to_end": true, "verdict": "ROTTEN",
+  "swipe_line": "none",
+  "sag": "The Wednesday to Thursday 'no' count (six, then a seventh) repeats. It picks up at 'Every fact fell out of my head.'",
+  "switch": [
+    "MAKES-SENSE BREAK: 'Jun shrugged. \"Go. You're an A-plus now.\"' Under the rule a pair of A-plus and A gets an A, which is great, so nothing pushes Nico to leave. The debate has no reason to exist. Give the other groups a concrete pull (e.g. a camp spot of his own).",
+    "'He smiled. He loves watching friends split up.' This states the villain's motive outright. Show it: he reads the swap fine print while looking straight at Jun and Nico.",
+    "'So, do I go?' A spoken CTA on a lopsided question. End on 'Up front, the Rulemaker was smiling.'"
+  ],
+  "why": "Good plant and payoff (notebooks 'not of notes', then the drawn heart), but the ending's choice contradicts the rule the story is built on."},
+"08_trending_dance": {
+  "scores": {"hook":8,"clarity":7,"bad_guy":6,"momentum":8,"jokes":9,"boom":8,"outcome":7,"finish":6,"makes_sense":6,"can_make":7,"heart":5,"tell_a_friend":8},
+  "watch_to_end": true, "verdict": "ROTTEN",
+  "swipe_line": "none",
+  "sag": "Tight throughout. A slight dip at 'Thursday, Ollie wouldn't look at me.' It picks up at 'The knot gave up.'",
+  "switch": [
+    "MAKES-SENSE BREAK: 'I still think it's dumb. So am I a hater, or a legend?' Ezra never hated the trend. He practised all night to join in. The 'hater' side comes from nowhere. Plant it early: 'Everybody dances. Except me. I think it's dumb. Also, I can't.'",
+    "'Maybe skip Friday. Jet's coming.' Ollie betrays him, then copies the fall, and that is never addressed. The best friend is the heart, so give him one line after the cake.",
+    "'Jet, who says he started three of them' pays off well with 'a curb'. Keep it. But cut 'I practised all night. I fell off my bed twice.' The fridge joke covers the same beat."
+  ],
+  "why": "The funniest reveal in the batch (every dance started as a fall), but the closing debate asks about a trait the hero never had."},
+"09_goat_in_earmuffs": {
+  "scores": {"hook":8,"clarity":8,"bad_guy":7,"momentum":8,"jokes":8,"boom":8,"outcome":8,"finish":7,"makes_sense":7,"can_make":6,"heart":7,"tell_a_friend":7},
+  "watch_to_end": true, "verdict": "FRESH",
+  "swipe_line": "none",
+  "sag": "Steady escalation. Strongest at 'Roar. Stiff. Goal.'",
+  "switch": [
+    "'Every match, she lies stiff on her side for ninety minutes.' versus 'Our fans roared for the first time all season.' If home fans never roar, what knocks her out at home games? Make it 'every away fan, every whistle, every song'.",
+    "'Tuesday, I played her the club song on a speaker. She fell over stiff.' Rafi seeing noise, then faint, on Tuesday and only getting it Saturday reads slow. Make it ambiguous (she falls over while he's cheering) or have Coach turn it off.",
+    "'Ninety million for a goat in pink earmuffs. Would you sell her?' Spoken CTA. 'The club is broke. The roof leaks on our fans.' is a strong two-sided setup, so end on 'Doris was still wearing my earmuffs.'"
+  ],
+  "why": "A clean fair-play clue (fainting, not lazy, plus earmuffs) and a real money-versus-love debate, kept fully fictional within the soccer guardrails. It's crowd-heavy to make."},
+"10_locked_in_friday": {
+  "scores": {"hook":8,"clarity":7,"bad_guy":7,"momentum":7,"jokes":7,"boom":8,"outcome":5,"finish":6,"makes_sense":5,"can_make":8,"heart":5,"tell_a_friend":7},
+  "watch_to_end": true, "verdict": "ROTTEN",
+  "swipe_line": "none",
+  "sag": "The 6 PM to 10 PM beats are atmosphere with no choice made by Arlo. It picks up at 'Principal Grady. Dinosaur pajamas.'",
+  "switch": [
+    "MAKES-SENSE BREAK: 'She had the only key.' contradicts the rule 'Whoever's still inside stays till Monday.' If a key exists, the world's rule is fake. Cut the key and let her deal be about something else (she knows the vent route).",
+    "'At home, I have a bedtime. Here, I make the rules.' If she's home on weekdays with a bedtime, who covers for her missing every weekend? A kid asks. Make it 'At home, I have a bedtime. Here, nobody checks.' and imply her parents think she's at a sleepover.",
+    "The hero wins nothing with something only he has. He just opens a door. Also the hero's entry 'I'm Arlo.' arrives after three clue lines, so the hero and problem land at about 12 s. Move 'I'm Arlo' up."
+  ],
+  "why": "The 'principal is eleven' reveal is genuinely tell-a-friend and fairly clued (the box, the small footsteps), but the key breaks the world's rule and Arlo is a passenger in his own story."},
+"11_messi_steals_gold": {
+  "scores": {"hook":7,"clarity":4,"bad_guy":8,"momentum":7,"jokes":8,"boom":5,"outcome":4,"finish":7,"makes_sense":4,"can_make":4,"heart":5,"tell_a_friend":6},
+  "watch_to_end": false, "verdict": "ROTTEN",
+  "swipe_line": "Since I got Ronaldo's jump, Mom's cheese slides toward me.",
+  "sag": "Confusing from 0:15 (Part 1 recap needed). Funny again during plan two ('One grandma.'), then lost at 'I kept mine. Messi got his shelf back.'",
+  "switch": [
+    "CLARITY/SENSE BREAK: 'Since I got Ronaldo's jump, Mom's cheese slides toward me.' This makes no sense to anyone who missed Part 1, and the rule it hints at (gold follows the jump) is never established, so 'Every gold ball inside flew straight at me.' feels like magic, not a payoff. Plant a cold-read clue instead.",
+    "'I kept mine. Messi got his shelf back. All of it.' This is unmotivated. Milo just watched him steal Ronaldo's, the whistle and a grandma. Then 'This morning, mine was gone.' undoes the win, so the hero ends with nothing he earned.",
+    "GUARDRAIL FLAG: 'Half the internet says he earned every one. / The other half is still counting.' This sits directly after he is shown stealing gold balls, so the fan-opinion line turns into an implied claim that a real person's real awards were stolen. The brief bars implying real misconduct. Keep the cartoon heist, but cut the earned/counting line pair or make it clearly about the fictional cape. It also has more than 4 characters (Milo, Messi, Ronaldo, Mom, grandmas) in a 60,000-person stadium."
+  ],
+  "why": "The jokes are strong, but it needs Part 1 to follow, the climax rests on an unplanted rule, the ending reverses for no reason, and the real-person 'still counting' line is the riskiest in the batch."}
+}}

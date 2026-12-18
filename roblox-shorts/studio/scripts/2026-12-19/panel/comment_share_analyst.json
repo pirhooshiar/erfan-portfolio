@@ -1,0 +1,324 @@
+{
+ "analyst": "Comment & Share Analyst",
+ "scripts": {
+  "01_two_of_my_brother": {
+   "scores": {
+    "hook": 8,
+    "clarity": 8,
+    "bad_guy": 8,
+    "momentum": 8,
+    "jokes": 7,
+    "boom": 8,
+    "outcome": 9,
+    "finish": 6,
+    "makes_sense": 8,
+    "can_make": 8,
+    "heart": 8,
+    "tell_a_friend": 8
+   },
+   "watch_to_end": true,
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "sag": "Midnight-to-3 AM test beats are a list ('Two AM. Nice Cal helped with my volcano project.'); picks up at 'Point at him. I'll be the brother you deserve.'",
+   "switch": [
+    "Brief: the engagement question goes in the pinned comment, not spoken. Cut the last line 'Real brother or better brother: who would you point at?' and end on 'Real Cal still never says thanks.' (best closer in the batch, a perfect two-sided sting).",
+    "'Mean all day. Light on all night. It was always him.' is the share line; cut 'It was always him.' so the line stands alone and gets quoted in comments.",
+    "'He was right.' is the comment engine (half will say keep the fake): protect it, and add one Copy-Cal sting before it so the fake is lovable, not just nice."
+   ],
+   "why": "Best two-sided ending in the batch: the fake really was the better brother and he still points, so 'real vs better' splits the comments naturally.",
+   "comment_pull": 9,
+   "share_pull": 8,
+   "best_pinned": "Real brother or better brother? 🔦 real / 😇 better"
+  },
+  "02_i_always_win": {
+   "scores": {
+    "hook": 8,
+    "clarity": 8,
+    "bad_guy": 6,
+    "momentum": 8,
+    "jokes": 8,
+    "boom": 8,
+    "outcome": 8,
+    "finish": 6,
+    "makes_sense": 7,
+    "can_make": 8,
+    "heart": 8,
+    "tell_a_friend": 7
+   },
+   "watch_to_end": true,
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "sag": "Mon-Thu win/loss pairs are a pattern by Tuesday; picks up at 'A trophy cost him an arm. What does a house cost?'",
+   "switch": [
+    "Brief: the engagement question goes in the pinned comment, not spoken. Cut the last line 'Would you have taken the house?' and end on 'She doesn't know I threw away a house.'",
+    "The debate is one-sided (almost nobody says 'trade your brother for a house'); give the house a real cost to losing it: 'Mom sleeps on the couch' should hit harder, e.g. Mom's back, so 'take the house' becomes defensible.",
+    "'Pip handed me a cookie. Four hundred and one.' needs a beat to parse (who won the bet?); 'He paid me my cookie. Four hundred and one.' is clearer."
+   ],
+   "why": "Lovely brother payoff and a sendable goldfish line, but the choice is too obviously right to fight about.",
+   "comment_pull": 6,
+   "share_pull": 7,
+   "best_pinned": "Free house for your family vs. your little brother's luck: which do you take? 🏠 / 🍪"
+  },
+  "03_lunch_tastes_like": {
+   "scores": {
+    "hook": 9,
+    "clarity": 8,
+    "bad_guy": 6,
+    "momentum": 7,
+    "jokes": 7,
+    "boom": 8,
+    "outcome": 8,
+    "finish": 6,
+    "makes_sense": 8,
+    "can_make": 9,
+    "heart": 8,
+    "tell_a_friend": 8
+   },
+   "watch_to_end": true,
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "sag": "Mon-Wed (pudding / joke / apple) slows; picks up at 'Rex leaned over. \"Try his lunch.\"'",
+   "switch": [
+    "Brief: the engagement question goes in the pinned comment, not spoken. Cut the last line 'Whose side are you on?' and end on 'Jonah says I was the villain. I say three's a crowd.'",
+    "'Left on read tastes like a warm egg.' is the best share line in the batch; it's at 0:05, so echo it near the end so it's the line people screenshot.",
+    "Sides are lopsided (Sam admits 'I'm jealous of Rex'); give Sam one real grievance, e.g. Jonah stopped saving his seat, so 'three's a crowd' has defenders."
+   ],
+   "why": "Most relatable premise for sending to a best friend; the Sam-vs-Jonah call needs Sam to have a better case.",
+   "comment_pull": 7,
+   "share_pull": 9,
+   "best_pinned": "Who was the real villain? Sam 🥪 / Jonah 🍋"
+  },
+  "04_ducks_vote_tsunami": {
+   "scores": {
+    "hook": 9,
+    "clarity": 7,
+    "bad_guy": 8,
+    "momentum": 6,
+    "jokes": 9,
+    "boom": 7,
+    "outcome": 7,
+    "finish": 6,
+    "makes_sense": 6,
+    "can_make": 8,
+    "heart": 6,
+    "tell_a_friend": 8
+   },
+   "watch_to_end": true,
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "sag": "'This Monday was my math test... She'd spent a month building a volcano.' is set-up talk; picks up at 'Webbed footprints led to the town hall.'",
+   "switch": [
+    "Brief: the engagement question goes in the pinned comment, not spoken. Cut the last line '...Still cheating?' and end on 'Three hundred fake votes saved this town.'",
+    "Logic hole kids will count: 'Ninety-eight votes to two' + 300 ballots = 400, but 'four hundred and one to nothing'; either fix the math or make the +1 a joke (Nell's vote).",
+    "'Three hundred fake votes saved this town' is shaky: Max caused the danger, so make the claim his spin and let Nell undercut it, which doubles the argument."
+   ],
+   "why": "'Still cheating?' is a strong, safe split (rules vs results), and the ducks give it a meme face.",
+   "comment_pull": 8,
+   "share_pull": 7,
+   "best_pinned": "He rigged it, but it saved the town. Cheater or hero? 🗳️ / 🦆"
+  },
+  "05_whoever_steals_keeps": {
+   "scores": {
+    "hook": 9,
+    "clarity": 8,
+    "bad_guy": 8,
+    "momentum": 8,
+    "jokes": 8,
+    "boom": 9,
+    "outcome": 8,
+    "finish": 7,
+    "makes_sense": 8,
+    "can_make": 8,
+    "heart": 7,
+    "tell_a_friend": 9
+   },
+   "watch_to_end": true,
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "sag": "Pickle/hiccups (steals 100-101) are a joke beat, not plot; picks up at 'Kai hit the high note. I took it. All of it.'",
+   "switch": [
+    "Brief: the engagement question goes in the pinned comment, not spoken. Cut the last line 'Who's the real thief?' and end on 'Kai hasn't asked for it back. I haven't offered.' (and Kai can't ask: he has no voice, a dark sting viewers will point out themselves).",
+    "'So my best friend stole from me first. And I stole it back.' explains the twist the viewer just saw; cut to 'One hundred and two. One of them was always mine.'",
+    "'Someone stole last Tuesday. We skipped straight to Wednesday.' is the share line; keep it in the first 6 s."
+   ],
+   "why": "True moral grey with two guilty best friends: 'who's the real thief' has no right answer, which is exactly what fills a comment section.",
+   "comment_pull": 9,
+   "share_pull": 8,
+   "best_pinned": "Who's the real thief? Jett 🎤 / Kai 🤐"
+  },
+  "06_one_wish_unicorn": {
+   "scores": {
+    "hook": 8,
+    "clarity": 8,
+    "bad_guy": 5,
+    "momentum": 8,
+    "jokes": 8,
+    "boom": 8,
+    "outcome": 8,
+    "finish": 6,
+    "makes_sense": 8,
+    "can_make": 9,
+    "heart": 9,
+    "tell_a_friend": 8
+   },
+   "watch_to_end": true,
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "sag": "'Wednesday, I begged Grandpa... He wasted ours on lunch.' is the slowest stretch; picks up at 'That night, Dad came home with boxes.'",
+   "switch": [
+    "Brief: the engagement question goes in the pinned comment, not spoken. Cut the last line '...Was I wrong?' and end on 'She's still at the window with the carrot. \"In case.\"'",
+    "'I got my wish by lying to my little sister.' explains the moral; cut it, the carrot already says it.",
+    "Make the split sharper: Bea knew and chose it, so many will say 'not wrong'; one line of Bea's loss (she gave the unicorn up for him) keeps 'wrong' alive."
+   ],
+   "why": "Biggest heart in the batch and a fair moral question, but Bea's reveal half-answers it for viewers.",
+   "comment_pull": 7,
+   "share_pull": 7,
+   "best_pinned": "Was Sam wrong to lie to Bea? 🦄 wrong / 🏠 worth it"
+  },
+  "07_worst_kid_grade": {
+   "scores": {
+    "hook": 7,
+    "clarity": 7,
+    "bad_guy": 6,
+    "momentum": 7,
+    "jokes": 8,
+    "boom": 6,
+    "outcome": 7,
+    "finish": 6,
+    "makes_sense": 7,
+    "can_make": 9,
+    "heart": 6,
+    "tell_a_friend": 6
+   },
+   "watch_to_end": true,
+   "verdict": "ROTTEN",
+   "swipe_line": "'Our project: the human heart. We present Friday.'",
+   "sag": "Mon/Tue study gags stall; picks up at 'Thursday, I saw the camp letter in Jun's bag.'",
+   "switch": [
+    "Brief: the engagement question goes in the pinned comment, not spoken. Cut the last line 'So, do I go?' and end on 'Up front, the Rulemaker was smiling.'",
+    "'He smiled. He loves watching friends split up.' explains the villain; cut the second sentence.",
+    "The ending choice is soft (Jun says 'Go'); raise it: the A-plus group is going to the same camp, so 'stay' costs Nico something."
+   ],
+   "why": "Solid school story, but 'stay or go' feels like a homework question, not a fight.",
+   "comment_pull": 6,
+   "share_pull": 5,
+   "best_pinned": "Stay with Jun or join the A-plus group? 🤝 stay / 📈 go"
+  },
+  "08_trending_dance": {
+   "scores": {
+    "hook": 8,
+    "clarity": 8,
+    "bad_guy": 6,
+    "momentum": 7,
+    "jokes": 9,
+    "boom": 8,
+    "outcome": 7,
+    "finish": 6,
+    "makes_sense": 7,
+    "can_make": 8,
+    "heart": 5,
+    "tell_a_friend": 8
+   },
+   "watch_to_end": true,
+   "verdict": "ROTTEN",
+   "swipe_line": "none",
+   "sag": "'Grandma watched it twice, still dancing' is the last gag before Thursday sags; picks up at 'The knot gave up.'",
+   "switch": [
+    "Brief: the engagement question goes in the pinned comment, not spoken. Cut the last line 'So am I a hater, or a legend?' and end on 'everyone's staring at my shoelace.'",
+    "The debate is unearned: Ezra never hates the trend, he just can't do it; 'I still think it's dumb' appears for the first time in the last line. Plant it early or change the question.",
+    "'Jet showed me where his first dance came from: a curb.' is the best roast; the better split is 'Are dance trends all just falls?' (yes/no)."
+   ],
+   "why": "Funniest share-bait (the bus dancing, Grandma) but the pinned question asks about a stance the script never sets up.",
+   "comment_pull": 5,
+   "share_pull": 8,
+   "best_pinned": "Every trending dance started as someone falling. True or cap? 🧢 / 🤸"
+  },
+  "09_goat_in_earmuffs": {
+   "scores": {
+    "hook": 8,
+    "clarity": 8,
+    "bad_guy": 7,
+    "momentum": 8,
+    "jokes": 9,
+    "boom": 8,
+    "outcome": 8,
+    "finish": 6,
+    "makes_sense": 8,
+    "can_make": 8,
+    "heart": 7,
+    "tell_a_friend": 8
+   },
+   "watch_to_end": true,
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "sag": "'Coach liked it better.' then a jump to Saturday; fine. 'Second half, we scored. Then again. Then twice more.' rushes the payoff.",
+   "switch": [
+    "Brief: the engagement question goes in the pinned comment, not spoken. Cut the last line '...Would you sell her?' and end on 'Doris was still wearing my earmuffs.'",
+    "'The club is broke. The roof leaks on our fans.' is what makes 'sell' defensible: keep it; that's why this split works.",
+    "'When fans argue about the GOAT, they mean an actual goat.' is safe, fictional parody of the debate; good, stays within guardrails (no real names)."
+   ],
+   "why": "Best clean soccer debate: ninety million vs a goat you love, with a broke club making both sides fair.",
+   "comment_pull": 8,
+   "share_pull": 7,
+   "best_pinned": "Ninety million for Doris. Sell or keep? 💰 sell / 🐐 keep"
+  },
+  "10_locked_in_friday": {
+   "scores": {
+    "hook": 9,
+    "clarity": 8,
+    "bad_guy": 7,
+    "momentum": 7,
+    "jokes": 7,
+    "boom": 8,
+    "outcome": 6,
+    "finish": 5,
+    "makes_sense": 5,
+    "can_make": 8,
+    "heart": 5,
+    "tell_a_friend": 8
+   },
+   "watch_to_end": true,
+   "verdict": "ROTTEN",
+   "swipe_line": "none",
+   "sag": "6 PM/8 PM/10 PM beats are mood; picks up at 'Principal Grady. Dinosaur pajamas.'",
+   "switch": [
+    "SAFETY: '\"Keep my secret, and you're home by one.\"' plus pinned 'Keep her secret?' is the 'authority figure, alone at midnight, asks a kid to keep a secret' pattern; even though she's 11 it reads like the thing kids are taught to tell about. Recast the deal (she swaps keys for his silence about the gym, not a secret) and change the pinned question.",
+    "Logic hole: Dad is in the parking lot all night and never calls anyone; 'Dad watched the whole thing... Thumbs-up.' invites 'why didn't he call the police'.",
+    "Brief: the engagement question goes in the pinned comment, not spoken. Cut the last line 'So do I keep her secret?' and end on 'She looked straight at me.'"
+   ],
+   "why": "Great twist and share line ('Nobody asks the principal for ID'), but the 'keep my secret' ending is the one engagement hook I would not pin on a kids' channel.",
+   "comment_pull": 7,
+   "share_pull": 8,
+   "best_pinned": "An 11-year-old secretly running your school: worse or better than now? 😬 worse / 😎 better"
+  },
+  "11_messi_steals_gold": {
+   "scores": {
+    "hook": 7,
+    "clarity": 4,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 8,
+    "boom": 6,
+    "outcome": 5,
+    "finish": 6,
+    "makes_sense": 4,
+    "can_make": 6,
+    "heart": 5,
+    "tell_a_friend": 7
+   },
+   "watch_to_end": true,
+   "verdict": "ROTTEN",
+   "swipe_line": "'Since I got Ronaldo's jump, Mom's cheese slides toward me.'",
+   "sag": "Plans one/two are gag-only; picks up at 'Mom's cheese. Crawling down forty rows.'",
+   "switch": [
+    "SAFETY (worst problem in the batch): 'Half the internet says he earned every one. The other half is still counting.' sits right after 'He keeps it in his cape' and, with pinned 'Earned or stolen?', asks viewers whether a REAL player's REAL awards were stolen. That's a real person implied of real misconduct, not a fictional debate; it will pull comments by starting a fan war. Cut both 'earned every one' lines and point the debate at the cartoon heist.",
+    "Contradiction: 'I kept mine. Messi got his shelf back. All of it.' right after the shelf flew to Milo, then 'This morning, mine was gone.' Why return a thief's loot? Make it Milo's choice the comments argue about.",
+    "Clarity: 'Since I got Ronaldo's jump' needs Part 1; a new viewer doesn't know what the jump is, so the payoff ('I jumped') lands flat for cold viewers."
+   ],
+   "why": "Highest raw comment pull, but the wrong kind: it gets comments by questioning a real athlete's real awards, which breaks the safe-controversy rule.",
+   "comment_pull": 10,
+   "share_pull": 6,
+   "best_pinned": "Milo gave cartoon Messi the whole shelf back. Genius or soft? 🧠 / 🧈"
+  }
+ }
+}
