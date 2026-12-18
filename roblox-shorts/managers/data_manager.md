@@ -4,7 +4,7 @@
 > Stats: **YouTube Data API v3** (`https://www.googleapis.com/youtube/v3/channels|playlistItems|videos?part=snippet,statistics,contentDetails`,
 > 50 IDs per `videos` call; key is a network secret on host www.googleapis.com, header X-goog-api-key, injected by the proxy, never in chat or files).
 > Until the key works: **YouTube RSS** `https://www.youtube.com/feeds/videos.xml?channel_id=UCut6Y45res_zQqWS9jUSt1g` (last 15 uploads with views + likes, no key) plus **scrapetube** (Shorts IDs) and **oEmbed** (titles). No comments or subs this way. Transcripts are blocked from cloud IPs:
-> skip them (later: yt-dlp on the owner's Mac). Never use the owner's cookies. The Apify lines below are history.
+> skip them (later: yt-dlp on the owner's Mac). **Morning report starts with the Video Pulse line** from `studio/pulse/pulse.json` (run `python3 studio/pulse/pulse.py` first): one line, e.g. "ep07 climbing, 2.1x usual; ep06 stalled at 77". Never use the owner's cookies. The Apify lines below are history.
 
 
 The Community Lead (`comment_manager.md`), Analyst, Trend Scout and Release Scheduler report to you;
