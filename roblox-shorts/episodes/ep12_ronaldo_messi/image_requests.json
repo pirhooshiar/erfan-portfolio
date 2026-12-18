@@ -10,8 +10,11 @@
    "47ee4298-bcb7-4293-823a-1da3b44d409c"
   ],
   "prompt": "Night stadium. the number 7 footballer in the yellow and blue kit from the reference mid-air in a huge spinning celebration jump on the pitch, a blast of glowing gold energy bursting out of him and up into every floodlight, the whole stadium lighting up gold, crowd cheering. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood.",
-  "job_id": "494ccc66-88ee-4f3c-ad40-9317d97a4661",
-  "clip_credits": 3
+  "job_id": "60a91933-9cdc-4ac9-b384-54f744d3aee6",
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "motion": "The number 7 footballer spins in mid-air and lands his celebration jump; a blast of gold light bursts out of him and every floodlight flares gold; the crowd leaps up cheering. Camera pushes in. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, flat block hands with no fingers, flat decal faces, natural skin. No text, no new characters, no extra balls. Smooth, lively motion.",
+  "clip_job": "92230d6f-6bd7-4976-ba0c-fdb7f3d10047"
  },
  {
   "index": 1,
@@ -24,7 +27,10 @@
   ],
   "prompt": "In the packed stadium stands, the three grandmas in lilac, mint and peach cardigans from the reference doing push-ups in the aisle, glowing faintly gold, fans cheering around them. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood.",
   "job_id": "0a6e0738-ebb8-4705-8974-bf8be4d1a4c7",
-  "clip_credits": 3
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "motion": "The three grandmas do fast push-ups in the aisle, glowing gold, fans cheering and clapping around them. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, flat block hands with no fingers, flat decal faces, natural skin. No text, no new characters, no extra balls. Smooth, lively motion.",
+  "clip_job": "9e69f57f-7636-426e-a8f8-827a27abebfb"
  },
  {
   "index": 2,
@@ -33,11 +39,16 @@
   "end": 4.8,
   "method": "G",
   "refs": [
-   "46de4559-1a50-47e0-be6d-2e3e712d6692"
+   "575bc47b-9055-484b-8386-2a1908d02dab"
   ],
-  "prompt": "On the stadium pitch, the number 10 footballer in the pink kit with purple cape from the reference standing alone with arms crossed, his shiny purple cape blowing dramatically, jealous side-eye toward the celebrating crowd. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood.",
-  "job_id": "bc491959-e12f-4983-998d-8011b083f8bb",
-  "clip_credits": 3
+  "prompt": "On the stadium pitch, the number 10 footballer in the pink kit with purple cape from the reference standing alone with arms crossed, his shiny purple cape blowing dramatically, jealous side-eye toward the celebrating crowd. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood. The #10 footballer has a full thick brown beard covering his jaw (not a goatee) and a grey tattoo sleeve of stars and roses on his right block arm, exactly as in his reference.",
+  "job_id": "91a3464c-6ac2-4ba2-8e16-dba0684b5f80",
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "motion": "The number 10 footballer crosses his arms tighter, his purple cape billows in the wind, he side-eyes the celebrating crowd and huffs. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, flat block hands with no fingers, flat decal faces, natural skin. No text, no new characters, no extra balls. Smooth, lively motion.",
+  "clip_job": "5455a18a-f207-4802-b512-63c3ea08eae8",
+  "old_job_id": "bc491959-e12f-4983-998d-8011b083f8bb",
+  "old_clip_job": "fcf3b34b-5a56-4f3a-b86d-9df55f20bdb7"
  },
  {
   "index": 3,
@@ -47,11 +58,16 @@
   "method": "G",
   "refs": [
    "21180bcc-8dac-4ce1-b917-3eaa4e6d6a7a",
-   "46de4559-1a50-47e0-be6d-2e3e712d6692"
+   "575bc47b-9055-484b-8386-2a1908d02dab"
   ],
-  "prompt": "Stadium sideline by plain coloured boards: Milo (ball boy in green bib vest from the reference) holding a white football, surprised; the number 10 footballer in the pink kit with purple cape from the reference leaning down beside him with a sneaky smirk, gesturing at Milo with his whole block arm and closed block fist as if choosing him. Every hand is a flat blocky Roblox block hand or closed block fist, no fingers, no pointing finger. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood.",
-  "job_id": "ef5a049d-f46c-4022-88df-10273ddab911",
-  "clip_credits": 6
+  "prompt": "Stadium sideline by plain coloured boards: Milo (ball boy in green bib vest from the reference) holding a white football, surprised; the number 10 footballer in the pink kit with purple cape from the reference leaning down beside him with a sneaky smirk, gesturing at Milo with his whole block arm and closed block fist as if choosing him. Every hand is a flat blocky Roblox block hand or closed block fist, no fingers, no pointing finger. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood. The #10 footballer has a full thick brown beard covering his jaw (not a goatee) and a grey tattoo sleeve of stars and roses on his right block arm, exactly as in his reference.",
+  "job_id": "3a690369-26da-4d5e-a3f7-d9bf616c1d69",
+  "clip_credits": 6,
+  "clip_dur": 5,
+  "motion": "The number 10 footballer leans down to the ball boy and swings his whole block arm toward him as if choosing him; the ball boy's eyes widen and he hugs the football. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, flat block hands with no fingers, flat decal faces, natural skin. No text, no new characters, no extra balls. Smooth, lively motion.",
+  "clip_job": "307bc395-52a2-4d8d-867a-638107e7d0b5",
+  "old_job_id": "ef5a049d-f46c-4022-88df-10273ddab911",
+  "old_clip_job": "2253f45b-a50b-4d20-b978-39d5bb4f5dc8"
  },
  {
   "index": 4,
@@ -64,7 +80,10 @@
   ],
   "prompt": "Inside the stadium concourse, Mom (nacho vendor in red apron and red cap from the reference) behind a small red nacho stand with trays of cheesy nachos, smiling up at a giant stadium big screen that shows only cheering fans. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood.",
   "job_id": "6f37eec6-3d6a-4da2-8ffa-b17853d81830",
-  "clip_credits": 3
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "motion": "Mom serves a tray of nachos at her stand and looks up at the big screen with a hopeful smile; fans walk past. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, flat block hands with no fingers, flat decal faces, natural skin. No text, no new characters, no extra balls. Smooth, lively motion.",
+  "clip_job": "f06e9ee1-e43f-4e39-90c4-046e93e7aaa5"
  },
  {
   "index": 5,
@@ -77,7 +96,10 @@
   ],
   "prompt": "Late at night, dark sky with stars, completely empty dark stadium with only one floodlight switched on: Milo (ball boy in green bib vest from the reference) alone on the pitch mid-air in a spinning celebration jump, empty seats all around, nobody watching. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood.",
   "job_id": "c8ea48fe-f337-450b-a632-fb7c05d501b0",
-  "clip_credits": 3
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "motion": "Night, empty stadium: the ball boy spins in mid-air and lands his celebration jump alone under one floodlight, then looks around at the empty seats. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, flat block hands with no fingers, flat decal faces, natural skin. No text, no new characters, no extra balls. Smooth, lively motion.",
+  "clip_job": "bf87dd08-00aa-4dfb-bb9a-bea0f780ef97"
  },
  {
   "index": 6,
@@ -86,11 +108,16 @@
   "end": 16.5,
   "method": "G",
   "refs": [
-   "46de4559-1a50-47e0-be6d-2e3e712d6692"
+   "575bc47b-9055-484b-8386-2a1908d02dab"
   ],
-  "prompt": "On the pitch before kickoff, the number 10 footballer in the pink kit with purple cape from the reference sneakily holding one big colourful striped beach ball, setting it on the centre spot, the only ball in the picture, sneaky grin. No other players nearby. Every hand is a flat blocky Roblox block hand or closed block fist, no fingers, no pointing finger. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood.",
-  "job_id": "c500c504-cdba-491c-a741-0b35472d456e",
-  "clip_credits": 3
+  "prompt": "On the pitch before kickoff, the number 10 footballer in the pink kit with purple cape from the reference sneakily holding one big colourful striped beach ball, setting it on the centre spot, the only ball in the picture, sneaky grin. No other players nearby. Every hand is a flat blocky Roblox block hand or closed block fist, no fingers, no pointing finger. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood. The #10 footballer has a full thick brown beard covering his jaw (not a goatee) and a grey tattoo sleeve of stars and roses on his right block arm, exactly as in his reference.",
+  "job_id": "8a6ae1dc-a73f-402b-96b2-c4dea524e6bd",
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "motion": "The number 10 footballer sneakily sets the big striped beach ball on the centre spot, looks left and right, and grins. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, flat block hands with no fingers, flat decal faces, natural skin. No text, no new characters, no extra balls. Smooth, lively motion.",
+  "clip_job": "c655d292-b060-451d-bcaa-66048b07b773",
+  "old_job_id": "c500c504-cdba-491c-a741-0b35472d456e",
+  "old_clip_job": "810b0fe1-ca34-42db-9e73-e1618d6f1e5b"
  },
  {
   "index": 7,
@@ -103,7 +130,10 @@
   ],
   "prompt": "the number 7 footballer in the yellow and blue kit from the reference, the only player in yellow, kicking exactly one striped beach ball from the halfway line; that single beach ball curving through strong white wind lines toward the far goal net, crowd amazed in the stands. Every hand is a flat blocky Roblox block hand or closed block fist, no fingers, no pointing finger. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood.",
   "job_id": "f4b87b40-ab85-46b8-8cd0-e603b69ebbae",
-  "clip_credits": 3
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "motion": "The number 7 footballer kicks the striped beach ball; it curves wildly through the wind lines and drops into the far goal net; the crowd jumps up. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, flat block hands with no fingers, flat decal faces, natural skin. No text, no new characters, no extra balls. Smooth, lively motion.",
+  "clip_job": "60c3e089-739f-41b3-8706-941301cb52e9"
  },
  {
   "index": 8,
@@ -113,11 +143,16 @@
   "method": "G",
   "refs": [
    "21180bcc-8dac-4ce1-b917-3eaa4e6d6a7a",
-   "46de4559-1a50-47e0-be6d-2e3e712d6692"
+   "575bc47b-9055-484b-8386-2a1908d02dab"
   ],
-  "prompt": "Under the stands tunnel, the number 10 footballer in the pink kit with purple cape from the reference handing Milo (ball boy in green bib vest from the reference) a metal bucket filled with glowing humming gold light, little sparks buzzing around it like bees, Milo holding it carefully at arm's length. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood.",
-  "job_id": "59e8ad73-601a-4da9-82af-365ac7a4d25d",
-  "clip_credits": 6
+  "prompt": "Under the stands tunnel, the number 10 footballer in the pink kit with purple cape from the reference handing Milo (ball boy in green bib vest from the reference) a metal bucket filled with glowing humming gold light, little sparks buzzing around it like bees, Milo holding it carefully at arm's length. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood. The #10 footballer has a full thick brown beard covering his jaw (not a goatee) and a grey tattoo sleeve of stars and roses on his right block arm, exactly as in his reference.",
+  "job_id": "0c9538ef-08da-460b-bb32-4f60eabf80f8",
+  "clip_credits": 6,
+  "clip_dur": 5,
+  "motion": "In the tunnel the number 10 footballer hands the humming glowing bucket to the ball boy; gold sparks buzz around it like bees; the ball boy flinches and holds it at arm's length. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, flat block hands with no fingers, flat decal faces, natural skin. No text, no new characters, no extra balls. Smooth, lively motion.",
+  "clip_job": "b763a0a8-0c1e-4bc2-9221-ad3ce6296d70",
+  "old_job_id": "59e8ad73-601a-4da9-82af-365ac7a4d25d",
+  "old_clip_job": "c7043f43-6966-49db-8a5c-2cf499c87519"
  },
  {
   "index": 9,
@@ -127,12 +162,17 @@
   "method": "G",
   "refs": [
    "21180bcc-8dac-4ce1-b917-3eaa4e6d6a7a",
-   "46de4559-1a50-47e0-be6d-2e3e712d6692",
+   "575bc47b-9055-484b-8386-2a1908d02dab",
    "320be4d6-34d9-41db-944e-8ea712e715c2"
   ],
-  "prompt": "Stadium sideline, everyone standing on the grass: the number 10 footballer in the pink kit with purple cape from the reference raising his whole block arm with a closed fist toward the giant stadium big screen, which shows a picture of Milo cheering as a hero; Milo (ball boy in green bib vest from the reference) holding the bucket and looking toward Mom (nacho vendor in red apron and red cap from the reference) at her small nacho stand on the sideline in the background. Every hand is a flat blocky Roblox block hand or closed block fist, no fingers, no pointing finger. The bucket is a plain silver metal bucket glowing gold inside. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood.",
-  "job_id": "28564ab4-b497-433c-b70c-757a6532f869",
-  "clip_credits": 6
+  "prompt": "Stadium sideline, everyone standing on the grass: the number 10 footballer in the pink kit with purple cape from the reference raising his whole block arm with a closed fist toward the giant stadium big screen, which shows a picture of Milo cheering as a hero; Milo (ball boy in green bib vest from the reference) holding the bucket and looking toward Mom (nacho vendor in red apron and red cap from the reference) at her small nacho stand on the sideline in the background. Every hand is a flat blocky Roblox block hand or closed block fist, no fingers, no pointing finger. The bucket is a plain silver metal bucket glowing gold inside. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood. The #10 footballer has a full thick brown beard covering his jaw (not a goatee) and a grey tattoo sleeve of stars and roses on his right block arm, exactly as in his reference.",
+  "job_id": "945559f5-9ae7-46d8-ba6e-4078cd163da7",
+  "clip_credits": 6,
+  "clip_dur": 5,
+  "motion": "The number 10 footballer raises his block arm toward the big screen showing the ball boy as a hero; the ball boy glances at Mom at her nacho stand and slowly nods. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, flat block hands with no fingers, flat decal faces, natural skin. No text, no new characters, no extra balls. Smooth, lively motion.",
+  "clip_job": "9122370e-7e20-4761-aed2-bd423200db0e",
+  "old_job_id": "28564ab4-b497-433c-b70c-757a6532f869",
+  "old_clip_job": "c6c75637-7fe1-43eb-804e-5936b663e634"
  },
  {
   "index": 10,
@@ -145,7 +185,10 @@
   ],
   "prompt": "Close shot: the number 7 footballer in the yellow and blue kit from the reference after scoring, spinning and leaping high in his celebration jump, gold energy starting to glow around him. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood.",
   "job_id": "1b7dd7ea-c607-425d-aee8-b4a0fa302012",
-  "clip_credits": 3
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "motion": "The number 7 footballer spins and leaps high in his celebration jump, gold light starting to swirl around him. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, flat block hands with no fingers, flat decal faces, natural skin. No text, no new characters, no extra balls. Smooth, lively motion.",
+  "clip_job": "c16d9ce6-bf46-4e52-8d7b-373a2d40f6a9"
  },
  {
   "index": 11,
@@ -159,7 +202,10 @@
   ],
   "prompt": "Milo (ball boy in green bib vest from the reference) crouched under the leaping the number 7 footballer in the yellow and blue kit from the reference, holding the bucket up with a nervous guilty face; streams of glowing gold energy being sucked out of the footballer down into the bucket. Plain yellow shirt with only the number 7. Every hand is a flat blocky Roblox block hand or closed block fist, no fingers, no pointing finger. The bucket is a plain silver metal bucket glowing gold inside. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood.",
   "job_id": "5f719101-3824-4e44-8e6b-9037401f3d0c",
-  "clip_credits": 3
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "motion": "Streams of gold light are sucked out of the leaping number 7 footballer down into the bucket the nervous ball boy holds up; the bucket glows brighter. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, flat block hands with no fingers, flat decal faces, natural skin. No text, no new characters, no extra balls. Smooth, lively motion.",
+  "clip_job": "03d1effc-fdda-4920-b5e4-d9e9927c183d"
  },
  {
   "index": 12,
@@ -172,7 +218,10 @@
   ],
   "prompt": "the number 7 footballer in the yellow and blue kit from the reference standing alone on the pitch after landing his celebration pose, confused face, arms out, the stadium floodlights dim and grey, no glow anywhere, crowd silent. No grandmas in the picture. Every hand is a flat blocky Roblox block hand or closed block fist, no fingers, no pointing finger. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood.",
   "job_id": "b5bee0d8-de5c-482c-bceb-c0adc1778be7",
-  "clip_credits": 3
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "motion": "The number 7 footballer lands, arms out, and looks around confused as the floodlights stay dim and grey; nothing happens. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, flat block hands with no fingers, flat decal faces, natural skin. No text, no new characters, no extra balls. Smooth, lively motion.",
+  "clip_job": "34850267-4446-4c91-ae19-7de7dbfbeb42"
  },
  {
   "index": 13,
@@ -185,7 +234,10 @@
   ],
   "prompt": "In the stands, the three grandmas in lilac, mint and peach cardigans from the reference sitting down glumly with arms crossed, not glowing, the stadium dim. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood.",
   "job_id": "3af5700e-1a60-4937-8c8c-a5782d801c4c",
-  "clip_credits": 3
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "motion": "The three grandmas slump down into their seats and cross their arms, disappointed. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, flat block hands with no fingers, flat decal faces, natural skin. No text, no new characters, no extra balls. Smooth, lively motion.",
+  "clip_job": "68f501dd-4e51-434a-a7f2-eb095572f427"
  },
  {
   "index": 14,
@@ -198,7 +250,10 @@
   ],
   "prompt": "A giant stadium big screen showing a huge close-up picture of Milo (ball boy in green bib vest from the reference) caught holding the bucket, startled face; the real Milo tiny below standing on the grass sideline. All boards plain solid colours, completely blank. Every hand is a flat blocky Roblox block hand or closed block fist, no fingers, no pointing finger. The bucket is a plain silver metal bucket glowing gold inside. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood.",
   "job_id": "791d33dd-f0d0-4989-8a8f-f96a4987e399",
-  "clip_credits": 3
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "motion": "Slow push-in on the giant big screen showing the startled ball boy holding the bucket; the tiny real ball boy below freezes. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, flat block hands with no fingers, flat decal faces, natural skin. No text, no new characters, no extra balls. Smooth, lively motion.",
+  "clip_job": "25fa960b-4d17-40f0-aeed-426d89c7a348"
  },
  {
   "index": 15,
@@ -208,8 +263,11 @@
   "method": "G",
   "refs": [],
   "prompt": "Packed Roblox stadium crowd of blocky R6 fans booing with raised closed block fists, angry decal faces, all natural tan and brown skin, plain coloured scarves. Every hand is a flat blocky Roblox block hand or closed block fist, no fingers, no pointing finger. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood.",
-  "job_id": "0501e9aa-500d-4eab-b1e3-900db6ca5c7b",
-  "clip_credits": 3
+  "job_id": "229568a2-9060-4c3d-94f3-0b94eca89b6c",
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "motion": "The crowd boos, shaking raised block fists, angry faces, scarves waving. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, flat block hands with no fingers, flat decal faces, natural skin. No text, no new characters, no extra balls. Smooth, lively motion.",
+  "clip_job": "f25e7f6b-6146-4df4-a8af-ac4921640447"
  },
  {
   "index": 16,
@@ -223,7 +281,10 @@
   ],
   "prompt": "Close shot: Mom (nacho vendor in red apron and red cap from the reference) behind her nacho stand looking up in shock, the nacho tray tipping off her flat block hand, hurt face; above her the stadium big screen shows a picture of Milo the ball boy in a green bib holding a glowing bucket. Every hand is a flat blocky Roblox block hand or closed block fist, no fingers, no pointing finger. The bucket is a plain silver metal bucket glowing gold inside. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood.",
   "job_id": "880b4cdd-0a1e-407c-ad68-9f25d55f51e7",
-  "clip_credits": 3
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "motion": "Mom looks up at the big screen, her face falls in shock and the nacho tray slips from her block hand, nachos spilling. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, flat block hands with no fingers, flat decal faces, natural skin. No text, no new characters, no extra balls. Smooth, lively motion.",
+  "clip_job": "ea2bc4b3-26a9-42d6-9e75-93a2e00f899f"
  },
  {
   "index": 17,
@@ -233,11 +294,16 @@
   "method": "G",
   "refs": [
    "21180bcc-8dac-4ce1-b917-3eaa4e6d6a7a",
-   "46de4559-1a50-47e0-be6d-2e3e712d6692"
+   "575bc47b-9055-484b-8386-2a1908d02dab"
   ],
-  "prompt": "the number 10 footballer in the pink kit with purple cape from the reference holding his flat empty open block hand out toward Milo (ball boy in green bib vest from the reference), demanding the bucket, smug face; Milo clutching the bucket close to his chest, hesitating, looking away. Nothing in Messi's hand. Every hand is a flat blocky Roblox block hand or closed block fist, no fingers, no pointing finger. The bucket is a plain silver metal bucket glowing gold inside. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood.",
-  "job_id": "7ce900ca-813f-4920-8870-6c382a974e92",
-  "clip_credits": 3
+  "prompt": "the number 10 footballer in the pink kit with purple cape from the reference holding his flat empty open block hand out toward Milo (ball boy in green bib vest from the reference), demanding the bucket, smug face; Milo clutching the bucket close to his chest, hesitating, looking away. Nothing in Messi's hand. Every hand is a flat blocky Roblox block hand or closed block fist, no fingers, no pointing finger. The bucket is a plain silver metal bucket glowing gold inside. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood. The #10 footballer has a full thick brown beard covering his jaw (not a goatee) and a grey tattoo sleeve of stars and roses on his right block arm, exactly as in his reference.",
+  "job_id": "92e0273a-255f-498f-874c-5a67f1c69c09",
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "motion": "The number 10 footballer holds his open block hand out, demanding; the ball boy clutches the glowing bucket to his chest and steps back. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, flat block hands with no fingers, flat decal faces, natural skin. No text, no new characters, no extra balls. Smooth, lively motion.",
+  "clip_job": "ee1fa0d8-7296-4579-8009-9cda2b2f2c43",
+  "old_job_id": "7ce900ca-813f-4920-8870-6c382a974e92",
+  "old_clip_job": "e3a6893d-3869-4076-a8b4-054f6afd14c8"
  },
  {
   "index": 18,
@@ -251,7 +317,10 @@
   ],
   "prompt": "Milo (ball boy in green bib vest from the reference) on the grass tipping the bucket over; bright glowing gold light pours out in sparkling swirls; behind him Mom (nacho vendor in red apron and red cap from the reference) watching from her small nacho stand on the sideline. Every hand is a flat blocky Roblox block hand or closed block fist, no fingers, no pointing finger. The bucket is a plain silver metal bucket glowing gold inside. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood.",
   "job_id": "cc0a151a-5522-484e-ac27-67bd30239610",
-  "clip_credits": 3
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "motion": "The ball boy tips the bucket over; glowing gold light pours out in sparkling swirls and rises; Mom watches from her stand behind him. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, flat block hands with no fingers, flat decal faces, natural skin. No text, no new characters, no extra balls. Smooth, lively motion.",
+  "clip_job": "b556da62-1aef-4e24-89c9-204a8a81bc8e"
  },
  {
   "index": 19,
@@ -261,8 +330,11 @@
   "method": "G",
   "refs": [],
   "prompt": "A big glowing cloud of gold sparkling energy floating in the air above the middle of the stadium pitch at night, everyone staring up. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood.",
-  "job_id": "2087cb28-93cb-4373-b049-65306efe0822",
-  "clip_credits": 3
+  "job_id": "da9d85e4-d814-498a-b4d3-9e88bbbca071",
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "motion": "The big cloud of gold sparkles swirls and hangs in the air over the pitch; the crowd stares up. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, flat block hands with no fingers, flat decal faces, natural skin. No text, no new characters, no extra balls. Smooth, lively motion.",
+  "clip_job": "a536cb7c-7e72-4bf9-ba64-9ab3065ef88e"
  },
  {
   "index": 20,
@@ -275,7 +347,10 @@
   ],
   "prompt": "the number 7 footballer in the yellow and blue kit from the reference lying flat on the grass, exhausted and drained, grey faded colours, too tired to stand. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood.",
   "job_id": "9ab600c3-0cba-458d-95f4-7151138589de",
-  "clip_credits": 3
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "motion": "The number 7 footballer lies flat on the grass, tries to lift his head, and flops back down, exhausted. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, flat block hands with no fingers, flat decal faces, natural skin. No text, no new characters, no extra balls. Smooth, lively motion.",
+  "clip_job": "85127441-0c47-4a03-91cf-9d74f36e8725"
  },
  {
   "index": 21,
@@ -284,11 +359,16 @@
   "end": 50.71,
   "method": "G",
   "refs": [
-   "46de4559-1a50-47e0-be6d-2e3e712d6692"
+   "575bc47b-9055-484b-8386-2a1908d02dab"
   ],
-  "prompt": "the number 10 footballer in the pink kit with purple cape from the reference sprinting toward the floating gold cloud for a run-up, cape flapping behind him, greedy face. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood.",
-  "job_id": "7965c603-f73c-416a-b0fb-fe210409c2da",
-  "clip_credits": 3
+  "prompt": "the number 10 footballer in the pink kit with purple cape from the reference sprinting toward the floating gold cloud for a run-up, cape flapping behind him, greedy face. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood. The #10 footballer has a full thick brown beard covering his jaw (not a goatee) and a grey tattoo sleeve of stars and roses on his right block arm, exactly as in his reference.",
+  "job_id": "d5a2c559-ac98-4197-9930-2c134f2f270d",
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "motion": "The number 10 footballer sprints toward the floating gold cloud, cape flapping, greedy grin. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, flat block hands with no fingers, flat decal faces, natural skin. No text, no new characters, no extra balls. Smooth, lively motion.",
+  "clip_job": "89b5d72c-403f-4c53-ba4e-a6a43f2540d8",
+  "old_job_id": "7965c603-f73c-416a-b0fb-fe210409c2da",
+  "old_clip_job": "b2a9da8f-8a83-400c-9dc5-a07de3c72050"
  },
  {
   "index": 22,
@@ -301,7 +381,10 @@
   ],
   "prompt": "Milo (ball boy in green bib vest from the reference) sprinting from the sideline toward the floating gold cloud, focused determined face, the empty-stadium practice paying off. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood.",
   "job_id": "d4799f5f-d6ec-49ef-b0e2-6670a7eb5dcf",
-  "clip_credits": 3
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "motion": "The ball boy sprints from the sideline toward the floating gold, determined, arms pumping. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, flat block hands with no fingers, flat decal faces, natural skin. No text, no new characters, no extra balls. Smooth, lively motion.",
+  "clip_job": "e1445702-cb32-452b-be74-f3aaddf0b271"
  },
  {
   "index": 23,
@@ -310,12 +393,17 @@
   "end": 55.86,
   "method": "G",
   "refs": [
-   "46de4559-1a50-47e0-be6d-2e3e712d6692",
+   "575bc47b-9055-484b-8386-2a1908d02dab",
    "320be4d6-34d9-41db-944e-8ea712e715c2"
   ],
-  "prompt": "the number 10 footballer in the pink kit with purple cape from the reference landed head-first in the nacho stand, covered in melted cheese and nachos, cape over his head; Mom (nacho vendor in red apron and red cap from the reference) staring. Scoreboards and boards blank plain colours. Every hand is a flat blocky Roblox block hand or closed block fist, no fingers, no pointing finger. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood.",
-  "job_id": "7b4e131b-b00a-418c-aa72-3716fac5a214",
-  "clip_credits": 3
+  "prompt": "the number 10 footballer in the pink kit with purple cape from the reference landed head-first in the nacho stand, covered in melted cheese and nachos, cape over his head; Mom (nacho vendor in red apron and red cap from the reference) staring. Scoreboards and boards blank plain colours. Every hand is a flat blocky Roblox block hand or closed block fist, no fingers, no pointing finger. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood. The #10 footballer has a full thick brown beard covering his jaw (not a goatee) and a grey tattoo sleeve of stars and roses on his right block arm, exactly as in his reference.",
+  "job_id": "6986492a-ea3e-4e14-b1e8-46ba4a4806c0",
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "motion": "The number 10 footballer, upside down in the nacho stand covered in cheese, kicks his legs; nachos fall; Mom stares. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, flat block hands with no fingers, flat decal faces, natural skin. No text, no new characters, no extra balls. Smooth, lively motion.",
+  "clip_job": "a0cedfc8-a8a1-4343-9594-c8524b0d45bf",
+  "old_job_id": "7b4e131b-b00a-418c-aa72-3716fac5a214",
+  "old_clip_job": "4790c503-0ed2-43d1-a6ba-030e734eb0bb"
  },
  {
   "index": 24,
@@ -328,7 +416,10 @@
   ],
   "prompt": "Milo (ball boy in green bib vest from the reference) mid-air in a perfect double spinning celebration jump, a sparkling cloud of loose gold glitter floating around him, stadium crowd gasping. No trophy. Every hand is a flat blocky Roblox block hand or closed block fist, no fingers, no pointing finger. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood.",
   "job_id": "f45b6713-cd8e-4a2a-94f8-a054e7fa3cbe",
-  "clip_credits": 3
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "motion": "The ball boy spins twice in mid-air in a perfect celebration jump as gold glitter swirls around him; the crowd gasps. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, flat block hands with no fingers, flat decal faces, natural skin. No text, no new characters, no extra balls. Smooth, lively motion.",
+  "clip_job": "95137d9f-0dba-4369-a8f3-ec636d1508bb"
  },
  {
   "index": 25,
@@ -341,7 +432,10 @@
   ],
   "prompt": "The gold energy swirling straight into Milo (ball boy in green bib vest from the reference) in mid-air, Milo glowing bright gold. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood.",
   "job_id": "0589a95d-bc1d-446a-9dbe-9f86058e74aa",
-  "clip_credits": 3
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "motion": "The gold light swirls into the ball boy and he glows brighter and brighter. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, flat block hands with no fingers, flat decal faces, natural skin. No text, no new characters, no extra balls. Smooth, lively motion.",
+  "clip_job": "fe189185-f921-4b22-8378-22a4bee868f7"
  },
  {
   "index": 26,
@@ -353,8 +447,11 @@
    "21180bcc-8dac-4ce1-b917-3eaa4e6d6a7a"
   ],
   "prompt": "Milo (ball boy in green bib vest from the reference) landed on the pitch glowing gold, every stadium floodlight blasting back on bright gold behind him. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood.",
-  "job_id": "f6c5955b-b5ef-49a2-8575-5a2f793953a0",
-  "clip_credits": 3
+  "job_id": "836d6c32-f9b4-4530-8cdb-06445a6a898f",
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "motion": "The glowing ball boy lands and every floodlight bursts back on bright gold behind him. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, flat block hands with no fingers, flat decal faces, natural skin. No text, no new characters, no extra balls. Smooth, lively motion.",
+  "clip_job": "e8a9c833-bcaf-4954-a4e5-481b5e61017a"
  },
  {
   "index": 27,
@@ -367,7 +464,10 @@
   ],
   "prompt": "the three grandmas in lilac, mint and peach cardigans from the reference dropping down and doing push-ups in the stands again, glowing gold, cheering. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood.",
   "job_id": "9f532239-abd7-4e9f-9f4a-b2c05d445315",
-  "clip_credits": 3
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "motion": "The three grandmas drop and do fast push-ups again, glowing gold, cheering. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, flat block hands with no fingers, flat decal faces, natural skin. No text, no new characters, no extra balls. Smooth, lively motion.",
+  "clip_job": "9e727567-1c12-4414-93a4-b53393f3b8ba"
  },
  {
   "index": 28,
@@ -379,8 +479,11 @@
    "320be4d6-34d9-41db-944e-8ea712e715c2"
   ],
   "prompt": "Mom (nacho vendor in red apron and red cap from the reference) standing on top of her nacho stand, arms up, screaming and cheering with joy, stadium glowing gold. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood.",
-  "job_id": "52ca6553-82e9-49da-8f23-5dbee430e58e",
-  "clip_credits": 3
+  "job_id": "13ef66a2-3ff9-4493-95fb-67bcbd31cf48",
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "motion": "Mom stands on top of her nacho stand, jumping and cheering with both block arms up. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, flat block hands with no fingers, flat decal faces, natural skin. No text, no new characters, no extra balls. Smooth, lively motion.",
+  "clip_job": "8a8f1350-a3fc-49af-bc0f-72e605247976"
  },
  {
   "index": 29,
@@ -390,11 +493,16 @@
   "method": "G",
   "refs": [
    "21180bcc-8dac-4ce1-b917-3eaa4e6d6a7a",
-   "46de4559-1a50-47e0-be6d-2e3e712d6692",
+   "575bc47b-9055-484b-8386-2a1908d02dab",
    "cc326a5e-5a6e-42a6-97d8-a51b67b537bb"
   ],
-  "prompt": "Milo standing proud on the glowing gold pitch, bumping closed block fists with the #7 footballer, back on his feet, tired but smiling; behind them the #10 footballer covered in nacho cheese, cape dripping, scowling, arms crossed. (owner Dec 18: resolve Ronaldo's story in the last picture, no script change)",
-  "job_id": "f10090e5-93d3-4d65-9732-b81b9d47b34c",
-  "clip_credits": 6
+  "prompt": "Milo standing proud on the glowing gold pitch, bumping closed block fists with the #7 footballer, back on his feet, tired but smiling; behind them the #10 footballer covered in nacho cheese, cape dripping, scowling, arms crossed. (owner Dec 18: resolve Ronaldo's story in the last picture, no script change) The #10 footballer has a full thick brown beard covering his jaw (not a goatee) and a grey tattoo sleeve of stars and roses on his right block arm, exactly as in his reference.",
+  "job_id": "5a07b337-3554-4137-89fb-c336aac6a2c3",
+  "clip_credits": 6,
+  "clip_dur": 5,
+  "motion": "The ball boy and the tired number 7 footballer bump block fists and smile; behind them the cheese-covered number 10 footballer scowls, cheese dripping from his cape. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, flat block hands with no fingers, flat decal faces, natural skin. No text, no new characters, no extra balls. Smooth, lively motion.",
+  "clip_job": "463e34d1-ba67-40b8-a458-fc035ac43e6e",
+  "old_job_id": "f10090e5-93d3-4d65-9732-b81b9d47b34c",
+  "old_clip_job": "c9f5c956-4085-4bde-a226-a3642f142468"
  }
 ]
