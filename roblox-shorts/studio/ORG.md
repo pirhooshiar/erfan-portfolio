@@ -126,7 +126,8 @@ Artifact({
     "research/roblox_trends.md": "roblox-shorts/studio/research/roblox_trends.md",
     "strategy/style.md": "roblox-shorts/studio/strategy/style.md",
     "strategy/main_villain.md": "roblox-shorts/studio/strategy/main_villain.md",
-    "strategy/series_plan.md": "roblox-shorts/studio/strategy/series_plan.md"
+    "strategy/series_plan.md": "roblox-shorts/studio/strategy/series_plan.md",
+    "pulse.json": "roblox-shorts/studio/pulse/pulse.json"
   }
 })
 ```
