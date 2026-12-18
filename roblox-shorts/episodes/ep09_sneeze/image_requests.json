@@ -1,0 +1,852 @@
+[
+ {
+  "index": 0,
+  "name": "s01_rule",
+  "start": 0.0,
+  "line": "In this world, when you sneeze, you teleport.",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "A Roblox town square: a kid avatar mid-sneeze vanishing in a burst of sparkly teleport smoke, a second kid popping out of thin air on a rooftop across the street, other kids pointing with whole arms, amazed. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood."
+  },
+  "end": 2.36,
+  "job_id": "c3bc05dd-7e44-4b15-96af-0cbfb8fd679b"
+ },
+ {
+  "index": 1,
+  "name": "s02_fridge",
+  "start": 2.36,
+  "line": "Mom sneezed in aisle five and landed in the fridge.",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "Inside a Roblox supermarket: a Roblox mom avatar (brown hair bun, pink scarf, glasses) is stuck INSIDE a glass-door dairy fridge, squeezed between milk cartons behind the glass, shocked face, frost on the glass, her empty shopping cart in the aisle with a puff of teleport smoke. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood."
+  },
+  "end": 4.68,
+  "job_id": "540a3492-cbe3-4967-8d3f-10c0a0d23753"
+ },
+ {
+  "index": 2,
+  "name": "s03_barber",
+  "start": 4.68,
+  "line": "Dad sneezed at the barber and hit the roof, half a haircut.",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "A Roblox dad avatar sitting on top of a barbershop roof, still wearing the barber cape, with HALF a haircut (one side shaved, one side long and messy), confused face, the barber below in the doorway holding scissors up, looking up. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood."
+  },
+  "end": 6.96,
+  "job_id": "e930168e-fad6-455b-b143-91042bc5cc53"
+ },
+ {
+  "index": 3,
+  "name": "s04_raft",
+  "start": 6.96,
+  "line": "The mailman sneezed once, and now he delivers mail by raft.",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "A Roblox mailman avatar in a blue uniform and cap paddling a small wooden raft across a lake, a mailbag full of letters on the raft, delivering a letter to a mailbox on a dock, calm and resigned face. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood."
+  },
+  "end": 9.58,
+  "job_id": "bf24ad7f-fdf3-4bf3-9191-9f10e27bfccf"
+ },
+ {
+  "index": 4,
+  "name": "s05_catch",
+  "start": 9.58,
+  "line": "The catch: keep your eyes open, and you land where you look.",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "Close-up of Max (boy in the green hoodie from the reference, clean face, no red on his nose) mid-sneeze with his eyes wide open, a glowing dotted line from his eyes to a target spot across the room showing where he would land, sparkle effect. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "a45e841f-df5d-4997-838f-fe951775baef"
+    }
+   ]
+  },
+  "end": 12.02,
+  "job_id": "db444139-ee5f-4760-99c7-bf3f53c2c30a"
+ },
+ {
+  "index": 5,
+  "name": "s06_shut",
+  "start": 12.02,
+  "line": "But nobody can, because your eyes slam shut.",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "Close-up of a Roblox kid avatar sneezing, eyes squeezed tightly shut, big comic sneeze burst, the glowing target line breaking apart into sparkles. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood."
+  },
+  "end": 13.6,
+  "job_id": "9b7dbdd0-e22f-4321-a97b-527183d0e792"
+ },
+ {
+  "index": 6,
+  "name": "s07_except",
+  "start": 13.6,
+  "line": "Everyone sneezes twice a year. Except me, Max.",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "Max (boy in the green hoodie from the reference, clean face, no red on his nose) standing alone in a Roblox school hallway, holding a big tissue box, while kids around him look at him; he waves awkwardly. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "a45e841f-df5d-4997-838f-fe951775baef"
+    }
+   ]
+  },
+  "end": 16.38,
+  "job_id": "072eabc1-b2c4-46a2-98e5-6009c49664d7"
+ },
+ {
+  "index": 7,
+  "name": "s08_dust",
+  "start": 16.38,
+  "line": "I'm allergic to dust, so I sneeze forty times a day.",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "Max (boy in the green hoodie from the reference, clean face, no red on his nose) in a dusty Roblox classroom, a chalk eraser clapped next to him making a big dust cloud, he is about to sneeze, nose scrunched, eyes watering. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "a45e841f-df5d-4997-838f-fe951775baef"
+    }
+   ]
+  },
+  "end": 18.56,
+  "job_id": "7c2a7bab-231b-468d-bb34-1dc116d94e6b"
+ },
+ {
+  "index": 8,
+  "name": "s09_farm",
+  "start": 18.56,
+  "line": "Eyes shut, I always land on the llama farm behind my school.",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "Max (boy in the green hoodie from the reference, clean face, no red on his nose) has just teleported onto a sunny Roblox llama farm, landing on his back in the hay with sparkly teleport smoke, Gary the blocky llama from the reference with huge unblinking eyes staring down at him. A school building visible behind the fence. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "a45e841f-df5d-4997-838f-fe951775baef"
+    },
+    {
+     "role": "image_references",
+     "value": "ada9cbeb-e1f5-4bae-b638-72bb186ced4f"
+    }
+   ]
+  },
+  "end": 20.88,
+  "job_id": "0fd94455-6350-478b-9aff-49a1557465d2"
+ },
+ {
+  "index": 9,
+  "name": "s10_gary",
+  "start": 20.88,
+  "line": "The llama is Gary. Gary spits, and Gary never blinks.",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "Close-up portrait of Gary the blocky llama from the reference with huge unblinking eyes, perfectly deadpan, eyes wide open, a small spit drop flying from its mouth toward the camera, sunny farm behind. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "ada9cbeb-e1f5-4bae-b638-72bb186ced4f"
+    }
+   ]
+  },
+  "end": 24.18,
+  "job_id": "0495cca1-3102-4228-99fd-b19d53e29f31"
+ },
+ {
+  "index": 10,
+  "name": "s11_vanished",
+  "start": 24.18,
+  "line": "I've vanished from my brother Pip's birthday, his game, everything.",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "A Roblox kid's birthday party in a backyard: Pip (little brother in the black top hat and purple star cape from the reference) in a party hat looking sad at an empty chair with only a puff of teleport smoke left on it, a cake with candles on the table. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "14a1df61-3b3f-4113-a819-b8d0fd6c23bb"
+    }
+   ]
+  },
+  "end": 26.64,
+  "job_id": "b7a7d66f-f0a1-4d90-9041-03ff28ec334e"
+ },
+ {
+  "index": 11,
+  "name": "s12_promise",
+  "start": 26.64,
+  "line": "So for his magic show Friday, he made me promise.",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "Pip (little brother in the black top hat and purple star cape from the reference) in his bedroom, holding up a homemade magic-show flyer with a drawing of a top hat, looking hopefully at Max (boy in the green hoodie from the reference, clean face, no red on his nose). Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "14a1df61-3b3f-4113-a819-b8d0fd6c23bb"
+    },
+    {
+     "role": "image_references",
+     "value": "a45e841f-df5d-4997-838f-fe951775baef"
+    }
+   ]
+  },
+  "end": 29.08,
+  "job_id": "0a69e7f8-b44d-4a1d-b9d0-fb0f28a61c8c"
+ },
+ {
+  "index": 12,
+  "name": "s13_box",
+  "start": 29.08,
+  "line": "The trick: I vanish from his box, then land back in it.",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "Pip (little brother in the black top hat and purple star cape from the reference) proudly presenting a tall red-and-gold homemade magic box with a lid in his bedroom, gesturing at it with his whole arm, Max (boy in the green hoodie from the reference, clean face, no red on his nose) looking at the box nervously. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "14a1df61-3b3f-4113-a819-b8d0fd6c23bb"
+    },
+    {
+     "role": "image_references",
+     "value": "a45e841f-df5d-4997-838f-fe951775baef"
+    }
+   ]
+  },
+  "end": 31.18,
+  "job_id": "cac7b68e-0de1-4c3f-a20f-593b2e0f9e0f"
+ },
+ {
+  "index": 13,
+  "name": "s14_please",
+  "start": 31.18,
+  "line": "\"Promise you won't leave this time,\" he said.",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "Close-up of Pip (little brother in the black top hat and purple star cape from the reference)'s face, big hopeful watery eyes, holding up his little finger-free blocky hand for a promise, soft warm bedroom light. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "14a1df61-3b3f-4113-a819-b8d0fd6c23bb"
+    }
+   ]
+  },
+  "end": 33.42,
+  "job_id": "978c2f33-5f7d-4705-abb4-eae547c0ab64"
+ },
+ {
+  "index": 14,
+  "name": "s15_monday",
+  "start": 33.42,
+  "line": "Monday, I stared at the box and sneezed. Eyes shut. Gary. Spit.",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "Max (boy in the green hoodie from the reference, clean face, no red on his nose) staring hard at the red-and-gold magic box in a bedroom, about to sneeze, eyes starting to close. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "a45e841f-df5d-4997-838f-fe951775baef"
+    }
+   ]
+  },
+  "end": 35.42,
+  "job_id": "af31324e-aba5-4e02-88ed-34d76cc063c1"
+ },
+ {
+  "index": 15,
+  "name": "s16_spit",
+  "start": 35.42,
+  "line": "Monday, I stared at the box and sneezed. Eyes shut. Gary. Spit.",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "Max (boy in the green hoodie from the reference, clean face, no red on his nose) sitting in the hay on the llama farm, wiping llama spit off his face with a sigh, Gary the blocky llama from the reference with huge unblinking eyes beside him looking smug. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "a45e841f-df5d-4997-838f-fe951775baef"
+    },
+    {
+     "role": "image_references",
+     "value": "ada9cbeb-e1f5-4bae-b638-72bb186ced4f"
+    }
+   ]
+  },
+  "end": 37.9,
+  "job_id": "6249eca2-ddc1-4370-bc9c-ad1ec42bfd26"
+ },
+ {
+  "index": 16,
+  "name": "s17_tape",
+  "start": 37.9,
+  "line": "Tuesday, I taped my eyes open, but the sneeze blew the tape off.",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "Max (boy in the green hoodie from the reference, clean face, no red on his nose) with clear tape stretched comically over his eyelids to hold his eyes open, mid-sneeze, the tape strips flying off his face. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "a45e841f-df5d-4997-838f-fe951775baef"
+    }
+   ]
+  },
+  "end": 40.96,
+  "job_id": "1574b926-7ca1-40ee-98dc-4dbc024628b8"
+ },
+ {
+  "index": 17,
+  "name": "s18_bathtub",
+  "start": 40.96,
+  "line": "I landed in the mayor's bathtub, on his rubber duck.",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "A fancy Roblox bathroom: Max (boy in the green hoodie from the reference, clean face, no red on his nose) has teleported fully clothed into a bubble bath, sitting on a giant yellow rubber duck, next to a shocked Roblox mayor avatar (grey mustache, wearing a shower cap and a robe) holding a back brush. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "a45e841f-df5d-4997-838f-fe951775baef"
+    }
+   ]
+  },
+  "end": 43.2,
+  "job_id": "5b8bdd1d-c4f7-4d79-aa79-b7678eb22343"
+ },
+ {
+  "index": 18,
+  "name": "s19_sends",
+  "start": 43.2,
+  "line": "So the mayor sent his Bless-Bot after me.",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "The Roblox mayor (grey mustache, in a robe, shower cap) angrily pointing his whole arm, launching the white Bless-Bot robot from the reference, big and looming, screen face with a creepy smile out of a town hall door, rolling fast down the street. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "fa4f32e6-10f7-4b0a-968e-f5aadb499418"
+    }
+   ]
+  },
+  "end": 44.58,
+  "job_id": "b0f5d8b5-0b5d-4d3b-a7b0-4f76a2be1756"
+ },
+ {
+  "index": 19,
+  "name": "s20_bubble",
+  "start": 44.58,
+  "line": "It beeped \"Bless you\" and sealed me in a sneeze-proof bubble.",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "the white Bless-Bot robot from the reference, big and looming, screen face with a creepy smile spraying a big clear sneeze-proof bubble around Max (boy in the green hoodie from the reference, clean face, no red on his nose) on the street, sealing him inside; Max presses his blocky hands on the inside of the bubble, shocked. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "fa4f32e6-10f7-4b0a-968e-f5aadb499418"
+    },
+    {
+     "role": "image_references",
+     "value": "a45e841f-df5d-4997-838f-fe951775baef"
+    }
+   ]
+  },
+  "end": 47.46,
+  "job_id": "e0be7a17-46d9-46c0-ae4c-4e714976d842"
+ },
+ {
+  "index": 20,
+  "name": "s21_parked",
+  "start": 47.46,
+  "line": "Locked until Saturday, parked on Gary's farm, \"since you live there.\"",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "Max (boy in the green hoodie from the reference, clean face, no red on his nose) sitting sadly inside a big clear bubble parked on the llama farm, Gary the blocky llama from the reference with huge unblinking eyes standing right outside staring in at him, the white Bless-Bot robot from the reference, big and looming, screen face with a creepy smile rolling guard beside it. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "a45e841f-df5d-4997-838f-fe951775baef"
+    },
+    {
+     "role": "image_references",
+     "value": "ada9cbeb-e1f5-4bae-b638-72bb186ced4f"
+    },
+    {
+     "role": "image_references",
+     "value": "fa4f32e6-10f7-4b0a-968e-f5aadb499418"
+    }
+   ]
+  },
+  "end": 50.58,
+  "job_id": "66739292-c8a7-4500-bd4c-8205a21e9c1c"
+ },
+ {
+  "index": 21,
+  "name": "s22_nodust",
+  "start": 50.58,
+  "line": "No dust meant no sneezes, which meant no trick.",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "Inside the clear bubble, spotless and dust-free, Max (boy in the green hoodie from the reference, clean face, no red on his nose) sitting cross-legged trying to force a sneeze, nothing happening, a single tissue in his hand, bored and worried. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "a45e841f-df5d-4997-838f-fe951775baef"
+    }
+   ]
+  },
+  "end": 53.1,
+  "job_id": "0feabf94-83d7-41b5-a45f-40435d09a9f2"
+ },
+ {
+  "index": 22,
+  "name": "s23_poster",
+  "start": 53.1,
+  "line": "Thursday, Pip pressed his show poster to the glass: \"Starring Max.\"",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "Sunset on the llama farm: Max (boy in the green hoodie from the reference, clean face, no red on his nose) inside the clear bubble, both blocky hands on the glass, guilty face; outside, Pip (little brother in the black top hat and purple star cape from the reference) presses a hand-drawn show poster (a picture of both brothers on a stage, no words) against the bubble, tears in his eyes; the white Bless-Bot robot from the reference, big and looming, screen face with a creepy smile looming behind them. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "a45e841f-df5d-4997-838f-fe951775baef"
+    },
+    {
+     "role": "image_references",
+     "value": "14a1df61-3b3f-4113-a819-b8d0fd6c23bb"
+    },
+    {
+     "role": "image_references",
+     "value": "fa4f32e6-10f7-4b0a-968e-f5aadb499418"
+    }
+   ]
+  },
+  "end": 56.96,
+  "job_id": "d941a6c3-a997-4b22-b526-c8b1681428cd"
+ },
+ {
+  "index": 23,
+  "name": "s25_walks",
+  "start": 56.96,
+  "line": "\"You always leave,\" he said, and walked home alone.",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "Wide shot at dusk: Pip (little brother in the black top hat and purple star cape from the reference) walking home alone down a dirt road with his cape dragging and his poster held low, small and sad; the clear bubble with Max (boy in the green hoodie from the reference, clean face, no red on his nose) in the foreground. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "14a1df61-3b3f-4113-a819-b8d0fd6c23bb"
+    },
+    {
+     "role": "image_references",
+     "value": "a45e841f-df5d-4997-838f-fe951775baef"
+    }
+   ]
+  },
+  "end": 59.88,
+  "job_id": "53294ea7-bc21-4d94-acdd-e33f1a4c91d5"
+ },
+ {
+  "index": 24,
+  "name": "s26_hurt",
+  "start": 59.88,
+  "line": "That hurt more than any landing.",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "Close-up of Max (boy in the green hoodie from the reference, clean face, no red on his nose) inside the bubble at dusk, one tear on his decal face, looking down. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "a45e841f-df5d-4997-838f-fe951775baef"
+    }
+   ]
+  },
+  "end": 61.38,
+  "job_id": "c4d6ffa4-179f-4c13-ac8b-bfaaa68a8ae5"
+ },
+ {
+  "index": 25,
+  "name": "s27_stare",
+  "start": 61.38,
+  "line": "Gary stared at me, because he never blinks.",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "Night on the llama farm under the moon: Gary the blocky llama from the reference with huge unblinking eyes standing nose-to-the-glass of the bubble, staring in with huge unblinking eyes, Max (boy in the green hoodie from the reference, clean face, no red on his nose) inside looking back at Gary. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "ada9cbeb-e1f5-4bae-b638-72bb186ced4f"
+    },
+    {
+     "role": "image_references",
+     "value": "a45e841f-df5d-4997-838f-fe951775baef"
+    }
+   ]
+  },
+  "end": 63.36,
+  "job_id": "06c4c8c4-254b-471f-8457-10484030c086"
+ },
+ {
+  "index": 26,
+  "name": "s28_contest",
+  "start": 63.36,
+  "line": "So I stared back all night, eyes burning.",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "Night: Max (boy in the green hoodie from the reference, clean face, no red on his nose) inside the bubble and Gary the blocky llama from the reference with huge unblinking eyes outside face to face in an intense staring contest, both with eyes wide open, dramatic moonlight, red tired eyes on Max. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "a45e841f-df5d-4997-838f-fe951775baef"
+    },
+    {
+     "role": "image_references",
+     "value": "ada9cbeb-e1f5-4bae-b638-72bb186ced4f"
+    }
+   ]
+  },
+  "end": 65.42,
+  "job_id": "f6cc92b0-0b69-4bce-9876-9ada9291e7e9"
+ },
+ {
+  "index": 27,
+  "name": "s29_score",
+  "start": 65.42,
+  "line": "Gary won two hundred times. I won zero.",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "A scoreboard made of hay bales and chalk tally marks on a barn wall, hundreds of tally marks on Gary's side and zero on Max's, Gary the blocky llama from the reference with huge unblinking eyes looking smug, Max (boy in the green hoodie from the reference, clean face, no red on his nose) slumped in the bubble. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "ada9cbeb-e1f5-4bae-b638-72bb186ced4f"
+    },
+    {
+     "role": "image_references",
+     "value": "a45e841f-df5d-4997-838f-fe951775baef"
+    }
+   ]
+  },
+  "end": 68.04,
+  "job_id": "c3603745-2e8c-4adf-817c-818118fd3fcd"
+ },
+ {
+  "index": 28,
+  "name": "s30_sunrise",
+  "start": 68.04,
+  "line": "By sunrise, I could go a minute without blinking.",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "Sunrise over the llama farm: Max (boy in the green hoodie from the reference, clean face, no red on his nose) inside the bubble with eyes wide open and determined, not blinking, a sun glow, Gary the blocky llama from the reference with huge unblinking eyes beside him nodding with respect. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "a45e841f-df5d-4997-838f-fe951775baef"
+    },
+    {
+     "role": "image_references",
+     "value": "ada9cbeb-e1f5-4bae-b638-72bb186ced4f"
+    }
+   ]
+  },
+  "end": 69.86,
+  "job_id": "b3961e06-a73a-4afc-bef0-bfbf8c43f2cc"
+ },
+ {
+  "index": 29,
+  "name": "s31_window",
+  "start": 69.86,
+  "line": "Friday night, through the gym window, I saw the stage.",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "Night: from inside the clear bubble on the farm, Max (boy in the green hoodie from the reference, clean face, no red on his nose) looks across the fence through a lit school gym window, a stage with a spotlight visible inside. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "a45e841f-df5d-4997-838f-fe951775baef"
+    }
+   ]
+  },
+  "end": 71.82,
+  "job_id": "da33a928-da09-4541-a364-7c9b796ed6f2"
+ },
+ {
+  "index": 30,
+  "name": "s32_alone",
+  "start": 71.82,
+  "line": "Pip stood alone by an empty box, about to quit.",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "Inside a Roblox school gym at night: Pip (little brother in the black top hat and purple star cape from the reference) standing alone on the stage under a spotlight next to the empty red-and-gold magic box, head down, about to give up, a crowd of kids and parents in the seats waiting. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "14a1df61-3b3f-4113-a819-b8d0fd6c23bb"
+    }
+   ]
+  },
+  "end": 73.96,
+  "job_id": "16a5d80c-e44a-41f7-9443-3f45b7f03bb3"
+ },
+ {
+  "index": 31,
+  "name": "s33_hatch",
+  "start": 73.96,
+  "line": "The Bless-Bot opened my hatch to slide in lunch.",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "the white Bless-Bot robot from the reference, big and looming, screen face with a creepy smile opening a small square hatch in the clear bubble to slide in a lunch tray with a sandwich, Max (boy in the green hoodie from the reference, clean face, no red on his nose) inside looking at the hatch. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "fa4f32e6-10f7-4b0a-968e-f5aadb499418"
+    },
+    {
+     "role": "image_references",
+     "value": "a45e841f-df5d-4997-838f-fe951775baef"
+    }
+   ]
+  },
+  "end": 75.88,
+  "job_id": "b274889e-d400-4f0f-a774-43a95a7572d1"
+ },
+ {
+  "index": 32,
+  "name": "s34_dust",
+  "start": 75.88,
+  "line": "Farm dust rushed straight up my nose.",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "A gust of farm dust and hay bits blowing straight into the open hatch of the bubble and right into Max (boy in the green hoodie from the reference, clean face, no red on his nose)'s nose, his face scrunching, about to sneeze. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "a45e841f-df5d-4997-838f-fe951775baef"
+    }
+   ]
+  },
+  "end": 77.18,
+  "job_id": "79c0cfdd-5e3c-4385-b3bf-e7a451c65150"
+ },
+ {
+  "index": 33,
+  "name": "s35_eyes",
+  "start": 77.18,
+  "line": "I stared at that box like Gary, eyes wide open. ACHOO!",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "Extreme close-up of Max (boy in the green hoodie from the reference, clean face, no red on his nose)'s face, eyes WIDE open like Gary, staring straight ahead with determination, about to sneeze. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "a45e841f-df5d-4997-838f-fe951775baef"
+    }
+   ]
+  },
+  "end": 78.78,
+  "job_id": "9eed804b-62a7-48b2-aa6a-fbbd1fb24f76"
+ },
+ {
+  "index": 34,
+  "name": "s36_achoo",
+  "start": 78.78,
+  "line": "I stared at that box like Gary, eyes wide open. ACHOO!",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "Max (boy in the green hoodie from the reference, clean face, no red on his nose) sneezing a huge comic ACHOO with his eyes wide open, vanishing in a big burst of sparkly teleport smoke inside the bubble, the white Bless-Bot robot from the reference, big and looming, screen face with a creepy smile startled. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "a45e841f-df5d-4997-838f-fe951775baef"
+    },
+    {
+     "role": "image_references",
+     "value": "fa4f32e6-10f7-4b0a-968e-f5aadb499418"
+    }
+   ]
+  },
+  "end": 80.18,
+  "job_id": "746d4146-9fb1-45e9-a833-fb3c9d1d7314"
+ },
+ {
+  "index": 35,
+  "name": "s37_lid",
+  "start": 80.18,
+  "line": "Pip opened the lid, and the whole gym screamed.",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "Roblox school gym stage at night under a spotlight: Pip (little brother in the black top hat and purple star cape from the reference) has just opened the lid of the red-and-gold magic box, and Max (boy in the green hoodie from the reference, clean face, no red on his nose) bursts up out of it with sparkly teleport smoke, arms wide, grinning; the crowd screaming and cheering, arms up. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "a45e841f-df5d-4997-838f-fe951775baef"
+    },
+    {
+     "role": "image_references",
+     "value": "14a1df61-3b3f-4113-a819-b8d0fd6c23bb"
+    }
+   ]
+  },
+  "end": 81.9,
+  "job_id": "7578c9c4-ac71-4634-8431-84b7dc73cc5f"
+ },
+ {
+  "index": 36,
+  "name": "s38_hug",
+  "start": 81.9,
+  "line": "He hugged me and whispered, \"Bless you.\"",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "On the gym stage under the spotlight, Pip (little brother in the black top hat and purple star cape from the reference) hugging Max (boy in the green hoodie from the reference, clean face, no red on his nose) tightly, Pip's top hat tipped, both happy, confetti falling. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "14a1df61-3b3f-4113-a819-b8d0fd6c23bb"
+    },
+    {
+     "role": "image_references",
+     "value": "a45e841f-df5d-4997-838f-fe951775baef"
+    }
+   ]
+  },
+  "end": 83.96,
+  "job_id": "f25b88c2-fa09-4364-a95b-341f634755a8"
+ },
+ {
+  "index": 37,
+  "name": "s39_spit",
+  "start": 83.96,
+  "line": "Back at the farm, Gary spat on the Bless-Bot.",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "Back on the llama farm at night: Gary the blocky llama from the reference with huge unblinking eyes spitting a big comic spit blob onto the screen face of the white Bless-Bot robot from the reference, big and looming, screen face with a creepy smile, the robot's screen glitching, Gary looking satisfied. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "ada9cbeb-e1f5-4bae-b638-72bb186ced4f"
+    },
+    {
+     "role": "image_references",
+     "value": "fa4f32e6-10f7-4b0a-968e-f5aadb499418"
+    }
+   ]
+  },
+  "end": 85.6,
+  "job_id": "c9b9b341-6d1e-47c7-a2bd-1020e196884a"
+ },
+ {
+  "index": 38,
+  "name": "s40_vanish",
+  "start": 85.6,
+  "line": "Everyone sneezes to vanish. I sneeze to show up. Can you keep your eyes open?",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "A row of Roblox kids sneezing and vanishing in puffs of smoke, while Max (boy in the green hoodie from the reference, clean face, no red on his nose) appears out of smoke next to Pip (little brother in the black top hat and purple star cape from the reference) on the stage, both waving. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "a45e841f-df5d-4997-838f-fe951775baef"
+    },
+    {
+     "role": "image_references",
+     "value": "14a1df61-3b3f-4113-a819-b8d0fd6c23bb"
+    }
+   ]
+  },
+  "end": 87.1,
+  "job_id": "6d1930cf-294e-4b01-8eee-370cc174d486"
+ },
+ {
+  "index": 39,
+  "name": "s41_dare",
+  "start": 87.1,
+  "line": "Everyone sneezes to vanish. I sneeze to show up. Can you keep your eyes open?",
+  "params": {
+   "aspect_ratio": "9:16",
+   "model": "auto",
+   "use_case": "film_story",
+   "prompt": "Close-up of Max (boy in the green hoodie from the reference, clean face, no red on his nose) looking straight at the camera with his eyes wide open, a playful challenging smile, about to sneeze, tissue in hand. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers; point with the whole arm. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no logos, no blood.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "a45e841f-df5d-4997-838f-fe951775baef"
+    }
+   ]
+  },
+  "end": 88.53,
+  "job_id": "64b64357-d053-4d5e-ac8f-95d2fc40fca9"
+ }
+]
