@@ -1,4 +1,31 @@
-# Scoreboard: every script, one panel (Dec 18, ~3 AM ET)
+# Scoreboard: round 2, after the flow-first rewrites (Dec 18, ~5 AM ET)
+
+Same blind setup: 6 analysts, scoring v3, the same 2 rival hits shuffled in. The rival anchors held steady (7.45 → 7.48 average), so the yardstick did not move.
+**Honesty note:** Worst Nightmare is the same script as in round 1 and dropped 7.5 → 6.8. That is more than our ±0.4 noise, so one run is not gospel. Where a script was scored in both rounds, trust the average.
+
+| # | Title | Score /10 | Would watch | Flow | Heart | Tell a friend | Jokes | CTA | Round 1 |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | RIVAL anchor: call someone mom (15M) | **7.7** | 6/6 | 7.2 | 9.3 | 8.8 | 6.0 | 6.3 | 7.5 |
+| 2 | Sneeze Teleport v4 | **7.5** | 6/6 | 7.4 | 7.0 | 7.5 | 8.5 | 8.3 | 6.9 |
+| 3 | RIVAL anchor: rumors come true (13M) | **7.3** | 6/6 | 6.9 | 9.0 | 7.7 | 5.7 | 6.2 | 7.4 |
+| 4 | Birthday Body Swap v4 | **7.2** | 6/6 | 7.3 | 8.0 | 7.0 | 5.7 | 7.2 | 7.3 |
+| 5 | Everyone Gets a Power at 10 (remake v3) | **7.2** | 6/6 | 6.7 | 8.0 | 7.3 | 8.0 | 7.0 | 7.6 (v2) |
+| 6 | Shush Monster v4 | **7.2** | 6/6 | 6.9 | 7.0 | 7.0 | 7.3 | 7.8 | 6.8 |
+| 7 | Every Lie Shrinks You v4 | **6.9** | 6/6 | 6.9 | 8.0 | 6.7 | 5.8 | 7.2 | 6.0 |
+| 8 | House Pt 1 v4 | **6.8** | 6/6 | 6.9 | 6.0 | 6.2 | 7.5 | 8.2 | 6.6 |
+| 9 | Your Worst Nightmare Becomes Your Superpower (unchanged) | **6.8** | 6/6 | 6.5 | 6.0 | 6.7 | 6.8 | 7.7 | 7.5 |
+| 10 | House Pt 2 v4 | **6.3** | 6/6 | 6.3 | 6.2 | 5.5 | 7.3 | 7.5 | 6.0 |
+| 11 | House Pt 3 v4 | **6.3** | 3/6 | 6.0 | 6.8 | 6.0 | 6.0 | 7.3 | 5.3 |
+
+What the panel said, in one line each:
+- **Power at 10 v3:** great twist and jokes, but too many characters up front, and the three fake-power gags ("fishing-line telekinesis") confuse a new viewer before Rex even shows up.
+- **Worst Nightmare:** "a monster friend isn't a power", which breaks its own rule, and the matched-socks clue gives away the twist.
+- **Season 2 (House):** Parts 2 and 3 still lean on the earlier parts; Part 3 opens with recap and loses new viewers.
+- **Every Lie Shrinks You:** big heart now, but no villain with a face.
+
+---
+
+# Round 1: every script, one panel (Dec 18, ~3 AM ET)
 
 One blind run: 6 analysts, every script shuffled together with 2 rival hits as a yardstick. **Official numbers.** Noise is about ±0.4.
 

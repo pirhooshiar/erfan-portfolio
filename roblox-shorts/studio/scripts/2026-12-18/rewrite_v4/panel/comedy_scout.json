@@ -1,0 +1,203 @@
+{
+ "analyst": "Comedy Scout",
+ "scripts": {
+  "script_01": {
+   "scores": {
+    "hook": 8,
+    "clarity": 7,
+    "bad_guy": 7,
+    "momentum": 7,
+    "jokes": 8,
+    "boom": 8,
+    "outcome": 8,
+    "finish": 7,
+    "makes_sense": 6,
+    "can_make": 6,
+    "heart": 8,
+    "tell_a_friend": 7
+   },
+   "watch_to_end": true,
+   "why": "Jokes land every few seconds (late speedster, dog says 'no', ponytail keeps going) and the wish reveal pays off, but 'faked' telekinesis/invisibility gags blur the rule and the cast runs past 4."
+  },
+  "script_02": {
+   "scores": {
+    "hook": 7,
+    "clarity": 6,
+    "bad_guy": 5,
+    "momentum": 7,
+    "jokes": 8,
+    "boom": 6,
+    "outcome": 7,
+    "finish": 7,
+    "makes_sense": 6,
+    "can_make": 7,
+    "heart": 6,
+    "tell_a_friend": 6
+   },
+   "watch_to_end": true,
+   "why": "Fork soup, 'Nice cat', the puppet sneaker and 'Long day' keep laughs steady, but a new viewer meets the tall man cold and the knock-from-inside solve feels convenient."
+  },
+  "script_03": {
+   "scores": {
+    "hook": 8,
+    "clarity": 8,
+    "bad_guy": 6,
+    "momentum": 8,
+    "jokes": 5,
+    "boom": 7,
+    "outcome": 8,
+    "finish": 7,
+    "makes_sense": 7,
+    "can_make": 8,
+    "heart": 8,
+    "tell_a_friend": 7
+   },
+   "watch_to_end": true,
+   "why": "Fast, clear and touching, but after the squeak/locker gag (~25 s) there's a 25+ s joke gap through the dad text and brother scene."
+  },
+  "script_04": {
+   "scores": {
+    "hook": 7,
+    "clarity": 7,
+    "bad_guy": 5,
+    "momentum": 7,
+    "jokes": 8,
+    "boom": 7,
+    "outcome": 6,
+    "finish": 8,
+    "makes_sense": 7,
+    "can_make": 7,
+    "heart": 6,
+    "tell_a_friend": 6
+   },
+   "watch_to_end": true,
+   "why": "Strong early joke run (slingshot pizza, meowing dog, 'That's a mailbox, Dex', sneezing coat rack) and a great perfect-worm cliffhanger, but the 62-76 s mirror stretch has no joke and the villain is just a glow."
+  },
+  "script_05": {
+   "scores": {
+    "hook": 7,
+    "clarity": 7,
+    "bad_guy": 4,
+    "momentum": 7,
+    "jokes": 6,
+    "boom": 6,
+    "outcome": 8,
+    "finish": 8,
+    "makes_sense": 7,
+    "can_make": 8,
+    "heart": 8,
+    "tell_a_friend": 7
+   },
+   "watch_to_end": true,
+   "why": "Hamster-sized haircut guy and Captain Fluffy are good, but the whole 62-90 s confession run has no joke and there's no villain with a face."
+  },
+  "script_06": {
+   "scores": {
+    "hook": 6,
+    "clarity": 6,
+    "bad_guy": 6,
+    "momentum": 7,
+    "jokes": 6,
+    "boom": 7,
+    "outcome": 7,
+    "finish": 7,
+    "makes_sense": 5,
+    "can_make": 7,
+    "heart": 6,
+    "tell_a_friend": 6
+   },
+   "watch_to_end": true,
+   "why": "Ceiling cereal and 'bye instead of hi' start well, then ~30 s (40-70) without a laugh, and a kid will ask how a reflection that must copy you can write anything on its own."
+  },
+  "script_07": {
+   "scores": {
+    "hook": 8,
+    "clarity": 8,
+    "bad_guy": 6,
+    "momentum": 8,
+    "jokes": 9,
+    "boom": 6,
+    "outcome": 8,
+    "finish": 8,
+    "makes_sense": 7,
+    "can_make": 7,
+    "heart": 7,
+    "tell_a_friend": 7
+   },
+   "watch_to_end": true,
+   "why": "Densest joke track of the batch (fridge mom, half-haircut dad, Gary 200-0, rubber duck, spit on the bot) with a real heart beat; only the Thursday fall runs ~12 s dry."
+  },
+  "script_08": {
+   "scores": {
+    "hook": 8,
+    "clarity": 7,
+    "bad_guy": 6,
+    "momentum": 7,
+    "jokes": 7,
+    "boom": 6,
+    "outcome": 5,
+    "finish": 7,
+    "makes_sense": 5,
+    "can_make": 7,
+    "heart": 6,
+    "tell_a_friend": 6
+   },
+   "watch_to_end": true,
+   "why": "Goose-honking grandpa and 'Flashlight died. Rude.' are fun, but the monster-friend reveal is guessable and 'my power is a best friend' breaks the fear-becomes-power rule."
+  },
+  "script_09": {
+   "scores": {
+    "hook": 9,
+    "clarity": 8,
+    "bad_guy": 5,
+    "momentum": 7,
+    "jokes": 6,
+    "boom": 9,
+    "outcome": 9,
+    "finish": 7,
+    "makes_sense": 8,
+    "can_make": 7,
+    "heart": 9,
+    "tell_a_friend": 9
+   },
+   "watch_to_end": true,
+   "why": "Sardine lunch lady and millionaire 'Hi dad' open hot, then the orphanage stretch goes 40+ s with no joke, but the 60-marks notebook and accidental 'son' is a recess-worthy gut punch."
+  },
+  "script_10": {
+   "scores": {
+    "hook": 8,
+    "clarity": 8,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 5,
+    "boom": 7,
+    "outcome": 8,
+    "finish": 6,
+    "makes_sense": 7,
+    "can_make": 7,
+    "heart": 9,
+    "tell_a_friend": 8
+   },
+   "watch_to_end": true,
+   "why": "Robot PE teacher and 'She's very confused' are great early, but from Finn fading to the end it's 60+ s with zero jokes; Rosie's crayon posters carry it on heart alone."
+  },
+  "script_11": {
+   "scores": {
+    "hook": 7,
+    "clarity": 7,
+    "bad_guy": 7,
+    "momentum": 8,
+    "jokes": 8,
+    "boom": 7,
+    "outcome": 8,
+    "finish": 8,
+    "makes_sense": 6,
+    "can_make": 7,
+    "heart": 7,
+    "tell_a_friend": 7
+   },
+   "watch_to_end": true,
+   "why": "Steady laughs (dictionary 'oops', own-joke snort, car alarm in a tuba, duck book) and a clever catch payoff, though the 22-42 s loss beat is joke-free and Leo's own third laugh is quietly ignored."
+  }
+ }
+}
