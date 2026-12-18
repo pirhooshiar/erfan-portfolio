@@ -48,9 +48,9 @@ How it should have opened: "Tonight they lock the kids with no power in the gym 
   - 26.1 "His own gang didn't know him."
 - The ending already nearly loops ("Next year, I want his body again"); leave it.
 
-### VAR Checks Everything (`ep11_var`, Wed). Voiced, not animated.
+### VAR Checks Everything (`ep11_var`). **Fully animated (89.6 s), ready to post.** Re-edit only, 0 credits.
 - The hero ("Except me") doesn't arrive until about 25 s, after three family gags and a villain intro. **This needs the biggest fix.**
-- Cut the dad/car gag (keep Ivy's candles, she's the heart, and grandma, the best joke) and "A goal that counts is boring." Then move "Every kid in town has had one goal count. Except me." up to about 8 s.
+- Free re-edit: drop the dad/car gag and "A goal that counts is boring." plus their clips (about 5 s), so the hero arrives about 5 s sooner. Moving "Except me" up to about 8 s would mean a new edit order. That's a lesson for the next soccer script.
 - It already has a share CTA ✅ and an "In this world… Except itself" loop ✅.
 
 ### Door Says Four, Rewind a Year (Mon, Tue). Being trimmed from ~100 s.
