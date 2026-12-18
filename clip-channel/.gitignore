@@ -1,0 +1,6 @@
+work/
+out/
+seen.json
+__pycache__/
+music/*
+!music/README.md

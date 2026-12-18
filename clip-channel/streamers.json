@@ -1,0 +1,11 @@
+{
+  "_note": "Channels the scanner checks for new streams and videos. Lower priority number = checked first and clipped first. Add or remove anyone; 'url' is the channel's /streams or /videos page.",
+  "streamers": [
+    { "name": "IShowSpeed",  "priority": 1, "url": "https://www.youtube.com/@IShowSpeed/streams" },
+    { "name": "IShowSpeed",  "priority": 1, "url": "https://www.youtube.com/@IShowSpeed/videos" },
+    { "name": "Kai Cenat",   "priority": 2, "url": "https://www.youtube.com/@KaiCenat/videos" },
+    { "name": "Duke Dennis", "priority": 3, "url": "https://www.youtube.com/@DukeDennis/videos" },
+    { "name": "Jynxzi",      "priority": 3, "url": "https://www.youtube.com/@Jynxzi/videos" },
+    { "name": "Adin Ross",   "priority": 3, "url": "https://www.youtube.com/@AdinRoss/videos" }
+  ]
+}
