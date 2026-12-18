@@ -1,0 +1,32 @@
+{"analyst": "Kid Viewer 8–10", "scripts": {
+"ep07_nightmare_power": {"theme": "heart comedy",
+ "scores": {"hook": 7, "clarity": 8, "bad_guy": 7, "momentum": 6, "jokes": 7, "boom": 7, "outcome": 6, "finish": 7, "makes_sense": 6, "can_make": 8},
+ "verdict": "ROTTEN",
+ "swipe_at": "Hide, and you lose your power forever.",
+ "sag": "Lines 25-37 (Nightmare Night rules to 'I had a flashlight'): it's rules explaining, no jokes, and I already know Jax is mean. Also I don't get what the hero's power actually IS at the end, and 'bleachers' is a hard word.",
+ "switch": [
+  "Line 37: \"I had a flashlight. With one bar of battery. Of course.\"",
+  "Lines 47-49: \"The same breathing from under my bed. The thing that tucked me in. Every. Single. Night.\"",
+  "Line 57: \"My nightmare wasn't a monster. It was my power: a giant best friend.\""
+ ]},
+"ep08_birthday_swap": {"theme": "heart comedy",
+ "scores": {"hook": 8, "clarity": 8, "bad_guy": 7, "momentum": 7, "jokes": 6, "boom": 6, "outcome": 7, "finish": 7, "makes_sense": 7, "can_make": 8},
+ "verdict": "FRESH",
+ "swipe_at": "I had to know why Brock is so mean.",
+ "sag": "Lines 29-41 (dad call to big brother): sad part with no jokes for about 12 s; the 'bully is sad at home' twist is kind of guessable.",
+ "switch": [
+  "Line 17: \"A teacher hid behind a plant. A very tiny plant.\"",
+  "Line 33: \"Why is Brock so mean? I snuck into his room to find out.\"",
+  "Line 35: \"His room: no posters, no games. One punching bag. It looked tired.\""
+ ]},
+"blokko_pt2_lie_world": {"theme": "series adventure",
+ "scores": {"hook": 7, "clarity": 5, "bad_guy": 7, "momentum": 8, "jokes": 8, "boom": 7, "outcome": 8, "finish": 8, "makes_sense": 5, "can_make": 6},
+ "verdict": "ROTTEN",
+ "swipe_at": "Then a matchbox knocked. Mia! Tiny as a jelly bean.",
+ "sag": "none (the Captain Fluffy / cereal / ducks part is the best bit), but lines 5-11 are confusing for a new viewer: where did Mia go, why a matchbox, and line 19 'figures out' the rule line 3 already told me.",
+ "switch": [
+  "Line 3: \"In this world, every lie shrinks you. Every truth makes you grow.\"",
+  "Lines 7-9: \"My little sister Mia ran through a door in my wall. I followed. Then a matchbox opened. Mia! Tiny as a jelly bean.\"",
+  "Line 19: \"Truth makes you grow. Time for my most embarrassing secrets.\""
+ ]}
+}}

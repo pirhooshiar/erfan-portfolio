@@ -1,0 +1,120 @@
+{
+  "analyst": "Story Analyst",
+  "scripts": {
+    "06_sneeze_teleport_v2": {
+      "theme": "comedy",
+      "scores": {
+        "hook": 8,
+        "clarity": 8,
+        "bad_guy": 6,
+        "momentum": 7,
+        "jokes": 8,
+        "boom": 6,
+        "outcome": 7,
+        "finish": 8,
+        "makes_sense": 5,
+        "can_make": 6
+      },
+      "verdict": "ROTTEN",
+      "swipe_at": "none",
+      "sag": "Stops changing at 'I'm allergic to bald cats too. ACHOO. Gary. Spit.' (the Monday/Tuesday ladder is the same beat twice: bot fix, allergy, Gary, spit); picks up at 'So Wednesday, the Bless-Bot got smart.'",
+      "switch": [
+        "Logic hole: Max sneezes out of the bubble and lands on Gary's farm, then 'I looked at the stage. At Pip's box.' He can't see the stage from a llama farm. Fix: 'Gary's farm sits right behind the school. Through the gym window, I could see Pip's box.'",
+        "Give the Bless-Bot's grab a cost we see, so it's a real villain and not just a hall monitor: 'It rolls up, beeps \"Bless you,\" and grabs. Grabbed sneezers go in the Quiet Closet. Forever.'",
+        "Cut one ladder rung so Monday and Tuesday don't repeat. Merge them: 'Monday, it vacuumed every speck of dust. And shaved every cat. Sixty bald cats. I'm allergic to bald cats. ACHOO. Gary. Spit.'"
+      ]
+    },
+    "09_shush_monster_v2": {
+      "theme": "spooky comedy",
+      "scores": {
+        "hook": 8,
+        "clarity": 8,
+        "bad_guy": 7,
+        "momentum": 8,
+        "jokes": 8,
+        "boom": 7,
+        "outcome": 8,
+        "finish": 7,
+        "makes_sense": 6,
+        "can_make": 7
+      },
+      "verdict": "FRESH",
+      "swipe_at": "none",
+      "sag": "Mild dip at 'Stone face. Statue mode.' to 'I made it. I grabbed Tia's book.' (the 'smiling counts too' rule is set up and then never costs him anything); picks up at 'Except the monster tripped on its own bookmark.'",
+      "switch": [
+        "Make 'Smiling counts too' pay off or cut it. Pay off: 'Behind it, the Rulemaker clicked his pen. \"Smiling counts too.\" ... Tia smiled at me from the page. The lights flickered. That's laugh two for HER.' or later: 'The Rulemaker smiled at his own rule. The lights flickered. His name whispered from every book.'",
+        "The Rulemaker's pen running out of ink is unexplained. Set it up and give him a motive beyond 'zero giggles': 'He clicked his glowing pen. Every rule he writes, the monster obeys. \"A quiet town is MY town. Rules are rules.\"' Then at the end: 'He scribbled a new rule to stop it. His pen ran out of ink.'",
+        "Tia's 'Pickle' only works because it's Leo's word; make it the monster's weakness on screen first: 'The monster snorted at \"dino-snore.\" I whispered to Tia, \"Hit it with the big one.\" Tia stood up on the page. \"Pickle.\"'"
+      ]
+    },
+    "s2_p1_we_knocked": {
+      "theme": "horror mystery",
+      "scores": {
+        "hook": 8,
+        "clarity": 8,
+        "bad_guy": 5,
+        "momentum": 8,
+        "jokes": 6,
+        "boom": 8,
+        "outcome": 6,
+        "finish": 7,
+        "makes_sense": 7,
+        "can_make": 7
+      },
+      "verdict": "FRESH",
+      "swipe_at": "none",
+      "sag": "Small dip at 'Juno hugged him. I breathed again. / Walking home, we had a snowball fight.' (two mood lines); picks up at 'Dex threw one at Juno. Perfect shot.'",
+      "switch": [
+        "The villain has no face in Part 1. Plant the Rulemaker by 20 s so the series has a bad guy to hate: 'Ask why, and the crossing guard whispers the fine print. \"The man in the long coat wrote it. Knock three times... and the house knocks back.\"'",
+        "Jokes go dry between 'Juno counted' and the mirror (about 46-62 s, mostly mood). Add one dumb line in the portraits beat: 'One portrait was a kid mid-sneeze. Stuck like that. Forever.'",
+        "Juno 'believes nothing' but is the first to explain the portraits. Give that line to Blokko and let Juno crack: 'I whispered, \"Those are the kids who knocked.\" Juno didn't say \"no\" this time.'"
+      ]
+    },
+    "s2_p2_dex_isnt_dex": {
+      "theme": "horror mystery",
+      "scores": {
+        "hook": 8,
+        "clarity": 7,
+        "bad_guy": 6,
+        "momentum": 8,
+        "jokes": 8,
+        "boom": 8,
+        "outcome": 6,
+        "finish": 7,
+        "makes_sense": 5,
+        "can_make": 6
+      },
+      "verdict": "ROTTEN",
+      "swipe_at": "none",
+      "sag": "Stops changing at 'Faded kids stood on every corner. Glassy. Stuck.' through 'He stroked the beard. \"Long day.\"' (Backwards tour is mood plus jokes, no new problem); picks up at 'But how do we get out? No mirror. No door.'",
+      "switch": [
+        "Big hole a 10-year-old will comment: if knocking from inside opens the door, why didn't Dex or the hundred faded kids ever do it? Fix: 'Juno grinned. \"The fine print. The house knocks back.\" Dex frowned. \"I tried knocking. A hundred times.\" \"On the wrong house. You knock from inside the Backwards house.\"'",
+        "The hero should win with something only he has; right now Juno solves it. Give Blokko the idea from his guilt: 'I dared him to knock. So I know how this house works. \"It knocks back. So we knock back. From inside.\"'",
+        "Plant the pen-writer earlier so the desk isn't a random prop: at the sneaker test, 'The copy smiled. Too wide. Behind his ear, a glowing pen. He scribbled something on a napkin and ate it.'"
+      ]
+    },
+    "s2_p3_rulemakers_house": {
+      "theme": "horror mystery",
+      "scores": {
+        "hook": 7,
+        "clarity": 6,
+        "bad_guy": 6,
+        "momentum": 7,
+        "jokes": 6,
+        "boom": 6,
+        "outcome": 6,
+        "finish": 8,
+        "makes_sense": 5,
+        "can_make": 5
+      },
+      "verdict": "ROTTEN",
+      "swipe_at": "\"I built the fear. Scared people obey.\" (villain is one-dimensional and the scene turns into a speech)",
+      "sag": "Stops changing at 'I was alone. With a hundred faded kids staring. / My knees turned to jelly.'; picks up at 'I squinted at the glowing page. Tiny letters under my name.'",
+      "switch": [
+        "The fine print '...alone' is a cheat: the Rulemaker wrote it himself. Make the loophole come from Blokko's reflection, which is part of him: 'My reflection had held the pen last. It looked at me and winked. Tiny letters under my name: \"Blokko never leaves... alone.\"'",
+        "Give the Rulemaker a reason beyond 'scared people obey' so he isn't one-dimensional: 'Nobody knocked on my door for fifty years. So I made a house nobody leaves.'",
+        "Mia and the bedroom door are never set up in Parts 1-3, so the ending reads as random. Plant both in beat 2: 'Rule three. I walk to school backwards. Into a pole. And every night, the door in my bedroom wall knocks. Three times.' and at school: 'Even Mia, who sits next to me, forgot me. Yellow scarf. Blank stare.'"
+      ]
+    }
+  }
+}

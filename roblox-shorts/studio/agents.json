@@ -1,0 +1,481 @@
+{
+  "updated": "Dec 18, 2026 · 8:30 AM ET",
+  "today": "Fri Dec 18 daily run: ep07 posts today ~4 PM ET (owner). ep08 (Sat) and Sneeze Teleport (Sun, 88.8 s, 178 credits) are made. Every Lie Shrinks You Pt 2: voice 87.1 s + 38-shot storyboard (4 rule fixes) built for 45 credits, waiting on owner OK before ~126 animation credits. Script Factory round 2: 10 drafts → 6 blind analysts → 2 Certified Fresh: 'Our Door Says Four' (8.70, Mon Dec 21) and 'Every Rewind Costs a Year' (8.33, Tue Dec 22); both need trimming to ≤ 90 s. Morning data: Apify over monthly limit (no channel pull); no Studio exports from owner.",
+  "credits": {
+    "left": 1815.75,
+    "month": 3000,
+    "per_episode": 105
+  },
+  "director": {
+    "name": "Studio Director",
+    "status": "working",
+    "task": "Every Lie Pt 2 storyboard waiting on owner; slate filled through Thu Dec 24",
+    "note": "Every clip we pay for plays in the cut. New rule, new check (check_assets.py)."
+  },
+  "pipeline": [
+    {
+      "step": "Data",
+      "state": "done"
+    },
+    {
+      "step": "Script",
+      "state": "next"
+    },
+    {
+      "step": "Art",
+      "state": "next"
+    },
+    {
+      "step": "Animation",
+      "state": "next"
+    },
+    {
+      "step": "Sound & edit",
+      "state": "next"
+    },
+    {
+      "step": "Packaging",
+      "state": "next"
+    },
+    {
+      "step": "Comments",
+      "state": "next"
+    },
+    {
+      "step": "Ship",
+      "state": "next"
+    }
+  ],
+  "departments": [
+    {
+      "name": "Writers' Room",
+      "color": "#ff7a45",
+      "manager": {
+        "name": "Writers' Room Manager",
+        "status": "idle",
+        "task": "Reviews ep07 script before credits"
+      },
+      "lead": {
+        "name": "Head Writer",
+        "status": "idle",
+        "task": "Approved ep06 script (286 words)"
+      },
+      "agents": [
+        {
+          "name": "Hook Scout",
+          "status": "idle",
+          "task": "First rival-channel scan on Sunday",
+          "new": true
+        },
+        {
+          "name": "Script Writer",
+          "status": "idle",
+          "task": "ep07 script at 7:41 AM, 205-240 words"
+        },
+        {
+          "name": "Hype Editor",
+          "status": "done",
+          "task": "Rewrote narration: ep07 v2, ep08 v2 (goal at 28 s + CTA), Blokko Pt 2 v2 (new-viewer opening); all PASS",
+          "new": true
+        },
+        {
+          "name": "Series Keeper",
+          "status": "idle",
+          "task": "Part 2 must pay off Mia + the matchbox"
+        },
+        {
+          "name": "Kid Viewer",
+          "status": "done",
+          "task": "Round 1: 6 FRESH / 4 ROTTEN",
+          "new": true
+        },
+        {
+          "name": "Story Analyst",
+          "status": "done",
+          "task": "Round 1: 5/5; caught 'twist not planted' pattern",
+          "new": true
+        },
+        {
+          "name": "Retention Analyst",
+          "status": "done",
+          "task": "Round 1: 5/5; named swipe seconds",
+          "new": true
+        },
+        {
+          "name": "Production Analyst",
+          "status": "done",
+          "task": "Round 1: 4/6; caught 3 storyboard risks",
+          "new": true
+        },
+        {
+          "name": "Shortlister",
+          "status": "done",
+          "task": "10 → 3: Shush, Sneeze, Lunch",
+          "new": true
+        },
+        {
+          "name": "Story Critic",
+          "status": "done",
+          "task": "3 → 2: Shush, Sneeze",
+          "new": true
+        },
+        {
+          "name": "Script Editor",
+          "status": "done",
+          "task": "Refined 2; both pass",
+          "new": true
+        },
+        {
+          "name": "Head Critic",
+          "status": "done",
+          "task": "Both CERTIFIED FRESH; Shush main, Sneeze backup",
+          "new": true
+        },
+        {
+          "name": "Slate Keeper",
+          "status": "done",
+          "task": "Sun Dec 20 Sneeze, Mon Dec 21 Shush",
+          "new": true
+        },
+        {
+          "name": "Genre Desks (5×2)",
+          "status": "idle",
+          "task": "Round 2 at 7:41 AM: Comedy, Spooky, Heart, Superpower, Villain (Rulemaker); outline first",
+          "new": true
+        },
+        {
+          "name": "Genre Critics (5)",
+          "status": "idle",
+          "task": "On call for round 2: weighted score + 3 fixes as rewritten lines",
+          "new": true
+        },
+        {
+          "name": "Punch-up Writer",
+          "status": "idle",
+          "task": "Jokes pass on the 2 finals: a joke every ≤ 10 s",
+          "new": true
+        },
+        {
+          "name": "Story Researcher",
+          "status": "done",
+          "task": "Read 5 rival transcripts (11M–15M views): 8-step engine, ~4 words/s, 600+ words",
+          "new": true
+        },
+        {
+          "name": "Kid Viewer 11–13",
+          "status": "idle",
+          "task": "Joins the panel in round 2",
+          "new": true
+        },
+        {
+          "name": "Comedy Scout",
+          "status": "idle",
+          "task": "Joins the panel in round 2: quotes every joke with its second-mark",
+          "new": true
+        }
+      ]
+    },
+    {
+      "name": "Art",
+      "color": "#ffd23f",
+      "manager": {
+        "name": "Art Manager",
+        "status": "idle",
+        "task": "Gate A + Gate B for ep07"
+      },
+      "lead": {
+        "name": "Art Lead",
+        "status": "done",
+        "task": "ep06 Gate B passed: Roblox look, normal skin"
+      },
+      "agents": [
+        {
+          "name": "Character Keeper",
+          "status": "done",
+          "task": "Added Leo, Zack, Leo's dad refs"
+        },
+        {
+          "name": "Scene Painter",
+          "status": "done",
+          "task": "28 ep06 scenes"
+        },
+        {
+          "name": "Face Artist",
+          "status": "done",
+          "task": "15 face-swap variants"
+        }
+      ]
+    },
+    {
+      "name": "Animation",
+      "color": "#3ec7ff",
+      "manager": {
+        "name": "Animation Manager",
+        "status": "working",
+        "task": "Owns 'every paid clip in the cut' rule",
+        "new": true
+      },
+      "lead": {
+        "name": "Animation Lead",
+        "status": "waiting",
+        "task": "ep07: 3-clip Grok pilot, then ~22 clips",
+        "new": true
+      },
+      "agents": [
+        {
+          "name": "Clip Animator",
+          "status": "done",
+          "task": "Grok Lite test: Zack laughing, motion 38.6",
+          "new": true
+        },
+        {
+          "name": "Motion QA",
+          "status": "idle",
+          "task": "Score every clip, 20+ to pass",
+          "new": true
+        }
+      ]
+    },
+    {
+      "name": "Sound & Edit",
+      "color": "#b07cff",
+      "manager": {
+        "name": "Sound & Edit Manager",
+        "status": "working",
+        "task": "Swapped Zack's laugh clip into ep06",
+        "new": true
+      },
+      "lead": {
+        "name": "Post Lead",
+        "status": "done",
+        "task": "ep06 re-rendered, hook card fixed"
+      },
+      "agents": [
+        {
+          "name": "Voice",
+          "status": "done",
+          "task": "Liam narration 90.2 s"
+        },
+        {
+          "name": "Music Mixer",
+          "status": "done",
+          "task": "Numbers, whole video"
+        },
+        {
+          "name": "Editor",
+          "status": "done",
+          "task": "Fixed Zach to Zack in captions"
+        }
+      ]
+    },
+    {
+      "name": "Packaging",
+      "color": "#ff5c8a",
+      "manager": {
+        "name": "Packaging Manager",
+        "status": "idle",
+        "task": "ep07 title + thumbnail",
+        "new": true
+      },
+      "lead": {
+        "name": "Packaging Lead",
+        "status": "done",
+        "task": "ep06 title now starts In This World",
+        "new": true
+      },
+      "agents": [
+        {
+          "name": "Title Writer",
+          "status": "done",
+          "task": "In This World, Last Names = Power… I'm an A"
+        },
+        {
+          "name": "Thumbnail Designer",
+          "status": "done",
+          "task": "Royal blue + gold, NOT ANYMORE sticker"
+        }
+      ]
+    },
+    {
+      "name": "Audience & Growth",
+      "color": "#4be08a",
+      "manager": {
+        "name": "Growth Manager",
+        "status": "working",
+        "task": "Read the 48 h Realtime chart: 9 AM-3 PM window"
+      },
+      "lead": {
+        "name": "Community Lead",
+        "status": "working",
+        "task": "24/7 Community Watch: 1 new comment (@Miguelp7961 'I'm W'), reply drafted"
+      },
+      "agents": [
+        {
+          "name": "Analyst",
+          "status": "done",
+          "task": "Report: the first second decides everything"
+        },
+        {
+          "name": "Trend Scout",
+          "status": "idle",
+          "task": "Weekly niche outliers, Sundays",
+          "new": true
+        },
+        {
+          "name": "Release Scheduler",
+          "status": "waiting",
+          "task": "Post ep06 by 12:30 PM ET",
+          "new": true
+        },
+        {
+          "name": "Test Planner",
+          "status": "done",
+          "task": "A/B backlog: 9 tests; T1 'In my town' saved for ep10+",
+          "new": true
+        }
+      ]
+    },
+    {
+      "name": "Operations",
+      "color": "#c9d4e0",
+      "manager": {
+        "name": "Operations Manager",
+        "status": "done",
+        "task": "Pre-check incl. check_assets.py",
+        "new": true
+      },
+      "lead": {
+        "name": "Ops Lead",
+        "status": "idle",
+        "task": "Runs Budget Keeper, Mechanic, Archivist",
+        "new": true
+      },
+      "agents": [
+        {
+          "name": "Budget Keeper",
+          "status": "done",
+          "task": "2,367.75 left, about 15 days at 152 a day"
+        },
+        {
+          "name": "Pipeline Mechanic",
+          "status": "done",
+          "task": "Hook card never drops words now",
+          "new": true
+        },
+        {
+          "name": "Archivist",
+          "status": "done",
+          "task": "All work pushed"
+        }
+      ]
+    },
+    {
+      "name": "Strategy",
+      "color": "#2ee6a6",
+      "manager": {
+        "name": "Strategy Manager",
+        "status": "done",
+        "task": "2 proposals sent to the Director",
+        "new": true
+      },
+      "lead": {
+        "name": "Compilation Strategist",
+        "status": "done",
+        "task": "Vol 1 plan: 11.5 min, Dec 23, 0 credits",
+        "new": true
+      },
+      "agents": [
+        {
+          "name": "Gameplay Strategist",
+          "status": "done",
+          "task": "Gameplay Stories plan: test 3 Shorts",
+          "new": true
+        },
+        {
+          "name": "Channel Researcher",
+          "status": "working",
+          "task": "Studying Bloxy Productions + Team Deam storytelling",
+          "new": true
+        },
+        {
+          "name": "Roblox Trend Researcher",
+          "status": "blocked",
+          "task": "Blocked: Apify monthly usage limit hit (Dec 17). Weekly pulls resume when the limit resets or the plan is raised",
+          "new": true
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "ep": "Shadow",
+      "views": 1200
+    },
+    {
+      "ep": "Snail",
+      "views": 1100
+    },
+    {
+      "ep": "Powers",
+      "views": 387
+    },
+    {
+      "ep": "Every Lie",
+      "views": 236
+    },
+    {
+      "ep": "Mirror",
+      "views": 32
+    }
+  ],
+  "numbers_note": "YouTube Studio Realtime, last 48 h, 11:21 AM ET Dec 17",
+  "brain": {
+    "lessons": 23,
+    "decisions_open": 6,
+    "hit_rate": "0/0 scored (first checks Dec 18)",
+    "latest_lesson": "Every clip we pay for plays in the final cut (owner, Dec 17)",
+    "latest_feedback": "→ Animation Manager: Zack laugh clip was paid for but not in the cut. Fixed + check added."
+  },
+  "proposals": [
+    {
+      "id": "P1",
+      "title": "In This World compilation, Vol 1 (~11.5 min)",
+      "owner": "Compilation Strategist",
+      "status": "director approved",
+      "file": "studio/strategy/compilation.md",
+      "summary": "Build Tue Dec 22, upload Private Wed Dec 23. 0 credits. Needs your call on the music rights + 'made for kids'."
+    },
+    {
+      "id": "P2",
+      "title": "Gameplay Stories: Liam's stories over real Roblox obby gameplay",
+      "owner": "Gameplay Strategist",
+      "status": "director approved",
+      "file": "studio/strategy/gameplay.md",
+      "summary": "0 credits per Short. Test 3 in week 1. Needs you to record ~1.5 h/week."
+    },
+    {
+      "id": "P3",
+      "title": "Style: 'Roblox + cinematic' look (test on ep08)",
+      "owner": "Strategy Manager",
+      "status": "decided: owner chose PURE Roblox (D10); look C parked",
+      "file": "studio/strategy/style.md",
+      "summary": "Rival at 496K subs uses real Roblox shapes. Test look C on ep08; ep07 stays as is."
+    },
+    {
+      "id": "P4",
+      "title": "A recurring main villain: pick one of 3",
+      "owner": "Writers' Room + Series Keeper",
+      "status": "decided: owner chose The Rulemaker (D12)",
+      "file": "studio/strategy/main_villain.md",
+      "summary": "Owner asked for an evil guy instead of school bullies. Options: The Rulemaker (recommended; writes every 'In this world' rule, kids flip them by reading the fine print), Mayor Grin (sells the town), Null (a faceless copy). The pick gets a character ref (~1 credit) and cameos at the end of episodes."
+    },
+    {
+      "id": "P5",
+      "title": "Blokko Season 2: 'The House Nobody Knocks On' (3 parts)",
+      "owner": "Series Keeper + Spooky/Villain desks",
+      "status": "pitch: scripts in the next factory round; owner OKs the plot",
+      "file": "studio/strategy/series_plan.md",
+      "summary": "Forbidden house on Crow Hill (a Rulemaker rule). Blokko, Dex and Juno knock 3 times; the house knocks back; Dex is pulled through a mirror and a copy comes home; Part 3 reveals the Rulemaker and Mia's scarf. ~3 × 130 credits, back-to-back days."
+    }
+  ]
+}

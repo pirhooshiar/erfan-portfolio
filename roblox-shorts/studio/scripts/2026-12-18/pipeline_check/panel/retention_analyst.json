@@ -1,0 +1,40 @@
+{"analyst": "Retention Analyst",
+ "scripts": {
+  "ep07_nightmare_power": {
+   "theme": "horror",
+   "scores": {"hook": 8, "clarity": 8, "bad_guy": 6, "momentum": 6, "jokes": 5, "boom": 7, "outcome": 7, "finish": 8, "makes_sense": 6, "can_make": 8},
+   "verdict": "ROTTEN",
+   "swipe_at": "Hide, and you lose your power forever. (~37 s: third straight line of Nightmare Night rules in the 30-40 s danger zone, and the hero has no power to lose, so the stakes read as zero)",
+   "sag": "39.7-55 s, 'Midnight. Lights out.' to 'And I finally got it': mood-only fragments (lights out, flashlight, flashlight died) and no joke from the lunch lady (30.6 s) until Jax hits the ceiling (70 s), a ~40 s joke gap",
+   "switch": [
+    "Danger zone (32.8-36.9 s, same three pictures): 'Then came Nightmare Night.' / 'Lights out till sunrise. Monsters roam the halls.' / 'Hide, and you're Powerless forever. Like me. Already.'",
+    "Sag jokes (same shots): 'I had a flashlight. With one bar of battery.' / 'My flashlight died. My left eye started twitching.'",
+    "Logic hole (same shot, 51.9 s): 'The same breathing from under my bed. It followed me to school?!' so kids don't comment 'how is the bed monster in the gym'"
+   ]
+  },
+  "ep08_birthday_swap": {
+   "theme": "heart comedy",
+   "scores": {"hook": 8, "clarity": 8, "bad_guy": 7, "momentum": 7, "jokes": 5, "boom": 6, "outcome": 6, "finish": 7, "makes_sense": 6, "can_make": 8},
+   "verdict": "ROTTEN",
+   "swipe_at": "I had to know why Brock is so mean. (~38 s: the dad's phone call already answered it, so this line is telling, not moving, right in the danger zone)",
+   "sag": "37.8-47.8 s, room / trophy / brother shove: three beats making the same point (Brock is pushed around at home), no joke between the plant teacher (20.6 s) and the dinosaur pancakes (51.9 s)",
+   "switch": [
+    "Danger zone (37.8 s, same shot): 'So I snooped. Technically, it's my room today.'",
+    "Sag joke + body reaction (45 s, same shot): 'His big brother shoved me. \"Move, loser.\" My giant left eye twitched.'",
+    "Ending logic (66.2 s): 'Next birthday, I wake up as somebody new. Whose body would YOU wake up in?' (the rule says a random kid, so 'I want his body again' makes no sense and the hero never says why)"
+   ]
+  },
+  "blokko_pt2_lie_world": {
+   "theme": "series adventure",
+   "scores": {"hook": 7, "clarity": 6, "bad_guy": 7, "momentum": 8, "jokes": 8, "boom": 7, "outcome": 8, "finish": 8, "makes_sense": 6, "can_make": 7},
+   "verdict": "FRESH",
+   "swipe_at": "She lied to the king to protect me. Now we're both snack-sized. (~15 s: a new viewer doesn't know when or why she lied, after 'I lied my way in' already left 'in where?' open)",
+   "sag": "22.5-25.3 s, 'Lies shrink you. So the truth must grow you.' repeats line 1 as if it were a new discovery; otherwise the 25-45 s truth ladder is the strongest middle of the three",
+   "switch": [
+    "Hook (line 1): 'In this world, every lie shrinks you.' so the 25 s line becomes the real discovery: 'If lies shrink you... maybe the truth grows you?'",
+    "New-viewer clarity (3.5-6.2 s): 'I lied to the door in my bedroom wall. Now I'm the size of a thumb.'",
+    "Clarity (15.3 s): 'She told the king she'd never seen me. Lie. Now we're both snack-sized.'"
+   ]
+  }
+ }
+}

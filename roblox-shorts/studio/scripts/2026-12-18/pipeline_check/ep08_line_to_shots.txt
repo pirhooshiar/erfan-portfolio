@@ -1,0 +1,29 @@
+ 1. [  0.1-  2.8] s01_swap | In this world, on your birthday, you swap bodies with another kid.
+ 2. [  3.5-  5.7] s02_unibrow | Today I turned twelve. I woke up… huge.
+ 3. [  6.0-  8.3] s03_magic | Big hands. Big feet. Somebody else's pajamas.
+ 4. [  9.1- 11.5] s04_mirror | I looked in the mirror. Brock. The school bully.
+ 5. [ 12.2- 15.1] s05_locker | Brock stuffs me in my locker every day. Today? Payback.
+ 6. [ 15.7- 17.1] s06_tiny | And across town, he woke up as me.
+ 7. [ 17.5- 18.8] s07_run | At school, kids ran from me.
+ 8. [ 19.2- 20.1] s08_plant | A teacher hid behind a plant.
+ 9. [ 20.6- 23.8] s09_storm + s10_yell | Then my old body stormed in. Tiny. Furious. Brock inside.
+10. [ 23.8- 25.3] s10_yell | "Give it back!" he squeaked.
+11. [ 26.1- 27.0] s11_gang | His own gang didn't know him.
+12. [ 27.3- 28.2] s11_gang | They stuffed him in my locker.
+13. [ 29.1- 30.7] s12_guilt | Payback should feel amazing. It didn't.
+14. [ 31.5- 33.2] s13_phone + s14_read | Then Brock's phone buzzed. His dad.
+15. [ 33.2- 36.0] s14_read | "Second place AGAIN? Your brother never loses."
+16. [ 36.9- 38.3] s15_house | I had to know why Brock is so mean.
+17. [ 38.9- 41.7] s16_room | His room: no posters, no games. One punching bag.
+18. [ 42.1- 43.6] s14_read | And a trophy that said, "Second place."
+19. [ 44.5- 46.3] s17_shove | His big brother shoved me. "Move, loser."
+20. [ 47.2- 49.9] s18_realize | Oh. Brock gets stuffed in lockers too. At home.
+21. [ 50.1- 52.6] s19_pancakes | I ran home. Mom was making him birthday pancakes.
+22. [ 52.9- 53.7] s20_syrup | Shaped like a dinosaur.
+23. [ 54.7- 55.6] s20_syrup | Brock cried into the syrup.
+24. [ 56.2- 57.7] s21_midnight | Midnight. We swapped back.
+25. [ 58.4- 59.9] s22_walk | Next morning, Brock walked up to my locker.
+26. [ 60.4- 61.0] s22_walk | Everyone froze.
+27. [ 61.7- 64.6] s23_cupcake + s24_mumble | He opened it… and put a cupcake inside. One candle.
+28. [ 64.6- 66.4] s24_mumble | "Happy birthday," he mumbled.
+29. [ 67.1- 70.2] s25_end | Next year, I want his body again. Whose would YOU wake up in?

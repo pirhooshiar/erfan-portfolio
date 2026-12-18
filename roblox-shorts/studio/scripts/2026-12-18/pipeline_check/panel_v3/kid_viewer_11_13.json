@@ -1,0 +1,41 @@
+{
+  "analyst": "Kid Viewer 11–13",
+  "scripts": {
+    "ep07_nightmare_power_v3": {
+      "theme": "horror",
+      "scores": {"hook": 8, "clarity": 8, "bad_guy": 7, "momentum": 7, "jokes": 7, "boom": 7, "outcome": 6, "finish": 7, "makes_sense": 6, "can_make": 7},
+      "verdict": "FRESH",
+      "swipe_at": "none",
+      "sag": "\"Nightmare Night was my last chance for a power.\" through \"Midnight. Lights out.\": four setup lines in a row with no joke, right in the 30-40 s danger zone. Also \"Monsters don't match socks, but friends do.\" is cringe, sounds like a poster in a kindergarten.",
+      "switch": [
+        "Wait a second. It tucks me in. It matches my socks. Monsters don't do laundry.",
+        "I faced my fear. My power? Whatever I'm scared of shows up and fights for me. Starting with this guy.",
+        "Dark till sunrise. Monsters in the halls. Hide, and you stay Powerless forever. Jax already called dibs on my lunch."
+      ]
+    },
+    "ep08_birthday_swap_v3": {
+      "theme": "heart comedy",
+      "scores": {"hook": 7, "clarity": 7, "bad_guy": 7, "momentum": 6, "jokes": 6, "boom": 6, "outcome": 5, "finish": 7, "makes_sense": 6, "can_make": 7},
+      "verdict": "ROTTEN",
+      "swipe_at": "One punching bag and one silver trophy, both looking sad.",
+      "sag": "From \"But Brock's phone buzzed with his dad.\" to \"Oh. At home, Brock gets stuffed too, no locker needed.\": the funny body-swap stops and it turns into a sad-dad lesson. Everyone saw 'the bully has a mean dad' coming. \"Brock happy-cried into the syrup\" and the cupcake ending are babyish for 12. Hero wins nothing himself, he just snoops.",
+      "switch": [
+        "In this world, on your birthday, you wake up in the body of a kid born the same day. I got the school bully.",
+        "Payback felt amazing. For about four minutes.",
+        "His big brother shoved me. \"Move, shrimp.\" So I used Brock's muscles for the first time ever. Brother went in the laundry basket."
+      ]
+    },
+    "blokko_pt2_lie_world_v3": {
+      "theme": "series adventure",
+      "scores": {"hook": 9, "clarity": 7, "bad_guy": 8, "momentum": 8, "jokes": 8, "boom": 8, "outcome": 8, "finish": 7, "makes_sense": 6, "can_make": 6},
+      "verdict": "FRESH",
+      "swipe_at": "none",
+      "sag": "The ending stacks three cliffhangers (scarf arrow, glowing door on Crow Hill, crumbs on the desk) after the real twist \"That last pop was her lie. She never came.\" It drags and gets confusing: how is her scarf in my pocket if she never got in? New viewer also gets a lot dumped at once around the guard and matchbox lines.",
+      "switch": [
+        "\"I'm in,\" she squeaks. Pop. Way too small a pop for a yes.",
+        "My pocket? Just her yellow scarf. She slipped it in and jumped out. It's knotted into an arrow, pointing at the last house on Crow Hill.",
+        "I came through a door in my bedroom wall to find my sister. Rule one: don't lie. I lasted four seconds."
+      ]
+    }
+  }
+}

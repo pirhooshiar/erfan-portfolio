@@ -1,0 +1,225 @@
+{
+ "analyst": "Production Analyst",
+ "scripts": {
+  "01_midnight_monster": {
+   "theme": "spooky",
+   "scores": {
+    "hook": 7,
+    "clarity": 7,
+    "bad_guy": 7,
+    "momentum": 6,
+    "jokes": 5,
+    "boom": 6,
+    "outcome": 6,
+    "finish": 7,
+    "makes_sense": 5,
+    "can_make": 6
+   },
+   "verdict": "ROTTEN",
+   "swipe_at": "~55 s, 'I'm a terrible artist. I press way too hard.' The twist depends on pencil pressure, and a picture can't show that. Kids won't get why the eraser fails.",
+   "switch": [
+    "\"I'm a terrible artist. I press way too hard. / My scribbles don't come off.\": the twist rests on pencil pressure, a tiny detail no Roblox image can show. Plant it early with a big visual: \"I scribble so hard I rip the paper. Every time.\" (shot: torn page, crayon snapped in half, medium shot, no hand close-up)",
+    "\"He grabbed the giant eraser off the teacher's desk. He rubbed my monster. Hard.\": rubbing out a 3D creature that already peeled off the paper is a logic hole (why does an eraser work on a monster standing in the room?). Change it to \"He rubbed my drawing. The paper one. Hard.\" and keep the page in every shot until the dragon gets erased on ITS paper too.",
+    "\"Brock locked the door. 'Nobody leaves until your scribble is gone.'\": locking kids in a room at midnight reads mean and may trip a safety filter. Swap it for \"Brock stood in the doorway. 'Your scribble's toast.'\" Also rename Brock: draft 06 uses the same bully name."
+   ]
+  },
+  "02_lunch_lady_freeze": {
+   "theme": "school",
+   "scores": {
+    "hook": 5,
+    "clarity": 3,
+    "bad_guy": 6,
+    "momentum": 5,
+    "jokes": 5,
+    "boom": 5,
+    "outcome": 6,
+    "finish": 6,
+    "makes_sense": 3,
+    "can_make": 4
+   },
+   "verdict": "ROTTEN",
+   "swipe_at": "~12 s, 'Anyone wearing her hairnet can move while time is frozen.' That's the 3rd rule in 12 seconds (teacher freeze, lunch lady, hairnet), and the hero's problem still hasn't shown up.",
+   "switch": [
+    "\"At noon, she freezes us and serves five hundred kids.\": huge logic hole. The lunch lady moves during the freeze, so she would SEE Vance stealing every Friday. Fix: \"She freezes us, then closes her eyes and counts to ten. Lunch lady rules.\" or cut her from the freeze scenes entirely.",
+    "\"Anyone wearing her hairnet can move while time is frozen.\" / \"I crept up behind him and yanked off his hairnet.\": the whole plot rides on a hairnet, a small see-through accessory that won't read on an R6 avatar in a 3 s clip, and a yank means a hand close-up. Make it a giant bright-yellow chef hat: \"Anyone in her yellow chef hat can move.\"",
+    "\"Snitch, and you're going in the trash can\" plus counting pizzas (\"ten pizzas\", \"twelve pizzas\"): a kid threatening to bin another kid risks a safety block, and pizza counts can't be shown. Use \"Snitch, and I'll tell everyone YOU did it,\" and say \"a whole stack of pizzas\" instead of numbers."
+   ]
+  },
+  "03_name_power": {
+   "theme": "superpower",
+   "scores": {
+    "hook": 8,
+    "clarity": 8,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 7,
+    "boom": 8,
+    "outcome": 7,
+    "finish": 6,
+    "makes_sense": 5,
+    "can_make": 7
+   },
+   "verdict": "FRESH",
+   "swipe_at": null,
+   "switch": [
+    "\"I'm Kade too.\": the twist is great but has a hole any 10-year-old will comment. The school chanted \"KADE\" all year, so the hero should already be strong. Add one rule line in the opening: \"It only works if they know it's YOU.\" Then the reveal flips it legitimately.",
+    "\"He stuffed me in the lost-and-found bin. With the stinky socks.\" and \"Kade grabbed me by the hood\": both are kid-on-kid shoves, and clips like that got safety-blocked in ep08. Storyboard the aftermath only: the hero's legs sticking out of the bin with socks on his head, and Kade looming over a floating hero (no grab).",
+    "\"So I can float. One inch.\": one inch is too small to read in a Roblox frame. Make it \"I can float. Barely. Like, sock-height.\" and show a visible gap under his blocky feet with a shadow. Same for the ending: \"Say your best friend's name out loud\" is soft. Make it \"Send this to your best friend. You just made them stronger.\""
+   ]
+  },
+  "04_sandwich_wish": {
+   "theme": "family",
+   "scores": {
+    "hook": 6,
+    "clarity": 6,
+    "bad_guy": 4,
+    "momentum": 4,
+    "jokes": 3,
+    "boom": 7,
+    "outcome": 6,
+    "finish": 7,
+    "makes_sense": 4,
+    "can_make": 6
+   },
+   "verdict": "ROTTEN",
+   "swipe_at": "~36 s, 'When I was your age, our whole street was hungry.' Three Grandpa speeches in a row land right in our 30–40 s danger zone.",
+   "switch": [
+    "\"He took a bite. The bite grew back.\": a regrowing bite on a sandwich is a tiny close-up detail (and a hand close-up). Make it big: \"He ate the whole thing. POOF. A new one popped up in the lunchbox. Pickles first.\"",
+    "\"I wish for a sandwich shop. Free sandwiches. For any kid. Forever.\": logic hole. Grandpa already HAS a sandwich that never runs out, so the wish adds nothing. Change it to \"I wish everyone's lunchbox works like Grandpa's,\" or have the magic sandwich run out on the hero's birthday.",
+    "\"Preston... throws pickles at our window every morning.\": the villain is too weak and shows up once until Wish Day. Give him a mean beat in the 20–40 s stretch, e.g. \"Preston ate Grandpa's sandwich in front of the whole school. 'Gross. Peasant food.'\", and cut \"That explains the pickles\" (no kid will get it)."
+   ]
+  },
+  "05_glowing_footprints": {
+   "theme": "mystery",
+   "scores": {
+    "hook": 7,
+    "clarity": 7,
+    "bad_guy": 6,
+    "momentum": 6,
+    "jokes": 5,
+    "boom": 5,
+    "outcome": 5,
+    "finish": 5,
+    "makes_sense": 4,
+    "can_make": 3
+   },
+   "verdict": "ROTTEN",
+   "swipe_at": "~48 s, 'My shoes are size four. These were size ten.' The whole case hangs on footprint sizes that a picture has to show perfectly.",
+   "switch": [
+    "\"My shoes are size four. These were size ten.\" / \"Somebody walked in my steps, landing exactly where I landed.\": this is exactly last week's mistake. The clue is a size difference between glowing prints that overlap, and the AI won't draw it reliably. Change the clue to COLOR: \"Every kid's prints glow their own color. Mine are blue. Under my blue ones? A little bit of orange.\" Then Max is the only orange kid.",
+    "\"Zero footprints near it. Except mine.\": logic hole. If Max stepped in the hero's prints, his bigger prints would glow around them from the start, and every other kid would see it. Add one line explaining why nobody noticed (\"It was 7 AM. Only the janitor was there, and he's on his phone.\") or switch to the color clue above.",
+    "\"Did you spot the clue before I did? Check his sneakers.\": a rewatch CTA only works if a clue sits in plain sight in one frame. Tiny sneaker detail = no. Plant one clear shot at ~10 s (Max's giant orange clown shoes, full body, bright light) and end with \"Go back. Max's shoes were in the second shot.\" Also rename Max, who appears in draft 07 too."
+   ]
+  },
+  "06_sneeze_teleport": {
+   "theme": "funny",
+   "scores": {
+    "hook": 9,
+    "clarity": 8,
+    "bad_guy": 7,
+    "momentum": 8,
+    "jokes": 9,
+    "boom": 6,
+    "outcome": 7,
+    "finish": 7,
+    "makes_sense": 5,
+    "can_make": 6
+   },
+   "verdict": "FRESH",
+   "swipe_at": null,
+   "switch": [
+    "\"Then I noticed. Every sneeze, my eyes slammed shut.\": the twist (eyes open lets you aim) was never set up, so it feels made up. Plant it in the examples: \"Grandma sneezed staring at the TV. Landed in a cooking show.\" Then the payoff is logical, not random.",
+    "\"Dad sneezed in the shower. Landed on the roof. In a towel.\": skip any shower picture (risk on a kids' channel and with the AI filter). Use \"Dad sneezed at the barber. Landed on the roof. Half a haircut.\" Also cut a location: pool, spaghetti, llama, principal's lap, roof, cooking show, bathroom is 7+ settings plus 6 people. Drop the cooking show and the bathroom line to stay near 30 shots and 4 main characters.",
+    "\"Brock, the class bully, has zero allergies. He never teleports.\" vs. \"Brock got so mad, he sniffed his own pepper. ACHOO!\": kids will call this out. Change it to \"Brock never sneezes. Ever. He says it's for babies,\" so the ending makes it his first sneeze ever. Also \"Can YOU sneeze with your eyes open?\" needs a wide-eyed decal face. Spec the expression (huge round eyes) in the ref sheet."
+   ]
+  },
+  "07_lunch_powers": {
+   "theme": "school",
+   "scores": {
+    "hook": 8,
+    "clarity": 8,
+    "bad_guy": 7,
+    "momentum": 7,
+    "jokes": 8,
+    "boom": 7,
+    "outcome": 7,
+    "finish": 7,
+    "makes_sense": 6,
+    "can_make": 6
+   },
+   "verdict": "FRESH",
+   "swipe_at": "~29 s, 'My class picked me as captain. As a joke.' A soft setup patch before the action. Low risk.",
+   "switch": [
+    "\"Eat spaghetti? Stretchy noodle arms.\" and \"he stretched across the gym\": stretching arms fight our BIG BLOCKY ARMS rule, and Grok will melt the avatar. Swap it for a power that keeps R6 shapes: \"Eat a burger? You grow giant.\" (scale is easy and stays on-model).",
+    "\"Fire, noodle arms and bean flying. All at once.\" / \"I breathed fire. I stretched. I bounced. I flew.\": 3–4 powers in one shot means clip chaos and morphing. One power per 3 s shot, and cut \"I bounced\" (never set up). Also \"He steals everyone's lunch. Five lunches, five powers\" lists only 3, so say \"Three lunches, three powers.\"",
+    "\"Max laughed so hard, he floated away on bean power.\": bean flying is the best dumb joke, so keep it and make it pay off with a sound (\"PFFFT\"). Rename Max (also the villain in 05). Kid-safe check: \"melted our dodgeballs\" is fine; keep fire pointed at objects, never at kids."
+   ]
+  },
+  "08_belief_height": {
+   "theme": "heart",
+   "scores": {
+    "hook": 7,
+    "clarity": 7,
+    "bad_guy": 6,
+    "momentum": 6,
+    "jokes": 6,
+    "boom": 4,
+    "outcome": 7,
+    "finish": 7,
+    "makes_sense": 5,
+    "can_make": 4
+   },
+   "verdict": "ROTTEN",
+   "swipe_at": "~40 s, 'Friday is the Big Game. Our team needed one more player.' After all the height examples the story finally starts, and it's a generic sports underdog.",
+   "switch": [
+    "\"Zero believers means zero blocks. You vanish.\" / \"My shoes fell off. I was disappearing.\": a kid fading out of existence reads as death and fails our kid-safe rule. Change it to \"Zero believers? You shrink to bug size and have to ride the cat,\" which is funny instead of bleak.",
+    "\"My teacher is twelve blocks tall... Rex... Thirty blocks... I'm forty blocks now\": exact block heights are numbers a picture can't prove, and the hero changes size in nearly every shot, so continuity will drift. Keep 3 sizes only (tiny, normal, giant) and say them as comparisons: \"taller than the school bus.\"",
+    "No twist. \"Then a tiny voice from the stands. 'GO, BIG BROTHER!'\" is the expected underdog beat. Add a real BOOM: \"Rex is shrinking every day. He only had ONE believer. Himself.\" Then \"I believe you can be nicer\" pays off. Also cut ~30 words; at 320 words it runs ~97 s."
+   ]
+  },
+  "09_shush_monster": {
+   "theme": "spooky",
+   "scores": {
+    "hook": 8,
+    "clarity": 7,
+    "bad_guy": 6,
+    "momentum": 7,
+    "jokes": 8,
+    "boom": 8,
+    "outcome": 7,
+    "finish": 7,
+    "makes_sense": 6,
+    "can_make": 6
+   },
+   "verdict": "FRESH",
+   "swipe_at": "~45 s, 'From the back shelf, a voice hissed, \"SHHHHHH.\"' The monster only shows up here. If the laugh-count build-up drags, kids leave before it arrives.",
+   "switch": [
+    "\"Pages for fingers. Bookmarks for teeth.\" and \"It reached for me.\": fingers are exactly what we're banned from showing (AI hands come out human). Use \"Book-block arms. A dictionary for a head. Bookmark tongue.\" and frame the reach as a medium shot of the whole monster leaning in.",
+    "\"Last year, Tommy laughed three times. He's in chapter nine now.\": showing a kid INSIDE a book page needs a detailed drawn page, which is a small-detail image risk. Make it a big readable shot: an open giant book on a pedestal with Tommy's R6 avatar waving from the page as a flat drawing. No words on the page (no on-screen text).",
+    "\"Kai, the class clown, loves making me laugh.\": the threat (the monster) doesn't show until ~45 s. Pull a tease up to the bad-guy slot: after the rule lines, add \"And it's been hungry for a year.\" (shot: glowing eyes between the shelves). The pun jokes are great; keep all three."
+   ]
+  },
+  "10_duck_election": {
+   "theme": "wild",
+   "scores": {
+    "hook": 7,
+    "clarity": 6,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 7,
+    "boom": 4,
+    "outcome": 6,
+    "finish": 7,
+    "makes_sense": 5,
+    "can_make": 5
+   },
+   "verdict": "ROTTEN",
+   "swipe_at": "~42 s, 'Pigeons wanted their own statue. Done.' The campaign is a list of promises with no rising danger.",
+   "switch": [
+    "\"Biscuit wagged his tail and pressed my button.\": how animals vote was never shown, and a small button press is a detail the picture must show. Set it up in the hook: \"Animals vote by sitting on your side of the park.\" Then Biscuit walks over and plops down: one big, clear shot.",
+    "\"Day one, he made bread the only money.\": an abstract idea a picture can't show, and it isn't used again. Replace it with a visual: \"Day one, he turned the bank into a bread bakery.\" Keep animal species to 3 groups (ducks, cats, dog) plus Quackers and Biscuit, so the cast stays on-model.",
+    "BOOM is weak: \"I knelt down and gave him a belly rub.\" is sweet but expected. Plant something earlier to pay off, e.g. \"Biscuit voted ducks because I forgot his belly rub. Once.\" Then the tie-breaker is a reveal, not luck."
+   ]
+  }
+ }
+}

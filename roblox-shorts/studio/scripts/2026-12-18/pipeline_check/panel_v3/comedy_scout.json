@@ -1,0 +1,40 @@
+{"analyst": "Comedy Scout",
+ "scripts": {
+  "ep07_nightmare_power_v3": {
+   "theme": "horror",
+   "scores": {"hook": 8, "clarity": 7, "bad_guy": 8, "momentum": 6, "jokes": 6, "boom": 7, "outcome": 6, "finish": 8, "makes_sense": 5, "can_make": 7},
+   "verdict": "ROTTEN",
+   "swipe_at": "Nightmare Night was my last chance for a power. (~26.6 s, starts a 3-line rules dump with no laugh)",
+   "sag": "22.9-37.4 s: 14.5 s joke gap (lunch lady -> weak flashlight) while Nightmare Night rules are explained; also 41.1-56.1 s: 15 s gap (Rude -> best friend the size of a bus) in the gym reveal. Joke map: 5.5 grandpa honks, 14.5 socks match, 20.0 flagpole twice, 22.9 lunch lady lifts a bus, 37.4 one weak flashlight, 41.1 Flashlight died. Rude, 56.1 best friend size of a bus, 61.1 Jax flies into ceiling, 63.7 still up there, 68.7 socks matched callback. Logic hole a kid will comment: he is 'scared of everything' so by the rule he should have every power, not none.",
+   "switch": [
+    "Everyone gets their power at twelve. I'm scared of SO many things, mine can't pick. It's still loading.",
+    "Hide, and you never get a power. Ask Gary. He's forty and still hiding in a locker.",
+    "The breathing from under my bed followed me here?! It even brought my blanket."
+   ]
+  },
+  "ep08_birthday_swap_v3": {
+   "theme": "heart comedy",
+   "scores": {"hook": 8, "clarity": 8, "bad_guy": 8, "momentum": 7, "jokes": 6, "boom": 6, "outcome": 6, "finish": 8, "makes_sense": 7, "can_make": 7},
+   "verdict": "FRESH",
+   "swipe_at": "none",
+   "sag": "28.4-40.8 s: 12.4 s joke gap (broccoli -> Shrimp?!) across the two dad texts, the snoop and the trophy; the school-to-Brock's-room jump at 33.7 s is unexplained. Joke map: 3.9 unibrow included, 6.6 somebody else's pajamas, 17.1 I waved, 18.9 teacher behind tiny plant, 23.9 he squeaked, 26.8 gang stuffs him in my locker, 28.4 then like broccoli (weak, kids won't get it), 40.8 Shrimp?!, 48.4 dinosaur pancakes, 49.5 happy-cried into syrup, 58.7 kid with a pool. Outcome is Mom's pancakes, not something the hero did.",
+   "switch": [
+    "One punching bag, one silver trophy, and a goldfish named Second Place.",
+    "I ran home and told my mom, 'Dinosaur pancakes. Extra syrup. Trust me, he needs it.'",
+    "After school I went 'home' to Brock's room, since technically it was mine today."
+   ]
+  },
+  "blokko_pt2_lie_world_v3": {
+   "theme": "series adventure",
+   "scores": {"hook": 8, "clarity": 7, "bad_guy": 7, "momentum": 7, "jokes": 8, "boom": 7, "outcome": 8, "finish": 6, "makes_sense": 5, "can_make": 5},
+   "verdict": "ROTTEN",
+   "swipe_at": "But my door is closing, and I'm way too big. (~67.6 s, the king is beaten and the short feels over at 65 s of a 100 s runtime)",
+   "sag": "64.2-100 s: 11.6 s gap (ant rides crumb -> pop pop pop) then a 24 s joke-free tail stacking five threads (Mia's lie, scarf arrow, Crow Hill house, glowing door, crumbs). Joke map: 1.8 Nice haircut pop, 3.7 dog/cake flea, 14.2 thumb-sized, 15.3 matchbox sneezed, 21.6 snack-sized, 25.8 teacup throne smaller than crown, 28.2 big words tiny guy, 40.3 grain of rice, 42.4 worst liar ever, 46.1 I like pizza nothing, 49.7 Captain Fluffy, 52.4 cereal ad, 54.5 ducks, 57.1 So brave, 61.6 scream like a kettle, 64.2 ant on a crumb, 75.8 pop pop pop. New viewer: hero never named, no reason Mia stays behind, no reason the door is closing; 100 s and ~45 lines is over the ~30-shot budget.",
+   "switch": [
+    "I'm Blokko. I came through a door in my bedroom wall, chasing my sister.",
+    "\"No way. Mine are too embarrassing. I'm staying with the snacks.\"",
+    "My pocket? Only her yellow scarf, and a note: 'Crow Hill. Bring ducks.'"
+   ]
+  }
+ }
+}

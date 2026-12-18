@@ -1,0 +1,65 @@
+# Title: A Number Shows How Much People Like You. I Tried to Make My Best Friend's Hit Zero.
+# Desk: Heart (writer B)   Forced constraint: ONE LOCATION ONLY (the whole story happens in the treehouse; the yard and the moving truck are seen through its window)   Theme: friendship
+# Action: comment (lever: question). The last line asks whose number you'd check first; kids answer with a name.
+# Genre: best-friend heart story, the hero is the problem (Heart desk)   Villain: none on purpose; the hero's own fear is the bad guy, the moving truck is the clock   Trend: none
+# Logline: In this world, a number over everyone's head shows how much they like you. Kids watch a hundred numbers a day except Kai, who only watches one: his best friend Remy's, stuck at 100 for six years.
+# Catch (planted ~12 s, said out loud): you see everyone's number for you, but never your own.   Pays off at: beat 7 (Remy could see Kai's number for him; it never dropped, so Remy knew Kai didn't mean any of it)
+# Heart person: best friend Remy, moving across the ocean on Saturday   Running gag: Remy's number refusing to move (100, 100, "didn't even blink") pays off in the twist and the last image.
+# Callback line: "I never liked you. Not one day." (Kai's cruelest line) comes back from Remy, grinning, with the number still 100.
+# Hero flaw: Kai quits first so he can't be left; he wrecks the friendship himself rather than watch it fade.
+# Staging: 4 characters (Kai, Remy, big sister, the dog; a squirrel cameo); 1 place (the treehouse, with the yard, Bea's window and the moving truck seen below). Numbers are floating Roblox-style billboard tags over heads.
+# | # | sec | beat | outcome | joke |
+# | 1 | 0-10 | rule + sister's 12 (40 on pizza night), dog 100 for the squirrel, squirrel 0 | - | pizza night; squirrel 0 |
+# | 2 | 10-16 | zero = they forget you ever met; catch: you never see your own number | - | - |
+# | 3 | 16-26 | everyone except Kai: only cares about Remy's 100, six years, built the treehouse | hero set apart | - |
+# | 5 | 26-36 | heart + fear: Remy moves Saturday; cousin moved, friends hit zero, nobody remembers her; Kai: break it myself, fast | stake + flaw | - |
+# | 4a | 36-44 | Monday: eats Remy's half of the sandwich in front of him: 100 | no | sandwich |
+# | 4b | 44-52 | Tuesday: paints an X over the K + R sign: 100. Wednesday: "baby scribbles": didn't blink | no-and | "it was a horse, I think" |
+# | 6 | 52-64 | Thursday: "I never liked you. Not one day." Remy climbs down. Friday: empty treehouse, twice as big | fall, hurts | - |
+# | 7 | 64-80 | Saturday: Remy climbs up with a whole sandwich: "You can't see your own number. I can see yours. It never moved." Kai couldn't see it, Remy could; "worst liar in the world"; callback | BOOM, earned | callback |
+# | 7b | 80-86 | Kai scrubs off the X, hands Remy the R half of the sign; truck leaves; tiny 100 still floating | yes-but (he still moves) | - |
+# | 8 | 86-90 | I'll never see my own number, but Remy can; whose would you check first? | - | - |
+In this world, a number over everyone's head shows how much they like you.
+My big sister's number for me is 12.
+On pizza night, it hits 40.
+Our dog's number for the squirrel is 100.
+The squirrel's is zero.
+If a number hits zero, that person forgets you ever met.
+The catch: you see everyone's number for you, but never your own.
+Most kids check a hundred numbers a day, except me, Kai.
+I only watch one: Remy's, my best friend.
+It's said 100 since we built this treehouse.
+But on Saturday, Remy moves across the ocean.
+My cousin moved, and her friends hit zero by summer.
+I wouldn't watch Remy's number melt for months.
+If we had to break, I'd break us myself, fast.
+Monday, I ate his half of our sandwich.
+His number stayed at 100.
+Tuesday, I painted an X over our K plus R sign.
+Still 100.
+Wednesday, I called his drawings baby scribbles.
+One was a horse, I think.
+His number didn't even blink.
+Mine had to be dropping, at least.
+Thursday, I said the worst thing I could.
+"I never liked you, not one day."
+Remy climbed down the ladder without a word.
+Friday, he didn't come up.
+The treehouse felt twice as big.
+Saturday morning, the ladder creaked.
+Remy climbed up holding a sandwich, a whole one.
+"You can't see your own number, Kai," he said.
+"I can see yours."
+"It never moved, not once."
+"You're the worst liar in the world."
+He knew I was scared the whole time.
+My face went hot, and my left eye twitched.
+He grinned: "I never liked you either, not one day."
+His number said 100.
+I bet mine did too.
+I scrubbed the X off our sign and snapped it in half.
+He got the R, and I kept the K.
+The truck honked, and he climbed down for real.
+Down the road, his number shrank, still 100.
+I'll never see my own number, but Remy can.
+So whose number would you check first?

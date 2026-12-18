@@ -1,0 +1,67 @@
+# Title: When Someone Misses You, You Hear a Ding. Mine Comes at 9 PM.
+# Desk: Heart (writer A)   Forced constraint: A RUNNING CLOCK (every beat of the middle lands at 9 PM; the ding is the counter)   Theme: family
+# Action: share (lever: connection). The last line tells kids someone in their house might be missing them and to go knock; they send it to a brother or sister.
+# Genre: sibling heart story with a mystery (Heart desk)   Villain: none on purpose (LESSONS: don't force one); the problem with a face is Jace's shut door and Saturday's bus   Trend: none
+# Logline: In this world, when someone misses you badly, you hear a ding. Everyone hears dings all day except Owen, who gets exactly one, every night at 9 PM, and is sure it's his dad.
+# Catch (planted ~10 s, said out loud): you can miss someone who's sitting right next to you.   Pays off at: beat 7 (the ding is Jace, six feet away through the wall)
+# Heart person: big brother Jace, 17, mean on the outside, leaving Saturday for a year on a fishing boat   Running gag: the 9 PM ding (Mom snoring through it; the dogs dinging the mailman) pays off as Jace's text "Ding."
+# Callback line: "I won't miss you" (Owen to Jace, cold) comes back as "I told him I wouldn't miss him. I lied."; three knocks (their old goodnight) come back on the bus window and the empty wall.
+# Hero flaw: Owen quit their goodnight knock at ten because it was "for babies" and hid in headphones; he is why his brother is lonely.
+# Staging: 4 characters (Owen, Jace, Mom, Dad on a phone screen); 3 places (Owen's room + shared wall, hallway outside Jace's door, the bus station at dawn).
+# | # | sec | beat | outcome | joke |
+# | 1 | 0-8 | rule + bride gets 200 dings in one minute, retired mailman dinged by the dogs | - | the dogs miss the mailman |
+# | 2 | 8-12 | catch: you can miss someone sitting right next to you | - | - |
+# | 3 | 12-22 | everyone except Owen: one ding, 9 PM, through his headphones; he's sure it's Dad, who moved away | hero set apart | - |
+# | 5 | 22-32 | heart: Jace, 17, mean, says Dad misses nobody; leaves Saturday for a year at sea; "Good. I won't miss you." | stake + flaw | - |
+# | 4a | 32-42 | Monday 9 PM: ding; letter to Dad. Tuesday: Dad works nights, asleep at nine | no | "stomach dropped" body reaction |
+# | 4b | 42-50 | Tuesday 9 PM ding anyway; Wednesday asks Mom: "never gone long enough to miss"; Mom snores through the next ding | no-and | Mom snoring |
+# | 7a | 50-64 | Thursday: headphones off, hides in the hallway; 9:00 ding + three knocks from Jace's room; their old goodnight; Owen quit at ten; Jace never stopped | BOOM: the catch pays off | - |
+# | 6 | 64-70 | bangs on Jace's door; Jace won't open: "Bus is at six. Go to bed." | fall, hurts | - |
+# | 7b | 70-82 | Saturday 6 AM bus station: Owen knocks three times on the window; Jace knocks back, crying | yes-but (he still leaves) | "crying like a baby" |
+# | 8 | 82-90 | that night: faint ding from out at sea; Owen knocks on the empty wall; Jace texts "Ding."; I lied; go knock | - | text "Ding." |
+In this world, when someone misses you badly, you hear a ding.
+A bride left for one minute and got two hundred dings.
+A mailman retired, and every dog on his route dinged him.
+The catch: you can miss someone sitting right next to you.
+Everyone hears dings all day, except me, Owen.
+I get one ding a day, at exactly 9 PM.
+I'm sure it's my dad, who moved away when I was eight.
+My big brother Jace says Dad doesn't miss anybody.
+On Saturday, Jace leaves for a year on a fishing boat.
+"Good," I told him.
+"I won't miss you."
+He shrugged and shut his door.
+Monday, 9 PM, ding.
+I wrote Dad: "I hear you every night."
+On Tuesday, Dad called back.
+"Sorry, kiddo, I work nights, so at nine I'm asleep."
+My stomach dropped.
+Tuesday, 9 PM, ding anyway.
+On Wednesday, I asked Mom.
+She laughed: "You're never gone long enough to miss."
+Wednesday, 9 PM, ding, and Mom was snoring on the couch.
+On Thursday, I took off my headphones and hid in the hallway.
+At 9:00, ding.
+And from Jace's room came three soft knocks on our wall.
+When I was little, that was our goodnight.
+He knocked three times, and I knocked back.
+Then I turned ten and told him it was for babies.
+I put on headphones and never answered again.
+He never stopped.
+Two years of knocking on a silent wall.
+Every ding was Jace, missing me from six feet away.
+I banged on his door, but he wouldn't open it.
+"Bus is at six," he said.
+"Go to bed."
+Saturday, 6 AM, Jace sat on the bus, hood up.
+The engine started, and I ran along the side.
+I knocked on his window: once, twice, three times.
+He froze, then knocked back, crying like a baby.
+That night at nine, my room was quiet.
+Ding, fainter now, from somewhere out at sea.
+So I knocked three times on his empty wall.
+My phone buzzed.
+A text from Jace: "Ding."
+I told him I wouldn't miss him.
+I lied.
+Someone in your house might be dinging you, so go knock.

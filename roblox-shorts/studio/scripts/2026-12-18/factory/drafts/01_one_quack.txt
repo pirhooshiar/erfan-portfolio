@@ -1,0 +1,68 @@
+# Title: In This World, Everyone Gets a Theme Song… Mine Is One Quack
+# Desk: Meme Comedy (Lane B one-off)   Writer 1   Forced constraint: A RUNNING NUMBER (the quack count, said out loud 5 times)
+# Theme word: funny (family)
+# Action: comment (lever: question). The last line asks how many quacks YOUR room would give you; kids answer with a number.
+# Genre: dumb-funny, told dead serious (Meme Comedy desk)   Villain: Mr. Remix, the sneaky song-shop owner (wants every kid's money; sells fake songs, then the batteries)   Trend: none
+# Logline: In this world, a theme song plays every time you walk into a room. Everyone gets real music except Theo, the prank king, who gets one quack.
+# Catch (planted ~10 s, said out loud): your song is as big as how glad the room is that you came.   Pays off at: beat 7 (he makes 52 people glad; 52 quacks)
+# Heart person: little sister Bea (her first piano solo Friday; he ruined her birthday with a sponge cake)   Running gag: the quack count (pays off as a duck orchestra)
+# Callback line: the sponge cake (the prank that made her cry becomes the real cake painted to look like a sponge)
+# Hero flaw: Theo pranks everyone, then tries to FAKE being liked instead of earning it.
+# Staging: 4 characters (Theo, Bea, Mr. Remix, the teacher); 3 places (school: class, hallway, gym door; home: kitchen and Bea's door; the Song Shop). Quacks are a sound + a floating duck icon.
+# | # | sec | beat | outcome | joke |
+# | 1 | 0-10 | rule + dad's guitar solo in the kitchen, grandma's choir at the bank, bus driver's drumroll at every single stop | - | the three examples |
+# | 2 | 10-14 | catch: song size = how glad the room is you came | - | - |
+# | 3 | 14-28 | everyone except Theo: one quack; prank king: Bea's sponge cake | hero is the problem | quack count: one |
+# | 5 | 28-35 | heart: Bea's first solo Friday; "please, no quack at my show" | stake set | - |
+# | 4a | 35-40 | Monday: apple for the teacher; she checks it for worms | no | quack |
+# | 4b | 40-50 | Tuesday: Mr. Remix sells a fake-song backpack speaker, all his money | yes-but | $40 |
+# | 4c | 50-56 | Wednesday: class cheers, but a tiny quack under the trumpets | yes-but | the tiny quack |
+# | 6a | 56-66 | Thursday: battery dies in the hallway, robot voice, quack; Remix: new battery, $40 | no-and | "Low battery" |
+# | 6b | 66-78 | Bea finds the speaker; "I wanted you glad to come"; kitchen: zero quacks; the one was always Bea | fall, hurts | - |
+# | 7 | 78-95 | prank skills run backward all night; real cake painted like a sponge; gym door: 52 quacks, duck orchestra; Bea plays looking at him | yes | duck orchestra |
+# | 8 | 95-100 | the count flipped + the question | - | - |
+In this world, a theme song plays every time you walk into a room.
+Dad walks into the kitchen to a guitar solo.
+Grandma gets a full choir at the bank.
+The bus driver gets a drumroll at every single stop.
+The catch: your song is as big as how glad the room is you came.
+Everyone gets real music, except me, Theo.
+When I walk in, I get one quack.
+Quack count: one, in every room.
+Because I'm the prank king.
+I swapped my sister Bea's birthday cake for a painted sponge.
+She took a huge bite and cried.
+Now Bea has her first piano solo on Friday.
+"Come, but please, no quack at my show."
+Monday, I brought my teacher an apple.
+She cut it open to check for worms.
+Quack.
+So Tuesday, I went to Mr. Remix's Song Shop.
+He sells fake songs in backpack speakers.
+Forty dollars, all my birthday money.
+Wednesday, I walked into class with drums and trumpets.
+The whole class cheered.
+But under the trumpets, tiny and sad: quack.
+Thursday, the battery died in the hallway.
+The speaker said "Low battery" in a robot voice.
+Quack, and the whole school laughed.
+Mr. Remix grinned: "New battery? Forty dollars."
+I had zero dollars.
+That night, Bea found the speaker in my room.
+"You were going to fake it, at my show?"
+"I never wanted a big song, I wanted you glad to come."
+She shut her door on me.
+I walked into the kitchen, and nothing played.
+Quack count: zero.
+That one quack had always been Bea.
+I couldn't fake glad.
+So all night, I ran my prank tricks backward.
+I left a sorry note on every door I ever pranked.
+I baked Bea a real cake, painted to look like a sponge.
+Friday, I stood at the gym door, eyes shut.
+I pushed it open.
+Quack, quack, quack: fifty-two quacks, a whole duck orchestra.
+Bea laughed so hard she nearly fell over.
+She played her solo looking only at me.
+My song never got better, but my room did.
+So walk into any room: how many quacks do you get?

@@ -1,0 +1,70 @@
+# Action: comment (lever: challenge). The last line asks kids for the dumbest word that makes THEM laugh, so they type it.
+# Genre: spooky comedy (Spooky desk)   Villain: the Rulemaker (wrote the library rule; wants a town with zero giggles; adds smarter counter-rules) + his Shush Monster   Trend: none
+# Logline: In this world, laughing in the library wakes the Shush Monster. Everyone whispers in there except Leo, who laughs at everything.
+# Catch (planted ~12 s): the rule counts ANYONE who laughs. Anyone.   Pays off at: beat 7 (the monster laughs three times)
+# Heart person: little sister Tia, already trapped in chapter nine   Running gag: the word "pickle" (pays off: Tia's "pickle" is laugh three)
+# Callback line: "Rules are rules." (the Rulemaker's line, said back to him at the end)
+# Hero flaw: he can't stop laughing; the thing he hides is the thing that wins.
+# | # | sec | beat | outcome | joke |
+# | 1 | 0-10 | rule: laugh once lights flicker, twice books whisper, three times into a book | - | burp kid in a cookbook, chapter: beans |
+# | 2 | 10-14 | catch: it counts anyone | - | - |
+# | 3 | 14-24 | everyone whispers, except Leo; Tia in chapter nine | - | burps, socks, "pickle"; duck in pants |
+# | 5 | 24-32 | the Rulemaker: "Rules are rules." | villain move 1 | - |
+# | 4a | 32-42 | midnight; serious face; cat in a tiny hat; laugh one | no | sucked-in cheeks |
+# | 4b | 42-52 | finds chapter nine; Tia crosses her eyes; laugh two; the monster wakes | no-and | Tia's face |
+# | 5b | 52-58 | Rulemaker: new rule, smiling counts too | villain move 2 | left eye twitches |
+# | 6 | 58-70 | statue mode, monster turns away (false relief); it trips on its bookmark; laugh three; Leo in the book | yes-but -> fall | monster faceplant |
+# | 7 | 70-88 | "it counts anyone": jokes from the page; cookie, dino-snore; pen runs dry; Tia: "Pickle." | yes | the three jokes, empty pen |
+# | 8 | 88-95 | monster into its own book; kids pop out; "Rules are rules"; rule flipped; ask | - | cookbook kid holding a bean |
+In this world, laughing in the library wakes the Shush Monster.
+Laugh once, the lights flicker.
+Twice, every book whispers your name.
+Three times, it pulls you into a book.
+A kid laughed at a burp last week.
+He's in a cookbook now. Chapter: beans.
+The fine print: the rule counts anyone who laughs. Anyone.
+Everyone whispers in there. Except me.
+I laugh at everything. Burps. Socks. The word "pickle."
+But my sister Tia went in.
+She saw a duck wearing pants. Three giggles.
+Now she's in chapter nine.
+The Rulemaker wrote that rule.
+He wants a town with zero giggles.
+He clicked his glowing pen. "Rules are rules."
+So at midnight, I snuck into the library.
+Serious face. Cheeks sucked in like a fish.
+A book flopped open. A cat in a tiny hat.
+I snorted. Laugh one. The lights flickered.
+I found chapter nine. Tia waved from the page.
+She crossed her eyes at me.
+Laugh two. Every book whispered my name.
+From the dark shelves: "SHHHHHH."
+The Shush Monster. Ten feet of old books.
+Two reading lamps for eyes.
+Behind it, the Rulemaker clicked his pen.
+"Smiling counts too."
+My left eye twitched. My mouth wobbled.
+Stone face. Statue mode.
+The monster sniffed me. Then it turned away.
+I made it. I grabbed Tia's book.
+Except the monster tripped on its own bookmark.
+Faceplant.
+I cracked up. Laugh three.
+WHOOSH. Chapter nine. Me, next to Tia.
+Her lip wobbled. "Now nobody can save us."
+But the fine print said anyone.
+The monster has never laughed. Not once.
+Me? I've laughed at every dumb joke. I know them all.
+I yelled up from the page.
+"Why did the cookie see a doctor? It felt crummy."
+The monster snorted. The lights flickered.
+"What do you call a sleeping dinosaur? A dino-snore."
+It giggled. Every book whispered ITS name.
+The Rulemaker scribbled fast. His pen ran out of ink.
+Tia stood up on the page. "Pickle."
+The monster howled. Laugh three.
+WHOOSH. It got sucked into its own book.
+Every lost kid popped out. Even the cookbook kid, holding a bean.
+I looked at the Rulemaker. "Rules are rules."
+Laughing used to trap you. Now it sets you free.
+So what's the dumbest word that makes YOU laugh?

@@ -1,0 +1,47 @@
+{"analyst": "Story Analyst", "scripts": {
+"06_sneeze_teleport_v3": {"theme": "comedy",
+ "scores": {"hook": 8, "clarity": 8, "bad_guy": 6, "momentum": 7, "jokes": 8, "boom": 6, "outcome": 7, "finish": 8, "makes_sense": 6, "can_make": 7},
+ "verdict": "FRESH",
+ "swipe_at": "none",
+ "sag": "Monday/Tuesday ladder (~38-50 s): vacuum then bald cats is the same beat twice (bot removes allergen, new allergen, Gary spit); the villain gets dumber, not smarter, and never actually uses its tissue burrito on Max.",
+ "switch": [
+  "Replace the Tuesday cats beat with a real threat: \"Tuesday, the Bless-Bot caught me mid-sniff and wrapped me in a tissue burrito. I sneezed anyway. ACHOO. Gary. Double spit, on the burrito.\"",
+  "Close the second-vanish hole: \"Stage dust hit my nose, but this time I kept my eyes open, and landed right back in the box. Pip took a bow.\"",
+  "Make the bot's ending its own rule backfiring: \"The Bless-Bot rolled in to grab me, but it had vacuumed so much dust its fan was full. 'BEEP-CHOO.' It landed on Gary's farm.\""]},
+"09_shush_monster_v3": {"theme": "spooky comedy",
+ "scores": {"hook": 8, "clarity": 8, "bad_guy": 8, "momentum": 7, "jokes": 7, "boom": 7, "outcome": 7, "finish": 8, "makes_sense": 6, "can_make": 7},
+ "verdict": "FRESH",
+ "swipe_at": "none",
+ "sag": "~56-62 s: 'It sniffed me, then turned away. I grabbed Tia's book and tiptoed off.' is a calm pause right before the trip; also the pen running out of ink is luck, not something Leo does.",
+ "switch": [
+  "Earn the empty pen instead of luck: \"His pen sputtered. Ninety-nine rules in one day, and it was out of ink.\" (and plant at 0:28: \"That pen wrote ninety-nine rules today. It was almost empty.\")",
+  "Explain how Leo reaches the monster from inside the book: \"The book fell open on the floor, and the page was like a window. I could see it, and it could hear me.\"",
+  "Tie pickle to the monster, not just Leo: \"Its breath smelled like pickles. It LOVES pickles. My eye twitched.\" so Tia's \"Pickle.\" is a planted weakness, not a random word."]},
+"s2_p1_we_knocked_v3": {"theme": "horror mystery",
+ "scores": {"hook": 8, "clarity": 7, "bad_guy": 8, "momentum": 7, "jokes": 7, "boom": 8, "outcome": 6, "finish": 8, "makes_sense": 6, "can_make": 7},
+ "verdict": "FRESH",
+ "swipe_at": "none",
+ "sag": "~28-40 s dare ladder: ten minutes of stretching, the mailbox, then the knock is three tries of the same beat before anything happens.",
+ "switch": [
+  "Fix the tense clash (\"Last night, we did.\" vs \"Tonight, I bet Dex\"): \"Last night, I bet Dex a pizza he wouldn't knock.\"",
+  "Explain the easy exit after the hall kept stretching: \"The tall man smiled, like he got what he wanted, and the front door was suddenly right behind us.\"",
+  "Cut a dare rung to tighten 28-40 s: drop \"He stretched for ten minutes.\" and go straight to \"Second try, he knocked politely on the mailbox.\""]},
+"s2_p2_dex_isnt_dex_v3": {"theme": "horror mystery",
+ "scores": {"hook": 7, "clarity": 7, "bad_guy": 5, "momentum": 7, "jokes": 7, "boom": 7, "outcome": 6, "finish": 8, "makes_sense": 6, "can_make": 7},
+ "verdict": "ROTTEN",
+ "swipe_at": "We were in our own town, only backwards.",
+ "sag": "~40-50 s Backwards tour (snow up, man waving bye, faded kids) is mood/worldbuilding with no threat; the Rulemaker is absent until ~70 s and then just sits drawing while they escape.",
+ "switch": [
+  "Put the villain on screen early: \"Something else walked home in his hoodie. In the top window, the tall man clicked his glowing pen.\"",
+  "Give the Rulemaker an active move in the Backwards: \"The tall man looked up from his desk and started drawing bricks over the door.\" before Blokko knocks, so the knock races his pen.",
+  "Clarify who goes through (Juno vanishes from the scene): \"Juno stayed to hold the mirror. Dex and I... I fell through alone.\" or keep her with a line in the Backwards."]},
+"s2_p3_rulemakers_house_v3": {"theme": "horror mystery",
+ "scores": {"hook": 6, "clarity": 5, "bad_guy": 8, "momentum": 6, "jokes": 6, "boom": 6, "outcome": 7, "finish": 8, "makes_sense": 5, "can_make": 7},
+ "verdict": "ROTTEN",
+ "swipe_at": "Yesterday, I knocked my way out, but my reflection stayed inside.",
+ "sag": "~0-26 s: recap plus three rules plus Dex sniffing plus a brand-new sister Mia and a wall door, all before the plot starts; new viewers drown, returning viewers wait.",
+ "switch": [
+  "Plant Mia and the wall door in Part 1 or 2, or cut them here; if kept, make it one clean line early: \"My little sister Mia went through the door in my wall a year ago. Tonight, it knocked.\"",
+  "Make the loophole actually open the bricks: \"'Blokko never leaves alone.' So if I leave with everyone, the rule HAS to let us out.\" before the chain walks through.",
+  "Replace the confusing reveal (\"That door was never a door. It was this house… knocking.\") with a clear one: \"Mia's scarf hung in its doorway. The knocking in my wall was Mia, from inside.\""]}
+}}

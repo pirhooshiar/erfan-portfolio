@@ -1,0 +1,60 @@
+# Action: comment (lever: score prediction for Sunday's game vs first place)
+# Title: In This Town, Everybody Wins… Except Red Devils FC ⚽
+# Genre: Soccer roast   Villain: the town's fine print + Pigeon Park (last place)   Trend: Dec 13, United lose at bottom club a week after one win ends an 11-game winless run; vs Arsenal Sun Dec 20
+# Logline: In this town, everybody wins. Everyone except Red Devils FC, who hire a 12-year-old manager.
+# Catch (fine print planted by 20 s): lose to the last-place team and you move to the Relegation Zone   Pays off at: beat 7
+# Heart person: Grandpa, 50 years in the same red scarf   Running gag: the fridge goalkeeper (pays off: both goals hit the fridge)
+# Guardrails: generic red kit, no crest, no logos, no real players or manager lookalikes; roasts results and form only
+# | # | sec | beat | outcome | joke |
+# | 1 | 0-8 | rule + grandma, dog, brother examples | - | brother loses to a door |
+# | 2 | 8-14 | except Red Devils; fine print: Relegation Zone behind the dump | no | scoreboard stopped bothering |
+# | 3 | 14-20 | they hire me, age 12 | - | pizza shop in a video game |
+# | 4 | 20-42 | socks / 12 players / fridge in goal | no, no-and, no-and | socks subbed off, manager booked, fridge lets in 3 |
+# | 5 | 42-50 | Grandpa + scarf | - | smells like fifty years |
+# | 6 | 50-62 | ONE win, parade, paper-cup trophy (false relief) | yes-but | nature-doc narrator |
+# | 7 | 62-80 | lose 2-1 to last place, bus into RELEGATION ZONE sign (BOOM) | no | pigeon keeper, fridge own goals |
+# | 8 | 80-88 | rule flipped + Sunday vs first place | CTA | what's the score? |
+In this town, everybody wins.
+My grandma wins bingo every Tuesday.
+Our dog won a staring contest with a lamp.
+My little brother lost a fight to a door.
+He got a medal anyway.
+Except Red Devils FC.
+Eleven games. Zero wins. The scoreboard stopped bothering.
+The town has one piece of fine print.
+Lose to the last-place team, and you move.
+Where? The Relegation Zone. It's behind the dump.
+So the club hired a new manager.
+Me. I'm twelve.
+My experience? I run a pizza shop in a video game.
+Day one, I gave everyone lucky socks.
+We lost four-nil. The socks got subbed off.
+Day two, I put twelve players on the pitch.
+The ref counted. Twice.
+The twelfth player was me. Yellow card.
+Day three, I signed a fridge in goal.
+It's two meters wide. It let in three.
+My grandpa watched every game in one red scarf.
+"Fifty years," he said. "It never comes off."
+You could smell all fifty.
+Game twelve. Three goals. One win.
+The town lost its mind.
+A parade. Fireworks. A trophy made from a paper cup.
+A nature-documentary voice whispered from a bush.
+"The rare one-win celebration. Seen once every eleven games."
+Grandpa cried into the scarf.
+But the parade bus had one more stop.
+Our next game. Against Pigeon Park.
+Last place. Their keeper was a pigeon.
+We had the ball for eighty minutes.
+We lost two-one.
+Both goals bounced off the fridge.
+The parade bus never turned around.
+It drove past the dump.
+Straight into a giant sign. RELEGATION ZONE.
+Population: us.
+Grandpa took off the scarf.
+He tied it to the bus like a flag.
+"Fifty-one years," he said.
+In this town, everybody wins. Except us.
+Sunday we play first place. What's the score, you think?

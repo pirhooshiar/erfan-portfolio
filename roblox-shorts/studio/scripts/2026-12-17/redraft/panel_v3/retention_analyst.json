@@ -1,0 +1,52 @@
+{"analyst": "Retention Analyst", "scripts": {
+"06_sneeze_teleport_v3": {"theme": "comedy",
+ "scores": {"hook": 8, "clarity": 7, "bad_guy": 8, "momentum": 7, "jokes": 8, "boom": 6, "outcome": 7, "finish": 7, "makes_sense": 6, "can_make": 7},
+ "verdict": "FRESH",
+ "swipe_at": "Tuesday, it shaved every cat bald, and they were furious.",
+ "sag": "~38-50 s: the Monday/Tuesday ladder is the same beat twice (robot removes allergen, Max sneezes, Gary spits); second rung adds a number, not new story. Also ~10-13 s 'The catch... But nobody can' is abstract before we meet Max.",
+ "switch": [
+  "Open on the joke, not the rule: 'Sneeze in this town and you teleport. My mom just landed in the fridge.' (rule + laugh inside 3 s)",
+  "Merge the ladder into one line and save ~5 s: 'Monday it vacuumed every speck of dust. Tuesday it shaved every cat bald. ACHOO, ACHOO. Gary. Double spit.'",
+  "Fix the muddy finish (why did he vanish again mid-show?): 'Then stage dust hit my nose, and I vanished again. Pip bowed like he planned it.' and end on the dare: 'Try it. Sneeze with your eyes open. Where did YOU land?'"
+ ]},
+"09_shush_monster_v3": {"theme": "spooky comedy",
+ "scores": {"hook": 8, "clarity": 7, "bad_guy": 7, "momentum": 7, "jokes": 7, "boom": 7, "outcome": 7, "finish": 8, "makes_sense": 6, "can_make": 7},
+ "verdict": "FRESH",
+ "swipe_at": "That pen wrote ninety-nine rules today.",
+ "sag": "~24-34 s: the Rulemaker intro (three lines of him clicking a pen) is talk, not action, right as the danger zone starts; the monster itself doesn't appear until ~50 s. Second sag ~56-62 s ('It sniffed me, then turned away. I grabbed Tia's book and tiptoed off.').",
+ "switch": [
+  "Put the monster's face on screen early with the villain line: 'The Rulemaker clicked his glowing pen, and somewhere in the dark, ten feet of books went SHHHHH.' (replaces 'That pen wrote ninety-nine rules today.')",
+  "Make the win Leo's, not convenience: cut 'But his pen sputtered, out of ink.' and use 'He clicked his pen, but I was faster. Armpit toot number two.'",
+  "Tighten the false relief into one beat: 'I went full statue. It sniffed me... then tripped on its own bookmark.' (cuts the tiptoe line, keeps the faceplant on the beat)"
+ ]},
+"s2_p1_we_knocked_v3": {"theme": "horror mystery",
+ "scores": {"hook": 7, "clarity": 7, "bad_guy": 8, "momentum": 7, "jokes": 8, "boom": 8, "outcome": 6, "finish": 9, "makes_sense": 6, "can_make": 7},
+ "verdict": "FRESH",
+ "swipe_at": "He stretched for ten minutes.",
+ "sag": "~32-42 s: three tries at the gate (stretch, mailbox, door) right in the danger zone; funny but the plot is idle for ~10 s. Also 'The house sat in the middle of our street' (~50 s) is a big leap that gets one line.",
+ "switch": [
+  "Sharper first 3 s: 'Nobody knocks on the last house on Crow Hill. Last night, we knocked. Only two of us came back right.'",
+  "Compress the gate gag and keep the threat on screen: 'Dex stretched for ten minutes, knocked on the mailbox, then finally hit the door. Knock, knock, knock. Upstairs, the pen clicked.'",
+  "Sell the house move so a 10-year-old buys it: 'We turned around. The house had followed us down the hill, and its door was wide open.'"
+ ]},
+"s2_p2_dex_isnt_dex_v3": {"theme": "horror mystery",
+ "scores": {"hook": 6, "clarity": 6, "bad_guy": 5, "momentum": 7, "jokes": 7, "boom": 7, "outcome": 7, "finish": 8, "makes_sense": 5, "can_make": 6},
+ "verdict": "ROTTEN",
+ "swipe_at": "In this town, nobody knocks on the last house on Crow Hill.",
+ "sag": "~58-72 s: the explanation stretch ('I knocked on that house a hundred times' / 'Everything here is flipped' / 'You knocked from outside...' / 'Those kids can't knock...') is four lines of rules-talk; the Rulemaker only shows up at ~72 s, so the villain has no face for most of the episode.",
+ "switch": [
+  "Open on the creepy image, not the series tagline: 'My best friend came home from the haunted house. It isn't my best friend.'",
+  "Put the Rulemaker in the danger zone: after 'Behind us, the mirror turned into plain bricks.' add 'On the other side, the tall man in the coat clicked his glowing pen.'",
+  "Collapse the logic dump to one line a kid gets: 'Snow falls up here. Everything's flipped. So you don't knock to get in... you knock to get OUT.'"
+ ]},
+"s2_p3_rulemakers_house_v3": {"theme": "horror mystery",
+ "scores": {"hook": 5, "clarity": 5, "bad_guy": 7, "momentum": 6, "jokes": 6, "boom": 7, "outcome": 6, "finish": 7, "makes_sense": 5, "can_make": 6},
+ "verdict": "ROTTEN",
+ "swipe_at": "Yesterday, I knocked my way out, but my reflection stayed inside.",
+ "sag": "~0-26 s: recap plus three rules plus the sniff plus the nose-scratch plant plus the wall door plus a brand-new sister Mia, all before anything happens; then ~66-74 s 'I wrote in the air' is invisible by ear (we never hear WHAT was written), so the win doesn't land.",
+ "switch": [
+  "Lead with the scariest new thing: 'Every night, the wall in my bedroom knocks. My sister Mia answered it once. She never came back.'",
+  "Say the trick out loud: 'I wrote in the air: ALONE. My reflection copied me with the pen. Blokko never leaves... alone.'",
+  "Cut one rule to buy speed: drop 'Rule one. My cereal pours up.' and the later 'Mostly.' callback, keep 'bye' for 'hi' (it pays off with the glassy kid)."
+ ]}
+}}

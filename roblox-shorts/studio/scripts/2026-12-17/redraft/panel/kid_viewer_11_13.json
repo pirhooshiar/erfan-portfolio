@@ -1,0 +1,47 @@
+{"analyst": "Kid Viewer 11–13", "scripts": {
+"06_sneeze_teleport_v2": {"theme": "comedy",
+ "scores": {"hook": 7, "clarity": 7, "bad_guy": 5, "momentum": 5, "jokes": 7, "boom": 6, "outcome": 7, "finish": 6, "makes_sense": 5, "can_make": 6},
+ "verdict": "ROTTEN",
+ "swipe_at": "I'm allergic to bald cats too. ACHOO. Gary. Spit.",
+ "sag": "Stops changing at 'Monday, the Bless-Bot vacuumed every speck of dust in town.' (same ACHOO-Gary-Spit loop twice, then the bubble); picks up at 'He only stared. Gary never blinks. Ever.'",
+ "switch": [
+  "Cut Monday/Tuesday to one line so the robot shows up fast: 'The mayor built the Bless-Bot. It vacuumed the town, shaved every cat, then came for me.' (bad guy by ~15 s, not 35 s)",
+  "Make the repeat escalate instead of loop: 'ACHOO. Gary. Spit.' -> 'ACHOO. Gary. Double spit.' -> 'ACHOO. Gary. He saw me coming. He'd been saving it.'",
+  "Drop the babyish beats ('His cape was a towel.' / 'His lip wobbled.') and fix the hole that the fine print says nobody can keep their eyes open: 'Nobody can keep their eyes open. Nobody human.' then 'Gary never blinks. Gary is not human.'"]},
+"09_shush_monster_v2": {"theme": "spooky comedy",
+ "scores": {"hook": 7, "clarity": 7, "bad_guy": 7, "momentum": 7, "jokes": 5, "boom": 7, "outcome": 7, "finish": 7, "makes_sense": 6, "can_make": 7},
+ "verdict": "ROTTEN",
+ "swipe_at": "\"Why did the cookie see a doctor? It felt crummy.\"",
+ "sag": "Stops changing at 'My left eye twitched. My mouth wobbled.' through 'Stone face. Statue mode.'; picks up at 'Except the monster tripped on its own bookmark.'",
+ "switch": [
+  "Replace the dad jokes with stuff a 12-year-old actually laughs at: 'I did the oof sound. The monster snorted.' then 'I did my dad's sneeze. It giggled.'",
+  "Cut the babyish triggers: 'She saw a duck wearing pants.' -> 'She saw the librarian trip over a beanbag. Three giggles.'",
+  "Make the Rulemaker's pen matter or cut it: 'The Rulemaker scribbled: No laughing for monsters. His pen ran out mid-word. No laughing for mon—'"]},
+"s2_p1_we_knocked": {"theme": "horror mystery",
+ "scores": {"hook": 8, "clarity": 8, "bad_guy": 6, "momentum": 8, "jokes": 7, "boom": 9, "outcome": 6, "finish": 8, "makes_sense": 7, "can_make": 6},
+ "verdict": "FRESH",
+ "swipe_at": "none",
+ "sag": "Stops changing at 'The hallway was longer than the house.' (house-tour lines: coat rack, sweater); picks up at 'Portraits lined the walls. Kids, all of them.'",
+ "switch": [
+  "Cut the sweater gag, it's filler: 'A coat rack sneezed. A sweater hit Juno in the face. \"Gross. Also, my size.\"' -> 'A coat rack sneezed. Juno didn't even blink. \"Coat racks don't sneeze. Keep walking.\"'",
+  "Give the villain a face early: after 'Its front door creaked open.' add 'In the upstairs window, someone tall clicked a glowing pen.'",
+  "Make the left-hand reveal hit harder: 'Dex threw one at Juno. Perfect shot. With his left arm.' -> 'Perfect shot. Left arm. Dex has thrown right-handed since kindergarten. He smiled at me. Too wide.'"]},
+"s2_p2_dex_isnt_dex": {"theme": "horror mystery",
+ "scores": {"hook": 6, "clarity": 6, "bad_guy": 5, "momentum": 7, "jokes": 7, "boom": 8, "outcome": 6, "finish": 8, "makes_sense": 6, "can_make": 5},
+ "verdict": "ROTTEN",
+ "swipe_at": "none",
+ "sag": "Stops changing at 'Snow fell up. Clocks ran the wrong way.' (Backwards world description, mood-only); picks up at 'We found Dex on a bench. One sneaker.'",
+ "switch": [
+  "Open on the creepiest thing, not the recap: 'My best friend ate soup with a fork. Then he laughed one second late. That's not Dex.'",
+  "Let Blokko solve it, not Juno: 'I remembered the fine print. The house knocks back. \"So we knock back. From inside.\"'",
+  "Plant the cost so the ending isn't random: when falling through the mirror add 'My reflection stayed on the glass a second too long.'"]},
+"s2_p3_rulemakers_house": {"theme": "horror mystery",
+ "scores": {"hook": 5, "clarity": 5, "bad_guy": 8, "momentum": 7, "jokes": 6, "boom": 5, "outcome": 7, "finish": 7, "makes_sense": 5, "can_make": 4},
+ "verdict": "ROTTEN",
+ "swipe_at": "A hundred glassy kids made a conga line.",
+ "sag": "Stops changing at 'Rule one. My cereal pours up.' through 'Into a pole.' (three gag rules, no plot); picks up at 'That night, the house was parked outside my window.'",
+ "switch": [
+  "Hook with the threat, not cereal: 'My reflection is writing rules about me. Rule one: nobody remembers my name.'",
+  "Swap the cringe conga line: 'Everyone! Grab the kid in front of you!' -> 'Every faded kid grabbed a hoodie. A hundred kids. One chain. I walked first.'",
+  "Plant Mia and the bedroom door before the twist or cut them: early add 'Ever since Mia vanished, the door in my wall has been locked.' so the last line pays off instead of confusing people."]}
+}}

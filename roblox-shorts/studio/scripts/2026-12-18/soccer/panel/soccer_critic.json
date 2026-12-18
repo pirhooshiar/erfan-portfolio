@@ -1,0 +1,34 @@
+{"critic": "Soccer Critic (football fan, 15-20)", "date": "2026-12-18", "scores": [
+{"script": "A", "hook": 8, "clarity": 6, "makes_sense": 6, "momentum": 7, "jokes": 7, "boom": 7, "outcome": 7, "finish": 6, "heart": 5, "bad_guy": 8, "can_make": 6, "tell_a_friend": 7, "vote": "FRESH",
+ "swipe_line": "His map of Miami said \"YEAR BY YEAR\" in red marker.",
+ "notes": [
+  "The script never says SIUUU, and that's the meme every fan knows. 'But his real power is the celebration jump.' -> 'But his real power is the celebration. The jump. The SIUUU.' At the payoff: 'I spun twice and landed. Arms out. Perfect.' -> 'I spun twice, landed, and sixty thousand people screamed SIUUU.'",
+  "The Miami map gag is too inside and stalls things at 25 s. Swap it for a fact fans know: 'Eight golden balls on his shelf. He wanted one more thing. The jump.' Also cut 'Ronaldo scored. The accountants started screaming numbers again.' to get closer to 65-70 s.",
+  "'Part two is coming.' is a soft exit (the lessons file says Part 1s do mid). End on a twist instead: 'Now Messi wants the ball boy gone instead.' / 'And Ronaldo just asked me for lessons.'"
+ ],
+ "risk_flags": "Low to medium. (1) 'Forty-one goals this year, and he called it \"not enough.\"' puts a made-up quote in a real person's mouth. Make it obviously cartoon ('Cartoon Messi counted his forty-one goals. \"Not enough.\"') or cut it. (2) Fact-check 989/991 and Messi's 41 goals; wrong stats get ratioed in comments. (3) Keep the visuals non-likeness (R6 avatars, pink cape, generic kits), and the title or thumbnail must read as parody ('In This World, ...'). There are no sexual, crime, injury or gambling claims, so I see no demonetization words."},
+{"script": "B", "hook": 6, "clarity": 8, "makes_sense": 7, "momentum": 7, "jokes": 8, "boom": 6, "outcome": 7, "finish": 7, "heart": 7, "bad_guy": 4, "can_make": 8, "tell_a_friend": 7, "vote": "FRESH",
+ "swipe_line": "Our dog won a staring contest with a lamp.",
+ "notes": [
+  "The club shows up only at line 6 (about 8 s), so soccer fans don't know yet what they're watching. Open with it: 'In this town, everybody wins. Except Red Devils FC.' Then do grandma's bingo and the dog, then 'Eleven games. Zero wins. The scoreboard stopped bothering.'",
+  "Make the fridge a transfer joke that real fans get: 'Day three, I spent the whole budget on a fridge. For the goal. Ten-year contract.' then 'It let in three.'",
+  "The nature-documentary bush is random. Swap it for a club-media meme: 'The club posted \"WE ARE BACK\" with eleven fire emojis.' CTA: 'Sunday we play first place. Drop your score. Wrong guesses get relegated.'"
+ ],
+ "risk_flags": "Low. 'Red Devils FC' reads as Man United, which is fine as parody of form only. Keep the kit generic red, with no crest or sponsor and no manager lookalike. Don't put a real club name in the title alongside 'eleven games, zero wins' unless that stat is accurate. The grandpa smell joke and the door slapstick are advertiser-safe."},
+{"script": "C", "hook": 9, "clarity": 6, "makes_sense": 7, "momentum": 7, "jokes": 9, "boom": 7, "outcome": 8, "finish": 6, "heart": 7, "bad_guy": 7, "can_make": 7, "tell_a_friend": 9, "vote": "FRESH",
+ "swipe_line": "Sunday, the red kid from the bin comes to dinner.",
+ "notes": [
+  "The ending is muddy. 'Sunday, the red kid from the bin comes to dinner. / First place versus the kids' table.' -> cut both and end: '\"Practice.\"' / 'Where does your team eat in May?' The April Santa twist is the real ending, so don't bury it. It also brings the script toward 70 s.",
+  "Sharpen the villain with the meme fans already know: 'Uncle Dave supports Sky Blue City. Second place. Always.' -> 'Uncle Dave supports Sky Blue City. Second at Christmas. First in May. Every year.'",
+  "Fact-check the line fans will 'well actually': 'He's waited twenty years...' -> 'He's waited twenty-two years to keep that chair past March.' Also trim move two to one line: 'Move two: the Christmas song, double speed. Pure panic.'"
+ ],
+ "risk_flags": "Low. All the clubs are made up and the joke roasts form and the 'bottles it in April' meme only. April Santa breathing into a paper bag is a mild panic joke and is advertiser-safe. Verify the Dec 13 4-1 result, 'six points clear' and 'top at Christmas guaranteed' before posting."},
+{"script": "D", "hook": 9, "clarity": 8, "makes_sense": 8, "momentum": 8, "jokes": 9, "boom": 8, "outcome": 9, "finish": 9, "heart": 8, "bad_guy": 8, "can_make": 8, "tell_a_friend": 9, "vote": "FRESH",
+ "swipe_line": "I kept scoring. He kept rewinding. Forty times.",
+ "notes": [
+  "The loop stalls at about 60 s. Make it punchy: 'Rewind. Kickoff. Goal. Rewind. Forty times. The ball started looking tired.'",
+  "Use fan slang so 15-20s feel seen: 'Minute fifty, a bicycle kick. Top corner.' -> 'Minute fifty. Bicycle kick. Top bins.'",
+  "Add a news-adjacent meme in the opening so it feels current, not evergreen: after 'Penalty to the cat.' add 'Even his offside lines are drawn with a crayon.'"
+ ],
+ "risk_flags": "None. There are no real people, clubs or logos, and nothing defamatory or advertiser-unfriendly. The only weakness for the Soccer desk is that it isn't tied to this week's news."}
+]}

@@ -1,0 +1,35 @@
+# A/B tests (run by the Test Planner, Audience & Growth). Started Dec 17 (owner request)
+
+Owner, Dec 17: "Come up with a new agent that runs these A/B tests, comes up with little A/B tests,
+so I don't have to keep coming up with fresh new ideas based on stats and data."
+
+## Rules
+1. **One change per test.** Everything else stays like the episode it's compared with.
+2. **Write the prediction before posting** (in DECISIONS.md as a D-number): what we change, what we
+   expect, which number decides it, when we check.
+3. **Decide at 48 h** with the owner's Studio numbers: stayed-to-watch %, average % viewed, retention at
+   40 s, views at 48 h, likes per 100 views, comments per 1k views, subs gained.
+4. Our channel is small: one video is a **signal**, not proof. A result counts after 2 wins in a row.
+5. **No extra credits** for a test unless the owner approves. Tests ride on episodes we make anyway.
+6. At most **2 tests running at once**, so we can tell them apart.
+7. Every Sunday the Test Planner proposes the next 1–2 tests from the numbers and this backlog, and
+   writes results into LESSONS.md (Audience & Growth) when a test is decided.
+
+## Running now
+| Test | A | B | Decides it | Episodes | Status |
+|---|---|---|---|---|---|
+| T0 Keep it moving | ep01–06 (stall after ~30 s) | narration passes `check_story.py` + beat map | retention at 40 s, average % viewed | ep07, ep08, Blokko Pt 2 | running (D11) |
+| T0b Look | look C cinematic (ep08) | pure Roblox (ep07, Pt 2) | stayed-to-watch %, comments that say "Roblox" | ep07 vs ep08 | running (D10) |
+
+## Backlog (top = next)
+| Test | A | B | Decides it | When |
+|---|---|---|---|---|
+| T1 Opening phrase | "In this world, …" | "In my town, …" / "At my school, …" (owner idea) | stayed-to-watch %, retention at 5 s | ep10+ (owner: "save that") |
+| T2 Joke rate in the middle | current | a joke or silly picture every ~10 s from 0:30 to 1:10 | retention at 40 s and 60 s | next 2 Type A episodes |
+| T3 Title style | "In This World, …" | rival-style concept title with CAPS ("Lies Become Your SIZE.") | views at 48 h (feed click-through) | after T1 |
+| T4 Hidden CTA lever | comment challenge ("what's under YOUR bed?") | part-two open loop (follow) | comments per 1k views vs subs per 1k views | ep07 vs Blokko Pt 2 (already set up) |
+| T5 Thumbnail | scene with title text | big face close-up + 2–3 words | views at 48 h | any 2 episodes |
+| T6 Post time | 10:00 AM ET | 7:40 PM ET (rival's slot) | views at 24 h | after D1 is scored |
+| T7 Theme | comedy/heart (birthday swap) | spooky + superpower (ep07) | average % viewed, comments | ep07 vs ep08 (already set up) |
+| T8 Character lock | normal refs | hero ref v2 (big arms) in every shot + a consistency check on the contact sheet | retention after 30 s | next episode |
+| T9 Ending callback | new line at the end | last shot repeats the first shot (loop/rewatch) | rewatch rate (average % viewed > 100%) | any episode |

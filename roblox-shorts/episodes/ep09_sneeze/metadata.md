@@ -1,0 +1,19 @@
+# Episode 09 draft (Lane B dumb-funny one-off, PURE Roblox look, big arms): Sneeze Teleport
+
+**Title:** In This World, Every Sneeze Teleports You… I Sneeze 40 Times a Day 🤧💨
+
+**Caption:**
+In this world, when you sneeze, you teleport 🤧✨ Everyone sneezes twice a year… I sneeze FORTY times a day 😭 and I always land next to Gary the llama 🦙 Now my little brother needs me for his magic show… Can YOU keep your eyes open when you sneeze? 👀👇
+
+**Hashtags:**
+#shorts #roblox #robloxstory #robloxanimation #animation #storytime #sneeze #teleport #llama #inthisworld
+
+**Thumbnail:** thumbnail.jpg (s09 farm landing with Gary; title "EVERY SNEEZE TELEPORTS ME", sticker "40 TIMES A DAY!", green accent)
+
+**Post time:** Sun Dec 20 (slate). Owner posts.
+
+**Length:** 88.8 s, 40 shots, 40 Grok Lite clips (36×3 s + 4×5 s), 0 stills, 0 blocked. Opening motion 25.2.
+Script: studio/scripts/2026-12-18/rewrite_v4/sneeze_teleport_v4.txt (blind panel 7.5, our top score, Dec 18).
+Credits: 8 concepts + 42 storyboard stills + 128 clips = 178.
+
+**Checks:** storyboard gate passed (owner approved Dec 18), pacing OK, assets PASS (40/40 clips in the cut), frame review sheet clean (no yellow skin, no fingers, captions readable).

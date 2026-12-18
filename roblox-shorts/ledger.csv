@@ -1,0 +1,30 @@
+date,episode,item,credits,balance_after,notes
+2026-12-15,01,3 character refs + sister logo fix + 14 scene images,36,2,also ~5k ElevenLabs chars + 2 music tracks during setup
+2026-12-16,01,thumbnail art,2,0,
+2026-12-16,channel,banner art (higgsfield gpt_image_2_6),1,3009
+2026-12-16,ep02,12 scene images + thumbnail art (higgsfield gpt_image_2_6),32.5,2976.5
+2026-12-16,ep02,8 motion clips (higgsfield happy_wan 720p 5s),80,2896.5
+2026-12-16,ep03,hero ref + 11 scene images + thumbnail art + 7 motion clips (higgsfield),83,2813.5
+2026-12-16,ep04,2 hero refs + 11 scene images + thumbnail art + 11 motion clips (higgsfield; incl. profile pic),121.25,2692.25
+2026-12-17,setup,yellow Blokko reference (auto picked seedream_5_5; pricier than expected),11,2681.25,
+2026-12-17,ep05,~70 images incl. ~40 rejected yellow/LEGO-look images + Tim/Mia refs + thumbnail art + 8 motion clips (higgsfield),151.75,2529.5
+2026-12-17,ep06,3 character refs + 28 scene images + 15 face-swap variants + thumbnail art + 11 motion clips (higgsfield),156.75,2372.75
+2026-12-17,test,Grok Video Lite 5s 720p test clip on ep06 s16_zack_laugh (higgsfield),5,2367.75
+2026-12-17,test,Style test: 6 images (looks A/B/C) for strategy/style.md,6,2361.75
+2026-12-17,ep07-parked,4 refs + 12 scenes (shiny look) + 2 matte look samples; Part 2 parked,18,2343.75
+2026-12-17,ep08 (birthday swap; made as ep07),4 refs + 27 scene images (2 rerolls) + 24 Grok Lite clips (1 safety-blocked clip refunded) (higgsfield),151,2192.75
+2026-12-17,ep07,horror 90 s TEST: 3 refs + 34 scene images + 34 Grok Lite clips (29x3s + 5x5s) (higgsfield),151,2041.75
+2026-12-17,test,Big-arms test: hero ref v2 + 1 scene (higgsfield),2,2039.75
+2026-12-17,series,Rulemaker villain character ref (higgsfield seedream),1,2038.75,D12
+2026-12-18,sneeze,Sneeze Teleport concepts: 4 character refs + 4 key scenes (higgsfield seedream),8,2030.75,storyboard gate step 1
+2026-12-18,sneeze,Sneeze Teleport storyboard: 38 scene stills + 4 fixes (fridge, yellow skin, finger point, plain backdrop) (higgsfield seedream),42,1988.75,storyboard gate; no animation yet
+2026-12-18,sneeze,Sneeze Teleport animation: 40 Grok Lite clips (36x3s + 4x5s) (higgsfield),128,1860.75,owner approved storyboard
+2026-12-18,ep10_lie_pt2,Every Lie Pt 2: 2 character refs (+1 Mia reroll) + 38 storyboard stills + 4 fixes (cartoon dog, yellow skin, box text, studded base) (higgsfield seedream),45,1815.75,storyboard gate; no animation yet
+2026-12-18,rnd_testA,Animation R&D Test A: Kling 3.0 Omni multi-shot 13 s (5 cuts) remake of ep09 s08-s12 (job c19459b0),13,1802.75,owner approved test #1 (one test at a time)
+2026-12-18,ep11_var,VAR Checks Everything: 4 character refs (Theo, Ivy, Ref Rewind, Dad+Grandma+cat) (higgsfield seedream),4,1798.75,storyboard gate step 1; first mixed K/G episode
+2026-12-18,ep11_var,VAR Checks Everything: 19 storyboard stills (14 G + 5 K keyframes) + 2 rerolls (s12 salmon kit, s15 bald Theo + scribbles) (higgsfield seedream),21,1777.75,storyboard gate; waiting on owner OK before clips
+2026-12-18,ep11_var,VAR pilot K clip s05 booth: Kling 3.0 Omni multi-shot 9 s / 3 cuts (job bf7df161) (higgsfield kling_o3_image_reference),9,1768.75,owner OK; cut 3 can label trimmed in edit (free)
+2026-12-18,ep11_var,VAR full animation: 14 Grok Lite clips (G) + 4 Kling 3.0 Omni multi-shot clips (K: match 8 s / card 11 s / rewind 15 s / kick 12 s) + 1 K reroll of the kick (6 s: booth jump + fake ad-board text) (higgsfield),110.25,1658.5,actual from balance (estimate was ~102); fixes in edit free: s15 trimmed+slowed
+2026-12-18,ep11_var,VAR owner-flagged fixes: 8 fix stills (incl. 1 bicycle reroll for 2 balls) + 7 Grok Lite 3 s clips (header / beards / bicycle / penalty / kick-at-booth / bonk / roll-in); rewind effect + splice fixes free in ffmpeg (higgsfield),29,1619.5,owner found handballs + glitchy penalty; balance after my spend
+2026-12-18,(not this session),NOT OURS: Seedream 5.5 image (1) + Meshy 7 Image to 3D (38) at 17:59-18:00 UTC on the same Higgsfield account - not made by the ep11 session; owner to confirm,39,1590.5,flagged to owner
+2026-12-18,ep11_var,VAR Frame Checker fixes: 2 Grok Lite rerolls (header #11 shirt; penalty ball drift - still drifted, fixed by cut in edit); clone-Theo + kick re-bounce fixed free in edit (higgsfield),6,1584.5,fresh-agent frame check caught 4 issues I missed

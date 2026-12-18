@@ -1,0 +1,174 @@
+# Lessons (the studio's memory)
+
+Each lesson: **rule**, then source and date, then the check that enforces it (if any). Agents read
+their department's section and "Whole studio" before they start. Managers add lessons; only the
+owner or the Director's weekly review removes one.
+
+## Whole studio
+- **Never go back and forth on an answer.** One answer, with evidence; change it only on new data and
+  say what changed. *(owner, Dec 17, post-time mix-up)*
+- **Owner corrections are permanent rules** and go here the same hour. *(owner, Dec 17)*
+- **Tell the owner when they are wrong**, with the number that shows it. Agreeing to be nice wastes
+  their money. *(owner, Dec 17: "Don't just agree with me")*
+
+## Writers' Room
+- **What actually keeps viewers (scoreboard data, Dec 18):** across 72 blind ratings, "I'd watch to the end" followed
+  **clarity (+0.75)** and **makes sense (+0.71)**, then tell-a-friend and hook (+0.59). Jokes +0.22, villain −0.02.
+  Write for FLOW first: one clear rule, every beat causes the next, nothing a kid can't follow. Jokes are seasoning. *(data)*
+- **Don't force the Rulemaker (or any recurring villain) into a story that doesn't need him (Dec 18).** The ep01 remake with
+  the Rulemaker bolted on scored 6.47 vs the original's 7.0; all 6 panelists swiped at his first line ("two competing
+  mechanics, a random pen guy"). One rule, one problem. The rival's "call someone mom" hit has almost no villain
+  (4.5) and still scores 7.4 on heart and twist. *(data)*
+- **Advertiser-safe, not babyish** (owner, Dec 18: "don't make it super kid-friendly… just make sure it doesn't swear… beep it out… we don't want to get demonetized… don't make it dumb"). Real stakes, scares and sadness are in; swearing (beep it), gore and anything that gets the video demonetized are out. *(owner)*
+- **Our panel was grading the wrong things (blind test, Dec 18).** Mixed blind with our scripts, the rival's 11M–15M-view
+  hits scored 6.47 vs our 7.22. The rubric rewarded jokes, villains and production fit, and had no score for
+  **heart** or **a premise you'd tell a friend about**, which is what the rival wins on. Rubric v2 adds both, plus rival
+  anchors in every round. Don't chase panel decimals under ~0.4; that's noise. *(data)*
+- **Pace comes from the voice too (Dec 17 voice note test).** At speed 1.1, with a blank line after every line,
+  Liam ran ~3.2 words/s and the parts came out 107–121 s. At speed **1.2 (now the `audio.sh` default)** with
+  blank lines dropped: 3.6–4.1 words/s, 91–100 s, the rival's pace. Write flowing lines, not 3-word fragments. *(data)*
+- **Owner, Dec 17 night: series + two lanes.** Good long ideas become 2–3 part series with a "Part 2… tomorrow"
+  ending. Blokko = horror mystery (a forbidden house, friends knock, monsters, a friend taken to another dimension).
+  The other lane is dumb-funny stories that make no sense on purpose, with kid-meme energy. *(owner)*
+- **The rival's engine (Story Researcher, Dec 17, from 5 transcripts with 11M–15M views):** rule + 3 joke examples →
+  the catch → "everyone except [hero]" → try/fail ladder → heart person → the fall → the catch pays off + a callback →
+  the rule flipped in the last line. ~4 words/s, ~7-word sentences, 600+ words, 2:30–2:50. Ours: 3.0–3.2 words/s,
+  200–290 words. Use `managers/writers_engine.md`. *(data)*
+- **Stop defaulting to the school bully (owner, Dec 17 evening): "the school bully is overdone… don't be
+  so one-dimensional… bring an evil guy."** In each Script Factory round of 10, at most 1 school-bully
+  villain. Rotate villain types: a greedy mayor, a rogue robot or AI, a hacker who rewrites the rules,
+  a witch or wizard, a sneaky shopkeeper, a monster with a rule, a pirate or space captain, a cursed toy,
+  a copy of someone you love, the hero's own clone, the weather itself, a rival family. Plus a recurring
+  main villain across episodes (see `studio/strategy/main_villain.md`). Every villain wants something
+  specific, so the stakes are clear. *(owner)*
+- **Use what kids are playing now (owner, Dec 17).** 3 of every 10 factory scripts are built on a current
+  Roblox trend from `studio/research/roblox_trends.md` (the mechanic or feeling, never a game's name or
+  characters). *(owner)*
+- **The opening must match the picture, in order (owner, Dec 17: "the unibrow part makes no sense… the
+  beginning is shit").** ep08 said "woke up with a unibrow" over a shot with no unibrow, before the viewer
+  knew he had swapped. State the rule plainly first ("on your birthday, you swap bodies with another
+  kid"), then show what the hero sees, in the order the clips show it. Never reference a detail the
+  picture doesn't show. Hype Editor: watch the first 10 s muted, then with sound. **Enforced by the storyboard gate** (`pipeline/storyboard.py`) before any clip is ordered. *(owner)*
+- **Dumb jokes kids like, all the way through (owner, Dec 17 evening).** The rival's stories are
+  "jokes, dumb jokes that kids like" and they never stall. Aim for a joke or a silly picture at least
+  every ~10 s, in the middle too, not only in the first 30 s (ep08 v1 stopped joking at 28 s). *(owner)*
+- **KEEP IT MOVING (owner, Dec 17, top rule for the middle).** Our openings are strong, then the
+  middle (~30 s to 1:10) goes dull: build-up, going back and forth, repeating, filler. Fix:
+  1. The hero needs a clear stake before the middle (ep07 v2: "Nightmare Night. My last chance.").
+  2. Every line must move the story forward, so a reader can't cut it without losing a plot step.
+  3. No repeats ("closer. And closer.", "Breathing. The same breathing."), no "Then I remembered…"
+     recaps, no rule explanations longer than one line.
+  4. Middle check: read 0:30–1:10 out loud; if any line only adds mood, cut it or merge it.
+  5. Keep the pace the same from start to end; the middle should feel as fast as the hook.
+  *(owner, Dec 17; ep07 narration rewritten 87.7 s → 83.3 s, visuals kept)*
+- **Hide the call to action in the story.** Owner (Dec 17): "The whole video's purpose needs to be a
+  reason for them to do something… through emotion, connection, a reward, a challenge, a part two… not
+  just because they've been asked to." One action per video, chosen before writing; the last line triggers
+  it; never say like/subscribe/comment/follow. Evidence: both fastest-growing rivals end this way
+  (studio/research/rival_storytelling.md). *(owner, Dec 17)*
+- **Lean into superpowers + horror.** Owner (Dec 17): "scary and horror does really well… let's go a
+  little bit more horror-themed." ep03 (shadow) was our spookiest and one of our two best. Guardrails:
+  spooky and suspenseful, never gory. Monsters, haunted places, creepy rules, dark-but-lit scenes, one
+  jump-scare-style reveal. NO blood, gore, injury close-ups, death of kids, real-world violence or weapons
+  used on people. The hero always wins or escapes with his power; the scare stays fun, not traumatic. *(owner, Dec 17)*
+- **Get to the main conflict faster.** Owner: "In future story Shorts, try trimming a few seconds of
+  setup so you get to the main conflict (like Zack breaking the Power Tower) even faster." Check: after
+  the hook line, at most 2 short setup lines; the main conflict is on screen by ~8–10 s (check the timed
+  script). *(owner, Dec 17, about ep06)*
+- Short hooky lines (≤ 12 words), boy lead, the story must make sense. *(owner)*
+- Never a passive list of chaos in the middle: ep03 lost viewers at 44–56 s there. Keep the hero
+  acting every 5 s. *(data, Dec 17 report)*
+- No "Part 1" anywhere; Part 1 ends with "Part two is coming." *(owner)*
+- Character names are spelled one way, set in the script and used everywhere (Zack, not Zach).
+  *(ep06 caption bug, Dec 17)*
+
+## Art
+- **DEFAULT LOOK = PURE ROBLOX (owner, Dec 17 evening, after seeing the horror ep07):** "I like this
+  visualization more. Make it as Robloxy as we can… the Pixar thing is a whole other genre." Every
+  episode uses the ep07 horror look: real Roblox in-game screenshot, R6 avatars, flat decal faces,
+  simple Roblox maps, default Roblox lighting (night scenes add fog + moonlight). End every image
+  prompt with the style line in PRODUCTION §4c. Refs: `episodes/ep07/jobs.json` REF_hero / REF_jax /
+  REF_monster. Grok Lite keeps this look on-model (34/34 clips, Dec 17).
+- **BIG BLOCKY ARMS (owner, Dec 17 evening): "the arms need to be a lot bigger."** Real Roblox R6:
+  each arm is a wide rectangular block, as wide as a leg and as long as the torso; hands are flat
+  blocks with no fingers. Even pointing is done with the whole arm, never a finger. Our scenes drift
+  to thinner arms and finger-pointing; rival frames (Bloxy) show huge block arms. Use the hero ref
+  v2 (job f1696a3b-fb2e-4398-99bf-849c59a7a3bf) and put the arm line in every prompt (PRODUCTION §4c).
+  Test Dec 17: v2 arms are clearly wider than the ep07 scenes, still a bit slimmer than the rival's. *(owner)*
+- Look C ("Roblox + cinematic", Pixar-ish light) is **parked**: ep08 (birthday swap) is the last one.
+  The owner may test it again later, once the channel picks up; not before. *(owner, Dec 17)*
+- Modern Roblox look of ep02/ep03 with **natural skin tones. Never yellow skin. Never LEGO** (studs,
+  claw hands, knights, castle sets). *(owner, repeated many times; Dec 17 "yellow is Lego, man")*
+- Frame 1 is bright, faces to camera, the world's rule visible. ep04 (dark, backs to camera, text
+  block) got 27 views. *(data, Dec 17)*
+- Thumbnail stickers never cover a face. *(ep06, Dec 17)*
+
+## Animation
+- **Pure Roblox horror look works on Grok Lite:** 34/34 clips came back on-model, none blocked
+  (night fog + friendly monster, no violence). Start the first clip at the moment it moves most:
+  s01 eyes scored 15.3 at offset 0 and 29.8 at offset 0.8. Score offsets before rendering. *(ep07 horror, Dec 17)*
+- **Order clips by shot length:** Grok Lite 3 s = 3 credits, 5 s = 5 credits. Most shots are 1.5–3 s, so 3 s clips cut ~40% of clip cost. The art style doesn't change the price; the number of generations does. *(Dec 17, owner asked about cost)*
+- **Animate the reaction, not the shove.** Clip prompts showing kids pushing a kid into a locker get
+  safety-blocked (birthday swap, now ep08, s11). Show laughing, a swinging door, the aftermath. *(birthday swap ep08, Dec 17)*
+- **No hand-only close-ups.** They come out with human fingers; use medium shots with "mitten hands,
+  no fingers". *(birthday swap ep08, Dec 17)*
+- **Put the references in the video model, not only the still.** Kling 3.0 Omni multi-shot (std) takes 7 character refs and up to 6 cuts for 1 credit/s, the same as Grok Lite, and needs no stills; test it before planning shots as single clips again (Test A, ANIMATION_PLAYBOOK). *(R&D scan, Dec 18)*
+- **Every clip we pay for plays in the final cut**, at the moment the narration describes it.
+  A test clip is not a test: if it passes, it replaces the still. *(owner, Dec 17, Zack laugh;
+  enforced by `pipeline/check_assets.py`)*
+- No fake motion on stills (2.5D parallax): "quality dropped". *(owner, Dec 17)*
+- Fully animated from ep07: Grok Video Lite, max 2 calm stills ≤ 2.5 s, pilot 3 clips first.
+  *(owner, Dec 17)*
+- Never auto-retry a failed generation. *(owner)*
+- Cut each clip to its best moment for the line (the laugh lands on "laughs so hard he cries"
+  with the tears, not before). *(Dec 17)*
+
+## Sound & Edit
+- **No hook card.** Captions reveal "in this world" alone, then the rule word by word (how Shadow and Snail opened). Leave `hook` out of shots.json. *(owner, Dec 17, 2 PM)*
+- "Numbers" the whole video, never switched. *(owner)*
+- The hook card shows the whole "In this world, ___" line; never drop words. *(ep06 bug, fixed in
+  render.py)*
+
+## Packaging
+- Titles start "In This World, …": all 3 videos with real views do. *(data, Dec 17)*
+- Under 50 characters, emojis, new colour scheme each time. *(owner + LOG.md)*
+
+## Audience & Growth
+- **Length isn't the problem, stalling is (owner read of the stats, Dec 17 evening).** Our two big
+  ones (Shadow, Snail) kept 70–80% of viewers past the opening, then lost ~40% after 30–40 s, where
+  the story stalls. The rival's 2:30 stories keep people because they keep moving, with dumb jokes kids
+  like. So up to ~90 s is fine; every second after 0:30 has to earn its place (Hype Editor, check_story.py).
+  Possible second cause: characters changing look between shots (keep refs locked). *(owner)*
+- **Early read, 6 Shorts (Dec 17, 2 PM ET; small sample, treat as hints):** Shadow 1,285 views / 6.3% likes,
+  Snail 1,165 / 4.2%, Power-at-10 371, Lies Pt 1 260, Mirror 33, Last names (2 h old) 6. 44 subs.
+  1. **The two winners never showed the whole hook at once.** Captions said "in this world" alone,
+     then the rule word by word, so the viewer has to keep watching to hear it. ep04 onward show the full
+     sentence as a card in second 1. *(owner spotted it)* Test: reveal it in pieces again.
+  2. **Wholesome everyday magic (pets, shadows) beats dark/sad premises.** Mirror ("no future") is the worst
+     at 33 views. Horror must stay fun-spooky, with a kid-wish feeling, not bleak.
+  3. **Titles that start "In This World, …" did better;** Mirror's title didn't and flopped.
+  4. **Part 1 of a series does mid (260):** a cliffhanger alone doesn't pull strangers in.
+  5. **Shares are still 0 everywhere**: the hidden-CTA rule targets this.
+- ONE post time per episode, a clock time. Current window 8:30 AM–12:30 PM ET; evenings are dead
+  (Mirror, 6:43 PM, 32 views). *(Realtime 48 h, Dec 17)*
+- Never post publicly, never fake accounts or viewer comments, no links or giveaways, never ask kids
+  for personal info. *(owner + YouTube rules)*
+
+- Shadow (ep03), from Studio on Dec 17: 822 engaged views, **71.3% stayed to watch / 28.7% swiped**,
+  81 likes (9.9%), 22 subscribers, **0 shares**, 55 s average view of 86 s (64%). Its views flattened
+  about 6 h after posting (around 3 PM on posting day) and never came back. Swiping was NOT the main
+  problem. The weak numbers are shares (0) and finishing: at 86 s few people reach the end or loop it.
+  Fix: 60–70 s episodes, an ending worth sharing, and a share/tag-a-friend line in the pinned comment.
+  *(owner data, Dec 17)*
+- "Views minus engaged views" is not the swipe rate. Read "Stayed to watch" in Studio → Engagement
+  → "How viewers engaged". *(Director's mistake, Dec 17)*
+
+## Operations
+- Never commit videos or the Numbers track (the repo is public). *(owner)*
+- A bug found once gets a check so it can't happen twice. *(Dec 17)*
+- Animation (Dec 18): Kling never gets a packaged prop (can/box/bottle/poster) - it prints fake labels. Plain shapes only.
+- Animation (Dec 18): Kling ignores gag transformations (beards growing etc.) - put sight gags in a G still. Say 'plain solid-colour ad boards' or it writes fake text.
+- QC (Dec 18): check every clip at 4 fps against its LINE (ball count, body part on ball, goal visible, keeper count, fake text) with pipeline/qc_sheets.py before sending. 1 fps looks-only checks missed handballs and two keepers.
+- Retention (Dec 18, ep03 first full curve + ep07 early, owner's Studio numbers; Writers' Room + Retention Analyst): (1) we lose a third of viewers by 0:30 (ep03 67.4% still watching), so the intro must hit the conflict by 8–10 s; (2) the end drops to ~35–40% instead of looping, so the last line should lead back into the first; (3) ep03 had zero shares, so the hidden CTA should more often be a share reason ("send this to the friend who…"); (4) both ep03 (85 s) and ep07 (~70 s) sit at ~63–64% average viewed, so aim for 80%+ by cutting slow lines, not by shortening. Compare ep07's 0:30 mark when its curve lands.
+- Voice (Dec 18, owner caught it in ep11 at 1:12): tongue-twister lines (repeated words like "check it, VAR had to check VAR") slur at our 1.2 speed + 1.26 pitch-up. Re-record such a line alone at speed 1.0 and splice it in; check every line with repeated words by ear-proxy: Scribe re-transcribe + ~0.12 s per short word minimum.
+- Naming (Dec 18, owner, ep11): never put the villain's name on his place ("Ref Rewind's booth" sounds off). Say "the ref's booth". Never "rewind room", "VAR room" or "ref's room".

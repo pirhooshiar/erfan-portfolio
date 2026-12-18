@@ -1,0 +1,52 @@
+{"analyst": "Production Analyst", "scripts": {
+"06_sneeze_teleport_v2": {"theme": "comedy",
+ "scores": {"hook": 8, "clarity": 8, "bad_guy": 5, "momentum": 7, "jokes": 8, "boom": 7, "outcome": 6, "finish": 7, "makes_sense": 5, "can_make": 5},
+ "verdict": "ROTTEN",
+ "swipe_at": "none",
+ "sag": "Stops changing at 'Monday, the Bless-Bot vacuumed every speck of dust in town' (vacuum and bald-cat beats are the same sneeze-Gary-spit loop); picks up at 'So Wednesday, the Bless-Bot got smart.'",
+ "switch": [
+  "Logic + staging fix (he sneezes to Gary's farm, then 'looks at the stage' he can't see): replace 'He only stared. Gary never blinks. Ever.' through 'I looked at the stage. At Pip's box.' with: 'Gary stared at me. Gary never blinks. Ever. So I stared like Gary. Eyes burning. On Gary's fence: Pip's show poster. A picture of the box. I looked right at it.'",
+  "Budget: cut the sixty-cat crowd and the wedding/bathtub/raft location sprawl. Replace 'Tuesday, it shaved every cat in town. / Sixty bald cats. They looked furious.' with 'Tuesday, it gave every cat in town a sweater. One very angry cat in a sweater.' (one cat model, one shot) and merge 'Sneeze one: the mayor's bathtub. / Sneeze two: a wedding cake. Top layer.' into 'Sneeze one: the mayor's bathtub. Sneeze two: Gary.' to stay near 30 shots.",
+  "Get the villain on screen by 20 s: move the robot up front: after 'But nobody can. Your eyes slam shut. Every time.' add 'And the mayor's robot hates sneezes. \"Bless you,\" it beeps. Then it grabs.' so the Bless-Bot has a face before Max's backstory."
+ ]},
+"09_shush_monster_v2": {"theme": "spooky comedy",
+ "scores": {"hook": 8, "clarity": 7, "bad_guy": 8, "momentum": 7, "jokes": 7, "boom": 7, "outcome": 8, "finish": 7, "makes_sense": 6, "can_make": 6},
+ "verdict": "FRESH",
+ "swipe_at": "none",
+ "sag": "Dips at 'Stone face. Statue mode.' / 'The monster sniffed me. Then it turned away.' (mood beats, no change); picks up at 'Except the monster tripped on its own bookmark.'",
+ "switch": [
+  "Readable-text risk: 'He's in a cookbook now. Chapter: beans.' and 'I found chapter nine.' force on-screen page text. Rewrite: 'He's in a cookbook now. Stuck between two pictures of beans.' and 'I found Tia's book. Tia waved from the page.' (show a drawn Tia, no chapter number on screen).",
+  "Kill the dead villain beat: 'The Rulemaker scribbled fast. His pen ran out of ink.' does nothing a picture can show clearly. Replace with: 'The Rulemaker clicked his pen. \"New rule: monsters don't count!\" Too late. The page was already glowing.' so his counter-move fails on screen.",
+  "Logic hole kids will call out (how does Leo, inside a book, tell jokes the monster hears?): replace 'I yelled up from the page.' with 'The page was still open. I yelled as loud as a book kid can.' and keep the monster leaning over the open book in one wide shot (4 characters max: Leo, Tia, Monster, Rulemaker)."
+ ]},
+"s2_p1_we_knocked": {"theme": "horror mystery",
+ "scores": {"hook": 8, "clarity": 8, "bad_guy": 5, "momentum": 8, "jokes": 6, "boom": 8, "outcome": 6, "finish": 7, "makes_sense": 7, "can_make": 6},
+ "verdict": "ROTTEN",
+ "swipe_at": "none",
+ "sag": "Light sag at 'Juno hugged him. I breathed again.' / 'Walking home, we had a snowball fight.' (false-relief filler); picks up at 'With his left arm.'",
+ "switch": [
+  "The final twist depends on a fact never shown and on a left/right read that Roblox rigs make hard. Plant it early: after 'Me. Juno, who believes nothing. Dex, who dares everyone.' add 'Dex throws with his right arm. Best arm in school.' and stage the last shot as a wide mirror-match: real Dex's right-arm throw (shot 3) vs copy's left-arm throw (last shot), same angle.",
+  "Hand/foot close-up risk at 'I grabbed his foot. I got his sneaker. Not Dex.' Rewrite for a wide shot: 'I dove for him. I came up with one red sneaker. No Dex.'",
+  "Joke gap from 62 s to the end: change 'Dex made a goofy face at it.' to 'Dex did the worm in front of it. Badly.' and after 'Let's go home, guys.' add 'He said it in a voice like a GPS.' to keep one dumb laugh inside the scary stretch."
+ ]},
+"s2_p2_dex_isnt_dex": {"theme": "horror mystery",
+ "scores": {"hook": 6, "clarity": 6, "bad_guy": 5, "momentum": 8, "jokes": 7, "boom": 8, "outcome": 6, "finish": 7, "makes_sense": 6, "can_make": 5},
+ "verdict": "ROTTEN",
+ "swipe_at": "none",
+ "sag": "Stops changing at 'Snow fell up. Clocks ran the wrong way.' through 'Faded kids stood on every corner.' (mood-only world tour); picks up at 'We found Dex on a bench.'",
+ "switch": [
+  "Unshootable gag: Roblox sneakers are identical left and right, so 'He jammed it on his left foot. It was a right sneaker.' reads as nothing. Replace with: 'He put it on his hand. Like a puppet. \"Fits great.\"' (wide shot, no foot close-up, gets a laugh).",
+  "Hero doesn't win with something only he has (Juno solves the exit). Change 'Juno grinned. \"The fine print. The house knocks back.\"' to 'Then I remembered the crossing guard. The fine print. \"The house knocks back.\" So we knock back. From inside.' and give Blokko the knocks.",
+  "Budget + crowd risk: 'Faded kids stood on every corner. Glassy. Stuck.' implies dozens of rigs across a whole backwards town. Rewrite as 'Three faded kids sat on the swings. Glassy. Stuck.' and cut 'Clocks ran the wrong way.' Keep the backwards man; one location, ~30 shots."
+ ]},
+"s2_p3_rulemakers_house": {"theme": "horror mystery",
+ "scores": {"hook": 6, "clarity": 5, "bad_guy": 8, "momentum": 7, "jokes": 6, "boom": 6, "outcome": 6, "finish": 7, "makes_sense": 5, "can_make": 4},
+ "verdict": "ROTTEN",
+ "swipe_at": "On it hung a yellow scarf. Mia's.",
+ "sag": "Stops changing at 'I was alone. With a hundred faded kids staring.' / 'My knees turned to jelly.'; picks up at 'I squinted at the glowing page.'",
+ "switch": [
+  "Readable text in image is the whole payoff ('\"Blokko never leaves.\"', 'Tiny letters under my name. \"Blokko never leaves… alone.\"'). Make it audio, not text: 'The Rulemaker read it out loud. \"Blokko never leaves.\"' then 'But the pen kept whispering the rest. \"...alone.\"'",
+  "Mia and the bedroom wall-door appear from nowhere; cut the cold open stinger to something planted: replace 'On it hung a yellow scarf. Mia's.' through 'It was this house… knocking.' with 'Then, from inside my bedroom wall: Knock. Knock. Knock.' / 'If your wall knocks tonight… would you knock back?'",
+  "Over budget: the reveal scene has 5 main characters (Blokko, reflection, Rulemaker, Dex, Juno) and 'A hundred glassy kids made a conga line.' Rewrite: send Dex and Juno out before the reveal ('The door slammed behind us. Dex and Juno were outside.') and shrink the crowd: 'Six glassy kids grabbed hands. A conga line.'"
+ ]}
+}}

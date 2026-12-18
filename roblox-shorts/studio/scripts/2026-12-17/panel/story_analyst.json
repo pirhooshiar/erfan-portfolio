@@ -1,0 +1,225 @@
+{
+ "analyst": "Story Analyst",
+ "scripts": {
+  "01_midnight_monster": {
+   "theme": "spooky",
+   "scores": {
+    "hook": 7,
+    "clarity": 7,
+    "bad_guy": 8,
+    "momentum": 6,
+    "jokes": 6,
+    "boom": 7,
+    "outcome": 7,
+    "finish": 7,
+    "makes_sense": 5,
+    "can_make": 6
+   },
+   "verdict": "ROTTEN",
+   "swipe_at": "~45s: \"Brock locked the door. 'Nobody leaves until your scribble is gone.'\" (the monster has hidden and the dragon is doing nothing)",
+   "switch": [
+    "Plant the win early: after \"Me? I'm the worst artist in the whole school.\" add \"I press so hard I rip the paper.\" Right now \"I'm a terrible artist. I press way too hard.\" shows up at 0:52 only because the plot needs it, which reads as a cheat.",
+    "The dragon's threat never happens. After \"Brock's dragon peeled off the paper and roared.\" have it chase the monster: \"It chomped at my monster. It missed. Its teeth just smeared.\" Cut \"The paint cans popped open. Purple everywhere.\" because it never pays off.",
+    "\"Midnight. The art room. Half the class came to watch.\" Why are kids at school at midnight, and how is the drawing Brock 'ripped off the wall' there? Change it to \"Midnight. Sleepover in the art room. Brock's idea.\" and let Brock pin the torn page up \"so everyone can watch it get eaten.\""
+   ]
+  },
+  "02_lunch_lady_freeze": {
+   "theme": "school",
+   "scores": {
+    "hook": 6,
+    "clarity": 6,
+    "bad_guy": 5,
+    "momentum": 7,
+    "jokes": 6,
+    "boom": 8,
+    "outcome": 8,
+    "finish": 7,
+    "makes_sense": 5,
+    "can_make": 6
+   },
+   "verdict": "ROTTEN",
+   "swipe_at": "~33s: \"And one kid was moving. Vance, the eighth grader.\" (22s of rule setup and blame before a face shows up)",
+   "switch": [
+    "Big hole: the lunch lady moves during the freeze, so why doesn't SHE see Vance taking ten pizzas every week? Add \"She serves with her eyes closed. Five hundred trays. She's that fast.\" or have Vance only steal while she is in the freezer.",
+    "The bad guy shows up too late, at about 33s. Move Vance up front: swap \"But every Pizza Day, ten pizzas go missing.\" for \"But every Pizza Day, ten pizzas go missing. And Vance, the eighth grader, keeps smiling at me with cheese on his chin.\"",
+    "The opening rule takes two lines to land. Change \"In this world, every school has one teacher who can freeze time.\" to \"In this world, my lunch lady can freeze time.\" and cut \"At most schools, it's the principal.\""
+   ]
+  },
+  "03_name_power": {
+   "theme": "superpower",
+   "scores": {
+    "hook": 8,
+    "clarity": 8,
+    "bad_guy": 9,
+    "momentum": 8,
+    "jokes": 7,
+    "boom": 7,
+    "outcome": 8,
+    "finish": 8,
+    "makes_sense": 4,
+    "can_make": 7
+   },
+   "verdict": "FRESH",
+   "swipe_at": null,
+   "switch": [
+    "This logic hole breaks the twist, so fix it: if his name is Kade, every 'Kade!' all year should already make him strong. The comments will point that out right away. Change the rule line to \"In this world, every time someone says your name and means YOU, you get stronger.\" so the reveal \"I'm Kade too\" is what turns the chant onto him.",
+    "\"I tried to tell everyone my name. The bell rang over it.\" is weak and passive. Make it a choice: \"Kade said, 'Nobody cares what your name is.' So I kept it a secret. Till the final.\"",
+    "\"Then the crowd went louder than ever.\" Say why: \"Then someone yelled, 'NEW KADE!' The crowd went louder than ever.\" so the growth follows the rule on screen."
+   ]
+  },
+  "04_sandwich_wish": {
+   "theme": "family",
+   "scores": {
+    "hook": 7,
+    "clarity": 7,
+    "bad_guy": 5,
+    "momentum": 4,
+    "jokes": 5,
+    "boom": 5,
+    "outcome": 6,
+    "finish": 7,
+    "makes_sense": 4,
+    "can_make": 7
+   },
+   "verdict": "ROTTEN",
+   "swipe_at": "~40s: \"'When I was your age, our whole street was hungry.'\" (backstory monologue, nothing at stake)",
+   "switch": [
+    "Logic hole: the family already owns a sandwich that never runs out, so wishing for 'a sandwich shop' wastes the wish. Make the wish do something the sandwich can't: \"I wish every kid's lunchbox never runs out.\"",
+    "Lines 24\u201340 are Grandpa explaining for about 20s, right in the 30\u201340s danger zone. Cut \"When I was your age, our whole street was hungry.\" and \"So I fed every kid on the block. For fifty years.\" and replace them with one picture line: \"Grandpa tore off a piece. The whole street ate from it. For fifty years.\"",
+    "Preston is too soft as a villain (he throws pickles). Raise the stakes by 20s: \"Preston yelled over the fence. 'Wish for a mansion, or my dad buys your house and makes it my garage.'\""
+   ]
+  },
+  "05_glowing_footprints": {
+   "theme": "mystery",
+   "scores": {
+    "hook": 7,
+    "clarity": 7,
+    "bad_guy": 7,
+    "momentum": 7,
+    "jokes": 6,
+    "boom": 6,
+    "outcome": 6,
+    "finish": 8,
+    "makes_sense": 5,
+    "can_make": 6
+   },
+   "verdict": "ROTTEN",
+   "swipe_at": "~37s: \"The whole school glared at me. Someone threw a juice box.\" (it stalls before the clue)",
+   "switch": [
+    "The culprit is obvious: the kid who accuses him at 26s is the next line's 'Clown size' sneakers. Move \"Max has the biggest sneakers in school. Clown size.\" out of the accusation scene and plant it earlier as a joke in the intro (\"Our hall monitor Max wears clown-size sneakers. His glow looks like a canoe.\").",
+    "Logic hole: the school's best footprint reader would see size-ten prints over his size-four ones at the trophy case in the morning, not at 42s. Add \"I'd never looked at my own trail before. Why would I?\" just before \"Something was wrong. My footprints were too big.\"",
+    "Max's motive doesn't connect: he couldn't know the principal would cancel Field Day. Change \"No trophy, no Field Day.\" to \"Rule one of Field Day: no trophy in the case, no Field Day.\" and have the principal say it at the start."
+   ]
+  },
+  "06_sneeze_teleport": {
+   "theme": "funny",
+   "scores": {
+    "hook": 8,
+    "clarity": 8,
+    "bad_guy": 8,
+    "momentum": 8,
+    "jokes": 9,
+    "boom": 6,
+    "outcome": 8,
+    "finish": 8,
+    "makes_sense": 6,
+    "can_make": 6
+   },
+   "verdict": "FRESH",
+   "swipe_at": null,
+   "switch": [
+    "Plant the eyes-open rule so the win isn't made up on the spot: change \"My grandma sneezed at dinner and landed in a cooking show.\" to \"My grandma sneezed watching a cooking show. She landed IN the cooking show.\" That makes 'you land where you look' fair.",
+    "\"Brock, the class bully, has zero allergies. He never teleports.\" is contradicted when pepper makes him sneeze at the end. Change it to \"Brock never sneezes. He holds his nose. Always.\" and in the finish he lets go to laugh: \"Brock laughed so hard, he let go of his nose.\"",
+    "Brock throws pepper at the start line and still almost wins? Add one line after the win: \"The judges saw the pepper. Brock got disqualified anyway.\" or make it Brock's own 'sneeze-proof' trick so the win stays the hero's."
+   ]
+  },
+  "07_lunch_powers": {
+   "theme": "school",
+   "scores": {
+    "hook": 8,
+    "clarity": 9,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 8,
+    "boom": 7,
+    "outcome": 6,
+    "finish": 8,
+    "makes_sense": 6,
+    "can_make": 6
+   },
+   "verdict": "FRESH",
+   "swipe_at": "~49s: \"My team looked at me. I looked at the meatloaf.\" (two rounds of Max winning, the hero does nothing)",
+   "switch": [
+    "The twist's key fact appears too late. Plant it at the meatloaf: change \"Nobody has eaten it in forty years. It wiggles.\" to \"The lunch lady makes it from every leftover since 1985. It wiggles.\"",
+    "The hero wins because of a lucky food, not something only he has. Tie it to him: \"Celery kid. I've crunched through worse.\" and then he can stomach it when Max can't (\"Max tried a bite first. He gagged.\").",
+    "\"He steals everyone's lunch. Five lunches, five powers.\" is followed by a list of only three powers. Change it to \"Three lunches, three powers.\" so the count matches the picture."
+   ]
+  },
+  "08_belief_height": {
+   "theme": "heart",
+   "scores": {
+    "hook": 8,
+    "clarity": 7,
+    "bad_guy": 7,
+    "momentum": 7,
+    "jokes": 6,
+    "boom": 5,
+    "outcome": 7,
+    "finish": 8,
+    "makes_sense": 4,
+    "can_make": 6
+   },
+   "verdict": "ROTTEN",
+   "swipe_at": "~41s: \"Game day. Rex's team was up twenty to nothing.\" (it's a sports montage you can see coming)",
+   "switch": [
+    "The rule math breaks: two believers make him two blocks, but a laughing crowd that never believed in him shrinks him, and Pip, who already believed, makes him grow. Change the rule to \"your height is how many people believe in you RIGHT NOW\" and say \"Even Mom looked away.\" when he shrinks.",
+    "There's no real twist. It's a straight underdog game. Add a reveal at about 55s: \"Rex wasn't thirty blocks. He was standing on his believers. Fake ones. Paid in candy.\" and they walk off when the crowd boos.",
+    "It runs 320 words, about 87s. Cut \"I need a ladder to reach the sink.\" and \"Movie stars are taller than buildings.\" to get back to 75s."
+   ]
+  },
+  "09_shush_monster": {
+   "theme": "spooky",
+   "scores": {
+    "hook": 8,
+    "clarity": 8,
+    "bad_guy": 7,
+    "momentum": 8,
+    "jokes": 9,
+    "boom": 8,
+    "outcome": 7,
+    "finish": 9,
+    "makes_sense": 6,
+    "can_make": 7
+   },
+   "verdict": "FRESH",
+   "swipe_at": null,
+   "switch": [
+    "The ending breaks the rule: the monster is gone, so who pulls Kai into a book? Change \"Kai laughed so hard, he got pulled into a book himself.\" to \"Kai laughed three times. The comic book on the floor went WHOOSH.\" and add \"Turns out the books do it, not the monster.\"",
+    "Tie the win to the hero's trait: after \"Then I thought: the rule works on everyone. Even monsters.\" add \"And I know every dumb joke. I laugh at all of them.\"",
+    "Kai sits between villain and friend. Make his mean act clearer by 20s: \"Kai grinned. 'Three laughs, and you're a bookmark. I bet my dessert on it.'\""
+   ]
+  },
+  "10_duck_election": {
+   "theme": "wild",
+   "scores": {
+    "hook": 8,
+    "clarity": 8,
+    "bad_guy": 9,
+    "momentum": 7,
+    "jokes": 8,
+    "boom": 5,
+    "outcome": 7,
+    "finish": 7,
+    "makes_sense": 7,
+    "can_make": 6
+   },
+   "verdict": "FRESH",
+   "swipe_at": "~38s: \"Pigeons wanted their own statue. Done.\" (the promise list goes flat)",
+   "switch": [
+    "There's no real BOOM, only a tie-breaker. Add a surprise at the vote: \"The votes came in. A tie. One vote left. Biscuit. Wait, Biscuit voted for the ducks because Quackers promised... belly rubs. He never gave one.\" Then the hero's belly rub wins.",
+    "\"Biscuit wagged his tail and pressed my button.\" A picture of a dog voting is unclear. Change it to \"Biscuit trotted over and sat on my side.\"",
+    "The campaign montage (cats, squirrels, pigeons) is a list. Give one beat a gag: \"Pigeons wanted their own statue. Of a pigeon. On a pigeon.\""
+   ]
+  }
+ }
+}

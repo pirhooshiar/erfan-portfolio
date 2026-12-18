@@ -1,0 +1,66 @@
+# Title: Our Door Says Four. There Are Three of Us.
+# Desk: Spooky (writer A)   Forced constraint: A RUNNING NUMBER (the count on the front door drives every beat and the twist)   Theme: mystery
+# Action: comment (lever: challenge). The last line dares kids to count the people in their own house; they report their count, and the creepy ones get argued about.
+# Genre: house horror, fair-play mystery (Spooky desk)   Villain: Mr. Tall, a faceless gray thing that lives inside the walls (wants a family of his own; wants Ivy to move into his room by Friday)   Trend: none
+# Logline: In this world, the number on your front door shows how many people are inside. Every door in town is right except Leo's: there are three of them, and it says four.
+# Catch (planted ~10 s, said out loud): it counts anyone breathing, even people you can't see.   Pays off at: beat 7 (Dad is outside, Ivy is "gone", and the door says three: she never left)
+# Heart person: little sister Ivy, 6 (Leo always calls her a liar)   Running gag: Leo's breath-holding record (planted at ~20 s; pays off: Mr. Tall hunts by breathing)
+# Callback line: "I'm his favorite" (Ivy about Mr. Tall) comes back as "You're my favorite now" (Ivy about Leo)
+# Hero flaw: Leo never listens to Ivy; he calls her a liar, so he misses every warning until she's taken.
+# Staging: 4 characters (Leo, Ivy, Dad, Mr. Tall); 3 places (front porch + hallway with the door number in view, Ivy's room with the vent, Mr. Tall's room inside the walls). The door number is a big glowing block number above the door, in shot every time it changes.
+# | # | sec | beat | outcome | joke |
+# | 1 | 0-8 | rule + hide-and-seek lasts four seconds, burglars gave up, the cat doesn't count | - | the three examples |
+# | 2 | 8-12 | catch: it counts anyone breathing, even people you can't see | - | - |
+# | 3 | 12-24 | every door right except ours: three of us, says four; Leo's breath record; cheap house, "door's broken" | hero set apart | realtor line |
+# | 5 | 24-32 | heart + villain named: Ivy: "Mr. Tall lives in the walls, I'm his favorite"; Leo: liar | stake set, flaw shown | - |
+# | 4a | 32-38 | Monday: Leo searches everything; three people, door still four | no | the dryer |
+# | 4b | 38-46 | Tuesday: flour on the floor; long thin footprints into the wall; teddy gone | no-and | - |
+# | 4c | 46-52 | Dad knocks the wall to prove it's hollow; the wall knocks back | no-and | Dad sleeps in the car |
+# | 5b | 52-60 | Wednesday: Ivy's drawing, four people, tallest has no face; "Friday I move into his room; he finds you by your breathing"; Leo: stop lying | villain move, deadline | - |
+# | 6 | 60-66 | Friday: bed empty, vent open; Dad searches the street | fall, hurts | - |
+# | 7a | 66-72 | Leo reads the door: three. Dad outside, so Leo, Ivy, him: she never left | catch pays off | - |
+# | 7b | 72-86 | into the vent; room of missing stuff; Mr. Tall sniffs; Leo stops breathing; "Copy me"; out | yes | faces purple |
+# | 8 | 86-92 | door drops to one; "You're my favorite now"; moved out, a family of three moved in, door says four; dare | - | - |
+In this world, the number on your front door shows how many people are inside.
+Hide-and-seek lasts four seconds.
+Burglars gave up years ago.
+Our cat doesn't count, and she's furious.
+The fine print: it counts anyone breathing, even people you can't see.
+Every door in town is right, except ours.
+It's Dad, my little sister Ivy, and me, Leo.
+I hold the school record for holding my breath.
+Three of us. Our door says four.
+The realtor said the door was broken. That's why the house was cheap.
+Ivy says it's Mr. Tall, who lives in the walls.
+"And I'm his favorite."
+I called her a liar, like always.
+Monday, I searched every closet, every bed, even the dryer.
+Three people. The door still glowed four.
+Tuesday, I poured flour on the hallway floor.
+By morning, long thin footprints walked into the wall.
+Ivy's teddy bear was gone.
+Dad knocked on that wall to prove it was hollow.
+The wall knocked back. Dad slept in the car.
+Wednesday, Ivy drew our family: four people.
+The tallest one had no face.
+"Friday, I move into his room. He finds you by your breathing."
+I told her to stop lying.
+Friday morning, her bed was empty, and her vent was open.
+Dad ran into the street, shouting her name.
+But I stared at our door. It said three.
+Dad was outside. So inside: me, Ivy, and him.
+She never left. She was in the walls.
+I squeezed into her vent and followed her crayon arrows.
+Behind the walls: a room of our missing stuff.
+Ivy sat in the middle, and over her stood Mr. Tall.
+Gray, bent, no face at all.
+He sniffed the air, hunting for my breathing.
+So I stopped breathing and crawled.
+I grabbed Ivy's hand and mouthed, "Hold your breath. Copy me."
+She copies everything I do. For once, I was glad.
+We crawled out, faces purple, and ran to Dad.
+Our door dropped to one.
+Ivy squeezed my hand. "You're my favorite now."
+We moved out. A family of three moved in.
+Their door says four.
+How many people live in your house? Count again.

@@ -1,0 +1,67 @@
+# Title: In This World, Your Furniture Votes… and My Couch Wants Me Out
+# Desk: Meme Comedy (Lane B one-off)   Writer 2   Forced constraint: ONE LOCATION ONLY (the living room; every scene happens in it)
+# Theme word: family (funny)
+# Action: comment (lever: challenge). The last line dares kids to check under their own couch cushions and report what it's hiding.
+# Genre: dumb-funny, told dead serious (Meme Comedy desk)   Villain: the Couch (wants Sam gone so nobody jumps on it ever again; campaigns, then frames him with its own crumbs)   Trend: none
+# Logline: In this world, the furniture in your living room votes every Sunday on who gets to live in the house. Everyone gets voted to stay except Sam, because the couch is campaigning against him.
+# Catch (planted ~12 s, said out loud): a tie is decided by the oldest thing in the room, Grandpa's armchair, which has been asleep for thirty years.   Pays off at: beat 7 (Sam forces a 2-2 tie; the armchair wakes and votes for him)
+# Heart person: little brother Kit, 6 (scared of the dark; Sam reads him a story in Grandpa's armchair every night)   Running gag: the dog keeps winning beds (pays off: the dog gets the couch)
+# Callback line: "The dog got his bed." (Dad's doghouse joke returns when the couch is voted out)
+# Hero flaw: Sam treats the couch like a trampoline and a plate; he IS why the couch hates him.
+# Staging: 4 characters (Sam, Kit, the Couch, Grandpa's armchair); 1 place (the living room; the lamp, rug and TV vote with simple decal faces and glowing STAY/OUT signs; the doghouse is seen through the window).
+# | # | sec | beat | outcome | joke |
+# | 1 | 0-10 | rule + Dad voted out for snoring (dog got his bed), toaster vs Grandma, neighbors' fridge lives alone | - | the three examples |
+# | 2 | 10-16 | catch: a tie goes to the oldest thing, Grandpa's armchair, asleep thirty years | - | it snores |
+# | 3 | 16-28 | everyone stays except Sam: the couch campaigns; Sam jumps on it, eats on it; poll 4-0 OUT; Sunday he moves to the doghouse | hero is the problem | crumbs |
+# | 5 | 28-34 | heart: Kit, who can't sleep unless Sam reads to him in the armchair | stake set | - |
+# | 4a | 34-40 | Monday: vacuums the rug, eats its tassels | no | the tassels |
+# | 4b | 40-48 | Tuesday: dusts the TV, TV flips to STAY; knocks the lamp over | yes-but | 1-3 |
+# | 4c | 48-54 | Wednesday: brightest bulb for the lamp, lamp flips: 2-2, a tie | yes | "too bright, I love it" |
+# | 5b | 54-62 | Thursday: the couch spits out old crumbs and blames Sam; TV flips back: 1-3 | villain move, no-and | raisins |
+# | 6 | 62-72 | Sam jumps on the couch in rage; Kit sees; Sam packs for the doghouse, tells Kit to sleep alone | fall, hurts | - |
+# | 7 | 72-92 | Kit's line: "you pick the raisins out"; proof the crumbs aren't his; TV back: 2-2; armchair wakes, votes Stay; next Sunday the room votes the couch out | yes | the dog gets the couch |
+# | 8 | 92-97 | dare: check your own couch | - | - |
+In this world, your furniture votes on who lives in your house.
+Dad got voted out for snoring, so the dog got his bed.
+The toaster voted out Grandma for burning the toast.
+Next door, the fridge voted out the whole family.
+It lives alone now.
+Four things vote: the couch, the lamp, the rug and the TV.
+The catch: a tie goes to the oldest thing in the room.
+That's Grandpa's armchair, asleep for thirty years.
+My whole family always stays, except me, Sam.
+The couch is campaigning against me.
+I jump on it, eat on it and lose fries in it.
+This week's poll: four to zero, OUT.
+Sunday night, I move into the doghouse.
+But my little brother Kit is scared of the dark.
+Every night, I read to him in Grandpa's armchair.
+"Who reads to me then?" Kit asked.
+Monday, I vacuumed the rug to win its vote.
+The vacuum ate its tassels.
+The rug glowed OUT.
+Tuesday, I dusted the TV until it sparkled.
+The TV flipped to STAY: one to three.
+But my elbow knocked the lamp on its face.
+Wednesday, I gave the lamp a super bright bulb.
+"Too bright," it buzzed. "I love it."
+Two to two: the armchair decides.
+So the couch made its move.
+Thursday, it coughed up a mountain of old crumbs.
+"Sam did this," it groaned.
+The TV switched back to OUT.
+I lost it and jumped on the couch, hard.
+Kit watched from the doorway with his storybook.
+I packed my pillow and told him to sleep alone.
+He didn't cry, and that was worse.
+Then Kit picked up a crumb.
+"Raisin crackers," he said. "Sam hates raisins."
+These crumbs were the couch's own secret snacks.
+Sunday, the TV saw them and voted STAY.
+Two to two, tied again.
+The armchair creaked and opened one eye.
+"I've listened to this boy read every night," it rumbled.
+"He stays."
+The next Sunday, the couch got voted out.
+Now the couch sleeps in the doghouse, and the dog got the couch.
+So check under your couch cushions: what is yours hiding?

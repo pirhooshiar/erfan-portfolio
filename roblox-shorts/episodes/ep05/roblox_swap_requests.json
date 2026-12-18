@@ -1,0 +1,446 @@
+{
+ "names": {
+  "0": "s01_hook",
+  "1": "s02_king",
+  "2": "s04_slam",
+  "3": "s05_stakes",
+  "4": "s06_town",
+  "5": "s07_giants",
+  "6": "s08_sign",
+  "7": "s10_plumber",
+  "8": "s11_shrink",
+  "9": "s12_tim",
+  "10": "s13_peanut",
+  "11": "s03_mia_door",
+  "12": "s09_giantface",
+  "13": "s15_king_throne",
+  "14": "s16_grab",
+  "15": "s17_spin",
+  "16": "s18_mouse",
+  "17": "s19_tiny",
+  "18": "s21_cat",
+  "19": "s22_spoon",
+  "20": "s23_scarf",
+  "21": "s24_whisper"
+ },
+ "requests": [
+  {
+   "index": 0,
+   "params": {
+    "model": "auto",
+    "use_case": "film_story",
+    "aspect_ratio": "9:16",
+    "prompt": "Keep the first image exactly: same scene, background, camera angle, composition, poses, action, lighting and colours. Only replace the characters' bodies with Roblox avatars. The boy is Blokko (second image: messy brown hair, red hoodie, blue denim shorts, white sneakers). Every character must be a classic Roblox R6 avatar exactly like the reference avatar: bright yellow skin, small rounded head with the classic Roblox smile-style printed face (black oval dot eyes, simple mouth showing the emotion), flat rectangular box torso, long rectangular box arms with flat square ends and NO hands, long straight box legs. Not LEGO: no C-shaped claw hands, no minifigure bodies, no hip piece, no studs. No text, no logos.",
+    "medias": [
+     {
+      "value": "558b4192-119e-4cf8-8791-81a478746ee9",
+      "role": "image_references"
+     },
+     {
+      "value": "0fd895a5-1f22-4680-b0c8-b1d48bcc1f49",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 1,
+   "params": {
+    "model": "auto",
+    "use_case": "film_story",
+    "aspect_ratio": "9:16",
+    "prompt": "Keep the first image exactly: same scene, background, camera angle, composition, poses, action, lighting and colours. Only replace the characters' bodies with Roblox avatars. The tiny king keeps his gold crown and red cape. The second image shows the Roblox avatar body style to use. Every character must be a classic Roblox R6 avatar exactly like the reference avatar: bright yellow skin, small rounded head with the classic Roblox smile-style printed face (black oval dot eyes, simple mouth showing the emotion), flat rectangular box torso, long rectangular box arms with flat square ends and NO hands, long straight box legs. Not LEGO: no C-shaped claw hands, no minifigure bodies, no hip piece, no studs. No text, no logos.",
+    "medias": [
+     {
+      "value": "d9188991-9cb9-4e13-8ffb-c8d3bc69425a",
+      "role": "image_references"
+     },
+     {
+      "value": "86cf6389-7167-495c-b3b9-8dac9f249599",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 2,
+   "params": {
+    "model": "auto",
+    "use_case": "film_story",
+    "aspect_ratio": "9:16",
+    "prompt": "Keep the first image exactly: same scene, background, camera angle, composition, poses, action, lighting and colours. Only replace the characters' bodies with Roblox avatars. The boy is Blokko (second image). Every character must be a classic Roblox R6 avatar exactly like the reference avatar: bright yellow skin, small rounded head with the classic Roblox smile-style printed face (black oval dot eyes, simple mouth showing the emotion), flat rectangular box torso, long rectangular box arms with flat square ends and NO hands, long straight box legs. Not LEGO: no C-shaped claw hands, no minifigure bodies, no hip piece, no studs. No text, no logos.",
+    "medias": [
+     {
+      "value": "e53cb841-5af4-4126-95ca-e589c5ec1ffd",
+      "role": "image_references"
+     },
+     {
+      "value": "0fd895a5-1f22-4680-b0c8-b1d48bcc1f49",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 3,
+   "params": {
+    "model": "auto",
+    "use_case": "film_story",
+    "aspect_ratio": "9:16",
+    "prompt": "Keep the first image exactly: same scene, background, camera angle, composition, poses, action, lighting and colours. Only replace the characters' bodies with Roblox avatars. The boy is Blokko (second image); background townspeople are Roblox avatars too. Every character must be a classic Roblox R6 avatar exactly like the reference avatar: bright yellow skin, small rounded head with the classic Roblox smile-style printed face (black oval dot eyes, simple mouth showing the emotion), flat rectangular box torso, long rectangular box arms with flat square ends and NO hands, long straight box legs. Not LEGO: no C-shaped claw hands, no minifigure bodies, no hip piece, no studs. No text, no logos.",
+    "medias": [
+     {
+      "value": "8cfc96ad-2a8f-4d8e-ab8f-fb3959e39a83",
+      "role": "image_references"
+     },
+     {
+      "value": "0fd895a5-1f22-4680-b0c8-b1d48bcc1f49",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 4,
+   "params": {
+    "model": "auto",
+    "use_case": "film_story",
+    "aspect_ratio": "9:16",
+    "prompt": "Keep the first image exactly: same scene, background, camera angle, composition, poses, action, lighting and colours. Only replace the characters' bodies with Roblox avatars. All townspeople and giant guards become Roblox avatars; the giant guards keep their golden armour. The second image shows the Roblox avatar body style to use. Every character must be a classic Roblox R6 avatar exactly like the reference avatar: bright yellow skin, small rounded head with the classic Roblox smile-style printed face (black oval dot eyes, simple mouth showing the emotion), flat rectangular box torso, long rectangular box arms with flat square ends and NO hands, long straight box legs. Not LEGO: no C-shaped claw hands, no minifigure bodies, no hip piece, no studs. No text, no logos.",
+    "medias": [
+     {
+      "value": "d617eb38-76ae-4f0c-9e7e-c11e792338b5",
+      "role": "image_references"
+     },
+     {
+      "value": "86cf6389-7167-495c-b3b9-8dac9f249599",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 5,
+   "params": {
+    "model": "auto",
+    "use_case": "film_story",
+    "aspect_ratio": "9:16",
+    "prompt": "Keep the first image exactly: same scene, background, camera angle, composition, poses, action, lighting and colours. Only replace the characters' bodies with Roblox avatars. The small boy is Blokko (second image); the two giant guards become huge Roblox avatars in golden armour with spears. Every character must be a classic Roblox R6 avatar exactly like the reference avatar: bright yellow skin, small rounded head with the classic Roblox smile-style printed face (black oval dot eyes, simple mouth showing the emotion), flat rectangular box torso, long rectangular box arms with flat square ends and NO hands, long straight box legs. Not LEGO: no C-shaped claw hands, no minifigure bodies, no hip piece, no studs. No text, no logos.",
+    "medias": [
+     {
+      "value": "346d93e1-3b0a-44b3-85e9-2b2eb33b8595",
+      "role": "image_references"
+     },
+     {
+      "value": "0fd895a5-1f22-4680-b0c8-b1d48bcc1f49",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 6,
+   "params": {
+    "model": "auto",
+    "use_case": "film_story",
+    "aspect_ratio": "9:16",
+    "prompt": "Keep the first image exactly: same scene, background, camera angle, composition, poses, action, lighting and colours. Only replace the characters' bodies with Roblox avatars. The man by the sign becomes a Roblox avatar; keep the crocodile and the sign pictures. The second image shows the Roblox avatar body style to use. Every character must be a classic Roblox R6 avatar exactly like the reference avatar: bright yellow skin, small rounded head with the classic Roblox smile-style printed face (black oval dot eyes, simple mouth showing the emotion), flat rectangular box torso, long rectangular box arms with flat square ends and NO hands, long straight box legs. Not LEGO: no C-shaped claw hands, no minifigure bodies, no hip piece, no studs. No text, no logos.",
+    "medias": [
+     {
+      "value": "c082118d-942e-4629-8754-de945e645f9e",
+      "role": "image_references"
+     },
+     {
+      "value": "86cf6389-7167-495c-b3b9-8dac9f249599",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 7,
+   "params": {
+    "model": "auto",
+    "use_case": "film_story",
+    "aspect_ratio": "9:16",
+    "prompt": "Keep the first image exactly: same scene, background, camera angle, composition, poses, action, lighting and colours. Only replace the characters' bodies with Roblox avatars. The boy is Blokko (second image), holding the plunger. Every character must be a classic Roblox R6 avatar exactly like the reference avatar: bright yellow skin, small rounded head with the classic Roblox smile-style printed face (black oval dot eyes, simple mouth showing the emotion), flat rectangular box torso, long rectangular box arms with flat square ends and NO hands, long straight box legs. Not LEGO: no C-shaped claw hands, no minifigure bodies, no hip piece, no studs. No text, no logos.",
+    "medias": [
+     {
+      "value": "3cf778dc-bd4d-448e-b7eb-62bdcbbc2fe4",
+      "role": "image_references"
+     },
+     {
+      "value": "0fd895a5-1f22-4680-b0c8-b1d48bcc1f49",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 8,
+   "params": {
+    "model": "auto",
+    "use_case": "film_story",
+    "aspect_ratio": "9:16",
+    "prompt": "Keep the first image exactly: same scene, background, camera angle, composition, poses, action, lighting and colours. Only replace the characters' bodies with Roblox avatars. The boy is Blokko (second image), knee-high next to the giant blue boot. Every character must be a classic Roblox R6 avatar exactly like the reference avatar: bright yellow skin, small rounded head with the classic Roblox smile-style printed face (black oval dot eyes, simple mouth showing the emotion), flat rectangular box torso, long rectangular box arms with flat square ends and NO hands, long straight box legs. Not LEGO: no C-shaped claw hands, no minifigure bodies, no hip piece, no studs. No text, no logos.",
+    "medias": [
+     {
+      "value": "f7802846-344b-4a87-ae43-08fc30f4e207",
+      "role": "image_references"
+     },
+     {
+      "value": "0fd895a5-1f22-4680-b0c8-b1d48bcc1f49",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 9,
+   "params": {
+    "model": "auto",
+    "use_case": "film_story",
+    "aspect_ratio": "9:16",
+    "prompt": "Keep the first image exactly: same scene, background, camera angle, composition, poses, action, lighting and colours. Only replace the characters' bodies with Roblox avatars. The laughing kid becomes a Roblox avatar keeping his black hair and outfit; background people too. The second image shows the Roblox avatar body style to use. Every character must be a classic Roblox R6 avatar exactly like the reference avatar: bright yellow skin, small rounded head with the classic Roblox smile-style printed face (black oval dot eyes, simple mouth showing the emotion), flat rectangular box torso, long rectangular box arms with flat square ends and NO hands, long straight box legs. Not LEGO: no C-shaped claw hands, no minifigure bodies, no hip piece, no studs. No text, no logos.",
+    "medias": [
+     {
+      "value": "f6f158f6-e1da-4fe1-a051-62883f572b8a",
+      "role": "image_references"
+     },
+     {
+      "value": "86cf6389-7167-495c-b3b9-8dac9f249599",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 10,
+   "params": {
+    "model": "auto",
+    "use_case": "film_story",
+    "aspect_ratio": "9:16",
+    "prompt": "Keep the first image exactly: same scene, background, camera angle, composition, poses, action, lighting and colours. Only replace the characters' bodies with Roblox avatars. Keep the peanut with its face; background people become Roblox avatars. The second image shows the Roblox avatar body style to use. Every character must be a classic Roblox R6 avatar exactly like the reference avatar: bright yellow skin, small rounded head with the classic Roblox smile-style printed face (black oval dot eyes, simple mouth showing the emotion), flat rectangular box torso, long rectangular box arms with flat square ends and NO hands, long straight box legs. Not LEGO: no C-shaped claw hands, no minifigure bodies, no hip piece, no studs. No text, no logos.",
+    "medias": [
+     {
+      "value": "562abee7-ea57-4511-93e4-5777d243da08",
+      "role": "image_references"
+     },
+     {
+      "value": "86cf6389-7167-495c-b3b9-8dac9f249599",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 11,
+   "params": {
+    "model": "auto",
+    "use_case": "film_story",
+    "aspect_ratio": "9:16",
+    "prompt": "Keep the first image exactly: same scene, background, camera angle, composition, poses, action, lighting and colours. Only replace the characters' bodies with Roblox avatars. The girl is Mia (second image: brown pigtails, long yellow scarf, purple t-shirt, blue shorts, pink sneakers). Every character must be a classic Roblox R6 avatar exactly like the reference avatar: bright yellow skin, small rounded head with the classic Roblox smile-style printed face (black oval dot eyes, simple mouth showing the emotion), flat rectangular box torso, long rectangular box arms with flat square ends and NO hands, long straight box legs. Not LEGO: no C-shaped claw hands, no minifigure bodies, no hip piece, no studs. No text, no logos.",
+    "medias": [
+     {
+      "value": "88c23d0b-240e-4831-b238-f07aede1e9f3",
+      "role": "image_references"
+     },
+     {
+      "value": "b127613d-426a-476a-854f-0fba4a54f4ad",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 12,
+   "params": {
+    "model": "auto",
+    "use_case": "film_story",
+    "aspect_ratio": "9:16",
+    "prompt": "Keep the first image exactly: same scene, background, camera angle, composition, poses, action, lighting and colours. Only replace the characters' bodies with Roblox avatars. The giant guard face becomes a Roblox avatar face with helmet, eyebrows raised. The second image shows the Roblox avatar body style to use. Every character must be a classic Roblox R6 avatar exactly like the reference avatar: bright yellow skin, small rounded head with the classic Roblox smile-style printed face (black oval dot eyes, simple mouth showing the emotion), flat rectangular box torso, long rectangular box arms with flat square ends and NO hands, long straight box legs. Not LEGO: no C-shaped claw hands, no minifigure bodies, no hip piece, no studs. No text, no logos.",
+    "medias": [
+     {
+      "value": "17ffb282-f834-4ffd-ad67-1079b7307729",
+      "role": "image_references"
+     },
+     {
+      "value": "86cf6389-7167-495c-b3b9-8dac9f249599",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 13,
+   "params": {
+    "model": "auto",
+    "use_case": "film_story",
+    "aspect_ratio": "9:16",
+    "prompt": "Keep the first image exactly: same scene, background, camera angle, composition, poses, action, lighting and colours. Only replace the characters' bodies with Roblox avatars. The tiny king keeps his crown and cape; giant guards become Roblox avatars in armour. The second image shows the Roblox avatar body style to use. Every character must be a classic Roblox R6 avatar exactly like the reference avatar: bright yellow skin, small rounded head with the classic Roblox smile-style printed face (black oval dot eyes, simple mouth showing the emotion), flat rectangular box torso, long rectangular box arms with flat square ends and NO hands, long straight box legs. Not LEGO: no C-shaped claw hands, no minifigure bodies, no hip piece, no studs. No text, no logos.",
+    "medias": [
+     {
+      "value": "566e5b96-4922-4e98-8cfb-8365e0dcf472",
+      "role": "image_references"
+     },
+     {
+      "value": "86cf6389-7167-495c-b3b9-8dac9f249599",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 14,
+   "params": {
+    "model": "auto",
+    "use_case": "film_story",
+    "aspect_ratio": "9:16",
+    "prompt": "Keep the first image exactly: same scene, background, camera angle, composition, poses, action, lighting and colours. Only replace the characters' bodies with Roblox avatars. The boy is Blokko (second image); the giant guard becomes a huge Roblox avatar; its reaching arm is a big rectangular box arm with a flat end. Every character must be a classic Roblox R6 avatar exactly like the reference avatar: bright yellow skin, small rounded head with the classic Roblox smile-style printed face (black oval dot eyes, simple mouth showing the emotion), flat rectangular box torso, long rectangular box arms with flat square ends and NO hands, long straight box legs. Not LEGO: no C-shaped claw hands, no minifigure bodies, no hip piece, no studs. No text, no logos.",
+    "medias": [
+     {
+      "value": "4c4e9ba4-7aa4-4c9f-9701-da15d27e093d",
+      "role": "image_references"
+     },
+     {
+      "value": "0fd895a5-1f22-4680-b0c8-b1d48bcc1f49",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 15,
+   "params": {
+    "model": "auto",
+    "use_case": "film_story",
+    "aspect_ratio": "9:16",
+    "prompt": "Keep the first image exactly: same scene, background, camera angle, composition, poses, action, lighting and colours. Only replace the characters' bodies with Roblox avatars. Guards and the tiny king become Roblox avatars. The second image shows the Roblox avatar body style to use. Every character must be a classic Roblox R6 avatar exactly like the reference avatar: bright yellow skin, small rounded head with the classic Roblox smile-style printed face (black oval dot eyes, simple mouth showing the emotion), flat rectangular box torso, long rectangular box arms with flat square ends and NO hands, long straight box legs. Not LEGO: no C-shaped claw hands, no minifigure bodies, no hip piece, no studs. No text, no logos.",
+    "medias": [
+     {
+      "value": "22a119e5-d6de-48ce-ad16-4c2e92bdf071",
+      "role": "image_references"
+     },
+     {
+      "value": "86cf6389-7167-495c-b3b9-8dac9f249599",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 16,
+   "params": {
+    "model": "auto",
+    "use_case": "film_story",
+    "aspect_ratio": "9:16",
+    "prompt": "Keep the first image exactly: same scene, background, camera angle, composition, poses, action, lighting and colours. Only replace the characters' bodies with Roblox avatars. The tiny boy is Blokko (second image); the giant guard is a huge Roblox avatar, screaming. Every character must be a classic Roblox R6 avatar exactly like the reference avatar: bright yellow skin, small rounded head with the classic Roblox smile-style printed face (black oval dot eyes, simple mouth showing the emotion), flat rectangular box torso, long rectangular box arms with flat square ends and NO hands, long straight box legs. Not LEGO: no C-shaped claw hands, no minifigure bodies, no hip piece, no studs. No text, no logos.",
+    "medias": [
+     {
+      "value": "633f75af-a271-40ac-ac31-1b342d389933",
+      "role": "image_references"
+     },
+     {
+      "value": "0fd895a5-1f22-4680-b0c8-b1d48bcc1f49",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 17,
+   "params": {
+    "model": "auto",
+    "use_case": "film_story",
+    "aspect_ratio": "9:16",
+    "prompt": "Keep the first image exactly: same scene, background, camera angle, composition, poses, action, lighting and colours. Only replace the characters' bodies with Roblox avatars. The thumb-sized boy is Blokko (second image). Every character must be a classic Roblox R6 avatar exactly like the reference avatar: bright yellow skin, small rounded head with the classic Roblox smile-style printed face (black oval dot eyes, simple mouth showing the emotion), flat rectangular box torso, long rectangular box arms with flat square ends and NO hands, long straight box legs. Not LEGO: no C-shaped claw hands, no minifigure bodies, no hip piece, no studs. No text, no logos.",
+    "medias": [
+     {
+      "value": "72a19262-b10a-4750-a157-7c61af8b1da1",
+      "role": "image_references"
+     },
+     {
+      "value": "0fd895a5-1f22-4680-b0c8-b1d48bcc1f49",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 18,
+   "params": {
+    "model": "auto",
+    "use_case": "film_story",
+    "aspect_ratio": "9:16",
+    "prompt": "Keep the first image exactly: same scene, background, camera angle, composition, poses, action, lighting and colours. Only replace the characters' bodies with Roblox avatars. The tiny boy under the spoon is Blokko (second image); keep the cat. Every character must be a classic Roblox R6 avatar exactly like the reference avatar: bright yellow skin, small rounded head with the classic Roblox smile-style printed face (black oval dot eyes, simple mouth showing the emotion), flat rectangular box torso, long rectangular box arms with flat square ends and NO hands, long straight box legs. Not LEGO: no C-shaped claw hands, no minifigure bodies, no hip piece, no studs. No text, no logos.",
+    "medias": [
+     {
+      "value": "0efee397-c44b-46c7-bd96-d0c66b593e86",
+      "role": "image_references"
+     },
+     {
+      "value": "0fd895a5-1f22-4680-b0c8-b1d48bcc1f49",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 19,
+   "params": {
+    "model": "auto",
+    "use_case": "film_story",
+    "aspect_ratio": "9:16",
+    "prompt": "Keep the first image exactly: same scene, background, camera angle, composition, poses, action, lighting and colours. Only replace the characters' bodies with Roblox avatars. The tiny boy is Blokko (second image), terrified face. Every character must be a classic Roblox R6 avatar exactly like the reference avatar: bright yellow skin, small rounded head with the classic Roblox smile-style printed face (black oval dot eyes, simple mouth showing the emotion), flat rectangular box torso, long rectangular box arms with flat square ends and NO hands, long straight box legs. Not LEGO: no C-shaped claw hands, no minifigure bodies, no hip piece, no studs. No text, no logos.",
+    "medias": [
+     {
+      "value": "d099589f-3f79-4e0f-83fa-24e66b3600d9",
+      "role": "image_references"
+     },
+     {
+      "value": "0fd895a5-1f22-4680-b0c8-b1d48bcc1f49",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 20,
+   "params": {
+    "model": "auto",
+    "use_case": "film_story",
+    "aspect_ratio": "9:16",
+    "prompt": "Keep the first image exactly: same scene, background, camera angle, composition, poses, action, lighting and colours. Only replace the characters' bodies with Roblox avatars. The tiny boy is Blokko (second image). Every character must be a classic Roblox R6 avatar exactly like the reference avatar: bright yellow skin, small rounded head with the classic Roblox smile-style printed face (black oval dot eyes, simple mouth showing the emotion), flat rectangular box torso, long rectangular box arms with flat square ends and NO hands, long straight box legs. Not LEGO: no C-shaped claw hands, no minifigure bodies, no hip piece, no studs. No text, no logos.",
+    "medias": [
+     {
+      "value": "be8f8620-07bc-47c1-995d-e6a9ef5e8351",
+      "role": "image_references"
+     },
+     {
+      "value": "0fd895a5-1f22-4680-b0c8-b1d48bcc1f49",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 21,
+   "params": {
+    "model": "auto",
+    "use_case": "film_story",
+    "aspect_ratio": "9:16",
+    "prompt": "Keep the first image exactly: same scene, background, camera angle, composition, poses, action, lighting and colours. Only replace the characters' bodies with Roblox avatars. The tiny boy is Blokko (second image), whispering. Every character must be a classic Roblox R6 avatar exactly like the reference avatar: bright yellow skin, small rounded head with the classic Roblox smile-style printed face (black oval dot eyes, simple mouth showing the emotion), flat rectangular box torso, long rectangular box arms with flat square ends and NO hands, long straight box legs. Not LEGO: no C-shaped claw hands, no minifigure bodies, no hip piece, no studs. No text, no logos.",
+    "medias": [
+     {
+      "value": "3403b846-05d6-46ca-b9ca-956ceeeadc4e",
+      "role": "image_references"
+     },
+     {
+      "value": "0fd895a5-1f22-4680-b0c8-b1d48bcc1f49",
+      "role": "image_references"
+     }
+    ]
+   }
+  }
+ ]
+}

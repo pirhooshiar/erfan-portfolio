@@ -1,0 +1,346 @@
+[
+ {
+  "index": 0,
+  "name": "s01_hook",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "The exact same blocky yellow avatar boy from the reference image (messy brown hair, red hoodie, blue denim shorts, rounded fingerless mitten hands, white sneakers) leaps head-first through a glowing magical rainbow doorway in his bedroom wall, flying toward the camera, sparkles and light bursting around him, a colourful castle kingdom visible through the door behind him. All characters are classic blocky game avatars with bright yellow skin, square block heads and simple printed faces, rectangular block arms and legs. Smooth plastic, no studs, NOT LEGO minifigures (no claw hands, no cylinder heads). Bright colourful storybook kingdom. Glossy high-quality 3D game render, cinematic lighting, vivid colors. No text, no letters, no logos.",
+   "medias": [
+    {
+     "value": "8bd2ba9c-8db6-4e6f-8d8a-fee3c04bec4c",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 1,
+  "name": "s02_king",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "A tiny blocky yellow king, only the size of a sandwich, wearing a big gold crown and red cape, standing proudly next to a sandwich on a royal banquet plate, looking smug. Comedic scale. All characters are classic blocky game avatars with bright yellow skin, square block heads and simple printed faces, rectangular block arms and legs. Smooth plastic, no studs, NOT LEGO minifigures (no claw hands, no cylinder heads). Bright colourful storybook kingdom. Glossy high-quality 3D game render, cinematic lighting, vivid colors. No text, no letters, no logos."
+  }
+ },
+ {
+  "index": 2,
+  "name": "s03_mia_door",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Night, a cozy kid's bedroom. A glowing magical doorway has appeared in the bedroom wall. A small blocky yellow girl about 7 years old (the exact girl from the reference image: two brown pigtails, long bright yellow scarf, purple t-shirt, blue shorts, pink sneakers) steps through the glowing door, looking back over her shoulder. All characters are classic blocky game avatars with bright yellow skin, square block heads and simple printed faces, rectangular block arms and legs. Smooth plastic, no studs, NOT LEGO minifigures (no claw hands, no cylinder heads). Glossy high-quality 3D game render, cinematic lighting, vivid colors. No text, no letters, no logos."
+  }
+ },
+ {
+  "index": 3,
+  "name": "s04_slam",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "The exact same blocky yellow avatar boy from the reference image (messy brown hair, red hoodie, blue denim shorts, rounded fingerless mitten hands, white sneakers) in his dark bedroom at night lunges toward a glowing door in the wall as it slams shut with a burst of light, his face shocked, arm reaching out. All characters are classic blocky game avatars with bright yellow skin, square block heads and simple printed faces, rectangular block arms and legs. Smooth plastic, no studs, NOT LEGO minifigures (no claw hands, no cylinder heads). Glossy high-quality 3D game render, cinematic lighting, vivid colors. No text, no letters, no logos.",
+   "medias": [
+    {
+     "value": "8bd2ba9c-8db6-4e6f-8d8a-fee3c04bec4c",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 4,
+  "name": "s05_stakes",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "The exact same blocky yellow avatar boy from the reference image (messy brown hair, red hoodie, blue denim shorts, rounded fingerless mitten hands, white sneakers) stands in a colourful storybook castle town, looking back worried at the glowing magic door floating behind him, its light flickering. All characters are classic blocky game avatars with bright yellow skin, square block heads and simple printed faces, rectangular block arms and legs. Smooth plastic, no studs, NOT LEGO minifigures (no claw hands, no cylinder heads). Bright colourful storybook kingdom. Glossy high-quality 3D game render, cinematic lighting, vivid colors. No text, no letters, no logos.",
+   "medias": [
+    {
+     "value": "8bd2ba9c-8db6-4e6f-8d8a-fee3c04bec4c",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 5,
+  "name": "s06_town",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Wide establishing shot of a bright colourful storybook castle kingdom made of smooth blocky shapes, tiny blocky yellow townspeople, giant blocky yellow guards near a big castle gate, a moat around the castle. All characters are classic blocky game avatars with bright yellow skin, square block heads and simple printed faces, rectangular block arms and legs. Smooth plastic, no studs, NOT LEGO minifigures (no claw hands, no cylinder heads). Bright colourful storybook kingdom. Glossy high-quality 3D game render, cinematic lighting, vivid colors. No text, no letters, no logos."
+  }
+ },
+ {
+  "index": 6,
+  "name": "s07_giants",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Low angle looking up: two enormous blocky yellow giant guards in shiny armour with spears, taller than houses, standing at a huge castle gate, looking down at exact same blocky yellow avatar boy from the reference image (messy brown hair, red hoodie, blue denim shorts, rounded fingerless mitten hands, white sneakers) who is tiny at their feet. All characters are classic blocky game avatars with bright yellow skin, square block heads and simple printed faces, rectangular block arms and legs. Smooth plastic, no studs, NOT LEGO minifigures (no claw hands, no cylinder heads). Bright colourful storybook kingdom. Glossy high-quality 3D game render, cinematic lighting, vivid colors. No text, no letters, no logos.",
+   "medias": [
+    {
+     "value": "8bd2ba9c-8db6-4e6f-8d8a-fee3c04bec4c",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 7,
+  "name": "s08_sign",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "A wooden signpost by a castle moat with a simple picture-only sign: a cartoon stick figure falling into water with a crocodile, no words. The moat has a grinning cartoon crocodile. All characters are classic blocky game avatars with bright yellow skin, square block heads and simple printed faces, rectangular block arms and legs. Smooth plastic, no studs, NOT LEGO minifigures (no claw hands, no cylinder heads). Bright colourful storybook kingdom. Glossy high-quality 3D game render, cinematic lighting, vivid colors. No text, no letters, no logos."
+  }
+ },
+ {
+  "index": 8,
+  "name": "s09_giantface",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Extreme close-up of a giant blocky yellow guard's face with a helmet, looking down and booming a question, eyebrows raised, slightly comedic. All characters are classic blocky game avatars with bright yellow skin, square block heads and simple printed faces, rectangular block arms and legs. Smooth plastic, no studs, NOT LEGO minifigures (no claw hands, no cylinder heads). Bright colourful storybook kingdom. Glossy high-quality 3D game render, cinematic lighting, vivid colors. No text, no letters, no logos."
+  }
+ },
+ {
+  "index": 9,
+  "name": "s10_plumber",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "The exact same blocky yellow avatar boy from the reference image (messy brown hair, red hoodie, blue denim shorts, rounded fingerless mitten hands, white sneakers) grins nervously holding a toilet plunger, pretending to be a plumber, sweating, standing at the giant castle gate. All characters are classic blocky game avatars with bright yellow skin, square block heads and simple printed faces, rectangular block arms and legs. Smooth plastic, no studs, NOT LEGO minifigures (no claw hands, no cylinder heads). Bright colourful storybook kingdom. Glossy high-quality 3D game render, cinematic lighting, vivid colors. No text, no letters, no logos.",
+   "medias": [
+    {
+     "value": "8bd2ba9c-8db6-4e6f-8d8a-fee3c04bec4c",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 10,
+  "name": "s11_shrink",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "The exact same blocky yellow avatar boy from the reference image (messy brown hair, red hoodie, blue denim shorts, rounded fingerless mitten hands, white sneakers) shrinks with a colourful POP burst of sparkles and smoke, now only knee-high next to a giant guard's boot, looking at his small hands in shock. All characters are classic blocky game avatars with bright yellow skin, square block heads and simple printed faces, rectangular block arms and legs. Smooth plastic, no studs, NOT LEGO minifigures (no claw hands, no cylinder heads). Bright colourful storybook kingdom. Glossy high-quality 3D game render, cinematic lighting, vivid colors. No text, no letters, no logos.",
+   "medias": [
+    {
+     "value": "8bd2ba9c-8db6-4e6f-8d8a-fee3c04bec4c",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 11,
+  "name": "s12_tim",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "A tiny blocky yellow kid wearing a blank name tag, pointing and laughing at the camera, mean grin, standing on cobblestones in the castle town. All characters are classic blocky game avatars with bright yellow skin, square block heads and simple printed faces, rectangular block arms and legs. Smooth plastic, no studs, NOT LEGO minifigures (no claw hands, no cylinder heads). Bright colourful storybook kingdom. Glossy high-quality 3D game render, cinematic lighting, vivid colors. No text, no letters, no logos."
+  }
+ },
+ {
+  "index": 12,
+  "name": "s13_peanut",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "A peanut with a tiny shocked cartoon face sitting on the cobblestones where a kid stood, a colourful POP puff of smoke around it, comedic. All characters are classic blocky game avatars with bright yellow skin, square block heads and simple printed faces, rectangular block arms and legs. Smooth plastic, no studs, NOT LEGO minifigures (no claw hands, no cylinder heads). Bright colourful storybook kingdom. Glossy high-quality 3D game render, cinematic lighting, vivid colors. No text, no letters, no logos."
+  }
+ },
+ {
+  "index": 13,
+  "name": "s15_king_throne",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Inside a grand castle throne room: a tiny blocky yellow king sitting on a teacup used as a throne on a huge table, angry face, pointing and shouting, giant guards in the background. All characters are classic blocky game avatars with bright yellow skin, square block heads and simple printed faces, rectangular block arms and legs. Smooth plastic, no studs, NOT LEGO minifigures (no claw hands, no cylinder heads). Bright colourful storybook kingdom. Glossy high-quality 3D game render, cinematic lighting, vivid colors. No text, no letters, no logos."
+  }
+ },
+ {
+  "index": 14,
+  "name": "s16_grab",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "The exact same blocky yellow avatar boy from the reference image (messy brown hair, red hoodie, blue denim shorts, rounded fingerless mitten hands, white sneakers) stands small on a castle floor while a giant blocky guard's huge hand reaches down to grab him, dramatic low angle. All characters are classic blocky game avatars with bright yellow skin, square block heads and simple printed faces, rectangular block arms and legs. Smooth plastic, no studs, NOT LEGO minifigures (no claw hands, no cylinder heads). Bright colourful storybook kingdom. Glossy high-quality 3D game render, cinematic lighting, vivid colors. No text, no letters, no logos.",
+   "medias": [
+    {
+     "value": "8bd2ba9c-8db6-4e6f-8d8a-fee3c04bec4c",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 15,
+  "name": "s17_spin",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Two giant blocky yellow guards spin around in surprise to look at a tiny king on a teacup throne, comedic confusion, motion lines. All characters are classic blocky game avatars with bright yellow skin, square block heads and simple printed faces, rectangular block arms and legs. Smooth plastic, no studs, NOT LEGO minifigures (no claw hands, no cylinder heads). Bright colourful storybook kingdom. Glossy high-quality 3D game render, cinematic lighting, vivid colors. No text, no letters, no logos."
+  }
+ },
+ {
+  "index": 16,
+  "name": "s18_mouse",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "A giant blocky yellow guard holds exact same blocky yellow avatar boy from the reference image (messy brown hair, red hoodie, blue denim shorts, rounded fingerless mitten hands, white sneakers) in his hand, then screams in fright, eyes wide, arms flailing, as if holding a mouse. All characters are classic blocky game avatars with bright yellow skin, square block heads and simple printed faces, rectangular block arms and legs. Smooth plastic, no studs, NOT LEGO minifigures (no claw hands, no cylinder heads). Bright colourful storybook kingdom. Glossy high-quality 3D game render, cinematic lighting, vivid colors. No text, no letters, no logos.",
+   "medias": [
+    {
+     "value": "8bd2ba9c-8db6-4e6f-8d8a-fee3c04bec4c",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 17,
+  "name": "s19_tiny",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "The exact same blocky yellow avatar boy from the reference image (messy brown hair, red hoodie, blue denim shorts, rounded fingerless mitten hands, white sneakers) now the size of a thumb, standing on a huge castle floor next to a giant breadcrumb and a giant button, looking up in awe. All characters are classic blocky game avatars with bright yellow skin, square block heads and simple printed faces, rectangular block arms and legs. Smooth plastic, no studs, NOT LEGO minifigures (no claw hands, no cylinder heads). Bright colourful storybook kingdom. Glossy high-quality 3D game render, cinematic lighting, vivid colors. No text, no letters, no logos.",
+   "medias": [
+    {
+     "value": "8bd2ba9c-8db6-4e6f-8d8a-fee3c04bec4c",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 18,
+  "name": "s20_door_far",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Far away down a long castle hallway, a small glowing magical doorway, its light slowly narrowing as it closes, ominous. All characters are classic blocky game avatars with bright yellow skin, square block heads and simple printed faces, rectangular block arms and legs. Smooth plastic, no studs, NOT LEGO minifigures (no claw hands, no cylinder heads). Bright colourful storybook kingdom. Glossy high-quality 3D game render, cinematic lighting, vivid colors. No text, no letters, no logos."
+  }
+ },
+ {
+  "index": 19,
+  "name": "s21_cat",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "A huge fluffy orange cat licks its lips looking down at a thumb-sized exact same blocky yellow avatar boy from the reference image (messy brown hair, red hoodie, blue denim shorts, rounded fingerless mitten hands, white sneakers) hiding under an upside-down silver spoon on the floor. All characters are classic blocky game avatars with bright yellow skin, square block heads and simple printed faces, rectangular block arms and legs. Smooth plastic, no studs, NOT LEGO minifigures (no claw hands, no cylinder heads). Bright colourful storybook kingdom. Glossy high-quality 3D game render, cinematic lighting, vivid colors. No text, no letters, no logos.",
+   "medias": [
+    {
+     "value": "8bd2ba9c-8db6-4e6f-8d8a-fee3c04bec4c",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 20,
+  "name": "s22_spoon",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Close-up at floor level: a thumb-sized exact same blocky yellow avatar boy from the reference image (messy brown hair, red hoodie, blue denim shorts, rounded fingerless mitten hands, white sneakers) peeks out from under a giant silver spoon, terrified face. All characters are classic blocky game avatars with bright yellow skin, square block heads and simple printed faces, rectangular block arms and legs. Smooth plastic, no studs, NOT LEGO minifigures (no claw hands, no cylinder heads). Bright colourful storybook kingdom. Glossy high-quality 3D game render, cinematic lighting, vivid colors. No text, no letters, no logos.",
+   "medias": [
+    {
+     "value": "8bd2ba9c-8db6-4e6f-8d8a-fee3c04bec4c",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 21,
+  "name": "s23_scarf",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "The exact same blocky yellow avatar boy from the reference image (messy brown hair, red hoodie, blue denim shorts, rounded fingerless mitten hands, white sneakers), thumb-sized, gasps as he finds a long bright yellow scarf wrapped around a closed matchbox lying on the castle floor. All characters are classic blocky game avatars with bright yellow skin, square block heads and simple printed faces, rectangular block arms and legs. Smooth plastic, no studs, NOT LEGO minifigures (no claw hands, no cylinder heads). Bright colourful storybook kingdom. Glossy high-quality 3D game render, cinematic lighting, vivid colors. No text, no letters, no logos.",
+   "medias": [
+    {
+     "value": "8bd2ba9c-8db6-4e6f-8d8a-fee3c04bec4c",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 22,
+  "name": "s24_whisper",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Close-up of exact same blocky yellow avatar boy from the reference image (messy brown hair, red hoodie, blue denim shorts, rounded fingerless mitten hands, white sneakers), thumb-sized, kneeling next to a matchbox wrapped in a yellow scarf, whispering, hopeful and scared face, warm candlelight. All characters are classic blocky game avatars with bright yellow skin, square block heads and simple printed faces, rectangular block arms and legs. Smooth plastic, no studs, NOT LEGO minifigures (no claw hands, no cylinder heads). Bright colourful storybook kingdom. Glossy high-quality 3D game render, cinematic lighting, vivid colors. No text, no letters, no logos.",
+   "medias": [
+    {
+     "value": "8bd2ba9c-8db6-4e6f-8d8a-fee3c04bec4c",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 23,
+  "name": "s25_matchbox",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Close-up of a closed matchbox wrapped in a bright yellow scarf on a wooden floor, slightly lifted as if something inside is moving, dramatic candlelight, mysterious. All characters are classic blocky game avatars with bright yellow skin, square block heads and simple printed faces, rectangular block arms and legs. Smooth plastic, no studs, NOT LEGO minifigures (no claw hands, no cylinder heads). Bright colourful storybook kingdom. Glossy high-quality 3D game render, cinematic lighting, vivid colors. No text, no letters, no logos."
+  }
+ },
+ {
+  "index": 24,
+  "name": "mia_ref",
+  "params": {
+   "model": "auto",
+   "use_case": "characters",
+   "aspect_ratio": "9:16",
+   "prompt": "Full body character reference: a small blocky game avatar girl about 7 years old, bright solid yellow skin, square block head with simple printed face (dot eyes, small smile), two brown pigtails, a long bright yellow scarf, purple t-shirt, blue shorts, pink sneakers. Standing, plain light grey background. All characters are classic blocky game avatars with bright yellow skin, square block heads and simple printed faces, rectangular block arms and legs. Smooth plastic, no studs, NOT LEGO minifigures (no claw hands, no cylinder heads). Glossy high-quality 3D game render, cinematic lighting, vivid colors. No text, no letters, no logos."
+  }
+ },
+ {
+  "index": 25,
+  "name": "thumb_art",
+  "params": {
+   "model": "auto",
+   "use_case": "ads_social",
+   "aspect_ratio": "9:16",
+   "prompt": "The exact same blocky yellow avatar boy from the reference image (messy brown hair, red hoodie, blue denim shorts, rounded fingerless mitten hands, white sneakers) shrunk to thumb size, standing in the giant open palm of a blocky giant guard, terrified exaggerated expression, a tiny king with a crown in the corner, explosive bright radial sunburst of lime green and yellow, sparkles, comic-style energy bursts, empty clean space in the top third for a title, hyper-saturated colors, high contrast, punchy cartoon 3D game render. All characters are classic blocky game avatars with bright yellow skin, square block heads and simple printed faces, rectangular block arms and legs. Smooth plastic, no studs, NOT LEGO minifigures (no claw hands, no cylinder heads). Bright colourful storybook kingdom. Glossy high-quality 3D game render, cinematic lighting, vivid colors. No text, no letters, no logos.",
+   "medias": [
+    {
+     "value": "8bd2ba9c-8db6-4e6f-8d8a-fee3c04bec4c",
+     "role": "image_references"
+    }
+   ]
+  }
+ }
+]

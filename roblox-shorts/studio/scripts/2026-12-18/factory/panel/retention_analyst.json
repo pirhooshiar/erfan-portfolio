@@ -1,0 +1,265 @@
+{
+  "analyst": "Retention Analyst",
+  "scripts": {
+    "01_one_quack": {
+      "scores": {
+        "hook": 7,
+        "clarity": 7,
+        "bad_guy": 5,
+        "momentum": 7,
+        "jokes": 7,
+        "boom": 6,
+        "outcome": 7,
+        "finish": 7,
+        "makes_sense": 6,
+        "can_make": 8,
+        "heart": 7,
+        "tell_a_friend": 6
+      },
+      "verdict": "ROTTEN",
+      "watch_to_end": true,
+      "swipe": "none (closest call: 'Monday, I brought my teacher an apple' at ~35 s, the week-list starts reading like a list)",
+      "sag": "Sags 35-56 s: Mon/Tue/Wed are three versions of 'tries to fake it'; picks up at 'the battery died in the hallway' (~56 s) and fully at 'That one quack had always been Bea.'",
+      "switch": [
+        "Bea begs 'no quack at my show' yet the one quack was her gladness all along; seed that contradiction on purpose (she smiles at the quack once) so the reveal feels fair, not convenient.",
+        "Mr. Remix is a two-line shopkeeper; either cut him and have Theo build the fake speaker himself (prank skills) or give Remix a face-off moment.",
+        "Fifty-two quacks is still quacks; land the irony harder at the end (e.g. the real musicians in the gym go silent while the ducks play) so it's recess-worthy."
+      ],
+      "theme": "family"
+    },
+    "02_couch_vote": {
+      "scores": {
+        "hook": 8,
+        "clarity": 7,
+        "bad_guy": 7,
+        "momentum": 6,
+        "jokes": 8,
+        "boom": 6,
+        "outcome": 5,
+        "finish": 7,
+        "makes_sense": 6,
+        "can_make": 8,
+        "heart": 5,
+        "tell_a_friend": 6
+      },
+      "verdict": "ROTTEN",
+      "watch_to_end": false,
+      "swipe": "'Monday, I vacuumed the rug to win its vote.' (~34 s) - danger zone opens with a vote-by-vote tally that feels like homework",
+      "sag": "Sags 34-54 s on the 1-3 / 2-2 vote math; picks up at 'So the couch made its move.' (~54 s).",
+      "switch": [
+        "Kit solves it with the raisin clue and the armchair wins it; give Sam the win (he knows the couch's crumb spots because he lost them there).",
+        "Vote counts are hard to track by ear; show the four glowing STAY/OUT signs and say fewer numbers aloud.",
+        "Kit's stake ('Who reads to me then?') is one line; give the armchair-reading a real moment before the fall so the doghouse exit hurts."
+      ],
+      "theme": "family"
+    },
+    "03_door_says_four": {
+      "scores": {
+        "hook": 9,
+        "clarity": 8,
+        "bad_guy": 9,
+        "momentum": 8,
+        "jokes": 5,
+        "boom": 9,
+        "outcome": 8,
+        "finish": 9,
+        "makes_sense": 7,
+        "can_make": 7,
+        "heart": 7,
+        "tell_a_friend": 9
+      },
+      "verdict": "FRESH",
+      "watch_to_end": true,
+      "swipe": "none",
+      "sag": "Tiny sag at Monday's closet search (32-38 s, a 'nothing found' beat); picks up hard at 'long thin footprints walked into the wall.'",
+      "switch": [
+        "Joke drought from ~46 s to the end ('Dad slept in the car' is the last laugh); add one dumb line inside the walls (Mr. Tall has the TV remote / the missing left socks).",
+        "A 10-year-old will ask why Dad doesn't call the police on Friday; have Dad on the phone outside so it reads as busy, not dumb.",
+        "Make the breath-holding record pay off visibly: a stopwatch/counter on screen while Leo crawls so the danger zone climax has a ticking number."
+      ],
+      "theme": "mystery"
+    },
+    "04_lights_out_hide": {
+      "scores": {
+        "hook": 8,
+        "clarity": 8,
+        "bad_guy": 8,
+        "momentum": 8,
+        "jokes": 5,
+        "boom": 7,
+        "outcome": 6,
+        "finish": 8,
+        "makes_sense": 6,
+        "can_make": 7,
+        "heart": 8,
+        "tell_a_friend": 7
+      },
+      "verdict": "FRESH",
+      "watch_to_end": true,
+      "swipe": "none",
+      "sag": "Middle never stalls thanks to the clock stamps; mild sag 10:05-10:30 ('I hid and told myself she was with Mom') where Noah waits instead of acts.",
+      "switch": [
+        "Parents lock themselves in a closet till six and leave a 6-year-old alone; a kid will call this out. Give a reason (their closet only fits two; Bea always goes with Noah).",
+        "Bea wins the climax by choosing Noah over the bunny; let Noah's 'held things can't be kept' grab be the move that also beats the Keeper's bribe.",
+        "No jokes from 28 s to 62 s; one dry line in the Keep (Grandma's teeth on the shelf chattering, Mr. Pike asking for the remote) keeps the younger kids in."
+      ],
+      "theme": "family"
+    },
+    "05_nine_pm_ding": {
+      "scores": {
+        "hook": 7,
+        "clarity": 8,
+        "bad_guy": 3,
+        "momentum": 6,
+        "jokes": 4,
+        "boom": 8,
+        "outcome": 7,
+        "finish": 8,
+        "makes_sense": 7,
+        "can_make": 8,
+        "heart": 9,
+        "tell_a_friend": 7
+      },
+      "verdict": "ROTTEN",
+      "watch_to_end": false,
+      "swipe": "'Tuesday, 9 PM, ding anyway.' (~42 s) - third same-shaped 9 PM beat inside the danger zone",
+      "sag": "Sags 32-50 s (Mon/Tue/Wed 9 PM dings with no escalation); picks up at 'On Thursday, I took off my headphones' (~50 s).",
+      "switch": [
+        "The catch ('miss someone sitting right next to you') gives the twist away at 8 s; plant it subtler or move it to after Dad's call.",
+        "Cut one 9 PM day (merge Tue/Wed) and add a cost or ticking clock to the middle so 30-40 s isn't a repeat.",
+        "Almost no jokes after the dogs and the mailman; Mom snoring is the only middle laugh. Add one more dumb beat (Owen's wrong guesses for who's dinging)."
+      ],
+      "theme": "family"
+    },
+    "06_number_never_moved": {
+      "scores": {
+        "hook": 7,
+        "clarity": 7,
+        "bad_guy": 3,
+        "momentum": 6,
+        "jokes": 5,
+        "boom": 8,
+        "outcome": 6,
+        "finish": 6,
+        "makes_sense": 7,
+        "can_make": 8,
+        "heart": 9,
+        "tell_a_friend": 7
+      },
+      "verdict": "ROTTEN",
+      "watch_to_end": false,
+      "swipe": "'Wednesday, I called his drawings baby scribbles.' (~44 s) - third 'still 100' beat in a row",
+      "sag": "Sags 36-52 s (sandwich, X, scribbles: same beat three times with the same result); picks up at 'I never liked you, not one day.' (~52 s).",
+      "switch": [
+        "Three 'still 100' beats in the danger zone; escalate them or cut one so the number does something new.",
+        "Kai doesn't win; Remy rescues him. Let Kai act (climbs down to the truck) before Remy reveals the number.",
+        "Last line 'whose number would you check first?' is soft; end on the shrinking 100 and a sharper question (what would YOUR number for your best friend say?)."
+      ],
+      "theme": "friendship"
+    },
+    "07_say_my_name": {
+      "scores": {
+        "hook": 8,
+        "clarity": 7,
+        "bad_guy": 7,
+        "momentum": 8,
+        "jokes": 8,
+        "boom": 7,
+        "outcome": 8,
+        "finish": 7,
+        "makes_sense": 6,
+        "can_make": 6,
+        "heart": 6,
+        "tell_a_friend": 8
+      },
+      "verdict": "FRESH",
+      "watch_to_end": true,
+      "swipe": "none",
+      "sag": "No real sag; the Mon/Tue tries are fast and Wednesday's song kicks it up. Slight wobble at 'Stop it, Finn!' 101 to 400 in one shout feels too big.",
+      "switch": [
+        "Too many rules for 15 s (grow, whisper shrinks, mayor's law, 100-block tower); cut the tower number and just say 'too tall, you go to the mountains.'",
+        "101 to 400 from one shout breaks the one-block rule a kid will count; say the whole town kept yelling it all day.",
+        "Mae is the heart but disappears 62-92 s; give her one beat in the fall so 'Night, Finn' lands harder."
+      ],
+      "theme": "grow"
+    },
+    "08_rewind_a_year": {
+      "scores": {
+        "hook": 7,
+        "clarity": 7,
+        "bad_guy": 6,
+        "momentum": 8,
+        "jokes": 8,
+        "boom": 9,
+        "outcome": 7,
+        "finish": 7,
+        "makes_sense": 5,
+        "can_make": 7,
+        "heart": 8,
+        "tell_a_friend": 8
+      },
+      "verdict": "FRESH",
+      "watch_to_end": true,
+      "swipe": "none",
+      "sag": "Countdown keeps every line moving; light sag on the dodgeball/mustache pile-up (38-46 s) where three rewinds blur together.",
+      "switch": [
+        "The Age Bot / sock-factory threat is never resolved; Kai ends 19 and the factory is still coming Monday. Close it in one line.",
+        "Kai is the only rewinder who remembers, so how did Grandpa write notes Kai can read about falls Kai never had? It works, but say it ('I'd never seen these, because I'd never fallen').",
+        "Ages jump fast (12, 13, 14, 16, 17); show the age as an on-screen counter so kids track it without math."
+      ],
+      "theme": "rewind"
+    },
+    "09_gotcha_color": {
+      "scores": {
+        "hook": 7,
+        "clarity": 6,
+        "bad_guy": 8,
+        "momentum": 7,
+        "jokes": 8,
+        "boom": 5,
+        "outcome": 7,
+        "finish": 7,
+        "makes_sense": 6,
+        "can_make": 7,
+        "heart": 7,
+        "tell_a_friend": 7
+      },
+      "verdict": "ROTTEN",
+      "watch_to_end": false,
+      "swipe": "'He wrote new rules. No humming. No laughing on Tuesdays.' (~34 s) - rules pile up and the hero's goal isn't set yet",
+      "sag": "Sags 34-46 s (new rules + count to 353 is setup, not plot); picks up at 'Lulu stopped drawing.'",
+      "switch": [
+        "No real BOOM; the ending is exactly what the catch promises. Add a reveal (the Rulemaker is grey under his paint, or it was his rule that made Lulu run).",
+        "Lulu's yellow 'slid off' with no rule behind it; a kid will ask why. Tie it to the existing rule.",
+        "Rule stack is heavy (steal, flies back, grey-forever rule); cut the grey-forever rule and make the cost 'all 353 colors leave you' so it reads in one go."
+      ],
+      "theme": "family"
+    },
+    "10_later_copies": {
+      "scores": {
+        "hook": 8,
+        "clarity": 8,
+        "bad_guy": 8,
+        "momentum": 8,
+        "jokes": 8,
+        "boom": 6,
+        "outcome": 8,
+        "finish": 7,
+        "makes_sense": 6,
+        "can_make": 6,
+        "heart": 7,
+        "tell_a_friend": 7
+      },
+      "verdict": "FRESH",
+      "watch_to_end": true,
+      "swipe": "none",
+      "sag": "Quick sag at Monday's pop/pop-back (36-42 s), a small loop; picks up at 'Number One had moved into my bed.'",
+      "switch": [
+        "400 copies done in one night ('Three hundred. One hundred. Ten.') is a hand-wave; show one big montage gag so it feels earned.",
+        "Number One already taught Bea to ride, so why is she frozen at the start? Make it the fear, not the riding: 'she rode for him, but she wanted you.'",
+        "BOOM is soft; the twist that the copy wanted his life is told, not shown. Reveal it (Number One wearing Reid's race-day shirt holding Bea's hand) at ~58 s."
+      ],
+      "theme": "funny"
+    }
+  }
+}

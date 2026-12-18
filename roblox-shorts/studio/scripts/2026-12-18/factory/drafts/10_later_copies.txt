@@ -1,0 +1,58 @@
+# Title: In This World, Every "Later" Makes a Copy of You
+# Desk: Villain (writer 2)   Constraint: a running countdown (the copy count, 500 down to 0)   Theme: funny
+# Action: comment (lever: confession question). The last line asks what YOUR oldest "later" is waiting for; kids answer with the thing they keep putting off.
+# Genre: dumb-funny into heart, hero-is-the-problem   Villain: the hero's own copy, Number One (3 years old, dusty; wants Reid's life: his bed, his seat at dinner, his sister)   Trend: none (crowd-of-clones visual)
+# Logline: In this world, every time you say "later," a copy of you appears and waits. Most kids have two or three copies, except Reid, who has five hundred.
+# Catch (planted ~12 s, said out loud): a copy only disappears when YOU do the thing yourself.   Pays off at: beat 7 (Number One stays after teaching Bea; he only pops when Reid holds the seat)
+# Heart person: little sister Bea, 8 (first bike race Saturday, still on training wheels; Reid said "later" three years ago)   Running number: the copy countdown 500 -> 499 -> 500 -> 460 -> 0
+# Callback: "the real Reid" (Bea calls the copy that on Wednesday; she points at Reid with it at the finish)
+# Hero flaw: Reid puts everything off; every villain on screen is literally him.
+# Staging: 4 characters (Reid, Number One, Bea, Mom; the crowd copies reuse Reid's model); 2 places (Reid's house + driveway, the park race track).
+# | # | sec | beat | outcome | joke |
+# | 1 | 0-12 | rule + room copy with a sock, Grandma-call copy by the phone, dad's nine copies on the roof in the rain | - | the three examples |
+# | 2 | 12-15 | catch: a copy only disappears when YOU do it | - | - |
+# | 3 | 15-26 | everyone has 2-3 copies except Reid: 500; they follow him like a marching band; Number One, dusty, holds a tiny helmet | hero is the problem | marching band of me |
+# | 5 | 26-36 | heart: Bea asked to learn to ride 3 years ago; "Later"; race Saturday, no training wheels allowed | stake set | - |
+# | 4a | 36-42 | Monday: dishes, 499; says "later" about the trash, 500 | no | pop / pop back |
+# | 4b | 42-50 | Tuesday: forty homework sheets, 460; Number One moved into his bed | no-and | "You weren't using it" |
+# | 5b | 50-58 | Wednesday: Number One teaches Bea to ride; "the real Reid, he shows up" | villain move, hurts | - |
+# | 6 | 58-68 | Thursday: Mom sets him a plate; wrong fix: "I'll get rid of you later" makes a copy that joins Number One | fall, backfire | my plate went to the dog |
+# | 6b | 68-72 | Friday: Number One parks 400 copies at the door: "Now YOU wait" | villain's best move | - |
+# | 7 | 72-84 | Reid knows what every copy holds, does each one in the doorway; countdown; park; Bea frozen; he holds her seat, runs, lets go; Number One pops; zero | yes | fourth place, screaming |
+# | 7b | 84-88 | callback: "The real Reid" | yes | - |
+# | 8 | 88-92 | rule flipped + question | - | - |
+In this world, every time you say "later," a copy of you appears and waits.
+Say "I'll clean my room later," and a copy stands there holding a sock.
+Promise to call Grandma later? One sits by the phone all week.
+My dad's roof has nine copies of him on it, in the rain.
+The catch: a copy only disappears when you do the thing yourself.
+Most kids have two or three. Except me, Reid. I have five hundred.
+They follow me to school like a marching band of me.
+The oldest, Number One, is dusty and holds a tiny bike helmet.
+Three years ago, my sister Bea asked me to teach her to ride. I said, "Later."
+Her first bike race is Saturday. No training wheels allowed.
+Monday, I did the dishes. Pop. Four hundred ninety-nine.
+Mom asked about the trash. I said "later." Five hundred again.
+Tuesday, forty homework sheets. Four hundred sixty.
+But Number One had moved into my bed. "You weren't using it."
+Wednesday, he was in the driveway, teaching Bea to ride.
+She called him "the real Reid." "He shows up," she said.
+My left eye twitched for an hour.
+Thursday, Mom set him a plate. Mine went to the dog.
+He didn't want to help me. He wanted my life.
+So I yelled, "I'll get rid of you later!"
+A new copy appeared and took his side.
+Friday night, Number One parked four hundred copies outside my door.
+"We waited years for you. Now you wait."
+But I knew what every copy was holding.
+So I did them, right there. A sock. A thank-you card. A hungry goldfish.
+Three hundred. One hundred. Ten.
+I sprinted to the park.
+Bea sat at the start line, training wheels off, frozen.
+Number One held her seat. She still wouldn't move.
+I took the seat from him, the way I promised.
+I ran beside her, and I let go.
+Bea crossed the finish line fourth, screaming.
+Number One set down the helmet, smiled, and popped. Zero.
+Bea pointed at me. "The real Reid," she said.
+Everyone has a later. What's your oldest one waiting for?

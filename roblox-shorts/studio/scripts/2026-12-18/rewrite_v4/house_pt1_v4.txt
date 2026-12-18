@@ -1,0 +1,68 @@
+# Action: next part (lever: part two)
+# Series: Blokko Season 2 "The House Nobody Knocks On", Part 1 of 3 (title has no "Part 1")  v4: flow-first rewrite for scoring v3 (v3 = 6.6, heart 4.2)
+# Genre: horror mystery with jokes (advertiser-safe, not babyish)   Villain: the Rulemaker, planted only (wrote the sign; a cyan pen glows in the top window; never acts in Part 1)   Trend: none
+# Logline: In this town, nobody knocks on the last house on Crow Hill. Everyone stays away, except Blokko, Juno and Dex.
+# Catch (fine print on the gate sign, said out loud by ~14 s): "Knock three times, and the house knocks back."   Pays off at: beat 4 (it knocks from behind); Part 2 (knock back from inside, seeded in the last line)
+# Heart person: Dex, best friend since age five. Hero flaw: Blokko is scared of everything and never goes first, so he bets Dex to knock for him.
+# Mini-payoff (Part 1 works alone): Blokko freezes and loses Dex (the hurt), then goes first for the first time in his life, reaches into the mirror and pulls "Dex" out. Apology, bet paid.
+# Twist/tell (planted ~20 s, pays off at the end): real Dex's worm is the worst ("a fish on a dock"); the one we pulled out does it perfectly.
+# Last line flips the first: "nobody knocks" -> something knocking from inside (Part 2's way out).
+# Cast <= 3 kids on screen (Blokko, Juno, Dex) + Dex's reflection; the Rulemaker is a glow in a window only. One mirror shot. Places: hill, street, hallway, Blokko's kitchen.
+# Cut from v3: the crossing guard, the Rulemaker tapping the mirror (two mechanics), the snowball fight (new scene late), "mid-sneeze" painting.
+# | # | sec | beat | outcome | joke |
+# | 1 | 0-12 | rule + 3 examples; fine print on the gate sign | - | mail thrown, pizza slingshot, dog meows |
+# | 2 | 12-20 | who wrote it (glow in the window); everyone except us | - | - |
+# | 3 | 20-32 | Dex = best friend since five, worst worm (plant); I never go first, SO I bet Dex a pizza | flaw set | fish on a dock |
+# | 4 | 32-50 | dare ladder: stretching / mailbox / real knock; nothing, SO worm; BUT halfway down, the house knocks back from behind | no -> no-and -> yes-but | stretching; "That's a mailbox, Dex." |
+# | 5 | 50-62 | the house blocks every street, SO Juno: we go through; hallway longer than the house | no-and | sneezing coat rack |
+# | 6 | 62-76 | painted kids = kids who knocked; mirror: Dex's reflection grabs him; I freeze; he's gone because of my bet | fall, hurts | - |
+# | 7 | 76-90 | I go first for once: arm into the glass, pull Dex out; hug, "No more bets"; a door opens, the house lets us go | yes (mini-payoff) | "Told you, I was stretching." |
+# | 8 | 90-100 | pay the pizza; "Dex" does a perfect worm; whose hand did I grab? something knocks from inside; Part 2 tomorrow | yes-but (cliffhanger) | smooth as butter |
+In this town, nobody knocks on the last house on Crow Hill.
+The mail lady throws letters from the street.
+The pizza guy delivers by slingshot.
+One dog went up and came back meowing.
+The sign on the gate has fine print.
+"Knock three times, and the house knocks back."
+A tall man with a glowing pen wrote it.
+Everyone stays away, except us.
+Me, Juno, who believes nothing, and Dex, who fears nothing.
+Dex has been my best friend since age five.
+His victory worm looks like a fish on a dock.
+Me? I'm scared of everything. I never go first.
+So I bet Dex a pizza he wouldn't knock.
+At the gate, he froze. "I'm not scared, I'm stretching."
+Next, he knocked politely on the mailbox.
+"That's a mailbox, Dex," said Juno.
+Finally, he hit the real door, three times.
+Nothing. So Dex did his terrible worm.
+Halfway down the hill, behind us: KNOCK, KNOCK, KNOCK.
+The house was sitting in the middle of our street.
+Every way we ran, it was waiting.
+"Then we go through," said Juno, and the door creaked open.
+Inside, the hallway was longer than the house.
+A coat rack sneezed a sweater onto Juno's head.
+Paintings of kids blinked at us.
+"Those are the kids who knocked," I whispered.
+At the end stood a tall mirror.
+Dex made a goofy face. His reflection grinned instead.
+It grabbed his hoodie and pulled.
+"Blokko, grab my hand!"
+I froze, the way I always freeze.
+The glass swallowed him whole.
+Dex was gone, and my bet sent him there.
+So, for once, I went first.
+I pushed my arm into the cold glass.
+A hand grabbed mine, and I pulled with everything.
+Dex tumbled out.
+I hugged him so hard he squeaked.
+"I'm sorry. No more bets, ever."
+He grinned. "Told you, I was stretching."
+A door swung open, and the house let us leave.
+At home, I paid the pizza bet.
+Dex ate the last slice and did his victory worm.
+He did it perfectly, smooth as butter.
+Dex has never done anything perfectly.
+So whose hand did I grab?
+Back on Crow Hill, something is knocking from the inside.
+Part 2… tomorrow.

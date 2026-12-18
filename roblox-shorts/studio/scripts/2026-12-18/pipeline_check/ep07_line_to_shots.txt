@@ -1,0 +1,35 @@
+ 1. [  0.1-  2.5] s01_eyes + s02_spider | In this world, your worst nightmare becomes your superpower.
+ 2. [  3.2-  5.2] s02_spider | Scared of spiders? You climb walls.
+ 3. [  5.5-  7.0] s03_glow | Scared of the dark? You glow.
+ 4. [  7.8- 10.7] s04_grandpa | My grandpa was scared of geese. Now he honks. Loudly.
+ 5. [ 11.4- 13.7] s05_twelve + s06_except | Everyone gets their power at twelve. Everyone except me.
+ 6. [ 14.3- 16.9] s07_bed | I'm scared of everything. Mostly the thing under my bed.
+ 7. [ 17.5- 18.3] s08_breathe | Every night, it breathes.
+ 8. [ 19.0- 20.6] s09_tucked | Every morning, my blanket is tucked back in.
+ 9. [ 21.3- 24.2] s10_flies | Jax, the school bully, is scared of heights. So he flies.
+10. [ 24.8- 27.0] s11_flagpole | He flew my backpack to the top of the flagpole. Twice.
+11. [ 27.7- 30.4] s12_lunchlady | The whole school laughed. Even the lunch lady, and she can lift a bus.
+12. [ 31.1- 32.8] s13_nightmare | Then came Nightmare Night. My last chance.
+13. [ 33.2- 34.3] s14_dark | The school goes dark till sunrise.
+14. [ 34.6- 36.1] s15_hide + s16_laugh | Hide, and you lose your power forever.
+15. [ 36.1- 38.6] s16_laugh | "Nothing to lose, Powerless," Jax laughed.
+16. [ 38.9- 39.8] s17_midnight | Midnight. Lights out.
+17. [ 40.5- 42.3] s18_powers | Everyone glowed, climbed and flew past me.
+18. [ 42.8- 43.4] s19_alone | I had a flashlight.
+19. [ 44.1- 45.4] s20_lock | Then Jax locked me in the old gym.
+20. [ 46.0- 46.7] s21_door + s22_window | My flashlight died.
+21. [ 46.7- 48.3] s22_window | "Have fun with the monsters!"
+22. [ 49.0- 50.2] s23_bleachers | Under the bleachers, something breathed.
+23. [ 50.7- 51.8] s23_bleachers + s24_closer | The same breathing from under my bed.
+24. [ 52.4- 54.9] s25_flashback | And I finally got it. Every night, it tucked me in.
+25. [ 55.5- 57.4] s24_closer + s26_whisper | Monsters don't do that. Friends do.
+26. [ 57.4- 59.2] s26_whisper | "You can come out," I whispered.
+27. [ 59.8- 63.8] s27_reveal + s28_power | It came out. Huge. Glowing eyes. And a giant smile.
+28. [ 64.5- 66.5] s28_power | My nightmare was never under my bed. It was my power.
+29. [ 67.3- 68.2] s29_doors | The gym doors burst open.
+30. [ 68.6- 70.5] s30_ceiling | Jax screamed so loud, he flew straight into the ceiling.
+31. [ 70.8- 71.4] s30_ceiling | He's still up there.
+32. [ 72.5- 74.2] s31_walkout | The whole school watched me walk out with a monster.
+33. [ 74.8- 76.0] s32_cheer + s33_tuck | Nobody calls me Powerless anymore.
+34. [ 76.0- 78.4] s33_tuck | It still sleeps under my bed. And it still tucks me in.
+35. [ 79.3- 83.1] s34_end + s01_eyes | So… what's under YOUR bed? In this world, that's your power.

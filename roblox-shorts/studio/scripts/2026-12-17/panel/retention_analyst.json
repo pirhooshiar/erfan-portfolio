@@ -1,0 +1,92 @@
+{"analyst": "Retention Analyst", "scripts": {
+"01_midnight_monster": {"theme": "spooky",
+ "scores": {"hook": 7, "clarity": 8, "bad_guy": 7, "momentum": 6, "jokes": 6, "boom": 8, "outcome": 8, "finish": 8, "makes_sense": 6, "can_make": 7},
+ "verdict": "FRESH",
+ "swipe_at": "~34s: \"The paint cans popped open. Purple everywhere.\" (mood-only line right in the danger zone, after 4 s of dragon setup)",
+ "switch": [
+  "Cut \"The paint cans popped open. Purple everywhere.\" (34 s, mood only) and replace with a stake: \"Brock's dragon licked its lips. At my drawing.\"",
+  "\"He drew a dragon instead. Perfect scales. Perfect teeth.\" -> plant the payoff early with a joke: \"He drew a dragon. Perfect lines. So light you can barely see them.\" so the eraser twist lands as surprising-but-fair.",
+  "\"He rubbed my monster. Hard. / Nothing happened.\" -> the monster is off the page by now, so it reads wrong; make it \"He rubbed my drawing. Hard. My monster didn't even flicker.\" so a 10-year-old doesn't ask how you erase a live monster."
+ ]},
+"02_lunch_lady_freeze": {"theme": "school",
+ "scores": {"hook": 6, "clarity": 6, "bad_guy": 5, "momentum": 6, "jokes": 6, "boom": 5, "outcome": 7, "finish": 6, "makes_sense": 7, "can_make": 6},
+ "verdict": "ROTTEN",
+ "swipe_at": "~44s: \"The principal pointed at the door. 'Last chance, mister.'\" (repeats the 25 s threat; no new event)",
+ "switch": [
+  "Villain arrives at 32 s, too late. Move Vance up: replace \"Today, the principal blamed me.\" with \"And every Pizza Day, Vance the eighth grader has cheese on his chin.\" so a face exists by 20 s.",
+  "\"The principal pointed at the door. 'Last chance, mister.'\" (44 s) repeats the earlier ban threat. Change to a new stake: \"And next Friday is Double Pizza Day. Twenty pizzas.\"",
+  "\"So I made a plan. A cheesy one.\" -> cut; the plan has no twist. Add a reveal at BOOM: Vance's hairnet is the principal's spare (\"Vance's hairnet said PRINCIPAL on it.\") so the payoff surprises instead of just working."
+ ]},
+"03_name_power": {"theme": "superpower",
+ "scores": {"hook": 8, "clarity": 8, "bad_guy": 8, "momentum": 7, "jokes": 6, "boom": 9, "outcome": 7, "finish": 7, "makes_sense": 5, "can_make": 7},
+ "verdict": "FRESH",
+ "swipe_at": "~32s: \"I tried to tell everyone my name. The bell rang over it.\" (soft, no-picture line right after the dare)",
+ "switch": [
+  "Big comment-section hole: if he's also named Kade, he'd have been getting stronger all year. Fix at 10 s: \"I'm the new kid. Nobody knows my name. Today is my first day.\" and add \"It only works if they mean YOU.\" ... then the twist works because the crowd can't tell which Kade they mean.",
+  "\"I tried to tell everyone my name. The bell rang over it.\" (32 s) -> make it an event + joke: \"I wrote my name on the whiteboard. Kade erased it with his elbow.\" (also hides the name from the viewer).",
+  "\"Kade flexed. The crowd went wild.\" -> mood only; swap for a stake: \"Kade grew so tall, he had to duck under the basketball hoop.\""
+ ]},
+"04_sandwich_wish": {"theme": "family",
+ "scores": {"hook": 6, "clarity": 7, "bad_guy": 4, "momentum": 4, "jokes": 4, "boom": 6, "outcome": 7, "finish": 6, "makes_sense": 5, "can_make": 8},
+ "verdict": "ROTTEN",
+ "swipe_at": "~40s: \"When I was your age, our whole street was hungry.\" (start of a 4-line Grandpa backstory monologue exactly in the 30-45 s danger zone)",
+ "switch": [
+  "Lines 28-46 s are 5 lines of Grandpa talking. Cut to two: \"He took a bite. The bite grew back. 'I fed every kid on this street with it. Even Preston's dad.'\"",
+  "\"Preston, the mansion kid, throws pickles at our window every morning.\" is a weak villain. Give him a real threat: \"Preston says if I don't wish for a mansion, his dad will buy our house and turn it into a parking lot.\"",
+  "Logic hole: the sandwich already never runs out, so why wish for a sandwich shop? Change the wish to something the sandwich can't do: \"I wish everybody's grandpa had one.\" or make the sandwich finally run out on Wish Day."
+ ]},
+"05_glowing_footprints": {"theme": "mystery",
+ "scores": {"hook": 7, "clarity": 7, "bad_guy": 6, "momentum": 7, "jokes": 6, "boom": 6, "outcome": 6, "finish": 8, "makes_sense": 6, "can_make": 7},
+ "verdict": "ROTTEN",
+ "swipe_at": "~40s: \"I followed my own glowing trail, step by step.\" (kids already guessed Max from the 28 s sneaker line; nothing new happens)",
+ "switch": [
+  "\"Max has the biggest sneakers in school. Clown size.\" (28 s) gives the answer away. Bury it: \"Max is the hall monitor. He checks everyone's shoes.\" and show the big sneakers only in the picture, so the rewatch CTA pays off.",
+  "Logic hole: a detective who 'reads footprints better than anyone' wouldn't miss size ten prints for 45 s. Add: \"My prints looked weird. Like I'd grown overnight.\" at ~22 s and make the hero misread it as a joke.",
+  "\"'Why?' I asked.\" -> cut the Q&A; go straight to Max hugging the trophy: \"'No trophy, no Field Day. No sack race,' Max sobbed.\" Saves 3 s before the finish."
+ ]},
+"06_sneeze_teleport": {"theme": "funny",
+ "scores": {"hook": 9, "clarity": 9, "bad_guy": 7, "momentum": 7, "jokes": 9, "boom": 7, "outcome": 8, "finish": 8, "makes_sense": 7, "can_make": 6},
+ "verdict": "FRESH",
+ "swipe_at": "~35s: \"This year, I signed up against him.\" (three setup lines in a row at 30-38 s: race, Brock won five years, I signed up)",
+ "switch": [
+  "Squash the 30-38 s setup into one line: \"Field Day race. Winner gets pizza for a year. Brock has won five years in a row.\" and cut \"This year, I signed up against him.\"",
+  "Plant the eyes rule so the BOOM is fair: change \"I sneeze forty times a day. I've seen every bathroom in town.\" to \"...I've seen every bathroom in town. I never see it coming. My eyes are always shut.\"",
+  "Too many locations for budget (cooking show, roof, trash can, pool, cafeteria, llama farm, principal's office). Cut \"ACHOO! The cafeteria. Face first in the spaghetti.\" and change \"soaked, saucy\" to \"soaked\"; keep the llama, it pays off at the end."
+ ]},
+"07_lunch_powers": {"theme": "school",
+ "scores": {"hook": 8, "clarity": 8, "bad_guy": 8, "momentum": 7, "jokes": 8, "boom": 8, "outcome": 7, "finish": 8, "makes_sense": 7, "can_make": 6},
+ "verdict": "FRESH",
+ "swipe_at": "~46s: \"Round three was the last round. We were losing by a mile.\" (summary line, no picture, after two rounds of Max winning)",
+ "switch": [
+  "\"Round three was the last round. We were losing by a mile.\" -> make it an event: \"Round three: Max sat on our whole team. Last round. Last chance.\"",
+  "\"The Power Games started.\" (36 s) is a dead transition; cut it and start with \"Round one:\" directly.",
+  "Outcome should come from something only the hero has: add at 12 s \"My power? Super loud crunching. And a stomach of steel. I eat anything.\" so he's the only kid who could survive the meatloaf."
+ ]},
+"08_belief_height": {"theme": "heart",
+ "scores": {"hook": 7, "clarity": 8, "bad_guy": 7, "momentum": 5, "jokes": 6, "boom": 4, "outcome": 7, "finish": 7, "makes_sense": 7, "can_make": 6},
+ "verdict": "ROTTEN",
+ "swipe_at": "~38s: \"Nobody else signed up. So I was in.\" (third team-setup line in a row; 32-38 s is pure logistics)",
+ "switch": [
+  "Cut \"Friday is the Big Game. Our team needed one more player.\" and \"Nobody else signed up. So I was in.\"; replace with one stake line: \"Rex dared me to play him one on one. In front of the whole school.\"",
+  "\"Here's the scary part. Zero believers means zero blocks. You vanish.\" explains a rule at 29 s; move it into the hook examples (\"Nobody believes in my uncle's band. You can't even see them.\") so it's a joke, not a lecture.",
+  "No BOOM: Pip cheering is predictable. Add a twist: \"Then I saw it. Rex was shrinking too. Nobody believed in him, they were just scared of him.\" and let that flip the crowd."
+ ]},
+"09_shush_monster": {"theme": "spooky",
+ "scores": {"hook": 8, "clarity": 8, "bad_guy": 7, "momentum": 8, "jokes": 8, "boom": 8, "outcome": 8, "finish": 9, "makes_sense": 7, "can_make": 7},
+ "verdict": "FRESH",
+ "swipe_at": "~46s: \"Pages for fingers. Bookmarks for teeth.\" (description-only line right after the monster appears)",
+ "switch": [
+  "Cut \"Pages for fingers. Bookmarks for teeth.\" (mood only, and a 'teeth' close-up we can't promise). Replace with a stake: \"It opened a book. Chapter ten. My name was already in it.\"",
+  "\"I held my breath. My face turned bright red.\" -> make it a joke event: \"I held my breath so long, my face turned the color of a tomato. Kai drew a stem on it.\"",
+  "The three jokes at 57-68 s risk a stall; make the monster's reactions escalate visibly: \"It snorted. A light flickered.\" / \"It giggled. Every book whispered its name.\" / \"It howled.\" so the joke beats mirror the rule and keep moving."
+ ]},
+"10_duck_election": {"theme": "wild",
+ "scores": {"hook": 7, "clarity": 7, "bad_guy": 8, "momentum": 6, "jokes": 8, "boom": 6, "outcome": 7, "finish": 8, "makes_sense": 6, "can_make": 6},
+ "verdict": "ROTTEN",
+ "swipe_at": "~38s: \"Pigeons wanted their own statue. Done.\" (third campaign promise in a list; the list repeats one shape with no rising stake)",
+ "switch": [
+  "Campaign list at 30-38 s repeats one shape three times. Keep cats, cut squirrels and pigeons, and add a stake: \"Two days left. The water was already up to my knees.\"",
+  "\"Kids can't vote. But anyone can run for mayor.\" is a hole kids will call out (why can ducks run but not vote?). Change to \"Kids can't vote. But in this town, anyone with a pet can run for mayor.\"",
+  "\"Biscuit wagged his tail and pressed my button.\" -> the voting button was never shown; set it up at 46 s: \"Every animal pressed a big red button. Duck or me.\""
+ ]}
+}}

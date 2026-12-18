@@ -1,0 +1,41 @@
+{
+  "analyst": "Kid Viewer 8–10",
+  "scripts": {
+    "ep07_nightmare_power_v3": {
+      "theme": "horror",
+      "scores": {"hook": 8, "clarity": 7, "bad_guy": 8, "momentum": 7, "jokes": 7, "boom": 7, "outcome": 6, "finish": 7, "makes_sense": 6, "can_make": 7},
+      "verdict": "FRESH",
+      "swipe_at": "none",
+      "sag": "\"Nightmare Night was my last chance for a power.\" / \"Dark till sunrise, monsters roaming the halls.\" / \"Hide, and you never get a power, ever.\" — three rule lines in a row, no joke, and I don't get why a night gives you a power if you get it at twelve. \"Roaming\" is a hard word.",
+      "switch": [
+        "Nightmare Night: stay in school till sunrise with the monsters. Face your fear, get your power. Hide, and you're Powerless forever.",
+        "My power: one weak flashlight. It flickered. It sneezed. Then it died. Rude.",
+        "My nightmare was the thing under my bed, so my power IS the thing under my bed. A best friend the size of a bus."
+      ]
+    },
+    "ep08_birthday_swap_v3": {
+      "theme": "heart comedy",
+      "scores": {"hook": 7, "clarity": 7, "bad_guy": 8, "momentum": 6, "jokes": 6, "boom": 7, "outcome": 6, "finish": 7, "makes_sense": 7, "can_make": 7},
+      "verdict": "ROTTEN",
+      "swipe_at": "\"So I snooped, since technically it was my room today.\"",
+      "sag": "From \"But Brock's phone buzzed with his dad.\" to \"Dad texted again: 'Silver means you lost.'\" — two sad texts I have to read, a sad trophy, no jokes. It stops being funny and gets like a school video. \"Payback felt amazing. Then like broccoli.\" also confused me (broccoli?). \"Technically\" and \"mumbled\" are hard words.",
+      "switch": [
+        "Payback felt amazing. For about five minutes. Then I felt kinda gross, like eating a sock.",
+        "In Brock's room: a punching bag with a sad face drawn on it, and a trophy that says SECOND PLACE in huge letters. Even the trophy looked embarrassed.",
+        "His brother shoved me. \"Move, shrimp.\" Shrimp?! Brock is HUGE. Oh. At home, Brock is the one who gets stuffed in lockers."
+      ]
+    },
+    "blokko_pt2_lie_world_v3": {
+      "theme": "series adventure",
+      "scores": {"hook": 8, "clarity": 6, "bad_guy": 7, "momentum": 7, "jokes": 8, "boom": 6, "outcome": 8, "finish": 6, "makes_sense": 5, "can_make": 6},
+      "verdict": "ROTTEN",
+      "swipe_at": "none",
+      "sag": "The ending pile: \"My pocket? Only her yellow scarf, knotted into an arrow.\" through \"Something followed me home.\" — scarf, her lie, Crow Hill house, glowing door, crumbs, footprints, all at once. I watched it twice and still don't know where Mia went if she hopped in my pocket. Also too many size words to keep track of (shin-high, flea, thumb, jelly-bean, snack, rice, knee-high).",
+      "switch": [
+        "She hops into my hoodie pocket... then, when I'm not looking, she hops right back out.",
+        "Pop, now I'm thumb-sized. (cut \"jelly-bean tiny\" and \"snack-sized\": just say \"Mia, tiny like me, in her yellow scarf.\")",
+        "My pocket? Only her yellow scarf, tied in an arrow, pointing at a glowing door on Crow Hill. And on my desk... tiny crumbs. Something followed me home. (one ending, not three)"
+      ]
+    }
+  }
+}

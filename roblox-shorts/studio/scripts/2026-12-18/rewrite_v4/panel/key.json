@@ -1,0 +1,57 @@
+{
+ "script_01": {
+  "title": "Power at 10 remake v3",
+  "cta": "# Action: comment (lever: would you have wished for a power or a friend? the last line flips the first)",
+  "src": "/home/user/erfan-portfolio/roblox-shorts/studio/scripts/2026-12-18/ep01_remake/ep01_remake_v3.txt"
+ },
+ "script_02": {
+  "title": "House Pt2 v4",
+  "cta": "# Action: next part (lever: part two)",
+  "src": "/home/user/erfan-portfolio/roblox-shorts/studio/scripts/2026-12-18/rewrite_v4/house_pt2_v4.txt"
+ },
+ "script_03": {
+  "title": "Birthday Body Swap v4",
+  "cta": "# Action: comment (lever: challenge). Last line flips the first: whose body would YOU get? Never says \"comment\".",
+  "src": "/home/user/erfan-portfolio/roblox-shorts/studio/scripts/2026-12-18/rewrite_v4/birthday_body_swap_v4.txt"
+ },
+ "script_04": {
+  "title": "House Pt1 v4",
+  "cta": "# Action: next part (lever: part two)",
+  "src": "/home/user/erfan-portfolio/roblox-shorts/studio/scripts/2026-12-18/rewrite_v4/house_pt1_v4.txt"
+ },
+ "script_05": {
+  "title": "Every Lie Shrinks You v4",
+  "cta": "# Action: comment (lever: confession question). The last line flips the rule onto the viewer: what truth would make YOU grow? Kids answer with their own. Never asks for comments.",
+  "src": "/home/user/erfan-portfolio/roblox-shorts/studio/scripts/2026-12-18/rewrite_v4/every_lie_shrinks_you_v4.txt"
+ },
+ "script_06": {
+  "title": "House Pt3 v4",
+  "cta": "# Action: rewatch + mirror test (lever: last line dares the viewer to check their own mirror; flips the first line \"nobody knocks\" -> \"don't knock\")",
+  "src": "/home/user/erfan-portfolio/roblox-shorts/studio/scripts/2026-12-18/rewrite_v4/house_pt3_v4.txt"
+ },
+ "script_07": {
+  "title": "Sneeze Teleport v4",
+  "cta": "# Action: comment (lever: challenge). The last line dares kids to sneeze with their eyes open; they try it and report back.",
+  "src": "/home/user/erfan-portfolio/roblox-shorts/studio/scripts/2026-12-18/rewrite_v4/sneeze_teleport_v4.txt"
+ },
+ "script_08": {
+  "title": "Your Worst Nightmare Becomes Your Superpower",
+  "cta": "(none)",
+  "src": "scoreboard/scripts/script_03.txt"
+ },
+ "script_09": {
+  "title": "RIVAL anchor: call someone mom (15M)",
+  "cta": "(none)",
+  "src": "scoreboard/scripts/script_05.txt"
+ },
+ "script_10": {
+  "title": "RIVAL anchor: rumors come true (13M)",
+  "cta": "(none)",
+  "src": "scoreboard/scripts/script_10.txt"
+ },
+ "script_11": {
+  "title": "Shush Monster v4",
+  "cta": "# Action: comment (lever: tag a friend). The last line asks whose laugh always cracks YOU up, so kids name (and tag) that person.",
+  "src": "/home/user/erfan-portfolio/roblox-shorts/studio/scripts/2026-12-18/rewrite_v4/shush_monster_v4.txt"
+ }
+}

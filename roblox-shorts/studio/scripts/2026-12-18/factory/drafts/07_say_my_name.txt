@@ -1,0 +1,68 @@
+# Action: comment (lever: shout-out). The last line asks who says YOUR name right; kids answer with that person's name. Never says "comment".
+# Title: In This World, You Grow Every Time Someone Says Your Name... Nobody Says Mine
+# Desk: Superpower (writer 1)   Forced constraint: A RUNNING NUMBER (Finn's height in blocks, said out loud at every step: 2 -> 40 -> 101 -> 400 -> 2 -> 3)
+# Genre: superpower with a price + comedy + heart   Villain: Mayor Grand (99 blocks, the tallest in town; wrote the law "pass the clock tower, move to the mountains"; wants to stay tallest)   Trend: "+1 every second / grow huge" (mechanic only, no game named)
+# Theme word: grow
+# Logline: In this world, you grow one block every time someone says your name. Everyone grows except Finn, two blocks tall, because nobody ever says his.
+# Catch (planted ~10 s, said out loud): whisper a name and that person shrinks a block; nobody does, it's the meanest thing in town.   Pays off at: beat 7 (the whispered lullaby)
+# Heart person: little sister Mae, 4, who can only say "Fiffin" (doesn't count); she can't hug him once he's huge   Running gag: the song is terrible, so everyone sings it (it's stuck in every head)
+# Callback: "Fiffin" -> the last line of the story is Mae finally saying "Finn": plus one block, the only one he wanted
+# Hero flaw: Finn wants to be big more than anything, and the price lands on Mae.
+# Price of the power: grow too big and you can't fit home, can't hug your sister, and the law ships you to the mountains.
+# Staging: 4 characters (Finn, Mae, Mayor Grand, the crowd as one group); 3 places (school lunchroom, town square with the clock tower, Finn's house/bedroom window)
+# | # | sec | beat | outcome | joke |
+# | 1 | 0-10 | rule + popular girl, weatherman in the clouds, baby named Hey | - | the three examples |
+# | 2 | 10-16 | catch: whisper = shrink; meanest thing in town | - | - |
+# | 3 | 16-24 | everyone except Finn, 2 blocks; "you there"; Mae says "Fiffin" | - | "Fiffin doesn't count" |
+# | 5a | 24-32 | villain: Mayor Grand, 99 blocks; his law: pass 100, mountains forever | stake set | 99 on purpose |
+# | 4a | 32-38 | Monday name tag | no | nobody reads name tags |
+# | 4b | 38-44 | Tuesday yells own name | no-and | "the yelling kid" |
+# | 4c | 44-56 | Wednesday terrible song; 40 blocks by recess | yes-but | kids fight to sit in his shadow |
+# | 5b | 56-62 | heart: Mae hugs his shoe, "Fiffin, come down" | price bites | - |
+# | 5c | 62-70 | villain move: mayor blasts the song all night (doesn't ban it); 101; mountain ticket, leaving at sunset | no-and | - |
+# | 6 | 70-80 | fall: begs town, "Stop it, Finn!" = 400; goodbye through Mae's window with one eye | false fix | begging makes it worse |
+# | 7 | 80-92 | Mom whispers the song to put Mae to sleep (Mae can't say Finn, Mom can); his toe shrinks; he rewrites it as a lullaby; only he can reach the clock-tower speaker; town hasn't slept | yes | nobody had slept |
+# | 8 | 92-100 | back to 2; last verse whispers "Grand"; Mae says "Finn"; flip + question | - | mayor hates the song |
+In this world, you grow one block every time someone says your name.
+The popular girl is taller than the school.
+The weatherman lives in the clouds.
+A baby named Hey is forty floors tall.
+The catch: whisper a name, and that person shrinks.
+Whispering a name is the meanest thing in town.
+Everyone grows, except me, Finn: two blocks tall.
+My sister Mae is four, and she calls me "Fiffin."
+Fiffin doesn't count.
+Mayor Grand is the tallest, at ninety-nine blocks.
+His law: pass the clock tower, and you move to the mountains.
+The tower is a hundred, so he stays on top.
+Monday, I wore a giant name tag nobody read.
+Tuesday, I yelled my own name, which doesn't count.
+Now I'm "the yelling kid."
+Wednesday, I wrote a song with my name in it.
+"Finn, Finn, he's the man, he's the Finn."
+It was terrible, so everybody sang it.
+By recess I was forty blocks.
+Kids fought to sit in my shadow.
+But Mae hugged my shoe and cried, "Fiffin, come down."
+Thursday, the mayor blasted my song all night.
+By sunrise, I was a hundred and one.
+He stamped my mountain ticket: leaving at sunset.
+I begged the town to stop.
+"Stop it, Finn!" they shouted, and I hit four hundred.
+I said goodbye through Mae's window, with one eye.
+Inside, Mom was singing my song to Mae.
+She whispered it, so Mae would fall asleep.
+And my left toe shrank a block.
+That song was stuck in every head.
+Only I was tall enough to reach the tower speaker.
+I made it a lullaby, and asked everyone to whisper.
+Nobody had slept, so they loved it.
+The whole square whispered my name.
+Four hundred blocks, ninety, ten, two.
+The last verse whispered a new name: Grand.
+He's eighty blocks now, and hates that song.
+That night, Mae climbed on my bed.
+"Night, Finn," she said, her first time saying it right.
+One block, the only one I wanted.
+Everyone grows from shouting, but I came home on a whisper.
+So who says your name right?

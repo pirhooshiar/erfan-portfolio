@@ -1,0 +1,1370 @@
+<meta charset="utf-8">
+<title>Blokko Studio</title>
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta name="claude:search" content="Blokko Studio in four tabs: a pixel RPG village, the agents working right now, what needs the owner, and a studio explainer. The village is a Town Hall and plaza in the middle and one themed house per department of an AI cartoon studio. You walk around, your chief of staff follows you, managers wait in their yards and workers in yellow vests work at desks or wander and chat; talk to anyone, call a manager over, hold a town hall meeting or hand out tasks. Below sit the chain of command, Studio Brain, pipeline, credits, views and hiring log. Like an AI agent village or office sim.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--space:#060a19;--space2:#0d1533;--hull:#18213f;--hull2:#222d52;--line:#33406c;--ink:#eef2ff;--dim:#a9b4d6;--accent:#ffd23f;--working:#4be08a;--done:#3ec7ff;--waiting:#ffb020;--idle:#8b95b4;--blocked:#ff5470;--bubble:#ffffff;--bubbleInk:#121a33}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--space)}
+body{margin:0;background:
+ radial-gradient(1.2px 1.2px at 12% 8%,#fff8 50%,transparent),radial-gradient(1px 1px at 78% 4%,#fff9 50%,transparent),
+ radial-gradient(1.4px 1.4px at 44% 16%,#fffa 50%,transparent),radial-gradient(1px 1px at 90% 30%,#fff7 50%,transparent),
+ radial-gradient(1px 1px at 6% 42%,#fff6 50%,transparent),radial-gradient(1.3px 1.3px at 64% 55%,#fff6 50%,transparent),
+ radial-gradient(1px 1px at 24% 70%,#fff5 50%,transparent),radial-gradient(1px 1px at 86% 82%,#fff6 50%,transparent),
+ radial-gradient(900px 500px at 85% -10%,#2a2f7a66,transparent),linear-gradient(180deg,var(--space),var(--space2) 60%,var(--space));
+ background-attachment:fixed;color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;margin:0;line-height:1.05}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:8px}
+h1{font-size:clamp(34px,6vw,52px);font-weight:700}
+.today{font-size:17px;max-width:70ch;margin:10px 0 4px}
+.meta{color:var(--dim);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 16px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--idle);box-shadow:0 0 0 2px #0006}
+.working .dot,.dot.working{background:var(--working);box-shadow:0 0 8px var(--working)}
+.done .dot,.dot.done{background:var(--done)}
+.waiting .dot,.dot.waiting{background:var(--waiting);box-shadow:0 0 6px var(--waiting)}
+.blocked .dot,.dot.blocked{background:var(--blocked);box-shadow:0 0 8px var(--blocked)}
+
+/* ship */
+.ship{position:relative;margin-top:8px}
+.bridge{position:relative;border-radius:min(220px,40vw) min(220px,40vw) 22px 22px/140px 140px 22px 22px;background:linear-gradient(180deg,var(--hull2),var(--hull));border:2px solid var(--line);padding:clamp(56px,9vw,90px) clamp(14px,3vw,32px) 22px;overflow:hidden}
+.bridge::before{content:"";position:absolute;left:12%;right:12%;top:14px;height:clamp(70px,12vw,120px);border-radius:999px 999px 18px 18px;background:radial-gradient(120px 120px at 80% 70%,#ff7a45 0,#b8336a 45%,transparent 47%),radial-gradient(1px 1px at 20% 40%,#fff 50%,transparent),radial-gradient(1px 1px at 50% 20%,#fff 50%,transparent),radial-gradient(1.5px 1.5px at 35% 70%,#fff 50%,transparent),linear-gradient(180deg,#05081a,#1a2160);border:3px solid #3b4a80;opacity:.9}
+.bridge-in{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 22px;align-items:end}
+.bridge h2{font-size:15px;color:var(--accent);font-weight:600;margin-bottom:6px}
+.change{background:#0b1230cc;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:10px 14px;font-size:15px}
+.change b{color:var(--accent);font-family:Fredoka,sans-serif;font-weight:600}
+.pipe{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:6px}
+.pipe li{background:#0b1230;border:1px solid var(--line);border-radius:10px;padding:8px 8px 7px;font-size:13px;line-height:1.2;display:flex;flex-direction:column;gap:4px}
+.pipe li i{font-style:normal;color:var(--dim);font-size:12px}
+.pipe li.done{border-color:var(--done);background:#0d2340}.pipe li.done i{color:var(--done)}
+.pipe li.working,.pipe li.now{border-color:var(--working);background:#0e2b26}.pipe li.working i,.pipe li.now i{color:var(--working)}
+.pipe li.blocked{border-color:var(--blocked)}.pipe li.blocked i{color:var(--blocked)}
+.pipe li b{font-weight:800}
+.spine{width:46px;height:26px;margin:0 auto;background:repeating-linear-gradient(180deg,var(--hull2) 0 6px,var(--hull) 6px 9px);border-inline:2px solid var(--line)}
+.deck{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.mod{--c:#888;position:relative;border-radius:22px;background:linear-gradient(180deg,var(--hull2),var(--hull) 40%);border:2px solid var(--line);overflow:hidden;display:flex;flex-direction:column}
+.mod>header{background:var(--c);color:#10142a;padding:10px 14px 9px 46px;position:relative;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.mod>header::before{content:"";position:absolute;left:12px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#c6e6ff,#2b4b8a 70%);border:3px solid #10142a55}
+.mod h3{font-size:20px}
+.mod header small{font-weight:800;font-size:13px;opacity:.8;white-space:nowrap}
+.floor{flex:1;padding:14px 12px 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:12px 10px;background:linear-gradient(180deg,transparent 0 70%,color-mix(in srgb,var(--c) 14%,transparent)),repeating-linear-gradient(90deg,transparent 0 47px,#ffffff08 47px 48px)}
+
+/* station */
+.st{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;border-radius:14px;padding:6px 4px 8px;min-height:44px;-webkit-tap-highlight-color:transparent}
+.st:hover{background:#ffffff0d}
+.st:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bubble{position:relative;background:var(--bubble);color:var(--bubbleInk);font-size:13px;line-height:1.25;font-weight:700;border-radius:12px;padding:6px 8px;width:100%;text-align:center;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em}
+.bwrap{position:relative;width:100%}
+.bwrap::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--bubble)}
+.idle .bubble,.done .bubble{background:#dfe5f5}
+.idle .bwrap::after,.done .bwrap::after{border-top-color:#dfe5f5}
+.fig{position:relative;width:76px;height:84px;margin-top:2px}
+.av{position:absolute;left:18px;bottom:20px;width:40px;height:56px;overflow:visible}
+.desk{position:absolute;left:0;right:0;bottom:0;height:26px;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,#56607f,#3a4262);box-shadow:0 6px 0 #0005}
+.desk::before{content:"";position:absolute;left:4px;top:-17px;width:24px;height:16px;border-radius:3px;background:#0b1230;border:2px solid #56607f}
+.desk::after{content:"";position:absolute;left:8px;top:-12px;width:14px;height:6px;border-radius:1px;background:linear-gradient(90deg,var(--c) 0 60%,#ffffff55 60%);opacity:.9}
+.idle .desk::after{opacity:.25}
+.lead .desk{background:linear-gradient(180deg,#6d6a4a,#4a4836)}
+.tag{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 6px;font-weight:800;font-size:13px;line-height:1.2;text-align:center}
+.tag .dot{width:9px;height:9px}
+.chip{font:700 12px/1 Nunito,sans-serif;border-radius:999px;padding:3px 7px;white-space:nowrap}
+.newh{background:var(--accent);color:#2a2000}
+.leadc{background:var(--c);color:#10142a}
+.st .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.director .fig{width:96px;height:104px}
+.director .av{left:20px;width:56px;height:78px;bottom:22px}
+.director .bubble{font-size:14px;-webkit-line-clamp:4}
+.director{width:min(210px,42vw)}
+
+/* tabs + layout */
+header.top{position:sticky;top:0;z-index:5;background:#060a19ee;border-bottom:2px solid var(--line);padding:10px max(4vw,16px) 0;backdrop-filter:blur(6px)}
+header.top .brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}
+header.top h1{font-size:clamp(26px,4vw,36px)}
+header.top .clock{margin:0}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:8px;scrollbar-width:none}
+.tabs button{all:unset;box-sizing:border-box;cursor:pointer;flex:none;min-height:44px;padding:0 16px;border-radius:12px 12px 0 0;font:700 16px/44px Fredoka,Nunito,sans-serif;color:var(--dim);border:2px solid transparent;border-bottom:0}
+.tabs button[aria-selected=true]{color:var(--ink);background:var(--hull2);border-color:var(--line)}
+.tabs button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.tb{display:inline-block;min-width:20px;padding:2px 6px;border-radius:999px;background:#ffffff1c;font:800 12px/16px Nunito,sans-serif;text-align:center;vertical-align:2px}
+.tb.hot{background:var(--accent);color:#22200a}.tb:empty{display:none}
+.tabp{padding-top:16px}
+.lead2{font-size:16px;margin:0 0 8px}
+.empty2{color:var(--dim);font-size:17px}
+.grp{margin-top:18px}
+.grp h3{font:600 20px/1.1 Fredoka,sans-serif;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.cards{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.ac{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 10px;align-items:start;background:var(--hull);border:2px solid var(--line);border-left:5px solid var(--c);border-radius:12px;padding:10px 12px}
+.ac:hover{background:var(--hull2)}.ac:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ac svg.av{position:static;width:34px;height:48px;grid-row:span 2;animation:none}
+.ac>span{min-width:0}.ac .at{grid-column:2}
+.ac b{font-size:15px;line-height:1.2}.ac .ar{display:block;font-size:12px;color:var(--dim);font-weight:700}
+.ac .at{font-size:14px;line-height:1.35}
+.ac .chip{margin-left:4px}
+.sgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}
+.sgrid .hirec .hire{columns:3 260px;column-gap:24px;display:block}.sgrid .hirec .hire li{break-inside:avoid;margin-bottom:10px}
+.sgrid .wide{grid-column:1/-1}
+.h3{font:600 16px Fredoka,sans-serif;color:var(--accent);margin:14px 0 4px}
+.howl{margin:0;padding-left:18px;display:grid;gap:8px;font-size:15px}
+#dirnote .change{margin-top:10px}
+.todo .sect{margin-top:8px}
+#p-needs .sect{margin-top:8px}
+#props-band,#inbox-band{margin-bottom:24px}
+@media (max-width:640px){header.top{padding-top:8px}header.top h1{font-size:24px}header.top .clock{display:none}.tabs{gap:0;margin-top:4px}.tabs button{padding:0 8px;font-size:14px}.tb{min-width:16px;padding:2px 4px}
+ #p-village .hud{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(4vw,16px));padding-inline:max(4vw,16px)}#p-village .hud button{flex:none;font-size:13px;padding:0 12px}}
+#clock2{display:grid;gap:4px;margin:10px 0 0;font-size:14px;color:var(--dim)}
+.rgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 18px;margin-top:12px;border-radius:10px;background:#2ee6a6;color:#06281f;font:800 15px/44px Nunito,sans-serif}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* pulse */
+.plgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin-top:14px}
+.pv{background:var(--hull);border:2px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:6px}
+.pv b.t{font:600 16px/1.25 Fredoka,sans-serif}
+.pv .row{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--dim)}
+.pv .row strong{color:var(--ink);font-size:16px}
+.pv svg{width:100%;height:44px;display:block}
+.sg{display:inline-block;font:800 12px/1 Nunito,sans-serif;border-radius:999px;padding:4px 8px;margin-right:4px;background:#ffffff1c;color:var(--ink)}
+.sg.breakout,.sg.second_wave{background:#ffd23f;color:#22200a}.sg.climbing{background:#4be08a;color:#06281f}
+.sg.slowing{background:#ffb020;color:#2a1a00}.sg.stalled{background:#ff5470;color:#2a0610}.sg.early{background:#3ec7ff;color:#04202c}
+.phead{background:linear-gradient(180deg,var(--hull2),var(--hull));border:2px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;gap:8px}
+.phead h2{font-size:clamp(22px,3.4vw,30px)}
+.phead .kpis{display:flex;flex-wrap:wrap;gap:8px 26px}
+.phead .kpis div{display:grid}.phead .kpis b{font:700 30px/1 Fredoka,sans-serif}.phead .kpis span{font-size:13px;color:var(--dim)}
+.up{color:#4be08a}.down{color:#ff5470}
+/* village */
+.vbox[hidden],.vcall[hidden],.todo[hidden],[hidden]{display:none!important}
+.floorband{padding-bottom:0}
+.floorhead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.floorhead h2,.sect{font-size:clamp(24px,3.5vw,32px)}
+.sect{margin:0 0 12px}
+.hud{display:flex;flex-wrap:wrap;gap:6px}
+.hud button,.todo button,.vchips button,.vcall button,#vform button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--hull2);color:var(--ink);font:700 14px/40px Nunito,sans-serif;text-align:center}
+.hud button[aria-pressed=true],.hud button[aria-expanded=true]{background:var(--accent);color:#22200a;border-color:var(--accent)}
+.hud button:focus-visible,.todo button:focus-visible,.vchips button:focus-visible,.vcall button:focus-visible,#vform button:focus-visible,#village:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.floorwrap{position:relative;border:3px solid var(--line);border-radius:16px;background:#0b0f22;box-shadow:0 14px 40px #0008;overflow:hidden}
+#village{display:block;image-rendering:pixelated;image-rendering:crisp-edges;cursor:pointer;touch-action:manipulation}
+.floornote{color:var(--dim);font-size:14px;margin:10px 0 0;max-width:90ch}
+#vhint{color:var(--ink);font-weight:700}
+.vpad{position:absolute;left:10px;bottom:10px;display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px);gap:2px}
+.vpad button{all:unset;display:grid;place-items:center;background:#0b0f22b0;color:#fff;border:2px solid #ffffff40;border-radius:10px;font-size:16px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.vpad [data-d=u]{grid-area:1/2}.vpad [data-d=l]{grid-area:2/1}.vpad [data-d=r]{grid-area:2/3}.vpad [data-d=d]{grid-area:3/2}
+.vtalk{all:unset;position:absolute;right:12px;bottom:12px;min-width:72px;min-height:56px;border-radius:999px;background:var(--accent);color:#22200a;font:800 16px/56px Fredoka,sans-serif;text-align:center;cursor:pointer;box-shadow:0 4px 0 #8a6a10}
+.vtalk:disabled{opacity:.4;cursor:default}
+@media (hover:hover) and (pointer:fine){.vpad,.vtalk{display:none}}
+.vbox{position:absolute;left:8px;right:8px;bottom:8px;max-height:72%;overflow:auto;background:#10142aF0;border:3px solid var(--accent);border-radius:12px;padding:12px 14px;display:grid;gap:8px;box-shadow:0 8px 24px #000a}
+.vbox b{font:700 20px/1.1 Fredoka,sans-serif;display:block;padding-right:44px}
+.vbox #vrole{font-size:13px;color:var(--dim)}
+.vans{font-size:16px;line-height:1.45;white-space:pre-wrap;min-height:1.4em}
+.vans div{margin-top:4px}
+.vchips{display:flex;flex-wrap:wrap;gap:6px}
+.vchips button{min-height:40px;line-height:36px;font-size:13px;padding:0 12px}
+#vform{display:flex;gap:6px}
+#vin,#vtaskin{flex:1;min-width:0;font:16px Nunito,sans-serif;color:var(--ink);background:#0b0f22;border:2px solid var(--line);border-radius:10px;padding:0 12px;min-height:44px}
+#vin:focus-visible,#vtaskin:focus-visible{outline:3px solid var(--accent)}
+.vx{all:unset;position:absolute;right:8px;top:8px;width:44px;height:44px;display:grid;place-items:center;font:700 24px Fredoka,sans-serif;cursor:pointer;border-radius:50%}
+.vx:focus-visible{outline:3px solid var(--accent)}
+.vcall{position:absolute;right:8px;top:8px;max-width:min(320px,calc(100% - 16px));background:#10142aF0;border:3px solid var(--accent);border-radius:12px;padding:10px;display:flex;flex-wrap:wrap;gap:6px}
+.vcall p{margin:0 0 4px;width:100%;font-weight:700}
+.vcall button{border-color:var(--c,var(--line));min-height:40px;line-height:36px;font-size:13px}
+.todo{background:var(--panel2,#222d52);border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.todo label{font-weight:800;display:block;margin-bottom:6px}
+.todo .row{display:flex;gap:6px;flex-wrap:wrap}
+.tmsg{color:var(--dim);font-size:13px;margin:8px 0}
+.tlist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.tlist li{background:#0b0f22;border-radius:10px;padding:8px 10px;font-size:14px}
+.tlist li b{display:block}.tlist li span{color:var(--dim);font-size:13px}
+.tlist .empty{color:var(--dim)}
+.vnotes{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:2px;color:var(--dim);font-size:13px}
+.lessons{margin:0;padding-left:18px;font-size:14px;display:grid;gap:6px}
+.lessons i{color:var(--dim)}
+/* proposals */
+.props{padding-bottom:0}
+.plist{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.plist button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:6px;width:100%;height:100%;background:var(--hull);border:2px solid var(--line);border-radius:14px;padding:14px 16px}
+.plist button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.plist button:hover{border-color:#2ee6a6}
+.plist .hot button{border-color:#2ee6a6;background:linear-gradient(180deg,#123a33,var(--hull));box-shadow:0 0 0 2px #2ee6a644}
+.plist b{font:600 19px/1.2 Fredoka,sans-serif}
+.plist .pm{font-size:13px;color:var(--dim)}
+.plist .pst{display:inline-block;font:800 12px/1 Nunito,sans-serif;border-radius:999px;padding:4px 8px;background:#ffffff18;color:var(--ink)}
+.plist .hot .pst{background:#2ee6a6;color:#06281f}
+.plist p{margin:0;font-size:15px}
+.md{font-size:15px;line-height:1.5}
+.md h3,.md h4{font-family:Fredoka,sans-serif;font-weight:600;margin:14px 0 6px;color:var(--accent)}
+.md h3{font-size:19px}.md h4{font-size:16px}
+.md p{margin:6px 0}.md ul{margin:6px 0;padding-left:20px}
+.md table{border-collapse:collapse;font-size:13px}.md td,.md th{border:1px solid var(--line);padding:4px 6px;text-align:left}
+.md .scroll{overflow-x:auto}
+/* clock + inbox */
+.clock{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;font-size:14px;color:var(--dim)}
+.clock b{color:#4be08a;font-family:Fredoka,sans-serif;font-weight:600}
+.clock span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#4be08a;margin-right:6px;vertical-align:1px}
+.ilist{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.ilist li{background:var(--hull);border:2px solid var(--line);border-left:5px solid #4be08a;border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+.ilist .im{font-size:13px;color:var(--dim)}
+.ilist .im a{color:#9fd3ff}
+.ilist q{font-size:15px;quotes:none;color:var(--ink)}
+.ilist .ir{background:#fff;color:#121a33;border-radius:12px;padding:8px 10px;font-weight:700;font-size:15px}
+.ilist .ia{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ilist button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 16px;border-radius:10px;background:#4be08a;color:#06281f;font:800 14px/44px Nunito,sans-serif}
+.ilist button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ilist .ist{font:800 12px/1 Nunito,sans-serif;border-radius:999px;padding:4px 8px;background:#ffffff18}
+.ilist input{flex:1 1 100%;font:15px Nunito,sans-serif;background:#0b0f22;color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:8px}
+/* chain of command */
+.ship>.bridge,.ship>.deck{position:relative;z-index:1}
+.mrow{position:relative;display:flex;justify-content:center;padding:12px 12px 2px;background:color-mix(in srgb,var(--c) 10%,transparent)}
+.mrow::after{content:"";position:absolute;left:50%;bottom:-12px;width:2px;height:14px;margin-left:-1px;background:var(--c);opacity:.7}
+.manager{width:min(210px,70%)}
+.manager .fig{width:92px;height:100px}
+.manager .av{left:20px;width:52px;height:73px;bottom:22px}
+.manager .desk{background:linear-gradient(180deg,#7d7aa8,#53507a)}
+.manager .bubble{font-size:14px}
+.managerc{background:#10142a;color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}
+.wires{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible}
+.wires path{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.wires .under{stroke:#060a19;stroke-width:5}
+.wires .wire{stroke-width:2}
+.wires .flow{stroke:#fff;stroke-width:2.5;stroke-dasharray:1.5 11;opacity:.85}
+.chainnote{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--dim);font-size:13px;margin:6px 0 0}
+.brain{margin-top:12px;background:#0b1230;border:1px solid var(--line);border-left:4px solid #b07cff;border-radius:12px;padding:10px 14px}
+.brain h2{color:#cdb2ff}
+.bstats{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:6px;font-size:13px;color:var(--dim)}
+.bstats b{display:block;font:700 24px/1.1 Fredoka,sans-serif;color:var(--ink)}
+.bstats .hr b{font-size:15px;line-height:1.3;padding-top:4px}
+.brain p{margin:6px 0 0;font-size:14px;line-height:1.4}
+.brain p b{color:#cdb2ff;font-family:Fredoka,sans-serif;font-weight:600}
+.preport{color:var(--dim);font-size:14px;margin:-4px 0 12px}
+.preport b{color:var(--ink)}
+/* motion */
+@media (prefers-reduced-motion:no-preference){
+ .working .av{animation:bob 1.8s ease-in-out infinite}
+ .working .arm{animation:type .32s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}
+ .working .arm.r{animation-delay:.16s}
+ .working .desk::after{animation:blink 1.2s steps(2) infinite}
+ .waiting .av{animation:sway 3s ease-in-out infinite}
+}
+@media (prefers-reduced-motion:no-preference){.wires .flow{animation:flow 1.2s linear infinite}}
+@keyframes flow{to{stroke-dashoffset:12.5}}
+@keyframes bob{50%{transform:translateY(-3px)}}
+@keyframes type{to{transform:rotate(-14deg)}}
+@keyframes blink{50%{opacity:.45}}
+@keyframes sway{50%{transform:rotate(3deg)}}
+
+/* lower deck */
+.lower{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:#0e1634e6;border:2px solid var(--line);border-radius:18px;padding:16px 18px}
+.card h2{font-size:22px;margin-bottom:10px}
+.big{font:700 clamp(32px,5vw,44px)/1 Fredoka,sans-serif;color:var(--accent)}
+.gauge{height:16px;border-radius:999px;background:#0006;border:1px solid var(--line);overflow:hidden;margin:12px 0 8px}
+.gauge i{display:block;height:100%;background:linear-gradient(90deg,#ffb020,var(--accent));border-radius:999px}
+.kv{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--dim);font-size:14px}
+.kv b{color:var(--ink)}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.bar span:first-child{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track{position:relative;height:24px}
+.track i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--done)}
+.track i.top{background:var(--working)}
+.track em{position:absolute;top:2px;font-style:normal;font-weight:800;font-size:13px;padding-left:6px;white-space:nowrap}
+.note{color:var(--dim);font-size:13px;margin-top:10px}
+.hire{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hire li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;font-size:14px;line-height:1.35}
+.hire time{color:var(--dim);font-weight:700;font-size:13px}
+.hire b{display:block}
+.hire span{color:var(--dim)}
+.err{background:#3a1020;border:1px solid var(--blocked);border-radius:12px;padding:12px 14px}
+
+/* panel */
+.scrim{position:fixed;inset:0;background:#0009;z-index:9}
+.panel{position:fixed;z-index:10;right:0;top:0;bottom:0;width:min(380px,100%);background:var(--hull);border-left:2px solid var(--line);padding:20px 20px calc(24px + env(safe-area-inset-bottom,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-top:calc(20px + env(safe-area-inset-top,0px));overflow:auto;box-shadow:-20px 0 40px #0008}
+@media (max-width:600px){.panel{top:auto;left:0;width:100%;max-height:78vh;border-left:0;border-top:2px solid var(--line);border-radius:22px 22px 0 0;padding-left:max(20px,env(safe-area-inset-left,0px))}}
+.panel .x{all:unset;position:absolute;right:12px;top:calc(10px + env(safe-area-inset-top,0px));width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 24px/1 Fredoka,sans-serif;cursor:pointer;background:#ffffff12}
+.panel .x:focus-visible{outline:3px solid var(--accent)}
+.ph{display:flex;gap:14px;align-items:center;margin-bottom:12px;padding-right:44px}
+.ph svg{width:56px;height:78px;flex:none}
+.ph h2{font-size:26px}
+.ph p{margin:4px 0 0;color:var(--dim);font-size:14px}
+.pstat{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px;font-weight:800;font-size:14px}
+.ptask{background:var(--bubble);color:var(--bubbleInk);border-radius:12px;padding:10px 12px;font-weight:700;margin:0 0 14px}
+.panel h3{font-size:16px;color:var(--accent);margin:0 0 6px}
+.panel .brief{margin:0;font-size:15px}
+.panel code{font-size:13px;background:#0006;border-radius:4px;padding:1px 4px;overflow-wrap:anywhere}
+@media (max-width:520px){.bridge-in{grid-template-columns:1fr;justify-items:center}.bridge-in>div{width:100%}}
+</style>
+
+<header class="top"><div class="wrap">
+ <div class="brand"><h1>Blokko Studio</h1><p class="clock" id="clock"><b>Studio clock</b> <span>Episode run daily at 7:41 AM ET</span><span>Community Watch every hour at :14, 24/7</span></p></div>
+ <nav class="tabs" role="tablist" aria-label="Studio views">
+  <button role="tab" id="t-village" aria-controls="p-village" aria-selected="true">Village</button>
+  <button role="tab" id="t-pulse" aria-controls="p-pulse" aria-selected="false">Pulse <span class="tb" id="b-pulse"></span></button>
+  <button role="tab" id="t-agents" aria-controls="p-agents" aria-selected="false">Agents <span class="tb" id="b-agents"></span></button>
+  <button role="tab" id="t-needs" aria-controls="p-needs" aria-selected="false">Needs you <span class="tb hot" id="b-needs"></span></button>
+  <button role="tab" id="t-studio" aria-controls="p-studio" aria-selected="false">Studio</button>
+ </nav>
+</div></header>
+
+<section class="tabp band floorband" id="p-village" role="tabpanel" aria-labelledby="t-village"><div class="wrap">
+ <div class="hud" role="toolbar" aria-label="Village controls">
+  <button id="vzoom" type="button" aria-pressed="false">Zoom out (Z)</button>
+  <button id="vcallbtn" type="button">Call someone (C)</button>
+  <button id="vmeet" type="button" aria-pressed="false">Meeting (M)</button>
+  <button id="vtodo" type="button">Hand out a task</button>
+  <button id="vnames" type="button" aria-pressed="true">Names</button>
+  <button id="vtasks" type="button" aria-pressed="false">Tasks overhead</button>
+ </div>
+ <div class="floorwrap vwrap">
+  <canvas id="village" tabindex="0" role="img" aria-label="Pixel village: the Town Hall and plaza in the middle, one house per department around it; you walk around and talk to the studio's managers and workers"></canvas>
+  <div id="vpad" class="vpad" aria-label="Move">
+   <button type="button" data-d="u" aria-label="Up">▲</button><button type="button" data-d="l" aria-label="Left">◀</button><button type="button" data-d="r" aria-label="Right">▶</button><button type="button" data-d="d" aria-label="Down">▼</button>
+  </div>
+  <button id="vtalk" class="vtalk" type="button" disabled>Talk</button>
+  <div id="vcall" class="vcall" hidden></div>
+  <div id="vbox" class="vbox" hidden role="dialog" aria-labelledby="vname">
+   <button id="vclose" class="vx" type="button" aria-label="Close">×</button>
+   <div id="vbody"><b id="vname"></b><span id="vrole"></span></div>
+   <div id="vans" class="vans" aria-live="polite"></div>
+   <div id="vchips" class="vchips"></div>
+   <form id="vform"><input id="vin" autocomplete="off" aria-label="Your message"><button id="vsend" type="submit">Send</button></form>
+  </div>
+ </div>
+ <p id="vhint" class="floornote">Walk up to someone to talk</p>
+ <ul id="vnotes" class="vnotes" aria-label="Village notes"></ul>
+ <p class="floornote">Arrow keys or WASD to walk (Shift runs), or tap where to go. T talks, C calls a manager, M holds a meeting, Z zooms out. Your chief of staff, the Studio Director, follows you.</p>
+</div></section>
+
+<section class="tabp band" id="p-pulse" role="tabpanel" aria-labelledby="t-pulse" hidden><div class="wrap">
+ <div id="pulse-head"><p class="empty2">Loading the latest numbers…</p></div>
+ <div class="plgrid" id="pulse-list"></div>
+ <p class="note" id="pulse-src"></p>
+ <div class="sgrid" style="margin-top:20px">
+  <div class="card"><h2>Signals, in plain words</h2><ul class="howl">
+   <li><b class="sg breakout">Breakout</b> 1.5× our usual views at the same age: YouTube is widening the audience.</li>
+   <li><b class="sg climbing">Climbing</b> views per hour going up: it passed a test round.</li>
+   <li><b class="sg second_wave">Second wave</b> an older Short suddenly picks up again.</li>
+   <li><b class="sg steady">Steady</b> about the same speed.</li>
+   <li><b class="sg slowing">Slowing</b> speed halved. Bad in the first 24 h, normal after day 2.</li>
+   <li><b class="sg stalled">Stalled</b> under 1 view an hour. Bad in the first 24 h, normal after day 2.</li></ul></div>
+  <div class="card"><h2>What only YouTube Studio shows</h2><ul class="howl">
+   <li><b>Viewed vs swiped away:</b> good if higher than our average, bad if lower (the first second lost them).</li>
+   <li><b>Average % viewed:</b> good near or over 100% (people loop it), weak under ~50%.</li>
+   <li><b>Retention graph:</b> bad if there’s a cliff in the first 3 s or a slide at 30–40 s.</li>
+   <li><b>Subscribers per 1,000 views:</b> should go up episode to episode.</li>
+   <li>Send these screenshots each morning; the studio compares them with our own average.</li></ul></div>
+ </div>
+</div></section>
+
+<section class="tabp band" id="p-agents" role="tabpanel" aria-labelledby="t-agents" hidden><div class="wrap">
+ <p class="lead2" id="count"></p>
+ <div class="legend" aria-label="Status lights">
+  <span><i class="dot working"></i>Working</span><span><i class="dot blocked"></i>Blocked</span><span><i class="dot waiting"></i>Waiting</span><span><i class="dot done"></i>Done</span><span><i class="dot"></i>Idle</span>
+ </div>
+ <div id="board"></div>
+ <h2 class="sect" style="margin-top:28px">By department</h2>
+ <div class="ship" id="ship"></div>
+</div></section>
+
+<section class="tabp band" id="p-needs" role="tabpanel" aria-labelledby="t-needs" hidden><div class="wrap">
+ <p class="empty2" id="needs-empty" hidden>Nothing needs you right now.</p>
+ <div id="props-band" hidden>
+  <h2 class="sect">Proposals waiting for your yes</h2>
+  <ul class="plist" id="props"></ul>
+ </div>
+ <div id="inbox-band" hidden>
+  <h2 class="sect">Reply inbox</h2>
+  <p class="floornote" style="margin:-4px 0 12px">New YouTube comments with a reply the Community Lead drafted. Copy it and post it from the channel yourself; it’s marked posted on the next run. Claude never posts.</p>
+  <ul class="ilist" id="inbox"></ul>
+ </div>
+ <div id="vtodopanel" class="todo">
+  <h2 class="sect">Your to-do list for the studio</h2>
+  <form id="vtaskform"><label for="vtaskin">New task</label><div class="row"><input id="vtaskin" maxlength="500" autocomplete="off" placeholder="e.g. Make ep08 a Halloween story"><button type="submit">Hand it out</button></div></form>
+  <p id="vtaskmsg" class="tmsg">The Director routes it to the right manager. Saved tasks are picked up by the next daily run.</p>
+  <ul id="vtasklist" class="tlist"></ul>
+ </div>
+</div></section>
+
+<section class="tabp band" id="p-studio" role="tabpanel" aria-labelledby="t-studio" hidden><div class="wrap sgrid">
+ <div class="card wide"><h2>What’s going on</h2><p class="today" id="today">Loading…</p><p class="note" id="upd"></p><p class="clock" id="clock2"></p><div id="dirnote"></div><h3 class="h3">Today’s episode pipeline</h3><ol class="pipe" id="pipe"></ol></div>
+ <div class="card wide research"><h2>Rival research: Bloxy Productions &amp; TeamDeam</h2>
+  <div class="rgrid"><div><div class="big" style="color:#2ee6a6">496k</div><p class="note" style="margin-top:2px">Bloxy subscribers in 10 weeks</p></div><div><div class="big" style="color:#2ee6a6">2:30–3:00</div><p class="note" style="margin-top:2px">their Short length (ours 60–70 s)</p></div><div><div class="big" style="color:#2ee6a6">1–5 a day</div><p class="note" style="margin-top:2px">uploads, plus compilations</p></div></div>
+  <ul class="howl" style="margin-top:12px"><li><b>Story engine:</b> strange rule → 15–25 s of jokes about the world → “everyone except me” → deadline → planted clues → twist that re-reads them → the rule’s loophole wins in public.</li><li><b>Hidden call to action:</b> the last line sends the viewer to act in real life (send it to mom, check your own name). Nobody says “subscribe”.</li></ul>
+  <button type="button" class="btn" id="rsbtn">Read the full report</button> <button type="button" class="btn" id="rtbtn" style="background:#ffd23f;color:#22200a">Roblox trends report</button></div>
+ <div class="card"><h2>How the studio works</h2><ul class="howl">
+  <li><b>You own it.</b> The Studio Director runs it as your chief of staff: Director → 8 Managers → Leads → agents.</li>
+  <li><b>Every morning at 7:41 AM ET</b> the daily run makes the episode: data, script, art, animation, sound, packaging, comments, then the Director’s final review.</li>
+  <li><b>Every hour at :14</b> the Community Watch drafts replies to new comments for you to post.</li>
+  <li><b>The Studio Brain</b> keeps lessons, scored decisions and feedback, so nothing you correct gets corrected twice.</li>
+  <li><b>You decide</b> anything public, anything that costs money, and every proposal.</li></ul></div>
+ <div class="card"><h2>Rules</h2><ul class="howl" id="rules">
+  <li>Nothing is posted, sent or spent without your yes. Claude never posts.</li>
+  <li>Natural skin tones, modern Roblox look. Never yellow skin, never LEGO.</li>
+  <li>Pure Roblox look for every episode (big blocky R6 arms); up to ~90 s, fully animated, “Numbers” the whole way, title starts “In This World”.</li>
+  <li>Dumb jokes kids like all the way through, about one every 10 s, middle included.</li>
+  <li>Every story hides a call to action in its ending. The narrator never asks for likes, comments or subscribes.</li>
+  <li>Never auto-retry a failed generation; one fix round per gate.</li></ul></div>
+ <div class="card"><h2>Credits</h2><div id="credits"></div></div>
+ <div class="card"><h2>Views, last 48 h</h2><div id="views"></div></div>
+ <div class="card"><h2>Studio Brain</h2><div id="brainc"></div></div>
+ <div class="card wide hirec"><h2>Hiring log</h2><ul class="hire" id="hire"></ul></div>
+</div></section>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="pname" hidden>
+ <button class="x" id="px" aria-label="Close">×</button>
+ <div id="pbody"></div>
+</aside>
+
+<script>
+{
+const HIRES=[
+ ["Dec 16","Head Writer, Art Director, Producer","First managers: owner asked for review gates"],
+ ["Dec 17","Data Manager + Analyst","Owner wants decisions from data"],
+ ["Dec 17","Comment Manager","Comments drive engagement"],
+ ["Dec 17","Studio Director","A big manager who hires and keeps everyone on track"],
+ ["Dec 17","Animation Lead, Clip Animator, Motion QA","Fully animated format needs its own owner and quality gate"],
+ ["Dec 17","Release Scheduler","Posting time was guessed; Realtime showed a 9 AM–3 PM window"],
+ ["Dec 17","Trend Scout, Hook Scout","Type C needs a steady supply of proven hooks"],
+ ["Dec 17","Pipeline Mechanic","The hook-card bug shipped once; someone must own tool bugs"],
+ ["Dec 17","Packaging Lead","Titles and thumbnails had no owner; “In This World” wins"],
+ ["Dec 17","Animation Manager","Every department gets a full manager; owns “every paid clip plays in the cut”"],
+ ["Dec 17","Sound & Edit Manager","Owns hook card, captions and checks"],
+ ["Dec 17","Packaging Manager","Owns title, thumbnail and caption"],
+ ["Dec 17","Operations Manager (was Producer)","Does the pre-check; the Director now approves"],
+ ["Dec 17","Ops Lead","Runs Budget Keeper, Pipeline Mechanic and Archivist day to day"],
+ ["Dec 17","Renames","Writers’ Room, Art and Growth Managers; Art Lead; Community Lead"],
+ ["Dec 17","Studio Brain","Lessons, scored decisions and Director feedback in studio/brain/"],
+ ["Dec 17","Strategy Manager","Someone thinking about where the channel goes next, not just today’s Short"],
+ ["Dec 17","Compilation Strategist","10–12 min “In This World” compilations from our Shorts"],
+ ["Dec 17","Gameplay Strategist","Works out what a gameplay strategy looks like for Blokko"],
+ ["Dec 17","Channel Researcher","Owner: study how Bloxy Productions and TeamDeam write and grow so fast"],
+ ["Dec 17","Hype Editor","Owner: someone who keeps the script and narration moving and hyped, with the CTA in it"],
+ ["Dec 17","Test Planner","Owner: one A/B test at a time, so every episode teaches us something"],
+ ["Dec 17","Roblox Trend Researcher","Owner: find the hot new Roblox gameplay we could turn into stories"],
+ ["Dec 17","Script Factory (Writers’ Room)","10 scripts a round, a kid audience panel, critics and a Head Critic, a 7-day slate"],
+ ["Dec 17","Genre Desks, Genre Critics, Punch-up Writer, Story Researcher, Kid Viewer 11–13, Comedy Scout","Writers’ Room upgrade: better stories, a joke every 10 s, rival playbook"]
+];
+const BRIEF={
+ "Studio Director":"Runs the studio. Opens each day by reading the Studio Brain and setting each Manager’s goal, does the final review of every episode (APPROVE or SEND BACK, one round), routes every note to ONE Manager in <code>brain/FEEDBACK.md</code>, logs scored predictions in <code>brain/DECISIONS.md</code>, and closes by updating agents.json, DAILY.md and this page. Hires and retires. Brief: <code>managers/studio_director.md</code>.",
+ "Writers' Room Manager":"Owns script quality and reports to the Director. Reviews every script before credits are spent: new premise and twist, a world rule that makes people curious, kid-safe. Turns each Director note into a rule in LESSONS.md the same run. Brief: <code>managers/story_manager.md</code>.",
+ "Head Writer":"Leads the Writers’ Room day to day: runs the Hook Scout, Script Writer and Series Keeper and reports to the Writers’ Room Manager. Outputs <code>script.txt</code>, HOOKS.md, BLOKKO_SERIES.md.",
+ "Hook Scout":"Each Sunday runs /yt-viral on 5–10 rival “In this world” / Roblox story channels (public data via Apify) and adds the top 3 outlier hooks to HOOKS.md with views and multiple.",
+ "Script Writer":"Writes the script per PRODUCTION.md and voice.md: 205–240 words (60–70 s), hero acts at least every 5 s.",
+ "Series Keeper":"Keeps BLOKKO_SERIES.md true: characters, looks, open threads, and what Part 2 must pay off.",
+ "Art Manager":"Owns the look and reports to the Director. Runs Gate A on the plan before credits (budget, pacing) and Gate B on the render before delivery. Brief: <code>managers/visual_manager.md</code>.",
+ "Art Lead":"Runs the Character Keeper, Scene Painter and Face Artist day to day; reports to the Art Manager.",
+ "Character Keeper":"Owns <code>assets/characters/*</code> and the character table; rejects any off-model, yellow-skin or LEGO image.",
+ "Scene Painter":"Makes the base scene images (PRODUCTION.md 4c).",
+ "Face Artist":"Makes the face-swap variants (PRODUCTION.md 4c).",
+ "Animation Manager":"Owns the motion of every episode and reports to the Director. Approves the clip plan before credits (about 22 Grok Video Lite clips, hero action every 5 s), runs the 3-clip pilot rule and owns “every paid clip plays in the cut”. Brief: <code>managers/animation_manager.md</code>.",
+ "Animation Lead":"Runs the 3-clip Grok Video Lite pilot, then the batch (PRODUCTION.md 4c). Owns the motion score check (every clip ≥ 20) and the still fallback. Never auto-retries. Reports to the Animation Manager.",
+ "Clip Animator":"Writes full-body action prompts with camera moves for every clip.",
+ "Motion QA":"Scores and frame-checks every clip: hands, faces, on-model. 20+ to pass.",
+ "Sound & Edit Manager":"Owns how the episode sounds and cuts together; reports to the Director. Before SHIP: Liam narration, “Numbers” the whole video, the hook card shows the whole line, captions spelled right. Brief: <code>managers/post_manager.md</code>.",
+ "Post Lead":"Runs Voice, Music Mixer and Editor: <code>pipeline/audio.sh</code>, <code>pipeline/mix.sh</code>, <code>pipeline/render.py</code>. Reports to the Sound & Edit Manager. Output: <code>audio_mix.mp3</code>, <code>final.mp4</code>.",
+ "Voice":"Records the narration with <code>pipeline/audio.sh</code>.",
+ "Music Mixer":"Mixes with <code>pipeline/mix.sh</code>: “Numbers” the whole way.",
+ "Editor":"Renders with <code>pipeline/render.py</code>; pacing check, hook card fully shown, captions spelled right.",
+ "Packaging Manager":"Owns what people see before they tap: title, thumbnail, caption. Title starts “In This World, …”, under 50 characters; 2–3 options linted with /yt-package. Reports to the Director. Brief: <code>managers/packaging_manager.md</code>.",
+ "Packaging Lead":"Runs the Title Writer and Thumbnail Designer day to day; reports to the Packaging Manager. Output: <code>metadata.md</code>, <code>thumbnail.jpg</code>.",
+ "Title Writer":"Title starts “In This World, …” (the data says it wins), under 50 characters, emojis; linted with /yt-package title.py.",
+ "Thumbnail Designer":"Thumbnail with 2–4 words plus a sticker and a new colour scheme each time; linted with /yt-package.",
+ "Growth Manager":"Owns the numbers and reports to the Director. Reads the data, gives the Director what is needed to score past calls in DECISIONS.md, never generates, uploads or comments publicly. Brief: <code>managers/data_manager.md</code>.",
+ "Community Lead":"Runs the comment section of every Short: writes comments and replies in the channel’s voice, the owner posts them. Kid-safe, no fake accounts. Reports to the Growth Manager. Output: <code>comments.md</code>. Brief: <code>managers/comment_manager.md</code>.",
+ "Analyst":"The Growth Manager’s morning pull and report.",
+ "Trend Scout":"Weekly scan for outlier videos in the niche, on Sundays.",
+ "Release Scheduler":"Gives ONE post time per episode and sticks to it, changing it only when new data arrives (and saying why). Uses the Studio Realtime data (window 8:30 AM–12:30 PM ET) and logs actual post times in LOG.md.",
+ "Operations Manager":"Runs Operations and the rules pre-check before the Director’s final review: every check must pass, including <code>check_assets.py</code> and <code>check_pacing.py</code>. Its SHIP/HOLD is a recommendation; the Director approves. Brief: <code>managers/main_manager.md</code>.",
+ "Ops Lead":"Runs the Budget Keeper, Pipeline Mechanic and Archivist day to day; reports to the Operations Manager.",
+ "Budget Keeper":"Higgsfield balance before and after, <code>ledger.csv</code>, days of credits left.",
+ "Pipeline Mechanic":"Fixes broken tools (example: the hook card that dropped “POWER.”) and writes the check that enforces each lesson (example: <code>check_assets.py</code>).",
+ "Strategy Manager":"Head of Strategy: where the channel goes next, beyond today’s Short. Writes proposals in <code>studio/strategy/</code> (5-line summary, options with evidence, ONE recommendation with a test, a start date and the number that decides it, and the cost in credits, money and owner hours). Never posts or spends on tests without the owner’s yes. Brief: <code>managers/strategy_manager.md</code>.",
+ "Compilation Strategist":"Plans long-form “In This World” compilations (10–12 min) from our Shorts: when there’s enough footage, 16:9 format, order, chapters, music rights, title and thumbnail. Owns <code>studio/strategy/compilation.md</code>.",
+ "Gameplay Strategist":"Works out what gameplay content means for Blokko (story over real gameplay, our own game, etc.) and proposes one test. Owns <code>studio/strategy/gameplay.md</code>.",
+ "Channel Researcher":"Studies the two fastest-growing rivals, Bloxy Productions and TeamDeam: every Sunday pulls their newest Shorts and videos (public data via Apify), tracks subs, views per video, upload rate and outliers, breaks the top 3 new outliers into hook, setup, conflict, re-hooks, twist and loop, and adds what transfers to HOOKS.md and LESSONS.md as “rival research”. Never copies a story, character or line. Reports to the Strategy Manager. Output: <code>studio/research/rival_storytelling.md</code>.",
+ "Hype Editor":"Watches the Script Writer and the Voice so the story keeps moving and gets more exciting. Every script follows the beat map: hook → what’s going on → who’s the bad guy → hype it up → BOOM → the trade-off → hidden call to action. Gate 1 checks the script before credits are spent, gate 2 checks the narration’s pace. Can send a script or narration back once per episode with exact line fixes. Tool: <code>pipeline/check_story.py</code>. Reports to the Writers’ Room Manager. Brief: <code>managers/hype_editor.md</code>.",
+ "Test Planner":"Comes up with the studio’s A/B tests and runs them one at a time: each episode changes ONE thing (an “In my town” opening, a hook style, a post time…), with a prediction and a 48 h check. Owns <code>studio/brain/AB_TESTS.md</code> (rules plus the test backlog). Reports to the Growth Manager.",
+ "Roblox Trend Researcher":"Every Sunday finds what kids are playing and watching on Roblox right now (public YouTube data) and turns the mechanic or feeling of each trend into “In this world” story ideas. 3 of every 10 factory scripts are trend-based. Never uses a game’s name, characters, logos, maps or catchphrases. Reports to the Strategy Manager. Output: <code>studio/research/roblox_trends.md</code>.",
+ "Genre Desks (5×2)":"Ten writers in five genre desks (Comedy, Spooky, Heart, Superpower, Villain), two per desk. Each writes one new script per round from an outline table, with its own forced constraint, the hidden-CTA header and the beat map. Part of the Script Factory (<code>managers/script_factory.md</code>).",
+ "Genre Critics (5)":"One critic per genre desk. Scores each script on a weighted table and gives the 3 most valuable fixes as rewritten lines, never a full rewrite.",
+ "Punch-up Writer":"The jokes pass: makes sure there’s a dumb joke kids like at least every 10 seconds, middle included.",
+ "Story Researcher":"Every Sunday pulls rival transcripts and keeps <code>studio/research/rival_playbook.md</code> current, so the writers work from what the top channels actually do.",
+ "Kid Viewer":"Reads every script as an 8–10-year-old who plays Roblox every day: where would I swipe away, what’s funny, what’s confusing, which words are too hard.",
+ "Kid Viewer 11–13":"Reads every script as an 11–13-year-old: flags anything cringe or babyish, and where they’d swipe away.",
+ "Comedy Scout":"Lists every joke with its second-mark and flags any gap over 10 seconds.",
+ "Story Analyst":"Checks plot logic, the beat map timing and that every setup pays off.",
+ "Retention Analyst":"Checks the first 3 seconds, the 30–40 s danger zone (where our first episodes lost ~40%), the pace and the ending loop.",
+ "Production Analyst":"Checks each script can be animated in the pure Roblox look on budget, and flags storyboard risks.",
+ "Shortlister":"Ranks the 10 scripts by the panel’s FRESH votes (<code>pipeline/tomatometer.py</code>) and keeps the top 3, mixing themes.",
+ "Story Critic":"Picks 2 of the 3 shortlisted scripts, with the genre critics’ scores.",
+ "Script Editor":"Applies the critics’ fixes, rewrites every join to “but / so / except” (never “and then”) and fills any sagging stretch with a new beat.",
+ "Head Critic":"Final read. Certifies a script only if every story criterion scores 8 or more, and ranks main vs backup.",
+ "Slate Keeper":"Keeps <code>studio/scripts/SLATE.md</code> 7 days ahead: a main and a backup script for each day, themes spread across the week.",
+ "Archivist":"Commits text files and thumbnails only, never videos or the Numbers track; pushes."
+};
+const SKIN=["#f3cfb3","#e8b48f","#d19a6e","#b07a52","#8d5a3b","#6b4129","#f0c3a0","#c58c63"];
+const HAIR=["#2b1d14","#4a2e1b","#6b4423","#1a1a1a","#a0522d","#d8b06a","#3b2a20","#7a3b1e"];
+const PANTS=["#2a3350","#33405f","#1f2a3d","#3d3550"];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const hash=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h};
+const ST=["working","done","waiting","idle","blocked"];
+const stat=s=>ST.includes(s)?s:"idle";
+const LABEL={working:"Working",done:"Done",waiting:"Waiting",idle:"Idle",blocked:"Blocked"};
+
+function avatar(name,shirt,cap){
+ const h=hash(name),sk=SKIN[h%SKIN.length],hr=HAIR[(h>>>3)%HAIR.length],pa=PANTS[(h>>>6)%PANTS.length],long=(h>>>9)%3===0;
+ return `<svg class="av" viewBox="0 0 40 56" aria-hidden="true">
+ <ellipse cx="20" cy="55" rx="13" ry="2" fill="#0006"/>
+ <rect x="12" y="38" width="7.5" height="16" fill="${pa}"/><rect x="20.5" y="38" width="7.5" height="16" fill="${pa}"/>
+ <rect x="16.5" y="38" width="3" height="16" fill="#0002"/><rect x="25" y="38" width="3" height="16" fill="#0003"/>
+ <rect x="10" y="22" width="20" height="17" fill="${esc(shirt)}"/><rect x="24" y="22" width="6" height="17" fill="#0003"/><rect x="10" y="22" width="20" height="2" fill="#fff3"/>
+ <g class="arm"><rect x="3" y="22" width="7" height="15" fill="${sk}"/><rect x="3" y="22" width="7" height="6" fill="${esc(shirt)}"/><rect x="3" y="22" width="2" height="15" fill="#fff2"/></g>
+ <g class="arm r"><rect x="30" y="22" width="7" height="15" fill="${sk}"/><rect x="30" y="22" width="7" height="6" fill="${esc(shirt)}"/><rect x="34" y="22" width="3" height="15" fill="#0002"/></g>
+ <rect x="11" y="4" width="18" height="17" rx="2" fill="${sk}"/><rect x="24" y="4" width="5" height="17" rx="1" fill="#0001"/>
+ <rect x="10" y="2" width="20" height="5.5" rx="1.5" fill="${hr}"/><rect x="10" y="2" width="3" height="${long?16:9}" fill="${hr}"/><rect x="27" y="2" width="3" height="${long?16:8}" fill="${hr}"/>
+ ${cap?`<rect x="9" y="0" width="22" height="5" rx="2" fill="${cap}"/><rect x="22" y="4" width="11" height="2" rx="1" fill="${cap}"/><rect x="18" y="1" width="4" height="3" fill="#fff8"/>`:""}
+ <rect x="15" y="10.5" width="2.6" height="3.6" rx=".6" fill="#1b1b1b"/><rect x="22.4" y="10.5" width="2.6" height="3.6" rx=".6" fill="#1b1b1b"/>
+ <rect x="15.5" y="11" width="1" height="1" fill="#fff"/><rect x="22.9" y="11" width="1" height="1" fill="#fff"/>
+ <path d="M16 16.2q4 3 8 0" stroke="#3a2015" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+</svg>`}
+
+let AG=[];
+const ROLE={manager:"Manager",lead:"Lead"};
+function station(a,dept,color,role,up){
+ const i=AG.push({a,dept,color,role,up})-1,s=stat(a.status);
+ return `<button class="st ${s} ${role}" style="--c:${esc(color)}" data-i="${i}" aria-haspopup="dialog">
+ <span class="bwrap"><span class="bubble">${esc(a.task)}</span></span>
+ <span class="fig">${avatar(a.name,color,role==="director"?"#ffd23f":role==="manager"?"#10142a":"")}<span class="desk"></span></span>
+ <span class="tag"><i class="dot"></i><span>${esc(a.name)}</span>${ROLE[role]?`<span class="chip ${role}c">${ROLE[role]}</span>`:""}${a.new?`<span class="chip newh">New hire</span>`:""}</span>
+ <span class="sr">${LABEL[s]}. Open brief.</span>
+</button>`}
+
+function render(d){
+ AG=[];
+ document.getElementById("today").textContent=d.today||"";
+ document.getElementById("upd").textContent=d.updated?"Roster updated "+d.updated:"";
+ const deps=d.departments||[];
+ const dir=d.director||{name:"Studio Director",status:"idle",task:""};
+ const people=[{a:dir,dept:"Bridge",color:"#ffd23f",role:"director",up:"Owner"}];
+ deps.forEach(x=>{const m=x.manager,l=x.lead;if(m)people.push({a:m,dept:x.name,color:x.color,role:"manager",up:dir.name});if(l)people.push({a:l,dept:x.name,color:x.color,role:"lead",up:m?m.name:dir.name});(x.agents||[]).forEach(a=>people.push({a,dept:x.name,color:x.color,role:"agent",up:(l||m||dir).name}))});
+ const n=k=>people.filter(p=>stat(p.a.status)===k).length;
+ document.getElementById("count").textContent=`${people.length} on the team · ${n("working")} working right now · ${n("waiting")} waiting · ${n("blocked")} blocked · ${people.filter(p=>p.a.new).length} new today`;
+ document.getElementById("b-agents").textContent=n("working")||"";
+ // status board
+ const GROUPS=[["working","Working right now"],["blocked","Blocked"],["waiting","Waiting"],["done","Done today"],["idle","Idle"]];
+ document.getElementById("board").innerHTML=GROUPS.map(([k,title])=>{const g=people.filter(p=>stat(p.a.status)===k);if(!g.length)return "";
+  return `<section class="grp"><h3><i class="dot ${k}"></i>${title} <span class="tb">${g.length}</span></h3><div class="cards">${g.map(p=>{const i=AG.push(p)-1;
+   return `<button class="ac" style="--c:${esc(p.color)}" data-i="${i}" aria-haspopup="dialog">${avatar(p.a.name,p.color,p.role==="director"?"#ffd23f":p.role==="manager"?"#10142a":"")}<span><b>${esc(p.a.name)}</b>${ROLE[p.role]?`<span class="chip ${p.role}c" style="--c:${esc(p.color)}">${ROLE[p.role]}</span>`:""}${p.a.new?`<span class="chip newh">New hire</span>`:""}<span class="ar">${esc(p.dept==="Bridge"?"Runs the studio":p.dept)}</span></span><span class="at">${esc(p.a.task||"")}</span></button>`}).join("")}</div></section>`}).join("");
+ // by department
+ const mods=deps.map(x=>{const m=x.manager,l=x.lead;
+  return `<section class="mod" style="--c:${esc(x.color)}" aria-label="${esc(x.name)}">
+  <header><h3>${esc(x.name)}</h3><small>${[m,l,...(x.agents||[])].filter(Boolean).length} crew</small></header>
+  ${m?`<div class="mrow">${station(m,x.name,x.color,"manager",dir.name)}</div>`:""}
+  <div class="floor">${l?station(l,x.name,x.color,"lead",m?m.name:dir.name):""}${(x.agents||[]).map(a=>station(a,x.name,x.color,"agent",(l||m||dir).name)).join("")}</div></section>`}).join("");
+ document.getElementById("ship").innerHTML=`<div class="deck">${mods}</div>`;
+ // studio tab
+ document.getElementById("dirnote").innerHTML=dir.note?`<p class="change"><b>Director’s note:</b> ${esc(dir.note)}</p>`:"";
+ document.getElementById("pipe").innerHTML=(d.pipeline||[]).map((p,k)=>`<li class="${esc(p.state)}"><b>${k+1}. ${esc(p.step)}</b><i>${esc(p.state)}</i></li>`).join("");
+ const br=d.brain;
+ document.getElementById("brainc").innerHTML=br?`<div class="bstats"><span><b>${esc(br.lessons??"–")}</b>lessons</span><span><b>${esc(br.decisions_open??"–")}</b>open decisions</span><span class="hr"><b>${esc(br.hit_rate??"–")}</b>hit rate</span></div>
+  ${br.latest_lesson?`<p class="note"><b>Latest lesson:</b> ${esc(br.latest_lesson)}</p>`:""}${br.latest_feedback?`<p class="note"><b>Latest feedback:</b> ${esc(br.latest_feedback)}</p>`:""}`:`<p class="note">No brain data yet.</p>`;
+ window.studioFloor?.set(d,AG);
+ renderProposals(d.proposals);
+ const c=d.credits||{},left=+c.left||0,mo=+c.month||1,per=+c.per_episode||0;
+ document.getElementById("credits").innerHTML=`<div class="big">${left.toLocaleString("en-US")}</div>
+  <div class="gauge" role="img" aria-label="${Math.round(left/mo*100)}% of the month left"><i style="width:${Math.max(0,Math.min(100,left/mo*100))}%"></i></div>
+  <div class="kv"><span>left of <b>${mo.toLocaleString("en-US")}</b> this month</span><span><b>${Math.max(0,mo-left).toLocaleString("en-US")}</b> spent</span><span><b>${per}</b> per episode</span>${per?`<span>about <b>${Math.floor(left/per)}</b> episodes left at one a day</span>`:""}</div>`;
+ const nums=d.numbers||[],mx=Math.max(1,...nums.map(v=>+v.views||0)),tot=nums.reduce((a,v)=>a+(+v.views||0),0);
+ document.getElementById("views").innerHTML=`<div class="big" style="color:#4be08a">${tot.toLocaleString("en-US")}</div><p class="note" style="margin-top:2px">views across ${nums.length} Shorts</p><div class="bars" style="margin-top:10px">${nums.map((v,k)=>{const w=(+v.views||0)/mx*100;const lab=(+v.views||0).toLocaleString("en-US");
+  return `<div class="bar"><span title="${esc(v.ep)}">${esc(v.ep)}</span><span class="track"><i class="${k===0?"top":""}" style="width:${w}%"></i><em style="left:${w>70?0:w}%;${w>70?"color:#10142a":""}">${lab}</em></span></div>`}).join("")}</div>
+  ${d.numbers_note?`<p class="note">${esc(d.numbers_note)}</p>`:""}`;
+ needsBadge();
+}
+function needsBadge(){const pr=(window._props||[]).filter(x=>x.status==="director approved").length,ib=(window.studioInbox?.()||[]).length,tk=window._newTasks||0,t=pr+ib+tk;
+ document.getElementById("b-needs").textContent=t||"";const e=document.getElementById("needs-empty");if(e)e.hidden=!!(pr+ib)}
+window.needsBadge=needsBadge;
+document.getElementById("hire").innerHTML=HIRES.slice().reverse().map(h=>`<li><time>${esc(h[0])}</time><div><b>${esc(h[1])}</b><span>${esc(h[2])}</span></div></li>`).join("");
+
+const panel=document.getElementById("panel"),scrim=document.getElementById("scrim");
+let last=null;
+let LESSONS={};
+fetch("lessons.md",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{let cur=null;
+ for(const line of t.split("\n")){const h=line.match(/^##\s+(.+)/);if(h){cur=h[1].trim();LESSONS[cur]=[];continue}
+  if(!cur)continue;if(/^- /.test(line))LESSONS[cur].push(line.slice(2));else if(/^\s+\S/.test(line)&&LESSONS[cur].length)LESSONS[cur][LESSONS[cur].length-1]+=" "+line.trim()}}).catch(()=>{});
+const md=x=>esc(x).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>").replace(/`(.+?)`/g,"<code>$1</code>");
+function lessonsFor(dept){const L=LESSONS[dept==="Bridge"?"Whole studio":dept];if(!L||!L.length)return "";
+ return `<h3 style="margin-top:16px">What ${dept==="Bridge"?"the whole studio":"this department"} has learned</h3><ul class="lessons">${L.slice(0,6).map(x=>`<li>${md(x)}</li>`).join("")}</ul>`}
+const PST={"draft":"Draft","director approved":"Director approved: needs your yes","owner yes":"You said yes","owner no":"You said no","live":"Live","scored":"Scored"};
+function servedPath(f){const m=String(f||"").match(/(?:^|\/)studio\/(.+\.md)$/)||String(f||"").match(/^([\w\-\/]+\.md)$/);const p=m?m[1]:"";return /^[\w\-]+(\/[\w\-]+)*\.md$/.test(p)?p:""}
+function renderProposals(list){window._props=Array.isArray(list)?list:[];const band=document.getElementById("props-band"),ul=document.getElementById("props");
+ if(!Array.isArray(list)||!list.length){band.hidden=true;return}band.hidden=false;ul.textContent="";
+ const order=x=>x.status==="director approved"?0:x.status==="draft"?1:2;
+ list.slice().sort((a,b)=>order(a)-order(b)).forEach(pr=>{const li=document.createElement("li");if(pr.status==="director approved")li.className="hot";
+  const bt=document.createElement("button");bt.type="button";
+  const st=document.createElement("span");st.className="pst";st.textContent=PST[pr.status]||pr.status||"";
+  const t=document.createElement("b");t.textContent=pr.title||pr.id||"Proposal";
+  const m=document.createElement("span");m.className="pm";m.textContent=pr.owner?"From "+pr.owner:"";
+  const sm=document.createElement("p");sm.textContent=pr.summary||"";
+  bt.append(st,t,m,sm);bt.onclick=()=>{last=bt;openProposal(pr)};li.append(bt);ul.append(li)})}
+function mdToHtml(src){const out=[];let list=false,tbl=[];const inl=x=>esc(x).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>").replace(/`(.+?)`/g,"<code>$1</code>");
+ const flushT=()=>{if(!tbl.length)return;const rows=tbl.filter(r=>!/^\|?\s*:?-{2,}/.test(r)).map(r=>r.replace(/^\||\|$/g,"").split("|").map(c=>c.trim()));out.push(`<div class="scroll"><table>${rows.map((r,i)=>`<tr>${r.map(c=>i?`<td>${inl(c)}</td>`:`<th>${inl(c)}</th>`).join("")}</tr>`).join("")}</table></div>`);tbl=[]};
+ const L0=[];for(const ln of String(src).split("\n")){const prev=L0[L0.length-1];if(ln.trim()&&prev&&prev.trim()&&!/^\s*([-*]\s|\d+\.\s|#|\|)/.test(ln)&&!/^\s*(#|\|)/.test(prev))L0[L0.length-1]=prev+" "+ln.trim();else L0.push(ln)}
+ for(const line of L0){
+  if(/^\s*\|/.test(line)){if(list){out.push("</ul>");list=false}tbl.push(line.trim());continue}flushT();
+  const h=line.match(/^(#{1,4})\s+(.*)/);if(h){if(list){out.push("</ul>");list=false}out.push(`<${h[1].length<=2?"h3":"h4"}>${inl(h[2])}</${h[1].length<=2?"h3":"h4"}>`);continue}
+  const li=line.match(/^\s*(?:[-*]|\d+\.)\s+(.*)/);if(li){if(!list){out.push("<ul>");list=true}out.push(`<li>${inl(li[1])}</li>`);continue}
+  if(!line.trim()){if(list){out.push("</ul>");list=false}continue}
+  if(list){out.push("</ul>");list=false}out.push(`<p>${inl(line)}</p>`)}
+ flushT();if(list)out.push("</ul>");return out.join("")}
+async function openProposal(pr){
+ const path=servedPath(pr.file);
+ document.getElementById("pbody").innerHTML=`<div class="ph" style="padding-right:44px"><div><h2 id="pname">${esc(pr.title||"Proposal")}</h2><p>${esc(PST[pr.status]||pr.status||"")}${pr.owner?" · from "+esc(pr.owner):""}</p></div></div><p class="ptask">${esc(pr.summary||"")}</p><div class="md" id="pmd">${path?"Loading…":"No document attached."}</div>`;
+ panel.hidden=scrim.hidden=false;document.getElementById("px").focus();
+ if(!path)return;
+ try{const r=await fetch(path,{cache:"no-store"});if(!r.ok)throw 0;const t=await r.text();const el=document.getElementById("pmd");if(el)el.innerHTML=mdToHtml(t)}
+ catch(e){const el=document.getElementById("pmd");if(el)el.textContent="The full document isn't published yet; the next daily run adds it."}
+}
+let INBOX=[];
+function mdCells(line){return line.trim().replace(/^\||\|$/g,"").split("|").map(c=>c.trim())}
+function linkOf(cell){const m=cell.match(/\[([^\]]+)\]\((https:\/\/(?:www\.)?(?:youtube\.com|youtu\.be)\/[^)\s]+)\)(.*)/);return m?{text:m[1]+(m[3]||""),url:m[2]}:{text:cell.replace(/\[|\]\([^)]*\)/g,""),url:""}}
+fetch("reply_inbox.md",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{
+ const rows=t.split("\n").filter(l=>/^\s*\|/.test(l)).map(mdCells);if(rows.length<3)return;
+ const H=rows[0].map(h=>h.toLowerCase()),col=k=>H.findIndex(h=>h.includes(k));
+ const iF=col("found"),iV=col("video"),iC=col("commenter"),iT=col("their"),iR=col("repl"),iS=col("status");
+ INBOX=rows.slice(1).filter(r=>!/^:?-{2,}/.test(r[0]||"")).map(r=>({found:r[iF]||"",video:linkOf(r[iV]||""),who:r[iC]||"",text:r[iT]||"",reply:r[iR]||"",status:r[iS]||""}));
+ renderInbox();window.needsBadge?.()}).catch(()=>{});
+function renderInbox(){const band=document.getElementById("inbox-band"),ul=document.getElementById("inbox");
+ const open=INBOX.filter(x=>!/^posted\b/i.test(x.status));if(!open.length){band.hidden=true;return}band.hidden=false;ul.textContent="";
+ open.forEach(x=>{const li=document.createElement("li");
+  const m=document.createElement("span");m.className="im";m.append(`${x.found} · ${x.who} on `);
+  if(x.video.url){const a=document.createElement("a");a.href=x.video.url;a.target="_blank";a.rel="noopener";a.textContent=x.video.text;m.append(a)}else m.append(x.video.text);
+  const q=document.createElement("q");q.textContent="“"+x.text+"”";
+  const r=document.createElement("div");r.className="ir";r.textContent=x.reply;
+  const act=document.createElement("div");act.className="ia";const st=document.createElement("span");st.className="ist";st.textContent=x.status||"to post";
+  const bt=document.createElement("button");bt.type="button";bt.textContent="Copy reply";
+  bt.onclick=async()=>{try{await navigator.clipboard.writeText(x.reply);bt.textContent="Copied"}catch(e){let inp=act.querySelector("input");if(!inp){inp=document.createElement("input");inp.readOnly=true;inp.value=x.reply;inp.setAttribute("aria-label","Reply to copy");act.append(inp)}inp.focus();inp.select();bt.textContent="Selected: copy it"}setTimeout(()=>{bt.textContent="Copy reply"},2500)};
+  act.append(bt,st);li.append(m,q,r,act);ul.append(li)})}
+window.studioInbox=()=>INBOX.filter(x=>!/^posted\b/i.test(x.status));
+function etNow(){const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value]));return {h:+p.hour,m:+p.minute}}
+function mins(n){return n<60?`${n} min`:`${Math.floor(n/60)} h ${n%60} min`}
+function tickClock(){try{const {h,m}=etNow(),now=h*60+m;const toWatch=(14-m+60)%60||60;const toRun=((7*60+41)-now+1440)%1440||1440;
+ const c=document.getElementById("clock"),a=`Episode run daily at 7:41 AM ET (next in ${mins(toRun)})`,w=`Community Watch every hour at :14, 24/7 (next in ${mins(toWatch)})`;c.children[1].textContent=a;c.children[2].textContent=w;
+ const c2=document.getElementById("clock2");if(c2){c2.textContent="";for(const t of [a,w]){const sp=document.createElement("span");sp.textContent=t;c2.append(sp)}}}catch(e){}}
+tickClock();setInterval(tickClock,30000);
+document.getElementById("rsbtn").onclick=e=>{last=e.currentTarget;openProposal({title:"Rival research: Bloxy Productions & TeamDeam",status:"",owner:"Channel Researcher",file:"studio/research/rival_storytelling.md",summary:"How the two fastest-growing rivals write, pace and end their stories, and what Blokko should test."})};
+document.getElementById("rtbtn").onclick=e=>{last=e.currentTarget;openProposal({title:"Roblox trends: what kids are playing right now",status:"",owner:"Roblox Trend Researcher",file:"studio/research/roblox_trends.md",summary:"Hot Roblox gameplay this month, turned into story mechanics we can use (no game names or characters)."})};
+function arrow(r,p){if(r==null||p==null)return "";return r>p*1.3?'<span class="up">▲</span>':r<p*0.7?'<span class="down">▼</span>':"→"}
+function spark(pts){if(!pts||pts.length<2)return "";const t=pts.map(p=>Date.parse(p[0])),v=pts.map(p=>p[1]),t0=Math.min(...t),t1=Math.max(...t),v1=Math.max(1,...v);
+ const xy=pts.map((p,i)=>`${((t[i]-t0)/Math.max(1,t1-t0)*300).toFixed(1)},${(40-v[i]/v1*36).toFixed(1)}`).join(" ");
+ return `<svg viewBox="0 0 300 44" preserveAspectRatio="none" aria-hidden="true"><polyline points="${xy}" fill="none" stroke="#4be08a" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>`}
+const SIGTXT={breakout:"Breakout",climbing:"Climbing",second_wave:"Second wave",steady:"Steady",slowing:"Slowing",stalled:"Stalled",early:"Too early"};
+fetch("pulse.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.videos||!d.videos.length){document.getElementById("pulse-head").innerHTML='<p class="empty2">No pulse data yet. It updates every hour.</p>';return}
+ const v=d.videos[0],ago=Math.round((Date.now()-Date.parse(d.updated))/60000);
+ document.getElementById("pulse-head").innerHTML=`<div class="phead"><span class="note">Newest Short · ${esc(String(v.age_h))} h old</span><h2>${esc(v.title)}</h2><div><span class="sg ${esc(v.signal)}">${esc(SIGTXT[v.signal]||v.signal)}</span> ${v.signal_text!==SIGTXT[v.signal]?esc(v.signal_text):""}</div>
+  <div class="kpis"><div><b>${(+v.views).toLocaleString("en-US")}</b><span>views</span></div><div><b>${v.views_per_h??"–"} ${arrow(v.views_per_h,v.prev_views_per_h)}</b><span>views / hour now</span></div><div><b>${v.like_rate??"–"}%</b><span>like rate (channel ${d.median_like_rate??"–"}%)</span></div>${v.vs_baseline?`<div><b>${v.vs_baseline}×</b><span>our usual at this age</span></div>`:""}</div></div>`;
+ document.getElementById("b-pulse").textContent=v.signal==="breakout"||v.signal==="climbing"||v.signal==="second_wave"?"▲":v.signal==="stalled"||v.signal==="slowing"?"▼":"";
+ document.getElementById("pulse-list").innerHTML=d.videos.map(x=>`<div class="pv"><b class="t">${esc(x.title)}</b><div><span class="sg ${esc(x.signal)}">${esc(SIGTXT[x.signal]||x.signal)}</span><span class="note">${esc(String(x.age_h))} h old</span></div>
+  <div class="row"><span><strong>${(+x.views).toLocaleString("en-US")}</strong> views</span><span><strong>${x.views_per_h??"–"}</strong> /h ${arrow(x.views_per_h,x.prev_views_per_h)}</span><span><strong>${x.like_rate??"–"}%</strong> likes${x.engagement==="above"?' <span class="up">above avg</span>':x.engagement==="below"?' <span class="down">below avg</span>':""}</span></div>${spark(x.spark)}</div>`).join("");
+ document.getElementById("pulse-src").textContent=`Updated ${ago<90?ago+" min":Math.round(ago/60)+" h"} ago from YouTube’s public feed (views and likes, every hour). ${d.total_views.toLocaleString("en-US")} views across the channel.`}).catch(()=>{document.getElementById("pulse-head").innerHTML='<p class="empty2">Pulse data isn’t available yet.</p>'});
+window.studioBrief=n=>BRIEF[n]||"";window.studioLessons=d=>LESSONS[d==="Bridge"?"Whole studio":d]||[];
+function open(i){
+ const {a,dept,color,role,up}=AG[i],s=stat(a.status);
+ document.getElementById("pbody").innerHTML=`<div class="ph">${avatar(a.name,color,role==="director"?"#ffd23f":role==="manager"?"#10142a":"").replace('class="av"','')}<div><h2 id="pname">${esc(a.name)}</h2><p>${esc(dept)}${ROLE[role]?" · "+ROLE[role]:""}</p></div></div>
+ <p class="preport">Reports to <b>${esc(up||"")}</b></p>
+ <div class="pstat ${s}"><i class="dot"></i>${LABEL[s]}${a.new?` <span class="chip newh">New hire</span>`:""}</div>
+ <p class="ptask">${esc(a.task)}</p>
+ <h3>Brief</h3><p class="brief">${BRIEF[a.name]||"No brief yet in ORG.md."}</p>${lessonsFor(dept)}`;
+ panel.hidden=scrim.hidden=false;document.getElementById("px").focus();
+}
+window.studioOpen=i=>{last=document.activeElement;open(i)};
+function close(){panel.hidden=scrim.hidden=true;last?.focus()}
+for(const id of ["ship","board"])document.getElementById(id).addEventListener("click",e=>{const b=e.target.closest(".st,.ac");if(b){last=b;open(+b.dataset.i)}});
+const TABS=["village","pulse","agents","needs","studio"];
+function showTab(t,push){if(!TABS.includes(t))t="village";for(const k of TABS){document.getElementById("t-"+k).setAttribute("aria-selected",String(k===t));document.getElementById("p-"+k).hidden=k!==t}
+ if(push&&location.hash!=="#"+t)history.replaceState(null,"","#"+t);window.dispatchEvent(new Event("tabchange"))}
+window.showTab=showTab;window.currentTab=()=>TABS.find(k=>!document.getElementById("p-"+k).hidden);
+TABS.forEach((k,i)=>{const b=document.getElementById("t-"+k);b.onclick=()=>showTab(k,true);b.onkeydown=e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const n=TABS[(i+(e.key==="ArrowRight"?1:TABS.length-1))%TABS.length];showTab(n,true);document.getElementById("t-"+n).focus()}}});
+showTab(location.hash.slice(1),false);addEventListener("hashchange",()=>showTab(location.hash.slice(1),false));
+document.getElementById("px").onclick=close;scrim.onclick=close;
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden)close()});
+
+
+fetch("agents.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(render).catch(err=>{
+ document.getElementById("today").textContent="";
+ document.getElementById("ship").innerHTML=`<p class="err">Couldn’t load agents.json (${esc(err.message)}). The daily run republishes it next to this page.</p>`;
+});
+}
+</script>
+<script>
+{
+// ===================== Blokko Village =====================
+// A top-down pixel village drawn in code. People, statuses and tasks come from agents.json;
+// talking uses the `sample` capability (Claude answers in character); the to-do list uses `db`.
+const TS=16,FW=16,FH=24,FRAME_MS=140,INK="#1d1b2a";
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const SKIN=["#f3cfb3","#e8b48f","#d19a6e","#b07a52","#8d5a3b","#6b4129","#f0c3a0","#c58c63"];
+const HAIR=["#2b1d14","#4a2e1b","#6b4423","#1a1a1a","#a0522d","#d8b06a","#3b2a20","#7a3b1e"];
+const SC={working:"#4be08a",done:"#3ec7ff",waiting:"#ffb020",idle:"#9aa0b5",blocked:"#ff5470"};
+const THEME={"Writers' Room":"write","Art":"art","Animation":"anim","Sound & Edit":"sound","Packaging":"pack","Audience & Growth":"growth","Operations":"ops","Strategy":"strat"};
+const HOUSE_ORDER=["Writers' Room","Art","Animation","Sound & Edit","Packaging","Audience & Growth","Strategy","Operations"];
+const HOUSES=[{x:3,y:3},{x:3,y:16},{x:3,y:29},{x:16,y:29},{x:32,y:29},{x:45,y:29},{x:45,y:16},{x:45,y:3}];
+const HALL={x:22,y:2,w:12,h:8};
+const stat=s=>SC[s]?s:"idle";
+const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a&&a.length?a[Math.floor(Math.random()*a.length)]:null;
+const hash=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h};
+function shade(hex,f){const n=parseInt(hex.slice(1),16),m=v=>Math.max(0,Math.min(255,Math.round(f<1?v*f:v+(255-v)*(f-1))));return "#"+[m(n>>16),m(n>>8&255),m(n&255)].map(v=>v.toString(16).padStart(2,"0")).join("")}
+function mix(a,b,t){const A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16),m=s=>Math.round(((A>>s)&255)*(1-t)+((B>>s)&255)*t);return "#"+[m(16),m(8),m(0)].map(v=>v.toString(16).padStart(2,"0")).join("")}
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const first=n=>String(n).split(" ")[0];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const $=id=>document.getElementById(id);
+
+// ---------------- sprites ----------------
+function drawChar(c,ox,oy,a,row,f){
+ const P=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(ox+x,oy+y,w,h)};
+ const sk=a.skin,sk2=shade(sk,.82),sh=a.shirt,sh2=shade(sh,.72),hr=a.hair,hr2=shade(hr,1.3),pa=a.pants||"#2f3552",pa2=shade(pa,.7);
+ let dir="down",leg=0,bob=0,arms="side",face="calm",jy=0,jx=0;
+ if(row===0)bob=f>=2?1:0;
+ else if(row<=4){dir=["","down","up","left","right"][row];leg=[0,1,0,-1][f]}
+ else if(row===5){dir="up";arms="type"}
+ else if(row===6){arms="up";face="happy";jy=[0,-2,-3,-1][f]}
+ else{arms="head";face="mad";jx=[0,1,0,-1][f]}
+ ox+=jx;oy+=jy;const Y=4,side=dir==="left"||dir==="right",b=bob;
+ if(!side){const lh=leg===1?3:4,rh=leg===-1?3:4;P(5,Y+15,2,lh,pa);P(9,Y+15,2,rh,pa);P(10,Y+15,1,rh,pa2);P(5,Y+14+lh,2,1,INK);P(9,Y+14+rh,2,1,INK)}
+ else{const L=leg===0?[6,8]:leg===1?[4,10]:[10,4];P(L[0],Y+15,2,4,pa2);P(L[1],Y+15,2,4,pa);P(L[0],Y+18,2,1,INK);P(L[1],Y+18,2,1,INK)}
+ if(!side){P(4,Y+9+b,8,6,sh);P(10,Y+9+b,2,6,sh2);P(4,Y+9+b,8,1,shade(sh,1.25));
+  if(a.vest){P(4,Y+9+b,8,6,"#ffd23f");P(10,Y+9+b,2,6,"#e0b020");P(4,Y+12+b,8,1,"#f4f5f8");if(dir==="down")P(7,Y+9+b,2,6,sh)}
+  if(a.tie&&dir==="down"){P(6,Y+9+b,4,1,"#f4f5f8");P(7,Y+10+b,2,4,a.tie)}
+  if(a.badge&&dir==="down")P(5,Y+10+b,1,2,a.badge);
+  P(4,Y+14+b,8,1,pa2)}
+ else{P(5,Y+9+b,6,6,a.vest?"#ffd23f":sh);P(dir==="left"?9:5,Y+9+b,2,6,a.vest?"#e0b020":sh2);if(a.vest)P(5,Y+12+b,6,1,"#f4f5f8");P(5,Y+14+b,6,1,pa2)}
+ if(arms==="side"){if(!side){P(2,Y+9+b,2,2,sh);P(2,Y+11+b,2,3,sk);P(12,Y+9+b,2,2,sh2);P(12,Y+11+b,2,3,sk2)}else{const s=leg?-leg:0;P(7+s,Y+10+b,2,2,sh2);P(7+s,Y+12+b,2,2,sk)}}
+ else if(arms==="type"){const l=f%2;P(2,Y+9,2,3,sh);P(12,Y+9,2,3,sh2);P(3,Y+7+l,2,2,sk);P(11,Y+8-l,2,2,sk2)}
+ else if(arms==="up"){const w=f%2;P(2,Y+3+w,2,6,sk);P(2,Y+9,2,2,sh);P(12,Y+4-w,2,6,sk2);P(12,Y+9,2,2,sh2)}
+ else{P(2,Y+9,2,2,sh);P(12,Y+9,2,2,sh2);P(2,Y+4,2,5,sk);P(12,Y+4,2,5,sk2)}
+ const hy=Y+2+b;P(4,hy,8,7,sk);P(10,hy,2,7,sk2);
+ if(dir==="up"){P(4,hy-1,8,8,hr);P(4,hy-1,8,1,hr2);if(a.long)P(4,hy+7,8,2,hr)}
+ else if(side){const L=dir==="left";P(4,hy-1,8,3,hr);P(4,hy-1,8,1,hr2);P(L?8:4,hy+2,4,4,hr);if(a.long)P(L?8:4,hy+6,4,3,hr);P(L?5:10,hy+3,1,2,INK);P(L?3:12,hy+4,1,1,sk)}
+ else{P(4,hy-1,8,3,hr);P(4,hy-1,8,1,hr2);P(4,hy+2,1,a.long?6:3,hr);P(11,hy+2,1,a.long?6:3,hr);
+  if(face==="mad"){P(5,hy+2,2,1,INK);P(9,hy+2,2,1,INK)}
+  P(6,hy+3,1,2,INK);P(9,hy+3,1,2,INK);
+  if(face==="happy"){P(6,hy+5,4,1,INK);P(7,hy+6,2,1,"#c0566b")}else if(face==="mad"){P(7,hy+5,2,1,INK);P(6,hy+6,1,1,INK);P(9,hy+6,1,1,INK)}else P(7,hy+5,2,1,shade(sk,.62))}
+ if(a.cap){P(3,hy-2,10,2,a.cap);P(4,hy-3,8,1,a.cap);if(dir==="down")P(4,hy,8,1,shade(a.cap,.75))}
+ if(arms==="head"){P(3,hy,2,2,sk);P(11,hy,2,2,sk2);P(f%2?1:13,Y-2-(f>>1),2,2,"#d8dbe8")}
+ if(row===6&&f%2){P(1,Y-2,1,1,"#ffd23f");P(14,Y,1,1,"#ffd23f")}
+}
+function sheetFor(p){const s=document.createElement("canvas");s.width=FW*4;s.height=FH*8;const c=s.getContext("2d");for(let r=0;r<8;r++)for(let f=0;f<4;f++)drawChar(c,f*FW,r*FH,p,r,f);return s}
+
+// ---------------- scenes ----------------
+const scenes={};
+function mkScene(id,w,h,label){const s={id,w,h,label,grid:new Uint8Array(w*h),items:[],doors:[],spots:[],fx:[]};scenes[id]=s;return s}
+const free=(s,c,r)=>c>=0&&r>=0&&c<s.w&&r<s.h&&!s.grid[r*s.w+c];
+const block=(s,c0,r0,c1,r1,v=1)=>{for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++)if(c>=0&&r>=0&&c<s.w&&r<s.h)s.grid[r*s.w+c]=v};
+function bfs(s,sc,sr,tc,tr){const N=s.w*s.h,prev=new Int32Array(N).fill(-1),st=sr*s.w+sc,e=tr*s.w+tc,q=[st];prev[st]=st;
+ for(let i=0;i<q.length&&prev[e]<0;i++){const k=q[i],c=k%s.w,r=(k/s.w)|0;for(const [dc,dr] of [[1,0],[-1,0],[0,1],[0,-1]]){const nc=c+dc,nr=r+dr,nk=nr*s.w+nc;if(free(s,nc,nr)&&prev[nk]<0){prev[nk]=k;q.push(nk)}}}
+ if(prev[e]<0)return null;const out=[];for(let k=e;k!==st;k=prev[k])out.push([k%s.w,(k/s.w)|0]);return out.reverse()}
+function nearFree(s,c,r){if(free(s,c,r))return [c,r];for(let d=1;d<8;d++)for(let dr=-d;dr<=d;dr++)for(let dc=-d;dc<=d;dc++)if(Math.max(Math.abs(dr),Math.abs(dc))===d&&free(s,c+dc,r+dr))return [c+dc,r+dr];return null}
+const tileAt=(x,y)=>[Math.floor(x/TS),Math.floor((y-1)/TS)];
+
+// ---------------- state ----------------
+let people=[],owner=null,director=null,ready=false,D=null,AGI=new Map(),showNames=true,showTasks=false,meeting=false,talking=null,scripts=0,houses=[];
+const view={scene:"village"};
+
+// ---------------- pixel drawing helpers ----------------
+function blob(g,cx,cy,r,col){g.fillStyle=col;for(let dy=-r;dy<=r;dy++){const w=Math.floor(Math.sqrt(r*r-dy*dy+r*.6));g.fillRect(cx-w,cy+dy,w*2,1)}}
+function R(g,x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+function icon(g,theme,x,y,col){ // 16x16 job icon
+ if(theme==="write"){R(g,x+3,y+2,10,12,"#f4f5f8");R(g,x+3,y+2,10,1,"#c9ccd8");for(let i=0;i<4;i++)R(g,x+5,y+5+i*2,6,1,"#8b90a8");R(g,x+11,y+1,3,10,"#ffd23f");R(g,x+11,y+11,3,2,"#e8b48f");R(g,x+12,y+13,1,1,INK)}
+ else if(theme==="art"){blob(g,x+8,y+8,6,"#e8c79a");R(g,x+5,y+5,2,2,"#ff5470");R(g,x+9,y+4,2,2,"#3ec7ff");R(g,x+11,y+8,2,2,"#4be08a");R(g,x+5,y+10,2,2,"#ffd23f");R(g,x+8,y+9,2,2,"#7a5a3a")}
+ else if(theme==="anim"){blob(g,x+5,y+6,4,"#23263a");blob(g,x+11,y+6,4,"#23263a");R(g,x+4,y+5,2,2,"#9fc3ea");R(g,x+10,y+5,2,2,"#9fc3ea");R(g,x+2,y+11,12,4,"#23263a");R(g,x+3,y+12,2,2,"#9fc3ea");R(g,x+7,y+12,2,2,"#9fc3ea");R(g,x+11,y+12,2,2,"#9fc3ea")}
+ else if(theme==="sound"){R(g,x+3,y+3,10,2,"#23263a");R(g,x+2,y+4,2,6,"#23263a");R(g,x+12,y+4,2,6,"#23263a");R(g,x+1,y+8,4,6,col);R(g,x+11,y+8,4,6,col);R(g,x+1,y+8,4,1,"#fff8")}
+ else if(theme==="pack"){R(g,x+1,y+3,14,10,"#23263a");R(g,x+2,y+4,12,8,"#3ec7ff");R(g,x+2,y+9,12,3,"#4be08a");R(g,x+9,y+5,3,3,"#ffd23f");R(g,x+3,y+5,5,2,"#fff")}
+ else if(theme==="growth"){R(g,x+2,y+10,3,4,"#4be08a");R(g,x+6,y+7,3,7,"#4be08a");R(g,x+10,y+3,3,11,"#4be08a");R(g,x+1,y+14,14,1,"#23263a")}
+ else if(theme==="strat"){blob(g,x+8,y+8,7,"#ff5470");blob(g,x+8,y+8,5,"#f4f5f8");blob(g,x+8,y+8,3,"#ff5470");blob(g,x+8,y+8,1,"#f4f5f8");R(g,x+9,y+2,6,1,"#23263a");R(g,x+13,y+1,2,3,"#ffd23f")}
+ else if(theme==="ops"){blob(g,x+8,y+8,6,"#8b90a8");R(g,x+7,y+1,2,14,"#8b90a8");R(g,x+1,y+7,14,2,"#8b90a8");blob(g,x+8,y+8,2,"#23263a")}
+ else{R(g,x+3,y+3,10,10,col)}
+}
+
+// ---------------- village ----------------
+function buildVillage(depts){
+ const W=56,H=40,s=mkScene("village",W,H,"Blokko Village"),r=rng(42);
+ const road=new Uint8Array(W*H),setRoad=(c0,r0,c1,r1)=>{for(let y=r0;y<=r1;y++)for(let x=c0;x<=c1;x++)if(x>=0&&y>=0&&x<W&&y<H)road[y*W+x]=1};
+ setRoad(13,1,14,38);setRoad(41,1,42,38);setRoad(13,11,42,12);setRoad(13,27,42,28);
+ const plaza=(x,y)=>x>=18&&x<=37&&y>=12&&y<=26;
+ // borders: trees
+ const trees=[];
+ for(let x=0;x<W;x++){trees.push([x,0]);trees.push([x,H-1])}for(let y=1;y<H-1;y++){trees.push([0,y]);trees.push([W-1,y])}
+ // houses
+ houses=[];
+ HOUSES.forEach((hp,i)=>{const dep=depts[i]||null;const col=dep?dep.color||"#9aa0b5":"#9aa0b5";
+  const h={i,x:hp.x,y:hp.y,dep,name:dep?dep.name:"Empty house",color:col,theme:dep?(THEME[dep.name]||"generic"):"generic",id:"house"+i};houses.push(h);
+  block(s,h.x,h.y,h.x+7,h.y+5);block(s,h.x+3,h.y+5,h.x+4,h.y+5,0);
+  s.doors.push({c:h.x+3,r:h.y+5,to:h.id},{c:h.x+4,r:h.y+5,to:h.id});
+  h.doorOut=[(h.x+4)*TS,(h.y+5)*TS+12];h.outside=[(h.x+4)*TS,(h.y+6)*TS+10];
+  block(s,h.x-1,h.y+6,h.x-1,h.y+8);block(s,h.x+8,h.y+6,h.x+8,h.y+8);
+  h.yard=[[(h.x+1)*TS+8,(h.y+7)*TS+10],[(h.x+6)*TS+8,(h.y+7)*TS+10],[(h.x+2)*TS+8,(h.y+8)*TS+10],[(h.x+5)*TS+8,(h.y+8)*TS+10]];
+  // spur path from door
+  setRoad(h.x+3,h.y+6,h.x+4,h.y+8);
+  if(h.x<20)setRoad(h.x+3,h.y+8,13,h.y+8);else if(h.x>40)setRoad(41,h.y+8,h.x+4,h.y+8);else{setRoad(h.x+3,h.y+6,h.x+4,h.y+7);if(h.x<28)setRoad(13,h.y+7,h.x+4,h.y+7);else setRoad(h.x+3,h.y+7,42,h.y+7)}
+ });
+ // town hall
+ block(s,HALL.x,HALL.y,HALL.x+HALL.w-1,HALL.y+HALL.h-1);block(s,HALL.x+5,HALL.y+7,HALL.x+6,HALL.y+7,0);
+ s.doors.push({c:HALL.x+5,r:HALL.y+7,to:"hall"},{c:HALL.x+6,r:HALL.y+7,to:"hall"});
+ s.hallDoorOut=[(HALL.x+6)*TS,(HALL.y+7)*TS+12];s.hallOutside=[(HALL.x+6)*TS,(HALL.y+8)*TS+10];
+ setRoad(HALL.x+5,HALL.y+8,HALL.x+6,11);
+ block(s,HALL.x-1,HALL.y+5,HALL.x-1,HALL.y+5); // flag pole
+ // fountain + benches
+ block(s,26,17,29,20);
+ const benches=[[20,14],[34,14],[20,24],[34,24]];benches.forEach(([x,y])=>block(s,x,y,x+1,y));
+ // tree clusters
+ const reserved=(x,y)=>road[y*W+x]||plaza(x,y)||s.grid[y*W+x]||houses.some(h=>x>=h.x-2&&x<=h.x+9&&y>=h.y-1&&y<=h.y+9)||(x>=HALL.x-2&&x<=HALL.x+HALL.w+1&&y<=HALL.y+HALL.h+1);
+ for(let n=0;n<70;n++){const x=2+Math.floor(r()*(W-4)),y=2+Math.floor(r()*(H-4));if(!reserved(x,y)&&!reserved(x+1,y)&&!reserved(x,y+1))trees.push([x,y])}
+ trees.forEach(([x,y])=>block(s,x,y,x,y));
+ // walkable spots for wandering / hanging out
+ for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++)if(free(s,x,y)&&(road[y*W+x]||plaza(x,y)))s.spots.push([x*TS+8,y*TS+10]);
+ s.hang=[];benches.forEach(([x,y])=>{s.hang.push([x*TS+8,(y+1)*TS+10],[(x+1)*TS+8,(y+1)*TS+10])});
+ for(const a of [[24,15],[31,15],[24,22],[31,22],[22,19],[33,19]])s.hang.push([a[0]*TS+8,a[1]*TS+10]);
+ // ---- background ----
+ const bg=document.createElement("canvas");bg.width=W*TS;bg.height=H*TS;const g=bg.getContext("2d");
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const px=x*TS,py=y*TS;
+  if(plaza(x,y)){R(g,px,py,TS,TS,(x+y)%2?"#d6d0c3":"#cfc8b9");R(g,px,py,TS,1,"#bdb5a5");R(g,px,py,1,TS,"#bdb5a5");if((x*7+y*3)%11===0)R(g,px+6,py+6,3,3,"#c2baa9");continue}
+  if(road[y*W+x]){R(g,px,py,TS,TS,"#cdb58e");R(g,px+(x*5%11),py+(y*7%13),2,2,"#b89d74");R(g,px+(y*3%9)+4,py+(x*3%7)+6,2,1,"#dcc6a0");continue}
+  R(g,px,py,TS,TS,(x*3+y*5)%7<3?"#62b153":"#5ca94d");
+  for(let k=0;k<3;k++){const rx=Math.floor(r()*14),ry=Math.floor(r()*14);R(g,px+rx,py+ry,1,2,"#4f9a42")}
+  if(r()<.08){const fx=px+2+Math.floor(r()*11),fy=py+2+Math.floor(r()*11),fc=pick(["#fff","#ffd23f","#ff8fb1","#cdb2ff"]);R(g,fx,fy,2,2,fc);R(g,fx,fy+2,1,1,"#3f8a35")}
+ }
+ // road edges
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(road[y*W+x]&&!plaza(x,y)){const px=x*TS,py=y*TS;if(y>0&&!road[(y-1)*W+x]&&!plaza(x,y-1))R(g,px,py,TS,1,"#a88d66");if(y<H-1&&!road[(y+1)*W+x]&&!plaza(x,y+1))R(g,px,py+15,TS,1,"#a88d66");if(x>0&&!road[y*W+x-1]&&!plaza(x-1,y))R(g,px,py,1,TS,"#a88d66");if(x<W-1&&!road[y*W+x+1]&&!plaza(x+1,y))R(g,px+15,py,1,TS,"#a88d66")}
+ // fountain basin
+ const fx0=26*TS,fy0=17*TS;blob(g,fx0+32,fy0+34,30,"#9a9488");blob(g,fx0+32,fy0+32,30,"#bdb6a8");blob(g,fx0+32,fy0+32,25,"#3f8fd6");blob(g,fx0+32,fy0+30,21,"#5aa8ec");blob(g,fx0+32,fy0+30,7,"#bdb6a8");
+ // benches
+ benches.forEach(([x,y])=>{const px=x*TS,py=y*TS;R(g,px+1,py+4,30,4,"#9b6a3f");R(g,px+1,py+9,30,4,"#9b6a3f");R(g,px+1,py+4,30,1,"#c08a55");R(g,px+1,py+9,30,1,"#c08a55");R(g,px+3,py+13,2,3,"#5e3b26");R(g,px+27,py+13,2,3,"#5e3b26")});
+ // houses
+ houses.forEach(h=>drawHouse(g,h));
+ drawHall(g);
+ // fences
+ houses.forEach(h=>{for(const fx of [h.x-1,h.x+8])for(let y=h.y+6;y<=h.y+8;y++){const px=fx*TS,py=y*TS;R(g,px+6,py,4,TS,"#c08a55");R(g,px+6,py,4,2,"#e0b07a");R(g,px+5,py+5,6,2,"#9b6a3f")}
+  for(let k=0;k<5;k++){const fx=(h.x+(k<2?k:k+4))*TS+4,fy=(h.y+6)*TS+2;if(k===2)continue;R(g,fx,fy,2,2,pick(["#ff8fb1","#ffd23f","#fff"]));R(g,fx+5,fy+3,2,2,pick(["#ff8fb1","#cdb2ff"]))}});
+ s.bg=bg;
+ // dynamic items: trees (y-sorted), fountain water, flag, smoke
+ trees.forEach(([x,y],k)=>s.items.push({y:y*TS+14,draw(c,t){const px=x*TS,py=y*TS,sw=RM?0:Math.round(Math.sin(t/900+k)*1);
+  R(c,px+6,py+6,4,9,"#7a4a2a");R(c,px+3,py+13,10,2,"rgba(0,0,0,.22)");blob(c,px+8+sw,py-1,9,"#2f7d40");blob(c,px+7+sw,py-3,7,"#3f9a52");blob(c,px+5+sw,py-6,3,"#57c06a")}}));
+ s.items.push({y:fy0+60,draw(c,t){const k=RM?0:Math.floor(t/120);for(let i=0;i<10;i++){const a=i/10*Math.PI*2+k*.15,rr=10+((k+i)%4);R(c,Math.round(fx0+32+Math.cos(a)*rr),Math.round(fy0+28+Math.sin(a)*rr*.7),2,2,"#cfe9ff")}
+  R(c,fx0+30,fy0+8,4,22,"#bdb6a8");R(c,fx0+31,fy0+2-(k%3),2,8,"#cfe9ff");R(c,fx0+28,fy0+4+(k%2),2,2,"#e8f6ff");R(c,fx0+34,fy0+5-(k%2),2,2,"#e8f6ff")}});
+ const fpx=(HALL.x-1)*TS+7,fpy=(HALL.y+5)*TS+14;
+ s.items.push({y:fpy,draw(c,t){R(c,fpx,fpy-58,2,58,"#8b90a8");R(c,fpx-1,fpy-60,4,3,"#ffd23f");const k=RM?0:t/160;for(let x=0;x<18;x++){const dy=Math.round(Math.sin(k+x*.5)*1.5);R(c,fpx+2+x,fpy-56+dy,1,11,x<6?"#ffd23f":"#ff7a45");}}});
+ s.smoke=houses.map(h=>({x:(h.x+6)*TS+5,y:h.y*TS+2,list:[],next:0}));
+ return s;
+}
+function drawHouse(g,h){
+ const x=h.x*TS,y=h.y*TS,w=8*TS,col=h.color,wall=mix(col,"#f4efe6",.62),wall2=mix(col,"#c9bfae",.55),roof=shade(col,.62),roof2=shade(col,.5);
+ R(g,x+2,y+46,w-4,50,wall);R(g,x+2,y+46,w-4,3,wall2);R(g,x+2,y+92,w-4,4,shade(wall,.8));
+ for(let i=0;i<6;i++)R(g,x+2,y+52+i*7,w-4,1,mix(wall,"#000",.06));
+ // windows
+ for(const wx of [x+12,x+w-34]){R(g,wx,y+56,22,18,"#5e3b26");R(g,wx+2,y+58,18,14,"#9fd3ff");R(g,wx+2,y+58,18,6,"#cfeeff");R(g,wx+10,y+58,2,14,"#5e3b26");R(g,wx+2,y+64,18,2,"#5e3b26");R(g,wx-1,y+74,24,3,"#9b6a3f")}
+ // door
+ const dx=x+3*TS+2;R(g,dx-2,y+64,32,32,"#5e3b26");R(g,dx,y+66,28,30,"#9b6a3f");R(g,dx+13,y+66,2,30,"#7a5030");R(g,dx+22,y+80,2,2,"#ffd23f");R(g,dx-2,y+92,32,4,"#7a5030");
+ // sign
+ R(g,dx-2,y+48,32,14,"#3a2a1c");R(g,dx-1,y+49,30,12,col);icon(g,h.theme,dx+6,y+47,col);
+ // roof
+ for(let i=0;i<48;i++){const inset=Math.max(0,Math.round((16-i)*.6));R(g,x-4+inset,y+i,w+8-inset*2,1,i%6<1?roof2:roof)}
+ R(g,x-4,y+44,w+8,4,roof2);R(g,x+8,y+2,w-16,2,shade(col,.8));
+ // chimney
+ R(g,x+6*TS+2,y-6,12,18,"#8a4a3a");R(g,x+6*TS+2,y-6,12,3,"#a85a46");for(let i=0;i<3;i++)R(g,x+6*TS+2,y+i*6,12,1,"#6a3a2c");
+ // roof ornament by job
+ const ox=x+w/2-16,oy=y+8;
+ if(h.theme==="write"){R(g,ox+4,oy+10,26,8,"#ffd23f");R(g,ox+4,oy+10,26,2,"#ffe680");R(g,ox,oy+11,5,6,"#e8b48f");R(g,ox-2,oy+13,3,2,INK);R(g,ox+28,oy+10,5,8,"#ff8fb1");R(g,ox+27,oy+10,2,8,"#c9ccd8")}
+ else if(h.theme==="art"){blob(g,ox+16,oy+14,13,"#e8c79a");blob(g,ox+21,oy+18,3,roof);[["#ff5470",9,9],["#3ec7ff",15,6],["#4be08a",22,10],["#ffd23f",9,17],["#b07cff",13,21]].forEach(([c,a,b])=>R(g,ox+a,oy+b,4,4,c));R(g,ox+26,oy-2,3,16,"#9b6a3f");R(g,ox+26,oy-4,3,3,"#ff5470")}
+ else if(h.theme==="anim"){blob(g,ox+9,oy+12,9,"#23263a");blob(g,ox+25,oy+12,9,"#23263a");for(const cx of [ox+9,ox+25]){blob(g,cx,oy+12,3,"#9fc3ea");R(g,cx-6,oy+11,3,3,"#9fc3ea");R(g,cx+4,oy+11,3,3,"#9fc3ea");R(g,cx-1,oy+5,3,3,"#9fc3ea");R(g,cx-1,oy+16,3,3,"#9fc3ea")}}
+ else if(h.theme==="sound"){R(g,ox+4,oy+2,26,4,"#23263a");R(g,ox+2,oy+4,4,14,"#23263a");R(g,ox+28,oy+4,4,14,"#23263a");R(g,ox-2,oy+12,10,12,"#23263a");R(g,ox+26,oy+12,10,12,"#23263a");R(g,ox,oy+14,6,8,col);R(g,ox+28,oy+14,6,8,col)}
+ else if(h.theme==="pack"){R(g,ox-2,oy+2,38,24,"#23263a");R(g,ox,oy+4,34,20,"#3ec7ff");R(g,ox,oy+16,34,8,"#4be08a");blob(g,ox+26,oy+9,3,"#ffd23f");R(g,ox+3,oy+6,14,4,"#fff");R(g,ox+3,oy+11,9,3,"#ff5c8a")}
+ else if(h.theme==="growth"){R(g,ox+2,oy+16,6,10,"#4be08a");R(g,ox+11,oy+10,6,16,"#4be08a");R(g,ox+20,oy+3,6,23,"#4be08a");R(g,ox,oy+26,30,2,"#23263a");R(g,ox+30,oy-4,2,30,"#8b90a8");blob(g,ox+31,oy-5,4,"#c9ccd8");R(g,ox+30,oy-6,2,2,"#ff5470")}
+ else if(h.theme==="strat"){blob(g,ox+14,oy+14,13,"#ff5470");blob(g,ox+14,oy+14,10,"#f4f5f8");blob(g,ox+14,oy+14,7,"#ff5470");blob(g,ox+14,oy+14,4,"#f4f5f8");blob(g,ox+14,oy+14,2,"#ff5470");R(g,ox+15,oy+12,20,2,"#3a2a1c");R(g,ox+31,oy+9,3,3,"#ffd23f");R(g,ox+31,oy+14,3,3,"#ffd23f")}
+ else if(h.theme==="ops"){blob(g,ox+16,oy+14,12,"#8b90a8");for(const [a,b] of [[14,0],[14,24],[2,12],[26,12],[5,3],[23,3],[5,21],[23,21]])R(g,ox+a,oy+b,5,5,"#8b90a8");blob(g,ox+16,oy+14,5,roof);blob(g,ox+16,oy+14,2,"#c9ccd8")}
+}
+function drawHall(g){
+ const x=HALL.x*TS,y=HALL.y*TS,w=HALL.w*TS;
+ R(g,x+4,y+56,w-8,72,"#efe6d0");R(g,x+4,y+56,w-8,4,"#d9ccb0");
+ for(let i=0;i<6;i++){const cx=x+14+i*31;R(g,cx,y+62,10,60,"#fbf6ea");R(g,cx+7,y+62,3,60,"#ddd2bb");R(g,cx-2,y+60,14,4,"#d9ccb0");R(g,cx-2,y+120,14,4,"#d9ccb0")}
+ R(g,x+5*TS-4,y+86,TS*2+8,42,"#5e3b26");R(g,x+5*TS-2,y+88,TS*2+4,40,"#b8860b");R(g,x+6*TS-1,y+88,2,40,"#8a6408");R(g,x+5*TS+6,y+104,2,2,"#fff");R(g,x+6*TS+8,y+104,2,2,"#fff");
+ R(g,x,y+122,w,6,"#d9ccb0");R(g,x-4,y+126,w+8,2,"#bdb19a");
+ for(let i=0;i<40;i++){const inset=Math.round(Math.max(0,(40-i))*.9);R(g,x-6+inset,y+16+i,w+12-inset*2,1,i%6<1?"#7a2f3a":"#9a3a48")}
+ R(g,x-6,y+54,w+12,4,"#6a2632");
+ blob(g,x+w/2,y+14,16,"#ffd23f");blob(g,x+w/2,y+12,13,"#ffe680");R(g,x+w/2-1,y-8,2,10,"#8b90a8");blob(g,x+w/2,y-9,2,"#ffd23f");
+ blob(g,x+w/2,y+36,10,"#f4f5f8");blob(g,x+w/2,y+36,8,"#fff");R(g,x+w/2-1,y+30,2,7,INK);R(g,x+w/2,y+36,6,2,INK);
+ R(g,x+w/2-34,y+60,68,12,"#3a2a1c");R(g,x+w/2-33,y+61,66,10,"#ffd23f");
+}
+
+// ---------------- interiors ----------------
+function buildHouseInterior(h){
+ const crew=h.dep?[h.dep.manager,h.dep.lead,...(h.dep.agents||[])].filter(Boolean).length:0,rows=Math.max(1,Math.ceil((crew-3)/4));
+ const W=20,H=8+rows*4,s=mkScene(h.id,W,H,h.name),col=h.color,r=rng(hash(h.name));
+ block(s,0,0,W-1,1);block(s,0,0,0,H-1);block(s,W-1,0,W-1,H-1);block(s,0,H-1,W-1,H-1);block(s,9,H-1,10,H-1,0);
+ s.doors.push({c:9,r:H-1,to:"village",house:h},{c:10,r:H-1,to:"village",house:h});
+ s.exitIn=[10*TS,(H-1)*TS+12];s.entry=[10*TS,(H-2)*TS+10];
+ // desks: [tileX, tileY, width]
+ const desks=[{x:8,y:3,w:4,mgr:true},{x:2,y:3,w:3},{x:15,y:3,w:3}];
+ for(let k=0;k<rows;k++)for(const x of [2,6,11,15])desks.push({x,y:7+k*4,w:3});
+ s.desks=desks.map(d=>{block(s,d.x,d.y,d.x+d.w-1,d.y+1);return {...d,seat:[d.x*TS+d.w*TS/2,(d.y+2)*TS+12],owner:null}});
+ for(let y=2;y<H-1;y++)for(let x=1;x<W-1;x++)if(free(s,x,y))s.spots.push([x*TS+8,y*TS+10]);
+ const bg=document.createElement("canvas");bg.width=W*TS;bg.height=H*TS;const g=bg.getContext("2d");
+ const fl=mix(col,"#c8a77e",.7),fl2=shade(fl,.92);
+ for(let y=2;y<H;y++)for(let x=0;x<W;x++){R(g,x*TS,y*TS,TS,TS,(y%2)?fl:fl2);R(g,x*TS,y*TS+15,TS,1,shade(fl,.82));if((x+y*3)%5===0)R(g,x*TS+((y*7)%13),y*TS,1,TS,shade(fl,.85))}
+ R(g,TS*3,TS*6,TS*14,TS*(H-8)-6,mix(col,"#ffffff",.25));R(g,TS*3+3,TS*6+3,TS*14-6,TS*(H-8)-12,mix(col,"#ffffff",.4));
+ const wall=mix(col,"#f4efe6",.55);R(g,0,0,W*TS,2*TS,wall);R(g,0,2*TS-4,W*TS,4,shade(wall,.7));for(let x=0;x<W*TS;x+=8)R(g,x,0,1,2*TS-4,mix(wall,"#000",.05));
+ R(g,0,0,TS,H*TS,"#3a2c22");R(g,(W-1)*TS,0,TS,H*TS,"#3a2c22");R(g,0,(H-1)*TS,W*TS,TS,"#3a2c22");R(g,9*TS,(H-1)*TS,2*TS,TS,"#6b5a48");R(g,9*TS+2,(H-1)*TS+2,2*TS-4,TS-4,shade(col,.8));
+ for(const wx of [3*TS,15*TS]){R(g,wx,5,28,18,"#5e3b26");R(g,wx+2,7,24,14,"#9fd3ff");R(g,wx+2,7,24,5,"#cfeeff");R(g,wx+13,7,2,14,"#5e3b26")}
+ decorate(g,h.theme,col);
+ R(g,9*TS-6,4,2*TS+12,18,"#3a2a1c");R(g,9*TS-5,5,2*TS+10,16,col);icon(g,h.theme,9*TS+8,5,col);
+ s.bg=bg;
+ s.desks.forEach((d,k)=>{s.items.push({y:(d.y+2)*TS,draw(c,t){drawDesk(c,d,t)}});s.items.push({y:(d.y+2)*TS+13,draw(c){const [sx,sy]=d.seat;R(c,sx-7,sy-8,14,6,d.mgr?"#5a2f3a":"#3d4260");R(c,sx-7,sy-8,14,1,d.mgr?"#7a4552":"#545a80");R(c,sx-6,sy-2,2,2,INK);R(c,sx+4,sy-2,2,2,INK)}})});
+ for(const [x,y] of [[1,2],[18,2],[1,H-2],[18,H-2]]){block(s,x,y,x,y);s.items.push(plantItem(x,y))}
+ return s;
+}
+function decorate(g,theme,col){
+ const sh=(x,w)=>{R(g,x,4,w,24,"#6b4423");for(let i=0;i<3;i++){R(g,x+2,6+i*7,w-4,6,"#4a2e1b");for(let b=0;b<(w-6)/3;b++)R(g,x+3+b*3,7+i*7,2,5,pick(["#ff7a45","#3ec7ff","#ffd23f","#4be08a","#b07cff","#f4f5f8"]))}};
+ if(theme==="write"){sh(TS*5,36);sh(TS*12,36);R(g,TS*17,6,14,18,"#f4f5f8");for(let i=0;i<4;i++)R(g,TS*17+2,9+i*3,10,1,"#8b90a8")}
+ else if(theme==="art"){for(const x of [TS*5,TS*13]){R(g,x+4,8,2,22,"#9b6a3f");R(g,x+14,8,2,22,"#9b6a3f");R(g,x,4,20,16,"#f4f5f8");R(g,x+2,6,16,8,"#9fd3ff");R(g,x+2,12,16,4,"#4be08a");R(g,x+10,7,4,4,"#ffd23f")}}
+ else if(theme==="anim"){for(const x of [TS*5,TS*12]){R(g,x,4,40,22,"#23263a");R(g,x+2,6,36,18,"#16314a");for(let i=0;i<4;i++)R(g,x+4+i*9,10,7,10,["#3ec7ff","#4be08a","#ffd23f","#ff7a45"][i])}}
+ else if(theme==="sound"){for(const x of [TS*5,TS*14]){R(g,x,4,16,24,"#23263a");blob(g,x+8,12,5,"#4a4f6b");blob(g,x+8,12,2,"#16182a");blob(g,x+8,23,3,"#4a4f6b")}R(g,TS*12-8,8,30,10,"#23263a");for(let i=0;i<6;i++)R(g,TS*12-6+i*5,10+(i%3)*2,2,4,"#b07cff")}
+ else if(theme==="pack"){for(let i=0;i<5;i++){const x=TS*4+i*30+(i>2?TS*3:0);R(g,x,6,24,16,"#23263a");R(g,x+1,7,22,14,["#3ec7ff","#ff5c8a","#ffd23f","#4be08a","#b07cff"][i]);R(g,x+3,9,10,3,"#fff")}}
+ else if(theme==="growth"){R(g,TS*4,4,TS*4,24,"#f4f5f8");for(let i=0;i<6;i++)R(g,TS*4+6+i*10,24-i*3-4,6,i*3+4,"#4be08a");R(g,TS*12,4,TS*4,24,"#23263a");let yy=22;for(let i=0;i<30;i++){yy=Math.max(6,Math.min(24,yy+(i%5===0?-3:(i%3?1:-1))));R(g,TS*12+3+i*2,yy,2,2,"#ffd23f")}}
+ else if(theme==="strat"){R(g,TS*4,4,TS*5,24,"#f4f5f8");R(g,TS*4,4,TS*5,2,"#c9ccd8");for(let i=0;i<3;i++){R(g,TS*4+6+i*24,12,14,10,["#ff5470","#3ec7ff","#ffd23f"][i]);if(i<2)R(g,TS*4+20+i*24,16,10,2,"#23263a")}R(g,TS*12,6,TS*3,TS*3-12,"#23263a");for(let i=0;i<6;i++)for(let j=0;j<4;j++)if((i+j)%2)R(g,TS*12+2+i*7,8+j*6,7,6,"#f4f5f8")}
+ else if(theme==="ops"){for(const x of [TS*5,TS*13]){R(g,x,3,22,26,"#23263a");for(let i=0;i<5;i++){R(g,x+2,5+i*5,18,3,"#3a3f5c");R(g,x+16,6+i*5,2,1,i%2?"#4be08a":"#ffd23f")}}R(g,TS*17,8,14,14,"#8b90a8")}
+}
+function plantItem(x,y){return{y:y*TS+15,draw(c){const px=x*TS,py=y*TS;R(c,px+4,py+8,8,7,"#9b5c35");R(c,px+4,py+8,8,1,"#b8743f");blob(c,px+8,py+4,6,"#3f9a52");blob(c,px+7,py+1,3,"#57c06a")}}}
+function drawDesk(c,d,t){
+ const x=d.x*TS,y=d.y*TS,w=d.w*TS,p=d.owner,st=p?p.status:"none",here=p&&p.scene===d.scene&&Math.abs(p.x-d.seat[0])<2&&Math.abs(p.y-d.seat[1])<2;
+ const top=d.mgr?"#8a5a3c":"#d9a066",front=d.mgr?"#5e3b26":"#a8743f";
+ R(c,x,y+2,w,18,top);R(c,x,y+2,w,2,shade(top,1.15));R(c,x,y+20,w,10,front);R(c,x+2,y+30,w-2,2,"rgba(0,0,0,.25)");
+ if(d.mgr&&p){R(c,x+w/2-10,y+22,20,5,"#ffd23f");R(c,x+w/2-8,y+24,16,1,"#8a6a10")}
+ R(c,x+3,y+6,7,9,"#f4f5f8");R(c,x+4,y+8,5,1,"#c9ccd8");R(c,x+4,y+10,4,1,"#c9ccd8");
+ const mx=x+w/2-9;R(c,mx,y-4,18,14,"#23263a");R(c,mx+7,y+10,4,2,"#23263a");R(c,mx+1,y+13,16,3,"#c9ccd8");
+ const S=(a,b,ww,hh,cc)=>R(c,mx+2+a,y-2+b,ww,hh,cc);
+ if(st==="working"&&here){S(0,0,14,10,"#0f2a3a");const k=RM?0:Math.floor(t/240);for(let l=0;l<4;l++)S(1+(l%2),1+l*2,2+((l*7+k*3+d.x)%10),1,l%2?"#4be08a":"#3ec7ff")}
+ else if(st==="done"){S(0,0,14,10,"#12351f");S(3,5,2,2,"#4be08a");S(5,7,2,1,"#4be08a");S(6,6,2,1,"#4be08a");S(8,4,2,2,"#4be08a");S(10,3,2,1,"#4be08a")}
+ else if(st==="blocked"){S(0,0,14,10,Math.floor(t/400)%2?"#5a1420":"#3d0f17");S(6,1,2,6,"#ff5470");S(6,8,2,1,"#ff5470")}
+ else if(st==="waiting"){S(0,0,14,10,"#3a2a08");const k=Math.floor(t/400)%4;for(let i=0;i<3;i++)S(3+i*3,4,2,2,i<k?"#ffb020":"#6a5020")}
+ else{S(0,0,14,10,"#1b1e30");S(10,1,2,1,"#2c3150")}
+ if(!d.mgr){R(c,x+w-9,y+5,5,6,"#f4f5f8");R(c,x+w-4,y+6,1,3,"#f4f5f8")}else{blob(c,x+w-8,y+5,4,"#3f9a52");R(c,x+w-10,y+8,4,5,"#9b5c35")}
+}
+
+// ---------------- town hall interior ----------------
+function buildHall(){
+ const W=24,H=14,s=mkScene("hall",W,H,"Town Hall");
+ block(s,0,0,W-1,1);block(s,0,0,0,H-1);block(s,W-1,0,W-1,H-1);block(s,0,H-1,W-1,H-1);block(s,11,H-1,12,H-1,0);
+ s.doors.push({c:11,r:H-1,to:"village",hall:true},{c:12,r:H-1,to:"village",hall:true});
+ s.exitIn=[12*TS,(H-1)*TS+12];s.entry=[12*TS,(H-2)*TS+10];
+ block(s,6,5,17,7);
+ s.chairs=[[7,4,"down"],[10,4,"down"],[13,4,"down"],[16,4,"down"],[8,8,"up"],[11,8,"up"],[14,8,"up"],[17,8,"up"]].map(([x,y,dir])=>({pt:[x*TS+8,y*TS+12],dir}));
+ s.head={pt:[5*TS+8,6*TS+12],dir:"right"};s.foot={pt:[18*TS+8,6*TS+12],dir:"left"};
+ s.desk={x:2,y:2,w:3,mgr:true,seat:[3.5*TS,4*TS+12],owner:null,scene:"hall"};block(s,2,2,4,3);
+ for(let y=2;y<H-1;y++)for(let x=1;x<W-1;x++)if(free(s,x,y))s.spots.push([x*TS+8,y*TS+10]);
+ const bg=document.createElement("canvas");bg.width=W*TS;bg.height=H*TS;const g=bg.getContext("2d");
+ for(let y=2;y<H;y++)for(let x=0;x<W;x++){R(g,x*TS,y*TS,TS,TS,(x+y)%2?"#b98d5e":"#b28657");R(g,x*TS,y*TS+15,TS,1,"#9c7448")}
+ R(g,4*TS,3*TS,16*TS,7*TS,"#ffd23f");R(g,4*TS+3,3*TS+3,16*TS-6,7*TS-6,"#7a2f3a");R(g,4*TS+6,3*TS+6,16*TS-12,7*TS-12,"#9a3a48");
+ R(g,0,0,W*TS,2*TS,"#efe6d0");R(g,0,2*TS-4,W*TS,4,"#bdb19a");
+ const banners=houses.map(h=>h.color);banners.forEach((cc,i)=>{const bx=TS*6+i*TS*1.8;R(g,bx,2,14,24,cc);R(g,bx,24,7,4,cc);R(g,bx+7,24,7,3,shade(cc,.8));R(g,bx+1,2,12,2,"#fff6")});
+ blob(g,W*TS-3*TS,16,10,"#f4f5f8");R(g,W*TS-3*TS-1,9,2,8,INK);R(g,W*TS-3*TS,16,6,2,INK);
+ R(g,0,0,TS,H*TS,"#3a2c22");R(g,(W-1)*TS,0,TS,H*TS,"#3a2c22");R(g,0,(H-1)*TS,W*TS,TS,"#3a2c22");R(g,11*TS,(H-1)*TS,2*TS,TS,"#6b5a48");
+ s.bg=bg;
+ s.items.push({y:8*TS,draw(c){const x=6*TS,y=5*TS;R(c,x,y-2,12*TS,3*TS,"#6b3f2a");R(c,x,y-2,12*TS,3,"#8a5a3c");R(c,x,y+3*TS-2,12*TS,6,"#4a2a1c");for(let i=0;i<8;i++){R(c,x+10+i*24,y+8,10,8,"#f4f5f8");R(c,x+12+i*24,y+10,6,1,"#c9ccd8")}blob(c,x+6*TS,y+20,6,"#3f9a52")}});
+ s.chairs.forEach(ch=>s.items.push({y:ch.pt[1]+(ch.dir==="up"?1:-14),draw(c){const [x,y]=ch.pt;R(c,x-7,y-(ch.dir==="up"?8:14),14,6,"#5a2f3a");R(c,x-7,y-(ch.dir==="up"?8:14),14,1,"#7a4552")}}));
+ s.items.push({y:4*TS,draw(c,t){drawDesk(c,s.desk,t)}});
+ for(const [x,y] of [[1,2],[22,2],[1,12],[22,12]]){block(s,x,y,x,y);s.items.push(plantItem(x,y))}
+ s.desk.scene="hall";
+ return s;
+}
+
+// ---------------- people ----------------
+function mkPerson(src,o){const h=hash(src.name);const p=Object.assign({src,name:src.name,status:stat(src.status),task:src.task||"",ag:AGI.get(src.name),
+ skin:SKIN[h%SKIN.length],hair:HAIR[(h>>>3)%HAIR.length],long:(h>>>9)%3===0,pants:"#2f3552",
+ scene:"village",x:0,y:0,path:[],legs:[],dir:"down",pose:"idle",bubble:null,busy:false,wait:0,speed:34,talked:new Set()},o);p.sheet=sheetFor(p);return p}
+function set(d,AG){
+ D=d;AGI=new Map(AG.map((g,i)=>[g.a.name,i]));
+ for(const k in scenes)delete scenes[k];people=[];
+ const deps=d.departments||[],byName=new Map(deps.map(x=>[x.name,x]));
+ const order=[...HOUSE_ORDER.map(n=>byName.get(n)).filter(Boolean),...deps.filter(x=>!HOUSE_ORDER.includes(x.name))].slice(0,8);
+ buildVillage(order);houses.forEach(h=>buildHouseInterior(h));buildHall();
+ houses.forEach(h=>{const s=scenes[h.id];s.desks.forEach(dk=>dk.scene=h.id);if(!h.dep)return;
+  const crew=[h.dep.manager,h.dep.lead,...(h.dep.agents||[])].filter(Boolean);
+  crew.forEach((src,k)=>{const role=src===h.dep.manager?"manager":src===h.dep.lead?"lead":"agent";
+   const desk=role==="manager"?s.desks[0]:s.desks.slice(1).find(x=>!x.owner);if(!desk)return;
+   const p=mkPerson(src,{role,dept:h.name,house:h,shirt:h.color,vest:role!=="manager",badge:role==="manager"?"#ffd23f":null,tie:role==="manager"?shade(h.color,.6):null,desk,up:role==="manager"?(d.director?.name||"Studio Director"):role==="lead"?(h.dep.manager?.name||d.director?.name):(h.dep.lead||h.dep.manager||{}).name});
+   desk.owner=p;people.push(p)})});
+ const dd=d.director||{name:"Studio Director",status:"working",task:""};
+ director=mkPerson(dd,{role:"director",dept:"Bridge",shirt:"#2b2f55",pants:"#1f2238",tie:"#ffd23f",cap:"#ffd23f",skin:"#b07a52",hair:"#1a1a1a",speed:46,up:"Owner",desk:scenes.hall.desk});
+ scenes.hall.desk.owner=director;people.push(director);
+ owner=mkPerson({name:"You",status:"working",task:"Owner"},{role:"owner",shirt:"#2ec4b6",pants:"#33405f",skin:"#c58c63",hair:"#2b1d14",badge:"#ffd23f",speed:72});
+ owner.scene="village";[owner.x,owner.y]=[27*TS,(11)*TS+10];people.push(owner);
+ [director.x,director.y]=[25*TS+8,11*TS+10];director.dir="down";
+ for(const p of people){if(p===owner||p===director)continue;placeAtHome(p)}
+ view.scene="village";ready=true;resize();renderTasks();
+}
+function homeOf(p){ // where this person belongs right now, from their status
+ const s=p.status;
+ if(s==="working"||s==="blocked"||s==="waiting")return {scene:p.desk.scene,pt:p.desk.seat,desk:true};
+ if(p.role==="manager")return {scene:"village",pt:pick(p.house.yard),yard:true};
+ return {scene:"village",pt:pick(scenes.village.hang.concat(scenes.village.spots.slice(0,0)))||pick(scenes.village.spots),wander:true};
+}
+function placeAtHome(p){const h=homeOf(p);p.scene=h.scene;[p.x,p.y]=h.pt;p.path=[];p.legs=[];settle(p)}
+function atDesk(p){return p.desk&&p.scene===p.desk.scene&&Math.abs(p.x-p.desk.seat[0])<2&&Math.abs(p.y-p.desk.seat[1])<2}
+function settle(p){
+ p.pose="idle";p.wait=performance.now()+rnd(3000,9000);
+ if(p.meetingSeat)return;
+ if(atDesk(p)){p.dir="up";p.pose=p.status==="working"?"type":p.status==="blocked"?"error":"sit";if(p.status==="blocked"||p.status==="waiting"){p.dir="down";p.pose=p.status==="blocked"?"error":"idle"}}
+ else p.dir="down";
+}
+function goHome(p){const h=homeOf(p);travel(p,h.scene,h.pt[0],h.pt[1])}
+
+// ---------------- movement across scenes ----------------
+function travel(p,scene,x,y,done){
+ const legs=[];
+ if(p.scene!==scene){
+  if(p.scene!=="village"){const S=scenes[p.scene];legs.push({scene:p.scene,to:S.exitIn,sw:{scene:"village",at:outsideOf(p.scene)}})}
+  if(scene!=="village")legs.push({scene:"village",to:doorOf(scene),sw:{scene,at:scenes[scene].entry}});
+ }
+ legs.push({scene,to:[x,y]});p.legs=legs;p.onArrive=done||null;nextLeg(p);
+}
+const doorOf=id=>id==="hall"?scenes.village.hallDoorOut:houses.find(h=>h.id===id).doorOut;
+const outsideOf=id=>id==="hall"?scenes.village.hallOutside:houses.find(h=>h.id===id).outside;
+function planPath(p,to){const s=scenes[p.scene];const st=nearFree(s,...tileAt(p.x,p.y));let tg=tileAt(to[0],to[1]);const exact=free(s,...tg);if(!exact)tg=nearFree(s,...tg);if(!st||!tg)return false;
+ const path=bfs(s,st[0],st[1],tg[0],tg[1]);if(!path)return false;p.path=path.map(([c,r])=>[c*TS+8,r*TS+10]);p.path.push(exact?to:[tg[0]*TS+8,tg[1]*TS+10]);p.pose="walk";return true}
+function nextLeg(p){const L=p.legs[0];if(!L){finish(p);return}if(p.scene!==L.scene)p.scene=L.scene;if(!planPath(p,L.to)){[p.x,p.y]=L.to;arriveLeg(p)}}
+function arriveLeg(p){const L=p.legs.shift();if(L&&L.sw){p.scene=L.sw.scene;[p.x,p.y]=L.sw.at;if(p===owner)view.scene=p.scene}
+ if(p.legs.length)nextLeg(p);else finish(p)}
+function finish(p){p.path=[];p.pose="idle";const f=p.onArrive;p.onArrive=null;if(f)f();else settle(p)}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const go=(p,scene,x,y)=>new Promise(res=>travel(p,scene,x,y,()=>res(true)));
+const say=(p,text,ms)=>{if(text)p.bubble={text:String(text),until:performance.now()+ms}};
+const faceTo=(a,b)=>{const dx=b.x-a.x,dy=b.y-a.y;a.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up");if(a.pose==="sit"||a.pose==="type")a.pose="idle"};
+const freeP=p=>p&&!p.busy&&!p.path.length&&!p.legs.length&&p!==owner&&p!==director&&!p.meetingSeat;
+
+// ---------------- input: keyboard, d-pad, tap ----------------
+const keys=new Set();let padDir=null;
+const typing=e=>/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||e.target.isContentEditable;
+addEventListener("keydown",e=>{if(typing(e)||!ready)return;const k=e.key.toLowerCase();
+ if(["arrowup","arrowdown","arrowleft","arrowright","w","a","s","d"].includes(k)){if(inView()){keys.add(k);e.preventDefault()}return}
+ if(k==="shift")keys.add("shift");
+ if(!inView())return;
+ if(k==="t"){e.preventDefault();talkNearest()}else if(k==="c"){e.preventDefault();openCall()}else if(k==="m"){e.preventDefault();meeting?endMeeting():startMeeting()}else if(k==="z"){e.preventDefault();setZoom(!zoom)}else if(k==="escape")closeBox()});
+addEventListener("keyup",e=>keys.delete(e.key.toLowerCase()));
+addEventListener("blur",()=>keys.clear());
+function inView(){if(window.currentTab&&window.currentTab()!=="village")return false;const r=cv.getBoundingClientRect();return r.bottom>60&&r.top<innerHeight-60}
+document.querySelectorAll("#vpad [data-d]").forEach(b=>{const d=b.dataset.d,on=e=>{e.preventDefault();padDir=d;owner.legs=[];owner.path=[]},off=()=>{if(padDir===d)padDir=null};
+ b.addEventListener("pointerdown",on);b.addEventListener("pointerup",off);b.addEventListener("pointerleave",off);b.addEventListener("pointercancel",off)});
+$("vtalk").onclick=()=>talkNearest();
+
+// ---------------- canvas ----------------
+const cv=$("village"),ctx=cv.getContext("2d"),buf=document.createElement("canvas"),b=buf.getContext("2d");
+let VW=416,VH=240,S=2,DPR=1,cam=[0,0],zoom=false;
+function resize(){const wrap=cv.parentElement,cw=wrap.clientWidth;if(!cw)return;DPR=window.devicePixelRatio||1;
+ const sc=scenes[view.scene];
+ if(zoom&&sc){VW=sc.w*TS;VH=sc.h*TS}
+ else{VW=cw<560?288:cw<900?352:416;const want=Math.max(300,Math.min(innerHeight-230,cw*(cw<560?1.15:.72)));VH=Math.round(VW*want/cw)}
+ buf.width=VW;buf.height=VH;S=cw*DPR/VW;cv.width=Math.round(cw*DPR);cv.height=Math.round(VH*S);cv.style.width=cw+"px";cv.style.height=Math.round(VH*S/DPR)+"px"}
+const vObs=new ResizeObserver(resize);vObs.observe(cv.parentElement);addEventListener("resize",resize);
+function setZoom(z){zoom=z;$("vzoom").setAttribute("aria-pressed",String(zoom));$("vzoom").textContent=zoom?"Zoom in (Z)":"Zoom out (Z)";resize()}
+$("vzoom").onclick=()=>setZoom(!zoom);
+const P=(x,y,w,h,c)=>{b.fillStyle=c;b.fillRect(Math.round(x),Math.round(y),w,h)};
+function rowFor(p,f){
+ if(p.pose==="walk")return [{down:1,up:2,left:3,right:4}[p.dir],f];
+ if(p.pose==="type")return [5,f];if(p.pose==="celebrate")return [6,f];if(p.pose==="error")return [7,f];
+ if(p.pose==="sit")return [{down:0,up:2,left:3,right:4}[p.dir],0];
+ return p.dir==="down"?[0,f]:[{up:2,left:3,right:4}[p.dir],0];
+}
+function render(t){
+ const s=scenes[view.scene];if(!s)return;
+ if(zoom&&(VW!==s.w*TS||VH!==s.h*TS))resize();
+ let cx=owner.x-VW/2,cy=owner.y-12-VH/2;
+ cx=s.w*TS<=VW?(s.w*TS-VW)/2:Math.max(0,Math.min(s.w*TS-VW,cx));cy=s.h*TS<=VH?(s.h*TS-VH)/2:Math.max(0,Math.min(s.h*TS-VH,cy));
+ cam=[Math.round(cx),Math.round(cy)];
+ b.fillStyle="#0b0f22";b.fillRect(0,0,VW,VH);
+ b.save();b.translate(-cam[0],-cam[1]);
+ b.drawImage(s.bg,0,0);
+ const f=RM?0:Math.floor(t/FRAME_MS)%4;
+ const list=[...s.items.map(o=>({y:o.y,o})),...people.filter(p=>p.scene===s.id).map(p=>({y:p.y,p}))].sort((a,c)=>a.y-c.y);
+ for(const it of list){if(it.o){if(Math.abs(it.o.y-(cam[1]+VH/2))<VH+80)it.o.draw(b,t);continue}
+  const p=it.p,[row,col]=rowFor(p,f),x=Math.round(p.x),y=Math.round(p.y);
+  P(x-5,y-1,10,2,"rgba(0,0,0,.25)");b.drawImage(p.sheet,col*FW,row*FH,FW,FH,x-8,y-23,FW,FH);
+  if(p.phoneUntil>t){P(x+5,y-16,3,5,"#23263a");P(x+6,y-15,1,3,"#9fd3ff")}
+  if(p!==owner){const dc=p.status==="blocked"&&Math.floor(t/300)%2?"#ffb3c0":SC[p.status]||"#9aa0b5";P(x+5,y-25,5,5,INK);P(x+6,y-24,3,3,dc)}
+  else{P(x-2,y-27,5,3,"#ffd23f");P(x-1,y-28,1,1,"#ffd23f");P(x+1,y-28,1,1,"#ffd23f")}
+ }
+ if(s.id==="village"&&!RM){ // chimney smoke + birds
+  for(const sm of s.smoke){if(t>sm.next){sm.list.push({x:sm.x,y:sm.y,t0:t});sm.next=t+380}sm.list=sm.list.filter(q=>t-q.t0<2600);
+   for(const q of sm.list){const u=(t-q.t0)/2600;b.globalAlpha=.55*(1-u);const r=2+u*4;b.fillStyle="#e8ecf4";b.fillRect(Math.round(q.x+Math.sin(u*6+q.t0)*3*u-r/2),Math.round(q.y-u*34-r/2),Math.round(r),Math.round(r))}b.globalAlpha=1}
+  const bt=(t/22000)%1,bx=-40+bt*(s.w*TS+80),by=60+Math.sin(t/4000)*20;
+  for(let i=0;i<3;i++){const ox=bx-i*12,oy=by+i*(i%2?6:-4),w=Math.floor(t/200+i)%2;P(ox,oy,2,1,INK);P(ox+2,oy+(w?1:-1),2,1,INK);P(ox-2,oy+(w?1:-1),2,1,INK)}
+ }
+ b.restore();
+ ctx.imageSmoothingEnabled=false;ctx.drawImage(buf,0,0,cv.width,cv.height);
+ const fs=Math.max(Math.round(10*DPR),Math.round(4*S));
+ const sx=x=>(x-cam[0])*S,sy=y=>(y-cam[1])*S;
+ ctx.textBaseline="middle";
+ // scene sign
+ ctx.font=`700 ${Math.round(fs*1.1)}px Fredoka,Nunito,sans-serif`;ctx.textAlign="left";
+ const lab=s.label+(s.id==="village"?"":"  ·  walk out the door to leave");const lw=ctx.measureText(lab).width+fs;ctx.fillStyle="rgba(11,15,34,.75)";ctx.fillRect(fs*.5,fs*.5,lw,fs*1.6);ctx.fillStyle="#fff";ctx.fillText(lab,fs,fs*1.35);
+ // house labels in the village
+ if(s.id==="village"){ctx.font=`700 ${Math.round(fs*.95)}px Fredoka,Nunito,sans-serif`;ctx.textAlign="center";
+  const lbl=(text,x,y,col)=>{const w=ctx.measureText(text).width+fs*.8;const X=sx(x),Y=sy(y);if(X<-w||X>cv.width+w||Y<-fs||Y>cv.height+fs)return;ctx.fillStyle=col;ctx.fillRect(X-w/2,Y-fs*.65,w,fs*1.3);ctx.fillStyle="#10142a";ctx.fillText(text,X,Y+1)};
+  houses.forEach(h=>lbl(h.name,(h.x+4)*TS,(h.y+6)*TS+3,h.color));lbl("Town Hall",(HALL.x+6)*TS,(HALL.y+8)*TS+3,"#ffd23f")}
+ // names
+ const here=people.filter(p=>p.scene===s.id);
+ if(showNames){ctx.font=`700 ${Math.round(fs*.82)}px Nunito,sans-serif`;ctx.textAlign="center";
+  for(const p of here){if(zoom&&!(p===owner||p.role==="manager"||p.role==="director"))continue;const lab2=p===owner?"You":p.role==="manager"?"★ "+p.name:p.name,w=ctx.measureText(lab2).width+fs*.5,x=sx(p.x),y=sy(p.y+2)+fs*.45;
+   const gold=p.role==="manager"||p.role==="director"||p===owner;ctx.fillStyle=gold?"rgba(255,210,63,.95)":"rgba(18,20,38,.8)";ctx.fillRect(Math.round(x-w/2),Math.round(y-fs*.5),Math.round(w),Math.round(fs));ctx.fillStyle=gold?"#10142a":"#fff";ctx.fillText(lab2,x,y+1)}}
+ ctx.font=`700 ${fs}px Nunito,sans-serif`;
+ for(const p of here){if(zoom&&p!==talking&&!showTasks)continue;if(p.bubble&&p.bubble.until>t)bubble(p,p.bubble.text,3,false,sx,sy);else if(showTasks&&p.task&&p!==owner&&!p.path.length)bubble(p,p.task,1,true,sx,sy)}
+ // talk hint
+ const n=nearest();$("vtalk").disabled=!n;$("vhint").textContent=n?`Press T or tap Talk to speak with ${n.name}`:"Walk up to someone to talk";
+}
+function wrap(text,max,n){const words=String(text).split(/\s+/),lines=[];let cur="";
+ for(const w of words){const x=cur?cur+" "+w:w;if(ctx.measureText(x).width<=max||!cur)cur=x;else{lines.push(cur);cur=w}}if(cur)lines.push(cur);
+ if(lines.length>n){lines.length=n;let l=lines[n-1];while(l&&ctx.measureText(l+"…").width>max)l=l.slice(0,-1);lines[n-1]=l+"…"}
+ return lines.map(l=>{while(ctx.measureText(l).width>max&&l.length>1)l=l.slice(0,-2)+"…";return l})}
+function bubble(p,text,n,small,sx,sy){
+ const save=ctx.font,base=parseFloat(save.match(/(\d+(\.\d+)?)px/)[1]),fs=small?Math.round(base*.85):base;ctx.font=`700 ${fs}px Nunito,sans-serif`;
+ const max=small?60*S:96*S,lines=wrap(text,max,n),lh=fs*1.18,pad=Math.round(fs*.4),
+  w=Math.ceil(Math.max(...lines.map(l=>ctx.measureText(l).width)))+pad*2,h=Math.ceil(lines.length*lh)+pad*2,bw=Math.max(2,Math.round(S/2));
+ let x=Math.round(sx(p.x)-w/2);x=Math.max(2,Math.min(cv.width-w-2,x));
+ const tail=Math.round(3*S),y=Math.max(2,Math.round(sy(p.y-27)-h-tail));
+ const edge=p.status==="blocked"?"#ff5470":p.role==="director"?"#b8860b":small?"#6a7090":INK;
+ ctx.fillStyle=edge;ctx.fillRect(x-bw,y-bw,w+bw*2,h+bw*2);ctx.fillStyle=small?"#eef1fb":"#fff";ctx.fillRect(x,y,w,h);
+ const tx=Math.round(Math.max(x+tail,Math.min(x+w-tail*2,sx(p.x)-tail/2)));ctx.fillRect(tx,y+h,tail,tail);ctx.fillStyle=edge;ctx.fillRect(tx-bw,y+h+tail,tail+bw*2,bw);
+ ctx.fillStyle=INK;ctx.textAlign="left";lines.forEach((l,i)=>ctx.fillText(l,x+pad,y+pad+lh*(i+.5)+1));ctx.textAlign="center";ctx.font=save;
+}
+
+// ---------------- simulation ----------------
+function moveOwner(dt){
+ const k=keys,dx=(k.has("arrowright")||k.has("d")||padDir==="r"?1:0)-(k.has("arrowleft")||k.has("a")||padDir==="l"?1:0),dy=(k.has("arrowdown")||k.has("s")||padDir==="d"?1:0)-(k.has("arrowup")||k.has("w")||padDir==="u"?1:0);
+ if(!dx&&!dy)return false;
+ if(talking&&talking!==director)closeBox();
+ owner.legs=[];owner.path=[];owner.onArrive=null;
+ const sp=(k.has("shift")?130:72)*dt,s=scenes[owner.scene],len=Math.hypot(dx,dy);
+ const tryMove=(nx,ny)=>{const ok=[[-4,0],[4,0],[-4,-3],[4,-3]].every(([ox,oy])=>{const [c,r]=tileAt(nx+ox,ny+oy);return free(s,c,r)});if(ok){owner.x=nx;owner.y=ny}return ok};
+ tryMove(owner.x+dx/len*sp,owner.y);tryMove(owner.x,owner.y+dy/len*sp);
+ owner.dir=Math.abs(dx)>=Math.abs(dy)&&dx?(dx>0?"right":"left"):(dy>0?"down":"up");owner.pose="walk";
+ const [c,r]=tileAt(owner.x,owner.y),door=s.doors.find(d=>d.c===c&&d.r===r);
+ if(door)enter(door);
+ return true;
+}
+function enter(door){
+ if(door.to==="village"){const at=door.hall?scenes.village.hallOutside:door.house.outside;owner.scene="village";[owner.x,owner.y]=at;owner.dir="down"}
+ else{const S=scenes[door.to];owner.scene=door.to;[owner.x,owner.y]=S.entry;owner.dir="up"}
+ view.scene=owner.scene;owner.path=[];owner.legs=[];
+}
+function stepPerson(p,dt){
+ if(!p.path.length)return;
+ const [tx,ty]=p.path[0],dx=tx-p.x,dy=ty-p.y,d=Math.hypot(dx,dy),st=(p.run?p.speed*1.9:p.speed)*dt;
+ if(Math.abs(dx)>Math.abs(dy))p.dir=dx>0?"right":"left";else if(d>0)p.dir=dy>0?"down":"up";
+ p.pose="walk";if(d<=st){p.x=tx;p.y=ty;p.path.shift();if(!p.path.length)arriveLeg(p)}else{p.x+=dx/d*st;p.y+=dy/d*st}
+}
+let followAt=0;
+function update(dt,t){
+ const manual=moveOwner(dt);
+ if(!manual){if(owner.path.length)stepPerson(owner,dt);else if(owner.pose==="walk")owner.pose="idle";view.scene=owner.scene}
+ // chief of staff follows you
+ if(director&&!director.busy&&!director.meetingSeat&&t>followAt){followAt=t+450;
+  const dist=Math.hypot(director.x-owner.x,director.y-owner.y);
+  if(director.scene!==owner.scene||dist>44){const back={up:[0,20],down:[0,-20],left:[20,0],right:[-20,0]}[owner.dir]||[16,0];travel(director,owner.scene,owner.x+back[0],owner.y+back[1])}
+  else if(!director.path.length&&dist<44)faceTo(director,owner)}
+ for(const p of people){if(p===owner)continue;
+  if(p.path.length){stepPerson(p,dt);continue}
+  if(p.legs.length){nextLeg(p);continue}
+  if(p.busy||p.meetingSeat||RM)continue;
+  // look at you when you walk by
+  if(p.scene===owner.scene&&!atDesk(p)&&Math.hypot(p.x-owner.x,p.y-owner.y)<40){faceTo(p,owner);continue}
+  if(p===director)continue;
+  if(t>p.wait){p.wait=t+rnd(5000,12000);const h=homeOf(p);
+   if(h.desk){if(!atDesk(p))travel(p,h.scene,h.pt[0],h.pt[1])}
+   else if(h.yard){if(p.scene!=="village"||Math.random()<.5)travel(p,"village",...pick(p.house.yard))}
+   else{const pt=Math.random()<.5?pick(scenes.village.hang):pick(scenes.village.spots);travel(p,"village",pt[0],pt[1])}}
+ }
+}
+
+// ---------------- life: people chat and report ----------------
+const LEAD_REPLY=["Logged. Passing it up.","Checks pass? Then good.","Nice work.","Fix one thing, then ship."];
+const MGR_REPLY=["Approved for the Director.","Good. Ship it.","Add the check, then go.","Noted, I'll raise it."];
+const notes=[];
+function note(text){notes.unshift(text);notes.length=Math.min(notes.length,6);const ul=$("vnotes");if(!ul)return;ul.textContent="";notes.forEach(n=>{const li=document.createElement("li");li.textContent=n;ul.append(li)})}
+async function chat(a,bb){
+ scripts++;a.busy=bb.busy=true;
+ try{const side=a.x<bb.x?-14:14;await go(a,bb.scene,bb.x+side,bb.y);faceTo(a,bb);faceTo(bb,a);
+  say(a,`Hey ${first(bb.name)}, what are you on?`,2600);await sleep(1600);
+  say(bb,bb.task||"Taking a breather.",3400);await sleep(2600);
+  say(a,pick(["Noted. Shout if you need help.","Got it, writing that down.",`Cool. I'm on: ${a.task}`]),2600);
+  a.talked.add(bb.name);bb.talked.add(a.name);note(`${a.name} checked in with ${bb.name}: “${bb.task}”`);await sleep(1800)}
+ finally{a.busy=bb.busy=false;scripts--;a.wait=performance.now()+rnd(2000,5000)}
+}
+async function report(a,m){
+ scripts++;a.busy=m.busy=true;
+ try{await go(a,m.scene,m.x+(a.x<m.x?-14:14),m.y);faceTo(a,m);faceTo(m,a);
+  say(a,`${a.status==="done"?"Done":"Update"}: ${a.task}`,3200);await sleep(1800);say(m,pick(m.role==="manager"?MGR_REPLY:LEAD_REPLY),2800);
+  note(`${a.name} reported to ${m.name}`);await sleep(2200)}
+ finally{a.busy=m.busy=false;scripts--;a.wait=performance.now()+rnd(2000,5000)}
+}
+function tick(){
+ if(ready&&!RM&&!document.hidden&&scripts<3&&!meeting){
+  const out=people.filter(p=>p.scene==="village"&&freeP(p));
+  const r=Math.random();
+  if(r<.45){const a=pick(out.filter(p=>p.role!=="manager"));const bb=a&&pick(out.filter(p=>p!==a&&!a.talked.has(p.name)));if(a&&bb)chat(a,bb)}
+  else if(r<.7){const a=pick(out.filter(p=>p.role!=="manager"&&p.status==="done"));const m=a&&people.find(p=>p.role==="manager"&&p.house===a.house&&freeP(p)&&p.scene==="village");if(a&&m)report(a,m)}
+  const sp=pick(people.filter(p=>p.scene===owner.scene&&p!==owner&&!p.busy&&!p.path.length&&p.task&&!(p.bubble&&p.bubble.until>performance.now())));
+  if(sp&&!showTasks&&Math.random()<.6)say(sp,sp.task,3000);
+ }
+ setTimeout(tick,rnd(2200,3600));
+}
+setTimeout(tick,1800);
+
+// ---------------- talking (real Claude answers via `sample`) ----------------
+let samplePromise=null;const getSample=()=>samplePromise||(samplePromise=(window.claude?.use?window.claude.use("sample"):Promise.resolve(null)).catch(()=>null));
+const box=$("vbox"),boxBody=$("vbody"),boxName=$("vname"),boxRole=$("vrole"),boxAns=$("vans"),boxIn=$("vin"),boxChips=$("vchips");
+const hist=new Map();let ctl=null;
+function nearest(){let best=null,bd=34;for(const p of people){if(p===owner||p.scene!==owner.scene)continue;const d=Math.hypot(p.x-owner.x,p.y-owner.y);if(d<bd){bd=d;best=p}}return best}
+function talkNearest(){if(meeting){$("vin").focus();return}const p=nearest();if(p)openTalk(p)}
+function roleLine(p){return p.role==="director"?"Studio Director (chief of staff, runs the whole studio)":p.role==="manager"?`Manager of ${p.dept}`:p.role==="lead"?`Lead of ${p.dept}`:`agent in ${p.dept}`}
+function contextFor(p){
+ const brief=(window.studioBrief?.(p.name)||"").replace(/<[^>]+>/g,"");
+ const L=(window.studioLessons?.(p.role==="director"?"Bridge":p.dept)||[]).slice(0,8).map(x=>"- "+x.replace(/\*+/g,"")).join("\n");
+ return `You are ${p.name}, ${roleLine(p)} at Blokko Studio, a small AI studio that makes kid-friendly Roblox-style story Shorts ("In this world…") for the YouTube channel Blokko. The studio is drawn as a pixel village; the owner (your boss) just walked up to you.
+Your brief: ${brief||"(no brief on file)"}
+You report to: ${p.up||"the Studio Director"}.
+Your status today: ${p.status}. Your current task: ${p.task||"none"}.
+${L?"Rules your department has learned:\n"+L:""}
+Studio today: ${D.today||""}
+Director's note: ${D.director?.note||""}
+Latest Studio Brain feedback: ${D.brain?.latest_feedback||""}
+${(p.dept==="Audience & Growth"||p.role==="director")&&window.studioInbox?.().length?"Reply inbox (drafts waiting for the owner to post):\n"+window.studioInbox().slice(0,6).map(x=>`- ${x.who} on ${x.video.text}: \"${x.text}\" → draft: \"${x.reply}\" (${x.status})`).join("\n")+"\n":""}${(p.dept==="Strategy"||p.role==="director")&&Array.isArray(D.proposals)&&D.proposals.length?"Proposals on the table:\n"+D.proposals.slice(0,8).map(x=>`- ${x.title} (${x.status}, by ${x.owner}): ${x.summary}`).join("\n"):""}
+How to answer: stay in character, 1–3 short plain sentences, friendly and direct, no lists or markdown. Use only the facts above. If asked for numbers, files or results that aren't listed, say you'll check in the next daily run instead of guessing. You cannot post, spend credits or send anything without the owner's yes; say so if asked. If the owner gives you a task, say it goes on the to-do list for the next run. If the owner is wrong, say so kindly with the reason.`;
+}
+function openTalk(p){
+ if(talking&&talking!==p)release(talking);
+ talking=p;p.busy=true;faceTo(p,owner);faceTo(owner,p);
+ boxName.textContent=p.name;boxRole.textContent=`${p.role==="director"?"Studio Director · your chief of staff":roleLine(p)} · ${p.status} · reports to ${p.up||"—"}`;
+ boxChips.textContent="";
+ const qs=p.role==="director"?["What should I know today?","Who needs my decision?","Call a manager over"]:["What are you working on?","What has your team learned?","What's slowing you down?"];
+ qs.forEach(q=>{const bt=document.createElement("button");bt.type="button";bt.textContent=q;bt.onclick=()=>q==="Call a manager over"?openCall():ask(q);boxChips.append(bt)});
+ const more=document.createElement("button");more.type="button";more.textContent="Full brief";more.onclick=()=>{if(p.ag!=null)window.studioOpen?.(p.ag)};if(p.ag!=null)boxChips.append(more);
+ boxAns.textContent=p.task?`“${p.task}”`:"…";boxIn.placeholder=`Ask ${first(p.name)} anything`;
+ box.hidden=false;box.dataset.mode="talk";$("vcall").hidden=true;
+ say(p,pick(["Hey boss!","Oh hi!","What's up?","Good to see you."]),2000);
+}
+function release(p){if(!p)return;p.busy=false;if(!p.meetingSeat)settle(p)}
+function closeBox(){ctl?.abort();box.hidden=true;$("vcall").hidden=true;if(talking){release(talking);talking=null}}
+$("vclose").onclick=closeBox;
+async function ask(q){
+ if(!q.trim())return;
+ if(box.dataset.mode==="meeting"){askRoom(q);return}
+ const p=talking;if(!p)return;
+ const sample=await getSample();
+ const turns=hist.get(p.name)||[];
+ boxAns.textContent="Thinking…";$("vsend").disabled=true;
+ if(!sample){boxAns.textContent=offline(p,q);$("vsend").disabled=false;return}
+ ctl?.abort();ctl=new AbortController();
+ const input=[{role:"user",content:contextFor(p)},...turns.slice(-8),{role:"user",content:q}];
+ try{const {text}=await sample(input,{cache:false,signal:ctl.signal,modelTier:"quick",onText:({text})=>{boxAns.textContent=text}});
+  turns.push({role:"user",content:q},{role:"assistant",content:text});hist.set(p.name,turns);say(p,text,6000);note(`You asked ${p.name}: “${q}”`)}
+ catch(e){boxAns.textContent=e.text||(e.code==="not_granted"||e.code==="sampling_disabled"?offline(p,q)+" (Live answers are off: allow Claude for this page to chat for real.)":e.code==="rate_limited"?"Too many questions at once. Try again in a minute.":e.code==="cancelled"?"":"Couldn't reach Claude just now. Try again.")}
+ finally{$("vsend").disabled=false}
+}
+function offline(p,q){const L=window.studioLessons?.(p.role==="director"?"Bridge":p.dept)||[];
+ if(/learn|lesson|rule/i.test(q)&&L.length)return "Top rule we follow: "+L[0].replace(/\*+/g,"").replace(/\s*\(.*$/,"")+".";
+ return `I'm ${p.status} today. ${p.task?"On: "+p.task+".":""}`}
+$("vform").addEventListener("submit",e=>{e.preventDefault();const q=boxIn.value;boxIn.value="";ask(q)});
+
+// ---------------- call someone over (the Director phones them) ----------------
+function openCall(){
+ const list=$("vcall");list.textContent="";
+ const h=document.createElement("p");h.textContent="Who should the Director call over?";list.append(h);
+ people.filter(p=>p.role==="manager").forEach(m=>{const bt=document.createElement("button");bt.type="button";bt.textContent=m.name;bt.style.setProperty("--c",m.house.color);bt.onclick=()=>callOver(m);list.append(bt)});
+ const x=document.createElement("button");x.type="button";x.textContent="Never mind";x.onclick=()=>{list.hidden=true};list.append(x);
+ list.hidden=false;
+}
+async function callOver(m){
+ $("vcall").hidden=true;closeBox();
+ const d=director;d.busy=true;d.path=[];d.legs=[];faceTo(d,owner);d.phoneUntil=performance.now()+2600;say(d,`Calling ${m.name}…`,2600);
+ await sleep(900);m.busy=true;m.phoneUntil=performance.now()+1400;say(m,"On my way!",2000);note(`The Director called ${m.name} over`);
+ await sleep(800);d.busy=false;m.run=true;
+ await go(m,owner.scene,owner.x+(owner.dir==="left"?-18:18),owner.y);m.run=false;openTalk(m);
+}
+
+// ---------------- town hall meeting ----------------
+async function startMeeting(){
+ if(meeting)return;closeBox();meeting=true;$("vmeet").setAttribute("aria-pressed","true");$("vmeet").textContent="End meeting (M)";
+ const H=scenes.hall,mgrs=people.filter(p=>p.role==="manager");
+ note("Meeting called: every manager is heading to the Town Hall");
+ mgrs.forEach((m,i)=>{const ch=H.chairs[i];if(!ch)return;m.busy=true;m.run=true;m.meetingSeat=ch;travel(m,"hall",ch.pt[0],ch.pt[1],()=>{m.run=false;m.dir=ch.dir;m.pose=ch.dir==="up"?"sit":"idle"})});
+ director.meetingSeat=H.foot;director.busy=true;travel(director,"hall",H.foot.pt[0],H.foot.pt[1],()=>{director.dir="left"});
+ owner.legs=[];travel(owner,"hall",H.head.pt[0],H.head.pt[1],()=>{owner.dir="right";view.scene="hall"});
+ box.dataset.mode="meeting";talking=null;boxName.textContent="Town Hall meeting";boxRole.textContent=`${mgrs.length} managers and the Director at the table`;
+ boxAns.textContent="Everyone's on the way. Ask the room something when they're seated.";boxIn.placeholder="Ask the whole room";boxChips.textContent="";
+ ["Status round: one line each","What's blocking anyone?","What did we learn this week?"].forEach(q=>{const bt=document.createElement("button");bt.type="button";bt.textContent=q;bt.onclick=()=>askRoom(q);boxChips.append(bt)});
+ box.hidden=false;
+}
+function endMeeting(){if(!meeting)return;meeting=false;$("vmeet").setAttribute("aria-pressed","false");$("vmeet").textContent="Meeting (M)";
+ for(const p of people){if(p.meetingSeat){p.meetingSeat=null;p.busy=false;p.run=false;if(p!==director)goHome(p)}}director.busy=false;box.hidden=true;note("Meeting over")}
+async function askRoom(q){
+ const mgrs=people.filter(p=>p.role==="manager"&&p.scene==="hall");
+ if(!mgrs.length){boxAns.textContent="Nobody's seated yet.";return}
+ const sample=await getSample();boxAns.textContent="The room is thinking…";
+ if(!sample){mgrs.forEach((m,i)=>setTimeout(()=>say(m,m.task,5000),i*700));boxAns.textContent="Each manager said their current task (live answers need Claude allowed for this page).";return}
+ const ctxs=mgrs.map(m=>`${m.name} (${m.dept}) — status ${m.status}, task: ${m.task}. Brief: ${(window.studioBrief?.(m.name)||"").replace(/<[^>]+>/g,"").slice(0,400)}`).join("\n");
+ try{const arr=await sample.json(`Blokko Studio town hall. The owner asks the managers: "${q}"\nManagers at the table:\n${ctxs}\nStudio today: ${D.today}\nDirector's note: ${D.director?.note||""}\nLatest Studio Brain feedback: ${D.brain?.latest_feedback||""}\nEach manager answers in character in one short sentence using only these facts (say "I'll check in the next run" for anything unknown). Reply with only a JSON array of {"name": string, "reply": string}, one per manager, in the order given.`,{modelTier:"quick",cache:false});
+  boxAns.textContent="";(Array.isArray(arr)?arr:[]).forEach((r,i)=>{const m=mgrs.find(x=>x.name===String(r?.name));if(!m)return;setTimeout(()=>{say(m,String(r.reply||""),6500);const line=document.createElement("div");line.textContent=`${m.name}: ${r.reply}`;boxAns.append(line)},i*900)});note(`You asked the room: “${q}”`)}
+ catch(e){boxAns.textContent=e.code==="not_granted"?"Live answers are off: allow Claude for this page to hold real meetings.":e.code==="rate_limited"?"Too many questions at once. Try again in a minute.":"Couldn't reach Claude just now. Try again."}
+}
+$("vmeet").onclick=()=>meeting?endMeeting():startMeeting();
+$("vcallbtn").onclick=()=>openCall();
+$("vnames").onclick=()=>{showNames=!showNames;$("vnames").setAttribute("aria-pressed",String(showNames))};
+$("vtasks").onclick=()=>{showTasks=!showTasks;$("vtasks").setAttribute("aria-pressed",String(showTasks))};
+
+// ---------------- to-do list (saved with `db` for the daily run) ----------------
+let dbp=null,tasks=[],localOnly=false;const getDb=()=>dbp||(dbp=(window.claude?.use?window.claude.use("db"):Promise.resolve(null)).catch(()=>null));
+const KW=[["Writers' Room",/script|story|hook|write|plot|episode idea|twist/i],["Art",/image|art|character|scene|face|skin|look|draw/i],["Animation",/clip|animat|motion|video|grok/i],["Sound & Edit",/voice|music|sound|audio|edit|caption|render|cut/i],["Packaging",/title|thumbnail|cover|caption text/i],["Audience & Growth",/comment|views|data|analytics|post time|schedule|trend|audience/i],["Operations",/budget|credit|bug|tool|commit|push|pipeline|fix/i]];
+async function route(text){
+ const mgrs=people.filter(p=>p.role==="manager");const sample=await getSample();
+ if(sample){try{const r=await sample.json(`Route this task from the owner of Blokko Studio to ONE department.\nTask: "${text}"\nDepartments:\n${mgrs.map(m=>`${m.dept} (manager ${m.name}): ${(window.studioBrief?.(m.name)||"").replace(/<[^>]+>/g,"").slice(0,200)}`).join("\n")}\nReply with only JSON {"dept": string, "plan": string} where plan is one short sentence on how the department will do it in the next daily run.`,{modelTier:"quick"});
+  const m=mgrs.find(x=>x.dept===String(r?.dept));if(m)return {m,plan:String(r.plan||"")}}catch(e){}}
+ const hit=KW.find(([,re])=>re.test(text));return {m:(hit&&mgrs.find(x=>x.dept===hit[0]))||mgrs.find(x=>x.dept==="Operations")||mgrs[0],plan:""}
+}
+async function addTask(text){
+ text=text.trim().slice(0,500);if(!text)return;
+ $("vtaskmsg").textContent="The Director is routing it…";
+ const {m,plan}=await route(text);
+ const row={text,dept:m?m.dept:"",manager:m?m.name:"",plan,status:"new",created:Date.now()};
+ const db=await getDb();
+ if(db){try{await db.collection("tasks").add(row)}catch(e){localOnly=true;tasks.unshift(row);renderTasks();$("vtaskmsg").textContent="Couldn't save it (only editors of this page can add tasks). It's shown here for now."}}
+ else{localOnly=true;tasks.unshift(row);renderTasks()}
+ if(!localOnly||!db)$("vtaskmsg").textContent=db?`Saved. ${m?m.name+" has it for the next daily run.":""}`:"Shown here only: this preview can't save. On the published page it saves for the daily run.";
+ if(m){director.phoneUntil=performance.now()+2600;say(director,`Calling ${m.name}: “${text.slice(0,40)}${text.length>40?"…":""}”`,3200);m.phoneUntil=performance.now()+2000;setTimeout(()=>say(m,plan||"On it, next run.",3600),1200);note(`To-do → ${m.name}: “${text}”`)}
+}
+function renderTasks(){const ul=$("vtasklist");if(!ul)return;ul.textContent="";
+ if(!tasks.length){const li=document.createElement("li");li.className="empty";li.textContent="No tasks yet. Add one and the Director hands it to the right manager.";ul.append(li);return}
+ tasks.slice(0,20).forEach(t=>{const li=document.createElement("li");const s=document.createElement("b");s.textContent=t.text;const m=document.createElement("span");
+  m.textContent=`${t.manager||"Unrouted"} · ${t.status||"new"}${t.plan?" · "+t.plan:""}`;li.append(s,m);ul.append(li)})}
+$("vtaskform").addEventListener("submit",e=>{e.preventDefault();const v=$("vtaskin").value;$("vtaskin").value="";addTask(v)});
+$("vtodo").onclick=()=>{window.showTab?.("needs",true);$("vtaskin").focus()};
+(async()=>{const db=await getDb();if(!db)return;let timer=setTimeout(()=>{$("vtaskmsg").textContent="Can't reach saved tasks yet."},10000);
+ db.collection("tasks").orderBy("created","desc").limit(30).onSnapshot(snap=>{if(!snap.metadata?.fromCache){clearTimeout(timer)}tasks=snap.docs.map(d=>({id:d.id,...d.data()}));renderTasks()},()=>{clearTimeout(timer);$("vtaskmsg").textContent="Saved tasks aren't available here."})})();
+
+// ---------------- tap / click on the map ----------------
+cv.addEventListener("click",e=>{if(!ready)return;const r=cv.getBoundingClientRect(),x=cam[0]+(e.clientX-r.left)/r.width*VW,y=cam[1]+(e.clientY-r.top)/r.height*VH;
+ let best=null,bd=14;for(const p of people){if(p===owner||p.scene!==owner.scene)continue;const d=Math.hypot(p.x-x,p.y-12-y);if(d<bd){bd=d;best=p}}
+ if(best){if(Math.hypot(best.x-owner.x,best.y-owner.y)<36){openTalk(best);return}travel(owner,best.scene,best.x+(owner.x<best.x?-16:16),best.y,()=>{owner.pose="idle";openTalk(best)});return}
+ const s=scenes[owner.scene],[c,rr]=tileAt(x,y),door=s.doors.find(d=>d.c===c&&d.r===rr);
+ if(door){travel(owner,owner.scene,x,y-2,()=>enter(door));return}
+ travel(owner,owner.scene,x,y,()=>{owner.pose="idle"});
+});
+
+let last=performance.now();
+function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(ready){update(dt,t);if(!window.currentTab||window.currentTab()==="village")render(t)}requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+window.studioFloor={set};
+}
+</script>
+

@@ -1,0 +1,266 @@
+{
+ "updated": "2026-12-18T16:25:26Z",
+ "total_views": 3616,
+ "median_like_rate": 5.2,
+ "source": "YouTube public RSS feed (views, likes). Watch time and swipe rate come from YouTube Studio.",
+ "videos": [
+  {
+   "id": "k5Ti-fS09bo",
+   "title": "In This World, Your Worst Nightmare Becomes Your Superpower\u2026 \ud83d\ude31",
+   "published": "2026-12-18T14:26:33Z",
+   "age_h": 2.0,
+   "views": 302,
+   "likes": 17,
+   "like_rate": 5.6,
+   "views_per_h": 152.4,
+   "prev_views_per_h": null,
+   "spark": [
+    [
+     "2026-12-18T15:56:36Z",
+     134
+    ],
+    [
+     "2026-12-18T16:25:07Z",
+     302
+    ],
+    [
+     "2026-12-18T16:25:26Z",
+     302
+    ]
+   ],
+   "baseline_views": null,
+   "vs_baseline": null,
+   "signal": "steady",
+   "signal_text": "Steady",
+   "engagement": "normal"
+  },
+  {
+   "id": "Qr-8pY9hwiE",
+   "title": "In This World, Last Names = Power\u2026 I\u2019m an A \ud83d\ude2d\u26a1",
+   "published": "2026-12-17T16:51:53Z",
+   "age_h": 23.6,
+   "views": 77,
+   "likes": 4,
+   "like_rate": 5.2,
+   "views_per_h": 1.6,
+   "prev_views_per_h": null,
+   "spark": [
+    [
+     "2026-12-17T19:00:00Z",
+     6
+    ],
+    [
+     "2026-12-17T19:45:00Z",
+     44
+    ],
+    [
+     "2026-12-18T15:56:36Z",
+     76
+    ],
+    [
+     "2026-12-18T16:25:07Z",
+     77
+    ],
+    [
+     "2026-12-18T16:25:26Z",
+     77
+    ]
+   ],
+   "baseline_views": null,
+   "vs_baseline": null,
+   "signal": "steady",
+   "signal_text": "Steady",
+   "engagement": "normal"
+  },
+  {
+   "id": "vFxw6F5inGQ",
+   "title": "Every Lie Shrinks You\u2026 I Had to Lie \ud83d\ude31\ud83e\udd0f",
+   "published": "2026-12-17T13:37:56Z",
+   "age_h": 26.8,
+   "views": 316,
+   "likes": 10,
+   "like_rate": 3.2,
+   "views_per_h": 2.7,
+   "prev_views_per_h": null,
+   "spark": [
+    [
+     "2026-12-17T19:00:00Z",
+     260
+    ],
+    [
+     "2026-12-17T19:45:00Z",
+     260
+    ],
+    [
+     "2026-12-18T15:56:36Z",
+     309
+    ],
+    [
+     "2026-12-18T16:25:07Z",
+     316
+    ],
+    [
+     "2026-12-18T16:25:26Z",
+     316
+    ]
+   ],
+   "baseline_views": null,
+   "vs_baseline": null,
+   "signal": "steady",
+   "signal_text": "Steady",
+   "engagement": "below"
+  },
+  {
+   "id": "VLSCHJ8xUOU",
+   "title": "My Mirror Shows Nothing. Tomorrow Everyone Sees.",
+   "published": "2026-12-16T23:43:52Z",
+   "age_h": 40.7,
+   "views": 34,
+   "likes": 6,
+   "like_rate": 17.6,
+   "views_per_h": 0.0,
+   "prev_views_per_h": null,
+   "spark": [
+    [
+     "2026-12-17T19:00:00Z",
+     33
+    ],
+    [
+     "2026-12-17T19:45:00Z",
+     33
+    ],
+    [
+     "2026-12-18T15:56:36Z",
+     34
+    ],
+    [
+     "2026-12-18T16:25:07Z",
+     34
+    ],
+    [
+     "2026-12-18T16:25:26Z",
+     34
+    ]
+   ],
+   "baseline_views": 1226,
+   "vs_baseline": 0.03,
+   "signal": "stalled",
+   "signal_text": "Stalled: under 1 view an hour. YouTube stopped pushing it",
+   "engagement": "above"
+  },
+  {
+   "id": "IRJMfPnf3B8",
+   "title": "In This World, Your Shadow Does What You Secretly Want\u2026 Mine Never Moved \ud83d\udc64",
+   "published": "2026-12-16T13:42:05Z",
+   "age_h": 50.7,
+   "views": 1289,
+   "likes": 81,
+   "like_rate": 6.3,
+   "views_per_h": 0.2,
+   "prev_views_per_h": null,
+   "spark": [
+    [
+     "2026-12-17T19:00:00Z",
+     1285
+    ],
+    [
+     "2026-12-17T19:45:00Z",
+     1285
+    ],
+    [
+     "2026-12-18T15:56:36Z",
+     1289
+    ],
+    [
+     "2026-12-18T16:25:07Z",
+     1289
+    ],
+    [
+     "2026-12-18T16:25:26Z",
+     1289
+    ]
+   ],
+   "baseline_views": 786,
+   "vs_baseline": 1.64,
+   "signal": "stalled",
+   "signal_text": "Stalled: under 1 view an hour. YouTube stopped pushing it",
+   "engagement": "above"
+  },
+  {
+   "id": "0wTgj_KQaKo",
+   "title": "In This World, Your Pet Matches You\u2026 I Got a Snail \ud83d\udc0c",
+   "published": "2026-12-16T03:08:21Z",
+   "age_h": 61.3,
+   "views": 1166,
+   "likes": 49,
+   "like_rate": 4.2,
+   "views_per_h": 0.0,
+   "prev_views_per_h": null,
+   "spark": [
+    [
+     "2026-12-17T19:00:00Z",
+     1165
+    ],
+    [
+     "2026-12-17T19:45:00Z",
+     1165
+    ],
+    [
+     "2026-12-18T15:56:36Z",
+     1166
+    ],
+    [
+     "2026-12-18T16:25:07Z",
+     1166
+    ],
+    [
+     "2026-12-18T16:25:26Z",
+     1166
+    ]
+   ],
+   "baseline_views": null,
+   "vs_baseline": null,
+   "signal": "stalled",
+   "signal_text": "Stalled: under 1 view an hour. YouTube stopped pushing it",
+   "engagement": "below"
+  },
+  {
+   "id": "6B-jCzH9QHE",
+   "title": "In This World, Everyone Gets a Power at 10\u2026 Except Me",
+   "published": "2026-12-16T00:03:10Z",
+   "age_h": 64.4,
+   "views": 432,
+   "likes": 13,
+   "like_rate": 3.0,
+   "views_per_h": 1.9,
+   "prev_views_per_h": null,
+   "spark": [
+    [
+     "2026-12-17T19:00:00Z",
+     371
+    ],
+    [
+     "2026-12-17T19:45:00Z",
+     392
+    ],
+    [
+     "2026-12-18T15:56:36Z",
+     432
+    ],
+    [
+     "2026-12-18T16:25:07Z",
+     432
+    ],
+    [
+     "2026-12-18T16:25:26Z",
+     432
+    ]
+   ],
+   "baseline_views": null,
+   "vs_baseline": null,
+   "signal": "steady",
+   "signal_text": "Steady",
+   "engagement": "below"
+  }
+ ]
+}

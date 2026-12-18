@@ -1,0 +1,40 @@
+{"analyst": "Production Analyst",
+ "scripts": {
+  "ep07_nightmare_power": {
+   "theme": "horror",
+   "scores": {"hook": 7, "clarity": 7, "bad_guy": 6, "momentum": 6, "jokes": 6, "boom": 7, "outcome": 6, "finish": 7, "makes_sense": 6, "can_make": 7},
+   "verdict": "ROTTEN",
+   "swipe_at": "The school goes dark till sunrise.",
+   "sag": "0:30-0:45, 'Then came Nightmare Night' to 'I had a flashlight': four lines of rule set-up with no joke, right in the danger zone. The villain is a school bully, which the Writers' Engine bans as main villain. Production: 'Everyone glowed, climbed and flew past me' and 'lunch lady lifts a bus' are extra crowd/VFX shots for one-line gags. 'I had a flashlight' / 'My flashlight died' invite hand-held close-ups; keep them wide.",
+   "switch": [
+    "'The school goes dark till sunrise. / Hide, and you lose your power forever.' -> 'Lights out till sunrise. / Hide, and you never get a power. Ever.' (states the stakes for HIM, not for kids who already have one)",
+    "'I had a flashlight.' -> 'I had a flashlight. One bar of battery.' (plants 'My flashlight died' and adds a joke in the 0:40 gap; same picture)",
+    "'My nightmare was never under my bed. It was my power.' -> 'My worst nightmare came true. And it was on my side.' (a 10-year-old can't parse 'my nightmare was my power'; this keeps the rule and lands the reveal)"
+   ]
+  },
+  "ep08_birthday_swap": {
+   "theme": "heart comedy",
+   "scores": {"hook": 8, "clarity": 7, "bad_guy": 7, "momentum": 7, "jokes": 6, "boom": 7, "outcome": 6, "finish": 6, "makes_sense": 6, "can_make": 6},
+   "verdict": "ROTTEN",
+   "swipe_at": "Payback should feel amazing. It didn't.",
+   "sag": "0:38-0:48, 'His room: no posters, no games. One punching bag. / And a trophy...': inventory lines, no joke, no action. Production: 'a trophy that said, Second place' requires readable text in the image (banned); 'Big hands' asks for a hand close-up; 'Brock's phone buzzed' tempts a readable phone screen. Body swap is a picture risk: the viewer must always know who is inside which avatar. Bully is the main villain (engine bans it), and the hero wins passively (Mom's pancakes do the work).",
+   "switch": [
+    "'And a trophy that said, \"Second place.\"' -> 'And one silver trophy. Never gold.' (no readable text needed on screen)",
+    "'I ran home. Mom was making him birthday pancakes.' -> 'I ran home. My mom was making Brock birthday pancakes. He was in my body, after all.' (fixes who 'him' is, adds a joke)",
+    "'Next year, I want his body again. Whose would YOU wake up in?' -> 'Best birthday ever. And it wasn't even mine. Whose body would YOU wake up in?' ('I want his body' reads badly out of context and isn't earned; same challenge CTA)"
+   ]
+  },
+  "blokko_pt2_lie_world": {
+   "theme": "series adventure",
+   "scores": {"hook": 7, "clarity": 6, "bad_guy": 7, "momentum": 8, "jokes": 8, "boom": 6, "outcome": 8, "finish": 7, "makes_sense": 5, "can_make": 6},
+   "verdict": "ROTTEN",
+   "swipe_at": "Then a matchbox knocked. Mia! Tiny as a jelly bean.",
+   "sag": "none in the middle (the Captain Fluffy / cereal commercial / ducks ladder is the best stretch in the batch). Weak spots are the open and the close: line 1 says 'truth makes you grow', then line 9 presents 'so the truth must grow you' as a discovery (a 10-year-old will call that out). A new viewer doesn't know where 'in' is or what the matchbox is. The yellow scarf appears in the ending without ever being planted, so the arrow and the glowing door are two cliffhangers fighting the footprints. Production: lots of scale changes (thumb, jelly bean, knee-high, giant, ant) need consistent size references in every shot; 'taller than the castle' needs a big set; 'I scoop Mia' is a hand close-up; scarf arrow and footprints need clean insert shots.",
+   "switch": [
+    "'In this world, the truth makes you grow.' -> 'In this world, every lie makes you smaller.' (matches Part 1, shows on screen at once, and line 9 becomes a real discovery)",
+    "'Then a matchbox knocked. Mia! Tiny as a jelly bean.' -> 'A matchbox door creaked open. Mia! Jelly-bean tiny, in her yellow scarf.' (plants the scarf for the ending and makes the matchbox readable as a door)",
+    "'I scoop Mia into my hoodie pocket. Way too big for the door now.' -> 'Mia jumps into my hoodie pocket. But I'm way too big for the door now.' (no hand close-up; 'but' keeps the chain)"
+   ]
+  }
+ }
+}

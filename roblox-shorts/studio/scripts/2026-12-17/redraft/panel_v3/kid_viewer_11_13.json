@@ -1,0 +1,47 @@
+{"analyst": "Kid Viewer 11–13", "scripts": {
+"06_sneeze_teleport_v3": {"theme": "comedy",
+ "scores": {"hook": 8, "clarity": 7, "bad_guy": 7, "momentum": 6, "jokes": 7, "boom": 6, "outcome": 7, "finish": 6, "makes_sense": 6, "can_make": 7},
+ "verdict": "ROTTEN",
+ "swipe_at": "Tuesday, it shaved every cat bald, and they were furious.",
+ "sag": "Monday/Tuesday/Wednesday list (vacuum, bald cats, bubble) is the same joke three times: sneeze, Gary, spit. By the double spit I know what's coming. 'Bless-Bot' and 'tissue burrito' also feel a bit little-kid.",
+ "switch": [
+  "Cut Monday and Tuesday into one line: \"It vacuumed the town and shaved every cat. ACHOO. Gary. ACHOO. Gary. Gary started charging rent.\"",
+  "Make the bot scarier, less baby: \"The mayor's robot doesn't say bless you. It says 'Sneeze detected,' and you wake up wrapped like a burrito.\"",
+  "Swap the closing ask for a flex: \"I've landed in the fridge, the roof, and a llama. Where would YOU land if you sneezed right now?\""]},
+"09_shush_monster_v3": {"theme": "spooky comedy",
+ "scores": {"hook": 7, "clarity": 6, "bad_guy": 7, "momentum": 6, "jokes": 6, "boom": 7, "outcome": 7, "finish": 6, "makes_sense": 5, "can_make": 7},
+ "verdict": "ROTTEN",
+ "swipe_at": "I laugh at burps, socks, and the word \"pickle.\"",
+ "sag": "Midnight sneak-in to the statue bit (cat in a tiny hat, pickle breath, eye twitch). Too many rules plus two villains, and the Rulemaker saying 'Smiling counts too' helps the hero for no reason, so it feels fake.",
+ "switch": [
+  "Replace the babyish trigger list: \"I laugh at everything. Funerals. Fire drills. My own report card.\"",
+  "Give the Rulemaker a reason that backfires: \"The Rulemaker wanted me caught faster, so he clicked his pen: 'Smiling counts too.' He forgot his monster had been smiling at me the whole time.\"",
+  "Make the finisher less baby: drop the duck board book for \"WHOOSH, into the most boring book in the library: Tax Rules, Volume Nine.\""]},
+"s2_p1_we_knocked_v3": {"theme": "horror mystery",
+ "scores": {"hook": 8, "clarity": 8, "bad_guy": 8, "momentum": 7, "jokes": 7, "boom": 8, "outcome": 6, "finish": 8, "makes_sense": 7, "can_make": 7},
+ "verdict": "FRESH",
+ "swipe_at": "none",
+ "sag": "\"He stretched for ten minutes.\" through the mailbox knock, and the coat rack sneezing a sweater is a little goofy for a horror one. The ending is great: perfect worm is actually creepy.",
+ "switch": [
+  "Cut 'He stretched for ten minutes.' and go straight: \"He froze at the gate. 'Not scared. Stretching.' Then he knocked on the mailbox.\"",
+  "Swap the sneezing coat rack for something creepier-funny: \"A coat rack tried to hand Juno a coat. It was her coat. She was still wearing it.\"",
+  "Hit the ending harder: \"Dex has never done anything perfectly. So who walked out of that mirror… and where's the real Dex?\""]},
+"s2_p2_dex_isnt_dex_v3": {"theme": "horror mystery",
+ "scores": {"hook": 7, "clarity": 7, "bad_guy": 6, "momentum": 8, "jokes": 8, "boom": 8, "outcome": 7, "finish": 8, "makes_sense": 6, "can_make": 6},
+ "verdict": "FRESH",
+ "swipe_at": "none",
+ "sag": "\"I knocked on that house a hundred times!\" to \"Those kids can't knock...\" is a talky rules-explaining chunk. The Rulemaker just sits and draws, so he isn't scary this episode. Also why did MY reflection stay? Never said.",
+ "switch": [
+  "Open on the creepy fake, not the recap: \"My best friend came home from the haunted house. He eats soup with a fork now.\"",
+  "Make the Rulemaker do something: \"The tall man looked up from his desk, finished drawing my face, and smiled. The door started to shrink.\"",
+  "Shorten the logic: \"Snow falls up here. Everything's flipped. Dex, you knocked from outside. We knock from INSIDE.\""]},
+"s2_p3_rulemakers_house_v3": {"theme": "horror mystery",
+ "scores": {"hook": 6, "clarity": 5, "bad_guy": 7, "momentum": 6, "jokes": 5, "boom": 7, "outcome": 6, "finish": 7, "makes_sense": 5, "can_make": 6},
+ "verdict": "ROTTEN",
+ "swipe_at": "The Rulemaker tapped the page, and my reflection read it.",
+ "sag": "Lore overload: reflection rules, a little sister Mia who was never mentioned in Parts 1-2, the wall door, the nose-scratch, then 'I wrote in the air' which I had to rewind to get. Barely any jokes after the 'knock with my head' line.",
+ "switch": [
+  "Simpler hook: \"My reflection runs my life now. It writes the rules, and it has the Rulemaker's pen.\"",
+  "Make the win clear on screen: \"I scratched my nose. It scratched its nose. So I pretended to write, and it wrote too: 'Blokko never leaves… alone.'\"",
+  "Plant Mia early or cut her: \"My sister Mia went through the door in my wall a year ago. Tonight it knocked in her voice.\""]}
+}}

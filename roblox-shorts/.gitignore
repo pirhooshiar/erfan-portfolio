@@ -1,0 +1,12 @@
+episodes/*/images/
+episodes/*/*.mp3
+episodes/*/*.mp4
+episodes/*/review_sheet.jpg
+assets/music/private/
+episodes/*/images_v2/
+episodes/*/tests/*.mp4
+social/*.mp4
+studio/scripts/**/*.mp3
+episodes/**/*.mp3
+episodes/**/*.mp4
+studio/rnd/**/*.mp4

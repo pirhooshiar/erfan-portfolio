@@ -1,0 +1,64 @@
+# Title: Lights Out Means Hide. My Sister Didn't.
+# Desk: Spooky (writer B)   Forced constraint: TOLD AS A COUNTDOWN (one night, clock times from 9:50 PM to 6:00 AM; every beat is stamped)   Theme: family
+# Action: share (lever: emotion). The last line asks whose hand you're holding when the lights go out; kids send it to the sibling or friend they'd pick.
+# Genre: house horror with a sibling heart (Spooky desk; IDEAS bank seed "lights out means hide")   Villain: the Keeper, a tall shape in a long coat with a lantern for a head (wants to keep everything left out in the dark; gets cleverer: offers the bunny back if Bea lets go)   Trend: none
+# Logline: In this world, when the lights go out at ten, you hide, or the Keeper keeps you. Families hide together, holding hands, except Noah, who hides alone.
+# Catch (planted ~12 s, said out loud): it can't keep anything someone is holding.   Pays off at: beat 7 (Noah grabs Bea's hand in the Keep; held things can't be kept)
+# Heart person: little sister Bea, 6, and her bunny Mr. Buttons   Running gag: what the Keeper took (Dad's remote, Grandma's teeth, Mr. Pike on his couch) pays off on the Keep's shelves (Mr. Pike still snoring there)
+# Callback line: "He's a bunny" (Noah, cold, at 9:58) comes back as Bea's "You're my brother. He's a bunny." And "Can I hide with you?" (Bea at 9:50) comes back from Noah at the end.
+# Hero flaw: Noah is "too old" to hide with his sister; he shuts the closet door on her, and that is why she is out in the dark.
+# Staging: 4 characters (Noah, Bea, the Keeper, Mr. Pike asleep); 3 places (upstairs hallway + stairs, Noah's closet, the Keep: a gray room of shelves under the house). Mom and Dad only as a locked closet door and a voice. Night scenes: indoor dark, gray lantern light, Roblox default lighting.
+# | # | sec | beat | outcome | joke |
+# | 1 | 0-12 | rule + Dad's remote (same cooking show 3 years), Grandma's teeth (soup ever since), Mr. Pike on his couch (never seen again) | - | first two examples; third turns scary |
+# | 2 | 12-16 | catch: it can't keep anything someone is holding; families hide holding hands | - | - |
+# | 3 | 16-20 | everyone except Noah: twelve, hides alone | hero set apart | - |
+# | 5 | 20-28 | 9:50 Bea: "Can I hide with you?"; "Closets are one-person"; 9:56 parents lock in till six | heart + flaw | "one-person" |
+# | 4a | 28-34 | 9:58 Bea left Mr. Buttons on the stairs; "Leave him. He's a bunny." | no | - |
+# | 4b | 34-42 | 10:00 lights out; 10:03 lantern on the stairs; 10:04 Bea goes for the bunny; squeak, thump | no-and | - |
+# | 6 | 42-56 | 10:05 slipper, no Bea; Noah hides (wrong fix); 10:30 "Isn't she with YOU?"; this was on me | fall, hurts | - |
+# | 7a | 56-62 | one way into the Keep: get kept; 11:00 walks the stairs alone on purpose | choice | - |
+# | 7b | 62-74 | midnight, the Keep: remotes, socks, false teeth, Mr. Pike snoring; Bea alone; grabs her hand: held things can't be kept | yes-but | shelves + snoring |
+# | 7c | 74-82 | 1:00 villain's cleverest move: bunny back if she lets go; "You're my brother. He's a bunny."; floor lets go | yes | - |
+# | 8 | 82-90 | 6:00 hallway, holding hands; Mr. Buttons stays with the Keeper; "Can I hide with you?"; share line | - | the bunny keeps the Keeper company |
+In this world, when the lights go out at ten, you hide.
+The Keeper walks every house in the dark.
+Whatever it finds out in the open, it keeps.
+Dad left the TV remote out once.
+We've watched the same cooking show for three years.
+Grandma left her teeth by the sink. Soup ever since.
+Mr. Pike next door fell asleep on his couch.
+Nobody has seen him since.
+The fine print: it can't keep anything someone is holding.
+So families hide together, holding hands.
+Everyone except me, Noah. I'm twelve. I hide alone.
+9:50 PM. My little sister Bea knocked on my closet.
+"Can I hide with you?"
+"Closets are one-person." I shut the door.
+9:56. Mom and Dad locked their closet till six.
+9:58. Bea whispered through the wall, "I left Mr. Buttons on the stairs."
+Her bunny. "Leave him. He's a bunny."
+10:00. Every light in town went out.
+10:03. Something heavy creaked up our stairs, its lantern glowing gray.
+10:04. Bea's door opened. She went for the bunny.
+A squeak. A thump. Then nothing.
+10:05. Her slipper was on the stairs. Bea wasn't.
+I hid and told myself she was with Mom.
+10:30. At Mom's closet: "Is Bea with you?"
+"Isn't she with YOU?"
+I shut that door on her. This was on me.
+There's one way into the Keep: get kept.
+11:00. I walked down the stairs alone, on purpose.
+A cold gray hand closed on my shoulder.
+Midnight. A gray room under our house.
+Shelves of remotes, socks, and false teeth.
+Mr. Pike was snoring on his couch in the corner.
+Bea sat on a shelf, alone.
+I grabbed her hand. Held things can't be kept.
+1:00 AM. The Keeper held up Mr. Buttons. "Let go of your brother. He's yours."
+Bea's fingers slipped. Then she squeezed tighter.
+"You're my brother. He's a bunny."
+The floor let go of us.
+6:00 AM. We woke up in our hallway, holding hands.
+Mr. Buttons stayed. Bea says he's keeping the Keeper company.
+Tonight at 9:50, I'm knocking on her closet: "Can I hide with you?"
+When your lights go out, whose hand are you holding?

@@ -1,0 +1,41 @@
+{
+  "analyst": "Kid Viewer 11–13",
+  "scripts": {
+    "ep07_nightmare_power": {
+      "theme": "heart comedy",
+      "scores": {"hook": 7, "clarity": 7, "bad_guy": 6, "momentum": 6, "jokes": 6, "boom": 6, "outcome": 6, "finish": 7, "makes_sense": 5, "can_make": 7},
+      "verdict": "ROTTEN",
+      "swipe_at": "Then came Nightmare Night. My last chance.",
+      "sag": "From 'Then came Nightmare Night' to 'I had a flashlight': rules explained, no jokes. Also the 'nice monster under the bed' twist is guessable once the blanket gets tucked in, and the villain is just a bully again.",
+      "switch": [
+        "Hide, and you never get a power. Ever.  (replaces 'Hide, and you lose your power forever.' He doesn't have one, so any 12-year-old will say so in the comments)",
+        "Nightmare Night. Last chance to get a power. No pressure.  (replaces 'Then came Nightmare Night. My last chance.')",
+        "Twelve years scared of it. That's how it became my power.  (replaces 'My nightmare was never under my bed. It was my power.' so the rule explains the twist)"
+      ]
+    },
+    "ep08_birthday_swap": {
+      "theme": "heart comedy",
+      "scores": {"hook": 7, "clarity": 8, "bad_guy": 7, "momentum": 6, "jokes": 5, "boom": 6, "outcome": 6, "finish": 6, "makes_sense": 7, "can_make": 7},
+      "verdict": "ROTTEN",
+      "swipe_at": "His room: no posters, no games. One punching bag.",
+      "sag": "From the dad's phone call to 'Brock cried into the syrup' (about 40–65 s): three sad beats in a row with no jokes. It goes from funny to a guidance-counselor video, and the hero just watches instead of doing anything.",
+      "switch": [
+        "Across town, he woke up as me. Until midnight.  (replaces 'And across town, he woke up as me.' Plants the swap-back so 'Midnight. We swapped back.' isn't random)",
+        "His room was so boring, even the punching bag looked sad.  (replaces 'His room: no posters, no games. One punching bag.' Gives the sad middle a joke)",
+        "Next birthday, I swap again. Whose body would YOU wake up in?  (replaces 'Next year, I want his body again...' which sounds weird out loud)"
+      ]
+    },
+    "blokko_pt2_lie_world": {
+      "theme": "series adventure",
+      "scores": {"hook": 7, "clarity": 6, "bad_guy": 7, "momentum": 8, "jokes": 8, "boom": 7, "outcome": 8, "finish": 8, "makes_sense": 5, "can_make": 6},
+      "verdict": "FRESH",
+      "swipe_at": "none",
+      "sag": "none. The weak spot is the first 10 s for a new viewer: 'I lied my way in' and 'Then a matchbox knocked' don't make sense without Part 1. The ending stacks three hooks (scarf arrow, new door, footprints) and nobody explains where Mia went out of his pocket.",
+      "switch": [
+        "I lied to the door guard to get in. Now I'm thumb-sized.  (replaces 'I lied my way in. Now I'm the size of a thumb.' New viewers get where 'in' is)",
+        "Then a matchbox sneezed. Inside? Mia! Tiny as a jelly bean.  (replaces 'Then a matchbox knocked. Mia! Tiny as a jelly bean.')",
+        "Wait. If lies shrink me… embarrassing truths grow me.  (replaces 'Lies shrink you. So the truth must grow you.' which just repeats line one; this sets up the Captain Fluffy/ducks jokes, which are the best part)"
+      ]
+    }
+  }
+}

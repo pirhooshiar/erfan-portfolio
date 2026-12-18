@@ -1,0 +1,412 @@
+[
+ {
+  "index": 0,
+  "name": "s01_tiny",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Dramatic high-angle shot looking down from far above at a tiny thumb-sized Blokko (12-year-old boy, red hoodie, messy brown hair, jeans, red sneakers) standing alone on a huge wooden castle table next to a giant teacup and a giant spoon, he looks up at the camera, shocked. Look: classic blocky Roblox avatars like the reference images (square heads, block bodies, smooth plastic, real Roblox hair accessories, expressive drawn-on Roblox faces with strong eyebrows), natural skin tones (never yellow), cinematic lighting with soft rim light, vivid colours, glossy high-quality 3D render, bright colourful Roblox castle roleplay map. Vertical 9:16. Not LEGO: no studs, no claw hands, no plate armour. No text, no logos.",
+   "medias": [
+    {
+     "value": "3061b9b9-6fd7-4848-9c3b-e0d9bc62f1d3",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 1,
+  "name": "s02_shrug",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Close-up of a thumb-sized Blokko (12-year-old boy, red hoodie, messy brown hair, jeans, red sneakers) next to a giant sugar cube on a table, sheepish guilty grin, shrugging both arms. Look: classic blocky Roblox avatars like the reference images (square heads, block bodies, smooth plastic, real Roblox hair accessories, expressive drawn-on Roblox faces with strong eyebrows), natural skin tones (never yellow), cinematic lighting with soft rim light, vivid colours, glossy high-quality 3D render, bright colourful Roblox castle roleplay map. Vertical 9:16. Not LEGO: no studs, no claw hands, no plate armour. No text, no logos.",
+   "medias": [
+    {
+     "value": "3061b9b9-6fd7-4848-9c3b-e0d9bc62f1d3",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 2,
+  "name": "s03_matchbox",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Thumb-sized Blokko (12-year-old boy, red hoodie, messy brown hair, jeans, red sneakers) crouching next to a closed matchbox wrapped in a bright yellow knitted scarf on a wooden castle floor, the matchbox jolting, Blokko jumping back startled. Look: classic blocky Roblox avatars like the reference images (square heads, block bodies, smooth plastic, real Roblox hair accessories, expressive drawn-on Roblox faces with strong eyebrows), natural skin tones (never yellow), cinematic lighting with soft rim light, vivid colours, glossy high-quality 3D render, bright colourful Roblox castle roleplay map. Vertical 9:16. Not LEGO: no studs, no claw hands, no plate armour. No text, no logos.",
+   "medias": [
+    {
+     "value": "3061b9b9-6fd7-4848-9c3b-e0d9bc62f1d3",
+     "role": "image_references"
+    },
+    {
+     "value": "b938fb52-8267-433a-bdff-d890237ff979",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 3,
+  "name": "s04_mia_pops",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "A matchbox lid sliding open and tiny Mia (his little sister, brown pigtails, yellow scarf, purple dress) popping up out of it waving both arms happily, thumb-sized Blokko (12-year-old boy, red hoodie, messy brown hair, jeans, red sneakers) beside it gasping with joy. Look: classic blocky Roblox avatars like the reference images (square heads, block bodies, smooth plastic, real Roblox hair accessories, expressive drawn-on Roblox faces with strong eyebrows), natural skin tones (never yellow), cinematic lighting with soft rim light, vivid colours, glossy high-quality 3D render, bright colourful Roblox castle roleplay map. Vertical 9:16. Not LEGO: no studs, no claw hands, no plate armour. No text, no logos.",
+   "medias": [
+    {
+     "value": "3061b9b9-6fd7-4848-9c3b-e0d9bc62f1d3",
+     "role": "image_references"
+    },
+    {
+     "value": "b938fb52-8267-433a-bdff-d890237ff979",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 4,
+  "name": "s05_hug",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Tiny Blokko (12-year-old boy, red hoodie, messy brown hair, jeans, red sneakers) and tiny Mia (his little sister, brown pigtails, yellow scarf, purple dress) hugging tightly next to an open matchbox on a wooden floor, both thumb-sized, joyful tears, warm light. Look: classic blocky Roblox avatars like the reference images (square heads, block bodies, smooth plastic, real Roblox hair accessories, expressive drawn-on Roblox faces with strong eyebrows), natural skin tones (never yellow), cinematic lighting with soft rim light, vivid colours, glossy high-quality 3D render, bright colourful Roblox castle roleplay map. Vertical 9:16. Not LEGO: no studs, no claw hands, no plate armour. No text, no logos.",
+   "medias": [
+    {
+     "value": "3061b9b9-6fd7-4848-9c3b-e0d9bc62f1d3",
+     "role": "image_references"
+    },
+    {
+     "value": "b938fb52-8267-433a-bdff-d890237ff979",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 5,
+  "name": "s06_mia_guilty",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Close-up of tiny Mia (his little sister, brown pigtails, yellow scarf, purple dress) standing in an open matchbox, guilty sad eyes looking down, twisting her scarf, explaining. Look: classic blocky Roblox avatars like the reference images (square heads, block bodies, smooth plastic, real Roblox hair accessories, expressive drawn-on Roblox faces with strong eyebrows), natural skin tones (never yellow), cinematic lighting with soft rim light, vivid colours, glossy high-quality 3D render, bright colourful Roblox castle roleplay map. Vertical 9:16. Not LEGO: no studs, no claw hands, no plate armour. No text, no logos.",
+   "medias": [
+    {
+     "value": "b938fb52-8267-433a-bdff-d890237ff979",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 6,
+  "name": "s07_boots",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Low ground-level shot: a giant blue guard boot stomping down on a castle throne room floor right next to the camera, dust and shaking, tiny kids far behind flinching. Look: classic blocky Roblox avatars like the reference images (square heads, block bodies, smooth plastic, real Roblox hair accessories, expressive drawn-on Roblox faces with strong eyebrows), natural skin tones (never yellow), cinematic lighting with soft rim light, vivid colours, glossy high-quality 3D render, bright colourful Roblox castle roleplay map. Vertical 9:16. Not LEGO: no studs, no claw hands, no plate armour. No text, no logos.",
+   "medias": [
+    {
+     "value": "33238a55-e517-4ea9-8c84-1ec75e846773",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 7,
+  "name": "s08_throne",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Low angle wide shot of a bright Roblox castle throne room: two giant guards (huge avatars in blue guard uniforms with round blue caps and gold sashes) towering on each side, between them a tiny the Lying King (gold crown, curly moustache, purple royal outfit, red cape) sitting on a throne made from a teacup. Look: classic blocky Roblox avatars like the reference images (square heads, block bodies, smooth plastic, real Roblox hair accessories, expressive drawn-on Roblox faces with strong eyebrows), natural skin tones (never yellow), cinematic lighting with soft rim light, vivid colours, glossy high-quality 3D render, bright colourful Roblox castle roleplay map. Vertical 9:16. Not LEGO: no studs, no claw hands, no plate armour. No text, no logos.",
+   "medias": [
+    {
+     "value": "33238a55-e517-4ea9-8c84-1ec75e846773",
+     "role": "image_references"
+    },
+    {
+     "value": "fe07fcce-f358-4960-b9f8-afffe7b225c3",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 8,
+  "name": "s09_king_shouts",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Close-up of tiny the Lying King (gold crown, curly moustache, purple royal outfit, red cape) on his teacup throne, furious, shouting and pointing forward, moustache bristling. Look: classic blocky Roblox avatars like the reference images (square heads, block bodies, smooth plastic, real Roblox hair accessories, expressive drawn-on Roblox faces with strong eyebrows), natural skin tones (never yellow), cinematic lighting with soft rim light, vivid colours, glossy high-quality 3D render, bright colourful Roblox castle roleplay map. Vertical 9:16. Not LEGO: no studs, no claw hands, no plate armour. No text, no logos.",
+   "medias": [
+    {
+     "value": "fe07fcce-f358-4960-b9f8-afffe7b225c3",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 9,
+  "name": "s10_door",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Far across a huge bright Roblox castle throne room, a small ordinary wooden bedroom door standing in the stone wall, warm light glowing through its gap as it swings closed. Calm, mysterious. Look: classic blocky Roblox avatars like the reference images (square heads, block bodies, smooth plastic, real Roblox hair accessories, expressive drawn-on Roblox faces with strong eyebrows), natural skin tones (never yellow), cinematic lighting with soft rim light, vivid colours, glossy high-quality 3D render, bright colourful Roblox castle roleplay map. Vertical 9:16. Not LEGO: no studs, no claw hands, no plate armour. No text, no logos."
+  }
+ },
+ {
+  "index": 10,
+  "name": "s11_idea",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Close-up of thumb-sized Blokko (12-year-old boy, red hoodie, messy brown hair, jeans, red sneakers) on the floor, eyes wide with a sudden idea, determined, fist clenched, sparkle of hope. Look: classic blocky Roblox avatars like the reference images (square heads, block bodies, smooth plastic, real Roblox hair accessories, expressive drawn-on Roblox faces with strong eyebrows), natural skin tones (never yellow), cinematic lighting with soft rim light, vivid colours, glossy high-quality 3D render, bright colourful Roblox castle roleplay map. Vertical 9:16. Not LEGO: no studs, no claw hands, no plate armour. No text, no logos.",
+   "medias": [
+    {
+     "value": "3061b9b9-6fd7-4848-9c3b-e0d9bc62f1d3",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 11,
+  "name": "s12_grow1",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Blokko (12-year-old boy, red hoodie, messy brown hair, jeans, red sneakers) shouting with eyes shut and fists clenched, glowing golden sparkles bursting around him as he grows to the knee height of the giant guards (huge avatars in blue guard uniforms with round blue caps and gold sashes), who look down surprised. Look: classic blocky Roblox avatars like the reference images (square heads, block bodies, smooth plastic, real Roblox hair accessories, expressive drawn-on Roblox faces with strong eyebrows), natural skin tones (never yellow), cinematic lighting with soft rim light, vivid colours, glossy high-quality 3D render, bright colourful Roblox castle roleplay map. Vertical 9:16. Not LEGO: no studs, no claw hands, no plate armour. No text, no logos.",
+   "medias": [
+    {
+     "value": "3061b9b9-6fd7-4848-9c3b-e0d9bc62f1d3",
+     "role": "image_references"
+    },
+    {
+     "value": "33238a55-e517-4ea9-8c84-1ec75e846773",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 12,
+  "name": "s13_grow2",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Blokko (12-year-old boy, red hoodie, messy brown hair, jeans, red sneakers) now as tall as the giant guards (huge avatars in blue guard uniforms with round blue caps and gold sashes), face to face with them, glowing golden sparkles around him, the guards jaws dropped. Look: classic blocky Roblox avatars like the reference images (square heads, block bodies, smooth plastic, real Roblox hair accessories, expressive drawn-on Roblox faces with strong eyebrows), natural skin tones (never yellow), cinematic lighting with soft rim light, vivid colours, glossy high-quality 3D render, bright colourful Roblox castle roleplay map. Vertical 9:16. Not LEGO: no studs, no claw hands, no plate armour. No text, no logos.",
+   "medias": [
+    {
+     "value": "3061b9b9-6fd7-4848-9c3b-e0d9bc62f1d3",
+     "role": "image_references"
+    },
+    {
+     "value": "33238a55-e517-4ea9-8c84-1ec75e846773",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 13,
+  "name": "s14_huge",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Outside a bright colourful Roblox castle on a sunny day: Blokko (12-year-old boy, red hoodie, messy brown hair, jeans, red sneakers) grown enormous, taller than the castle towers, standing over it with golden sparkles, birds flying past his face, he looks down amazed. Look: classic blocky Roblox avatars like the reference images (square heads, block bodies, smooth plastic, real Roblox hair accessories, expressive drawn-on Roblox faces with strong eyebrows), natural skin tones (never yellow), cinematic lighting with soft rim light, vivid colours, glossy high-quality 3D render, bright colourful Roblox castle roleplay map. Vertical 9:16. Not LEGO: no studs, no claw hands, no plate armour. No text, no logos.",
+   "medias": [
+    {
+     "value": "3061b9b9-6fd7-4848-9c3b-e0d9bc62f1d3",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 14,
+  "name": "s15_crying",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Two giant guards (huge avatars in blue guard uniforms with round blue caps and gold sashes) sobbing big cartoon tears, hugging each other, one wiping his nose with his sash, inside the castle throne room. Look: classic blocky Roblox avatars like the reference images (square heads, block bodies, smooth plastic, real Roblox hair accessories, expressive drawn-on Roblox faces with strong eyebrows), natural skin tones (never yellow), cinematic lighting with soft rim light, vivid colours, glossy high-quality 3D render, bright colourful Roblox castle roleplay map. Vertical 9:16. Not LEGO: no studs, no claw hands, no plate armour. No text, no logos.",
+   "medias": [
+    {
+     "value": "33238a55-e517-4ea9-8c84-1ec75e846773",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 15,
+  "name": "s16_king_lies",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Tiny the Lying King (gold crown, curly moustache, purple royal outfit, red cape) on his teacup throne pointing straight up at the camera, yelling angrily, looking up at something giant. Look: classic blocky Roblox avatars like the reference images (square heads, block bodies, smooth plastic, real Roblox hair accessories, expressive drawn-on Roblox faces with strong eyebrows), natural skin tones (never yellow), cinematic lighting with soft rim light, vivid colours, glossy high-quality 3D render, bright colourful Roblox castle roleplay map. Vertical 9:16. Not LEGO: no studs, no claw hands, no plate armour. No text, no logos.",
+   "medias": [
+    {
+     "value": "fe07fcce-f358-4960-b9f8-afffe7b225c3",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 16,
+  "name": "s17_king_shrinks",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "the Lying King (gold crown, curly moustache, purple royal outfit, red cape) shrinking down with a pop of purple sparkles, now ant-sized next to a giant teacup, his crown falling off, shocked face. Look: classic blocky Roblox avatars like the reference images (square heads, block bodies, smooth plastic, real Roblox hair accessories, expressive drawn-on Roblox faces with strong eyebrows), natural skin tones (never yellow), cinematic lighting with soft rim light, vivid colours, glossy high-quality 3D render, bright colourful Roblox castle roleplay map. Vertical 9:16. Not LEGO: no studs, no claw hands, no plate armour. No text, no logos.",
+   "medias": [
+    {
+     "value": "fe07fcce-f358-4960-b9f8-afffe7b225c3",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 17,
+  "name": "s18_crumb",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Extreme macro shot on a castle floor: an ant-sized the Lying King (gold crown, curly moustache, purple royal outfit, red cape) riding away on a big bread crumb carried by a line of ants, furious, holding his tiny crown. Look: classic blocky Roblox avatars like the reference images (square heads, block bodies, smooth plastic, real Roblox hair accessories, expressive drawn-on Roblox faces with strong eyebrows), natural skin tones (never yellow), cinematic lighting with soft rim light, vivid colours, glossy high-quality 3D render, bright colourful Roblox castle roleplay map. Vertical 9:16. Not LEGO: no studs, no claw hands, no plate armour. No text, no logos.",
+   "medias": [
+    {
+     "value": "fe07fcce-f358-4960-b9f8-afffe7b225c3",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 18,
+  "name": "s19_scoop",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Enormous Blokko (12-year-old boy, red hoodie, messy brown hair, jeans, red sneakers) kneeling in the throne room, gently scooping tiny Mia (his little sister, brown pigtails, yellow scarf, purple dress) with one giant hand into the front pocket of his red hoodie, she waves happily. Look: classic blocky Roblox avatars like the reference images (square heads, block bodies, smooth plastic, real Roblox hair accessories, expressive drawn-on Roblox faces with strong eyebrows), natural skin tones (never yellow), cinematic lighting with soft rim light, vivid colours, glossy high-quality 3D render, bright colourful Roblox castle roleplay map. Vertical 9:16. Not LEGO: no studs, no claw hands, no plate armour. No text, no logos.",
+   "medias": [
+    {
+     "value": "3061b9b9-6fd7-4848-9c3b-e0d9bc62f1d3",
+     "role": "image_references"
+    },
+    {
+     "value": "b938fb52-8267-433a-bdff-d890237ff979",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 19,
+  "name": "s20_shrink",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Blokko (12-year-old boy, red hoodie, messy brown hair, jeans, red sneakers) shrinking back to normal kid size in a burst of sparkles, then sprinting toward a small glowing wooden bedroom door in a castle wall, determined. Look: classic blocky Roblox avatars like the reference images (square heads, block bodies, smooth plastic, real Roblox hair accessories, expressive drawn-on Roblox faces with strong eyebrows), natural skin tones (never yellow), cinematic lighting with soft rim light, vivid colours, glossy high-quality 3D render, bright colourful Roblox castle roleplay map. Vertical 9:16. Not LEGO: no studs, no claw hands, no plate armour. No text, no logos.",
+   "medias": [
+    {
+     "value": "3061b9b9-6fd7-4848-9c3b-e0d9bc62f1d3",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 20,
+  "name": "s21_dive",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Blokko (12-year-old boy, red hoodie, messy brown hair, jeans, red sneakers) diving headfirst through a glowing doorway into his messy kid bedroom at night, the door slamming behind him, mid-air dive. Look: classic blocky Roblox avatars like the reference images (square heads, block bodies, smooth plastic, real Roblox hair accessories, expressive drawn-on Roblox faces with strong eyebrows), natural skin tones (never yellow), cinematic lighting with soft rim light, vivid colours, glossy high-quality 3D render, bright colourful Roblox castle roleplay map. Vertical 9:16. Not LEGO: no studs, no claw hands, no plate armour. No text, no logos.",
+   "medias": [
+    {
+     "value": "3061b9b9-6fd7-4848-9c3b-e0d9bc62f1d3",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 21,
+  "name": "s22_scarf",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "In his cozy kid bedroom at night, Blokko (12-year-old boy, red hoodie, messy brown hair, jeans, red sneakers) pulling only a bright yellow knitted scarf out of his empty hoodie pocket, devastated shocked face. Look: classic blocky Roblox avatars like the reference images (square heads, block bodies, smooth plastic, real Roblox hair accessories, expressive drawn-on Roblox faces with strong eyebrows), natural skin tones (never yellow), cinematic lighting with soft rim light, vivid colours, glossy high-quality 3D render, bright colourful Roblox castle roleplay map. Vertical 9:16. Not LEGO: no studs, no claw hands, no plate armour. No text, no logos.",
+   "medias": [
+    {
+     "value": "3061b9b9-6fd7-4848-9c3b-e0d9bc62f1d3",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 22,
+  "name": "s23_arrow",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "A bright yellow knitted scarf on a kid's bedroom floor at night, knotted into the shape of an arrow pointing at the bedroom wall, where the glowing outline of a new door is appearing on the wallpaper. Magical, mysterious. Look: classic blocky Roblox avatars like the reference images (square heads, block bodies, smooth plastic, real Roblox hair accessories, expressive drawn-on Roblox faces with strong eyebrows), natural skin tones (never yellow), cinematic lighting with soft rim light, vivid colours, glossy high-quality 3D render, bright colourful Roblox castle roleplay map. Vertical 9:16. Not LEGO: no studs, no claw hands, no plate armour. No text, no logos."
+  }
+ },
+ {
+  "index": 23,
+  "name": "s24_footprints",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Close-up of a kid's wooden desk at night under a lamp: a trail of tiny footprints in spilled sugar leading across the desk and off the edge into the dark. Mysterious, slightly spooky but kid-safe. Look: classic blocky Roblox avatars like the reference images (square heads, block bodies, smooth plastic, real Roblox hair accessories, expressive drawn-on Roblox faces with strong eyebrows), natural skin tones (never yellow), cinematic lighting with soft rim light, vivid colours, glossy high-quality 3D render, bright colourful Roblox castle roleplay map. Vertical 9:16. Not LEGO: no studs, no claw hands, no plate armour. No text, no logos."
+  }
+ },
+ {
+  "index": 24,
+  "name": "s25_end",
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Close-up of Blokko (12-year-old boy, red hoodie, messy brown hair, jeans, red sneakers) in his dark bedroom at night, looking straight at the camera, worried, whispering, lamp light on his face. Look: classic blocky Roblox avatars like the reference images (square heads, block bodies, smooth plastic, real Roblox hair accessories, expressive drawn-on Roblox faces with strong eyebrows), natural skin tones (never yellow), cinematic lighting with soft rim light, vivid colours, glossy high-quality 3D render, bright colourful Roblox castle roleplay map. Vertical 9:16. Not LEGO: no studs, no claw hands, no plate armour. No text, no logos.",
+   "medias": [
+    {
+     "value": "3061b9b9-6fd7-4848-9c3b-e0d9bc62f1d3",
+     "role": "image_references"
+    }
+   ]
+  }
+ }
+]

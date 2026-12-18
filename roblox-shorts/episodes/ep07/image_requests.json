@@ -1,0 +1,572 @@
+[
+ {
+  "index": 0,
+  "name": "s01_eyes",
+  "start": 0.0,
+  "end": 3.0,
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Dark kid bedroom at night: two huge round glowing yellow eyes open in the blackness under the bed, the small boy (messy black hair, light brown skin, navy hoodie with a yellow moon patch, grey sweatpants) sits up in bed clutching his blanket in fear. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no logos, no blood. Spooky night: dark blue-purple palette, light fog, moonlight, still clearly lit.",
+   "medias": [
+    {
+     "value": "af9187a3-4934-4a3d-a552-120c5d5fc29a",
+     "role": "image_references"
+    },
+    {
+     "value": "9909582d-ff1f-4bd2-af5e-8ef0a8675f38",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 1,
+  "name": "s02_spider",
+  "start": 3.0,
+  "end": 5.8,
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "A Roblox kid avatar in a striped shirt climbing straight up a school wall like a spider, a tiny cartoon spider on the floor below, other kids pointing. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no logos, no blood."
+  }
+ },
+ {
+  "index": 2,
+  "name": "s03_glow",
+  "start": 5.8,
+  "end": 8.1,
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "A Roblox kid avatar in pyjamas glowing bright white like a lamp in a dark bedroom, lighting up the whole room, proud face. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no logos, no blood. Spooky night: dark blue-purple palette, light fog, moonlight, still clearly lit."
+  }
+ },
+ {
+  "index": 3,
+  "name": "s04_grandpa",
+  "start": 8.1,
+  "end": 12.1,
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "A grandpa Roblox avatar with white hair and a cardigan in a park honking like a goose, a flock of blocky geese flapping away in panic. Funny. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no logos, no blood."
+  }
+ },
+ {
+  "index": 4,
+  "name": "s05_twelve",
+  "start": 12.1,
+  "end": 13.9,
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Roblox birthday party in a backyard: kids with glowing powers, one floating, one with fire hands, one invisible-half, birthday cake with 12 candles. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no logos, no blood."
+  }
+ },
+ {
+  "index": 5,
+  "name": "s06_except",
+  "start": 13.9,
+  "end": 15.3,
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "the small boy (messy black hair, light brown skin, navy hoodie with a yellow moon patch, grey sweatpants) standing alone at the edge of the birthday party holding a paper plate, sad face, nothing happening around him. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no logos, no blood.",
+   "medias": [
+    {
+     "value": "af9187a3-4934-4a3d-a552-120c5d5fc29a",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 6,
+  "name": "s07_bed",
+  "start": 15.3,
+  "end": 18.3,
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "the small boy (messy black hair, light brown skin, navy hoodie with a yellow moon patch, grey sweatpants) lying stiff in bed at night with the blanket up to his eyes, staring at the dark gap under the bed. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no logos, no blood. Spooky night: dark blue-purple palette, light fog, moonlight, still clearly lit.",
+   "medias": [
+    {
+     "value": "af9187a3-4934-4a3d-a552-120c5d5fc29a",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 7,
+  "name": "s08_breathe",
+  "start": 18.3,
+  "end": 20.0,
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Low angle on the floor: deep darkness under a kid's bed, faint purple mist puffing out as if something breathes. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no logos, no blood. Spooky night: dark blue-purple palette, light fog, moonlight, still clearly lit."
+  }
+ },
+ {
+  "index": 8,
+  "name": "s09_tucked",
+  "start": 20.0,
+  "end": 22.2,
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Sunny morning: the small boy (messy black hair, light brown skin, navy hoodie with a yellow moon patch, grey sweatpants) waking up perfectly tucked in, blanket folded neatly, looking down at it puzzled. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no logos, no blood.",
+   "medias": [
+    {
+     "value": "af9187a3-4934-4a3d-a552-120c5d5fc29a",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 9,
+  "name": "s10_flies",
+  "start": 22.2,
+  "end": 25.7,
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Jax the bully (tall, spiky orange hair, pale peach skin, green varsity jacket with white sleeves, black jeans) flying in the air above a school courtyard, arms crossed, smug smirk, kids looking up. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no logos, no blood.",
+   "medias": [
+    {
+     "value": "d151eccb-fb46-4113-8a22-9face0882fab",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 10,
+  "name": "s11_flagpole",
+  "start": 25.7,
+  "end": 28.7,
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "A navy backpack hanging at the very top of a tall school flagpole, the small boy (messy black hair, light brown skin, navy hoodie with a yellow moon patch, grey sweatpants) at the bottom looking up, sighing. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no logos, no blood.",
+   "medias": [
+    {
+     "value": "af9187a3-4934-4a3d-a552-120c5d5fc29a",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 11,
+  "name": "s12_lunchlady",
+  "start": 28.7,
+  "end": 32.8,
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "School courtyard: a lunch lady Roblox avatar in a hairnet and apron lifting a yellow school bus over her head with one arm while laughing, kids laughing around her. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no logos, no blood."
+  }
+ },
+ {
+  "index": 12,
+  "name": "s13_nightmare",
+  "start": 32.8,
+  "end": 34.7,
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "A Roblox school building at night under a full moon, light fog rolling over the courtyard, all windows glowing orange, spooky. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no logos, no blood. Spooky night: dark blue-purple palette, light fog, moonlight, still clearly lit."
+  }
+ },
+ {
+  "index": 13,
+  "name": "s14_dark",
+  "start": 34.7,
+  "end": 36.8,
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "The same Roblox school at night with its windows going dark one by one, fog thickening, moonlight only. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no logos, no blood. Spooky night: dark blue-purple palette, light fog, moonlight, still clearly lit."
+  }
+ },
+ {
+  "index": 14,
+  "name": "s15_hide",
+  "start": 36.8,
+  "end": 38.2,
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "A scared Roblox kid hiding inside a school locker in the dark, the glowing sparkles of his power floating away and fading. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no logos, no blood. Spooky night: dark blue-purple palette, light fog, moonlight, still clearly lit."
+  }
+ },
+ {
+  "index": 15,
+  "name": "s16_laugh",
+  "start": 38.2,
+  "end": 41.2,
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Dark school hallway lit by a flashlight: Jax the bully (tall, spiky orange hair, pale peach skin, green varsity jacket with white sleeves, black jeans) laughing and pointing at the small boy (messy black hair, light brown skin, navy hoodie with a yellow moon patch, grey sweatpants). Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no logos, no blood. Spooky night: dark blue-purple palette, light fog, moonlight, still clearly lit.",
+   "medias": [
+    {
+     "value": "d151eccb-fb46-4113-8a22-9face0882fab",
+     "role": "image_references"
+    },
+    {
+     "value": "af9187a3-4934-4a3d-a552-120c5d5fc29a",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 16,
+  "name": "s17_midnight",
+  "start": 41.2,
+  "end": 43.6,
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "A round school hallway clock hitting midnight, the ceiling lights clicking off one after another down a long hallway. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no logos, no blood. Spooky night: dark blue-purple palette, light fog, moonlight, still clearly lit."
+  }
+ },
+ {
+  "index": 17,
+  "name": "s18_powers",
+  "start": 43.6,
+  "end": 45.7,
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Dark school hallway: Roblox kids using powers, one glowing like a lamp, one climbing the wall, one flying near the ceiling. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no logos, no blood. Spooky night: dark blue-purple palette, light fog, moonlight, still clearly lit."
+  }
+ },
+ {
+  "index": 18,
+  "name": "s19_alone",
+  "start": 45.7,
+  "end": 46.8,
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "the small boy (messy black hair, light brown skin, navy hoodie with a yellow moon patch, grey sweatpants) standing alone in the dark hallway holding a small flashlight, everyone else glowing around him. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no logos, no blood. Spooky night: dark blue-purple palette, light fog, moonlight, still clearly lit.",
+   "medias": [
+    {
+     "value": "af9187a3-4934-4a3d-a552-120c5d5fc29a",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 19,
+  "name": "s20_lock",
+  "start": 46.8,
+  "end": 48.6,
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Jax the bully (tall, spiky orange hair, pale peach skin, green varsity jacket with white sleeves, black jeans) shoving the small boy (messy black hair, light brown skin, navy hoodie with a yellow moon patch, grey sweatpants) through the doors of an old school gym at night. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no logos, no blood. Spooky night: dark blue-purple palette, light fog, moonlight, still clearly lit.",
+   "medias": [
+    {
+     "value": "d151eccb-fb46-4113-8a22-9face0882fab",
+     "role": "image_references"
+    },
+    {
+     "value": "af9187a3-4934-4a3d-a552-120c5d5fc29a",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 20,
+  "name": "s21_door",
+  "start": 48.6,
+  "end": 51.0,
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Inside a dark gym: the small boy (messy black hair, light brown skin, navy hoodie with a yellow moon patch, grey sweatpants) pulling at the locked gym doors, his flashlight flickering. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no logos, no blood. Spooky night: dark blue-purple palette, light fog, moonlight, still clearly lit.",
+   "medias": [
+    {
+     "value": "af9187a3-4934-4a3d-a552-120c5d5fc29a",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 21,
+  "name": "s22_window",
+  "start": 51.0,
+  "end": 53.5,
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Jax the bully (tall, spiky orange hair, pale peach skin, green varsity jacket with white sleeves, black jeans) laughing through the small window of the locked gym door, his face lit by moonlight. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no logos, no blood. Spooky night: dark blue-purple palette, light fog, moonlight, still clearly lit.",
+   "medias": [
+    {
+     "value": "d151eccb-fb46-4113-8a22-9face0882fab",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 22,
+  "name": "s23_bleachers",
+  "start": 53.5,
+  "end": 56.4,
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "A dark empty school gym with wooden bleachers, something big shifting in the shadows under the bleachers, purple mist. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no logos, no blood. Spooky night: dark blue-purple palette, light fog, moonlight, still clearly lit."
+  }
+ },
+ {
+  "index": 23,
+  "name": "s24_closer",
+  "start": 56.4,
+  "end": 58.8,
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Two round glowing yellow eyes creeping closer across a dark gym floor, the shape behind them big and fuzzy. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no logos, no blood. Spooky night: dark blue-purple palette, light fog, moonlight, still clearly lit.",
+   "medias": [
+    {
+     "value": "9909582d-ff1f-4bd2-af5e-8ef0a8675f38",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 24,
+  "name": "s25_flashback",
+  "start": 58.8,
+  "end": 62.8,
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Gentle flashback, warm dim moonlight: the small boy (messy black hair, light brown skin, navy hoodie with a yellow moon patch, grey sweatpants) asleep in bed while a big fuzzy purple arm from under the bed softly tucks his blanket back in. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no logos, no blood. Spooky night: dark blue-purple palette, light fog, moonlight, still clearly lit.",
+   "medias": [
+    {
+     "value": "af9187a3-4934-4a3d-a552-120c5d5fc29a",
+     "role": "image_references"
+    },
+    {
+     "value": "9909582d-ff1f-4bd2-af5e-8ef0a8675f38",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 25,
+  "name": "s26_whisper",
+  "start": 62.8,
+  "end": 65.2,
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "the small boy (messy black hair, light brown skin, navy hoodie with a yellow moon patch, grey sweatpants) in the dark gym kneeling and holding out his hand gently toward the darkness, brave small smile. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no logos, no blood. Spooky night: dark blue-purple palette, light fog, moonlight, still clearly lit.",
+   "medias": [
+    {
+     "value": "af9187a3-4934-4a3d-a552-120c5d5fc29a",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 26,
+  "name": "s27_reveal",
+  "start": 65.2,
+  "end": 69.1,
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "the huge friendly purple fuzzy monster with two round glowing yellow eyes and a wide gentle smile rising out from under the bleachers, towering over the small boy (messy black hair, light brown skin, navy hoodie with a yellow moon patch, grey sweatpants), and smiling warmly at him. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no logos, no blood. Spooky night: dark blue-purple palette, light fog, moonlight, still clearly lit.",
+   "medias": [
+    {
+     "value": "af9187a3-4934-4a3d-a552-120c5d5fc29a",
+     "role": "image_references"
+    },
+    {
+     "value": "9909582d-ff1f-4bd2-af5e-8ef0a8675f38",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 27,
+  "name": "s28_power",
+  "start": 69.1,
+  "end": 71.9,
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "the small boy (messy black hair, light brown skin, navy hoodie with a yellow moon patch, grey sweatpants) standing in front of the huge friendly purple fuzzy monster with two round glowing yellow eyes and a wide gentle smile, a purple glowing power aura around the boy, both looking confident. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no logos, no blood. Spooky night: dark blue-purple palette, light fog, moonlight, still clearly lit.",
+   "medias": [
+    {
+     "value": "af9187a3-4934-4a3d-a552-120c5d5fc29a",
+     "role": "image_references"
+    },
+    {
+     "value": "9909582d-ff1f-4bd2-af5e-8ef0a8675f38",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 28,
+  "name": "s29_doors",
+  "start": 71.9,
+  "end": 73.3,
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "The doors of a school gym bursting open, a crowd of Roblox kids outside with flashlights, fog. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no logos, no blood. Spooky night: dark blue-purple palette, light fog, moonlight, still clearly lit."
+  }
+ },
+ {
+  "index": 29,
+  "name": "s30_ceiling",
+  "start": 73.3,
+  "end": 76.3,
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Jax the bully (tall, spiky orange hair, pale peach skin, green varsity jacket with white sleeves, black jeans) screaming and shooting straight up into the gym ceiling in panic, stuck against it, funny. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no logos, no blood. Spooky night: dark blue-purple palette, light fog, moonlight, still clearly lit.",
+   "medias": [
+    {
+     "value": "d151eccb-fb46-4113-8a22-9face0882fab",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 30,
+  "name": "s31_walkout",
+  "start": 76.3,
+  "end": 78.9,
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "the small boy (messy black hair, light brown skin, navy hoodie with a yellow moon patch, grey sweatpants) walking out of the gym at night next to the huge friendly purple fuzzy monster with two round glowing yellow eyes and a wide gentle smile, a crowd of kids staring in awe, fog and flashlights. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no logos, no blood. Spooky night: dark blue-purple palette, light fog, moonlight, still clearly lit.",
+   "medias": [
+    {
+     "value": "af9187a3-4934-4a3d-a552-120c5d5fc29a",
+     "role": "image_references"
+    },
+    {
+     "value": "9909582d-ff1f-4bd2-af5e-8ef0a8675f38",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 31,
+  "name": "s32_cheer",
+  "start": 78.9,
+  "end": 80.3,
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Morning school hallway: kids cheering and high-fiving the small boy (messy black hair, light brown skin, navy hoodie with a yellow moon patch, grey sweatpants). Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no logos, no blood.",
+   "medias": [
+    {
+     "value": "af9187a3-4934-4a3d-a552-120c5d5fc29a",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 32,
+  "name": "s33_tuck",
+  "start": 80.3,
+  "end": 83.3,
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Cozy bedroom at night: the small boy (messy black hair, light brown skin, navy hoodie with a yellow moon patch, grey sweatpants) in bed smiling while the huge friendly purple fuzzy monster with two round glowing yellow eyes and a wide gentle smile peeks from under the bed and tucks his blanket. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no logos, no blood. Spooky night: dark blue-purple palette, light fog, moonlight, still clearly lit.",
+   "medias": [
+    {
+     "value": "af9187a3-4934-4a3d-a552-120c5d5fc29a",
+     "role": "image_references"
+    },
+    {
+     "value": "9909582d-ff1f-4bd2-af5e-8ef0a8675f38",
+     "role": "image_references"
+    }
+   ]
+  }
+ },
+ {
+  "index": 33,
+  "name": "s34_end",
+  "start": 83.3,
+  "end": null,
+  "params": {
+   "model": "auto",
+   "use_case": "film_story",
+   "aspect_ratio": "9:16",
+   "prompt": "Close-up of the small boy (messy black hair, light brown skin, navy hoodie with a yellow moon patch, grey sweatpants) lying in bed smiling at the camera, the monster's two glowing yellow eyes visible in the dark under the bed behind him. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no logos, no blood. Spooky night: dark blue-purple palette, light fog, moonlight, still clearly lit.",
+   "medias": [
+    {
+     "value": "af9187a3-4934-4a3d-a552-120c5d5fc29a",
+     "role": "image_references"
+    },
+    {
+     "value": "9909582d-ff1f-4bd2-af5e-8ef0a8675f38",
+     "role": "image_references"
+    }
+   ]
+  }
+ }
+]
