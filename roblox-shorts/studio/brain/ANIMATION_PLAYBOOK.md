@@ -99,3 +99,10 @@ Pass = both ends match the stills, the action reads as one move, on-model, no mo
 Total 18 credits (over 15: needs the owner's OK). Owner (0 credits, his computer): try one 5 s Roblox Studio
 scene with an R6 rig in the free Animation Editor and send the recording; we judge it against Test A.
 
+## Test results
+**Test A (Dec 18): Kling 3.0 Omni multi-shot, 13 credits, job c19459b0. Verdict: PASS on the main question, with 3 prompt fixes.**
+- PASS: 5 separate cuts (not merged); Max, Pip and Gary stay on-model in every cut; big block R6 arms, natural skin, no fingers, no LEGO; real action (dust cloud, sneeze burst, teleport sparkle); 13 credits vs ~20 for the same 13 s today (~35% cheaper); no stills needed.
+- FIX 1: Max's red nose came back (it's on his reference); a clean-nose reference is needed, prompt text alone didn't override it.
+- FIX 2: gibberish text on the magic-show flyer (text rule); prompt "blank flyer, only a drawn top hat" or avoid paper props.
+- FIX 3: cut 2 landed him in a hay pile in the classroom, not on the farm: one location per cut; put the teleport in its own cut.
+- Side by side: `studio/rnd/testA/side_by_side.mp4` (not in git). Next in the queue: Test B (start/end-frame transition, 5 credits), only on the owner's OK.
