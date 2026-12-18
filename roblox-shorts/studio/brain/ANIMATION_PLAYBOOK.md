@@ -106,3 +106,17 @@ scene with an R6 rig in the free Animation Editor and send the recording; we jud
 - FIX 2: gibberish text on the magic-show flyer (text rule); prompt "blank flyer, only a drawn top hat" or avoid paper props.
 - FIX 3: cut 2 landed him in a hay pile in the classroom, not on the farm: one location per cut; put the teleport in its own cut.
 - Side by side: `studio/rnd/testA/side_by_side.mp4` (not in git). Next in the queue: Test B (start/end-frame transition, 5 credits), only on the owner's OK.
+
+## Hybrid rule: pick the method scene by scene (owner + Director, Dec 18, after Test A)
+Owner: "Can we do it scene by scene, making sure some scenes are that and some scenes are this? It's a mix of both, so it's a little bit cheaper."
+Owner's read of Test A (matches the Director's): the dust and sneeze-teleport cuts are better in Kling multi-shot (K);
+the llama-farm landing and Pip's party are better as still + Grok clip (G); the Gary close-up works either way.
+Every storyboard row gets a **method column (K or G)**, shown to the owner at the storyboard gate:
+- **K (Kling multi-shot, ~1 cr/s):** action and transformation moments (sneeze, teleport, shrink, fights, chases),
+  the same characters across 2–6 quick cuts in one place, anything where continuity across the cut matters.
+- **G (still + Grok Lite, 4 cr per 3 s shot):** a NEW location or establishing shot the joke depends on, shots
+  where one exact picture must read instantly (story clarity), props with drawings/signs, emotional beats.
+- Either: close-up reaction gags; pick K if it sits inside a K run (cheaper), else G.
+- Blend: pass the scene's approved still as an extra K reference so locations match; one location per K cut;
+  color-match K clips to the G shots in render.
+Open question for the next test: do K and G clips cut together without looking like two different shows?
