@@ -18,7 +18,7 @@ In this world, Ronaldo's celebration jump powers up the whole stadium. Messi wan
 
 **Owner changes during animation:** Messi has a full blocky beard (no goatee) and a generic star-and-rose tattoo sleeve (not copied from the real player), and is no taller than a head above Milo; match made daytime throughout.
 
-**Cost:** storyboard 54 + animation 204 (98 first pass + 81 for owner look changes and Frame Checker fails + 25 for a second round of Frame Checker fails) = 258 credits. Balance 1271. About 3.8 credits per finished second (higher than usual because of the mid-animation redesign).
+**Cost:** storyboard 54 + animation 209 (98 first pass + 81 for owner look changes and Frame Checker fails + 25 for a second round + 5 so Messi scowls at the end) = 263 credits. Balance 1266. About 3.9 credits per finished second (higher than usual because of the mid-animation redesign).
 
 **QC:** 2 Frame Checker rounds; all fails rerolled. Last shot uses low captions (new render fx 'caplow') so background Messi's face shows.
 
