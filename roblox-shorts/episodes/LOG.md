@@ -19,4 +19,5 @@ Owner stats (Dec 17): ep02 and ep03 performed best; ep01 low (stills, rough grap
 | 06 | 11:57 AM | Thu Dec 17 | D1 check: first 24 h vs ep05's, Fri 12 PM |
 | 07 | planned 10:00 AM | Fri Dec 18 | **Horror + superpower, 90 s TEST, pure Roblox look** ("your worst nightmare becomes your superpower"); DONE Dec 17: 83.7 s (v2 narration, middle tightened), 34 clips, 151 credits, opening 29.8; no hook card, hidden CTA (D9) |
 | 08 | TBD (after ep07) | — | Birthday swap (look C matte), was ep07; no hook card; v3 narration (clear opening, keep it moving, hidden CTA), 70.8 s |
+| 09 (draft folder ep09_sneeze) | planned Sun Dec 20 | — | Sneeze Teleport, pure Roblox + big arms, 88.8 s, 40 clips; renumber if another episode ships first |
 | Blokko Pt 2 | owner posts sometime Fri | Fri Dec 18 | made in Fri 7:41 AM run, pure Roblox look; numbered when posted |
