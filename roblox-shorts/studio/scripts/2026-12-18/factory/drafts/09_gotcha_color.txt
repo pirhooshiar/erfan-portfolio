@@ -1,0 +1,58 @@
+# Title: In This World, Catching a Rule-Breaker Steals Their Color
+# Desk: Villain (writer 1)   Constraint: the Rulemaker wins a little (he ends with one grey kid)   Theme: family
+# Action: comment (lever: question). The last line asks who YOU would go grey for; kids answer with a name. Never says "comment".
+# Genre: villain / heart, hero-is-the-problem   Villain: The Rulemaker (D12; wants a town that polices itself and obeys only him; he never catches anyone himself, he gets kids to do it)   Trend: none
+# Why the Rulemaker fits (not bolted on): the whole story is one rule he wrote and the counter-rules he adds; no second mechanic.
+# Logline: In this world, if you catch someone breaking a rule, you steal their color. Everyone hides their mistakes except Toby, who catches them, and he is the brightest kid in town.
+# Catch (planted ~12 s, said out loud): break a rule yourself, and every color you took flies back.   Pays off at: beat 7 (Toby laughs on a Tuesday)
+# Heart person: little sister Lulu, 6, all yellow (Toby takes her yellow himself)   Running number: Toby's color count 312 -> 313 -> 353 -> 0
+# Callback: "Gotcha" (Toby's catch word comes back as Lulu's hug word, with no color moving)
+# Hero flaw: Toby loves catching people; he IS why the town, and Lulu, go grey.
+# Staging: 4 characters (Toby, Lulu, the Rulemaker, the crossing guard as the one extra face; town kids as grey crowd); 3 places (school hallway, town hall steps, Toby's house).
+# | # | sec | beat | outcome | joke |
+# | 1 | 0-10 | rule + crossing guard takes blue, Grandma gets pink, uncle oatmeal | - | the three examples |
+# | 2 | 10-14 | catch: break a rule yourself, every color flies back | - | - |
+# | 3 | 14-24 | everyone hides mistakes except Toby; 312 colors; the Rulemaker never catches anyone, kids do it for him | hero is the problem | neighbors wear sunglasses |
+# | 5 | 24-36 | heart: Lulu, all yellow; she runs in the hall with his lunch; "Gotcha"; Rulemaker pins the Junior badge on him | no (he takes it) | - |
+# | 4 | 34-46 | Rulemaker writes new rules: no humming, no skipping, no laughing on Tuesdays; 353; town grey | no-and | disco ball in a parking lot |
+# | 6 | 46-58 | Lulu stops drawing; wrong fixes: hand the yellow back, jaywalk, burp | no | waits for the green light; "excuse me" |
+# | 5b | 58-64 | villain move: break a rule in front of me, grey forever | stakes | "Your choice, Junior" |
+# | 7 | 64-80 | Tuesday, town hall: laughs in his face; colors fly home; Toby grey forever; Rulemaker smirks | yes-but | uncle's colors were all beige |
+# | 7b | 80-86 | Lulu colors her drawing of him yellow; "Gotcha" | yes | - |
+# | 8 | 86-90 | rule flipped + question | - | - |
+In this world, if you catch someone breaking a rule, you steal their color.
+Jaywalk, and the crossing guard takes your blue.
+Burp at dinner, and Grandma gets your pink.
+My uncle double-parked once. Now he's the color of oatmeal.
+The catch: break a rule yourself, and every color you took flies back.
+Everyone hides their mistakes. Except me, Toby. I catch them.
+Three hundred twelve colors. My neighbors wear sunglasses.
+The Rulemaker writes every rule here.
+He never catches anyone. Kids like me do it for him.
+My little sister Lulu is six, and all yellow.
+Monday, she ran in the hall to bring my lunch. That breaks Rule Nine.
+"Gotcha" left my mouth before I could stop it.
+Her yellow floated onto my sleeve. Three hundred thirteen.
+She stared at her grey hands and didn't cry. That was worse.
+The Rulemaker pinned a gold badge on me: Junior Rulemaker.
+He wrote new rules. No humming. No laughing on Tuesdays.
+By Friday, I'd caught the whole town. Three hundred fifty-three.
+I looked like a disco ball in a parking lot.
+Lulu stopped drawing. Grey crayons don't show on grey paper.
+I tried handing her yellow back. It slid off.
+So I had to break a rule myself.
+I've never broken one. I jaywalked, and waited for the green light.
+I burped at dinner. It came out as "excuse me."
+The Rulemaker saw me trying, and wrote one rule only for me.
+Break a rule in front of him, and you stay grey forever.
+He tapped my badge. "Your choice, Junior."
+Tuesday, with the whole town watching, I laughed in his face.
+Three hundred fifty-three colors burst off me like fireworks.
+Blue to the guard. Pink to Grandma. My uncle's came back all beige.
+Yellow flew home to Lulu.
+And me? Grey forever, like he promised.
+He smirked anyway. One grey kid is still a win.
+That night, Lulu taped a drawing to my door: me, all yellow.
+"Gotcha," she said, and hugged me.
+No color moved. She meant it anyway.
+Everyone here catches people to get color. I let mine go. Who would you go grey for?

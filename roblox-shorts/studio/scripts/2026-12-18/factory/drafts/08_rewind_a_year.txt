@@ -1,0 +1,67 @@
+# Action: comment (lever: shout-out). The last line asks who has been catching YOU without you knowing; kids name that person. Never says "comment".
+# Title: In This World, Every Rewind Costs a Year... I Used Too Many
+# Desk: Superpower (writer 2)   Forced constraint: TELL IT AS A COUNTDOWN (seven days to Kai's twelfth birthday, each day a step: "Seven days to go" ... "Birthday")
+# Genre: superpower with a price + heart twist + comedy   Villain: the Age Bot at the school door (scans faces; anyone who looks 18 is sent to work at the sock factory; wants no grown-ups in kid places)   Trend: none
+# Theme word: rewind
+# Logline: In this world, anyone can rewind ten seconds, but every rewind makes you one year older. Everyone saves theirs for emergencies except Kai, who rewinds every tiny mistake.
+# Catch (planted ~12 s, said out loud): only the one who rewinds remembers the first try, and years never come back.   Pays off at: beat 7 (Grandpa rewound every one of Kai's falls; Kai never knew)
+# Heart person: Grandpa Bo (fifty-three but looks eighty-three; swears he has never rewound once)   Running gag: Kai's body keeps aging in public (voice crack, pimple, mustache)
+# Callback: "I've never scraped a knee. Lucky, I guess." -> "It wasn't luck." / last beat: his first scraped knee, and he keeps it
+# Hero flaw: Kai can't stand looking dumb, so he never lets a mistake stand.
+# Price of the power: one year per rewind, forever.
+# Staging: 3 characters (Kai, Grandpa Bo, the Age Bot); 3 places (school door/classroom, Grandpa's backyard treehouse, Kai's yard/sidewalk)
+# | # | sec | beat | outcome | joke |
+# | 1 | 0-10 | rule + mom's toast, uncle's bowling (bald) | - | the two examples |
+# | 2 | 10-16 | catch: only the rewinder remembers; years never come back | - | - |
+# | 3 | 16-26 | everyone saves rewinds, except Kai (11); never scraped a knee, "lucky"; Grandpa 53 looks 83, swears he never rewound | plant | "lucky, I guess" |
+# | 5a | 26-32 | villain: Age Bot, look 18 = sock factory | stake set | sock factory |
+# | 4a | 32-38 | 7 days: dropped invites, rewind, 12, voice cracks | yes-but | voice crack |
+# | 4b | 38-46 | 6-4 days: board answer, wave at a girl, dodgeball twice: 16, mustache; bot beeps | no-and | "suspicious mustache" |
+# | 4c | 46-54 | 2 days: sneeze in class photo, 17 | no-and | - |
+# | 6 | 54-64 | 1 day: bot guesses 18, "sock factory, Monday"; wrong fix: rewinds the scan, now 18 for real; hides in Grandpa's treehouse | fall | - |
+# | 7a | 64-76 | BOOM: thirty tally marks on the treehouse wall, each one of Kai's falls; 30 marks = the 30 extra years on Grandpa's face | reveal | - |
+# | 7b | 76-88 | Birthday: Grandpa's ladder slips; Kai rewinds once, for someone else; catches him | yes | - |
+# | 8 | 88-98 | first scraped knee, keeps it; rule flipped; question | - | taped birth certificate |
+In this world, anyone can rewind ten seconds, but every rewind costs a year.
+Mom rewinds burnt toast, so she's thirty-nine and looks fifty.
+My uncle rewinds every bowling turn, and he's bald.
+The catch: only the one who rewinds remembers the first try.
+And those years never come back.
+So everyone saves rewinds for emergencies, except me, Kai.
+I'm eleven, and I rewind every tiny mistake.
+Weird thing, though: I've never once scraped a knee.
+Lucky, I guess.
+Grandpa Bo is fifty-three and looks eighty-three.
+He swears he's never rewound once.
+At school, the Age Bot scans every face at the door.
+Look eighteen, and you work at the sock factory.
+Seven days to my twelfth birthday.
+I dropped my invites in a puddle and rewound.
+Twelve, and my voice cracked like a door.
+Six days left, I wrote a wrong answer on the board.
+Rewind, thirteen, and a pimple.
+Four days left, a girl waved, so I waved back.
+She was waving behind me, so I turned fourteen.
+I fumbled a dodgeball catch twice, and grew a mustache.
+The Age Bot beeped: "Suspicious mustache."
+Two days left, I sneezed in the class photo.
+Rewind, and seventeen.
+One day left, the Age Bot guessed eighteen.
+"Sock factory, Monday," it said.
+So I rewound the scan, and became eighteen for real.
+I hid in Grandpa's treehouse.
+On the wall were thirty tally marks, each with a note.
+"Kai, swing." "Kai, bike." "Kai, stairs."
+Thirty marks, and thirty extra years on Grandpa's face.
+He'd rewound every fall I ever had.
+It wasn't luck.
+On my birthday, Grandpa climbed a ladder to hang my banner.
+The ladder slipped.
+For once, I didn't think about my face.
+I rewound, ran, and caught him above the grass.
+Nineteen, and the best year I ever spent.
+"Now you get it," Grandpa said.
+Next day, I tripped and scraped my knee.
+First time ever, and I'm keeping it.
+Everyone rewinds to fix their own mistakes, but Grandpa spent his years on mine.
+So who's been catching you without you knowing?

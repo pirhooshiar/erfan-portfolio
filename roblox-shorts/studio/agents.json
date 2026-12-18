@@ -1,15 +1,15 @@
 {
-  "updated": "Dec 17, 2026 · 7:05 PM ET",
-  "today": "Thu Dec 17: SWAP done. ep07 = horror + superpower 90 s TEST (pure Roblox, no hook card, hidden CTA 'what's under YOUR bed?'), 151 credits, owner posts Fri 10:00 AM ET. ep08 = birthday swap (look C), post TBD after ep07. Fri 7:41 AM run: Blokko Part 2 in pure Roblox look; owner posts it sometime Fri. 3 s clips cost 3 credits (~105 per normal episode). New hire: Hype Editor (keeps stories moving; check_story.py). Look decision: pure Roblox is the default from now on. Length: up to ~90 s is fine (D11). ep08 + Blokko Pt 2 narration rewritten (keep it moving). New hire: Test Planner (A/B tests). New: Script Factory (10 scripts/day → panel → 3 → 2 → Certified Fresh → SLATE.md, 0 credits); round 1 done: 2 Certified Fresh (Sneeze Teleport → Sun Dec 20, Shush Monster → Mon Dec 21).",
+  "updated": "Dec 18, 2026 · 8:30 AM ET",
+  "today": "Fri Dec 18 daily run: ep07 posts today ~4 PM ET (owner). ep08 (Sat) and Sneeze Teleport (Sun, 88.8 s, 178 credits) are made. Every Lie Shrinks You Pt 2: voice 87.1 s + 38-shot storyboard (4 rule fixes) built for 45 credits, waiting on owner OK before ~126 animation credits. Script Factory round 2: 10 drafts → 6 blind analysts → 2 Certified Fresh: 'Our Door Says Four' (8.70, Mon Dec 21) and 'Every Rewind Costs a Year' (8.33, Tue Dec 22); both need trimming to ≤ 90 s. Morning data: Apify over monthly limit (no channel pull); no Studio exports from owner.",
   "credits": {
-    "left": 2038.75,
+    "left": 1815.75,
     "month": 3000,
     "per_episode": 105
   },
   "director": {
     "name": "Studio Director",
     "status": "working",
-    "task": "Approved 2 strategy proposals; waiting on the owner's decisions",
+    "task": "Every Lie Pt 2 storyboard waiting on owner; slate filled through Thu Dec 24",
     "note": "Every clip we pay for plays in the cut. New rule, new check (check_assets.py)."
   },
   "pipeline": [

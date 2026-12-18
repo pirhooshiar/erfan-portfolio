@@ -1,0 +1,135 @@
+{
+  "analyst": "Kid Viewer 8–10",
+  "scripts": {
+    "01_one_quack": {
+      "scores": {"hook": 8, "clarity": 7, "bad_guy": 5, "momentum": 7, "jokes": 8, "boom": 6, "outcome": 7, "finish": 7, "makes_sense": 5, "can_make": 8, "heart": 7, "tell_a_friend": 6},
+      "verdict": "ROTTEN",
+      "watch_to_end": true,
+      "swipe": "none",
+      "sag": "Monday apple and Tuesday Song Shop feel like the same 'try to be liked' joke twice; it picks up when the battery dies and the speaker says 'Low battery' in the hallway.",
+      "switch": [
+        "'That one quack had always been Bea' breaks the rule: Bea isn't in his class or the hallway, so who was quacking there? Either make it 'every quack at home was Bea' or show someone at school.",
+        "Mr. Remix shows up at 40 s and just sells stuff; he's not really a bad guy. Let him be the one who laughs loudest when the battery dies, or cut him and make the fake speaker Theo's own prank.",
+        "52 quacks is still just quacks. Make it turn into real music for one second when Bea looks at him, so the win feels bigger than a duck noise."
+      ],
+      "theme": "family"
+    },
+    "02_couch_vote": {
+      "scores": {"hook": 8, "clarity": 7, "bad_guy": 8, "momentum": 7, "jokes": 8, "boom": 6, "outcome": 6, "finish": 7, "makes_sense": 6, "can_make": 8, "heart": 6, "tell_a_friend": 7},
+      "verdict": "FRESH",
+      "watch_to_end": true,
+      "swipe": "none",
+      "sag": "The vote math (one to three, two to two, back to OUT) gets hard to track from Tuesday to Thursday; it picks up when the couch coughs up the crumbs and says 'Sam did this.'",
+      "switch": [
+        "Kit solves it with the raisins, not Sam. Give Sam the raisin discovery (he digs in the cushions he always lost fries in) so the hero wins with something only he has.",
+        "Show the score on screen every time; I lost track of who was STAY and who was OUT. Also, he moves out Sunday, so are the Monday to Thursday chores before or after the doghouse?",
+        "More Kit. 'He didn't cry, and that was worse' is the only sad part. One more moment of Kit scared in the dark would make me care."
+      ],
+      "theme": "family"
+    },
+    "03_door_says_four": {
+      "scores": {"hook": 9, "clarity": 8, "bad_guy": 8, "momentum": 8, "jokes": 6, "boom": 9, "outcome": 8, "finish": 9, "makes_sense": 7, "can_make": 8, "heart": 7, "tell_a_friend": 9},
+      "verdict": "FRESH",
+      "watch_to_end": true,
+      "swipe": "none",
+      "sag": "Doesn't really sag. Wednesday's drawing is a little slow, but 'The tallest one had no face' grabs me right back.",
+      "switch": [
+        "The breath-holding record is set up and then used, great, but say it again right before the vent so I remember it.",
+        "Jokes stop after 'Dad slept in the car.' Put one small one in the room of missing stuff (like the dryer sock or Dad's car keys).",
+        "Why didn't Dad just call someone after the wall knocked back? Add one line like 'Nobody believes a door' so no one in the comments asks."
+      ],
+      "theme": "mystery"
+    },
+    "04_lights_out_hide": {
+      "scores": {"hook": 8, "clarity": 7, "bad_guy": 8, "momentum": 8, "jokes": 5, "boom": 6, "outcome": 8, "finish": 7, "makes_sense": 6, "can_make": 7, "heart": 9, "tell_a_friend": 7},
+      "verdict": "FRESH",
+      "watch_to_end": true,
+      "swipe": "none",
+      "sag": "The 10:05 to 10:30 part slows down: 'I hid and told myself she was with Mom' is a lot of waiting. It picks up at 'There's one way into the Keep: get kept.'",
+      "switch": [
+        "'Let go of your brother. He's yours.' confused me. I thought 'he' meant the brother. Say 'Let go of him, and the bunny is yours.'",
+        "The jokes stop after Grandma's teeth. Mr. Pike snoring on the shelf is funny; give him one more line or a snore at the big moment.",
+        "Why did Mom and Dad lock their closet without checking where Bea was? One line fixes it, like 'They thought she was with me.'"
+      ],
+      "theme": "sister"
+    },
+    "05_nine_pm_ding": {
+      "scores": {"hook": 7, "clarity": 7, "bad_guy": 3, "momentum": 6, "jokes": 3, "boom": 8, "outcome": 7, "finish": 8, "makes_sense": 6, "can_make": 8, "heart": 9, "tell_a_friend": 6},
+      "verdict": "ROTTEN",
+      "watch_to_end": false,
+      "swipe": "On Wednesday, I asked Mom.",
+      "sag": "Monday to Wednesday is the same thing three times (ding, ask someone, nope); it only picks up at 'And from Jace's room came three soft knocks on our wall.'",
+      "switch": [
+        "Almost no jokes. The dogs dinging the mailman is the only funny part. Give Jace something funny-mean, or make Mom's snoring a running bit.",
+        "Get to the knocks faster. Cut the Dad phone call or the Mom question so the middle doesn't feel like homework.",
+        "If Jace misses him so much, why only one ding a day? Say the ding only comes when he knocks and nobody knocks back."
+      ],
+      "theme": "brother"
+    },
+    "06_number_never_moved": {
+      "scores": {"hook": 7, "clarity": 6, "bad_guy": 3, "momentum": 7, "jokes": 5, "boom": 8, "outcome": 7, "finish": 6, "makes_sense": 6, "can_make": 8, "heart": 8, "tell_a_friend": 6},
+      "verdict": "ROTTEN",
+      "watch_to_end": true,
+      "swipe": "none",
+      "sag": "Monday to Wednesday is 'I'm mean, still 100' three times; it picks up at 'I never liked you, not one day.'",
+      "switch": [
+        "I got mixed up about whose number is whose. Put an arrow or a name on the number every time ('Remy's number for me: 100').",
+        "If zero means they forget you, Kai is trying to make his best friend forget him? That's a scary plan. Say it out loud so it lands: 'I wanted him to forget me before it hurt.'",
+        "Needs a bad guy or something chasing them. Show the moving truck getting closer every day, like a timer."
+      ],
+      "theme": "friendship"
+    },
+    "07_say_my_name": {
+      "scores": {"hook": 8, "clarity": 8, "bad_guy": 7, "momentum": 8, "jokes": 9, "boom": 7, "outcome": 8, "finish": 7, "makes_sense": 6, "can_make": 7, "heart": 7, "tell_a_friend": 8},
+      "verdict": "FRESH",
+      "watch_to_end": true,
+      "swipe": "none",
+      "sag": "Doesn't sag. Slight dip at 'I said goodbye through Mae's window, with one eye', then the whisper shrinking his toe brings it right back.",
+      "switch": [
+        "If the mayor's speaker playing the song all night counts, does a recording count? Then why didn't it count when nobody sang? Say once that speakers count too.",
+        "'Fiffin doesn't count' should come back once in the middle (Mae saying it while he's huge) so the last 'Night, Finn' hits harder.",
+        "Show the mayor shrinking on screen, not just 'He's eighty blocks now.' Him looking down at his shoes would be the funniest shot."
+      ],
+      "theme": "grow"
+    },
+    "08_rewind_a_year": {
+      "scores": {"hook": 8, "clarity": 7, "bad_guy": 5, "momentum": 8, "jokes": 8, "boom": 9, "outcome": 8, "finish": 8, "makes_sense": 6, "can_make": 8, "heart": 8, "tell_a_friend": 8},
+      "verdict": "FRESH",
+      "watch_to_end": true,
+      "swipe": "none",
+      "sag": "The countdown days blur a bit around 'Two days left, I sneezed in the class photo.' It picks up when he hides in the treehouse and sees the tally marks.",
+      "switch": [
+        "He ends up nineteen. Doesn't the Age Bot send him to the sock factory Monday? Someone will 100% ask. Close it, like the bot saying 'Sock factory' and him smiling anyway, or Grandpa covering for him.",
+        "The Age Bot just beeps; it's not much of a bad guy. Let it chase him or say his name so it feels like a real threat.",
+        "'Twelve, and my voice cracked like a door': keep every age on screen as a big number so I can track the count."
+      ],
+      "theme": "rewind"
+    },
+    "09_gotcha_color": {
+      "scores": {"hook": 8, "clarity": 7, "bad_guy": 8, "momentum": 7, "jokes": 8, "boom": 6, "outcome": 7, "finish": 7, "makes_sense": 6, "can_make": 8, "heart": 7, "tell_a_friend": 7},
+      "verdict": "FRESH",
+      "watch_to_end": true,
+      "swipe": "none",
+      "sag": "The middle stalls at the wrong fixes ('I tried handing her yellow back. It slid off.'); it picks up when the Rulemaker writes a rule just for him.",
+      "switch": [
+        "'I jaywalked, and waited for the green light' confused me at first. That's not jaywalking. Make it clearer, like 'I tried to jaywalk. My feet waited for the green light.'",
+        "If he laughs and goes grey forever, who caught him? Show the Rulemaker saying 'Gotcha' and taking it, so the bad guy actually does something.",
+        "The fireworks of colors flying home should be the big shot. Make it longer and give Lulu's yellow its own moment."
+      ],
+      "theme": "sister"
+    },
+    "10_later_copies": {
+      "scores": {"hook": 9, "clarity": 8, "bad_guy": 8, "momentum": 8, "jokes": 8, "boom": 6, "outcome": 8, "finish": 8, "makes_sense": 6, "can_make": 6, "heart": 8, "tell_a_friend": 8},
+      "verdict": "FRESH",
+      "watch_to_end": true,
+      "swipe": "none",
+      "sag": "Doesn't really sag. Little dip at 'He didn't want to help me. He wanted my life.' because that's telling me instead of showing me; picks up with 400 copies at the door.",
+      "switch": [
+        "How did he do 400 things in one night? A goldfish and a card, OK, but 40 homework sheets took a whole day. Show it fast, like a montage with copies popping.",
+        "Number One taught Bea to ride, so why didn't he pop? Say it: 'He did it, not me. He can't pop till I do.'",
+        "No real twist. Maybe Number One was never trying to steal his life, just forcing Reid to show up, and he admits it before popping."
+      ],
+      "theme": "later"
+    }
+  }
+}

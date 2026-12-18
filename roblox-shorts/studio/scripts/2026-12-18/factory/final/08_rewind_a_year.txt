@@ -1,0 +1,74 @@
+# Action: comment (lever: shout-out). The last line asks who has been catching YOU without you knowing; kids name that person. Never says "comment".
+# Title: In This World, Every Rewind Costs a Year... I Used Too Many
+# Desk: Superpower (writer 2)   Forced constraint: TELL IT AS A COUNTDOWN (seven days to Kai's twelfth birthday, each day a step: "Seven days to go" ... "Birthday")
+# Genre: superpower with a price + heart twist + comedy   Villain: the Age Bot at the school door (scans faces; anyone who looks 18 is sent to work at the sock factory; wants no grown-ups in kid places)   Trend: none
+# Theme word: rewind
+# Logline: In this world, anyone can rewind ten seconds, but every rewind makes you one year older. Everyone saves theirs for emergencies; Kai has never even needed one, until birthday week, when he rewinds every tiny mistake.
+# Catch (planted ~12 s, said out loud): only the one who rewinds remembers the first try, and years never come back.   Pays off at: beat 7 (Grandpa rewound every one of Kai's falls; Kai never knew)
+# Heart person: Grandpa Bo (fifty-three but looks eighty-three; swears he has never rewound once)   Running gag: Kai's body keeps aging in public (voice crack, pimple, mustache)
+# Callback: "I've never scraped a knee. Lucky, I guess." -> "It wasn't luck." / last beat: his first scraped knee, and he keeps it
+# Hero flaw: Kai can't stand looking dumb, so he never lets a mistake stand.
+# Price of the power: one year per rewind, forever.
+# Staging: 3 characters (Kai, Grandpa Bo, the Age Bot); 3 places (school door/classroom, Grandpa's backyard treehouse, Kai's yard/sidewalk)
+# Edited 2026-12-18, round 2 (Head Critic -> Editor): Age Bot gets a want ("hates grown-ups in kid places") and a cleverer last move (scans him through his bedroom window).
+# Edited 2026-12-18 (Script Editor + Punch-up): Age Bot moved up to ~18 s and made to escalate (mustache beep, follows him home, Monday scan); "rewinds every tiny mistake but is eleven" hole closed (he never needed one until birthday week); "body age" said once and shown as an on-screen counter; rewinding the scan now has a reason; catch pays off ("Only he remembered them"); Age Bot / sock factory resolved as the comic button (taped birth certificate).
+# On-screen: a big BODY AGE counter in the corner on every rewind (12, 13, 14, 15, 16, 17, 18, 19). Tally notes readable: "Kai, swing." "Kai, bike." "Kai, stairs."
+# | # | sec | beat | outcome | joke |
+# | 1 | 0-10 | rule + mom's toast, uncle's bowling (bald) | - | the two examples |
+# | 2 | 10-15 | catch: only the rewinder remembers; years never come back | - | - |
+# | 5a | 15-21 | villain: Age Bot, look 18 = sock factory | stake set | sock factory |
+# | 3 | 21-34 | everyone saves rewinds; Kai never needed one, never scraped a knee, "lucky"; Grandpa 53 looks 83, swears he never rewound; But birthday week + hates looking dumb | plant + flaw | "lucky, I guess" |
+# | 4a | 34-40 | 7 days: invites in a puddle, body age 12, voice cracks | yes-but | voice crack |
+# | 4b | 40-50 | 6-4 days: board answer 13 pimple; wave 14; dodgeball 16 mustache; bot: "Suspicious mustache" | no-and | wave / mustache |
+# | 4c | 50-56 | 2 days: sneeze in class photo, 17; the bot follows him home | no-and, villain closer | - |
+# | 6 | 56-64 | 1 day: "Eighteen. Sock factory, Monday"; wrong fix: rewinds for a nicer guess, now 18 for real; hides | fall | - |
+# | 7a | 64-76 | BOOM: thirty tally marks; falls he never had; only Grandpa remembered; 30 marks = 30 years | reveal, catch pays off | - |
+# | 7b | 76-88 | Birthday: ladder slips; Kai rewinds for someone else; catches him; 19 | yes | - |
+# | 8 | 88-102 | Monday: birth certificate taped to forehead, "Suspicious, but twelve"; first scraped knee; rule flipped; question | - | taped certificate |
+In this world, anyone can rewind ten seconds, but every rewind costs a year.
+Mom rewinds burnt toast, so she's thirty-nine and looks fifty.
+My uncle rewinds every bowling turn, and he's bald.
+The catch: only the one who rewinds remembers the first try.
+And those years never come back.
+At school, the Age Bot scans every face at the door.
+Look eighteen, and it ships you to the sock factory.
+It hates grown-ups in kid places.
+So everyone saves rewinds for emergencies. Me too: Kai, eleven.
+I've never needed one. Never even scraped a knee.
+Lucky, I guess.
+Grandpa Bo is fifty-three and looks eighty-three.
+He swears he's never rewound once.
+But it was birthday week, and I hate looking dumb.
+Seven days to go, I dropped my invites in a puddle.
+Rewind. My body turned twelve, and my voice cracked like a door.
+Six days left, I wrote a wrong answer on the board.
+Rewind: thirteen, and a pimple.
+Four days left, a girl waved, so I waved back.
+She was waving behind me. Rewind: fourteen.
+Dodgeball, two fumbles, two rewinds. Sixteen, and a mustache.
+The Age Bot beeped at me: "Suspicious mustache."
+Two days left, I sneezed in the class photo.
+Rewind: seventeen. Now the bot followed me home.
+One day left, it scanned me through my bedroom window.
+"Eighteen. Sock factory, Monday."
+So I rewound, hoping for a nicer guess.
+But the rewind made me eighteen for real.
+I hid in Grandpa's treehouse.
+On the wall were thirty tally marks, each with a note.
+"Kai, swing." "Kai, bike." "Kai, stairs."
+Falls I never had, because he rewound every one.
+Only he remembered them.
+Thirty marks, and thirty extra years on Grandpa's face.
+It wasn't luck.
+On my birthday, Grandpa climbed a ladder to hang my banner.
+The ladder slipped.
+For once, I didn't care how I looked.
+I rewound, ran, and caught him above the grass.
+Nineteen, and the best year I ever spent.
+"Now you get it," Grandpa said.
+Monday, the Age Bot squinted at my mustache.
+Grandpa had taped my birth certificate to my forehead.
+"Twelve," it beeped. "Suspicious, but twelve."
+Later, I tripped and scraped my knee. First time ever. I'm keeping it.
+Everyone rewinds to fix their own mistakes, but Grandpa spent his years on mine.
+So who's been catching you without you knowing?

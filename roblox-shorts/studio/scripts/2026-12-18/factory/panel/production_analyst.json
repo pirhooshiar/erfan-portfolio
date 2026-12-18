@@ -1,0 +1,265 @@
+{
+  "analyst": "Production Analyst",
+  "scripts": {
+    "01_one_quack": {
+      "scores": {
+        "hook": 7,
+        "clarity": 7,
+        "bad_guy": 5,
+        "momentum": 6,
+        "jokes": 7,
+        "boom": 6,
+        "outcome": 7,
+        "finish": 7,
+        "makes_sense": 6,
+        "can_make": 8,
+        "heart": 7,
+        "tell_a_friend": 6
+      },
+      "verdict": "ROTTEN",
+      "watch_to_end": false,
+      "swipe": "So Tuesday, I went to Mr. Remix's Song Shop.",
+      "sag": "Sags 35-56 s (apple, shop, class cheer are three near-identical 'try a song, still quack' beats); picks up at the dead battery / Bea finding the speaker (~66 s).",
+      "switch": [
+        "Cut the cast load: dad, grandma, bus driver, teacher, class, Mr. Remix and a 52-person gym crowd blows the 4-character budget; make the intro examples quick cutaways with no faces and merge the teacher beat into the class beat.",
+        "Mr. Remix is a bolted-on villain who only sells and re-sells; either cut him (Theo builds the speaker himself) or give him a reason to want Theo quacking.",
+        "Explain why it's exactly 52 quacks and why quacks now mean glad: say out loud that every pranked kid came to see the sorry-boy, so the payoff reads without a pause."
+      ],
+      "theme": "belonging"
+    },
+    "02_couch_vote": {
+      "scores": {
+        "hook": 8,
+        "clarity": 7,
+        "bad_guy": 7,
+        "momentum": 7,
+        "jokes": 8,
+        "boom": 7,
+        "outcome": 7,
+        "finish": 7,
+        "makes_sense": 6,
+        "can_make": 9,
+        "heart": 6,
+        "tell_a_friend": 7
+      },
+      "verdict": "FRESH",
+      "watch_to_end": true,
+      "swipe": "none",
+      "sag": "Vote math gets hard to track 40-62 s (1-3, 2-2, 1-3 again); picks up at Kit and the raisin crumbs (~72 s).",
+      "switch": [
+        "Put a big on-screen scoreboard (STAY/OUT tally) in every vote shot so the 1-3 / 2-2 swings read without the viewer doing math; this is cheap and fixes the clarity dip.",
+        "Plug the hole kids will comment: does the couch vote on itself when it gets voted out? Add one line ('the couch can't vote on its own case').",
+        "Keep everything in the living room as written (best production fit of the slate) but cut the toaster/fridge intro faces down to one-shot decal gags so no extra characters need rigs."
+      ],
+      "theme": "family"
+    },
+    "03_door_says_four": {
+      "scores": {
+        "hook": 9,
+        "clarity": 8,
+        "bad_guy": 8,
+        "momentum": 8,
+        "jokes": 6,
+        "boom": 8,
+        "outcome": 7,
+        "finish": 8,
+        "makes_sense": 7,
+        "can_make": 7,
+        "heart": 7,
+        "tell_a_friend": 9
+      },
+      "verdict": "FRESH",
+      "watch_to_end": true,
+      "swipe": "none",
+      "sag": "Brief stall at the Monday search (~32-38 s, 'three people, door still four' repeats the setup); picks up at the flour footprints.",
+      "switch": [
+        "Advertiser risk: a faceless thing taking a 6-year-old into the walls is the edge of safe; keep Mr. Tall in silhouette/wide shots, no close-up of him touching Ivy, and keep the 'room of missing stuff' cozy-creepy, not a lair.",
+        "Answer the obvious comment: after 'the wall knocked back,' why does the family stay? One line ('Dad said the lease was a year') closes it.",
+        "The glowing door number must be readable in every change shot (4, 3, 1, 4); storyboard those four inserts first since the whole twist lives on them; soften 'faces purple' so it doesn't read as a breath-holding dare."
+      ],
+      "theme": "mystery"
+    },
+    "04_lights_out_hide": {
+      "scores": {
+        "hook": 7,
+        "clarity": 7,
+        "bad_guy": 7,
+        "momentum": 7,
+        "jokes": 5,
+        "boom": 6,
+        "outcome": 8,
+        "finish": 8,
+        "makes_sense": 5,
+        "can_make": 6,
+        "heart": 8,
+        "tell_a_friend": 7
+      },
+      "verdict": "ROTTEN",
+      "watch_to_end": true,
+      "swipe": "none",
+      "sag": "Sags 42-56 s (Noah hides, 'told myself she was with Mom', closet exchange: mood and guilt, little plot); picks up when he walks down the stairs on purpose (~62 s).",
+      "switch": [
+        "Production: the climax lives on hands (grabs her hand, fingers slipped, squeezed tighter) which breaks the no-hand-close-ups rule; restage as a wide two-shot with arms linked and say it in VO.",
+        "Logic hole a kid will call out: 'families hide together holding hands' yet Mom and Dad lock themselves in without their 6-year-old; give the parents a reason (Bea was told to hide with Noah).",
+        "'Let go of your brother. He's yours.' is confusing (who is 'he'?); make it 'Let go of him, and the bunny is yours.' Also all-night dark scenes need a fixed lantern-light setup to stay readable in the Roblox look."
+      ],
+      "theme": "sibling"
+    },
+    "05_nine_pm_ding": {
+      "scores": {
+        "hook": 7,
+        "clarity": 8,
+        "bad_guy": 3,
+        "momentum": 6,
+        "jokes": 4,
+        "boom": 8,
+        "outcome": 7,
+        "finish": 8,
+        "makes_sense": 7,
+        "can_make": 8,
+        "heart": 9,
+        "tell_a_friend": 6
+      },
+      "verdict": "ROTTEN",
+      "watch_to_end": true,
+      "swipe": "none",
+      "sag": "Sags 32-50 s (Mon/Tue/Wed are three 'ding, it's not Dad, ding again' repeats); picks up at Thursday in the hallway and the three knocks (~50 s).",
+      "switch": [
+        "The core device is a sound; give the ding a visible on-screen icon (a bell bubble over Owen) or the edit has nothing to show for half the beats.",
+        "Compress Mon-Wed into one beat and add a real joke or two in the middle; jokes are near zero between 10 s and 80 s.",
+        "Logic: if Jace misses him enough to knock nightly, why only one ding a day? Say the ding only comes when the missing is strongest, at the knock. Keep the bus-window knock in a wide shot (no hand close-up)."
+      ],
+      "theme": "brother"
+    },
+    "06_number_never_moved": {
+      "scores": {
+        "hook": 7,
+        "clarity": 7,
+        "bad_guy": 3,
+        "momentum": 6,
+        "jokes": 5,
+        "boom": 7,
+        "outcome": 7,
+        "finish": 6,
+        "makes_sense": 7,
+        "can_make": 9,
+        "heart": 8,
+        "tell_a_friend": 6
+      },
+      "verdict": "ROTTEN",
+      "watch_to_end": false,
+      "swipe": "Wednesday, I called his drawings baby scribbles.",
+      "sag": "Sags 36-52 s (sandwich, X, scribbles: three 'still 100' beats with no escalation); picks up at 'I never liked you, not one day.'",
+      "switch": [
+        "Best production fit after 02 (one location, billboard tags), but the cast list says 'Bea's window' and has 5 bodies (sister, dog, squirrel); trim to Kai, Remy, sister, and a 1-shot dog/squirrel insert.",
+        "Make the middle escalate: Kai should watch for the number to drop and get more desperate each day; right now three flat 'still 100' beats read as stalling.",
+        "The premise (Kai wants his best friend to forget him) is cold and hard to explain at recess; sharpen the hook line so the fear (cousin forgotten) comes first, and cut the repeated 'left eye twitched' tic shared with 10."
+      ],
+      "theme": "friendship"
+    },
+    "07_say_my_name": {
+      "scores": {
+        "hook": 8,
+        "clarity": 7,
+        "bad_guy": 7,
+        "momentum": 8,
+        "jokes": 8,
+        "boom": 7,
+        "outcome": 7,
+        "finish": 6,
+        "makes_sense": 5,
+        "can_make": 5,
+        "heart": 6,
+        "tell_a_friend": 8
+      },
+      "verdict": "ROTTEN",
+      "watch_to_end": true,
+      "swipe": "none",
+      "sag": "Holds well; slight blur 80-92 s where the fix (Mom's whisper, lullaby, tower speaker, whole square) stacks four steps in four lines.",
+      "switch": [
+        "Biggest budget risk of the slate: a 400-block giant, a 40-floor baby, a weatherman in clouds, a whole town crowd and Mom as a fifth speaking character; cap the giant at one or two scale shots and cut the baby/weatherman to stills.",
+        "Logic hole: if nobody ever says Finn, what about Mom? She whispers his song but never says his name out loud; add 'even Mom calls me buddy.'",
+        "The ending lands two lines ('Everyone grows from shouting...' plus the question); end on Mae's 'Night, Finn' and the question so the CTA hits harder."
+      ],
+      "theme": "name"
+    },
+    "08_rewind_a_year": {
+      "scores": {
+        "hook": 8,
+        "clarity": 7,
+        "bad_guy": 5,
+        "momentum": 7,
+        "jokes": 7,
+        "boom": 9,
+        "outcome": 8,
+        "finish": 8,
+        "makes_sense": 4,
+        "can_make": 6,
+        "heart": 8,
+        "tell_a_friend": 8
+      },
+      "verdict": "FRESH",
+      "watch_to_end": true,
+      "swipe": "none",
+      "sag": "Days 6-2 (38-54 s) are a run of rewind-age-joke beats that blur; picks up at 'Sock factory, Monday' and the treehouse tally marks.",
+      "switch": [
+        "Logic hole kids WILL comment: Kai says he rewinds every tiny mistake, yet he's eleven and looks eleven; say this week is the first time he's started (or that he was scared of the cost until now).",
+        "The Age Bot threat is never resolved; Kai ends at nineteen, so does he go to the sock factory? Add one line paying it off (Grandpa vouches, the Bot reads the taped birth certificate).",
+        "Production: seven age states of Kai means seven avatar variants (voice crack, pimple, mustache, 18, 19); lock them as accessory swaps on one rig and keep the ladder catch wide (no hand close-up)."
+      ],
+      "theme": "sacrifice"
+    },
+    "09_gotcha_color": {
+      "scores": {
+        "hook": 8,
+        "clarity": 7,
+        "bad_guy": 8,
+        "momentum": 7,
+        "jokes": 8,
+        "boom": 6,
+        "outcome": 8,
+        "finish": 7,
+        "makes_sense": 6,
+        "can_make": 6,
+        "heart": 7,
+        "tell_a_friend": 7
+      },
+      "verdict": "FRESH",
+      "watch_to_end": true,
+      "swipe": "none",
+      "sag": "Sags 58-64 s at the 'can't break a rule' gags (waited for the green light, burp came out 'excuse me') which read as magic, not character; picks up at Tuesday in front of the Rulemaker.",
+      "switch": [
+        "Effects load: color draining from a whole town, a 353-color 'fireworks' burst and a grey crowd is the most VFX-heavy beat in the slate; do it with simple material swaps and one particle burst, and keep the crowd as a few reused grey NPCs.",
+        "Clarify why Toby can't break a rule: say it's a habit he can't shake ('I've never broken one, my body won't let me'), or kids will ask whether it's another power.",
+        "Lulu goes grey on Monday but the 'no laughing on Tuesdays' rule comes after; tighten the timeline so the Tuesday laugh is clearly set up as the only rule he can break on purpose."
+      ],
+      "theme": "sacrifice"
+    },
+    "10_later_copies": {
+      "scores": {
+        "hook": 8,
+        "clarity": 8,
+        "bad_guy": 7,
+        "momentum": 8,
+        "jokes": 8,
+        "boom": 6,
+        "outcome": 8,
+        "finish": 7,
+        "makes_sense": 6,
+        "can_make": 8,
+        "heart": 7,
+        "tell_a_friend": 8
+      },
+      "verdict": "FRESH",
+      "watch_to_end": true,
+      "swipe": "none",
+      "sag": "Brief dip at ~74-78 s ('So I did them, right there... Three hundred. One hundred. Ten.') where 400 chores vanish in one line; otherwise it keeps changing.",
+      "switch": [
+        "The 500-copy crowd is cheap in Roblox (reuse Reid's model) but needs one visible tell for Number One (dust, helmet) in every shot so he reads as the villain among clones.",
+        "Logic: clearing ~400 'laters' in one night is a hand-wave; show three fast chores and a time-lapse clock so it feels earned.",
+        "Cut 'My left eye twitched for an hour' (same tic as 06) and keep the bike-race finish wide; Bea's race scene is the only new place, so build the park track once and reuse it."
+      ],
+      "theme": "procrastination"
+    }
+  }
+}

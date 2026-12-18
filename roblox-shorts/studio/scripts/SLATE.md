@@ -3,13 +3,14 @@
 Every day has a **main** script and a **backup**: the backup gets posted on 2-post days, used if the main fails a gate, or used as the A/B test slot.
 Only Certified Fresh scripts go here. Budget note: one animated episode costs ~105–150 credits, about 20–25 a month on the 3,000-credit plan, so most days post one.
 
-| Day | Main | Backup | Status (Dec 17, 10:50 PM ET) |
+| Day | Main | Backup | Status (Dec 18, 8:30 AM ET) |
 |---|---|---|---|
-| Fri Dec 18, **late afternoon (owner, ~4 PM ET)** | **ep07** "Your Worst Nightmare Becomes Your Superpower" (scoreboard 7.5), "worst nightmare becomes your superpower" (animated) | Blokko Pt 2 (lie world; not animated yet) | **re-voiced v3** (panel 6.65 → 6.98, 0% → 83% fresh); same pictures, now 72.8 s; old version in `episodes/ep07/v2_backup/` |
-| Next to animate | **"Everyone Gets a Power at 10" remake** (scoreboard #1, 7.6); voice note sent; owner decides how to make it, then ~130 credits | | waiting on owner |
-| Sat Dec 19 | **ep08** birthday swap (animated, 7.3; narration rewrite v4 in progress) | Sneeze Teleport v3 | made; v3 narration only +0.1 (6.73 → 6.85), so the current version stays |
-| Sun Dec 20 | **Sneeze Teleport v4** (`episodes/ep09_sneeze/`) comedy, blind panel **7.5** (our top score, round 2) | Every Lie Pt 2 (2nd post, needs animating) | **MADE Dec 18:** owner approved storyboard; 88.8 s, 40/40 Grok clips, pure Roblox + big arms; 178 credits total |
-| Mon Dec 21 | **Shush Monster v3** (`2026-12-17/redraft/09_shush_monster_v3.txt`) spooky comedy, panel 7.2, 83% fresh | | needs Head Critic, then ~130 credits |
-| Tue Dec 22 | Blokko S2 Part 1 "We Knocked" v3, panel 7.25, 100% fresh | Compilation Vol 1 (0 credits) | **on hold**: Part 3 fails (6.1); all parts must pass first |
-| Wed Dec 23 | Blokko S2 Part 2 v3 (6.8) | | on hold |
-| Thu Dec 24 | Blokko S2 Part 3 (6.1, needs a rethink) | | on hold |
+| Fri Dec 18, **late afternoon (owner, ~4 PM ET)** | **ep07** "Your Worst Nightmare Becomes Your Superpower" (animated, re-voiced v3, 72.8 s) | Blokko Pt 2 (lie world) | **ready to post** |
+| Sat Dec 19 | **ep08** birthday swap (animated, 7.3) | Sneeze Teleport | **ready to post** |
+| Sun Dec 20 | **Sneeze Teleport v4** (`episodes/ep09_sneeze/`) comedy, panel 7.5 | **Every Lie Shrinks You Pt 2** (`episodes/ep10_lie_pt2/`), 2nd post: continues the Dec 17 cliffhanger | Sneeze **MADE** (88.8 s). Pt 2: voice 87.1 s + 38-shot storyboard **waiting on owner OK**, then ~126 credits |
+| Mon Dec 21 | **NEW: "Our Door Says Four. There Are Three of Us."** (`2026-12-18/factory/final/03_door_says_four.txt`) spooky mystery, **Certified Fresh 8.70**, 100%, panel 7.90 | Shush Monster v3 (panel 7.2, 83% fresh) | Door Says Four: **trim from ~100 s to ≤ 90 s**, then voice, storyboard, owner OK, ~130 credits. Mr. Tall in silhouette/wide shots only |
+| Tue Dec 22 | **NEW: "In This World, Every Rewind Costs a Year… I Used Too Many"** (`2026-12-18/factory/final/08_rewind_a_year.txt`) heart + superpower, **Certified Fresh 8.33**, 100%, panel 7.42 | Compilation Vol 1 (0 credits) | **trim from ~98 s to ≤ 90 s**; needs a BODY AGE counter and 8 age looks on one character, so it's the costlier build |
+| Wed Dec 23 | Shush Monster v3 (if not used Mon) | Blokko S2 Part 1 "We Knocked" v3 (7.25) | Blokko S2 **on hold** until Part 3 passes (6.1) |
+| Thu Dec 24 | Power at 10 remake v4 (`2026-12-18/ep01_remake/`) **only if** owner says it's time; advice: wait 2–3 weeks after the Dec 16 original | Blokko S2 Part 2 v3 (6.8) | waiting on owner |
+
+Bank ("almost"): `2026-12-18/factory/drafts/10_later_copies.txt` "Every 'Later' Makes a Copy of You" (100%, 7.44; twist too weak, plot overlaps 03).
