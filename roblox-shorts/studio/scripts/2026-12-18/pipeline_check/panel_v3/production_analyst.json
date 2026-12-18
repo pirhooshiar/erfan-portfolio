@@ -1,0 +1,32 @@
+{"analyst": "Production Analyst", "scripts": {
+"ep07_nightmare_power_v3": {"theme": "horror",
+ "scores": {"hook": 8, "clarity": 8, "bad_guy": 8, "momentum": 7, "jokes": 7, "boom": 7, "outcome": 6, "finish": 7, "makes_sense": 6, "can_make": 7},
+ "verdict": "FRESH",
+ "swipe_at": "none",
+ "sag": "Lines 12-18 (Nightmare Night setup to 'one weak flashlight'): five rule/setup lines in a row with only crowd montage shots and no gag; 'Everyone glowed, climbed and flew right past me' is an expensive crowd-VFX shot that only sets mood. Storyboard risks: 'socks match' must read in a wide shot (no foot/hand close-up), 'Flashlight died' then a reveal in a pitch-dark gym needs the monster's glowing eyes as the only light source, and a bus-sized monster 'under my bed' is a scale cheat kids will notice.",
+ "switch": [
+  "Replace 'Everyone glowed, climbed and flew right past me.' with 'Kids glowed and flew past me. I had a flashlight. And hiccups.' (one cheap glow/fly pass, plus a gag in the 30-40 s gap)",
+  "Replace 'It came out, huge, with glowing eyes and a giant smile.' with 'It squeezed out like toothpaste: huge, glowing eyes, giant smile.' (explains how a bus-sized friend fits under a bed, and the glowing eyes light the dark shot)",
+  "Replace 'I faced my fear. My power? A best friend the size of a bus.' with 'I faced my fear, so my power came true: a best friend the size of a bus.' (ties the win to the world rule so the outcome feels earned, not just found)"
+ ]},
+"ep08_birthday_swap_v3": {"theme": "heart comedy",
+ "scores": {"hook": 8, "clarity": 7, "bad_guy": 8, "momentum": 7, "jokes": 6, "boom": 7, "outcome": 6, "finish": 8, "makes_sense": 6, "can_make": 6},
+ "verdict": "ROTTEN",
+ "swipe_at": "none",
+ "sag": "Lines 14-20 (Brock's phone, snooping, Dad's second text, big brother): the mood turns heavy with only one joke ('Shrimp?!'), and the beat depends on two phone texts, which break the no-readable-text rule unless read in VO over a blurred screen. Storyboard risks: body swap is hard to read in pure Roblox look (viewer must always know who is inside which avatar), 'Big hands' and the cupcake-in-locker beat invite hand close-ups, and the jump from school to 'my room today' has no travel line.",
+ "switch": [
+  "Replace 'Big hands, big feet, and somebody else's pajamas.' with 'Big feet, a bigger unibrow, and somebody else's dinosaur pajamas.' (drops the hand close-up, keeps the gag in a mirror wide shot)",
+  "Replace 'Dad texted again: \"Silver means you lost.\"' with 'Brock's dad called. I held the phone far away. \"Silver means you LOST!\"' (voice not on-screen text, plus a physical gag)",
+  "Replace 'So I snooped, since technically it was my room today.' with 'After school I went to his house. Technically it was my room today.' (fixes the location jump; keep the cupcake beat as a wide locker shot with Brock's back to camera)"
+ ]},
+"blokko_pt2_lie_world_v3": {"theme": "series adventure",
+ "scores": {"hook": 8, "clarity": 6, "bad_guy": 6, "momentum": 7, "jokes": 8, "boom": 7, "outcome": 7, "finish": 7, "makes_sense": 5, "can_make": 5},
+ "verdict": "ROTTEN",
+ "swipe_at": "I came through a door in my bedroom wall, chasing my sister.",
+ "sag": "Lines 30-44 (door closing to crumbs): the ending stacks three reveals (Mia's lie, scarf arrow to Crow Hill, crumb trail) in 11 lines, and each needs a tiny detail shot (knotted scarf arrow, glowing door on a far hill, tiny footprints and crumbs). Production: 45 lines is about 45 shots, well over the ~30 budget, and nearly every line is a new scale (shin-high, flea, thumb, jelly bean, rice, knee, guard, castle, ant, door-sized), which means rescaled sets and many composites. A new viewer never hears the name Blokko and gets the door/sister backstory in one rushed line. Logic hole: Mia hops into the pocket, then 'never came'; kids will ask when she got out and who knotted the scarf.",
+ "switch": [
+  "Cut 'A dog swore it didn't eat the cake. Pop, flea.' and 'Boom, boom, giant guards carry our matchbox to the king.' (two expensive scale/transport shots that repeat jokes already landed, saving shots for the ending)",
+  "Replace 'She hops into my hoodie pocket instead.' with 'She ties her scarf to my zipper. \"Go. I'm right behind you.\"' (no hand close-up, plants the scarf, and her lie is now the line the twist reveals; then 'I'm in' and the empty pocket can go)",
+  "Replace 'I came through a door in my bedroom wall, chasing my sister.' with 'I'm Blokko. My sister vanished through a door in my wall, so I followed.' (names the hero and makes the Part 2 setup clear to a new viewer)"
+ ]}
+}}

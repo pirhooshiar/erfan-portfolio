@@ -1,0 +1,38 @@
+{"analyst": "Story Analyst", "scripts": {
+"ep07_nightmare_power": {
+  "theme": "horror",
+  "scores": {"hook": 8, "clarity": 8, "bad_guy": 5, "momentum": 7, "jokes": 6, "boom": 7, "outcome": 6, "finish": 7, "makes_sense": 6, "can_make": 8},
+  "verdict": "ROTTEN",
+  "swipe_at": "The school goes dark till sunrise.",
+  "sag": "Beats 4-6 (lines 25-37, ~0:28-0:40): rules dump for Nightmare Night with no try/fail ladder; the hero never attempts anything, he is only acted on (locked in, flashlight dies). The catch 'Hide, and you lose your power forever' is planted but never pays off (he has no power and never hides). Villain is a one-note school bully (engine says never a bully as main villain) who wants nothing specific. Payoff line 'My nightmare was never under my bed. It was my power.' muddles the rule: does he get a power or just a monster friend? The blanket-tucking setup -> 'Friends do' payoff is the strongest beat.",
+  "switch": [
+    "Line 29: 'Hide, and you lose your power forever.' -> 'The rule: face your worst fear, or never get a power.' (catch now pays off when he faces the breathing in the gym)",
+    "Line 37: 'I had a flashlight.' -> 'I had a flashlight. With one bar of battery.' (joke + plants the flashlight dying)",
+    "Line 57: 'My nightmare was never under my bed. It was my power.' -> 'I faced my worst fear. And my power? A best friend the size of a bus.' (states the power clearly, callbacks the lunch-lady bus)"
+  ]
+},
+"ep08_birthday_swap": {
+  "theme": "heart comedy",
+  "scores": {"hook": 8, "clarity": 7, "bad_guy": 7, "momentum": 7, "jokes": 6, "boom": 6, "outcome": 7, "finish": 6, "makes_sense": 6, "can_make": 7},
+  "verdict": "ROTTEN",
+  "swipe_at": "His room: no posters, no games. One punching bag.",
+  "sag": "Lines 29-41 (~0:28-0:42): dad call, room inventory, trophy, brother shove: four sad beats in a row with no joke and the hero only observing. Logic holes a 10-year-old will post: it is never said Brock shares the birthday (line 43 implies it), and the rule never says WHO you swap with. Hero wins passively (his mom's pancakes do the work). Best part: the bully is not one-dimensional; the dad/brother reveal gives a real reason. Last line 'Next year, I want his body again' contradicts the sad home he just saw.",
+  "switch": [
+    "Line 3: 'In this world, on your birthday, you swap bodies with another kid.' -> 'In this world, on your birthday, you swap bodies with a kid who shares it.'",
+    "Line 35: 'His room: no posters, no games. One punching bag.' -> 'His room: no posters, no games. One punching bag. Even it looked sad.'",
+    "Line 59: 'Next year, I want his body again. Whose would YOU wake up in?' -> 'Next birthday, I'm sleeping with one eye open. Whose would YOU wake up in?'"
+  ]
+},
+"blokko_pt2_lie_world": {
+  "theme": "series adventure",
+  "scores": {"hook": 7, "clarity": 7, "bad_guy": 6, "momentum": 8, "jokes": 8, "boom": 7, "outcome": 8, "finish": 8, "makes_sense": 6, "can_make": 6},
+  "verdict": "FRESH",
+  "swipe_at": "none",
+  "sag": "Line 19 'Lies shrink you. So the truth must grow you.' restates what the hook already gave away, so the realization lands as a repeat. Works for a new viewer (rule, sister goal, villain, closing door all by ~15 s). Strong setup->payoff: the king shrinks from his own lie, and the hero uses one deliberate lie to fit the door (rule used both ways, won with something only he has). Holes: how did he 'lie his way in'; Mia 'lied to protect me' before he arrived; where did Mia go if she was in his pocket. King is one-dimensional (wants nothing beyond squashing). Many scale changes = production risk.",
+  "switch": [
+    "Line 3: 'In this world, the truth makes you grow.' -> 'In this world, every lie makes you smaller.' (so line 19 becomes his own discovery, not a repeat)",
+    "Line 11: 'She lied to the king to protect me. Now we're both snack-sized.' -> 'She told the king she came alone. To hide me. Now we're both snack-sized.'",
+    "Line 41: 'My pocket? Only her yellow scarf.' -> 'My pocket had a Mia-sized hole. Only her yellow scarf.'"
+  ]
+}
+}}

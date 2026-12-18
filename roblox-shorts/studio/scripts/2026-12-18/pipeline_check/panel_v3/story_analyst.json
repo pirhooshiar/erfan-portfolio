@@ -1,0 +1,23 @@
+{"analyst": "Story Analyst", "scripts": {
+"ep07_nightmare_power_v3": {"theme": "horror", "scores": {"hook": 8, "clarity": 8, "bad_guy": 6, "momentum": 7, "jokes": 7, "boom": 7, "outcome": 6, "finish": 8, "makes_sense": 6, "can_make": 7}, "verdict": "FRESH",
+"swipe_at": "none",
+"sag": "Midnight. Lights out. / Everyone glowed, climbed and flew right past me. / My power: one weak flashlight. (mood beats while hero is passive, ~0:40-0:48)",
+"switch": [
+"Logic hole: a kid 'scared of everything' should get every power. Fix: 'Everyone gets a power at twelve. Me? I'm scared of everything, so my powers cancel out. Zero.'",
+"Outcome breaks the world rule (facing fear is not 'nightmare becomes power'). Fix: 'My worst nightmare was the thing under my bed. So my power IS the thing under my bed. A best friend the size of a bus.'",
+"Jax is a flat bully; give him a fear-based weakness the payoff uses: 'Jax flies because he's scared of heights, so every flight, he shakes. I noticed.' then 'The monster smiled. Jax forgot how to fly and floated, screaming, into the ceiling.'"]},
+"ep08_birthday_swap_v3": {"theme": "heart comedy", "scores": {"hook": 8, "clarity": 8, "bad_guy": 8, "momentum": 7, "jokes": 6, "boom": 6, "outcome": 7, "finish": 7, "makes_sense": 7, "can_make": 8}, "verdict": "FRESH",
+"swipe_at": "none",
+"sag": "So I snooped, since technically it was my room today. / One punching bag and one silver trophy, both looking sad. (setup-only, ~0:32-0:38)",
+"switch": [
+"Hero is passive at the turn (the gang stuffs Brock, not him). Give him a choice: 'His gang went to stuff him in my locker. I could've let them. I didn't. \"Leave the shrimp alone.\"'",
+"The bully-at-home reveal is telegraphed by the dad text; land it as a twist instead: 'His big brother shoved me into the closet. \"Move, shrimp.\" Shrimp?! ... Oh. Brock has a locker at home too.'",
+"Plant the cupcake payoff so it is earned: early 'Nobody ever remembers my birthday.' then end on 'He put in a cupcake with one candle. \"Your mom told me,\" he mumbled.'"]},
+"blokko_pt2_lie_world_v3": {"theme": "series adventure", "scores": {"hook": 8, "clarity": 6, "bad_guy": 6, "momentum": 8, "jokes": 8, "boom": 7, "outcome": 8, "finish": 8, "makes_sense": 5, "can_make": 5}, "verdict": "ROTTEN",
+"swipe_at": "\"The king asked who'd come for me. I said nobody.\" (new viewer still doesn't know why Mia is here or who the king is)",
+"sag": "He's on a teacup throne... / But what he wants is my door. / \"A whole new world to lie to,\" he giggles. (villain arrives ~0:30 and his goal is told, not shown)",
+"switch": [
+"Mia's fake 'I'm in' contradicts the shown hop into the pocket; kids will call it out. Fix: 'She waves from the castle steps. \"Go! I'm right behind you!\" Pop.' (cut the pocket hop, keep the scarf left on his shoulder)",
+"The king's fall is a mistake, not a lie. Make it a lie: 'The king squeaks, \"I've never been scared of anything!\" A duck waddles past. He screams louder than me. Pop, ant-sized.'",
+"Villain and stakes too late for a new viewer; front-load them: line 5 -> 'A tiny lying king stole my sister through a door in my bedroom wall. Now he wants my door.' and cut 'A whole new world to lie to' to tighten under 30 shots."]}
+}}

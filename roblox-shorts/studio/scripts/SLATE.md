@@ -3,12 +3,12 @@
 Every day has a **main** script and a **backup**: the backup gets posted on 2-post days, used if the main fails a gate, or used as the A/B test slot.
 Only Certified Fresh scripts go here. Budget note: one animated episode costs ~105–150 credits, about 20–25 a month on the 3,000-credit plan, so most days post one.
 
-| Day | Main | Backup | Status |
+| Day | Main | Backup | Status (Dec 17, 10:50 PM ET) |
 |---|---|---|---|
-| Fri Dec 18 | ep07 horror ("worst nightmare becomes your superpower"), 10:00 AM ET | Blokko Part 2 (owner posts sometime Fri) | made / Pt 2 in Fri run |
-| Sat Dec 19 | ep08 birthday swap (made, v3 narration) | 06 Sneeze Teleport (Certified Fresh, Dec 17) if ep08 is held | made |
-| Sun Dec 20 | **06 Sneeze Teleport v2** (`2026-12-17/redraft/06_sneeze_teleport_v2.txt`, rebuilt with the engine: Bless-Bot villain, brother Pip), comedy; panel 100% fresh, Head Critic 8–10 | from the Dec 18 round | Certified Fresh |
-| Mon Dec 21 | **09 Shush Monster v2** (`2026-12-17/redraft/09_shush_monster_v2.txt`, rebuilt with the engine: the Rulemaker, sister Tia), spooky comedy; panel 100% fresh, Head Critic 8–9 | from the Dec 18 round | Certified Fresh |
-| Tue Dec 22 | **Blokko S2 Part 1 "We Knocked"** (`2026-12-17/redraft/s2_p1_we_knocked.txt`, 91 s voiced; pencilled, owner: "next week"; D13) | from the Dec 18 round | needs Certified Fresh for all 3 parts before credits |
-| Wed Dec 23 | **Blokko S2 Part 2 "Dex Isn't Dex"** (pencilled) | Compilation Vol 1 (0 credits) moves to the next open day | pencilled |
-| Thu Dec 24 | **Blokko S2 Part 3 "The Rulemaker's House"** (pencilled) | | pencilled |
+| Fri Dec 18, 10 AM | **ep07** horror, "worst nightmare becomes your superpower" (animated) | Blokko Pt 2 (lie world; not animated yet) | **re-voiced v3** (panel 6.65 → 6.98, 0% → 83% fresh); same pictures, now 72.8 s; old version in `episodes/ep07/v2_backup/` |
+| Sat Dec 19 | **ep08** birthday swap (animated) | Sneeze Teleport v3 | made; v3 narration only +0.1 (6.73 → 6.85), so the current version stays |
+| Sun Dec 20 | **Sneeze Teleport v3** (`2026-12-17/redraft/06_sneeze_teleport_v3.txt`) comedy, panel 7.1, 83% fresh | | needs Head Critic, then ~130 credits |
+| Mon Dec 21 | **Shush Monster v3** (`2026-12-17/redraft/09_shush_monster_v3.txt`) spooky comedy, panel 7.2, 83% fresh | | needs Head Critic, then ~130 credits |
+| Tue Dec 22 | Blokko S2 Part 1 "We Knocked" v3, panel 7.25, 100% fresh | Compilation Vol 1 (0 credits) | **on hold**: Part 3 fails (6.1); all parts must pass first |
+| Wed Dec 23 | Blokko S2 Part 2 v3 (6.8) | | on hold |
+| Thu Dec 24 | Blokko S2 Part 3 (6.1, needs a rethink) | | on hold |

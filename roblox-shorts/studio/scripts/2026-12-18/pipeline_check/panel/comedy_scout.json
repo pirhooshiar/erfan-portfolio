@@ -1,0 +1,90 @@
+{
+  "analyst": "Comedy Scout",
+  "pace_used": "3.2 words/s, narration only (# lines skipped)",
+  "scripts": {
+    "ep07_nightmare_power": {
+      "theme": "horror",
+      "runtime_s": 83,
+      "jokes": [
+        "~2.8s 'Scared of spiders? You climb walls.' (mild, example joke)",
+        "~6.6s 'My grandpa was scared of geese. Now he honks. Loudly.' (best of the opening)",
+        "~22.8s 'He flew my backpack to the top of the flagpole. Twice.' (mild)",
+        "~26.2s 'Even the lunch lady, and she can lift a bus.' (good)",
+        "~67.2s 'Jax screamed so loud, he flew straight into the ceiling.' (good)",
+        "~70.3s 'He's still up there.' (good tag)"
+      ],
+      "gaps_over_10s": [
+        "~9.7s to ~22.8s (13 s): bed-breathing setup is mood, no joke",
+        "~30.6s to ~67.2s (37 s): Nightmare Night, gym, monster reveal with zero jokes; this is the whole 30-40 s danger zone"
+      ],
+      "scores": {"hook": 7, "clarity": 7, "bad_guy": 6, "momentum": 6, "jokes": 5, "boom": 7, "outcome": 6, "finish": 8, "makes_sense": 6, "can_make": 7},
+      "average": 6.5,
+      "verdict": "ROTTEN",
+      "swipe_at": "The school goes dark till sunrise.",
+      "sag": "~30.6s 'Then came Nightmare Night' to ~48.1s 'Under the bleachers, something breathed.': rules and set-up with no laugh; also main villain is a school bully (engine says never), and 'My nightmare was never under my bed. It was my power.' contradicts what we just saw (it WAS under his bed).",
+      "switch": [
+        "Line ~41.9s: 'I had a flashlight.' -> 'I had a flashlight. With one bar of battery.' (joke inside the 37 s gap; sets up 'My flashlight died.')",
+        "Line ~55.3s: 'Monsters don't do that. Friends do.' -> 'Monsters don't do that. Friends do. And grandmas.' (second joke in the gap, same picture)",
+        "Line ~62.2s: 'My nightmare was never under my bed. It was my power.' -> 'My nightmare wasn't a monster. It was a best friend. That's my power.' (fixes the logic hole a kid would comment on)"
+      ]
+    },
+    "ep08_birthday_swap": {
+      "theme": "heart comedy",
+      "runtime_s": 66,
+      "jokes": [
+        "~6.2s 'Big hands. Big feet. Somebody else's pajamas.' (list of three, 3rd is the joke)",
+        "~11.2s 'Today? Payback.' (attitude, not really a joke)",
+        "~18.8s 'A teacher hid behind a plant.' (good)",
+        "~23.8s '\"Give it back!\" he squeaked.' (good)",
+        "~27.2s 'They stuffed him in my locker.' (good irony)",
+        "~50.6s 'Shaped like a dinosaur.' (cute)",
+        "~51.9s 'Brock cried into the syrup.' (good, sweet-funny)",
+        "~57.8s 'and put a cupcake inside. One candle.' (payoff of locker gag)"
+      ],
+      "gaps_over_10s": [
+        "~27.2s to ~50.6s (23 s): dad call, room, trophy, brother; all heart, no laugh, right in the danger zone"
+      ],
+      "scores": {"hook": 7, "clarity": 8, "bad_guy": 7, "momentum": 7, "jokes": 5, "boom": 6, "outcome": 7, "finish": 6, "makes_sense": 6, "can_make": 8},
+      "average": 6.7,
+      "verdict": "ROTTEN",
+      "swipe_at": "I had to know why Brock is so mean.",
+      "sag": "~29.1s 'Payback should feel amazing. It didn't.' to ~50.6s 'Shaped like a dinosaur.': three sad beats in a row with no joke; the 'second place' reveal is predictable. Also 'Mom was making him birthday pancakes' is unclear (whose mom, which him), and 'Next year, I want his body again' undercuts the ending.",
+      "switch": [
+        "Line ~45.0s: 'Oh. Brock gets stuffed in lockers too. At home.' -> 'Oh. Brock gets stuffed in lockers too. At home. They don't even HAVE lockers.' (joke in the 23 s gap)",
+        "Line ~47.8s: 'I ran home. Mom was making him birthday pancakes.' -> 'I ran to my house. My mom was making Brock birthday pancakes.' (clears up who is who; dinosaur joke lands harder)",
+        "Line ~62.2s: 'Next year, I want his body again. Whose would YOU wake up in?' -> 'Next year, I'm hoping for a kid with a pool. Whose would YOU wake up in?' (funny last beat, keeps the challenge CTA)"
+      ]
+    },
+    "blokko_pt2_lie_world": {
+      "theme": "series adventure",
+      "runtime_s": 65,
+      "jokes": [
+        "~2.5s 'Now I'm the size of a thumb.' (mild)",
+        "~8.4s 'Mia! Tiny as a jelly bean.' (mild)",
+        "~11.6s 'Now we're both snack-sized.' (good)",
+        "~15.3s 'And a king on a teacup throne.' (good)",
+        "~18.8s '\"Squash the liars!\" he squeaks.' (good)",
+        "~25.3s 'I sleep with a teddy named Captain Fluffy. Pop! Knee-high.' (great, escalating example 1)",
+        "~28.4s 'I cried at a cereal commercial. Pop!' (great, example 2)",
+        "~31.9s 'And I'm scared of ducks. Pop! I'm taller than the castle.' (great, example 3)",
+        "~35.3s '\"So brave,\" one sniffs.' (good)",
+        "~40.3s 'He rides away on a crumb.' (good)",
+        "~48.8s 'One last lie: \"I'm not scared of ducks.\" Pop, pop, pop.' (best callback)"
+      ],
+      "gaps_over_10s": [
+        "~20.3s to ~25.3s is joke-free but only 5 s (ok)",
+        "~48.8s to ~64.7s (16 s): ending has no joke; acceptable for a cliffhanger, but flagged"
+      ],
+      "scores": {"hook": 7, "clarity": 6, "bad_guy": 7, "momentum": 7, "jokes": 8, "boom": 7, "outcome": 6, "finish": 8, "makes_sense": 5, "can_make": 7},
+      "average": 6.8,
+      "verdict": "ROTTEN",
+      "swipe_at": "Then a matchbox knocked. Mia! Tiny as a jelly bean.",
+      "sag": "~20.3s to ~25.3s: 'the door home is closing' is never used again and 'Lies shrink you. So the truth must grow you.' repeats line 1. For a NEW viewer: 'I lied my way in' (why would a lie get you in?) and 'a matchbox knocked' are confusing; a kid will ask why Mia doesn't just tell a truth to grow too. Joke density is the best of the three.",
+      "switch": [
+        "Line ~2.5s: 'I lied my way in. Now I'm the size of a thumb.' -> 'Every lie shrinks you. I told one. Now I'm thumb-sized.' (new viewer gets both halves of the rule in 6 s)",
+        "Line ~22.5s: 'Lies shrink you. So the truth must grow you.' -> 'The door's closing. So I start confessing. Out loud.' (kills the repeat, uses the timer, launches the joke ladder)",
+        "Line ~44.4s: 'I scoop Mia into my hoodie pocket. Way too big for the door now.' -> 'Mia's too scared to confess. She hops in my hoodie pocket. Now I'm way too big for the door.' (closes the 'why is she still tiny' hole; no hand close-up)"
+      ]
+    }
+  }
+}
