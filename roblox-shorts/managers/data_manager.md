@@ -3,7 +3,7 @@
 > **D15 (Dec 18, owner): STOP using Apify** ("move away from Apify, we're already spending too much money"). No Apify call in any run.
 > Stats: **YouTube Data API v3** (`https://www.googleapis.com/youtube/v3/channels|playlistItems|videos?part=snippet,statistics,contentDetails`,
 > 50 IDs per `videos` call; key is a network secret on host www.googleapis.com, header X-goog-api-key, injected by the proxy, never in chat or files).
-> Until the key is saved: **scrapetube** (Shorts IDs) + **YouTube oEmbed** (titles); no views. Transcripts are blocked from cloud IPs:
+> Until the key works: **YouTube RSS** `https://www.youtube.com/feeds/videos.xml?channel_id=UCut6Y45res_zQqWS9jUSt1g` (last 15 uploads with views + likes, no key) plus **scrapetube** (Shorts IDs) and **oEmbed** (titles). No comments or subs this way. Transcripts are blocked from cloud IPs:
 > skip them (later: yt-dlp on the owner's Mac). Never use the owner's cookies. The Apify lines below are history.
 
 
