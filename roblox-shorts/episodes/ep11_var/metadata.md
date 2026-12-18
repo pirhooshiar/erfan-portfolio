@@ -12,7 +12,7 @@ In this world, VAR checks everything. My dad's parking. My sister's birthday can
 
 **Post time:** Wed slot on SLATE.md (owner decides).
 
-**Length:** 89.1 s, 19 shots (33 cut points). 14 Grok Lite clips (G) + 5 Kling 3.0 Omni multi-shot clips (K: booth 9 s, match 8 s, card 11 s, rewind 15 s, kick 12 s spliced from 2 jobs).
+**Length:** 89.6 s, 19 shots (33 cut points). 14 Grok Lite clips (G) + 5 Kling 3.0 Omni multi-shot clips (K: booth 9 s, match 8 s, card 11 s, rewind 15 s, kick 12 s spliced from 2 jobs).
 
 **Hidden call to action:** share (lever: your friend's last goal that VAR is still checking). Last line: "Somewhere, VAR is still checking your friend's last goal."
 
