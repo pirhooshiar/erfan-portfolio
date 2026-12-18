@@ -10,9 +10,9 @@ In this world, your worst nightmare becomes your superpower 😱⚡ Everyone got
 
 **Thumbnail:** thumbnail.jpg (s27 reveal shot; title "MY NIGHTMARE IS MY POWER", sticker "UNDER MY BED", purple accent)
 
-**Post time:** Fri Dec 18, **10:00 AM ET**
+**Post time:** Fri Dec 18, **~4 PM ET** (owner, late afternoon)
 
-**Length:** 83.7 s (v2 narration: middle tightened per owner, same clips), 36 shots, 34 Grok Lite clips (29 × 3 s + 5 × 5 s), 0 stills; s01 eyes clip comes back as the last shot. Opening motion score 29.8.
+**Length:** 72.8 s (v3 re-voice, final Dec 18; v2 kept in v2_backup/), 36 shots, 34 Grok Lite clips (29 × 3 s + 5 × 5 s), 0 stills; s01 eyes clip comes back as the last shot. Opening motion score 29.8.
 
 **Hidden call to action:** comment (lever: challenge). The last line "So… what's under YOUR bed? In this world, that's your power." The pinned comment carries the same question on.
 
