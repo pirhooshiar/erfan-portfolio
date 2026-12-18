@@ -390,10 +390,11 @@
   "method": "G",
   "refs": [
    "21180bcc-8dac-4ce1-b917-3eaa4e6d6a7a",
-   "46de4559-1a50-47e0-be6d-2e3e712d6692"
+   "46de4559-1a50-47e0-be6d-2e3e712d6692",
+   "cc326a5e-5a6e-42a6-97d8-a51b67b537bb"
   ],
-  "prompt": "Milo (ball boy in green bib vest from the reference) standing proud on the glowing gold pitch, hero pose, smiling; behind him the number 10 footballer in the pink kit with purple cape from the reference covered in nacho cheese, cape dripping, furious scowl, arms crossed, glaring at Milo. Every hand is a flat blocky Roblox block hand or closed block fist, no fingers, no pointing finger. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood.",
-  "job_id": "eb0eebb5-b795-4157-b1cd-c8bf0e234ec7",
+  "prompt": "Milo standing proud on the glowing gold pitch, bumping closed block fists with the #7 footballer, back on his feet, tired but smiling; behind them the #10 footballer covered in nacho cheese, cape dripping, scowling, arms crossed. (owner Dec 18: resolve Ronaldo's story in the last picture, no script change)",
+  "job_id": "f10090e5-93d3-4d65-9732-b81b9d47b34c",
   "clip_credits": 6
  }
 ]

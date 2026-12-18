@@ -3,7 +3,7 @@ Script: `studio/scripts/2026-12-18/soccer/drafts/01_ronaldo_vs_messi_v4.txt` (Ce
 Characters: `characters_preview.jpg` (Milo, #7 parody, #10 parody + cape, Mom, grandmas). Storyboard: `storyboard.jpg`.
 
 ## Spend so far (stills only, no animation)
-5 character stills + 30 scene stills + 18 QC rerolls = **53 credits** (balance 1476).
+5 character stills + 30 scene stills + 18 QC rerolls = **53 credits**, + 1 owner fix (Ronaldo fist-bumps Milo in the last shot, so his story ends) = **54** (balance 1475).
 QC: my own pass caught 4 picture/line mismatches (day practice, wrong big-screen pictures, sand instead of gold);
 a fresh Frame Checker agent then failed 15/30, 14 were fixed (fingers, extra balls, made-up writing, floating cup,
 Mom missing, trophy, smiling villain). Background old ladies who are not our three grandmas were left as crowd extras.
