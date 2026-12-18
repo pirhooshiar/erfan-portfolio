@@ -22,36 +22,42 @@ There is also a standing rule: **cut slow lines, don't shorten for its own sake.
 
 How it should have opened: "Tonight they lock the kids with no power in the gym with the monsters. I'm the only kid with no power." That's conflict at 0–5 s; the world gags can follow. The owner's read is right: length wasn't the problem, the slow side-character lines were.
 
-## Upcoming, cheapest to fix first
+## Upcoming: second pass with the owner's rules (supersedes the first pass)
 
-### Blokko Pt 2 "Every Lie Shrinks You" (`episodes/ep10_lie_pt2`). NOT animated yet, so this is the best place to apply everything.
-- ✅ Conflict at 0.1 s ("my little sister vanished through a door in my wall"). This is the model opening.
-- Cut 4 slow lines (about 8 s; 86.9 s becomes about 79 s):
-  - 4.3 "A man said, 'Love your haircut.' Now he's hamster-sized." (keep the sock kid; one gag is enough)
-  - 30.4 "The room was a kitchen built for giants." (the picture shows it)
-  - 50.5 "They don't hurt, so they barely work." (explains what the viewer just saw)
-  - 66.2 "My face burned. My chest ached." (the voice acting carries it)
-- Loop the ending. Swap "The door in my wall faded like breath on a window." for something that leads back into line 1, e.g. "Tonight, the door came back. And Mia's bed is empty." The last line then rolls into "Last night, my little sister vanished…" This also sets up Part 3. If the owner wants a closed ending instead, end on "Lies made us small. The truth brought us home."
-- Share CTA: replace "So what truth would make you grow?" with "Send this to the sibling who still owes you a truth."
-- Cost: re-voice only (voice credits). The storyboard drops 4 shots, so animation gets **cheaper**.
+These are the owner's rules from the VAR review:
+- **Discover the weakness at the climax.** Never explain a rule, catch or weakness early "so it makes sense later". Reveal it at the moment it's used. A **clue** shown as an odd detail is fine; the viewer can piece it together (ep07's tucked-in blanket and matched socks paying off at 49 s). An **explained rule** is not.
+- No line may contradict the line before it.
+- The hero's entry line has to be strong.
 
-### Sneeze Teleport (`ep09_sneeze`, Sun). Animated; re-edit only, 0 credits.
-- Stake: the hero's problem at 13.6 s ✅. Pip's promise (the heart) lands at 26–31 s, which is late.
-- Cut "The mailman sneezed once, and now he delivers mail by raft." (2.6 s, a third one-off side character). Drop its clip.
-- The ending is a comment dare; it's fine as an A/B against Pt 2's share line.
+### ep08 Birthday Swap. Animated; re-edit only, 0 credits.
+- ✅ Hero plus goal by 12 s ("Brock… Today? Payback."). No explained rule. The teacher behind the plant is a quick one-off joke; keep it.
+- ❌ **The same information is said twice.** At 33.2 s Dad says "Second place AGAIN?", and at 42.1 s the trophy says "Second place." Then 47.2 s explains it a third time.
+- Cut 36.9 "I had to know why Brock is so mean.", 38.9 "His room: no posters…" and 42.1 "And a trophy that said 'Second place.'" (about 7.5 s). The order becomes: phone call, then the brother shoves me, then "Oh. Brock gets stuffed in lockers too. At home." *(Keep "His own gang didn't know him." The first pass was wrong to cut it; the locker irony needs it.)*
+- ⚠️ 50.1 "Mom was making **him** birthday pancakes" can read as Brock's mom. Captions can't fix it; flag it for the owner's watch-through.
+- Ending: comment question, no loop. Fine as it is.
 
-### ep08 Birthday Swap (Sat). Animated; re-edit only, 0 credits.
-- Conflict at 9–12 s ("Brock. The school bully… Today? Payback.") ✅.
-- The middle stack of 31–50 s has four sad discovery beats. Cut these lines and their clips (about 6 s; 70 s becomes about 64 s):
-  - 36.9 "I had to know why Brock is so mean."
-  - 38.9 "His room: no posters, no games. One punching bag." (the trophy line carries it)
-  - 26.1 "His own gang didn't know him."
-- The ending already nearly loops ("Next year, I want his body again"); leave it.
+### Sneeze Teleport. Animated; re-edit only, 0 credits.
+- ❌ **The same flaw as VAR's tiny print.** "The catch: keep your eyes open, and you land where you look. But nobody can…" is explained at 9.6 s, and it isn't used until Monday (about 36 s).
+- **Fix, a reorder only:** move those two lines (and their clips) to right after Pip's "Promise you won't leave this time." It then lands just before Monday's attempt, so it's the plan for keeping the promise, not a lecture.
+- With the mailman/raft gag also cut (a third one-off side character), **Max arrives at about 7 s instead of 13.6 s.**
+- Cut "He didn't believe I was stuck." (the next line, "You always leave," shows it).
+- ✅ The villain (Bless-Bot) shows up after the hero. Gary pays off twice. The ending flip is good.
 
-### VAR Checks Everything (`ep11_var`). **Fully animated (89.6 s), ready to post.** Re-edit only, 0 credits.
-- The hero ("Except me") doesn't arrive until about 25 s, after three family gags and a villain intro. **This needs the biggest fix.**
-- Free re-edit: drop the dad/car gag and "A goal that counts is boring." plus their clips (about 5 s), so the hero arrives about 5 s sooner. Moving "Except me" up to about 8 s would mean a new edit order. That's a lesson for the next soccer script.
-- It already has a share CTA ✅ and an "In this world… Except itself" loop ✅.
+### Blokko Pt 2 "Every Lie Shrinks You". Voiced, not animated; re-voice is cheap.
+- ✅ The best opening we have: the conflict is at 0.1 s.
+- ❌ **Same flaw:** 11.5 "The catch: it only works if the truth hurts to say." The weakness is explained up front and pays off at about 60 s.
+- **Fix: cut that line, and keep "They don't hurt, so they barely work." (50.5 s).** That line becomes the moment the hero *discovers* the catch: the cute truths fail, he works out why, and then the painful truth. *(This reverses the first pass, which had cut 50.5.)*
+- Still cut: 4.3 haircut man, 30.4 "kitchen built for giants", 66.2 "My face burned. My chest ached."
+- ⚠️ 13.9 "So everyone in there tells the truth. Except me." The hero isn't in there yet, so the line's logic is off. Change it to "Everyone in town tells the truth now. Except me." or cut it and go straight to "I'm the best liar in school."
+- ✅ "I'd never been in once" at 22 s is **fine**: the audience knows and Mia doesn't, which is dramatic irony, not an explained weakness.
+- Loop ending plus share CTA as before (the owner has not picked the ending yet; the critic panel A/Bs both).
+
+### VAR Checks Everything. Animated; owner-approved fix (Dec 18)
+- The ref stays before the hero (owner: fine).
+- Cut "A goal that counts is boring." (it contradicts "he wants a highlight") and the tiny-print line.
+- New hero line: "I've scored a hundred goals. VAR allowed zero."
+- Add "My first steps. Offside. I had to learn to walk twice." (~4 credits, approved).
+- The rule is revealed at the end through Ivy's banner.
 
 ### Door Says Four, Rewind a Year (Mon, Tue). Being trimmed from ~100 s.
 - Trim using the slow-line test above, not by speeding up delivery.
