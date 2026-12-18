@@ -74,3 +74,13 @@ The panel was re-run cold under the owner's Dec 18 story rules (`managers/script
 The VAR draft was an anchor in R2 (43%) and R3 (0%). Under the new rules every panel marks its early "fine print: VAR can't review VAR" as a Rule 1 break, and it runs 332 words. The final VAR episode already has the owner's fix. Rounds 4-5 (each script read alone, cold, with the D16 note): v5 scored 71% (5/7 FRESH, avg 7.02) in R4. Three critics found a Rule 4 break: the stake lands at ~16 s. All 7 flagged the cape last line. v6 (`drafts/01_ronaldo_vs_messi_v6.txt`) fixed those notes but scored 29% (2/7, avg 6.94) in R5. That panel said Messi's deal is never stated, and Production rated "promised she would" a borderline D16 break: reported speech from a real player.
 
 **Final pick: `drafts/01_ronaldo_vs_messi_v4.txt`** (R3: 100%, 7/7 FRESH, avg 7.29). It is the only version that went Certified Fresh. Its open notes are minor, and the R3 panel recorded no hard-rule break: the beach ball is never paid off, the deal is shown only by Messi pointing, "But I'd practised it every night" counts as a Rule 5 repeat for one critic, and the share line is direct. v5 and v6 stay in drafts as rejected rewrites.
+
+## Round 6 (Dec 18, owner's ending change): 8 local background critics, cold, v7 alone
+**100% FRESH (8/8), average 7.4** (v4 in R3: 7/7, 7.29). Votes: `panel_v2/round6/panel/`. Brief: `panel_v2/round6/brief.md`.
+Shared notes, applied as v8 (3 lines re-voiced, no picture changes):
+- 6/8: "Ronaldo let me keep it" happens off-screen right after "too drained to stand" -> "Ronaldo got up and let me keep it." (the last storyboard shot shows him up, fist-bumping Milo).
+- 5/8: Messi's deal unclear (bribe or threat to Mom?) -> "He pointed at the big screen. Then at Mom. Her son, on the big screen. I nodded."
+- 3/8: the cape never pays off -> "Messi spun and landed. Cape first. In Mom's nachos."
+- Comment & Share: pinned comment changed to "Milo: hero or snake? 🦸 or 🐍" (Ronaldo-vs-Messi GOAT/cheese digs at a real player).
+Not applied: "best player alive" logic note (Story; it's the hook phrase, kept); joke gap 39–51 s (Comedy; the booing/Mom beat is the drama stretch).
+Process miss (mine): the v7 copy for the panel dropped the hidden `# Action:` header, so 4 critics couldn't score Finish fully. v8 keeps it.

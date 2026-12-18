@@ -123,7 +123,7 @@
   "index": 9,
   "name": "s10_deal",
   "start": 22.9,
-  "end": 27.1,
+  "end": 27.61,
   "method": "G",
   "refs": [
    "21180bcc-8dac-4ce1-b917-3eaa4e6d6a7a",
@@ -137,8 +137,8 @@
  {
   "index": 10,
   "name": "s11_spin",
-  "start": 27.1,
-  "end": 29.4,
+  "start": 27.61,
+  "end": 29.91,
   "method": "G",
   "refs": [
    "cc326a5e-5a6e-42a6-97d8-a51b67b537bb"
@@ -150,8 +150,8 @@
  {
   "index": 11,
   "name": "s12_suck",
-  "start": 29.4,
-  "end": 31.9,
+  "start": 29.91,
+  "end": 32.41,
   "method": "G",
   "refs": [
    "21180bcc-8dac-4ce1-b917-3eaa4e6d6a7a",
@@ -164,8 +164,8 @@
  {
   "index": 12,
   "name": "s13_landed",
-  "start": 31.9,
-  "end": 34.0,
+  "start": 32.41,
+  "end": 34.51,
   "method": "G",
   "refs": [
    "cc326a5e-5a6e-42a6-97d8-a51b67b537bb"
@@ -177,8 +177,8 @@
  {
   "index": 13,
   "name": "s14_sitdown",
-  "start": 34.0,
-  "end": 35.3,
+  "start": 34.51,
+  "end": 35.81,
   "method": "G",
   "refs": [
    "47ee4298-bcb7-4293-823a-1da3b44d409c"
@@ -190,8 +190,8 @@
  {
   "index": 14,
   "name": "s15_bigscreen",
-  "start": 35.3,
-  "end": 37.9,
+  "start": 35.81,
+  "end": 38.41,
   "method": "G",
   "refs": [
    "21180bcc-8dac-4ce1-b917-3eaa4e6d6a7a"
@@ -203,8 +203,8 @@
  {
   "index": 15,
   "name": "s16_boo",
-  "start": 37.9,
-  "end": 39.0,
+  "start": 38.41,
+  "end": 39.51,
   "method": "G",
   "refs": [],
   "prompt": "Packed Roblox stadium crowd of blocky R6 fans booing with raised closed block fists, angry decal faces, all natural tan and brown skin, plain coloured scarves. Every hand is a flat blocky Roblox block hand or closed block fist, no fingers, no pointing finger. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood.",
@@ -214,8 +214,8 @@
  {
   "index": 16,
   "name": "s17_momsees",
-  "start": 39.0,
-  "end": 41.3,
+  "start": 39.51,
+  "end": 41.81,
   "method": "G",
   "refs": [
    "320be4d6-34d9-41db-944e-8ea712e715c2",
@@ -228,8 +228,8 @@
  {
   "index": 17,
   "name": "s18_hand",
-  "start": 41.3,
-  "end": 42.7,
+  "start": 41.81,
+  "end": 43.21,
   "method": "G",
   "refs": [
    "21180bcc-8dac-4ce1-b917-3eaa4e6d6a7a",
@@ -242,8 +242,8 @@
  {
   "index": 18,
   "name": "s19_tip",
-  "start": 42.7,
-  "end": 44.7,
+  "start": 43.21,
+  "end": 45.21,
   "method": "G",
   "refs": [
    "21180bcc-8dac-4ce1-b917-3eaa4e6d6a7a",
@@ -256,8 +256,8 @@
  {
   "index": 19,
   "name": "s20_gold",
-  "start": 44.7,
-  "end": 46.3,
+  "start": 45.21,
+  "end": 46.81,
   "method": "G",
   "refs": [],
   "prompt": "A big glowing cloud of gold sparkling energy floating in the air above the middle of the stadium pitch at night, everyone staring up. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood.",
@@ -267,8 +267,8 @@
  {
   "index": 20,
   "name": "s21_drained",
-  "start": 46.3,
-  "end": 48.0,
+  "start": 46.81,
+  "end": 48.51,
   "method": "G",
   "refs": [
    "cc326a5e-5a6e-42a6-97d8-a51b67b537bb"
@@ -280,8 +280,8 @@
  {
   "index": 21,
   "name": "s22_runup",
-  "start": 48.0,
-  "end": 50.2,
+  "start": 48.51,
+  "end": 50.71,
   "method": "G",
   "refs": [
    "46de4559-1a50-47e0-be6d-2e3e712d6692"
@@ -293,8 +293,8 @@
  {
   "index": 22,
   "name": "s23_milorun",
-  "start": 50.2,
-  "end": 52.4,
+  "start": 50.71,
+  "end": 52.91,
   "method": "G",
   "refs": [
    "21180bcc-8dac-4ce1-b917-3eaa4e6d6a7a"
@@ -306,8 +306,8 @@
  {
   "index": 23,
   "name": "s24_nachos",
-  "start": 52.4,
-  "end": 54.9,
+  "start": 52.91,
+  "end": 55.86,
   "method": "G",
   "refs": [
    "46de4559-1a50-47e0-be6d-2e3e712d6692",
@@ -320,8 +320,8 @@
  {
   "index": 24,
   "name": "s25_double",
-  "start": 54.9,
-  "end": 56.2,
+  "start": 55.86,
+  "end": 57.16,
   "method": "G",
   "refs": [
    "21180bcc-8dac-4ce1-b917-3eaa4e6d6a7a"
@@ -333,8 +333,8 @@
  {
   "index": 25,
   "name": "s26_goldin",
-  "start": 56.2,
-  "end": 57.4,
+  "start": 57.16,
+  "end": 58.36,
   "method": "G",
   "refs": [
    "21180bcc-8dac-4ce1-b917-3eaa4e6d6a7a"
@@ -346,8 +346,8 @@
  {
   "index": 26,
   "name": "s27_lights",
-  "start": 57.4,
-  "end": 59.1,
+  "start": 58.36,
+  "end": 60.06,
   "method": "G",
   "refs": [
    "21180bcc-8dac-4ce1-b917-3eaa4e6d6a7a"
@@ -359,8 +359,8 @@
  {
   "index": 27,
   "name": "s28_pushups2",
-  "start": 59.1,
-  "end": 60.4,
+  "start": 60.06,
+  "end": 61.36,
   "method": "G",
   "refs": [
    "47ee4298-bcb7-4293-823a-1da3b44d409c"
@@ -372,8 +372,8 @@
  {
   "index": 28,
   "name": "s29_momcheer",
-  "start": 60.4,
-  "end": 62.6,
+  "start": 61.36,
+  "end": 63.56,
   "method": "G",
   "refs": [
    "320be4d6-34d9-41db-944e-8ea712e715c2"
@@ -385,7 +385,7 @@
  {
   "index": 29,
   "name": "s30_end",
-  "start": 62.6,
+  "start": 63.56,
   "end": "end",
   "method": "G",
   "refs": [

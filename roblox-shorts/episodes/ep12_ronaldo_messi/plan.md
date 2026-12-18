@@ -1,5 +1,5 @@
 # ep12 Ronaldo vs Messi (series pilot): storyboard, Gate A
-Script: `studio/scripts/2026-12-18/soccer/drafts/01_ronaldo_vs_messi_v4.txt` (Certified Fresh 7/7, R3). Voice 66.6 s (Liam, Numbers).
+Script: `studio/scripts/2026-12-18/soccer/drafts/01_ronaldo_vs_messi_v8.txt` (v4 Certified Fresh R3 -> owner ending change -> panel R6 8/8 FRESH, avg 7.4 -> 3 line fixes). Voice 67.6 s (Liam, Numbers).
 Characters: `characters_preview.jpg` (Milo, #7 parody, #10 parody + cape, Mom, grandmas). Storyboard: `storyboard.jpg`.
 
 ## Spend so far (stills only, no animation)
