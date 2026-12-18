@@ -112,6 +112,7 @@ owner or the Director's weekly review removes one.
   safety-blocked (birthday swap, now ep08, s11). Show laughing, a swinging door, the aftermath. *(birthday swap ep08, Dec 17)*
 - **No hand-only close-ups.** They come out with human fingers; use medium shots with "mitten hands,
   no fingers". *(birthday swap ep08, Dec 17)*
+- **Put the references in the video model, not only the still.** Kling 3.0 Omni multi-shot (std) takes 7 character refs and up to 6 cuts for 1 credit/s, the same as Grok Lite, and needs no stills; test it before planning shots as single clips again (Test A, ANIMATION_PLAYBOOK). *(R&D scan, Dec 18)*
 - **Every clip we pay for plays in the final cut**, at the moment the narration describes it.
   A test clip is not a test: if it passes, it replaces the still. *(owner, Dec 17, Zack laugh;
   enforced by `pipeline/check_assets.py`)*
