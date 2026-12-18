@@ -1,0 +1,310 @@
+[
+ {
+  "index": 0,
+  "name": "s01_vanish",
+  "start": 0.0,
+  "job_id": "121e4de2-d24c-4402-8858-7ab6459a87c7",
+  "lines": "Last night, my little sister vanished through a door in my wall.",
+  "end": 2.3
+ },
+ {
+  "index": 1,
+  "name": "s02_beyond",
+  "start": 2.3,
+  "job_id": "dff1899c-2a01-40fd-80a8-89660e33ca41",
+  "lines": "Behind that door, every lie shrinks you.",
+  "end": 4.34
+ },
+ {
+  "index": 2,
+  "name": "s03_haircut",
+  "start": 4.34,
+  "job_id": "59291b8c-5731-4aa0-b50e-18120af5bf1c",
+  "lines": "A man said, \"Love your haircut.\" Now he's hamster-sized.",
+  "end": 7.24
+ },
+ {
+  "index": 3,
+  "name": "s04_sock",
+  "start": 7.24,
+  "job_id": "48ef4008-70d2-459f-9ea7-5d9312fe25d3",
+  "lines": "A kid blamed his dog for his homework. He lives in a sock now.",
+  "end": 9.9,
+  "rejected_job_id": "c5bf6529-1d45-4bfc-9cf1-df2807f4bf3d"
+ },
+ {
+  "index": 4,
+  "name": "s05_grow",
+  "start": 9.9,
+  "job_id": "92cde84d-4f55-4482-b2f4-d342938a26d4",
+  "lines": "But the truth makes you grow back.",
+  "end": 11.52
+ },
+ {
+  "index": 5,
+  "name": "s06_hurts",
+  "start": 11.52,
+  "job_id": "352acba3-f11a-48da-b747-8e5ee610b198",
+  "lines": "The catch: it only works if the truth hurts to say.",
+  "end": 13.86,
+  "rejected_job_id": "a2c98d8b-0d28-454c-a8b7-fe6a529ef0ab"
+ },
+ {
+  "index": 6,
+  "name": "s07_except",
+  "start": 13.86,
+  "job_id": "0644502a-3ed7-4c39-b4b6-48ea7f618851",
+  "lines": "So everyone in there tells the truth. Except me.",
+  "end": 16.22
+ },
+ {
+  "index": 7,
+  "name": "s08_liar",
+  "start": 16.22,
+  "job_id": "2b1fd93e-35f6-48e0-8234-3f1e1a761f04",
+  "lines": "I'm the best liar in school. / That's why Mia went in.",
+  "end": 18.44
+ },
+ {
+  "index": 8,
+  "name": "s09_safe",
+  "start": 18.44,
+  "job_id": "c09bcf2e-7c72-4190-9de3-cb6c64a34821",
+  "lines": "She asked me if the door was safe. / I said, \"Totally safe. I've been in a hundred times.\"",
+  "end": 22.2
+ },
+ {
+  "index": 9,
+  "name": "s10_guilty",
+  "start": 22.2,
+  "job_id": "19584c17-0451-4aa8-92d0-208a6287f09d",
+  "lines": "I'd never been in once. I wanted to look cool.",
+  "end": 24.28
+ },
+ {
+  "index": 10,
+  "name": "s11_swallowed",
+  "start": 24.28,
+  "job_id": "21d49498-03e8-48ec-ab05-98fb311fc7d5",
+  "lines": "So she opened it, and the door swallowed her.",
+  "end": 26.28
+ },
+ {
+  "index": 11,
+  "name": "s12_goes_in",
+  "start": 26.28,
+  "job_id": "4d18c10f-5e6b-4b22-9699-caa705459835",
+  "lines": "I went in after her and whispered, \"I'm not scared.\"",
+  "end": 28.64
+ },
+ {
+  "index": 12,
+  "name": "s13_pop",
+  "start": 28.64,
+  "job_id": "531f3ece-8226-4413-8944-3cb39beee616",
+  "lines": "Pop. I was knee-high.",
+  "end": 30.42
+ },
+ {
+  "index": 13,
+  "name": "s14_kitchen",
+  "start": 30.42,
+  "job_id": "067954e2-8c8c-4e2a-a3de-698fc68b1344",
+  "lines": "The room was a kitchen built for giants.",
+  "end": 32.1
+ },
+ {
+  "index": 14,
+  "name": "s15_teacup",
+  "start": 32.1,
+  "job_id": "88a0b7b3-9552-4094-8db8-17e0b3b6775e",
+  "lines": "I found Mia sitting inside a teacup, tiny as a jelly bean.",
+  "end": 33.84
+ },
+ {
+  "index": 15,
+  "name": "s16_learned",
+  "start": 33.84,
+  "job_id": "6c199cb8-1132-45ae-b291-793c24baae7a",
+  "lines": "\"I told myself I wasn't scared,\" she whispered. / \"I learned that from you.\"",
+  "end": 37.36
+ },
+ {
+  "index": 16,
+  "name": "s17_hurt",
+  "start": 37.36,
+  "job_id": "da1e5669-d438-4e78-90ea-04ab1fde297e",
+  "lines": "That hurt worse than shrinking.",
+  "end": 38.8
+ },
+ {
+  "index": 17,
+  "name": "s18_door_shut",
+  "start": 38.8,
+  "job_id": "40a8fb64-c52b-42b3-a735-d590c28d4058",
+  "lines": "Behind us, the door home was swinging shut.",
+  "end": 40.58
+ },
+ {
+  "index": 18,
+  "name": "s19_handle",
+  "start": 40.58,
+  "job_id": "39a887e7-1880-4df5-869e-345946a6f28f",
+  "lines": "Its handle was miles above our heads.",
+  "end": 42.26
+ },
+ {
+  "index": 19,
+  "name": "s20_fluffy",
+  "start": 42.26,
+  "job_id": "830a2e04-a8de-43dd-af74-d802f4e2ee0d",
+  "lines": "So I tried easy truths first. / \"I sleep with a teddy named Captain Fluffy.\"",
+  "end": 45.52,
+  "rejected_job_id": "e586eadb-db73-4dd6-a8d5-962042a640be"
+ },
+ {
+  "index": 20,
+  "name": "s21_inch",
+  "start": 45.52,
+  "job_id": "3de274f8-963a-454d-adca-2a67a25c5266",
+  "lines": "Pop. I grew one inch.",
+  "end": 46.48
+ },
+ {
+  "index": 21,
+  "name": "s22_cereal",
+  "start": 46.48,
+  "job_id": "19c304bb-929c-4c95-a42d-0f08f96f8fb8",
+  "lines": "\"I cried at a cereal commercial.\"",
+  "end": 48.5
+ },
+ {
+  "index": 22,
+  "name": "s23_shoe",
+  "start": 48.5,
+  "job_id": "0f470d5a-51f5-48cd-89c2-9a69e1e5f498",
+  "lines": "Pop. Barely the size of a shoe. / They don't hurt, so they barely work.",
+  "end": 52.2
+ },
+ {
+  "index": 23,
+  "name": "s24_mia_shrinks",
+  "start": 52.2,
+  "job_id": "aa5da71c-2ff2-40f0-92ce-0ba0cbafa3ea",
+  "lines": "Mia started crying, and she was getting smaller.",
+  "end": 54.18
+ },
+ {
+  "index": 24,
+  "name": "s25_fine",
+  "start": 54.18,
+  "job_id": "91a7a7f9-d825-472f-a0fb-91e73aff41c2",
+  "lines": "So I lied to calm her down: \"We'll be fine.\"",
+  "end": 56.82,
+  "rejected_job_id": "14afa3b8-3e1a-44c4-b43d-639a8e7178b5"
+ },
+ {
+  "index": 25,
+  "name": "s26_smaller",
+  "start": 56.82,
+  "job_id": "70137dc6-d0a1-4e9c-9f0c-9792d252cabd",
+  "lines": "Pop. Now I was smaller too.",
+  "end": 58.6
+ },
+ {
+  "index": 26,
+  "name": "s27_creak",
+  "start": 58.6,
+  "job_id": "4d729f78-53e2-43dc-bd6a-be3ea4c9e65c",
+  "lines": "The door creaked. I knew which truth hurt most.",
+  "end": 60.5
+ },
+ {
+  "index": 27,
+  "name": "s28_confess",
+  "start": 60.5,
+  "job_id": "44ec2c62-f928-475d-8c88-b8babfe03e12",
+  "lines": "\"Mia, the door was never safe. I never went in.\"",
+  "end": 63.34
+ },
+ {
+  "index": 28,
+  "name": "s29_cries",
+  "start": 63.34,
+  "job_id": "d03bf129-e3c7-43c0-b07a-5a1fc23597f8",
+  "lines": "\"I lied so you'd think I was cool.\" / \"You're here because of me.\"",
+  "end": 66.22
+ },
+ {
+  "index": 29,
+  "name": "s30_burn",
+  "start": 66.22,
+  "job_id": "79489217-ef68-49ad-9df8-e0f76182fda4",
+  "lines": "My face burned. My chest ached.",
+  "end": 68.18
+ },
+ {
+  "index": 30,
+  "name": "s31_grow",
+  "start": 68.18,
+  "job_id": "5865dfef-70e4-42c5-844c-1a2b818a4aba",
+  "lines": "Pop, pop, pop. I shot up to full size.",
+  "end": 70.46
+ },
+ {
+  "index": 31,
+  "name": "s32_scared",
+  "start": 70.46,
+  "job_id": "784bd0ea-402a-4cd4-b924-00236f5b3289",
+  "lines": "Mia wiped her eyes. \"I'm scared,\" she said.",
+  "end": 72.78
+ },
+ {
+  "index": 32,
+  "name": "s33_mia_grows",
+  "start": 72.78,
+  "job_id": "0fe2b30e-00ed-404d-b159-4be941910829",
+  "lines": "Pop. She grew back to normal too.",
+  "end": 74.64
+ },
+ {
+  "index": 33,
+  "name": "s34_dive",
+  "start": 74.64,
+  "job_id": "05afd9f3-8694-4d0f-94df-c3c42614c289",
+  "lines": "I scooped her up, grabbed the handle, and dove through.",
+  "end": 76.76
+ },
+ {
+  "index": 34,
+  "name": "s35_bed",
+  "start": 76.76,
+  "job_id": "88ac95dc-3e67-46f3-ac4a-242fe76685a6",
+  "lines": "We landed on my bed.",
+  "end": 77.94
+ },
+ {
+  "index": 35,
+  "name": "s36_fade",
+  "start": 77.94,
+  "job_id": "f2719141-ce6b-4b85-8330-3d9cb046bdc2",
+  "lines": "The door in my wall faded like breath on a window.",
+  "end": 80.06
+ },
+ {
+  "index": 36,
+  "name": "s37_teddy",
+  "start": 80.06,
+  "job_id": "ce65822b-5086-4408-b3ab-f107b5981ed9",
+  "lines": "Mia hugged Captain Fluffy. \"He's cute,\" she said. \"That one's true.\"",
+  "end": 83.72
+ },
+ {
+  "index": 37,
+  "name": "s38_end",
+  "start": 83.72,
+  "job_id": "a9c1a54d-5d19-4ef1-8229-77f4f166c83d",
+  "lines": "Lies made us small. The truth brought us home. / So what truth would make you grow?",
+  "end": 87.23
+ }
+]
