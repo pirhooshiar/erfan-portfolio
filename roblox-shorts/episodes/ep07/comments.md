@@ -1,10 +1,9 @@
-# ep07 comments: "In This World, Your Worst Nightmare Becomes Your Superpower… Mine Was Breathing Under the Bleachers 💀"
+# ep07 comments: "In This World, Your Worst Nightmare Becomes Your Superpower… 😱"
 Tone (Dec 18, owner): written for teens too. Dry, quick and a little dark; not babyish. No swearing.
 
-## 1. Pinned comment (post within 5 min of upload, then pin)
-- ⭐ **Recommended:** drop your worst fear and I'll tell you your power. "spiders" doesn't count, everyone says spiders 💀
-- be honest… what's under YOUR bed right now 👀
-- worst fear → power. go. I'll rate yours 👇
+## 1. Pinned comment (post within 5 min of upload, then pin). Blind critic vote 6/6, see tests/critic_vote_ending.md
+- ⭐ **Post this:** Your worst fear = your power. What are you getting? Wrong answers only 💀
+- Runner-up: Jax deserved the ceiling. Change my mind 👇
 
 ## 2. Follow-ups (replies under the pinned comment)
 - +1–3 h: mine's group projects. power: I do 100% of the work and nobody notices 💀
