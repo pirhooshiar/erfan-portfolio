@@ -3,14 +3,14 @@
 **Title:** In This World, VAR Checks Everything… Except Itself 💀
 
 **Caption:**
-In this world, VAR checks everything. My dad's parking. My sister's birthday candles. Every kid in town has had one goal count. Except me. ⚽
+In this world, VAR checks everything. My dad's parking. My sister's birthday candles. I've scored a hundred goals… VAR allowed zero. ⚽
 
 **Hashtags:**
 #shorts #roblox #robloxstory #inthisworld #football #soccer #VAR #storytime #robloxanimation
 
-**Thumbnail:** not made yet (suggest the s13 rewind booth or the s15 drawing).
+**Thumbnail:** thumbnail.jpg (s06 Theo alone on the bench while the others celebrate; title "VAR CHECKS EVERYTHING", sticker "100 GOALS. 0 COUNT.", teal accent)
 
-**Post time:** Wed slot on SLATE.md (owner decides).
+**Post time:** owner posting Fri Dec 18 (owner: "yea we can do var").
 
 **Length:** 90.2 s (v4 Dec 18 re-edit: owner fix + 3 QC rounds; was 89.6 s), 39 shots. Re-cut with pipeline/recut.py (see recut.json); new: s08b_steps_G (Grok), s12b_speakers_E (slowed trim). Before: 89.6 s, 19 shots (33 cut points). 14 Grok Lite clips (G) + 5 Kling 3.0 Omni multi-shot clips (K: booth 9 s, match 8 s, card 11 s, rewind 15 s, kick 12 s spliced from 2 jobs).
 

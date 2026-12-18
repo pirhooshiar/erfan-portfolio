@@ -27,3 +27,7 @@ D9 so far: average % viewed 63% ≥ 55% target = PASS. The 48 h views and commen
 | Stayed / swiped | 71% / 29% |
 | Likes / shares | 81 / 0 |
 Owner: "my best video, it stopped pushing after the first two or three waves." **First full retention curve.**
+
+## Evening screens (owner, Dec 18 ~3 PM)
+- ep07 "Worst Nightmare": 1,262 views. Views climbed 9:26 AM → ~1 PM, then went **flat at ~1.2K from ~1 PM to 3 PM** (the feed's test batch ended; it wasn't pushed to a wider batch). Shorts feed 95.6%, search 2.4% (terms are noise: "aaaa aaaa aaaa song", "hacks", "dogman"), other 1.0%, channel pages 0.6%. External: not enough data. Unique viewers shows 0, which is a reporting lag, not real.
+- Channel list: Shadow 1,290 · Snail 1,168 · ep07 1,262 · Every Lie 330 · Power at 10 428 · Last Names 86 · Mirror 39. Three videos stalled at ~1.2K; nothing has broken past the first test batch yet. This is the retention problem the Dec 18 audit targets (hero by 10 s, no early rules, no slow lines).
