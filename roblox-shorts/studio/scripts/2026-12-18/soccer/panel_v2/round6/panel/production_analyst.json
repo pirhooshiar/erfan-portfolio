@@ -1,0 +1,39 @@
+{
+ "analyst": "Production Analyst",
+ "round": "R6 (cold, v7 alone, local subagent)",
+ "scripts": {
+  "01_ronaldo_vs_messi_v7": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 8,
+    "clarity": 8,
+    "bad_guy": 8,
+    "momentum": 8,
+    "jokes": 7,
+    "boom": 7,
+    "outcome": 8,
+    "finish": 7,
+    "makes_sense": 7,
+    "can_make": 7,
+    "heart": 7,
+    "tell_a_friend": 7
+   },
+   "verdict": "FRESH",
+   "swipe_line": "none (softest spot ~0:25: 'He pointed at the big screen. Then at Mom's nacho stand. I nodded.' reads as a possible threat to Mom, not a promise)",
+   "rule_breaks": [],
+   "weak_lines": [
+    "'And Messi bought a cape.' - prop is never paid off, yet every Messi shot must now carry the cape for continuity (extra asset, no return)",
+    "'He pointed at the big screen. Then at Mom's nacho stand. I nodded.' - ambiguous motive: bribe (be on screen for Mom) or threat (to Mom)? A 10-year-old will ask in comments",
+    "'Ronaldo let me keep it.' - storyboard risk: the line names an action no shot shows; R6 has no fingers, so no thumbs-up; needs a staged beat (Ronaldo nods / taps chest / steps aside) or it reads as off-screen hand-waving",
+    "'Sixty thousand people booed.' / 'Even the grandmas do push-ups.' / 'The grandmas dropped and did push-ups.' - crowd shots are the budget spike: plan one reusable crowd rig with 3 animations (cheer, boo, push-up) rather than per-shot crowds",
+    "'Messi held out his hand.' - keep it a wide/mid shot; no hand close-up (rubric 10)",
+    "Build guardrail (not a script line): generic kits only, no national-team/club crests or sponsor logos, unbranded ball and nacho stand, big screen shows Milo's face with no caption"
+   ],
+   "switch": [
+    "Line 12: 'He pointed at the big screen. Then at Mom. Her son, on the big screen. I nodded.' (makes it a bribe, not a threat; keeps the stake clean and advertiser-safe; no quote put in Messi's mouth)",
+    "Line 26: 'Messi spun, cape and all. And landed in Mom's nachos.' (pays off the line-4 cape so the asset earns its keep)",
+    "Line 32 (keep the voiced line, fix the picture): stage 'Ronaldo let me keep it.' as Ronaldo, still drained on the grass, giving Milo a slow nod and a chest tap; 'Messi wants me gone.' as Messi in nacho-covered cape glaring from the tunnel. If a re-voice is ever possible: 'Ronaldo nodded. I could keep it. Messi wants me gone.'"
+   ]
+  }
+ }
+}
