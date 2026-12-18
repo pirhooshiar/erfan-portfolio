@@ -120,3 +120,9 @@ Every storyboard row gets a **method column (K or G)**, shown to the owner at th
 - Blend: pass the scene's approved still as an extra K reference so locations match; one location per K cut;
   color-match K clips to the G shots in render.
 Open question for the next test: do K and G clips cut together without looking like two different shows?
+
+**VAR pilot (Dec 18): ep11 s05 booth, Kling 3.0 Omni multi-shot 9 s / 3 cuts, 9 credits, job bf7df161. Verdict: PASS with 1 edit fix.**
+- PASS: 3 clean cuts; booth on the halfway line matches the G still; Ref Rewind on-model in every cut (grey hair, red headset, black kit); bored chin-on-fist to smirk reads well; R6 block arms, natural skin, no fingers or LEGO; the banner drawing ref carried into the door sticker exactly.
+- FAIL (fixed free in edit): cut 3's "hand sets a soda can down" invented a can with fake brand writing. Trimmed at 6.4 s and held a slow push-in on a clean sticker frame for the last 2 s.
+- Lesson: never ask Kling for a packaged prop (can, box, bottle, poster): it prints fake labels. Use plain shapes ("plain silver cup") or no prop.
+- Lesson: pass the approved G still + the character sheet + any drawing as refs (3 refs): the K clip matched all three.

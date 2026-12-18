@@ -166,3 +166,4 @@ owner or the Director's weekly review removes one.
 ## Operations
 - Never commit videos or the Numbers track (the repo is public). *(owner)*
 - A bug found once gets a check so it can't happen twice. *(Dec 17)*
+- Animation (Dec 18): Kling never gets a packaged prop (can/box/bottle/poster) - it prints fake labels. Plain shapes only.
