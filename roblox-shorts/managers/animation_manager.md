@@ -20,3 +20,6 @@ your notes in `studio/brain/FEEDBACK.md`, PRODUCTION.md 4c, and **`studio/brain/
 `SHIP / FIX / BLOCKED` · clips made / passed / failed · credits spent · motion scores (lowest 3) ·
 what you want the Director to know. When the Director sends feedback, write the rule into
 LESSONS.md (Animation) the same run and tell the Lead.
+
+## Frame Checker gate (Dec 18, after the owner found handballs in ep11)
+Before any cut goes to the owner, render `final.mp4`, run `python3 pipeline/qc_sheets.py episodes/epNN`, and give the sheets plus `line_times.json` to a FRESH agent (not the one that made the clips). It fails any shot with: the wrong body part on the ball, two balls or two keepers, a goal that is said but not shown, action that doesn't match the line, fake text on boards/screens/props, fingers, yellow skin, LEGO. Fix and re-check until it passes. Football actions are G shots, never K (see ANIMATION_PLAYBOOK).
