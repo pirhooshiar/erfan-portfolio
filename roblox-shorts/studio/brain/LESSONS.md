@@ -12,6 +12,10 @@ owner or the Director's weekly review removes one.
   their money. *(owner, Dec 17: "Don't just agree with me")*
 
 ## Writers' Room
+- **Our panel was grading the wrong things (blind test, Dec 18).** Mixed blind with our scripts, the rival's 11M–15M-view
+  hits scored 6.47 vs our 7.22. The rubric rewarded jokes, villains and production fit, and had no score for
+  **heart** or **a premise you'd tell a friend about**, which is what the rival wins on. Rubric v2 adds both, plus rival
+  anchors in every round. Don't chase panel decimals under ~0.4; that's noise. *(data)*
 - **Pace comes from the voice too (Dec 17 voice note test).** At speed 1.1, with a blank line after every line,
   Liam ran ~3.2 words/s and the parts came out 107–121 s. At speed **1.2 (now the `audio.sh` default)** with
   blank lines dropped: 3.6–4.1 words/s, 91–100 s, the rival's pace. Write flowing lines, not 3-word fragments. *(data)*

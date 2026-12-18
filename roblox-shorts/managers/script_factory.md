@@ -54,7 +54,12 @@ entries or go to the bank (`studio/scripts/BANK.md`). Unused Certified Fresh scr
 10. **Can we make it:** pure Roblox look, ≤ 4 main characters, no hand close-ups, kid-safe (no gore, no
     injury or death of kids), ~30 shots, no real brands. *(Production Analyst weighs this most.)*
 
-**FRESH** = the analyst would watch to the end and the average is ≥ 7. **Tomatometer** = % of the panel voting FRESH.
+11. **Heart:** did I feel something (sad, warm, proud)? Is there someone the hero could lose? *(rubric v2, Dec 18)*
+12. **Tell a friend:** is the premise so twisty or ironic I'd explain it at recess? *(rubric v2, Dec 18)*
+
+**FRESH** = the analyst would watch to the end, the average is ≥ 7, **heart ≥ 6 and tell-a-friend ≥ 7**.
+**Anchors (rubric v2):** every panel round also scores 2 of the rival's hits blind, shuffled in. If they don't land
+in the top half, the panel is miscalibrated: fix the rubric, not the scripts (`studio/research/panel_calibration.md`). **Tomatometer** = % of the panel voting FRESH.
 
 ## The panel (different jobs on purpose, so they don't just agree)
 - **Kid Viewer 8–10 and Kid Viewer 11–13 (play Roblox every day):** where would I swipe away? What's funny? What's confusing? The younger one flags words that are too hard; the older one flags anything "cringe" or babyish.

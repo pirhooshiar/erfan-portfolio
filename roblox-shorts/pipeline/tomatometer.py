@@ -12,7 +12,7 @@ import glob, json, os, sys
 
 D = sys.argv[1]
 TOP = int(sys.argv[sys.argv.index('--top') + 1]) if '--top' in sys.argv else 3
-KEYS = ['hook', 'clarity', 'bad_guy', 'momentum', 'jokes', 'boom', 'outcome', 'finish', 'makes_sense', 'can_make']
+KEYS = ['hook', 'clarity', 'bad_guy', 'momentum', 'jokes', 'boom', 'outcome', 'finish', 'makes_sense', 'can_make', 'heart', 'tell_a_friend']   # heart + tell_a_friend: rubric v2 (Dec 18); missing keys are skipped
 panel = [json.load(open(f)) for f in sorted(glob.glob(f'{D}/panel/*.json'))]
 if not panel: sys.exit('no panel/*.json yet')
 rows = {}
