@@ -1,5 +1,6 @@
-# Action: comment (lever: challenge). The last line turns the world rule on the viewer: what's under YOUR bed? Never says "comment".
+# Action: comment (lever: challenge). Ends on a deadpan callback; the pinned comment carries the challenge ("wrong answers only"). Never says "comment".
 # v3 Dec 18 (Editor + Punch-up, panel fixes): stakes fit a powerless hero, flashlight + socks gags fill the gap, "followed me here?!" closes the logic hole, power stated clearly. 35 lines, locked to ep07 shots.
+# v4 Dec 18: ending M (blind critic vote 6/6, D14 teen tone): dropped "tucks me in, socks matched" + "what's under YOUR bed?".
 In this world, your worst nightmare becomes your superpower.
 Scared of spiders? You climb walls.
 Scared of the dark? You glow.
@@ -33,5 +34,5 @@ Jax screamed so loud, he flew straight into the ceiling.
 He's still up there.
 The whole school watched me walk out with a monster.
 Nobody calls me Powerless anymore.
-It still lives under my bed and tucks me in, socks matched.
-So… what's under YOUR bed? In this world, that's your power.
+It still lives under my bed.
+Jax still lives on the ceiling.
