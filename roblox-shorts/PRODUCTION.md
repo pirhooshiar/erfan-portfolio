@@ -88,7 +88,8 @@ through a reward, through a challenge, through a part two… not just because th
 **Lean into superpowers + horror (owner, Dec 17).** Owner: "Implementing more superpowers, scary stuff.
 I think scary and horror does really well… Let's go a little bit more horror-themed… We haven't tried
 horror." ep03 (shadow), one of our two best, was already the spookiest. Most new stories (Type A and C)
-should mix a superpower with a spooky world rule. Kid-safe guardrails (audience is mostly kids):
+should mix a superpower with a spooky world rule. **Dec 18 owner update: advertiser-safe, not babyish** (see
+`managers/writers_engine.md`: no swearing (beep it), no gore; real danger and sadness are fine). Older guardrails below:
   spooky and suspenseful, never gory. Monsters, haunted places, creepy rules, dark-but-lit scenes, one
   jump-scare-style reveal. NO blood, gore, injury close-ups, death of kids, real-world violence or weapons
   used on people. The hero always wins or escapes with his power; the scare stays fun, not traumatic.
@@ -213,7 +214,7 @@ lines; the main conflict is on screen by ~8–10 s.
     Cut filler ("and then", "you see", "basically"). Hook line ≤ 8 words. The Story Manager rejects any
     sentence over 12 words and flags flat lines; the producer rewrites them.
 18. Raise one question early and don't answer it until the end.
-19. Tone leans dramatic and suspenseful, not just cute (still kid-safe: no gore, no real brands/people).
+19. Tone leans dramatic and suspenseful, not just cute (advertiser-safe: no swearing, no gore, no real brands/people; not babyish).
 20. Burned-in captions on every line (the renderer does this).
 
 **Ending**

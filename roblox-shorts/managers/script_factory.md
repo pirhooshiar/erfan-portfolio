@@ -18,7 +18,7 @@ Story Critic step uses **the genre critic for each script**.
 | Desk | Writes | Genre critic (on call) |
 |---|---|---|
 | Meme Comedy | dumb-funny worlds that make no sense, told dead serious; sound gags, number jokes, ragdoll-style chaos; our own silly characters, never famous meme characters; at most 1 slang word per script (`studio/strategy/series_plan.md` Lane B) | Comedy Critic: joke every ≤ 10 s? does the running gag pay off? |
-| Spooky | kid-safe horror, "something in the house isn't right" | Spooky Critic: scary but safe? a fair-play twist? |
+| Spooky | real horror (advertiser-safe, not babyish), "something in the house isn't right" | Spooky Critic: scary but safe? a fair-play twist? |
 | Heart | sibling / friend / lonely-kid stories with a twist | Heart Critic: is the loss real? is the ending earned, not sappy? |
 | Superpower | powers with a price, trend mechanics (grow, steal, escape) | Power Critic: are the rules of the power clear? does the price bite? |
 | Villain | **The Rulemaker** episodes; the hero-is-the-problem arcs | Villain Critic: does he want something specific and get cleverer each move? |
@@ -51,11 +51,13 @@ entries or go to the bank (`studio/scripts/BANK.md`). Unused Certified Fresh scr
 7. **Outcome:** the trade-off/payoff feels earned; the hero wins with something only he has.
 8. **Finish:** the last line triggers the hidden CTA (never asks for likes/subs/comments/follows).
 9. **Makes sense:** no logic holes a 10-year-old would call out in the comments.
-10. **Can we make it:** pure Roblox look, ≤ 4 main characters, no hand close-ups, kid-safe (no gore, no
-    injury or death of kids), ~30 shots, no real brands. *(Production Analyst weighs this most.)*
+10. **Can we make it:** pure Roblox look, ≤ 4 main characters, no hand close-ups, advertiser-safe (no swearing, no gore or
+    blood close-ups; real danger, sadness and loss are fine), ~30 shots, no real brands. *(Production Analyst weighs this most.)*
 
 11. **Heart:** did I feel something (sad, warm, proud)? Is there someone the hero could lose? *(rubric v2, Dec 18)*
 12. **Tell a friend:** is the premise so twisty or ironic I'd explain it at recess? *(rubric v2, Dec 18)*
+
+**Tone rule:** **Advertiser-safe, not babyish** (owner, Dec 18: "don't make it super kid-friendly… just make sure it doesn't swear… beep it out… we don't want to get demonetized… don't make it dumb"). Score down anything babyish or "dumb" as hard as anything unsafe.
 
 **FRESH** = the analyst would watch to the end, the average is ≥ 7, **heart ≥ 6 and tell-a-friend ≥ 7**.
 **Anchors (rubric v2):** every panel round also scores 2 of the rival's hits blind, shuffled in. If they don't land

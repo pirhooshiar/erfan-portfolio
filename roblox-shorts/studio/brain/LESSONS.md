@@ -12,6 +12,7 @@ owner or the Director's weekly review removes one.
   their money. *(owner, Dec 17: "Don't just agree with me")*
 
 ## Writers' Room
+- **Advertiser-safe, not babyish** (owner, Dec 18: "don't make it super kid-friendly… just make sure it doesn't swear… beep it out… we don't want to get demonetized… don't make it dumb"). Real stakes, scares and sadness are in; swearing (beep it), gore and anything that gets the video demonetized are out. *(owner)*
 - **Our panel was grading the wrong things (blind test, Dec 18).** Mixed blind with our scripts, the rival's 11M–15M-view
   hits scored 6.47 vs our 7.22. The rubric rewarded jokes, villains and production fit, and had no score for
   **heart** or **a premise you'd tell a friend about**, which is what the rival wins on. Rubric v2 adds both, plus rival

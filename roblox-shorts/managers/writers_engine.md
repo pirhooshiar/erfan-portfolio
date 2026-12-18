@@ -44,7 +44,14 @@ Before any narration, fill this table at the top of the draft, as `#` lines so `
 - **Not one-dimensional:** the villain wants something specific; the hero has a flaw. Sometimes the hero IS the problem at first and changes.
 - Each "AI trick" at most once per script: "not X but Y", dramatic fragments, tidy morals, lists of three.
 - **Anti-template:** situation, outcome and closing line must differ from the last 3 episodes (`IDEAS.md [used]`).
-- Kid-safe always: no gore, no kid injury or death, no real brands or game names.
+- **Advertiser-safe, not babyish** (owner, Dec 18: "don't make it super kid-friendly… just make sure it doesn't swear… beep it out… we don't want to get demonetized… don't make it dumb"):
+  - **Allowed:** real stakes, real scares, real sadness and loss, a kid getting hurt or worse **off-screen / not shown
+    graphically**, mean characters, moral grey.
+  - **Not allowed (demonetization):** swearing (if a character must, write `[BEEP]`: the Editor puts a beep in the mix,
+    and never in the first 10 s), gore or blood close-ups, sexual content, drugs, real weapons used on people,
+    dangerous acts kids could copy, hate, real brands or game names.
+  - **Never babyish:** no baby-talk, no talking-down morals, no "pickle"-level jokes for the 11–13s. Dumb-funny is fine;
+    dumb (cringe, lazy, makes no sense) is not.
 
 ## 4. Fixing a sagging middle (DOC v2)
 If the panel marks a sag between beats N and N+1, the Editor writes **one new beat between them**, using

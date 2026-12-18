@@ -40,6 +40,10 @@ loop = any(re.search(r'lever:\s*(part two|next part)', l, re.I) for l in head)  
 if not loop and '?' not in last and not re.search(r'\byou(r)?\b', last, re.I):
     problems.append(f'last line does not turn to the viewer (no question, no "you/your"): "{last}"')
 
+swear = re.compile(r"\b(damn|hell|crap|shit\w*|fuck\w*|ass|asshole|bitch\w*|bastard|piss\w*|dick)\b", re.I)   # owner Dec 18: no cussing; write [BEEP]
+for i, l in enumerate(body):
+    if swear.search(l): problems.append(f'swear word in line {i + 1} (demonetization risk): write [BEEP] instead: "{l}"')
+if any('[BEEP]' in l for l in body[:3]): problems.append('[BEEP] in the first lines: keep beeps out of the first 10 s (ad-safety)')
 filler = ['just', 'really', 'very', 'suddenly', 'basically', 'actually', 'kind of', 'sort of',
           'then i remembered', 'little did', 'and then', 'all of a sudden']
 low = ' ' + re.sub(r'[^\w\s\']', ' ', text.lower()) + ' '
