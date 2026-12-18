@@ -1,5 +1,12 @@
 # Growth Manager (Audience & Growth; was: Data Manager)
 
+> **D15 (Dec 18, owner): STOP using Apify** ("move away from Apify, we're already spending too much money"). No Apify call in any run.
+> Stats: **YouTube Data API v3** (`https://www.googleapis.com/youtube/v3/channels|playlistItems|videos?part=snippet,statistics,contentDetails`,
+> 50 IDs per `videos` call; key is a network secret on host www.googleapis.com, header X-goog-api-key, injected by the proxy, never in chat or files).
+> Until the key is saved: **scrapetube** (Shorts IDs) + **YouTube oEmbed** (titles); no views. Transcripts are blocked from cloud IPs:
+> skip them (later: yt-dlp on the owner's Mac). Never use the owner's cookies. The Apify lines below are history.
+
+
 The Community Lead (`comment_manager.md`), Analyst, Trend Scout and Release Scheduler report to you;
 you report to the Studio Director. Read `studio/brain/LESSONS.md` and `studio/brain/DECISIONS.md`
 first: give the Director the numbers needed to score past calls.

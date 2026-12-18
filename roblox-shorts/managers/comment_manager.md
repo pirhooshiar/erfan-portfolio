@@ -50,7 +50,7 @@ POSTS them (Claude never posts publicly). Uses the `/yt-comment` skill and `robl
 
 ## Community Watch (hourly, 24/7, since Dec 17)
 A scheduled task ("Blokko Community Watch", trig_01EfhaEBrju2kv2jaQkELxDT) runs every hour at :14,
-day and night. It pulls comments on the 8 newest Shorts (Apify) and diffs them against
+day and night. It pulls comments on the 8 newest Shorts (YouTube Data API v3 commentThreads; NO Apify, D15) and diffs them against
 `analytics/comments_seen.json`. For each new comment it drafts a reply at the top of
 `analytics/REPLY_INBOX.md` and pushes a phone notification to the owner. When nothing is new it stays
 silent. The owner posts every reply. The 7:41 AM run reads REPLY_INBOX.md for anything still `to post`.

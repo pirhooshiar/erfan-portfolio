@@ -23,7 +23,7 @@
 | Animation | Animation Manager (`managers/animation_manager.md`) | Animation Lead | Clip Animator, Motion QA | clips (`images/*.mp4`) |
 | Sound & Edit | Sound & Edit Manager (`managers/post_manager.md`) | Post Lead | Voice, Music Mixer, Editor | `audio_mix.mp3`, `final.mp4` |
 | Packaging | Packaging Manager (`managers/packaging_manager.md`) | Packaging Lead | Title Writer, Thumbnail Designer | `metadata.md`, `thumbnail.jpg` |
-| Audience & Growth | Growth Manager (`managers/data_manager.md`) | Community Lead (`managers/comment_manager.md`, hourly 24/7 Community Watch) | Analyst, Trend Scout, Release Scheduler, **Test Planner** | reports, `comments.md`, post time |
+| Audience & Growth | Growth Manager (`managers/data_manager.md`) | Community Lead (`managers/comment_manager.md`, hourly 24/7 Community Watch) | Analyst, Trend Scout (+ 3 live roast targets a week for the Roast lane, D15), Release Scheduler, **Test Planner** | reports, `comments.md`, post time |
 | Operations | Operations Manager (`managers/main_manager.md`) | Ops Lead | Budget Keeper, Pipeline Mechanic, Archivist | ledger, checks, commits |
 | Strategy | Strategy Manager (`managers/strategy_manager.md`) | Compilation Strategist | Gameplay Strategist, Channel Researcher, **Roblox Trend Researcher** | `studio/strategy/*.md` proposals |
 
@@ -52,7 +52,7 @@ Community (comments) → Operations pre-check (rules + `check_assets`, `check_pa
   (a younger Kid Viewer, a Comedy Scout), and a **Story Researcher** who pulls rival transcripts every Sunday and keeps
   `studio/research/rival_playbook.md` current (structure only; transcripts never committed).
 - **Roblox Trend Researcher (Strategy, reports to the Strategy Manager; owner request Dec 17):** every Sunday
-  pulls the most-viewed Roblox videos of the last 30 days (Apify YouTube scraper) and turns the hot gameplay
+  pulls the most-viewed Roblox videos of the last 30 days (YouTube Data API v3; scrapetube + oEmbed until the key is saved. NO Apify, D15) and turns the hot gameplay
   mechanics into story seeds in `studio/research/roblox_trends.md`. Mechanics only: never a game's name, characters
   or logos. Feeds the Script Factory (3 of every 10 scripts are trend-based) and a quick daily top-20 check for
   anything brand new.
@@ -67,14 +67,14 @@ Community (comments) → Operations pre-check (rules + `check_assets`, `check_pa
   Brief: `managers/hype_editor.md`.
 - **Channel Researcher (reports to the Strategy Manager; owner request Dec 17):** studies the two
   fastest-growing rivals' storytelling: The Bloxy Productions (@TheBloxyProductions) and Team Deam.
-  Every Sunday pulls both channels' newest Shorts and videos via Apify (public data only,
+  Every Sunday pulls both channels' newest Shorts and videos via the YouTube Data API v3 (NO Apify, D15; public data only,
   streamers~youtube-scraper with subtitles); tracks subs, views per video, upload rate and outliers
   (views ÷ channel median); breaks the top 3 new outliers into hook / setup / conflict / re-hooks /
   twist / loop with transcript timestamps; adds transferable patterns to HOOKS.md and LESSONS.md
   (Writers' Room) as "rival research" with evidence. **Never copies a story, character or line.**
   Owns `studio/research/rival_storytelling.md`.
 - **Hook Scout:** each Sunday runs `/yt-viral` on 5–10 rival "In this world" / Roblox story channels
-  (public data via Apify), adds the top 3 outlier hooks to HOOKS.md with views and multiple.
+  (public data via the YouTube Data API v3; NO Apify, D15), adds the top 3 outlier hooks to HOOKS.md with views and multiple.
 - **Script Writer:** writes the script per PRODUCTION.md and voice.md; 205–240 words (60–70 s); hero
   acts at least every 5 s.
 - **Series Keeper:** keeps BLOKKO_SERIES.md true (characters, looks, open threads, what Part 2 must pay off).
