@@ -12,6 +12,10 @@ owner or the Director's weekly review removes one.
   their money. *(owner, Dec 17: "Don't just agree with me")*
 
 ## Writers' Room
+- **Don't force the Rulemaker (or any recurring villain) into a story that doesn't need him (Dec 18).** The ep01 remake with
+  the Rulemaker bolted on scored 6.47 vs the original's 7.0; all 6 panelists swiped at his first line ("two competing
+  mechanics, a random pen guy"). One rule, one problem. The rival's "call someone mom" hit has almost no villain
+  (4.5) and still scores 7.4 on heart and twist. *(data)*
 - **Advertiser-safe, not babyish** (owner, Dec 18: "don't make it super kid-friendly… just make sure it doesn't swear… beep it out… we don't want to get demonetized… don't make it dumb"). Real stakes, scares and sadness are in; swearing (beep it), gore and anything that gets the video demonetized are out. *(owner)*
 - **Our panel was grading the wrong things (blind test, Dec 18).** Mixed blind with our scripts, the rival's 11M–15M-view
   hits scored 6.47 vs our 7.22. The rubric rewarded jokes, villains and production fit, and had no score for
