@@ -34,3 +34,18 @@ Rival average **6.47**, ours **7.22**.
 - Add **12. Tell a friend**: is the premise so twisty I'd explain it at recess?
 - Fresh needs average ≥ 7 **and** heart ≥ 6 **and** tell-a-friend ≥ 7.
 - Every panel round re-scores 2 rival hits blind as anchors. If the anchors don't land in the top half, the panel is off: fix the rubric, not the scripts.
+
+## Re-test with rubric v2 (same 9 scripts, blind, Dec 18 ~1:30 AM): the panel is calibrated now
+| Rank | Script | Avg | FRESH | Heart | Tell a friend | Jokes |
+|---|---|---|---|---|---|---|
+| 1 | rival hit #4 (rumors) | 7.58 | 6/6 | 9.2 | 8.2 | 6.0 |
+| 2 | rival hit #3 (karma) | 7.21 | 4/6 | 9.0 | 7.5 | 7.2 |
+| 3 | rival hit #1 (evil = rich) | 7.19 | 4/6 | 7.0 | 8.7 | 6.7 |
+| 4 | rival hit #2 (call someone mom) | 7.15 | 6/6 | 9.3 | 8.3 | 5.0 |
+| 5 | ours: ep07 v3 | 7.03 | 2/6 | 6.0 | 6.3 | 7.3 |
+| 6 | ours: Sneeze v3 | 6.85 | 0/6 | 4.8 | 6.5 | 8.8 |
+| 7 | ours: Shush v3 | 5.99 | 0/6 | 3.8 | 5.3 | 7.8 |
+| 8 | ours: S2 Part 1 v3 | 5.81 | 0/6 | 3.8 | 5.8 | 7.3 |
+| 9 | rival hit #5 (a kid falls; fails kid-safety) | 5.74 | 0/6 | 9.0 | 6.3 | 3.5 |
+**The gap is heart (rival 9 vs ours 4–6) and tell-a-friend (8+ vs 5–6.5).** We out-joke them; they make kids feel something.
+New bar: **FRESH on rubric v2, with heart ≥ 7 and tell-a-friend ≥ 7.5**, before animation credits.
