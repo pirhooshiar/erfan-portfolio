@@ -1,12 +1,12 @@
 # Episode 07 (Type A original, PURE Roblox look, horror + superpower, 90 s TEST): Your Worst Nightmare Becomes Your Superpower
 
-**Title:** In This World, Your Worst Nightmare Becomes Your Superpower… 😱👀
+**Title:** In This World, Your Worst Nightmare Becomes Your Superpower… Mine Was Breathing Under the Bleachers 💀
 
 **Caption:**
-In this world, your worst nightmare becomes your superpower 😱⚡ Everyone got theirs at 12… except me. Then Jax locked me in the old gym on Nightmare Night 🌙 and something under the bleachers was breathing 👀 So… what's under YOUR bed? 🛏️👇
+everyone got their power at 12. mine was late… and it was breathing under the bleachers 💀 so what's your worst fear? that's your power 👇
 
 **Hashtags:**
-#shorts #roblox #robloxstory #robloxanimation #animation #storytime #superpower #spooky #monster #inthisworld
+#shorts #roblox #robloxstory #inthisworld #superpower #horror #scary #storytime #robloxanimation
 
 **Thumbnail:** thumbnail.jpg (s27 reveal shot; title "MY NIGHTMARE IS MY POWER", sticker "UNDER MY BED", purple accent)
 
@@ -19,3 +19,5 @@ In this world, your worst nightmare becomes your superpower 😱⚡ Everyone got
 **Tests:** D9 90 s TEST (average % viewed ≥55% and 48 h views ≥1.3× our 60–70 s median). First horror + superpower story; first video with no hook card from the start.
 
 **Cost:** 151 credits (3 refs + 34 images + 34 clips). Balance 2041.75.
+
+**Tone (Dec 18, owner):** packaging rewritten for teens too, not just kids: drier, less emoji, a little dark. The previous kid-toned version is in git history.

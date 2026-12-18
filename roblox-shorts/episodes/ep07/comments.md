@@ -1,29 +1,31 @@
-# ep07 comments: "In This World, Your Worst Nightmare Becomes Your Superpower… 😱👀"
+# ep07 comments: "In This World, Your Worst Nightmare Becomes Your Superpower… Mine Was Breathing Under the Bleachers 💀"
+Tone (Dec 18, owner): written for teens too. Dry, quick and a little dark; not babyish. No swearing.
 
 ## 1. Pinned comment (post within 5 min of upload, then pin)
-- ⭐ **Recommended:** So… what's under YOUR bed? 👀 Tell me your biggest fear and I'll tell you your power ⚡👇
-- What's your worst nightmare? In this world, that's your power 😱⚡
-- Scared of ___? Then your power is ___ 👀 Fill it in 👇
+- ⭐ **Recommended:** drop your worst fear and I'll tell you your power. "spiders" doesn't count, everyone says spiders 💀
+- be honest… what's under YOUR bed right now 👀
+- worst fear → power. go. I'll rate yours 👇
 
 ## 2. Follow-ups (replies under the pinned comment)
-- +1–3 h: Mine's the dark… so I'd glow like a nightlight 💡😭
-- +24 h: Most common fear so far: ___ 👀 (fill in from the replies; answer a few with their power)
+- +1–3 h: mine's group projects. power: I do 100% of the work and nobody notices 💀
+- +24 h: top fear so far is ___ and honestly valid. the powers you came up with are better than mine 😭
 
 ## 3. Reply bank
 | If they say… | Reply |
 |---|---|
-| a fear (e.g. "spiders", "the dark") | Then you climb walls / you glow ⚡ that's a good one 👀 (turn their fear into a power) |
-| "Part 2?" / "more monster" | It still lives under his bed 👀 what should they do next? |
-| "Jax is still on the ceiling?" | Still up there 😭 someone bring him a sandwich 🥪 |
-| "scary" / "I got scared" | It's a friendly one, promise 💜 it tucks you in |
-| "this is like ___" | Ooh never seen it, is it good? 👀 |
-| "how is this made?" | A few tools stitched together + a lot of editing 🛠️ |
-| "first!" | First AND not scared of the dark 🌙 |
-| "didn't get the ending" | The monster was his fear, so the monster IS his power 💜 and it was his friend all along |
-| praise | Thank you 🙏 means a lot to Blokko! |
-| correction / plot hole | Good catch 👀 you're right, noted for next time |
+| a fear | Turn it into a power, dry: "the dark" → "you glow. congrats, you're a nightlight now 💀"; "heights" → "you fly. Jax's power. you're the bully now 😭" |
+| "Part 2?" | it still lives under his bed. what's the next move 👀 |
+| "Jax is still on the ceiling?" | it's been days. nobody's checking on him 💀 |
+| "this is scary" | the monster matches his socks. it's a good guy, I promise |
+| "this is cringe" / "this is for kids" | fair. what would make it scarier? genuinely asking 👀 |
+| "this is like ___" | never seen it, is it good? |
+| "how is this made?" | a bunch of tools and way too much editing 🛠️ |
+| "first" | first AND not scared of the dark. respect |
+| "didn't get the ending" | his fear WAS the monster, so the monster is his power. it was looking out for him the whole time |
+| praise | appreciate it fr 🙏 |
+| correction / plot hole | ok you got me. noted for the next one 👀 |
 
-Rules: no fake accounts, no giveaways or links, never ask anyone for personal info (no ages, schools, names or addresses). Fears are fine; never push anyone who sounds truly upset, just reply kindly. The owner posts every comment.
+Rules: no fake accounts, no giveaways or links, never ask anyone for personal info (no ages, schools, names or addresses). Fears are fine; never push anyone who sounds truly upset, just reply kindly. No swearing. The owner posts every comment.
 
 ## 4. Timing plan
 | When | Action |

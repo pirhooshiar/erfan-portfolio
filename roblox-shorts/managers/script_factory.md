@@ -57,7 +57,7 @@ entries or go to the bank (`studio/scripts/BANK.md`). Unused Certified Fresh scr
 11. **Heart:** did I feel something (sad, warm, proud)? Is there someone the hero could lose? *(rubric v2, Dec 18)*
 12. **Tell a friend:** is the premise so twisty or ironic I'd explain it at recess? *(rubric v2, Dec 18)*
 
-**Tone rule:** **Advertiser-safe, not babyish** (owner, Dec 18: "don't make it super kid-friendly… just make sure it doesn't swear… beep it out… we don't want to get demonetized… don't make it dumb"). Score down anything babyish or "dumb" as hard as anything unsafe.
+**Tone rule:** **Advertiser-safe, not babyish** (owner, Dec 18: "don't make it super kid-friendly… just make sure it doesn't swear… beep it out… we don't want to get demonetized… don't make it dumb"). Score down anything babyish or "dumb" as hard as anything unsafe. **Audience: kids AND teens (D14, Dec 18):** write so a 15-year-old would send it to a friend: dry, quick, a little dark, self-aware; fewer emoji; no "tucks me in"-style baby beats.
 
 **Scoring v3 (Dec 18, from data):** the headline score is **weighted**: clarity, makes sense, tell-a-friend and hook ×2;
 heart and momentum ×1.5; jokes, BOOM, outcome, finish and can-make ×1; bad guy ×0.5. Across 72 blind ratings, clarity
