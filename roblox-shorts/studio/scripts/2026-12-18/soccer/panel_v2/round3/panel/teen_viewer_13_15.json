@@ -1,0 +1,76 @@
+{
+ "analyst": "Teen Viewer 13-15",
+ "round": "R3 (cold, fresh session session_01FdnFrPdcA1h6FmiDq4sxPS; labels X=v4, Y=04_wildcard, Z=v3; brief adds owner policy D16)",
+ "scripts": {
+  "04_wildcard": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 8,
+    "clarity": 5,
+    "bad_guy": 8,
+    "momentum": 6,
+    "jokes": 8,
+    "boom": 5,
+    "outcome": 7,
+    "finish": 6,
+    "makes_sense": 5,
+    "can_make": 5,
+    "heart": 6,
+    "tell_a_friend": 7
+   },
+   "verdict": "ROTTEN",
+   "switch": []
+  },
+  "01_ronaldo_vs_messi_v4": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 8,
+    "clarity": 7,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 7,
+    "boom": 7,
+    "outcome": 7,
+    "finish": 6,
+    "makes_sense": 7,
+    "can_make": 8,
+    "heart": 7,
+    "tell_a_friend": 8
+   },
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "rule_breaks": [],
+   "weak_lines": [
+    "'And Messi bought a cape.' doesn't say he's the villain",
+    "beach ball never pays off",
+    "the nod/bribe line is too vague",
+    "'The gold spilled out and hung in the air.' why?",
+    "'Send this to your friend...' direct share ask, try-hard"
+   ],
+   "switch": [
+    "He pointed at the big screen. Then at Mom. 'Bucket for a close-up' was the deal. I nodded. (narration)",
+    "Messi ran for the jump. I booted the beach ball at his feet. He spun and landed. In Mom's nachos.",
+    "Now the best player alive is a ball boy. And Messi wants me gone. Check the next ball boy you see for a cape."
+   ]
+  },
+  "01_ronaldo_vs_messi_v3": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 6,
+    "clarity": 8,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 6,
+    "boom": 6,
+    "outcome": 8,
+    "finish": 8,
+    "makes_sense": 6,
+    "can_make": 8,
+    "heart": 7,
+    "tell_a_friend": 8
+   },
+   "verdict": "FRESH",
+   "switch": []
+  }
+ }
+}

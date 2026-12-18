@@ -52,5 +52,25 @@ Re-scores (hook/clarity/makes/mom/jokes/boom/outcome/finish/heart/bad/can/tell):
 ## Best writer and sharpest note
 - **Best writer:** the Wildcard writer (D, `04_wildcard`). It was 100% FRESH before edits and the only draft with no guardrail risk. It's evergreen, has 3 characters, and its fine-print payoff works for both 10 and 18 year olds.
 - **Sharpest analyst note:** Retention Analyst on D: "State the rule where it's planted so the payoff makes sense: 'VAR can't review VAR. If VAR is in the play, the goal stands.'" It raised clarity and makes sense, the two criteria that best predict watching to the end.
+  **Withdrawn (owner, Dec 18):** this note was wrong. Explaining the catch early spoiled VAR's climax and the owner cut the line. The rule now: discover the weakness at the climax; plant a clue, never the explanation (`managers/script_factory.md`, story rules).
 
 Ranking: **main = D (Certified Fresh)**. B is the backup candidate only after one more desk pass on tell-a-friend and BOOM. No 3rd post is worth it today. SLATE.md was not touched.
+
+## Panel v2 re-rank (Dec 18, after the story-rule fix): `panel_v2/`
+
+The panel was re-run cold under the owner's Dec 18 story rules (`managers/script_factory.md`): 7 fresh, independent critic sessions per round (Kid Viewer 10-12, Teen Viewer 13-15, Story, Retention, Comedy, Soccer Critic, Production), with blind labels. There were three rounds: `round1/` (the whole bank), `round2/` (v3) and `round3/` (v4, whose brief adds the owner's D16 note that a named-player parody is allowed). `ranking/` merges the R1 votes for every bank script with the R3 votes for the Ronaldo vs Messi rewrites. Read it with `python3 pipeline/tomatometer.py <dir>`.
+
+| Script | Tomatometer | Avg |
+|---|---|---|
+| 01_ronaldo_vs_messi_v4 | 100% (Certified Fresh, R3) | 7.29 |
+| 04_wildcard (VAR draft) | 86% (R1) | 7.50 |
+| 01_ronaldo_vs_messi_v3 | 43% (R3) | 6.82 |
+| 02_everybody_wins_except (final) | 14% | 6.50 |
+| 01_ronaldo_vs_messi_v2 | 0% | 6.31 |
+| 02_everybody_wins_except (draft) | 0% | 5.69 |
+| 03_news_story_a | 0% | 5.01 |
+| 01_ronaldo_vs_messi_pt1 | 0% | 4.87 |
+
+The VAR draft was an anchor in R2 (43%) and R3 (0%). Under the new rules every panel marks its early "fine print: VAR can't review VAR" as a Rule 1 break, and it runs 332 words. The final VAR episode already has the owner's fix. Rounds 4-5 (each script read alone, cold, with the D16 note): v5 scored 71% (5/7 FRESH, avg 7.02) in R4. Three critics found a Rule 4 break: the stake lands at ~16 s. All 7 flagged the cape last line. v6 (`drafts/01_ronaldo_vs_messi_v6.txt`) fixed those notes but scored 29% (2/7, avg 6.94) in R5. That panel said Messi's deal is never stated, and Production rated "promised she would" a borderline D16 break: reported speech from a real player.
+
+**Final pick: `drafts/01_ronaldo_vs_messi_v4.txt`** (R3: 100%, 7/7 FRESH, avg 7.29). It is the only version that went Certified Fresh. Its open notes are minor, and the R3 panel recorded no hard-rule break: the beach ball is never paid off, the deal is shown only by Messi pointing, "But I'd practised it every night" counts as a Rule 5 repeat for one critic, and the share line is direct. v5 and v6 stay in drafts as rejected rewrites.

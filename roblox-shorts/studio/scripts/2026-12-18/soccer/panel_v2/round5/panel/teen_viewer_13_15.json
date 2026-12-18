@@ -1,0 +1,36 @@
+{
+ "analyst": "Teen Viewer 13-15",
+ "round": "R5 (cold, session_01FdnFrRiYd6S9nTyQKV226h; v6 alone, label V; brief with D16 note)",
+ "scripts": {
+  "01_ronaldo_vs_messi_v6": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 8,
+    "clarity": 6,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 7,
+    "boom": 6,
+    "outcome": 8,
+    "finish": 6,
+    "makes_sense": 6,
+    "can_make": 8,
+    "heart": 6,
+    "tell_a_friend": 7
+   },
+   "verdict": "ROTTEN",
+   "rule_breaks": [],
+   "weak_lines": [
+    "deal unstated",
+    "plan one goal unclear",
+    "'Waiting.' cringe",
+    "Mom at touchline yet never saw him",
+    "Ronaldo's nod soft",
+    "'Mom cheered' flat",
+    "last line ambiguous",
+    "twist guessable"
+   ],
+   "switch": []
+  }
+ }
+}

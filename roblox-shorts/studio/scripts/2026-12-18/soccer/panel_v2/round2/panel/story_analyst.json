@@ -1,0 +1,91 @@
+{
+ "analyst": "Story Analyst",
+ "scripts": {
+  "04_wildcard": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 7,
+    "clarity": 5,
+    "bad_guy": 8,
+    "momentum": 6,
+    "jokes": 8,
+    "boom": 7,
+    "outcome": 7,
+    "finish": 6,
+    "makes_sense": 6,
+    "can_make": 6,
+    "heart": 7,
+    "tell_a_friend": 8
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "I kept scoring. He kept rewinding. Forty times.",
+   "switch": [
+    "Cut the early fine-print line. At the climax: 'Ivy pointed at the tiny sticker on his door: \"VAR cannot review VAR.\" Nobody had ever read it.'",
+    "Move the hero to line 2: 'In this world, VAR checks everything. And it has never once let me score.'",
+    "Replace the last line with: 'Tag the friend who's been robbed by VAR. He's probably still checking.'"
+   ]
+  },
+  "01_ronaldo_vs_messi_v3": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 7,
+    "clarity": 7,
+    "bad_guy": 7,
+    "momentum": 7,
+    "jokes": 6,
+    "boom": 6,
+    "outcome": 7,
+    "finish": 8,
+    "makes_sense": 5,
+    "can_make": 4,
+    "heart": 6,
+    "tell_a_friend": 7
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "Messi's real plan: whoever lands the jump keeps the power.",
+   "sag": "Tight from the open to 'Ronaldo landed. Nothing happened.' Wobbles at 'Messi held out his hand,' because the motivation flips without a beat. Picks up at 'So I did the jump nobody ever watched.'",
+   "rule_breaks": [
+    "Real footballer cast as a scheming villain who wants a rival 'gone': reputational, the cape alone isn't enough parody.",
+    "'Tonight, I helped Messi do it.' (Rule 2 against the ending): Ronaldo isn't 'gone'; over-promises."
+   ],
+   "weak_lines": [
+    "'Even the grandmas start doing push-ups.' the only real joke until the payoff; middle light on gags.",
+    "'He pointed at Ronaldo. Then at the big screen. I nodded.' Milo's reason (Mom) is implied, not stated.",
+    "'Messi's real plan: whoever lands the jump keeps the power.' if Messi knew this, why use a bucket instead of jumping himself? A retcon.",
+    "'Ronaldo had nothing left to jump with.' Why not? Needs a cause.",
+    "'The bucket burst. The gold floated away.' then 'straight into me': works only if it hangs in the air; stage it.",
+    "Jump practice and the kept ball both pay off, which is good."
+   ],
+   "switch": [
+    "Swap real names for obvious parody stand-ins: 'In this world, Ronaldinho-Bot is the best player alive. And his rival, Captain Cape, wants him gone.'",
+    "Fix the twist logic: 'Messi never needed the bucket. He needed a jump nobody was watching. Mine.'",
+    "Give the yes a reason: 'He pointed at the big screen. Mom has never seen me on it. I nodded.'"
+   ]
+  },
+  "01_ronaldo_vs_messi_v2": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 7,
+    "clarity": 6,
+    "bad_guy": 7,
+    "momentum": 6,
+    "jokes": 8,
+    "boom": 6,
+    "outcome": 6,
+    "finish": 8,
+    "makes_sense": 5,
+    "can_make": 3,
+    "heart": 6,
+    "tell_a_friend": 7
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "Messi tried everything.",
+   "switch": [
+    "Plant the skill and cut the flex gags: 'Me? I'm Milo, the ball boy. Every night I practise his jump on the empty pitch. Nobody watches.'",
+    "Remove the invented quote: 'He handed me a glowing bucket and pointed at the big screen. Mom would finally see me. I nodded.'",
+    "Replace the face kick: 'I volleyed the beach ball into the bucket. It burst. Gold everywhere.'"
+   ]
+  }
+ },
+ "round": "R2 (Dec 18, blind, independent sessions; v3 with 2 anchors)"
+}

@@ -1,0 +1,91 @@
+{
+ "analyst": "Retention Analyst",
+ "scripts": {
+  "04_wildcard": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 8,
+    "clarity": 5,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 8,
+    "boom": 5,
+    "outcome": 7,
+    "finish": 6,
+    "makes_sense": 6,
+    "can_make": 5,
+    "heart": 7,
+    "tell_a_friend": 8
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "Everyone gets one lucky call a year. Except me.",
+   "switch": [
+    "Replace the fine-print line with a clue: 'His door has a sticker nobody reads. It's upside down.' Reveal at the climax: 'The sticker said: VAR can't review VAR.'",
+    "Move the hero and stake to about 8 s: 'In this world, VAR checks everything. And it has never let me score.'",
+    "Fix the rewind hole: 'He reached for the rewind button. But the ball hit the booth, so the booth was in the replay. And VAR can't review VAR.'"
+   ]
+  },
+  "01_ronaldo_vs_messi_v3": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 6,
+    "clarity": 8,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 6,
+    "boom": 7,
+    "outcome": 8,
+    "finish": 7,
+    "makes_sense": 6,
+    "can_make": 5,
+    "heart": 7,
+    "tell_a_friend": 7
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "none",
+   "sag": "Tight through ~0:40. Wobbles from 'Plan two: the one kid nobody notices.' to 'I nodded.' (motivation implied, not felt). Picks up at 'The big screen found me.' Climax logic muddy from 'The bucket burst' to 'The gold went straight into me.'",
+   "rule_breaks": [
+    "'Ronaldo had nothing left to jump with.' (Rule 2): undercuts 'The gold floated away'; why can't he just jump again?"
+   ],
+   "weak_lines": [
+    "'In this world, Ronaldo is the best player alive.' an opinion, not a twisted world rule; line 2 is the real hook.",
+    "'And Messi, in a cape for some reason, wants him gone.' real footballer as villain is a parody/advertiser risk even with no quotes.",
+    "'He pointed at Ronaldo. Then at the big screen. I nodded.' needs one line connecting to Mom.",
+    "'Then I threw the bucket up and volleyed the beach ball into it.' hard to stage in one clip; three actions in one line.",
+    "'The bucket burst. The gold floated away.' where, and why doesn't it return?",
+    "'Messi's real plan: whoever lands the jump keeps the power.' lands as explanation, not twist; contradicts Messi collecting the bucket.",
+    "'Even the grandmas start doing push-ups.' the only joke engine; ~20 s without a laugh in 0:30-0:60."
+   ],
+   "switch": [
+    "Open on the villain: 'In this world, the best player alive has a superpower jump. And his rival bought a cape to steal it.'",
+    "Give the nod a reason: 'Messi pointed at the big screen. Mom has never seen me up there. I nodded.'",
+    "Replace the muddy reveal with a clean discovery at the moment of use: 'The gold hung in the air, looking for someone to land the jump. I'd practised that jump every night.'"
+   ]
+  },
+  "01_ronaldo_vs_messi_v2": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 6,
+    "clarity": 6,
+    "bad_guy": 8,
+    "momentum": 6,
+    "jokes": 8,
+    "boom": 5,
+    "outcome": 5,
+    "finish": 6,
+    "makes_sense": 6,
+    "can_make": 4,
+    "heart": 6,
+    "tell_a_friend": 7
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "His free kicks get their own weather report.",
+   "switch": [
+    "Cut the two Ronaldo gags and land the hero by 8 s: 'I'm Milo, the ball boy. My mom's never seen me on the big screen. Tonight she did, as the villain.'",
+    "Plant the clue: 'Every night after the match, I practise his jump on the empty pitch. Nobody's ever watched.'",
+    "Remove Messi's dialogue: 'Messi pointed at the bucket. Then at the big screen. Then at me.'"
+   ]
+  }
+ },
+ "round": "R2 (Dec 18, blind, independent sessions; v3 with 2 anchors)"
+}

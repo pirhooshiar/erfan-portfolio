@@ -1,0 +1,35 @@
+{
+ "analyst": "Retention Analyst",
+ "round": "R4 (cold, session_01FdnFrRzcWX6wnZE7NYiTAk; v5 alone, label W; brief with D16 note)",
+ "scripts": {
+  "01_ronaldo_vs_messi_v5": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 8,
+    "clarity": 6,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 8,
+    "boom": 7,
+    "outcome": 8,
+    "finish": 5,
+    "makes_sense": 6,
+    "can_make": 8,
+    "heart": 7,
+    "tell_a_friend": 7
+   },
+   "verdict": "FRESH",
+   "rule_breaks": [
+    "'Mom runs the nacho stand...' Rule 4: a wish, not a stake, ~13 s"
+   ],
+   "weak_lines": [
+    "cape dangling",
+    "plan one without Milo",
+    "'waiting for the next jump' spoils",
+    "Ronaldo left powerless",
+    "last line confusing, no loop"
+   ],
+   "switch": []
+  }
+ }
+}

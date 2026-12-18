@@ -1,0 +1,36 @@
+{
+ "analyst": "Production Analyst",
+ "round": "R5 (cold, session_01FdnFrPJxVdHhUmXACxGDPJ; v6 alone, label V; brief with D16 note)",
+ "scripts": {
+  "01_ronaldo_vs_messi_v6": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 7,
+    "clarity": 6,
+    "bad_guy": 8,
+    "momentum": 8,
+    "jokes": 7,
+    "boom": 6,
+    "outcome": 8,
+    "finish": 6,
+    "makes_sense": 6,
+    "can_make": 7,
+    "heart": 7,
+    "tell_a_friend": 7
+   },
+   "verdict": "ROTTEN",
+   "rule_breaks": [
+    "'Tonight, Messi turned up in a cape and promised she would.' HARD RULE/D16 borderline: reported speech attributed to Messi"
+   ],
+   "weak_lines": [
+    "deal unstated, 'she' awkward",
+    "'Nobody watches.' repeats stake",
+    "big screen still on: logic hole",
+    "nacho cart arrives new at 0:45",
+    "hand shots wide only",
+    "last line tells instead of hunts"
+   ],
+   "switch": []
+  }
+ }
+}

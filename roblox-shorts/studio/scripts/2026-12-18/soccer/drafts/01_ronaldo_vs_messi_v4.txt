@@ -1,0 +1,41 @@
+# Ronaldo vs Messi, series pilot v4 (Script Factory fix loop R2, Dec 18). Rewritten from 01_ronaldo_vs_messi_v3.txt on the blind round-2 notes (v3: 0% fresh, avg 6.37).
+# Fixes: line 1 is a real "In this world" rule (the jump powers the stadium), not a GOAT opinion; the cape is a gag, not "for some reason";
+#   Milo's yes has a stated reason (Mom's nacho stand); no "Messi's real plan" narration: the catch is discovered at the climax in a race for the loose power;
+#   the beach ball volley (unstageable) is gone: Milo just tips the bucket over; "nothing left to jump with" now has a cause (the bucket drained him);
+#   Milo wins with the jump he practised alone (clue at ~15 s, paid off at ~78 s); Messi lands in the nachos (slapstick, no contact, no injury).
+# Guardrails (D16): parody in an "In this world" cartoon; cartoon Messi never speaks (no quotes), no real stats, no real-conduct claims, no likeness
+#   (Roblox R6, generic yellow/blue No. 7 and pink/black No. 10 + cape), no crests, logos or on-screen text; never say or caption Ronaldo's trademarked celebration word.
+# Running gag: the grandmas who do push-ups when the stadium powers up (plant 0:04, payoffs at the steal and the ending).
+# Action: share (lever: "your friend who'd have handed him the bucket").
+In this world, Ronaldo's celebration jump powers up the whole stadium.
+Even the grandmas do push-ups.
+And Messi bought a cape.
+I'm Milo, the ball boy. Tonight, Messi picked me as his secret weapon.
+Mom runs the nacho stand. She's never seen me on the big screen.
+Every night, I practise that jump on the empty pitch. Nobody watches.
+Plan one: Messi swapped the ball for a beach ball.
+Ronaldo scored with it from midfield. Into the wind.
+Plan two was me.
+Messi handed me a glowing bucket. It hummed like a fridge full of bees.
+He pointed at the big screen. Then at Mom's nacho stand. I nodded.
+Ronaldo scored. He spun. He jumped.
+I held the bucket under him. It sucked the power out of him.
+Ronaldo landed. Nothing happened.
+The grandmas sat down.
+The big screen found me. Holding the bucket.
+Sixty thousand people booed.
+Mom finally saw me. As the bad guy.
+Messi held out his hand.
+I looked at Mom. Then I tipped it over.
+The gold spilled out and hung in the air.
+Ronaldo was too drained to stand.
+Messi took a run-up. He wanted that jump for himself.
+But I'd practised it every night. With nobody watching.
+Messi spun and landed. In Mom's nachos.
+I spun twice and landed it.
+The gold went straight into me.
+Turns out the power doesn't care who jumps.
+The grandmas dropped and did push-ups.
+Mom stood on the nacho stand, screaming my name.
+Now the best player alive is a ball boy. And Messi wants me gone.
+Send this to your friend who'd have handed him the bucket.

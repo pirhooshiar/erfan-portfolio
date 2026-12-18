@@ -1,0 +1,78 @@
+{
+ "analyst": "Comedy Scout",
+ "round": "R3 (cold, fresh session session_01FdnFrNzmrTxHh3rQXSS45Y; labels X=v4, Y=04_wildcard, Z=v3; brief adds owner policy D16)",
+ "scripts": {
+  "04_wildcard": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 8,
+    "clarity": 5,
+    "bad_guy": 8,
+    "momentum": 6,
+    "jokes": 7,
+    "boom": 7,
+    "outcome": 7,
+    "finish": 6,
+    "makes_sense": 6,
+    "can_make": 5,
+    "heart": 7,
+    "tell_a_friend": 8
+   },
+   "verdict": "ROTTEN",
+   "switch": []
+  },
+  "01_ronaldo_vs_messi_v4": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 7,
+    "clarity": 8,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 6,
+    "boom": 7,
+    "outcome": 7,
+    "finish": 6,
+    "makes_sense": 6,
+    "can_make": 8,
+    "heart": 7,
+    "tell_a_friend": 7
+   },
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "rule_breaks": [
+    "'But I'd practised it every night. With nobody watching.' Rule 5: repeats the plant at the climax"
+   ],
+   "weak_lines": [
+    "'Messi spun and landed. In Mom's nachos.' he 'landed', so why no power?",
+    "'Now the best player alive is a ball boy.' never set up that the jump makes you best player",
+    "nod/bribe unclear",
+    "'him' in the last line ambiguous; explicit share ask"
+   ],
+   "switch": [
+    "Messi spun, slipped, and landed face-first in Mom's nachos.",
+    "Five hundred empty-pitch nights. Tonight, sixty thousand watched.",
+    "Now Messi has a new cape. And it's my size."
+   ],
+   "joke_map": "~5s grandmas push-ups | ~7s Messi bought a cape | GAP 7-26s | ~26s beach ball into the wind | ~32s fridge full of bees | GAP 32-45s | ~45s grandmas sat down | ~52s Mom saw me as the bad guy | GAP 52-70s | ~70s Messi lands in nachos | ~79s grandmas push-ups callback"
+  },
+  "01_ronaldo_vs_messi_v3": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 6,
+    "clarity": 8,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 6,
+    "boom": 6,
+    "outcome": 8,
+    "finish": 7,
+    "makes_sense": 6,
+    "can_make": 8,
+    "heart": 7,
+    "tell_a_friend": 7
+   },
+   "verdict": "FRESH",
+   "switch": []
+  }
+ }
+}

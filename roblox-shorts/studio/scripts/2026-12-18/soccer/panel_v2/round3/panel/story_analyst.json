@@ -1,0 +1,76 @@
+{
+ "analyst": "Story Analyst",
+ "round": "R3 (cold, fresh session session_01FdnFrQG7NVoGLCVB6PruTj; labels X=v4, Y=04_wildcard, Z=v3; brief adds owner policy D16)",
+ "scripts": {
+  "04_wildcard": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 8,
+    "clarity": 5,
+    "bad_guy": 8,
+    "momentum": 6,
+    "jokes": 8,
+    "boom": 5,
+    "outcome": 6,
+    "finish": 6,
+    "makes_sense": 6,
+    "can_make": 6,
+    "heart": 7,
+    "tell_a_friend": 8
+   },
+   "verdict": "ROTTEN",
+   "switch": []
+  },
+  "01_ronaldo_vs_messi_v4": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 8,
+    "clarity": 7,
+    "bad_guy": 8,
+    "momentum": 8,
+    "jokes": 8,
+    "boom": 7,
+    "outcome": 8,
+    "finish": 6,
+    "makes_sense": 7,
+    "can_make": 8,
+    "heart": 7,
+    "tell_a_friend": 8
+   },
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "rule_breaks": [],
+   "weak_lines": [
+    "beach ball never paid off",
+    "nod line may read as a threat against Mom",
+    "'I held the bucket under him.' hard to stage mid-spin",
+    "'Send this to your friend...' direct, not hidden; 'handed' vs tipped",
+    "keeping Ronaldo's power is morally fuzzy"
+   ],
+   "switch": [
+    "Plan one: Messi swapped the ball for a beach ball. I kept it. Ball boys keep every ball.",
+    "He pointed at the big screen. Then at Mom. Do this, and she sees you. I nodded.",
+    "Now the best player alive is a ball boy. And somewhere, a guy in a cape is reading the comments."
+   ]
+  },
+  "01_ronaldo_vs_messi_v3": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 6,
+    "clarity": 7,
+    "bad_guy": 9,
+    "momentum": 7,
+    "jokes": 6,
+    "boom": 5,
+    "outcome": 7,
+    "finish": 7,
+    "makes_sense": 6,
+    "can_make": 7,
+    "heart": 7,
+    "tell_a_friend": 8
+   },
+   "verdict": "ROTTEN",
+   "switch": []
+  }
+ }
+}

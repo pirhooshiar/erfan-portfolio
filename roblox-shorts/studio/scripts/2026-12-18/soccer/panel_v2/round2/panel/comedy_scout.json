@@ -1,0 +1,94 @@
+{
+ "analyst": "Comedy Scout",
+ "scripts": {
+  "04_wildcard": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 7,
+    "clarity": 5,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 8,
+    "boom": 6,
+    "outcome": 7,
+    "finish": 7,
+    "makes_sense": 6,
+    "can_make": 7,
+    "heart": 7,
+    "tell_a_friend": 8
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "none (risk zone 15-34 s)",
+   "switch": [
+    "Replace the fine-print line with 'His door has a sticker nobody reads.' (clue only)",
+    "Replace 'Everyone gets one lucky call a year. Except me.' with 'I'm Leo. VAR has never let me score. Not once.' as line 2",
+    "Cut 'My left eye twitched.' and 'The clock jumped back to zero.'; merge the rewind into one line."
+   ],
+   "joke_map": "GAPs 12-34 s, 34-48 s, 61-77 s, 80-105 s FLAG"
+  },
+  "01_ronaldo_vs_messi_v3": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 6,
+    "clarity": 6,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 6,
+    "boom": 7,
+    "outcome": 8,
+    "finish": 7,
+    "makes_sense": 6,
+    "can_make": 5,
+    "heart": 6,
+    "tell_a_friend": 7
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "none (weakest: 'In this world, Ronaldo is the best player alive.', an opinion, not a world rule)",
+   "sag": "Sags at 'He pointed at Ronaldo. Then at the big screen. I nodded.' (~38-41 s). Picks up at 'The big screen found me.' (52 s). 58-80 s is pure plot with no jokes until the push-ups callback.",
+   "rule_breaks": [
+    "Real footballer cast as the villain by name; depends on zero likeness.",
+    "'Messi's real plan: whoever lands the jump keeps the power.' states a real person's 'real plan' as fact (borderline invented motive)."
+   ],
+   "weak_lines": [
+    "'In this world, Ronaldo is the best player alive.' not a twist rule; the real rule arrives at 18 s.",
+    "'Messi held out his hand.' + 'Messi's real plan...': if Messi wanted the power, why drain it into a bucket instead of jumping himself?",
+    "'Ronaldo had nothing left to jump with.' redundant; why can't he jump again to catch the gold?",
+    "'Plan two: the one kid nobody notices.' flat; a ball boy stands on the pitch in full view.",
+    "'Now the best player alive is the ball boy.' the power is stadium hype, not skill.",
+    "'I kept it. Ball boys keep every ball.' good plant, soft joke."
+   ],
+   "switch": [
+    "Replace line 1 with 'In this world, when the best player does his jump, the whole stadium gets superpowers.'",
+    "Replace 'Messi held out his hand.' with 'Messi took a running start. He was going to do the jump himself.' (sets up the race, fixes his motive)",
+    "Add a joke at 41-49 s: 'He pointed at Ronaldo. Then at the big screen. Then at his cape. I still don't know why the cape.'"
+   ],
+   "joke_map": "~7s cape | GAP 7-20 s | ~20s grandmas | ~31s into the wind | ~33s ball boys keep every ball | GAP 33-49 s | ~49s grandmas sat down | ~56s as the bad guy | GAP 56-80 s (climax gag-free) | ~80s push-ups | ~90s cape line"
+  },
+  "01_ronaldo_vs_messi_v2": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 6,
+    "clarity": 6,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 7,
+    "boom": 6,
+    "outcome": 6,
+    "finish": 5,
+    "makes_sense": 5,
+    "can_make": 4,
+    "heart": 6,
+    "tell_a_friend": 7
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "Messi tried everything.",
+   "switch": [
+    "Remove all of Messi's dialogue: 'He handed me a glowing bucket and pointed at the big screen. I knew the deal.'",
+    "Plant the skill and the ball early: 'Every night I practise his jump alone. I also kept the beach ball.'",
+    "Replace the closer with 'And if your ball boy keeps the balls, check his bucket.'"
+   ],
+   "joke_map": "GAPs 40-62 s, 62-76 s FLAG"
+  }
+ },
+ "round": "R2 (Dec 18, blind, independent sessions; v3 with 2 anchors)"
+}

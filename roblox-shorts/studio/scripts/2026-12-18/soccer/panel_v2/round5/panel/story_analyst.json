@@ -1,0 +1,36 @@
+{
+ "analyst": "Story Analyst",
+ "round": "R5 (cold, session_01FdnFrSPEZE6u7JyeDXWMgx; v6 alone, label V; brief with D16 note)",
+ "scripts": {
+  "01_ronaldo_vs_messi_v6": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 7,
+    "clarity": 7,
+    "bad_guy": 6,
+    "momentum": 7,
+    "jokes": 7,
+    "boom": 6,
+    "outcome": 8,
+    "finish": 7,
+    "makes_sense": 6,
+    "can_make": 8,
+    "heart": 7,
+    "tell_a_friend": 7
+   },
+   "verdict": "ROTTEN",
+   "rule_breaks": [],
+   "weak_lines": [
+    "promise has no price",
+    "plan one goal unstated",
+    "big screen staying on is convenient",
+    "Messi's intent visible only at ~55 s",
+    "'Waiting.' stalls",
+    "twist flat",
+    "why does the gold go into any jumper",
+    "Ronaldo's nod unearned"
+   ],
+   "switch": []
+  }
+ }
+}

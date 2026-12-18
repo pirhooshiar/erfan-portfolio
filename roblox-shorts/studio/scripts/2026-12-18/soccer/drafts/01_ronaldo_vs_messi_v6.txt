@@ -1,0 +1,38 @@
+# Ronaldo vs Messi, series pilot v6 (Script Factory fix loop R4 -> R5, Dec 18). v5 in blind round 4: 71% (5/7), avg 7.02, three Rule 4 flags.
+# Fixes (each flagged by 3+ R4 critics): stake by ~10 s ("My mom has never once seen me on the big screen" is line 3);
+#   Milo runs plan one himself (no idle "secret weapon"); Messi's promise is the deal, said once; the cape is on Messi from his first line and pays off in the last;
+#   the nacho cart sits by the touchline (planted before the slip); "power" is "gold" throughout; the big screen still works (it's the one thing left on);
+#   Ronaldo gets an ending (he gets up and nods); Mom's payoff is the big screen, not screaming; the last line is a clear lookout dare.
+# Guardrails (D16): parody in an "In this world" cartoon; cartoon Messi never speaks (no quotes), no real stats, no real-conduct claims, no likeness
+#   (Roblox R6, generic yellow/blue No. 7 and pink/black No. 10 + cape), no crests, logos or on-screen text; never say or caption Ronaldo's trademarked celebration word;
+#   animate a generic two-spin jump; "Messi held out his hand" = wide two-shot, no hand close-up.
+# Running gag: the grandmas who do push-ups when the stadium powers up (plant 0:04, payoffs at the steal and the ending).
+# Action: comment (lever: "count your ball boys" makes every viewer a lookout; the cape loops back to Messi's first line).
+In this world, Ronaldo's celebration jump powers up the whole stadium.
+Even the grandmas do push-ups.
+I'm Milo, the ball boy. My mom has never once seen me on the big screen.
+Tonight, Messi turned up in a cape and promised she would.
+Every night, I practise that jump on the empty pitch. Nobody watches.
+Plan one: I swapped the match ball for a beach ball.
+Ronaldo scored with it from midfield. Into the wind.
+I kept it. Ball boys keep every ball.
+Plan two: a glowing bucket. It hummed like a fridge full of bees.
+Ronaldo scored. He spun. He jumped.
+I held up the bucket. It sucked the gold out of him.
+Ronaldo landed. The lights died. The grandmas sat down.
+Only the big screen stayed on. On me. Holding the bucket.
+Sixty thousand people booed.
+Mom saw me from her nacho cart by the touchline. As the bad guy.
+Messi held out his hand.
+I looked at Mom. I tipped the bucket over.
+The gold spilled out and hung in the air. Waiting.
+Messi sprinted for it. He wanted the jump himself.
+I booted the beach ball at his feet.
+Messi spun, slipped, and landed face-first in Mom's nacho cart.
+I did my empty-pitch jump. Landed it.
+The gold went straight into me.
+The lights came back. The grandmas dropped and did push-ups.
+Ronaldo got up. He gave me a tiny nod.
+The big screen found me again. Mom cheered.
+Now the stadium runs on a ball boy. And Messi wants me gone.
+Next match, count your ball boys. One of them is wearing a cape.

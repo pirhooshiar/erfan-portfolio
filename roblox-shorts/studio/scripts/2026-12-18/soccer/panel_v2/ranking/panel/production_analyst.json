@@ -1,0 +1,224 @@
+{
+ "analyst": "Production Analyst",
+ "round": "merged: R1 votes for every bank script (04_wildcard included) + R3 votes for 01_ronaldo_vs_messi_v4/v3 (latest blind round)",
+ "scripts": {
+  "01_ronaldo_vs_messi_v2": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 8,
+    "clarity": 7,
+    "bad_guy": 9,
+    "momentum": 7,
+    "jokes": 7,
+    "boom": 7,
+    "outcome": 6,
+    "finish": 7,
+    "makes_sense": 6,
+    "can_make": 2,
+    "heart": 6,
+    "tell_a_friend": 7
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "none",
+   "sag": "Stalls at 'Messi tried everything.' through 'The roof now orbits the moon.' (two gag plans before the hero has his part). Picks up at 'Plan three: someone nobody notices. Me.'",
+   "rule_breaks": [
+    "\"Messi grinned under his cape. 'Give me the bucket.'\": HARD rule, invented quote for a real footballer",
+    "\"'Hold this under his landing, kid. You'll be on the jumbotron.'\": invented Messi quote; casts a real person as a saboteur, defamation-flavoured, not obvious parody",
+    "\"In this world, Ronaldo is the best player alive.\": real footballer as a lead; the 'celebration jump' is his signature celebration, so the scene becomes his likeness",
+    "297 words (~99 s): over ~90 s / ~270 words"
+   ],
+   "weak_lines": [
+    "\"I'm the ball boy who almost helped him do it.\": 'almost' gives the outcome away, and he did in fact help drain the power",
+    "\"Grandmas in row Z start doing push-ups.\": fun crowd shot, extra crowd rigs",
+    "\"Plan two: a roof so low nobody could jump.\": roof set build plus a VFX orbit shot, for a gag",
+    "\"He handed me a glowing bucket.\": hand-to-hand prop exchange drifts into a hand close-up; stage it wide",
+    "\"Messi chased me across the pitch, cape flapping.\": cape cloth sim is a cost",
+    "\"I kicked his old beach ball straight into his face.\": a kick to the face; keep it cartoon-safe and off-frame",
+    "\"That's when we found out: whoever lands the jump keeps the power.\": correct timing, but narrated, not shown",
+    "\"Ronaldo just stared at me. So did Messi.\": filler"
+   ],
+   "switch": [
+    "In this world, the best striker alive is Captain Jumpo, and his rival, the Cape, wants him gone.",
+    "The Cape grinned. Caption only, no quote: he held out his hand for the bucket.",
+    "Send this to the friend who'd have handed over the bucket."
+   ]
+  },
+  "03_news_story_a": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 6,
+    "clarity": 4,
+    "bad_guy": 6,
+    "momentum": 5,
+    "jokes": 7,
+    "boom": 6,
+    "outcome": 3,
+    "finish": 4,
+    "makes_sense": 4,
+    "can_make": 4,
+    "heart": 4,
+    "tell_a_friend": 5
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "But the chair had fine print.",
+   "sag": "Setup runs to line 13 before any threat. Moves one to three are mood gags; picks up at 'April Santa.' Dies again after 'Christmas forever.'",
+   "switch": [
+    "In this world, the league table is the dinner table, and if your team drops, so does your chair.",
+    "Uncle Dave pointed under my seat. The caption read: VALID UNTIL APRIL.",
+    "Top at Christmas gets the chair. Send this to the fan who's already sweating."
+   ]
+  },
+  "02_everybody_wins_except_final": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 7,
+    "clarity": 6,
+    "bad_guy": 5,
+    "momentum": 6,
+    "jokes": 8,
+    "boom": 6,
+    "outcome": 4,
+    "finish": 7,
+    "makes_sense": 5,
+    "can_make": 6,
+    "heart": 7,
+    "tell_a_friend": 7
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "none",
+   "sag": "Stalls from 'My grandpa watched every game' through 'A parade. Fireworks.' Picks up at 'But the parade bus had one more stop.'",
+   "switch": [
+    "In this town, everybody wins. Except Red Socks FC, and their new manager is twelve.",
+    "The pigeon was waiting in goal. Last place, and the only team below us was the dump.",
+    "In this town, everybody wins. Except us. Tag the friend who'd sign the fridge."
+   ]
+  },
+  "01_ronaldo_vs_messi_pt1": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 8,
+    "clarity": 6,
+    "bad_guy": 8,
+    "momentum": 5,
+    "jokes": 6,
+    "boom": 3,
+    "outcome": 3,
+    "finish": 3,
+    "makes_sense": 5,
+    "can_make": 1,
+    "heart": 5,
+    "tell_a_friend": 6
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "His map of Miami said \"YEAR BY YEAR\" in red marker.",
+   "sag": "Stalls from 'Two accountants still argue' through the Miami map; picks up at the bucket, then dies at 'Part two is coming.'",
+   "switch": [
+    "Cut the fine-print line, and reveal it as he lands: whoever lands the jump keeps the power.",
+    "I didn't trip. I kicked the beach ball at the bucket, on purpose.",
+    "Now the Cape wants the ball boy gone. Send this to the friend who'd keep the bucket."
+   ]
+  },
+  "04_wildcard": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 9,
+    "clarity": 8,
+    "bad_guy": 9,
+    "momentum": 8,
+    "jokes": 8,
+    "boom": 7,
+    "outcome": 6,
+    "finish": 7,
+    "makes_sense": 6,
+    "can_make": 5,
+    "heart": 7,
+    "tell_a_friend": 8
+   },
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "sag": "Slight dip at 'I kept scoring. He kept rewinding. Forty times.' / beards. Picks up at 'So I scored with zero celebration.'",
+   "switch": [
+    "Inside sits Ref Rewind. He never leaves, and VAR has overturned every good thing I've ever done.",
+    "Match forty, last kick. I looked at his door, the only thing VAR can't check. I aimed at the booth.",
+    "Somewhere, VAR is still checking your last goal. Send this to whoever got robbed."
+   ]
+  },
+  "02_everybody_wins_except": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 7,
+    "clarity": 6,
+    "bad_guy": 4,
+    "momentum": 6,
+    "jokes": 8,
+    "boom": 6,
+    "outcome": 3,
+    "finish": 5,
+    "makes_sense": 5,
+    "can_make": 7,
+    "heart": 7,
+    "tell_a_friend": 6
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "none",
+   "sag": "Stalls at the documentary bush through 'Grandpa cried into the scarf.' Picks up at 'Our next game. Against Pigeon Park.'",
+   "switch": [
+    "In this town, everybody wins. Except my team. I'm twelve, I'm the manager, and one more loss means we move behind the dump.",
+    "Last place. Pigeon Park. Their keeper was a pigeon, and he'd already measured our stadium.",
+    "Sunday we play first place. If they lose, they get the dump. Tag the team that's next."
+   ]
+  },
+  "01_ronaldo_vs_messi_v4": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 7,
+    "clarity": 7,
+    "bad_guy": 8,
+    "momentum": 8,
+    "jokes": 7,
+    "boom": 7,
+    "outcome": 8,
+    "finish": 6,
+    "makes_sense": 7,
+    "can_make": 7,
+    "heart": 7,
+    "tell_a_friend": 7
+   },
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "rule_breaks": [],
+   "weak_lines": [
+    "'And Messi bought a cape.' soft villain entry",
+    "'Messi held out his hand.' keep wide, no hand close-up",
+    "hovering gold half a logic hole",
+    "'best player alive' never set up",
+    "explicit share ask",
+    "animate a generic spin-jump, not Ronaldo's signature move; D16 schemer fine; no quotes/stats"
+   ],
+   "switch": [
+    "And Messi bought a cape. He wants that jump for himself.",
+    "Now the guy with the stadium's power is a ball boy. And Messi wants me gone.",
+    "If your ball boy ever holds a bucket, you know whose side he's on."
+   ]
+  },
+  "01_ronaldo_vs_messi_v3": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 5,
+    "clarity": 7,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 6,
+    "boom": 5,
+    "outcome": 7,
+    "finish": 7,
+    "makes_sense": 5,
+    "can_make": 6,
+    "heart": 7,
+    "tell_a_friend": 6
+   },
+   "verdict": "ROTTEN",
+   "switch": []
+  }
+ }
+}

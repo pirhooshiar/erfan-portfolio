@@ -1,0 +1,76 @@
+{
+ "analyst": "Retention Analyst",
+ "round": "R3 (cold, fresh session session_01FdnFrQbg6W4pnns7QSD4Qa; labels X=v4, Y=04_wildcard, Z=v3; brief adds owner policy D16)",
+ "scripts": {
+  "04_wildcard": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 8,
+    "clarity": 5,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 9,
+    "boom": 5,
+    "outcome": 7,
+    "finish": 8,
+    "makes_sense": 6,
+    "can_make": 6,
+    "heart": 6,
+    "tell_a_friend": 8
+   },
+   "verdict": "ROTTEN",
+   "switch": []
+  },
+  "01_ronaldo_vs_messi_v4": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 8,
+    "clarity": 8,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 7,
+    "boom": 7,
+    "outcome": 8,
+    "finish": 6,
+    "makes_sense": 7,
+    "can_make": 8,
+    "heart": 8,
+    "tell_a_friend": 7
+   },
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "rule_breaks": [],
+   "weak_lines": [
+    "plan-one beach ball never comes back",
+    "deal unclear on the nod line",
+    "'Ronaldo was too drained to stand.' convenient",
+    "'Turns out the power doesn't care who jumps.' could be punchier",
+    "last line is an open share ask"
+   ],
+   "switch": [
+    "Plan one: ... I kept it. Ball boys keep every ball. (use it in the climax)",
+    "He pointed at the big screen, then at Mom. Deal: she'd finally see me up there.",
+    "Now the best player alive is a ball boy. And Messi's shopping for a second bucket."
+   ]
+  },
+  "01_ronaldo_vs_messi_v3": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 6,
+    "clarity": 7,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 6,
+    "boom": 6,
+    "outcome": 8,
+    "finish": 7,
+    "makes_sense": 6,
+    "can_make": 7,
+    "heart": 7,
+    "tell_a_friend": 7
+   },
+   "verdict": "ROTTEN",
+   "switch": []
+  }
+ }
+}

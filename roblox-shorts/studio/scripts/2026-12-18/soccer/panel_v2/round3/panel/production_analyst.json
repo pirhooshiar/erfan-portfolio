@@ -1,0 +1,77 @@
+{
+ "analyst": "Production Analyst",
+ "round": "R3 (cold, fresh session session_01FdnFrT1qxceWc3Ei5Cn4Cj; labels X=v4, Y=04_wildcard, Z=v3; brief adds owner policy D16)",
+ "scripts": {
+  "04_wildcard": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 8,
+    "clarity": 6,
+    "bad_guy": 8,
+    "momentum": 6,
+    "jokes": 8,
+    "boom": 6,
+    "outcome": 7,
+    "finish": 7,
+    "makes_sense": 6,
+    "can_make": 4,
+    "heart": 8,
+    "tell_a_friend": 8
+   },
+   "verdict": "ROTTEN",
+   "switch": []
+  },
+  "01_ronaldo_vs_messi_v4": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 7,
+    "clarity": 7,
+    "bad_guy": 8,
+    "momentum": 8,
+    "jokes": 7,
+    "boom": 7,
+    "outcome": 8,
+    "finish": 6,
+    "makes_sense": 7,
+    "can_make": 7,
+    "heart": 7,
+    "tell_a_friend": 7
+   },
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "rule_breaks": [],
+   "weak_lines": [
+    "'And Messi bought a cape.' soft villain entry",
+    "'Messi held out his hand.' keep wide, no hand close-up",
+    "hovering gold half a logic hole",
+    "'best player alive' never set up",
+    "explicit share ask",
+    "animate a generic spin-jump, not Ronaldo's signature move; D16 schemer fine; no quotes/stats"
+   ],
+   "switch": [
+    "And Messi bought a cape. He wants that jump for himself.",
+    "Now the guy with the stadium's power is a ball boy. And Messi wants me gone.",
+    "If your ball boy ever holds a bucket, you know whose side he's on."
+   ]
+  },
+  "01_ronaldo_vs_messi_v3": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 5,
+    "clarity": 7,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 6,
+    "boom": 5,
+    "outcome": 7,
+    "finish": 7,
+    "makes_sense": 5,
+    "can_make": 6,
+    "heart": 7,
+    "tell_a_friend": 6
+   },
+   "verdict": "ROTTEN",
+   "switch": []
+  }
+ }
+}

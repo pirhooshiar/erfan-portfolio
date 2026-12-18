@@ -1,0 +1,92 @@
+{
+ "analyst": "Teen Viewer 13-15",
+ "scripts": {
+  "04_wildcard": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 8,
+    "clarity": 6,
+    "bad_guy": 8,
+    "momentum": 6,
+    "jokes": 8,
+    "boom": 6,
+    "outcome": 7,
+    "finish": 7,
+    "makes_sense": 5,
+    "can_make": 6,
+    "heart": 7,
+    "tell_a_friend": 8
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "It all comes from one booth with four hundred screens.",
+   "switch": [
+    "Replace line 2 with the hero's problem: 'In this world, VAR checks everything. And it has disallowed every single good thing I've ever done.'",
+    "Cut the fine-print line entirely and make it a clue instead: 'On his door, a tiny sticker nobody reads.'",
+    "Merge the two no-celebration beats into one; cut 'My left eye twitched.'"
+   ]
+  },
+  "01_ronaldo_vs_messi_v3": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 7,
+    "clarity": 7,
+    "bad_guy": 7,
+    "momentum": 7,
+    "jokes": 6,
+    "boom": 5,
+    "outcome": 6,
+    "finish": 6,
+    "makes_sense": 5,
+    "can_make": 4,
+    "heart": 7,
+    "tell_a_friend": 7
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "Messi's real plan: whoever lands the jump keeps the power.",
+   "sag": "Good through 'Mom finally saw me. As the bad guy.' Jokes dry up after 'The grandmas sat down.' Climax muddy from 'The bucket burst' to 'Messi's real plan'. Picks up at 'Mom stood on the nacho stand.'",
+   "rule_breaks": [
+    "Two real footballers by name, one cast as a villain: is that obvious enough parody?",
+    "'Messi's real plan: whoever lands the jump keeps the power.' (Rule 2): right after 'The bucket burst. The gold floated away.', the bucket plan failed, so calling the jump 'Messi's real plan' contradicts what we just saw."
+   ],
+   "weak_lines": [
+    "'in a cape for some reason': lazy, admits there's no reason.",
+    "'Plan two: the one kid nobody notices.' jumps straight from the beach ball.",
+    "'He pointed at Ronaldo. Then at the big screen. I nodded.' too vague why Milo agrees.",
+    "'Ronaldo had nothing left to jump with.' we already knew that. Repeat.",
+    "'Messi's real plan...' said like a twist, but never shown that Messi wanted to jump.",
+    "'volleyed the beach ball into it': when did he get the beach ball out? Needs a visual reminder.",
+    "'Now the best player alive is the ball boy.' obvious ending."
+   ],
+   "switch": [
+    "Change Messi to an obvious parody so it's safe: 'And his rival, Lionel Mess-up, in a cape for some reason, wants him gone.'",
+    "Make the rule land at the moment it's used: 'I spun twice and landed. The gold went straight into me. Turns out the power doesn't care who jumps.'",
+    "Make the end a shareable sting: 'And now there's a man in a cape outside my house. If your ball boy's suddenly good, you didn't see this.'"
+   ]
+  },
+  "01_ronaldo_vs_messi_v2": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 7,
+    "clarity": 6,
+    "bad_guy": 7,
+    "momentum": 7,
+    "jokes": 8,
+    "boom": 6,
+    "outcome": 6,
+    "finish": 8,
+    "makes_sense": 6,
+    "can_make": 3,
+    "heart": 6,
+    "tell_a_friend": 8
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "Me? I'm Milo. Everyone calls me \"the backup ball.\"",
+   "switch": [
+    "Move the hero up to line 3: 'I'm Milo, the ball boy. My mom's never seen me on the big screen. Tonight, Messi offered to fix that.'",
+    "Cut all Messi dialogue and use captions or actions instead.",
+    "Change the face-kick: 'I kicked his old beach ball. It bounced off his cape and knocked the bucket loose.'"
+   ]
+  }
+ },
+ "round": "R2 (Dec 18, blind, independent sessions; v3 with 2 anchors)"
+}

@@ -14,7 +14,7 @@ Before any narration, fill this table at the top of the draft, as `#` lines so `
 # Action: comment (lever: ___)
 # Genre: ___   Villain: ___ (never a school bully as the main villain)   Trend: ___ or none
 # Logline: In this world, ___. Everyone ___ except [hero], who ___.
-# Catch (fine print planted by 20 s): ___        Pays off at: beat 7
+# Catch (a CLUE by 20 s, never explained; revealed when it's used): ___        Pays off at: beat 7
 # Heart person: ___ (what the hero could lose)   Running gag: ___ (pays off at the end)
 # | # | sec | beat | outcome (no / no-and / yes-but / yes) | joke |
 ```
@@ -23,7 +23,7 @@ Before any narration, fill this table at the top of the draft, as `#` lines so `
 | # | Time (90 s / 150 s version) | Beat |
 |---|---|---|
 | 1 | 0–8 / 0–10 | **Rule + 3 rapid examples**, each a joke, escalating. The examples ARE the jokes. |
-| 2 | 8–15 / 10–20 | **The catch**: fine print of the rule. Plant it here; it decides the ending. |
+| 2 | 8–15 / 10–20 | **The catch, as a clue**: an odd detail the viewer can piece together (ep07's tucked-in blanket). Never explain it here "so it makes sense later": the hero discovers it at the climax (owner, Dec 18). |
 | 3 | 12–20 / 15–25 | **"Everyone… except [hero]."** He's different from his world: nicest in a mean town, abuser of the rule, the one who doesn't believe, the one it never works for. |
 | 4 | 20–45 / 25–60 | **Try/fail ladder**: 3–5 attempts or mini-scenes. Each attempt CAUSES the next problem: **no → no-and → yes-but**. Never three clean wins. Use a running device (a counter, timestamps, a phone buzz, a score). |
 | 5 | by 30 / by 45 | **The heart person** and **the villain move**. The Rulemaker writes a counter-rule, or the hero's own flaw bites. |

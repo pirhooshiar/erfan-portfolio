@@ -1,0 +1,38 @@
+# Ronaldo vs Messi, series pilot v3 (Script Factory fix loop R1, Dec 18). Rewritten from 01_ronaldo_vs_messi_v2.txt on the blind panel_v2 notes (0% fresh, avg 6.31).
+# Fixes: cartoon Messi never speaks (no invented quotes); hero + stake by ~12 s with a confession entry line; the cape is planted in line 2;
+#   the jump practice and the kept beach ball are CLUES, never explained; the catch ("whoever lands the jump keeps the power") is discovered at the climax as Messi's real plan;
+#   Mom sees him on the big screen as the bad guy (heart), and he CHOOSES to wreck the bucket (no lucky trip); no ball in anyone's face; the last line turns to the viewer and calls back the cape from line 2.
+# Guardrails (D16): "In this world" parody; no real stats, no quotes, no likeness (Roblox R6, generic yellow/blue No. 7 and pink/black No. 10 + cape), no crests, logos or on-screen text; never say or caption Ronaldo's trademarked celebration word.
+# Running gag: the grandmas who do push-ups when the stadium powers up (plant ~0:17, payoffs at the steal and the ending).
+# Action: comment (lever: the last line dares the viewer, "you didn't see me"; kids reply "I saw you"). Share line for the pinned comment: "Send this to the friend who'd have held the bucket."
+In this world, Ronaldo is the best player alive.
+And Messi, in a cape for some reason, wants him gone.
+I'm Milo, the ball boy. Tonight, I helped Messi do it.
+Mom runs the nacho stand. She's never seen me on the big screen.
+When Ronaldo lands his celebration jump, the whole stadium powers up.
+Even the grandmas start doing push-ups.
+Every night I practise that jump on the empty pitch. Nobody watches.
+Plan one: Messi swapped the ball for a beach ball.
+Ronaldo scored with it from midfield. Into the wind.
+I kept it. Ball boys keep every ball.
+Plan two: the one kid nobody notices.
+Messi handed me a glowing bucket.
+He pointed at Ronaldo. Then at the big screen. I nodded.
+Ronaldo scored. He spun. He jumped.
+I held up the bucket. It sucked up the power.
+Ronaldo landed. Nothing happened.
+The grandmas sat down.
+The big screen found me. Holding the bucket.
+Sixty thousand people booed.
+Mom finally saw me. As the bad guy.
+Messi held out his hand.
+I looked at Mom. Then I threw the bucket up and volleyed the beach ball into it.
+The bucket burst. The gold floated away.
+Ronaldo had nothing left to jump with.
+So I did the jump nobody ever watched.
+I spun twice and landed. The gold went straight into me.
+Messi's real plan: whoever lands the jump keeps the power.
+The grandmas dropped and did push-ups.
+Mom stood on the nacho stand, screaming my name.
+Now the best player alive is the ball boy.
+And Messi wants me gone. If you see a cape, you didn't see me.

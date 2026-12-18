@@ -1,0 +1,75 @@
+{
+ "analyst": "Kid Viewer 10-12",
+ "round": "R3 (cold, fresh session session_01FdnFrQWJPe8AsFoRok9qzf; labels X=v4, Y=04_wildcard, Z=v3; brief adds owner policy D16)",
+ "scripts": {
+  "04_wildcard": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 8,
+    "clarity": 4,
+    "bad_guy": 8,
+    "momentum": 5,
+    "jokes": 8,
+    "boom": 6,
+    "outcome": 6,
+    "finish": 6,
+    "makes_sense": 5,
+    "can_make": 6,
+    "heart": 6,
+    "tell_a_friend": 7
+   },
+   "verdict": "ROTTEN",
+   "switch": []
+  },
+  "01_ronaldo_vs_messi_v4": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 8,
+    "clarity": 7,
+    "bad_guy": 8,
+    "momentum": 8,
+    "jokes": 8,
+    "boom": 7,
+    "outcome": 8,
+    "finish": 7,
+    "makes_sense": 7,
+    "can_make": 7,
+    "heart": 7,
+    "tell_a_friend": 8
+   },
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "rule_breaks": [],
+   "weak_lines": [
+    "'He pointed at the big screen. Then at Mom's nacho stand. I nodded.' bribe too subtle",
+    "beach ball never comes back",
+    "'Messi took a run-up.' how does Messi know the power works for anyone?",
+    "'Ronaldo was too drained to stand.' why didn't the gold go back to Ronaldo?"
+   ],
+   "switch": [
+    "He pointed at the big screen. \"Do this and your mom sees you up there.\" I nodded.",
+    "Messi took a run-up. Whoever lands the jump gets the gold. He knew that. So did I.",
+    "Messi spun, slipped on his own beach ball, and landed in Mom's nachos."
+   ]
+  },
+  "01_ronaldo_vs_messi_v3": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 5,
+    "clarity": 7,
+    "bad_guy": 7,
+    "momentum": 7,
+    "jokes": 7,
+    "boom": 5,
+    "outcome": 7,
+    "finish": 7,
+    "makes_sense": 6,
+    "can_make": 6,
+    "heart": 7,
+    "tell_a_friend": 7
+   },
+   "verdict": "ROTTEN",
+   "switch": []
+  }
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "analyst": "Kid Viewer 10-12",
+ "round": "R4 (cold, session_01FdnFrNdWBomquF42R3Spnt; v5 alone, label W; brief with D16 note)",
+ "scripts": {
+  "01_ronaldo_vs_messi_v5": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 8,
+    "clarity": 7,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 7,
+    "boom": 7,
+    "outcome": 8,
+    "finish": 5,
+    "makes_sense": 7,
+    "can_make": 7,
+    "heart": 7,
+    "tell_a_friend": 8
+   },
+   "verdict": "FRESH",
+   "rule_breaks": [],
+   "weak_lines": [
+    "Plan one doesn't use the 'secret weapon'",
+    "deal repeats the Mom stake",
+    "Ronaldo too drained: is he powerless forever?",
+    "'run-up' hard word",
+    "last line confusing: who wears the cape?"
+   ],
+   "switch": []
+  }
+ }
+}

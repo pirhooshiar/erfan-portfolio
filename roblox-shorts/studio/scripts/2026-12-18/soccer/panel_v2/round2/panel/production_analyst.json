@@ -1,0 +1,92 @@
+{
+ "analyst": "Production Analyst",
+ "scripts": {
+  "04_wildcard": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 9,
+    "clarity": 8,
+    "bad_guy": 8,
+    "momentum": 6,
+    "jokes": 8,
+    "boom": 7,
+    "outcome": 7,
+    "finish": 7,
+    "makes_sense": 6,
+    "can_make": 5,
+    "heart": 7,
+    "tell_a_friend": 8
+   },
+   "verdict": "FRESH",
+   "swipe_line": "none (retention bleeds around 'Forty times.')",
+   "switch": [
+    "Replace the fine-print line with 'On his door, a tiny sticker nobody reads.' Then at the climax: 'But the sticker said it: VAR can't review VAR.'",
+    "Replace the lucky-call + firsts lines with 'VAR has overturned every goal I've ever scored. My little sister Ivy has never seen one count.'",
+    "Replace the rewind lines with 'Forty rewinds. The fans' beards reached the grass. The clock didn't.'"
+   ]
+  },
+  "01_ronaldo_vs_messi_v3": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 6,
+    "clarity": 7,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 6,
+    "boom": 6,
+    "outcome": 6,
+    "finish": 5,
+    "makes_sense": 5,
+    "can_make": 3,
+    "heart": 6,
+    "tell_a_friend": 6
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "Plan two: the one kid nobody notices.",
+   "sag": "Moves fast but never builds. Stalls at 'Plan one...' through 'Ball boys keep every ball.' Picks up at 'The big screen found me.', then muddles at 'Messi's real plan'.",
+   "rule_breaks": [
+    "Real names, a real player cast as the villain: likeness/advertiser problem even in a Roblox look; parody names needed.",
+    "'Messi's real plan: whoever lands the jump keeps the power.' (Rule 2): contradicts what we just watched; narrator exposition, not discovered on screen.",
+    "'Ronaldo had nothing left to jump with.' restates 'Ronaldo landed. Nothing happened.' as if new."
+   ],
+   "weak_lines": [
+    "'He pointed at Ronaldo. Then at the big screen. I nodded.' a mime-only bribe; kids will miss it.",
+    "'Messi handed me a glowing bucket.' / 'Messi held out his hand.' hand beats; stage wide.",
+    "'I threw the bucket up and volleyed the beach ball into it.' can't be read in one Roblox clip; needs 3 shots.",
+    "'The gold floated away.' then 'straight into me': why?",
+    "'Mom stood on the nacho stand, screaming my name.' the payoff, but flat.",
+    "'If you see a cape, you didn't see me.' a shrug; no reason to share or comment."
+   ],
+   "switch": [
+    "'In this world, one footballer's celebration jump powers the whole stadium. And his rival, in a cape, wants him gone.' (parody names only)",
+    "'\"Hold this, and the big screen finds you.\" Mom would finally see me. I nodded.' (spoken by a parody villain, not a real player)",
+    "'Every night I practised that jump with nobody watching. Rewatch. Somebody was.' (plant a cape in the background of the practice shot)"
+   ]
+  },
+  "01_ronaldo_vs_messi_v2": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 6,
+    "clarity": 6,
+    "bad_guy": 8,
+    "momentum": 6,
+    "jokes": 7,
+    "boom": 5,
+    "outcome": 4,
+    "finish": 6,
+    "makes_sense": 5,
+    "can_make": 2,
+    "heart": 5,
+    "tell_a_friend": 6
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "Me? I'm Milo. Everyone calls me \"the backup ball.\"",
+   "switch": [
+    "'In this world, the best player's celebration jump powers the whole stadium. His caped rival wants him gone.' (parody names only)",
+    "'I'm Milo, ball boy. Every night I copy his jump on the empty pitch. Nobody watches. Not even Mom.'",
+    "'Now the caped guy wants ME gone. Check the crowd in the first shot. He was already there.'"
+   ]
+  }
+ },
+ "round": "R2 (Dec 18, blind, independent sessions; v3 with 2 anchors)"
+}

@@ -1,0 +1,92 @@
+{
+ "analyst": "Soccer Critic (fan, 15-20)",
+ "scripts": {
+  "04_wildcard": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 8,
+    "clarity": 6,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 8,
+    "boom": 7,
+    "outcome": 7,
+    "finish": 8,
+    "makes_sense": 6,
+    "can_make": 7,
+    "heart": 7,
+    "tell_a_friend": 8
+   },
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "switch": [
+    "Replace the early fine-print line with a clue: 'His door has one sticker. Nobody's ever read it.' At the climax: 'I finally read the sticker: VAR can't review VAR.'",
+    "Bring the hero in by line 2: 'Me? VAR has never let me score. Not once.'",
+    "Make the hero find the out himself: 'Match forty. I looked up at the booth and saw that sticker. I didn't aim at the goal.'"
+   ]
+  },
+  "01_ronaldo_vs_messi_v3": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 6,
+    "clarity": 7,
+    "bad_guy": 7,
+    "momentum": 7,
+    "jokes": 6,
+    "boom": 6,
+    "outcome": 7,
+    "finish": 5,
+    "makes_sense": 6,
+    "can_make": 4,
+    "heart": 6,
+    "tell_a_friend": 6
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "And Messi, in a cape for some reason, wants him gone.",
+   "sag": "Lines 4-10 are solid setup; the plants are good (practising the jump, keeping the ball). Flattens at 'He pointed at Ronaldo. Then at the big screen. I nodded.'; picks up at 'The big screen found me.' The ending muddles from 'Messi's real plan' onward.",
+   "rule_breaks": [
+    "'Messi's real plan: whoever lands the jump keeps the power.' (Rule 2 / logic): reads as if Messi set Milo up to win; then why does he 'want me gone'?",
+    "Real footballer cast as a scheming villain, a real-player GOAT claim, and the signature celebration jump on avatars named after them: likeness/advertiser risk."
+   ],
+   "weak_lines": [
+    "'In this world, Ronaldo is the best player alive.' a comment-section opinion, not a twist; half the fans swipe in anger.",
+    "'Even the grandmas start doing push-ups.' carries the whole callback chain; unseen crowd.",
+    "'Plan two: the one kid nobody notices.' odd self-description, clunky.",
+    "'He pointed at Ronaldo. Then at the big screen. I nodded.' motive implied, not stated.",
+    "'I looked at Mom. Then I threw the bucket up and volleyed the beach ball into it.' why would bursting the bucket help? Goal unclear at that moment.",
+    "'Ronaldo had nothing left to jump with.' contradicts the gold floating free.",
+    "'If you see a cape, you didn't see me.' soft finish, no reason to comment or share."
+   ],
+   "switch": [
+    "Swap the real players for obvious parody stand-ins: 'In this world, the best striker alive is Captain Siuperb. And his rival, El Capo, wears a cape.'",
+    "Fix the logic: 'That's when we found out: whoever lands the jump keeps the power. Messi didn't know either.'",
+    "Finish with a share trigger: 'Now the ball boy has the power. Tag the friend who'd have kept the bucket.'"
+   ]
+  },
+  "01_ronaldo_vs_messi_v2": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 6,
+    "clarity": 5,
+    "bad_guy": 8,
+    "momentum": 6,
+    "jokes": 8,
+    "boom": 5,
+    "outcome": 4,
+    "finish": 8,
+    "makes_sense": 5,
+    "can_make": 3,
+    "heart": 5,
+    "tell_a_friend": 6
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "Me? I'm Milo. Everyone calls me \"the backup ball.\"",
+   "switch": [
+    "Plant the skill early: 'Every night I practise that jump on an empty pitch. Nobody's ever watched.'",
+    "Cut both Messi quotes; narration only: 'El Capo handed me a glowing bucket and pointed at the big screen.'",
+    "Keep the finish but on parody names: 'Send this to the friend who still says El Capo's better.'"
+   ]
+  }
+ },
+ "round": "R2 (Dec 18, blind, independent sessions; v3 with 2 anchors)"
+}

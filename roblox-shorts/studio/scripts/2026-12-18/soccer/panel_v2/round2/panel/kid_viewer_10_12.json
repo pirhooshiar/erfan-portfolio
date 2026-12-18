@@ -1,0 +1,93 @@
+{
+ "analyst": "Kid Viewer 10-12",
+ "scripts": {
+  "04_wildcard": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 8,
+    "clarity": 5,
+    "bad_guy": 8,
+    "momentum": 6,
+    "jokes": 9,
+    "boom": 7,
+    "outcome": 7,
+    "finish": 7,
+    "makes_sense": 6,
+    "can_make": 7,
+    "heart": 8,
+    "tell_a_friend": 8
+   },
+   "verdict": "FRESH",
+   "swipe_line": "none (close at 'I kept scoring. He kept rewinding. Forty times.')",
+   "switch": [
+    "Swap the early fine-print explanation for a clue: 'On his door, a dusty sign nobody reads.'",
+    "Give the hero the problem by 10 s: 'I'm Jay. VAR has cancelled every goal I've ever scored. Today my sister came to see one count.'",
+    "Cut the rewind loop to one beat: 'He rewound the whole match. Forty times. The crowd grew beards down to the grass.'"
+   ]
+  },
+  "01_ronaldo_vs_messi_v3": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 6,
+    "clarity": 7,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 7,
+    "boom": 6,
+    "outcome": 7,
+    "finish": 6,
+    "makes_sense": 5,
+    "can_make": 5,
+    "heart": 7,
+    "tell_a_friend": 8
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "Messi's real plan: whoever lands the jump keeps the power.",
+   "sag": "Moves well up to 'Mom finally saw me. As the bad guy.' Then confusing from 'The bucket burst. The gold floated away.' to 'Messi's real plan...', and never really picks back up.",
+   "rule_breaks": [
+    "Real names as villain and star: parody-risk hard rule, not obvious parody.",
+    "'The bucket burst. The gold floated away.' then 'Ronaldo had nothing left to jump with.' (Rule 2): if the gold floated free, why can't Ronaldo jump with it again?",
+    "'Messi's real plan: whoever lands the jump keeps the power.' explained after it's used, and makes no sense: if that was Messi's plan, why did he need Milo to bucket it?"
+   ],
+   "weak_lines": [
+    "'In this world, Ronaldo is the best player alive.' isn't a weird world rule; people argue about it in real life.",
+    "'Tonight, I helped Messi do it.' says he did it, but he ends up stopping Messi.",
+    "'Plan two: the one kid nobody notices.' confusing who 'the one kid' is the first time.",
+    "'He pointed at Ronaldo. Then at the big screen. I nodded.' Why would Milo agree?",
+    "'volleyed the beach ball into it' bursting a bucket is weird physics.",
+    "'Now the best player alive is the ball boy.' nobody shows he's good at football.",
+    "'If you see a cape, you didn't see me.' weak last line, no reason to share."
+   ],
+   "switch": [
+    "Swap the opening for an actual world rule: 'In this world, when the best player jumps, the whole stadium gets superpowers.'",
+    "Fix the logic: 'The gold didn't go back to Ronaldo. It was looking for the next person to land the jump.'",
+    "Better ending: 'Now I'm the best player alive. And I'm still the one who fetches the ball.'"
+   ]
+  },
+  "01_ronaldo_vs_messi_v2": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 6,
+    "clarity": 6,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 8,
+    "boom": 6,
+    "outcome": 6,
+    "finish": 7,
+    "makes_sense": 5,
+    "can_make": 4,
+    "heart": 7,
+    "tell_a_friend": 8
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "Messi tried everything.",
+   "switch": [
+    "Plant the ball: 'I kept the beach ball. Ball boys keep every ball.'",
+    "Have the villain point and grin instead of talking: 'He pointed at the bucket. Then at the big screen. Then at Mom.'",
+    "Hero line by 8 s: 'I'm Milo, the ball boy. My mom has never once seen me on the big screen.'"
+   ]
+  }
+ },
+ "round": "R2 (Dec 18, blind, independent sessions; v3 with 2 anchors)"
+}

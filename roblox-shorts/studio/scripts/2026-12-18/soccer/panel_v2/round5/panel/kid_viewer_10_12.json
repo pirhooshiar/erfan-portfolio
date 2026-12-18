@@ -1,0 +1,34 @@
+{
+ "analyst": "Kid Viewer 10-12",
+ "round": "R5 (cold, session_01FdnFrQeSYJtqWbEKYDo2HX; v6 alone, label V; brief with D16 note)",
+ "scripts": {
+  "01_ronaldo_vs_messi_v6": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 8,
+    "clarity": 6,
+    "bad_guy": 8,
+    "momentum": 8,
+    "jokes": 7,
+    "boom": 6,
+    "outcome": 8,
+    "finish": 6,
+    "makes_sense": 7,
+    "can_make": 8,
+    "heart": 7,
+    "tell_a_friend": 7
+   },
+   "verdict": "FRESH",
+   "rule_breaks": [],
+   "weak_lines": [
+    "'promised she would': 'she' confusing, deal unstated",
+    "plan one has no stated goal",
+    "'gold' never set up in line 1",
+    "why only the big screen stays on",
+    "'Waiting.' mood line",
+    "last line ambiguous"
+   ],
+   "switch": []
+  }
+ }
+}

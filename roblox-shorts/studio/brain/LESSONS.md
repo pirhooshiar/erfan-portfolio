@@ -12,6 +12,11 @@ owner or the Director's weekly review removes one.
   their money. *(owner, Dec 17: "Don't just agree with me")*
 
 ## Writers' Room
+- **Discover the weakness at the climax (owner, Dec 18, VAR review).** Never explain a rule, catch or weakness early "so
+  it makes sense later"; reveal it when it's used. A clue shown as an odd detail is fine (ep07's tucked-in blanket);
+  dramatic irony is fine. Also: no line contradicts the line before it, and the hero's entry line must be strong.
+  The panel's "state the rule where it's planted" note (soccer verdict) caused the VAR problem; it's withdrawn.
+  Enforced by the panel's story rules (`managers/script_factory.md`). *(owner)*
 - **What actually keeps viewers (scoreboard data, Dec 18):** across 72 blind ratings, "I'd watch to the end" followed
   **clarity (+0.75)** and **makes sense (+0.71)**, then tell-a-friend and hook (+0.59). Jokes +0.22, villain −0.02.
   Write for FLOW first: one clear rule, every beat causes the next, nothing a kid can't follow. Jokes are seasoning. *(data)*

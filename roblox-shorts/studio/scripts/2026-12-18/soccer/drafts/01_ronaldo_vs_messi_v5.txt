@@ -1,0 +1,43 @@
+# Ronaldo vs Messi, series pilot v5 (Script Factory fix loop, final polish, Dec 18). v4 went Certified Fresh in blind round 3 (7/7 FRESH, avg 7.29);
+#   v5 applies only the round-3 panel's own switch lines (panel_v2/round3/panel/*.json); no new beats.
+# Fixes: beach ball paid off (planted "Ball boys keep every ball", Milo boots it at Messi's feet; Story/Retention/Teen/Kid);
+#   the deal is plain narration, not a Messi quote ("The deal: Mom would finally see me on the big screen"; 5 of 7 analysts);
+#   the gold hangs "waiting for the next jump" (why it doesn't return to Ronaldo; Soccer/Kid);
+#   Messi slips and lands face-first, so his jump clearly fails (Comedy); the Rule 5 repeat "But I'd practised it every night", the explain-y "Turns out the power doesn't care who jumps" and "Plan two was me" (repeats "secret weapon") are cut ("Plan two:" now heads the bucket line);
+#   the end says what Milo won (the stadium's power), not "best player alive", which was never set up (Production/Comedy); the share ask became a hidden in-world dare (6 of 7).
+# Guardrails (D16): parody in an "In this world" cartoon; cartoon Messi never speaks (no quotes), no real stats, no real-conduct claims, no likeness
+#   (Roblox R6, generic yellow/blue No. 7 and pink/black No. 10 + cape), no crests, logos or on-screen text; never say or caption Ronaldo's trademarked celebration word;
+#   animate a generic two-spin jump, not his signature pose; "Messi held out his hand" = wide two-shot, no hand close-up.
+# Running gag: the grandmas who do push-ups when the stadium powers up (plant 0:04, payoffs at the steal and the ending).
+# Action: comment (lever: "check your ball boy for a cape" turns every viewer into a lookout; the cape loops back to line 3).
+In this world, Ronaldo's celebration jump powers up the whole stadium.
+Even the grandmas do push-ups.
+And Messi bought a cape.
+I'm Milo, the ball boy. Tonight, Messi picked me as his secret weapon.
+Mom runs the nacho stand. She's never seen me on the big screen.
+Every night, I practise that jump on the empty pitch. Nobody watches.
+Plan one: Messi swapped the ball for a beach ball.
+Ronaldo scored with it from midfield. Into the wind.
+I kept it. Ball boys keep every ball.
+Plan two: Messi handed me a glowing bucket. It hummed like a fridge full of bees.
+The deal: Mom would finally see me on the big screen. I nodded.
+Ronaldo scored. He spun. He jumped.
+I held up the bucket. It sucked the power out of him.
+Ronaldo landed. Nothing happened.
+The grandmas sat down.
+The big screen found me. Holding the bucket.
+Sixty thousand people booed.
+Mom finally saw me. As the bad guy.
+Messi held out his hand.
+I looked at Mom. Then I tipped it over.
+The gold spilled out and hung there, waiting for the next jump.
+Ronaldo was too drained to stand.
+Messi took a run-up. He wanted that jump for himself.
+I booted the beach ball at his feet.
+Messi spun, slipped, and landed face-first in Mom's nachos.
+I did my empty-pitch jump. Landed it.
+The gold went straight into me.
+The grandmas dropped and did push-ups.
+Mom stood on the nacho stand, screaming my name.
+Now the stadium runs on a ball boy. And Messi wants me gone.
+Next match, check your ball boy for a cape.

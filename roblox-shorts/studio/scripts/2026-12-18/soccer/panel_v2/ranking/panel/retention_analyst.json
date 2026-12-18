@@ -1,0 +1,221 @@
+{
+ "analyst": "Retention Analyst",
+ "round": "merged: R1 votes for every bank script (04_wildcard included) + R3 votes for 01_ronaldo_vs_messi_v4/v3 (latest blind round)",
+ "scripts": {
+  "01_ronaldo_vs_messi_v2": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 7,
+    "clarity": 5,
+    "bad_guy": 6,
+    "momentum": 6,
+    "jokes": 7,
+    "boom": 6,
+    "outcome": 5,
+    "finish": 6,
+    "makes_sense": 5,
+    "can_make": 3,
+    "heart": 6,
+    "tell_a_friend": 6
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "Grandmas in row Z start doing push-ups.",
+   "sag": "Lines 4-7 (about 0:08-0:22) are Ronaldo power gags, and the hero doesn't get his stake ('She's never once seen me on the big screen') until about 0:25. Picks up at 'Plan three: someone nobody notices. Me.' Goes flat again at 'Ronaldo just stared at me. So did Messi.'",
+   "rule_breaks": [
+    "\"Hold this under his landing, kid. You'll be on the jumbotron.\" (HARD RULE: invented quote attributed to a real footballer, Messi)",
+    "\"Messi grinned under his cape. 'Give me the bucket.'\" (HARD RULE: invented quote attributed to a real footballer)",
+    "\"Me? I'm Milo... She's never once seen me on the big screen.\" lands around 0:25 (RULE 4)",
+    "297 words, about 99 s (HARD RULE: over ~90 s / ~270 words)"
+   ],
+   "weak_lines": [
+    "Four world gags in a row (parking lot, weather report, celebration jump, grandmas) before the hero has a problem. Cut two.",
+    "\"Messi tried everything.\": a summary line that does no work. Go straight to Plan one.",
+    "\"I kicked his old beach ball straight into his face.\": a real player kicked in the face is not advertiser-safe.",
+    "\"I spun twice and landed. Arms out. Perfect.\": we don't know whether Milo meant to steal the power, so the win feels accidental.",
+    "\"Ronaldo just stared at me. So did Messi.\": a stall right before the button.",
+    "Making Messi the villain with an evil plan risks defaming a real person, whatever the parody label."
+   ],
+   "switch": [
+    "\"I'm Milo, the ball boy. My mom runs the nacho stand, and she's never once seen me on the big screen.\" (put this at line 3)",
+    "\"Then a guy in a pink cape and a fake mustache handed me a glowing bucket. 'Hold this. You'll be famous.'\" (obvious parody villain, no real name on the quotes)",
+    "\"I didn't give him the bucket. I tipped it over my own head and did the jump myself.\" (the hero chooses to win)"
+   ]
+  },
+  "03_news_story_a": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 6,
+    "clarity": 4,
+    "bad_guy": 5,
+    "momentum": 5,
+    "jokes": 7,
+    "boom": 6,
+    "outcome": 3,
+    "finish": 5,
+    "makes_sense": 4,
+    "can_make": 6,
+    "heart": 4,
+    "tell_a_friend": 6
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "Mid-table gets the sprouts. Cold ones.",
+   "sag": "Opening is four lines of world rules; hero at 0:12. Middle stalls from 'Move two' to 'It's happening again' (0:45-1:05). Picks up at the April Santa reveal, then falls apart at the ending.",
+   "switch": [
+    "\"In this world, the league table is a real table, and I'm stuck at the kids' table beside the bin.\" (hero and stake in line 1)",
+    "\"Then we won six in a row. Top at Christmas. I got the big chair.\" (fixes the contradiction)",
+    "\"I stood up, gave Uncle Dave the chair, and said, 'See you in May.'\" (the hero makes a choice at the end)"
+   ]
+  },
+  "02_everybody_wins_except_final": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 7,
+    "clarity": 6,
+    "bad_guy": 5,
+    "momentum": 7,
+    "jokes": 8,
+    "boom": 6,
+    "outcome": 4,
+    "finish": 6,
+    "makes_sense": 5,
+    "can_make": 7,
+    "heart": 6,
+    "tell_a_friend": 6
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "none",
+   "sag": "Stalls at the grandpa-scarf beat (0:55-1:00) and the parade ('The mayor declared a public holiday'). Picks up at 'But the parade bus had one more stop.'",
+   "switch": [
+    "\"Red Devils? Eleven games, zero wins. Pigeon Park has zero too, but their keeper has wings.\" (fixes who is last)",
+    "\"In this town, everybody wins. My grandpa's been waiting fifty years for us to.\" (stake by 10 s)",
+    "\"So I benched the fridge, went in goal myself, and the pigeon flew home.\" (an earned win)"
+   ]
+  },
+  "01_ronaldo_vs_messi_pt1": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 7,
+    "clarity": 4,
+    "bad_guy": 6,
+    "momentum": 5,
+    "jokes": 6,
+    "boom": 3,
+    "outcome": 3,
+    "finish": 3,
+    "makes_sense": 4,
+    "can_make": 2,
+    "heart": 5,
+    "tell_a_friend": 5
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "Two accountants still argue: is it 989 or 991?",
+   "sag": "Ronaldo exposition runs to 0:25. Stalls at 'Forty-one goals...' / 'His map of Miami...' (0:40, danger zone). Picks up at the bucket and ends on a dead 'Part two'.",
+   "switch": [
+    "Cut the fine print line and reveal it at the landing: \"I landed. And sixty thousand fans started chanting my name.\"",
+    "\"I didn't trip. I aimed for the beach ball, launched off it, and did the jump myself.\"",
+    "End with: \"Now the guy in the cape wants the ball boy gone. Pass this to your keeper. He's next.\""
+   ]
+  },
+  "04_wildcard": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 9,
+    "clarity": 8,
+    "bad_guy": 9,
+    "momentum": 7,
+    "jokes": 8,
+    "boom": 7,
+    "outcome": 8,
+    "finish": 7,
+    "makes_sense": 6,
+    "can_make": 7,
+    "heart": 7,
+    "tell_a_friend": 8
+   },
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "sag": "Stalls briefly at 'My first goal. My first A. My first day not tripping.' (0:25) and at 'So I scored with zero celebration. / Flagged anyway' (repeats 'too happy'). Picks up hard at 'He rewound the whole match.'",
+   "switch": [
+    "\"On his door, a dusty sticker nobody reads.\" (clue only; read it aloud at the climax)",
+    "\"Then Ivy pointed at the sticker. It said: VAR CAN'T REVIEW VAR.\" (the rule is discovered at the moment it's used)",
+    "\"The ball smacked his window, bounced in, and the replay showed only one thing: the booth.\""
+   ]
+  },
+  "02_everybody_wins_except": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 6,
+    "clarity": 6,
+    "bad_guy": 4,
+    "momentum": 6,
+    "jokes": 8,
+    "boom": 6,
+    "outcome": 3,
+    "finish": 6,
+    "makes_sense": 5,
+    "can_make": 7,
+    "heart": 6,
+    "tell_a_friend": 6
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "My little brother lost a fight to a door.",
+   "sag": "Five lines of town gags before 'Except Red Devils FC' (0:15). Stalls at the documentary bush and fireworks (1:05-1:15). Picks up at 'But the parade bus had one more stop.'",
+   "switch": [
+    "\"In this town, everybody wins. Except my team. And I'm the manager. I'm twelve.\" (hook, hero and problem in 4 s)",
+    "\"Every week, Pigeon Park's keeper lands on our crossbar and stares at me.\" (villain face by 20 s)",
+    "\"Sunday we play first place. I just signed the pigeon.\" (hero choice plus a comment trigger)"
+   ]
+  },
+  "01_ronaldo_vs_messi_v4": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 8,
+    "clarity": 8,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 7,
+    "boom": 7,
+    "outcome": 8,
+    "finish": 6,
+    "makes_sense": 7,
+    "can_make": 8,
+    "heart": 8,
+    "tell_a_friend": 7
+   },
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "rule_breaks": [],
+   "weak_lines": [
+    "plan-one beach ball never comes back",
+    "deal unclear on the nod line",
+    "'Ronaldo was too drained to stand.' convenient",
+    "'Turns out the power doesn't care who jumps.' could be punchier",
+    "last line is an open share ask"
+   ],
+   "switch": [
+    "Plan one: ... I kept it. Ball boys keep every ball. (use it in the climax)",
+    "He pointed at the big screen, then at Mom. Deal: she'd finally see me up there.",
+    "Now the best player alive is a ball boy. And Messi's shopping for a second bucket."
+   ]
+  },
+  "01_ronaldo_vs_messi_v3": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 6,
+    "clarity": 7,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 6,
+    "boom": 6,
+    "outcome": 8,
+    "finish": 7,
+    "makes_sense": 6,
+    "can_make": 7,
+    "heart": 7,
+    "tell_a_friend": 7
+   },
+   "verdict": "ROTTEN",
+   "switch": []
+  }
+ }
+}

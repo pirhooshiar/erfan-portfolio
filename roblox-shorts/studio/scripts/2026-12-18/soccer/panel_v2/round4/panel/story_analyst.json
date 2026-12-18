@@ -1,0 +1,37 @@
+{
+ "analyst": "Story Analyst",
+ "round": "R4 (cold, session_01FdnFrSbGbRMMsqbZ8UPw5s; v5 alone, label W; brief with D16 note)",
+ "scripts": {
+  "01_ronaldo_vs_messi_v5": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 8,
+    "clarity": 6,
+    "bad_guy": 8,
+    "momentum": 8,
+    "jokes": 7,
+    "boom": 7,
+    "outcome": 8,
+    "finish": 5,
+    "makes_sense": 6,
+    "can_make": 7,
+    "heart": 7,
+    "tell_a_friend": 7
+   },
+   "verdict": "FRESH",
+   "rule_breaks": [
+    "'Mom runs the nacho stand. She's never seen me on the big screen.' Rule 4: stake at ~16 s"
+   ],
+   "weak_lines": [
+    "cape never used",
+    "'secret weapon' vs plan one without Milo",
+    "deal: how can Messi promise the big screen",
+    "'power' then 'gold' inconsistent",
+    "nacho geography",
+    "why does Milo's jump count without a goal",
+    "last line unclear"
+   ],
+   "switch": []
+  }
+ }
+}

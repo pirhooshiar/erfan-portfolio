@@ -33,19 +33,21 @@ horror-mystery arcs (3 parts, back-to-back days; `series_plan.md`). The Head Cri
 |---|---|---|---|
 | 1 | **Writers' Pool** (5 genre desks × 2, one script each) | **Outline table first** (`writers_engine.md` §1), then the narration. 10 new scripts. Each starts with `# Action: ___ (lever: ___)`, ~200–300 words, follows the beat map (`managers/hype_editor.md`) and LESSONS → Writers' Room. **Variety rule:** the 10 cover at least 5 themes (funny, spooky, heart, superpower, school, family, mystery…), no premise from `IDEAS.md [used]` or past episodes, at least 3 from the IDEAS bank and at least 3 brand new. **At least 3 built on a current trend** from `studio/research/roblox_trends.md` (mechanic, never a game's name). **At most 1 school-bully villain**; rotate villain types (LESSONS → Writers' Room); 1–2 feature the recurring main villain, **The Rulemaker** (D12; BLOKKO_SERIES.md). | `studio/scripts/<date>/drafts/NN_slug.txt` |
 | 2 | **`check_story.py`** | Filler, repeats, CTA rules. A FAIL goes back to its writer once, then is dropped. | — |
-| 3 | **Audience Panel** (6 Script Analysts, each in its **own subagent with only its brief + the scripts, no other notes**: Kid Viewer 10–12, Teen Viewer 13–15, Story Analyst, Retention Analyst, Production Analyst, Comedy Scout) | Each scores every script on the 10-point rubric below, votes **FRESH or ROTTEN**, names the **swipe line** (the exact line where they'd leave, or "none") and **the sag** (where it stops changing and where it picks up), and writes the top 3 "switch this" notes. | `studio/scripts/<date>/panel/<analyst>.json` |
+| 3 | **Audience Panel** (6 Script Analysts, plus the Soccer Critic on the soccer desk, each in its **own subagent with only its brief, the story rules below + the scripts, no other notes**: Kid Viewer 10–12, Teen Viewer 13–15, Story Analyst, Retention Analyst, Production Analyst, Comedy Scout) | Each scores every script on the 10-point rubric below, votes **FRESH or ROTTEN**, names the **swipe line** (the exact line where they'd leave, or "none") and **the sag** (where it stops changing and where it picks up), and writes the top 3 "switch this" notes. | `studio/scripts/<date>/panel/<analyst>.json` |
 | 4 | **Shortlister** | `python3 pipeline/tomatometer.py studio/scripts/<date>` ranks by Tomatometer (% FRESH), then average score; keeps the **top 3** (breaks ties for variety: not 3 of one theme). | `shortlist.md` |
 | 5 | **Genre Critics** (the one for each script's desk) + **Story Critic** | Each genre critic answers with the **weighted table + total + the 3 most valuable fixes as rewritten lines** (never a whole rewrite). Weights: Hook ×2, Momentum ×2, Jokes ×1.5, Finish ×1.5, rest ×1. The Story Critic compares and picks **2**. | `critic.md` |
 | 6 | **Script Editor** + **Punch-up Writer** | Editor: applies the critic fixes; rewrites every join to But / So / Except; fills a sag with an inserted beat (`writers_engine.md` §4); checks each outline row really happens. Punch-up Writer: one pass for jokes only (≤ 10 s apart, running gag pays off). Runs `check_story.py`. | `final/<slug>.txt` |
 | 7 | **Head Critic** | Final read. **Certified Fresh** only if the weighted total ≥ 8.0, no line below 6, and all 9 story criteria score ≥ 8 (great hook, great plot, great story building, great outcome, great finish). Otherwise back to the Editor (max 2 rounds; then the script goes to the bank as "almost"). Ranks the 2: **main** vs **backup**, and says whether a 3rd post that day is worth it. | `verdict.md` |
 | 8 | **Slate Keeper** | Puts Certified Fresh scripts on `studio/scripts/SLATE.md`: next 7 days, each day **main + backup**. Best ones first; spreads themes across the week; keeps the A/B test plan (`AB_TESTS.md`) in mind. | `SLATE.md` |
 
+Critics run as local background subagents (Agent tool), never as separate sessions — the owner sees every session in their sidebar.
+
 When the slate is full 7 days ahead, the pool still writes 10 a day; new winners replace weaker slate
 entries or go to the bank (`studio/scripts/BANK.md`). Unused Certified Fresh scripts never expire.
 
 ## The rubric (each 1–10, every analyst)
 1. **Hook:** the first 3 s make a kid stop scrolling ("In this world…" rule, instantly clear).
-2. **Clarity:** a new viewer understands the rule, the hero and his problem within 10 s. No recap needed.
+2. **Clarity:** a new viewer understands the rule, the hero and his problem **plus the stake** within 10 s. No recap needed. (The world's rule, yes; its catch, no: see the story rules below.)
 3. **Bad guy:** a clear villain (or problem with a face) by 20 s.
 4. **Momentum:** from 0:30 to 1:10 every line moves the plot. No stalling, repeating, mood-only lines.
 5. **Jokes:** dumb jokes kids like, about one every 10 s, in the middle too.
@@ -58,6 +60,18 @@ entries or go to the bank (`studio/scripts/BANK.md`). Unused Certified Fresh scr
 
 11. **Heart:** did I feel something (sad, warm, proud)? Is there someone the hero could lose? *(rubric v2, Dec 18)*
 12. **Tell a friend:** is the premise so twisty or ironic I'd explain it at recess? *(rubric v2, Dec 18)*
+
+**Story rules every analyst scores against (owner, Dec 18; `studio/research/retention_audit_2026-12-18.md`).** A break
+caps **makes sense** (and, for the Retention Analyst, **momentum**) at 6 and goes in the switch notes with the exact line:
+- **Discover the weakness at the climax.** Never explain a rule, catch or weakness early "so it makes sense later"; reveal it
+  at the moment it's used. A **clue** shown early as an odd detail is fine (ep07's tucked-in blanket paying off at 49 s);
+  an **explained** rule early is not (VAR's tiny print, Sneeze's "the catch: keep your eyes open"). Dramatic irony
+  (the viewer knows, a character doesn't) is fine.
+- **No line contradicts the line before it** (VAR's "he wants a highlight" / "a goal that counts is boring").
+- **The hero's entry line is strong**: his first line says who he is and what's wrong, with a joke or a sting.
+- **The hero's problem plus stake by ~10 s.** World gags and side characters don't count.
+- **Cut slow lines.** A slow line moves the hero's problem, lands a joke that pays off, or pays off a plant, or it goes.
+- **No one-off side characters** (used once, never back), unless it's the best joke in the script.
 
 **Tone rule:** **Advertiser-safe, not babyish** (owner, Dec 18: "don't make it super kid-friendly… just make sure it doesn't swear… beep it out… we don't want to get demonetized… don't make it dumb"). Score down anything babyish or "dumb" as hard as anything unsafe. **Audience: kids AND teens (D14, Dec 18):** write so a 15-year-old would send it to a friend: dry, quick, a little dark, self-aware; fewer emoji; no "tucks me in"-style baby beats.
 
@@ -75,7 +89,11 @@ in the top half, the panel is miscalibrated: fix the rubric, not the scripts (`s
 - **Kid Viewer 10–12 and Teen Viewer 13–15 (play Roblox every day; D14, core audience 10–14 that must also work for 15):** where would I swipe away? What's funny? What's confusing? The younger one flags words that are too hard; the teen flags anything "cringe", babyish or lovey-dovey (cute endings, "tell me your fears" CTAs) and asks "would I send this to a friend?"
 - **Comedy Scout:** quotes every joke with its second-mark; flags any gap over 10 s.
 - **Story Analyst:** plot logic, beat map timing, setup → payoff.
-- **Retention Analyst:** first 3 s, the 30–40 s danger zone (where ep01–06 lost ~40%), pace, the ending loop.
+- **Retention Analyst:** first 3 s, the hero's problem plus stake by ~10 s, the 30–40 s danger zone (where ep01–06 lost ~40%),
+  pace, slow lines, the ending loop. Never asks a writer to "state the rule where it's planted": a catch explained early
+  is a slow line and spoils the climax (it broke VAR, Dec 18). Ask for a clue instead.
+- **Soccer Critic (soccer desk only, D16):** football fan, 15–20: is the news current, would real fans repost the joke,
+  is every football action stageable; flags invented quotes or stats in a real player's mouth.
 - **Production Analyst:** can we animate it in the pure Roblox look on budget; storyboard risks (lines that
   name details a picture must show).
 

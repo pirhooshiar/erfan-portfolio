@@ -1,0 +1,33 @@
+{
+ "analyst": "Soccer Critic",
+ "round": "R5 (cold, session_01FdnFrNeYSggtP2Fbohc5CA; v6 alone, label V; brief with D16 note)",
+ "scripts": {
+  "01_ronaldo_vs_messi_v6": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 7,
+    "clarity": 6,
+    "bad_guy": 7,
+    "momentum": 7,
+    "jokes": 7,
+    "boom": 6,
+    "outcome": 8,
+    "finish": 6,
+    "makes_sense": 6,
+    "can_make": 7,
+    "heart": 7,
+    "tell_a_friend": 7
+   },
+   "verdict": "ROTTEN",
+   "rule_breaks": [],
+   "weak_lines": [
+    "deal never stated",
+    "plan one no aim",
+    "Mom at touchline never saw him",
+    "Ronaldo nod flat",
+    "last line confusing"
+   ],
+   "switch": []
+  }
+ }
+}

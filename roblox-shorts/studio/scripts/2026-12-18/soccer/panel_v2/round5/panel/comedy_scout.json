@@ -1,0 +1,36 @@
+{
+ "analyst": "Comedy Scout",
+ "round": "R5 (cold, session_01FdnFrNkU8tFuFzFZcWcttE; v6 alone, label V; brief with D16 note)",
+ "scripts": {
+  "01_ronaldo_vs_messi_v6": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 7,
+    "clarity": 6,
+    "bad_guy": 7,
+    "momentum": 8,
+    "jokes": 6,
+    "boom": 6,
+    "outcome": 8,
+    "finish": 6,
+    "makes_sense": 6,
+    "can_make": 8,
+    "heart": 6,
+    "tell_a_friend": 7
+   },
+   "verdict": "ROTTEN",
+   "rule_breaks": [],
+   "weak_lines": [
+    "joke gap ~43-66 s",
+    "deal has no cost",
+    "'Sixty thousand people booed' mood",
+    "'Messi held out his hand' unclear",
+    "'Waiting.' mood",
+    "twist guessable",
+    "Milo didn't score, so why does his jump work",
+    "last line ambiguous"
+   ],
+   "switch": []
+  }
+ }
+}

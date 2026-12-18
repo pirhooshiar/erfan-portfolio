@@ -1,0 +1,221 @@
+{
+ "analyst": "Soccer Critic (fan, 15-20)",
+ "round": "merged: R1 votes for every bank script (04_wildcard included) + R3 votes for 01_ronaldo_vs_messi_v4/v3 (latest blind round)",
+ "scripts": {
+  "01_ronaldo_vs_messi_v2": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 8,
+    "clarity": 6,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 7,
+    "boom": 7,
+    "outcome": 7,
+    "finish": 7,
+    "makes_sense": 6,
+    "can_make": 3,
+    "heart": 6,
+    "tell_a_friend": 8
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "none",
+   "sag": "The hero's stake ('She's never once seen me on the big screen') only arrives around 25 s. The plans section moves well. Momentum dips at 'Messi chased me across the pitch, cape flapping.' and picks up again at the landing.",
+   "rule_breaks": [
+    "HARD RULE (no invented quotes): \"Hold this under his landing, kid. You'll be on the jumbotron.\" is put in Messi's mouth",
+    "HARD RULE (no invented quotes): \"Give me the bucket.\" is said by Messi",
+    "HARD RULE (obvious parody, no likeness): real names with Messi as a scheming villain reads as a real person being smeared, not parody",
+    "HARD RULE (length): 297 words / ~99 s",
+    "Rule 4: the hero's own problem and stake come at line 9 (~25 s)"
+   ],
+   "weak_lines": [
+    "\"I kicked his old beach ball straight into his face.\": a ball into a real, named player's face is an advertiser and likeness risk",
+    "\"Messi grinned under his cape.\": the cape is never explained",
+    "\"Plan three: someone nobody notices. Me.\": doesn't sharpen anything after 'the backup ball'",
+    "\"That's when we found out: whoever lands the jump keeps the power.\": works as a climax reveal, but told after the fact instead of shown",
+    "\"Send this to the friend who still says Messi's better.\": too openly a share request; GOAT-debate bait aimed at a real person"
+   ],
+   "switch": [
+    "Swap the real names for obvious parody characters: \"In this world, Captain Siuuu is the best player alive. And Little Ten wants him gone.\"",
+    "Pull the stake forward: \"I'm Milo, the ball boy. My mom runs the nacho stand. She's never once seen me on the big screen.\" as lines 3-4",
+    "Make the finish hidden: \"Now everyone wants ME gone. And I still haven't learned to head the ball.\""
+   ]
+  },
+  "03_news_story_a": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 6,
+    "clarity": 4,
+    "bad_guy": 5,
+    "momentum": 5,
+    "jokes": 8,
+    "boom": 7,
+    "outcome": 3,
+    "finish": 7,
+    "makes_sense": 4,
+    "can_make": 6,
+    "heart": 5,
+    "tell_a_friend": 7
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "Move two: he played the Christmas song at double speed.",
+   "sag": "Stops changing from 'Move one' through 'Move three'. April Santa and the future-self reveal pick it back up; the last three lines go fuzzy.",
+   "switch": [
+    "Fix the contradiction: \"Red and white. Never top at Christmas. Until Saturday. Four-one. Top of the table.\"",
+    "Cut Move two and use: \"Move two: he moved my chair one inch closer to the bin. Every day.\"",
+    "Land the ending: \"Future me handed me a cold sprout. 'See you in April.'\""
+   ]
+  },
+  "02_everybody_wins_except_final": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 7,
+    "clarity": 7,
+    "bad_guy": 5,
+    "momentum": 7,
+    "jokes": 8,
+    "boom": 7,
+    "outcome": 6,
+    "finish": 8,
+    "makes_sense": 6,
+    "can_make": 6,
+    "heart": 7,
+    "tell_a_friend": 7
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "none",
+   "sag": "Sags at 'The mayor declared a public holiday. For one win.'; picks up at 'But the parade bus had one more stop. Pigeon Park.'",
+   "switch": [
+    "Keep the swap rule as a clue only: \"Every week the pigeon mails us a card. 'See you at the dump.'\" Cut the explained rule and reveal the swap when the bus turns",
+    "Cut the mayor and replace it with: \"The pigeon sent a card. 'Enjoy it.'\"",
+    "Rename the club to avoid the real nickname: \"In this town, everybody wins. Except Rusty Kettles FC.\""
+   ]
+  },
+  "01_ronaldo_vs_messi_pt1": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 7,
+    "clarity": 5,
+    "bad_guy": 7,
+    "momentum": 5,
+    "jokes": 6,
+    "boom": 3,
+    "outcome": 3,
+    "finish": 2,
+    "makes_sense": 3,
+    "can_make": 2,
+    "heart": 5,
+    "tell_a_friend": 6
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "His map of Miami said \"YEAR BY YEAR\" in red marker.",
+   "sag": "Stalls from 'Two accountants still argue' through the Miami map; picks up a little at the plans, then dies on a tripped-into ending and 'Part two is coming.'",
+   "switch": [
+    "Delete the fine-print line and reveal it at the landing: \"I spun twice and landed. Arms out. And the gold light went into ME.\"",
+    "Replace the trip with a choice: \"I kicked the beach ball from plan one straight at the bucket.\"",
+    "Cut the accountants and Miami lines; enter at line 3: \"I'm Milo, the ball boy. My mom runs the nachos. She's never seen me on the big screen.\""
+   ]
+  },
+  "04_wildcard": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 9,
+    "clarity": 7,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 9,
+    "boom": 8,
+    "outcome": 8,
+    "finish": 6,
+    "makes_sense": 6,
+    "can_make": 7,
+    "heart": 7,
+    "tell_a_friend": 9
+   },
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "sag": "Small sag at 'Everyone gets one lucky call a year. Except me.' and 'My first goal. My first A...'. Picks up at 'Minute ten, I score a header.'",
+   "switch": [
+    "Turn the rule into a clue: \"His door has a sticker. 'NO SELF-REVIEW.'\" Reveal what it means only when the ball hits the window",
+    "Get the hero in sooner: \"In this world, VAR checks everything. Especially me.\" as line 1",
+    "End on a share trigger: \"Tag the friend whose goal VAR is still checking.\""
+   ]
+  },
+  "02_everybody_wins_except": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 6,
+    "clarity": 5,
+    "bad_guy": 3,
+    "momentum": 6,
+    "jokes": 7,
+    "boom": 5,
+    "outcome": 3,
+    "finish": 5,
+    "makes_sense": 6,
+    "can_make": 6,
+    "heart": 7,
+    "tell_a_friend": 6
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "A nature-documentary voice whispered from a bush.",
+   "sag": "Five world gags before the hero (~30 s). Sags again at the bush narrator. Picks up at 'But the parade bus had one more stop', then ends on a plain loss with no flip.",
+   "switch": [
+    "Get the hero in at line 2: \"In this town, everybody wins. Except my team. I'm the manager. I'm twelve.\"",
+    "Plant the villain early: \"Every week, Pigeon Park's keeper mails us a card. 'See you at the dump.'\"",
+    "End on a flip: \"Now we're last place. And first place has to play us Sunday.\""
+   ]
+  },
+  "01_ronaldo_vs_messi_v4": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 8,
+    "clarity": 8,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 8,
+    "boom": 6,
+    "outcome": 7,
+    "finish": 6,
+    "makes_sense": 7,
+    "can_make": 7,
+    "heart": 7,
+    "tell_a_friend": 7
+   },
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "rule_breaks": [],
+   "weak_lines": [
+    "cape lands before we know why",
+    "motive carried by a mime",
+    "bucket under Ronaldo: why does nobody notice?",
+    "hovering gold: why not back to Ronaldo?",
+    "explicit share ask"
+   ],
+   "switch": [
+    "Messi said if I did it, I'd be on the big screen. Mom's never seen me there.",
+    "The gold spilled out and hung in the air, waiting for the next jump.",
+    "Now the best player alive is a ball boy. Check your squad. One of them is wearing a cape."
+   ]
+  },
+  "01_ronaldo_vs_messi_v3": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 6,
+    "clarity": 8,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 7,
+    "boom": 6,
+    "outcome": 8,
+    "finish": 8,
+    "makes_sense": 6,
+    "can_make": 7,
+    "heart": 7,
+    "tell_a_friend": 7
+   },
+   "verdict": "FRESH",
+   "switch": []
+  }
+ }
+}

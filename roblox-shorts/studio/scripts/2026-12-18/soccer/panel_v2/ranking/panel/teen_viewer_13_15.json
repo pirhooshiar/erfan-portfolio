@@ -1,0 +1,220 @@
+{
+ "analyst": "Teen Viewer 13-15",
+ "round": "merged: R1 votes for every bank script (04_wildcard included) + R3 votes for 01_ronaldo_vs_messi_v4/v3 (latest blind round)",
+ "scripts": {
+  "01_ronaldo_vs_messi_v2": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 8,
+    "clarity": 7,
+    "bad_guy": 8,
+    "momentum": 6,
+    "jokes": 7,
+    "boom": 7,
+    "outcome": 5,
+    "finish": 7,
+    "makes_sense": 5,
+    "can_make": 3,
+    "heart": 5,
+    "tell_a_friend": 7
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "none",
+   "sag": "Lines 4-8 stall with Ronaldo-power gags before Milo gets a problem. The plans (0:30-0:45) move fast. It sags at 'I looked for Mom. She wasn't cheering. She was looking at me.' and picks up again at the bucket fight.",
+   "rule_breaks": [
+    "\"Hold this under his landing, kid. You'll be on the jumbotron.\" breaks the HARD RULE: an invented quote put in a real footballer's mouth (Messi)",
+    "\"Give me the bucket.\" is another invented Messi quote (HARD RULE)",
+    "Problem plus stake land at ~0:08-0:09; okay, but 297 words, ~99 s, over the length cap (HARD RULE)"
+   ],
+   "weak_lines": [
+    "\"Messi grinned under his cape.\" The cape is never set up.",
+    "\"I looked for Mom. She wasn't cheering. She was looking at me.\" Mood line. Why does that make him run?",
+    "\"So I ran.\" With the bucket? Running away doesn't give him a plan.",
+    "\"I spun twice and landed. Arms out. Perfect.\" Why can the ball boy suddenly do the jump? Nothing sets up that he practised it.",
+    "\"Grandmas in row Z start doing push-ups.\" Funny, but world filler before the hero shows up.",
+    "\"Send this to the friend who still says Messi's better.\" Basically asking people to share, and it kicks off a fan war. Kinda cheap."
+   ],
+   "switch": [
+    "\"I'd practised that jump every night with the spare balls. Nobody ever watched.\" (plant it early, around 0:10)",
+    "\"Messi grinned. 'Bucket. Now.'\" Swap in a parody name like 'Mezzy' so no real player is quoted",
+    "\"Now the greatest of all time wants ME gone. And I'm still on ball duty.\""
+   ]
+  },
+  "03_news_story_a": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 7,
+    "clarity": 4,
+    "bad_guy": 5,
+    "momentum": 4,
+    "jokes": 6,
+    "boom": 5,
+    "outcome": 3,
+    "finish": 5,
+    "makes_sense": 4,
+    "can_make": 6,
+    "heart": 4,
+    "tell_a_friend": 5
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "Move two: he played the Christmas song at double speed.",
+   "sag": "Stops changing at 'Move one' (~0:40); only picks up at the bedroom-door reveal, too late.",
+   "switch": [
+    "\"In this world, the league table is your dinner table. And I'm the only fan in my family sitting at the top.\"",
+    "Cut April Santa. Use: \"Uncle Dave just smiled and said, 'See you at Easter.'\"",
+    "\"I looked under my chair. It said 'Valid until April.' It was April.\" (reveal it at the end)"
+   ]
+  },
+  "02_everybody_wins_except_final": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 7,
+    "clarity": 7,
+    "bad_guy": 5,
+    "momentum": 6,
+    "jokes": 8,
+    "boom": 6,
+    "outcome": 5,
+    "finish": 7,
+    "makes_sense": 6,
+    "can_make": 7,
+    "heart": 6,
+    "tell_a_friend": 6
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "none",
+   "sag": "Sags in the grandpa scarf section (~0:55-1:00) and the parade lines; picks up at 'But the parade bus had one more stop.'",
+   "switch": [
+    "\"Day three, I signed a fridge in goal. Ten-year contract. It's still on our team.\" (plants the betrayal)",
+    "\"Both goals bounced off the fridge. My fridge. My signing.\"",
+    "\"In this town, everybody wins. Except us. Tag the team that's next.\""
+   ]
+  },
+  "01_ronaldo_vs_messi_pt1": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 8,
+    "clarity": 6,
+    "bad_guy": 8,
+    "momentum": 5,
+    "jokes": 7,
+    "boom": 4,
+    "outcome": 3,
+    "finish": 3,
+    "makes_sense": 4,
+    "can_make": 2,
+    "heart": 5,
+    "tell_a_friend": 6
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "His map of Miami said \"YEAR BY YEAR\" in red marker.",
+   "sag": "Lines 3-15 are world-building and Messi lore before the plan starts (~0:45). Picks up a bit at the bucket, then ends on 'Part two is coming.'",
+   "switch": [
+    "Cut the fine-print line. Reveal it at the end: \"Turns out whoever lands the jump keeps the power. Nobody told me that.\"",
+    "\"I didn't trip. I kicked the beach ball at Messi and jumped.\"",
+    "\"Now Messi wants the ball boy gone. Good luck. I can jump through roofs now.\""
+   ]
+  },
+  "04_wildcard": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 9,
+    "clarity": 6,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 8,
+    "boom": 8,
+    "outcome": 8,
+    "finish": 7,
+    "makes_sense": 6,
+    "can_make": 7,
+    "heart": 7,
+    "tell_a_friend": 9
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "none",
+   "sag": "Sags around 'I kept scoring. He kept rewinding. Forty times.' / 'The fans' beards reached the grass.' (~1:15). Picks up at 'So I scored with zero celebration.' Hero shows up late (~0:25).",
+   "switch": [
+    "\"In this world, VAR checks everything. And it has never let me score.\" (as line 2, hero by 3 s)",
+    "Cut the door fine print early. At the climax: \"Then I saw it. The one screen VAR never checks. Its own.\"",
+    "\"Somewhere, VAR is still checking your last goal. Tag the friend it robbed.\""
+   ]
+  },
+  "02_everybody_wins_except": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 6,
+    "clarity": 5,
+    "bad_guy": 4,
+    "momentum": 6,
+    "jokes": 8,
+    "boom": 5,
+    "outcome": 4,
+    "finish": 5,
+    "makes_sense": 6,
+    "can_make": 7,
+    "heart": 6,
+    "tell_a_friend": 5
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "A nature-documentary voice whispered from a bush.",
+   "sag": "5 lines of world gags before the team; hero at ~0:22. Sags at the parade/documentary bit (~1:00); picks up at 'But the parade bus had one more stop.'",
+   "switch": [
+    "\"In this town, everybody wins. Except my team. And I'm the manager.\"",
+    "Cut the documentary bush. Use: \"The mayor gave us a trophy made from a paper cup. It leaked.\"",
+    "\"In this town, everybody wins. Except us. Guess who's moving in next to the dump.\""
+   ]
+  },
+  "01_ronaldo_vs_messi_v4": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 8,
+    "clarity": 7,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 7,
+    "boom": 7,
+    "outcome": 7,
+    "finish": 6,
+    "makes_sense": 7,
+    "can_make": 8,
+    "heart": 7,
+    "tell_a_friend": 8
+   },
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "rule_breaks": [],
+   "weak_lines": [
+    "'And Messi bought a cape.' doesn't say he's the villain",
+    "beach ball never pays off",
+    "the nod/bribe line is too vague",
+    "'The gold spilled out and hung in the air.' why?",
+    "'Send this to your friend...' direct share ask, try-hard"
+   ],
+   "switch": [
+    "He pointed at the big screen. Then at Mom. 'Bucket for a close-up' was the deal. I nodded. (narration)",
+    "Messi ran for the jump. I booted the beach ball at his feet. He spun and landed. In Mom's nachos.",
+    "Now the best player alive is a ball boy. And Messi wants me gone. Check the next ball boy you see for a cape."
+   ]
+  },
+  "01_ronaldo_vs_messi_v3": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 6,
+    "clarity": 8,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 6,
+    "boom": 6,
+    "outcome": 8,
+    "finish": 8,
+    "makes_sense": 6,
+    "can_make": 8,
+    "heart": 7,
+    "tell_a_friend": 8
+   },
+   "verdict": "FRESH",
+   "switch": []
+  }
+ }
+}

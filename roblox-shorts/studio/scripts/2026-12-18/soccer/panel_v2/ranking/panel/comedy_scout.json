@@ -1,0 +1,227 @@
+{
+ "analyst": "Comedy Scout",
+ "round": "merged: R1 votes for every bank script (04_wildcard included) + R3 votes for 01_ronaldo_vs_messi_v4/v3 (latest blind round)",
+ "scripts": {
+  "01_ronaldo_vs_messi_v2": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 7,
+    "clarity": 6,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 6,
+    "boom": 7,
+    "outcome": 6,
+    "finish": 8,
+    "makes_sense": 6,
+    "can_make": 3,
+    "heart": 6,
+    "tell_a_friend": 8
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "none",
+   "sag": "Lines 4-9 (~10-27 s) are only world gags before Milo's problem at ~27 s. Stalls again ~42-62 s ('Plan three' through 'The grandmas sat down'): the bucket setup has no jokes. Picks up at 'I looked for Mom' (~69 s).",
+   "rule_breaks": [
+    "'My mom runs the nacho stand. She's never once seen me on the big screen.' (~27 s): rule 4",
+    "'\"Hold this under his landing, kid. You'll be on the jumbotron.\"': HARD rule, invented quote attributed to a real footballer (Messi), cast as a real-name villain with no clear parody",
+    "297 words / ~99 s: HARD rule, over ~90 s"
+   ],
+   "weak_lines": [
+    "'Messi grinned under his cape.': the cape was never planted",
+    "'I kicked his old beach ball straight into his face.': why is the plan-one beach ball still on the pitch?",
+    "'That's when we found out: whoever lands the jump keeps the power.': passive voiceover; show it, don't announce it",
+    "'Ronaldo just stared at me. So did Messi.': flat beat",
+    "'Plan three: someone nobody notices. Me.': 'nobody notices' repeats 'backup ball'"
+   ],
+   "switch": [
+    "In this world, the best striker alive is Captain Leap. And the Caped Ten wants him gone.",
+    "I'm Milo, the ball boy. My mom runs the nacho stand, and she's never once seen me on the big screen.",
+    "He handed me a glowing bucket. It hummed like a microwave full of bees."
+   ],
+   "joke_map": "parking lot ~10 s | weather report ~13 s | row Z push-ups ~19 s | backup ball ~22 s | beach ball into the wind ~34 s | roof orbits the moon ~40 s | GAP ~40-62 s (22 s) FLAG | grandmas sat down ~62 s | GAP ~62-76 s (14 s) FLAG | beach ball in his face ~76 s | row Z push-ups ~89 s | Mom dropped her nachos ~92 s"
+  },
+  "03_news_story_a": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 6,
+    "clarity": 4,
+    "bad_guy": 4,
+    "momentum": 6,
+    "jokes": 7,
+    "boom": 8,
+    "outcome": 3,
+    "finish": 5,
+    "makes_sense": 4,
+    "can_make": 6,
+    "heart": 5,
+    "tell_a_friend": 6
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "Six points clear. Top on Christmas, guaranteed.",
+   "sag": "The opening ~35 s is setup with no threat; Uncle Dave at ~40 s. Picks up with April Santa (~62 s), then muddy after 'Practice.'",
+   "switch": [
+    "Red and white. Top of the league. And every year, we fall apart in April.",
+    "He took off his beard. It was me. Ten years older. Same eye twitch. Holding a cold sprout.",
+    "Top at Christmas, kids' table by May. Tag the fan who needs a paper bag."
+   ],
+   "joke_map": "gaps flagged ~29-45 s (16 s) and ~82-100 s (18 s)"
+  },
+  "02_everybody_wins_except_final": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 7,
+    "clarity": 6,
+    "bad_guy": 4,
+    "momentum": 8,
+    "jokes": 9,
+    "boom": 6,
+    "outcome": 4,
+    "finish": 7,
+    "makes_sense": 5,
+    "can_make": 7,
+    "heart": 7,
+    "tell_a_friend": 7
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "none",
+   "sag": "Barely sags. The only stall is after 'Fifty-one years' (~95 s), where the fine-print re-read is an exposition dump.",
+   "switch": [
+    "Red Devils? Eleven games, zero wins. Pigeon Park? Eleven games, zero goals.",
+    "Their new manager? Me. I'm twelve. Lose to Pigeon Park, and we live behind the dump.",
+    "In this town, everybody wins. Except us. Tag the friend whose team is next."
+   ],
+   "joke_map": "joke every 2-6 s until ~89 s | GAP ~89-105 s (16 s) FLAG"
+  },
+  "01_ronaldo_vs_messi_pt1": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 7,
+    "clarity": 5,
+    "bad_guy": 7,
+    "momentum": 5,
+    "jokes": 6,
+    "boom": 3,
+    "outcome": 3,
+    "finish": 3,
+    "makes_sense": 4,
+    "can_make": 2,
+    "heart": 5,
+    "tell_a_friend": 6
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "His map of Miami said \"YEAR BY YEAR\" in red marker.",
+   "sag": "Stalls ~37-47 s on Messi lore. Never really picks up, because the ending was given away at ~21 s.",
+   "switch": [
+    "Cut 'Fine print: whoever lands the jump keeps that power.' and replace it with: When he lands it, the whole stadium gets stronger. Even the hot dogs.",
+    "I didn't trip. I kicked the beach ball at the bucket, and jumped after it.",
+    "Now the Caped Ten wants the ball boy gone. Tag the friend who'd hand him the bucket."
+   ],
+   "joke_map": "GAPs ~13-27 s (14 s), ~27-50 s (23 s), ~57-73 s (16 s) FLAG"
+  },
+  "04_wildcard": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 9,
+    "clarity": 7,
+    "bad_guy": 8,
+    "momentum": 8,
+    "jokes": 8,
+    "boom": 7,
+    "outcome": 8,
+    "finish": 7,
+    "makes_sense": 6,
+    "can_make": 6,
+    "heart": 7,
+    "tell_a_friend": 8
+   },
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "sag": "Dips ~21-37 s (fine print, 'lucky call', 'first A' are explaining). Picks up at 'Minute ten, I score a header' (~44 s) and holds.",
+   "switch": [
+    "Four hundred screens. Every one points out. Not one points at him.",
+    "He doesn't want fair calls. He wants the longest review in history.",
+    "Ivy unfolds the banner. She sticks on one more word, in giant glitter: 'AGAIN.'"
+   ],
+   "joke_map": "GAP ~18-34 s (16 s) FLAG; otherwise every 3-8 s"
+  },
+  "02_everybody_wins_except": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 6,
+    "clarity": 5,
+    "bad_guy": 3,
+    "momentum": 7,
+    "jokes": 8,
+    "boom": 5,
+    "outcome": 3,
+    "finish": 7,
+    "makes_sense": 5,
+    "can_make": 7,
+    "heart": 7,
+    "tell_a_friend": 6
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "Except Red Devils FC.",
+   "sag": "First ~27 s are world gags with no hero. Picks up at 'Me. I'm twelve.'; sags again at the documentary bush (~64 s).",
+   "switch": [
+    "In this town, everybody wins. Except my team. I'm the manager. I'm twelve.",
+    "Both goals bounced off the fridge. The fridge I signed.",
+    "Sunday we play first place. Lose, and we move again. Behind the dump's dump."
+   ],
+   "joke_map": "GAPs ~15-31 s (16 s) and ~88-100 s (12 s) FLAG"
+  },
+  "01_ronaldo_vs_messi_v4": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 7,
+    "clarity": 8,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 6,
+    "boom": 7,
+    "outcome": 7,
+    "finish": 6,
+    "makes_sense": 6,
+    "can_make": 8,
+    "heart": 7,
+    "tell_a_friend": 7
+   },
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "rule_breaks": [
+    "'But I'd practised it every night. With nobody watching.' Rule 5: repeats the plant at the climax"
+   ],
+   "weak_lines": [
+    "'Messi spun and landed. In Mom's nachos.' he 'landed', so why no power?",
+    "'Now the best player alive is a ball boy.' never set up that the jump makes you best player",
+    "nod/bribe unclear",
+    "'him' in the last line ambiguous; explicit share ask"
+   ],
+   "switch": [
+    "Messi spun, slipped, and landed face-first in Mom's nachos.",
+    "Five hundred empty-pitch nights. Tonight, sixty thousand watched.",
+    "Now Messi has a new cape. And it's my size."
+   ],
+   "joke_map": "~5s grandmas push-ups | ~7s Messi bought a cape | GAP 7-26s | ~26s beach ball into the wind | ~32s fridge full of bees | GAP 32-45s | ~45s grandmas sat down | ~52s Mom saw me as the bad guy | GAP 52-70s | ~70s Messi lands in nachos | ~79s grandmas push-ups callback"
+  },
+  "01_ronaldo_vs_messi_v3": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 6,
+    "clarity": 8,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 6,
+    "boom": 6,
+    "outcome": 8,
+    "finish": 7,
+    "makes_sense": 6,
+    "can_make": 8,
+    "heart": 7,
+    "tell_a_friend": 7
+   },
+   "verdict": "FRESH",
+   "switch": []
+  }
+ }
+}

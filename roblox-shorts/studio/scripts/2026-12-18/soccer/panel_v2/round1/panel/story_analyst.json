@@ -1,0 +1,171 @@
+{
+ "analyst": "Story Analyst",
+ "scripts": {
+  "01_ronaldo_vs_messi_v2": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 8,
+    "clarity": 6,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 7,
+    "boom": 6,
+    "outcome": 5,
+    "finish": 6,
+    "makes_sense": 6,
+    "can_make": 3,
+    "heart": 5,
+    "tell_a_friend": 7
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "none",
+   "sag": "Setup gags hold until 'Messi tried everything.' Runs well through the bucket. Wobbles at 'She wasn't cheering. She was looking at me.' because his reason for running is unclear; comes back at the gold landing.",
+   "rule_breaks": [
+    "\"Hold this under his landing, kid. You'll be on the jumbotron.\": HARD rule, invented quote from a real footballer, cast as the villain.",
+    "\"Messi grinned under his cape. 'Give me the bucket.'\": HARD rule, another invented quote; the cape is a parody likeness of a real player cast as a villain.",
+    "297 words / ~99 s: HARD rule, over ~90 s / <=270 words."
+   ],
+   "weak_lines": [
+    "\"Me? I'm Milo. Everyone calls me 'the backup ball.'\" The nickname never pays off.",
+    "\"My mom runs the nacho stand. She's never once seen me on the big screen.\" The stake lands at ~25 s, past the ~10 s target.",
+    "\"Messi grinned under his cape.\" The cape was never set up.",
+    "\"She wasn't cheering. She was looking at me.\" Motive is muddy, so 'So I ran.' is not earned.",
+    "\"I kicked his old beach ball straight into his face.\" Kicking a real player's parody in the face is risky for advertisers.",
+    "\"I spun twice and landed. Arms out. Perfect.\" Why does he do the celebration? Not his choice, not set up. Reads as luck.",
+    "\"That's when we found out: whoever lands the jump keeps the power.\" Fine for rule 1, but told rather than shown.",
+    "\"Send this to the friend who still says Messi's better.\" A direct share ask plus fan-war bait. Not hidden."
+   ],
+   "switch": [
+    "\"Messi grinned under his cape. 'Give me the bucket.'\" -> \"The rival in the purple cape grinned. Captions: GIVE ME THE BUCKET.\" (made-up rival, no real name)",
+    "\"She wasn't cheering. She was looking at me.\" -> \"Mom wasn't cheering. She was looking at the bucket. Then at me. Like she didn't know me.\"",
+    "\"Send this to the friend who still says Messi's better.\" -> \"Now the guy in the cape wants ME gone. And I still haven't done the jump twice.\""
+   ]
+  },
+  "03_news_story_a": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 6,
+    "clarity": 4,
+    "bad_guy": 5,
+    "momentum": 5,
+    "jokes": 7,
+    "boom": 5,
+    "outcome": 3,
+    "finish": 5,
+    "makes_sense": 4,
+    "can_make": 7,
+    "heart": 5,
+    "tell_a_friend": 5
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "Uncle Dave supports Sky Blue City. Second place. Always.",
+   "sag": "13 lines of setup before a villain; stalls through 'Move one/two' at 0:40-1:00; April Santa briefly picks it up, then the future-self reveal muddies it.",
+   "switch": [
+    "\"Red and white. Six games without a win.\" -> \"Red and white. Twenty years at the kids' table.\"",
+    "\"Dad cried into the gravy.\" -> \"Even Dad, a Sky Blue fan, passed me the gravy. Shaking.\"",
+    "\"Top at Christmas gets the chair. Where will your team sit in May?\" -> \"Uncle Dave just set a place for me at the bin. In pen.\""
+   ]
+  },
+  "02_everybody_wins_except_final": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 7,
+    "clarity": 7,
+    "bad_guy": 6,
+    "momentum": 7,
+    "jokes": 8,
+    "boom": 6,
+    "outcome": 4,
+    "finish": 7,
+    "makes_sense": 6,
+    "can_make": 7,
+    "heart": 7,
+    "tell_a_friend": 6
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "none",
+   "sag": "Day 1-3 gags move well. Stalls at the parade; picks up at Pigeon Park; sags again in the closing fine-print re-read.",
+   "switch": [
+    "\"Then I read the fine print again. Now we're last place.\" -> \"Then I saw the pigeon's card on the dashboard. It said 'See you at the dump.' Signed: last place. That's us now.\"",
+    "\"The mayor declared a public holiday. For one win.\" -> (cut)",
+    "\"Grandpa already packed their bags.\" -> \"Grandpa's already untying the scarf. For their bus.\""
+   ]
+  },
+  "01_ronaldo_vs_messi_pt1": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 8,
+    "clarity": 7,
+    "bad_guy": 8,
+    "momentum": 6,
+    "jokes": 7,
+    "boom": 4,
+    "outcome": 3,
+    "finish": 3,
+    "makes_sense": 6,
+    "can_make": 2,
+    "heart": 5,
+    "tell_a_friend": 6
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "His map of Miami said \"YEAR BY YEAR\" in red marker.",
+   "sag": "Slow until 'Plan one' (~45 s); recovers through the bucket; dies on the trip and 'Part two is coming.'",
+   "switch": [
+    "\"Fine print: whoever lands the jump keeps that power.\" -> (cut; reveal it only at the landing)",
+    "\"But I tripped over the beach ball from plan one.\" -> \"I looked at Mom. Then I kicked the beach ball at the cape and ran under the light myself.\"",
+    "\"Part two is coming.\" -> \"Tomorrow's match, I'm the one they need to jump. And I'm the ball boy.\""
+   ]
+  },
+  "04_wildcard": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 9,
+    "clarity": 8,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 8,
+    "boom": 7,
+    "outcome": 8,
+    "finish": 7,
+    "makes_sense": 6,
+    "can_make": 7,
+    "heart": 7,
+    "tell_a_friend": 8
+   },
+   "verdict": "FRESH",
+   "swipe_line": "none",
+   "sag": "Drags slightly at 'Everyone gets one lucky call a year. Except me.' and the overturned firsts (~0:25). No real sag in 0:30-1:10.",
+   "switch": [
+    "\"But the fine print on his door: VAR can't review VAR.\" -> \"His door has one sticker nobody reads. Captions: DO NOT REFLECT.\"",
+    "\"Then Ivy pointed her whole arm at his door. The fine print.\" -> \"Ivy pointed at the booth. In the glass, I could see the four hundred screens. And me.\"",
+    "\"Everyone gets one lucky call a year. Except me.\" -> \"I'm Theo. VAR has a folder on me. It's thicker than Grandma.\""
+   ]
+  },
+  "02_everybody_wins_except": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 6,
+    "clarity": 5,
+    "bad_guy": 3,
+    "momentum": 7,
+    "jokes": 8,
+    "boom": 6,
+    "outcome": 4,
+    "finish": 6,
+    "makes_sense": 6,
+    "can_make": 8,
+    "heart": 7,
+    "tell_a_friend": 6
+   },
+   "verdict": "ROTTEN",
+   "swipe_line": "Except Red Devils FC.",
+   "sag": "First 20 s are world gags with no hero. Moves well from 'Day one' to the win; stalls at the documentary bush; picks up at 'one more stop.'",
+   "switch": [
+    "\"In this town, everybody wins.\" -> \"In this town, everybody wins. Except my team. And I'm the manager. I'm twelve.\"",
+    "\"A nature-documentary voice whispered from a bush.\" -> \"Even the pigeon from Pigeon Park sent flowers. The card said: 'See you Saturday.'\"",
+    "\"Sunday we play first place. What's the score, you think?\" -> \"Sunday we play first place. Grandpa says the fridge starts.\""
+   ]
+  }
+ },
+ "round": "R1 (Dec 18, blind, independent sessions)"
+}

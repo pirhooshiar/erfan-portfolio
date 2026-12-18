@@ -1,0 +1,35 @@
+{
+ "analyst": "Production Analyst",
+ "round": "R4 (cold, session_01FdnFrQz3G4Vc7Lz1nAX9Uj; v5 alone, label W; brief with D16 note)",
+ "scripts": {
+  "01_ronaldo_vs_messi_v5": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 7,
+    "clarity": 6,
+    "bad_guy": 9,
+    "momentum": 7,
+    "jokes": 7,
+    "boom": 7,
+    "outcome": 8,
+    "finish": 5,
+    "makes_sense": 6,
+    "can_make": 7,
+    "heart": 6,
+    "tell_a_friend": 7
+   },
+   "verdict": "ROTTEN",
+   "rule_breaks": [],
+   "weak_lines": [
+    "'secret weapon' for what",
+    "deal restates stake",
+    "hand: wide two-shot only",
+    "nacho geography: make it a touchline cart",
+    "Mom screaming skips big-screen payoff",
+    "Ronaldo unresolved",
+    "last line confusing"
+   ],
+   "switch": []
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "analyst": "Soccer Critic",
+ "round": "R4 (cold, session_01FdnFrPboG7UZRdgRV64FVX; v5 alone, label W; brief with D16 note)",
+ "scripts": {
+  "01_ronaldo_vs_messi_v5": {
+   "theme": "soccer",
+   "scores": {
+    "hook": 7,
+    "clarity": 6,
+    "bad_guy": 8,
+    "momentum": 7,
+    "jokes": 6,
+    "boom": 7,
+    "outcome": 8,
+    "finish": 5,
+    "makes_sense": 6,
+    "can_make": 8,
+    "heart": 6,
+    "tell_a_friend": 7
+   },
+   "verdict": "ROTTEN",
+   "rule_breaks": [],
+   "weak_lines": [
+    "passive entry line",
+    "no ref notices beach ball",
+    "big screen works after the drain?",
+    "deal unexplained",
+    "Ronaldo sidelined",
+    "last line a riddle",
+    "cape does nothing"
+   ],
+   "switch": []
+  }
+ }
+}
