@@ -20,7 +20,7 @@
 |---|---|---|---|---|
 | Writers' Room | Writers' Room Manager (`managers/story_manager.md`) | Head Writer | Hook Scout, **Writers' Pool (5 genre desks × 2: Comedy, Spooky, Heart, Superpower, Villain)**, **Audience Panel (Kid Viewer 8–10, Kid Viewer 11–13, Story Analyst, Retention Analyst, Production Analyst, Comedy Scout)**, **Shortlister**, **Genre Critics (5)**, **Story Critic**, **Punch-up Writer**, **Story Researcher**, **Script Editor**, **Head Critic**, **Slate Keeper**, **Hype Editor** (also checks the Voice), Series Keeper | `script.txt`, HOOKS.md, BLOKKO_SERIES.md |
 | Art | Art Manager (`managers/visual_manager.md`) | Art Lead | Character Keeper, Scene Painter, Face Artist | images, character refs |
-| Animation | Animation Manager (`managers/animation_manager.md`) | Animation Lead | Clip Animator, Motion QA | clips (`images/*.mp4`) |
+| Animation | Animation Manager (`managers/animation_manager.md`) | Animation Lead | Clip Animator, Motion QA, **Animation R&D Researcher** (`managers/animation_research.md`, every Monday: learns new techniques, teaches via `brain/ANIMATION_PLAYBOOK.md`, D17) | clips (`images/*.mp4`) |
 | Sound & Edit | Sound & Edit Manager (`managers/post_manager.md`) | Post Lead | Voice, Music Mixer, Editor | `audio_mix.mp3`, `final.mp4` |
 | Packaging | Packaging Manager (`managers/packaging_manager.md`) | Packaging Lead | Title Writer, Thumbnail Designer | `metadata.md`, `thumbnail.jpg` |
 | Audience & Growth | Growth Manager (`managers/data_manager.md`) | Community Lead (`managers/comment_manager.md`, hourly 24/7 Community Watch) | Analyst, Trend Scout (+ 3 live roast targets a week for the Roast lane, D15), Release Scheduler, **Test Planner** | reports, `comments.md`, post time |

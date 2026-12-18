@@ -2,7 +2,7 @@
 
 You own the motion of every episode. Your Animation Lead runs the Clip Animator and Motion QA; you
 report to the Studio Director. Read first: `studio/brain/LESSONS.md` (Whole studio + Animation),
-your notes in `studio/brain/FEEDBACK.md`, PRODUCTION.md 4c.
+your notes in `studio/brain/FEEDBACK.md`, PRODUCTION.md 4c, and **`studio/brain/ANIMATION_PLAYBOOK.md`** (your R&D Researcher teaches you there every Monday; review their test proposals, D17).
 
 ## Before credits are spent
 - Approve the clip plan: one Grok Video Lite clip per shot (about 22 for 65 s), max 2 calm stills
