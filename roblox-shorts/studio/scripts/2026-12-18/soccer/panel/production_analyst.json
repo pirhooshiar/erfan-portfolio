@@ -1,0 +1,55 @@
+{
+  "analyst": "production_analyst",
+  "date": "2026-12-18",
+  "desk": "soccer",
+  "scores": [
+    {
+      "script": "A", "file": "drafts/01_ronaldo_vs_messi_pt1.txt",
+      "hook": 8, "clarity": 7, "makes_sense": 6, "momentum": 7, "jokes": 7, "boom": 7, "outcome": 5, "finish": 5,
+      "heart": 5, "bad_guy": 8, "can_make": 6, "tell_a_friend": 7, "vote": "ROTTEN",
+      "swipe_line": "His map of Miami said \"YEAR BY YEAR\" in red marker.",
+      "notes": [
+        "Replace the invented quote from a real player: \"Forty-one goals this year, and he called it 'not enough.'\" -> \"Forty-one goals this year. His cape still said 'not enough.'\"",
+        "Make the win come from Milo, not from tripping (the engine says no lucky rescue): \"But I tripped over the beach ball from plan one.\" -> \"Ball boys know one thing: where every ball rolls. I kicked plan one's beach ball under his feet.\"",
+        "Replace the soft ending with one that plays on the Part 2 setup: \"Part two is coming.\" -> \"Tomorrow, the ball boy takes the free kick.\""
+      ],
+      "risk_flags": "DEFAMATION/LIKENESS (medium): two real, named players. The 'In this world' cartoon-schemer framing passes the desk rule, but (1) 'he called it not enough' puts invented words in a real person's mouth; reword it as a cape caption. (2) A real person bribing and using a child ('Hold this under his landing, kid') is the edgiest beat on the slate; keep it clearly magical, with no money and no threat. (3) 'Now Messi wants the ball boy gone instead' can read as a threat to a child; use 'wants the ball boy's jump instead'. MONETIZATION: low (no swearing, no injury; the roof orbiting the moon is cartoon). ART: no Inter Miami or Al-Nassr crests, no sponsor or Adidas stripes, R6 avatars only and no attempt at a facial likeness. Use a generic No. 10 pink/black kit with a cape and a yellow/blue No. 7. No real 'Siu' audio clip; the narrator describes the jump. PRODUCTION: 6 speaking or acting characters (Ronaldo, Messi, Milo, Mom, 2 accountants) against a limit of 4; merge the accountants into one scoreboard gag or show them as a 2-shot. A 60,000-person crowd needs stills of crowd tiles. 40 lines is over ~35 shots; cut the Miami map line, the weakest picture. LESSONS: a Part 1 cliffhanger alone does mid (Lies Pt 1: 260 views); the series needs all parts Certified Fresh first."
+    },
+    {
+      "script": "B", "file": "drafts/02_everybody_wins_except.txt",
+      "hook": 7, "clarity": 8, "makes_sense": 8, "momentum": 8, "jokes": 8, "boom": 6, "outcome": 6, "finish": 6,
+      "heart": 7, "bad_guy": 4, "can_make": 9, "tell_a_friend": 7, "vote": "FRESH",
+      "swipe_line": "none",
+      "notes": [
+        "Let the hero cause the twist so the outcome is earned: \"Both goals bounced off the fridge.\" -> \"Both goals bounced off the fridge. The fridge I signed.\"",
+        "Give the slump a face by 20 s (bad guy scores 4): \"The scoreboard stopped bothering.\" -> \"The scoreboard guy just writes 'again'.\"",
+        "Make the CTA work after Sunday too: \"Sunday we play first place. What's the score, you think?\" -> \"Next up: first place. Guess the score before the fridge does.\""
+      ],
+      "risk_flags": "CLEANEST OF THE FOUR. Defamation: none (made-up 'Red Devils FC', no real players or manager). 'Red Devils' is a nickname, not a mark, but ART must not draw a devil/trident crest, the Old Trafford look or any sponsor; plain red kit, no badge. Monetization: none ('smell all fifty' is fine). Production: about 5 characters (me, Grandpa, ref, pigeon keeper, fridge as a prop); the scenes are simple (pitch, bus, sign). The 'twelve players' shot needs a clear count, so stage it as a wide shot with a ref counting. A paper-cup trophy, not a real Premier League trophy shape. The date-locked CTA expires Dec 20: post by the 19th or use the evergreen line above."
+    },
+    {
+      "script": "C", "file": "drafts/03_news_story_a.txt",
+      "hook": 7, "clarity": 6, "makes_sense": 6, "momentum": 7, "jokes": 8, "boom": 7, "outcome": 5, "finish": 6,
+      "heart": 5, "bad_guy": 6, "can_make": 6, "tell_a_friend": 6, "vote": "ROTTEN",
+      "swipe_line": "Move two: he played the Christmas song at double speed.",
+      "notes": [
+        "Explain the 'red kid' before the CTA leans on it: \"Sunday, the red kid from the bin comes to dinner.\" -> \"Sunday, I host first place versus the kids' table. My cousin, Red, brings his own bin.\"",
+        "Give the future-self twist a reason for the hero to win, not just lose: \"He handed me a cold sprout. 'Practice.'\" -> \"He handed me a cold sprout. 'Eat it in April. Then the chair stays.'\"",
+        "Make the opener clear in 3 s for 10-year-olds who don't know 'league table': \"In this world, the league table is a real table.\" -> \"In this world, the football league is a dinner table.\""
+      ],
+      "risk_flags": "ART (medium): 'Cannon FC, red and white' points straight at Arsenal, and a cannon IS their crest; never draw a cannon on a shirt, flag or badge. 'Sky Blue City': no eagle or ship badge, plain sky-blue kit. MUSIC/CONTENT ID (medium): 'the Christmas song at double speed' must be an original or public-domain tune (e.g. Jingle Bells), never a real pop Christmas track, or the Short gets claimed. Monetization: low; April Santa breathing into a paper bag is panic played for laughs, fine as long as nobody collapses. Defamation: none. Production: 6 characters (me, Dad, Uncle Dave, December Santa, April Santa, older me); the 2 Santas plus the 'older me' reveal need locked refs or the twist won't read. 329 words is at the top of the range. British references (sprouts, cracker crown, 'lads') may lose the 10-14 core in the US."
+    },
+    {
+      "script": "D", "file": "(VAR script, path not given)",
+      "hook": 9, "clarity": 9, "makes_sense": 8, "momentum": 8, "jokes": 8, "boom": 8, "outcome": 9, "finish": 7,
+      "heart": 7, "bad_guy": 8, "can_make": 8, "tell_a_friend": 8, "vote": "FRESH",
+      "swipe_line": "none",
+      "notes": [
+        "Make the sister in the examples Ivy so the cast stays small: \"My sister blew out her candles. Nine-minute review. Disallowed.\" -> \"My sister Ivy blew out her candles. Nine-minute review. Disallowed.\" (then cut 'My little sister Ivy came.' to 'Ivy came.')",
+        "Show the payoff picture: \"Ivy's banner finally told the truth.\" -> \"Ivy unfolded the banner. MY BROTHER SCORES. Finally true.\"",
+        "Make the share line point at a friend: \"Somewhere, VAR is still checking your last goal.\" -> \"Somewhere, VAR is still checking your friend's last goal.\""
+      ],
+      "risk_flags": "SAFEST TO ANIMATE AND THE STRONGEST STORY. No real people, clubs or logos; 'VAR' is a generic term. Do not draw any FIFA, Premier League or Hawk-Eye branding on the booth or screens. The 400 screens 'went blue' must be a plain blue screen, not a Windows BSOD (no OS logo or text). Monetization: none. The ball hitting the ref's window is property, not a person; keep it that way. Production: 3 main characters (me, Ivy, Ref Rewind) plus walk-on examples (Dad, Grandma, cat). Beards growing to the grass is 2 stills; the clock jumping to zero is a scoreboard insert. About 40 lines, so trim to ~35 shots by merging the bicycle kick and 'too happy' into one shot. Evergreen (not tied to a date), so it can go on the slate on any day."
+    }
+  ]
+}

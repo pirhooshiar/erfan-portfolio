@@ -1,0 +1,54 @@
+{
+  "panelist": "Teen Viewer 13-15 (plays Roblox, follows football)",
+  "date": "2026-12-18",
+  "scores": [
+    {
+      "script": "A",
+      "hook": 8, "clarity": 6, "makes_sense": 6, "momentum": 7, "jokes": 7, "boom": 7, "outcome": 7, "finish": 6, "heart": 5, "bad_guy": 8, "can_make": 8, "tell_a_friend": 7,
+      "vote": "FRESH",
+      "swipe_line": "My mom runs the nacho stand at gate seven.",
+      "notes": [
+        "Mom shows up out of nowhere, then the story jumps back to Messi, so the pace drops there. Tie her to the bucket: 'Messi pointed at the nacho stand. \"Hold this, kid, and your mom sees you on the big screen.\"'",
+        "'Part two is coming.' is a dead last line. Swap it for: 'Messi just learned my name. Part two.'",
+        "Line 2 is the strongest Ronaldo joke and the accountants slow it down. Merge them: 'Two accountants still fight over his goal count. 989. 991. Nobody's checked since Tuesday.'"
+      ],
+      "risk_flags": "Low to moderate. Real names (Ronaldo, Messi) are used as cartoon parody. Keep a 'Parody. Not real.' tag on screen from 0 s, and keep the R6 avatars generic with no face likeness. 'Forty-one goals this year, and he called it \"not enough.\"' puts an invented quote in a real person's mouth. It's harmless, but 'In this world, forty-one goals is \"not enough\"' is safer. 'Messi wants him gone' and 'Messi looked hungry' are fine as comic-book villain lines. No sexual, injury, crime or gambling content. No swearing."
+    },
+    {
+      "script": "B",
+      "hook": 6, "clarity": 8, "makes_sense": 7, "momentum": 7, "jokes": 8, "boom": 6, "outcome": 7, "finish": 7, "heart": 7, "bad_guy": 3, "can_make": 9, "tell_a_friend": 7,
+      "vote": "FRESH",
+      "swipe_line": "My grandma wins bingo every Tuesday.",
+      "notes": [
+        "The opening examples read like little-kid stuff. Get to the club and the meme by line 3: 'In this town, everybody wins. Even the lamp. Except Red Devils FC.'",
+        "There's no villain, so nobody pushes back. Make the pigeon keeper the rival in the middle beat: 'Pigeon Park's keeper is a pigeon. He's never conceded. He's never even tried.'",
+        "The fridge is the best bit. Give it a payoff line: 'Both goals bounced off the fridge. The fridge got Man of the Match.'"
+      ],
+      "risk_flags": "Low. 'Red Devils FC' is clearly a Man United nickname but uses no crest, logo or real players, so it's fine. It roasts results only. 'You could smell all fifty' is gross-out at the scarf's expense, not a person's body, so it's OK. No swearing."
+    },
+    {
+      "script": "C",
+      "hook": 6, "clarity": 5, "makes_sense": 5, "momentum": 6, "jokes": 7, "boom": 5, "outcome": 6, "finish": 5, "heart": 6, "bad_guy": 6, "can_make": 7, "tell_a_friend": 5,
+      "vote": "ROTTEN",
+      "swipe_line": "He's waited twenty years to keep that chair past March.",
+      "notes": [
+        "Most of my friends wouldn't get sprouts, cracker crowns or the 'bottles it in April' meme without help. Say it straight early on: 'Every year we're top at Christmas. Every year we fall apart in April.'",
+        "The future-me Santa twist comes too late and is confusing. Hint at it earlier: 'April Santa had the same eye twitch as me. I didn't think about it. Yet.'",
+        "The ending has two CTAs and a 'red kid from the bin' nobody remembers. Cut it to one: 'Sunday, first place versus the kids' table. Where's your team sitting in May?'"
+      ],
+      "risk_flags": "Low. The clubs are made up (Cannon FC, Sky Blue City), with no real players or crests. 'April Santa breathes into a paper bag' plays a panic attack for laughs, which is mild and fine. No swearing. The only risk is audience fit: it's very UK and the joke is niche."
+    },
+    {
+      "script": "D",
+      "hook": 9, "clarity": 8, "makes_sense": 8, "momentum": 8, "jokes": 9, "boom": 8, "outcome": 9, "finish": 8, "heart": 7, "bad_guy": 8, "can_make": 7, "tell_a_friend": 9,
+      "vote": "FRESH",
+      "swipe_line": "none",
+      "notes": [
+        "The first-goal/first-A list in the middle is a list, not a joke. Make it one: 'My first goal. Offside. My first A. Offside. My first day not tripping. Also offside.'",
+        "'Forty times' goes by too fast. Show it: 'Match nineteen, the ref brought a sleeping bag. Match thirty, the ball asked to be subbed off.'",
+        "Make the last line the share: 'Send this to the friend VAR always robs. Somewhere, it's still checking their goal.'"
+      ],
+      "risk_flags": "Very low. No real people, refs, leagues or logos, and 'Ref Rewind' is a made-up villain. 'The ball smacked his window' is cartoon slapstick and nobody gets hurt. No swearing. The best one for advertisers of the four."
+    }
+  ]
+}

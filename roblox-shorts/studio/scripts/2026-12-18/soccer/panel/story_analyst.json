@@ -1,0 +1,69 @@
+{
+  "analyst": "Story Analyst",
+  "date": "2026-12-18",
+  "desk": "soccer",
+  "scores": [
+    {
+      "script": "A",
+      "hook": 8, "clarity": 7, "makes_sense": 6, "momentum": 8, "jokes": 7, "boom": 7,
+      "outcome": 5, "finish": 5, "heart": 6, "bad_guy": 8, "can_make": 6, "tell_a_friend": 7,
+      "weighted": 6.6, "flow": 7.0,
+      "vote": "ROTTEN",
+      "swipe_line": "Part two is coming.",
+      "sag": "Holds from 0:00 to the bucket BOOM (~62 s). Sags at the rescue: 'But I tripped over the beach ball from plan one.' The win is luck, not something only Milo has. Picks up at 'Mom dropped her nachos.', then dies on the bare 'Part two' line.",
+      "notes": [
+        "Make Milo choose to win, not trip into it (the engine says no coincidence rescues). Replace 'But I tripped over the beach ball from plan one.' with 'Ball boys know one thing: where every ball lands. I kicked the beach ball under my own feet.'",
+        "Say where the power goes, so the fine print pays off clearly. After 'Everything glowed gold.' add 'The bucket emptied. Straight into the next person to land.' Then 'I spun twice and landed.' explains itself.",
+        "Swap the flat 'Part two is coming.' for a hidden CTA that matches the hook: 'Now Messi wants the ball boy gone. Send this to whoever you'd let hold the bucket.' (Lessons: a Part 1 cliffhanger alone doesn't pull in strangers.)"
+      ],
+      "risk_flags": "MEDIUM (real people). (1) 'Forty-one goals this year, and he called it \"not enough.\"' puts an invented quote in a real player's mouth. Cut the quote and use 'Forty-one goals this year. Still second in this world.' (2) Real names on a villain: keep 'In this world' and the pink cape obviously cartoonish, no face likeness, and put 'parody, not real' in the description. (3) 989 vs 991 and 41 goals must match current public counts, or the stats will look made up; check them before posting. Expect fan hostility in comments (Messi as villain), but no demonetization trigger. No sexual, injury, crime or swearing content. 'wants him gone' reads as cartoon rivalry and is OK."
+    },
+    {
+      "script": "B",
+      "hook": 7, "clarity": 7, "makes_sense": 7, "momentum": 8, "jokes": 9, "boom": 6,
+      "outcome": 6, "finish": 6, "heart": 7, "bad_guy": 4, "can_make": 7, "tell_a_friend": 7,
+      "weighted": 6.9, "flow": 7.3,
+      "vote": "ROTTEN",
+      "swipe_line": "A nature-documentary voice whispered from a bush.",
+      "sag": "Strong from 0:00 to 'Game twelve' (~55 s). The documentary-bush line is a random voice that stops the plot. The relegation 'boom' is the fine print delivered as stated, so a viewer sees it coming. Picks up at 'Grandpa took off the scarf.'",
+      "notes": [
+        "Bring the hero in earlier: by 15 s 'Except Red Devils FC' has given us a club, not a boy. Merge the lines into 'Except Red Devils FC. Eleven games, zero wins. Their new manager? Me. I'm twelve.' and move the fine print after it.",
+        "Give the slump a face (bad guy scores 4). Replace the documentary-bush line with a villain move: 'Pigeon Park's manager sent a card. It said \"See you behind the dump.\" Signed: a pigeon.'",
+        "End on a share, not a homework question (rubric: no direct comment asks). Replace 'Sunday we play first place. What's the score, you think?' with 'In this town, everybody wins. Except us. And whoever you just thought of.' The date-locked Sunday hook also dies after Dec 20; leave it for the pinned comment."
+      ],
+      "risk_flags": "LOW. 'Red Devils FC' is a well-known nickname, not a crest or trademark logo: it's fine in a plain red kit with no badge, but keep the title off the real club's name and badge. 'My grandma wins bingo every Tuesday' is gambling-adjacent. It's unlikely to matter, but the free swap is 'My grandma wins the pie contest every Tuesday.' 'You could smell all fifty' jokes about a fictional grandpa, not a real person: OK. No real players. It roasts results only. No swearing."
+    },
+    {
+      "script": "C",
+      "hook": 8, "clarity": 6, "makes_sense": 6, "momentum": 7, "jokes": 8, "boom": 8,
+      "outcome": 5, "finish": 5, "heart": 7, "bad_guy": 7, "can_make": 6, "tell_a_friend": 8,
+      "weighted": 6.8, "flow": 6.3,
+      "vote": "ROTTEN",
+      "swipe_line": "Sunday, the red kid from the bin comes to dinner.",
+      "sag": "Great until the April Santa reveal (~70 s, the best BOOM on the panel). It then piles up three endings: the future self, the 'Practice' sprout, and the Sunday game with an unexplained 'red kid'. 'March now goes straight to May' also opens a logic hole: if April is gone, why does it still matter?",
+      "notes": [
+        "Help 10-12s who don't know the 'bottles it in spring' meme: say the stakes in plain words by 15 s. After 'My sprouts got colder every week.' add 'Every year we're top at Christmas. Every year we fall off the table by May.'",
+        "Close the April hole. Replace 'March now goes straight to May.' with 'March now goes straight to May. The table didn't care. It skipped to May too.' Then future-self's 'The chair doesn't care about bolts.' is earned.",
+        "Cut the last three lines (the red kid, 'First place versus the kids' table', the double question) and end on the hidden CTA after 'Practice.': 'In this world, the table is real. Tag the fan who's already buying sprouts.'"
+      ],
+      "risk_flags": "LOW. Every club is invented (Cannon FC, Sky Blue City). Real fans will read them as real clubs, but it roasts only form and a public meme, so there's no defamation. 'April Santa breathes into a paper bag' is a panic-attack joke. It's mild and cartoonish, and it's fine as long as no one is mocked for a real condition. Keep it on the Santa. No swearing. Watch the length: 329 words is about 82 s, and LESSONS points to 60-70 s for finishing."
+    },
+    {
+      "script": "D",
+      "hook": 8, "clarity": 8, "makes_sense": 7, "momentum": 8, "jokes": 8, "boom": 8,
+      "outcome": 8, "finish": 8, "heart": 7, "bad_guy": 7, "can_make": 7, "tell_a_friend": 8,
+      "weighted": 7.7, "flow": 7.7,
+      "vote": "FRESH",
+      "swipe_line": "none",
+      "sag": "The only soft spot is 'My first goal. My first A. My first day not tripping.', a list-of-three recap at ~25 s. From there every beat escalates (eyebrow offside, 'too happy', the rewind, forty matches). Ivy's banner callback and 'As my assist' pay off cleanly.",
+      "notes": [
+        "Make Ref Rewind's motive bite harder (it's thin now). Replace 'He doesn't want fair calls. He wants the highlight.' with 'He doesn't want fair calls. He wants the drama. A goal that counts is boring.'",
+        "Give the win to the hero, not only Ivy's point: Replace 'Then Ivy pointed her whole arm at his door. The fine print.' with 'Ivy pointed at his door. I'd read that fine print forty times. I finally got it.'",
+        "Tighten the recap list so the ladder starts sooner: replace 'My first goal. My first A. My first day not tripping.' with 'My first goal. My first A. My birthday.'"
+      ],
+      "risk_flags": "LOW. No real people, clubs or logos. 'VAR' is a generic term. Kicking a ball at the booth window could read as property damage kids might copy: show the ball bouncing off safety glass with no breakage, so it's clearly a cartoon. 'Grandma sneezed into her hands' is fine. No swearing."
+    }
+  ],
+  "ranking": ["D", "B", "C", "A"],
+  "summary": "D is the only FRESH: it's universal (every kid has been robbed by VAR), has no real-person risk, its fine print pays off through the hero's own move, and it ends on a share line. B is the funniest line by line but has no villain and ends on a direct question. C has the best twist (April Santa is me) but needs football knowledge and has three endings. A has the strongest hook for teens, but a lucky-trip win, an invented quote from a real player and a bare 'Part two' close."
+}
