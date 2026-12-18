@@ -1,0 +1,64 @@
+# Action: next part (lever: part two)
+# Series: Blokko Season 2 "The House Nobody Knocks On" (Part 2)  v4: flow-first rewrite (works for a viewer who missed Part 1)
+# Genre: horror mystery + jokes, advertiser-safe, not babyish   Villain: the tall man in the long coat with the glowing pen (acts, never speaks)   Trend: none
+# Logline: In this town, nobody knocks on the last house on Crow Hill. Everyone thinks Dex came home, except Blokko, who goes back for the real one.
+# ONE problem: get the real Dex out before he fades. Clock planted at ~14 s (the sneaker I saved is fading = Dex is being erased).
+# Rule said by 4 s: "Knock three times, and the house knocks back." Solve is visible, not explained: in the backwards town the door knocker is on the INSIDE.
+# Heart: I bet Dex in ("it was my fault"); Dex says "Go without me"; I won't. Cost planted at the mirror (my reflection doesn't follow me) -> pays off last shot.
+# Cast: Blokko, Dex (+ copy), Juno, the tall man. No faded-kid crowd, no time rules. One mirror shot.
+# | # | sec | beat | outcome | joke |
+# | 1 | 0-12 | rule + setup as action: I bet Dex, the mirror pulled him in, something walked out in his hoodie; everyone except me | - | - |
+# | 2 | 12-24 | tests: fork soup, "Nice cat", perfect worm; BUT the saved sneaker is fading, so Dex is being erased (clock + guilt) | no | fork / "Nice cat" |
+# | 3 | 24-32 | Juno believes nothing, so: sneaker test; puppet; she's in | yes | "Fits great." |
+# | 4 | 32-44 | so we knock, go in, the mirror; my reflection doesn't follow (plant) | yes-but | cold pudding |
+# | 5 | 44-58 | backwards town; real Dex, beard; BUT his hands are see-through | yes-but | "Long day." |
+# | 6 | 58-66 | the backwards house's knocker is on the inside, so we knock from inside | yes | - |
+# | 7 | 66-82 | the tall man shrinks the door; Dex's hand goes through the knocker; "Go without me"; I knock with his hand in mine; out | no -> yes | "bigger beard"; mom didn't notice |
+# | 8 | 82-90 | cost: my reflection is still inside; the tall man hands it his pen | yes-but (cliffhanger) | - |
+In this town, nobody knocks on the last house on Crow Hill.
+Knock three times, and the house knocks back.
+Yesterday, I bet my best friend Dex a pizza he wouldn't.
+He knocked, and a mirror inside pulled him in.
+Something else walked out wearing his hoodie.
+Everyone thinks it's Dex, except me.
+At lunch, it ate soup with a fork.
+His dog barked. He said, "Nice cat."
+Real Dex does the worm like a fish on a dock.
+This Dex does it perfectly.
+Worse, the sneaker I saved from the mirror was fading.
+Dex was being erased, and it was my fault.
+Juno believes nothing, so I held out the sneaker.
+"Try it on."
+He slid it onto his hand like a puppet. "Fits great."
+Juno stared. "Okay. That's not Dex."
+That night, we knocked three times.
+The house knocked back, and the door swung open.
+Inside stood the same mirror.
+The glass felt like cold pudding.
+We fell through, but my reflection stayed behind, watching.
+We landed in our own town, only backwards.
+Snow fell up. A man waved "bye" as he arrived.
+Real Dex sat on a bench, one sneaker on.
+He had a tiny, fuzzy kid beard.
+"Guys! I've been stuck here a whole year!"
+"Dex, it's been one day."
+He stroked the beard. "Long day."
+But his hands were see-through, like the sneaker.
+Down the street stood the backwards house.
+Its door knocker was on the inside.
+"Backwards house," I said. "So we knock from inside."
+Inside, the tall man in the long coat was waiting.
+He clicked his glowing pen, and the door started shrinking.
+Dex grabbed the knocker. His hand went through.
+"Go without me," he said. "I'll grow a bigger beard."
+I bet him in here. I wasn't leaving him.
+I wrapped his hand around the knocker with mine.
+Knock. Knock. Knock.
+The house knocked back, and the door burst open.
+We tumbled out. Snow fell down again.
+Dex was solid again. So was the beard.
+Across town, fake Dex popped like a soap bubble.
+His mom didn't notice that either.
+I looked back. My reflection was still inside.
+The tall man smiled and handed it his glowing pen.
+Part 3… tomorrow.

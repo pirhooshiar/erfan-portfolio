@@ -1,0 +1,64 @@
+# Action: comment (lever: tag a friend). The last line asks whose laugh always cracks YOU up, so kids name (and tag) that person.
+# Genre: spooky comedy (Spooky desk)   Villain: the Shush Monster only (wants a silent library; the Rulemaker is cut)   Trend: none
+# Logline: In this world, laugh three times in one day in the library and the Shush Monster pulls you into a book. Everyone whispers except Leo, whose laugh is contagious.
+# Catch (planted ~12 s, said out loud): the rule counts ANYONE who laughs; nobody comes back while the monster is here.   Pays off at: beat 7 (the monster catches Leo's laugh and hits three)
+# Heart person: little sister Tia, taken because of Leo's laugh; Mom still sets her plate   Running gag: Dad's sneeze impression (fails on the monster; Tia's giggle is the real hit)
+# Callback line: "One, two, three." (Tia's count that took her = the monster's count that frees her)
+# Hero flaw: his contagious laugh got Tia taken; the thing he hides (hand over mouth) is the thing that wins.
+# Staging: 3 characters (Leo, Tia, Shush Monster) + 1 cameo kid; 2 places (library by day, library at midnight); no on-screen text; one effect: the gray hand + whoosh into a book.
+# | # | sec | beat | outcome | joke |
+# | 1 | 0-10 | rule: 3 laughs in a day = into a book; cat-video kid lives in a dictionary under "oops" | - | dictionary |
+# | 2 | 10-15 | catch: counts anyone; nobody comes back while the monster is here | - | - |
+# | 3 | 15-22 | everyone whispers, except Leo; his laugh is contagious | hero is the problem | - |
+# | 5 | 22-42 | heart: Dad-sneeze impression, Leo cracks up, Tia can't stop, one two three, gone; Mom's plate; "It's my fault" | fall before the climb, hurts | Dad sneezing |
+# | 4a | 42-52 | midnight plan: make it laugh 3 times; best joke, no blink; Leo snorts at his own joke = laugh one | no-and | own-joke snort |
+# | 4b | 52-62 | Dad's sneeze: stone face; Tia giggles from the pirate book; Leo laughs with relief = laugh two | no-and | stone face |
+# | 6 | 62-70 | one more and he's gone; hand over mouth; jokes don't work on it | false hope gone | - |
+# | 7 | 70-88 | realization: Tia never laughed at jokes, she laughed at HIS laugh; he laughs on purpose = laugh three, hand grabs him; monster catches it, one two three, whoosh into a duck book | yes (catch pays off) | car alarm in a tuba |
+# | 8 | 88-96 | books open, kids rain down, Tia: "Your laugh is so annoying," laughs; rule flipped; question | - | dictionary kid |
+In this library, laugh three times in one day and you vanish.
+The Shush Monster drags you into a book.
+A kid laughed at a cat video.
+Now he lives in a dictionary, under "oops."
+The catch: the rule counts anyone who laughs. Anyone.
+While the monster's here, nobody comes back.
+So everyone whispers in there. Except me, Leo.
+My laugh is contagious. When I laugh, everyone laughs.
+That's how I lost my little sister, Tia.
+She's nine and never laughs at my jokes.
+Last Friday, I did my Dad-sneeze impression there.
+She held it in, but I cracked up.
+So she cracked up. One, two, three.
+A huge gray hand pulled her into a pirate book.
+Now Mom still sets her plate at dinner.
+Nobody eats. And it's my fault.
+So at midnight, I snuck back in.
+My plan: make the monster laugh three times.
+If it hits three, it vanishes too.
+The monster stood ten feet tall, all books, lamps for eyes.
+I told my best joke. It didn't blink.
+But the joke was so good that I snorted.
+Laugh one.
+So I tried Dad's sneeze. Stone face.
+From the top shelf, a tiny voice giggled.
+Tia had heard me through the pirate book.
+I laughed with relief. Laugh two.
+One more, and I'm gone.
+I slapped a hand over my mouth.
+Jokes don't work on it.
+But Tia never laughed at my jokes either.
+She laughed because I was laughing.
+So I took my hand off my mouth.
+I laughed my biggest, ugliest, snortiest laugh.
+Laugh three. The gray hand grabbed my ankle.
+But the monster's mouth twitched. It snorted.
+It laughed like a car alarm in a tuba.
+That made me laugh harder, so it laughed harder.
+One, two, three. The rule counts anyone.
+WHOOSH, into a tiny book about ducks.
+The hand let go, and every book flopped open.
+Kids rained onto the carpet. The dictionary kid. Tia.
+She hugged me. "Your laugh is so annoying."
+Then she laughed. So did the whole library.
+Three laughs used to make you vanish. Now they bring you home.
+So whose laugh makes YOU laugh every time?

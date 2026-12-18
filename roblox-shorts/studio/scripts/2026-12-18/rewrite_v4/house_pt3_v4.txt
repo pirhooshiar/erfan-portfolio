@@ -1,0 +1,60 @@
+# Action: rewatch + mirror test (lever: last line dares the viewer to check their own mirror; flips the first line "nobody knocks" -> "don't knock")
+# Series: Blokko Season 2 "The House Nobody Knocks On" (Part 3, finale)  v4: flow-first rewrite (works for a viewer who missed Parts 1-2)
+# Genre: horror mystery + jokes, advertiser-safe, not babyish   Villain: the tall man in the long coat with the glowing pen (acts, never speaks); my reflection holds his pen
+# Logline: My reflection got stuck in the house that nobody knocks on, and now whatever it writes on a mirror comes true.
+# ONE rule, said by ~10 s: whatever my reflection writes comes true. ONE weakness, planted at ~20 s: it still has to copy me, one second late.
+# Solve uses only those two: I write in the air, it has to copy, so MY words come true. No new rules after 20 s. Mia + reflection subplot cut.
+# Heart: it writes "Dex forgets Blokko"; my best friend asks "Do I know you?" Payoff: "You still owe me a pizza!" (the Part 1 bet, explained in line 2)
+# Cast: Blokko, Dex, Juno, the tall man (+ my reflection). One mirror shot (the hall mirror); home mirror is a quick insert.
+# | # | sec | beat | outcome | joke |
+# | 1 | 0-10 | rule + setup as action: mirror took Dex, I knocked him out, my reflection stayed inside | - | - |
+# | 2 | 10-20 | so it writes on my mirrors and it comes true: cereal up, bye for hi | no | ceiling breakfast / teacher |
+# | 3 | 20-26 | except: it still has to copy me, one second late (plant) | - | the glare |
+# | 4 | 26-40 | but it writes "Dex forgets Blokko": "Do I know you?"; worm for a new kid; Juno still remembers, so we go get the pen | no-and | "He owes me five bucks." |
+# | 5 | 40-54 | knock, the house knocks back; the tall man watches it write "Blokko stays forever"; I turn to glass; Dex feels bad and doesn't know why | no-and | - |
+# | 6 | 54-70 | I can still move my arm; I write in the air, it must copy: "Dex remembers Blokko" | yes | "You still owe me a pizza!" |
+# | 7 | 70-82 | "Blokko goes home": glass lets go; my reflection is Blokko too, so it comes home too; the tall man is left holding his pen | yes | - |
+# | 8 | 82-92 | home mirror copies me on time; the house slides down the hill toward a new street; turn to the viewer | yes-but | - |
+In this town, nobody knocks on the last house on Crow Hill.
+Two days ago, its mirror swallowed my best friend Dex.
+I'd bet him a pizza he wouldn't knock.
+Yesterday, I got him out by knocking from the inside.
+But my reflection stayed in there.
+Now it lives in my mirrors, holding the tall man's glowing pen.
+Whatever it writes on the glass comes true.
+It wrote, "Blokko's cereal falls up."
+I ate breakfast off the ceiling.
+It wrote, "Blokko says bye instead of hi."
+My teacher was confused all morning.
+It can do anything, except stop copying me.
+I scratched my nose. One second late, it scratched too, and glared.
+Then it wrote the worst one. "Dex forgets Blokko."
+At school, Dex looked right through me.
+"Do I know you?"
+He did his terrible worm for a new kid.
+I used to be the one who laughed first.
+Juno still remembered. It only wrote Dex's name.
+"So we take the pen," she said.
+She dragged Dex along. "He owes me five bucks."
+That night, we knocked three times.
+The house knocked back, and the door swung open.
+In the hall mirror, my reflection was writing.
+Behind it stood the tall man in the long coat.
+It wrote, "Blokko stays forever."
+My sneakers turned to glass. Then my knees.
+Dex frowned. "Why do I feel bad about this?"
+I couldn't run, but my arm still worked.
+So I raised my finger and wrote in the air.
+One second late, its hand jerked and wrote it too.
+Glowing letters. "Dex remembers Blokko."
+Dex blinked. Then he grinned.
+"Blokko! You still owe me a pizza!"
+I wrote one more. "Blokko goes home."
+The glass let go of my knees.
+My reflection is Blokko too, so it came home with me.
+The tall man was left holding his pen, with nobody to write.
+At home, I scratched my nose in the mirror.
+My reflection scratched too, right on time.
+Out my window, the house was sliding down Crow Hill.
+Toward a new street. Toward a kid who knocks.
+If your mirror ever copies you one second late… don't knock.
