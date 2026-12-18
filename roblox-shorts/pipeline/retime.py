@@ -60,7 +60,7 @@ if cmd == 'map':
     L, spans, _ = line_spans(f'{ep}/script.txt', f'{ep}/words.json')
     S = json.load(open(f'{ep}/shots.json'))['shots']
     for i, (l, (a, b)) in enumerate(zip(L, spans)):
-        shots = [s[2] for s in S if s[0] < b and s[1] > a]
+        shots = [s[2] for s in S if s[0] < b and (s[1] == "end" or s[1] > a)]
         print(f'{i + 1:2}. [{a:5.1f}-{b:5.1f}] {" + ".join(dict.fromkeys(shots))} | {l}')
 elif cmd == 'apply':
     old = sys.argv[3]

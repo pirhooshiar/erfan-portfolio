@@ -139,3 +139,11 @@ Open question for the next test: do K and G clips cut together without looking l
 - RULE: Kling multi-shot is for people standing, talking, reacting and camera moves, not ball physics.
 - RULE (Frame Checker): before anything goes to the owner, run `python3 pipeline/qc_sheets.py episodes/epNN` and check every sheet at 4 fps against its line: ball count, which body part touches the ball, goal visible when a goal is scored, keeper count, fake text on boards/screens/props, fingers, skin. Owner should never be the one to find these.
 - Frame Checker first run (fresh agent, 30 sheets): caught 4 more big issues that I had passed: a cloned Theo in a Kling wide shot, the penalty ball drifting to the keeper before the kick, the kick ball re-bouncing at the booth, and a #9 shirt turning into #11 when Grok rotated him. Lesson: Grok can't keep a ball still before contact. Cut around it: show the step-up on a still ball, then cut to the follow-through with the ball in the net.
+
+## Re-cutting an animated episode for free (Dec 18, ep08 / Sneeze / VAR)
+- `pipeline/recut.py EP EP/recut.json`: cut, reorder or swap narrated lines; the pictures follow their audio. Keep the edit list in the episode (`recut.json`); old narration and shots go in `EP/v_before/`.
+- `pipeline/line_tts.py out.wav "line"` records one line in Liam's voice and prints what Scribe heard. Re-record until Scribe hears it right.
+- Cut points go in the silence between lines; find them in words.json, and check the loudness when Scribe's word ends look stretched.
+- Shots that were cut go to `images/cut/`, so check_assets still passes.
+- After every re-cut: re-scribe words.json, rebuild line_times.json, run mix.sh, render.py and check_assets.py, then a fresh Frame Checker + Story Manager agent before the owner sees it.
+- Watch for: slivers under 0.45 s, merged Kling sub-shots (the punch-in is lost), a pause under ~0.3 s that makes two lines run together ("At home, I ran home"), and the same word in back-to-back lines.

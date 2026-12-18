@@ -12,7 +12,7 @@ In this world, VAR checks everything. My dad's parking. My sister's birthday can
 
 **Post time:** Wed slot on SLATE.md (owner decides).
 
-**Length:** 89.6 s, 19 shots (33 cut points). 14 Grok Lite clips (G) + 5 Kling 3.0 Omni multi-shot clips (K: booth 9 s, match 8 s, card 11 s, rewind 15 s, kick 12 s spliced from 2 jobs).
+**Length:** 90.2 s (v4 Dec 18 re-edit: owner fix + 3 QC rounds; was 89.6 s), 39 shots. Re-cut with pipeline/recut.py (see recut.json); new: s08b_steps_G (Grok), s12b_speakers_E (slowed trim). Before: 89.6 s, 19 shots (33 cut points). 14 Grok Lite clips (G) + 5 Kling 3.0 Omni multi-shot clips (K: booth 9 s, match 8 s, card 11 s, rewind 15 s, kick 12 s spliced from 2 jobs).
 
 **Hidden call to action:** share (lever: your friend's last goal that VAR is still checking). Last line: "Somewhere, VAR is still checking your friend's last goal."
 

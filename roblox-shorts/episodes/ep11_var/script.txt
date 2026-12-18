@@ -1,4 +1,5 @@
 # Action: share (lever: your friend's last goal that VAR is still checking)
+# v4 Dec 18 (owner): rule revealed only at the climax (Ivy's banner), cut the contradicting 'boring' line, new hero line, + first-steps joke, 'the ref' / 'the VAR room'.
 # v2 Dec 18: critic re-check fixes (5/6 cut the unpaid "lucky call" rule; 2/6 opening repeat; 3/6 vague "I finally got it"). v3: rule planted once (2/6), rewind loop gets a motive (2/6).
 In this world, VAR checks everything.
 My dad parked the car. VAR ruled it offside.
@@ -6,11 +7,10 @@ My sister Ivy blew out her candles. Nine-minute review. Disallowed.
 Grandma sneezed into her hands. Handball. Penalty to the cat.
 In one VAR room with four hundred screens sits the ref.
 He doesn't want fair calls. He wants a highlight.
-A goal that counts is boring.
-Tiny print on his door, the one rule he never reads: VAR can't review VAR.
-Every kid in town has had one goal count. Except me.
+I've scored a hundred goals. VAR allowed zero.
 My first goal. Offside.
 My first A. Offside.
+My first steps. Offside. I had to learn to walk twice.
 League final. Ivy came.
 Her banner says "MY BROTHER SCORES."
 She has never seen one count.
@@ -18,7 +18,7 @@ Minute ten, I score a header.
 The screen says "Checking..." The crowd grows beards.
 Offside. By one eyebrow.
 Minute fifty. Bicycle kick. Top bins.
-The booth flags my celebration: "too happy." Yellow card.
+The VAR room flags my celebration: "too happy." Yellow card.
 Ivy folded her banner in half. Now it said "MY BRO."
 Last minute, penalty. I score.
 The speakers crackle. "Checking..."
@@ -29,7 +29,7 @@ Match thirty, I scored with zero celebration.
 Flagged anyway: "suspiciously calm."
 The fans' beards reached the grass.
 Then Ivy slapped her banner on his glass.
-On the back, in marker: VAR can't review VAR.
+On the back, she'd copied one line from the rulebook: VAR can't review VAR.
 Match forty, last kick. I didn't aim at the goal.
 I aimed at the VAR room.
 The ball bonked off his glass and rolled in.

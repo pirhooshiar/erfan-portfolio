@@ -1,0 +1,105 @@
+{
+ "note": "Dec 18 owner-approved fix: cut 'A goal that counts is boring' + the tiny-print line; new hero line; add 'My first steps' joke (new still+Grok, 4 cr); 'booth' -> 'VAR room'; the rule is revealed at the climax via Ivy's banner ('she'd copied the rulebook'). After recut.py: the s12_card_K piece at offset 9.96 -> 9.3 (clip ran out, 0.6 s freeze). Rule line re-voiced: 'she'd copied one line from the rulebook'. Flag line: last 40 ms trimmed (click). QC round 2: the 'speakers crackle' shot uses s12b_speakers_E (s12_card_K from 9.96, slowed to 0.64x, ffmpeg); s15_backprint_G slowed to 0.74x (original in images/cut/) so it lasts through the longer rule line.",
+ "base": "episodes/ep11_var/v_before",
+ "items": [
+  {
+   "src": [
+    0,
+    16.3
+   ]
+  },
+  {
+   "pad": 0.12
+  },
+  {
+   "wav": "/tmp/claude-0/s/300375406314/scratchpad/v_hero.wav",
+   "vis": [
+    20.73,
+    22.77
+   ]
+  },
+  {
+   "pad": 0.3
+  },
+  {
+   "src": [
+    22.85,
+    25.46
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "/tmp/claude-0/s/300375406314/scratchpad/v_steps.wav",
+   "shots": [
+    [
+     0,
+     9,
+     "s08b_steps_G",
+     0,
+     1.0,
+     1.06,
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ],
+     0,
+     "",
+     0.0
+    ]
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "src": [
+    25.55,
+    37.3
+   ]
+  },
+  {
+   "pad": 0.12
+  },
+  {
+   "wav": "/tmp/claude-0/s/300375406314/scratchpad/v_flag_c2.wav",
+   "vis": [
+    37.31,
+    40.6
+   ]
+  },
+  {
+   "pad": 0.3
+  },
+  {
+   "src": [
+    40.6,
+    63.75
+   ]
+  },
+  {
+   "pad": 0.15
+  },
+  {
+   "wav": "/tmp/claude-0/s/300375406314/scratchpad/v_rule.wav",
+   "vis": [
+    63.89,
+    66.41
+   ]
+  },
+  {
+   "pad": 0.15
+  },
+  {
+   "src": [
+    66.5,
+    999
+   ]
+  }
+ ]
+}
