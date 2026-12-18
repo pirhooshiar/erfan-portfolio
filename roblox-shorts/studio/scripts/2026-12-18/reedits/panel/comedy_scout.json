@@ -1,0 +1,96 @@
+{
+  "analyst": "Comedy Scout",
+  "scripts": {
+    "ep08": {
+      "scores": {"hook": 8, "clarity": 9, "bad_guy": 8, "momentum": 7, "jokes": 5, "boom": 6, "outcome": 6, "finish": 4, "makes_sense": 6, "can_make": 8, "heart": 8, "tell_a_friend": 6},
+      "average": 6.75,
+      "verdict": "ROTTEN",
+      "swipe": "0:29-0:45: 'Payback should feel amazing. It didn't.' starts 17 s with no joke (dad call, brother shove, explainer line); the heart is real but it plays like a PSA, and the bully-swap premise is too familiar to hold a 15-year-old without gags.",
+      "switch": [
+        "Fill the 0:28-0:45 joke gap: give the dad call or the brother shove a dry sting (e.g. Brock's brother's trophy shelf has a trophy for 'Most Trophies'), and cut 'Oh. Brock gets stuffed in lockers too. At home.' (0:39) - it explains what the picture already shows.",
+        "Finish breaks the rule: 'Whose body would YOU wake up in?' (0:59) is a direct comment ask. End on a sting instead, e.g. the cupcake candle relights itself, or 'Next year, I'm swapping with his dad.'",
+        "Makes-sense hole (capped 6): the rule says you swap with 'another kid' on YOUR birthday, so why Brock, and how can the hero choose him 'again' next year (0:59)? Also 'Second place AGAIN' (0:33) - in what? Plant one clue that the swap picks the kid who hurts you most."
+      ],
+      "jokes": [
+        "0:06 Big hands. Big feet. Somebody else's pajamas.",
+        "0:12 Brock stuffs me in my locker every day. Today? Payback.",
+        "0:17 At school, kids ran from me.",
+        "0:19 A teacher hid behind a plant.",
+        "0:23 \"Give it back!\" he squeaked.",
+        "0:27 They stuffed him in my locker.",
+        "0:45 Shaped like a dinosaur.",
+        "0:47 Brock cried into the syrup.",
+        "0:54 He opened it... and put a cupcake inside. One candle."
+      ],
+      "gaps": ["0:28-0:45 (17 s, no joke: 'Payback should feel amazing' through 'birthday pancakes')"],
+      "comment_pull": {"score": 5, "why": "Most quotable line is 'A teacher hid behind a plant' (0:19), but it is early and small. The ending asks for comments outright, which gets one-word answers and breaks the hidden-CTA rule. The real comment fight is 'Should you forgive the bully?', but the script settles it with the cupcake, so there's nothing left to argue about."},
+      "share_pull": {"score": 5, "why": "Kids already know the 'swap with the bully' idea, so nobody explains it at recess. 'Brock cried into the syrup' (0:47) is the one line a teen might send, but it isn't a twist."},
+      "theme": "Your bully might be getting bullied at home; payback feels worse than you think."
+    },
+    "ep09_sneeze": {
+      "scores": {"hook": 8, "clarity": 7, "bad_guy": 6, "momentum": 7, "jokes": 8, "boom": 7, "outcome": 8, "finish": 7, "makes_sense": 6, "can_make": 7, "heart": 8, "tell_a_friend": 7},
+      "average": 7.17,
+      "verdict": "FRESH",
+      "swipe": "0:15-0:29: the Pip setup, the promise, the trick explainer and the eyes-open rule run 14 s with no joke. That is where a scroller leaves before Gary pays off.",
+      "switch": [
+        "Story-rule break (makes sense capped 6): 'To land in his box, I had to aim. Eyes open, you land where you look. But nobody can, because your eyes slam shut.' (0:25-0:29) explains the climax rule early. Cut it and let Monday's 'stared at the box... Eyes shut. Gary.' work as the clue; reveal eyes-open at 1:12.",
+        "Joke gap 0:44-0:56 (13 s: bubble lock, Pip's poster, 'That hurt more than any landing'). Keep the heart beat, but give the Bless-Bot one dry line, e.g. it says 'Bless you' every time Max breathes.",
+        "At 84 s it runs long. Trim 'Friday night, through the gym window, I saw the stage.' (1:05) and 'So the mayor sent his Bless-Bot after me.' (0:39). The bot can just arrive."
+      ],
+      "jokes": [
+        "0:02 Mom sneezed in aisle five and landed in the fridge.",
+        "0:04 Dad sneezed at the barber and hit the roof, half a haircut.",
+        "0:11 Eyes shut, I always land next to Gary, the spitting llama behind my school.",
+        "0:29 Monday, I stared at the box and sneezed. Eyes shut. Gary. Spit.",
+        "0:34 Tuesday, I taped my eyes open, but the sneeze blew the tape off.",
+        "0:37 I landed in the mayor's bathtub, on his rubber duck.",
+        "0:41 It beeped \"Bless you\" and sealed me in a sneeze-proof bubble.",
+        "0:43 Locked until Saturday, parked on Gary's farm, \"since you live there.\"",
+        "0:56 Gary stared at me, because he never blinks.",
+        "1:00 Gary won two hundred times. I won zero.",
+        "1:11 Farm dust rushed straight up my nose.",
+        "1:17 He hugged me and whispered, \"Bless you.\"",
+        "1:19 Back at the farm, Gary spat on the Bless-Bot."
+      ],
+      "gaps": ["0:15-0:29 (14 s: Pip setup + rule explainer)", "0:44-0:56 (13 s: poster, 'You always leave', 'That hurt more')"],
+      "comment_pull": {"score": 7, "why": "Gary is the comment magnet: kids will spam 'GARY' and 'Gary won two hundred times. I won zero' (1:00), plus 'Gary spat on the Bless-Bot' (1:19). 'Can you keep your eyes open?' is a dare kids will test and report back on ('I tried and failed lol') without a direct comment ask."},
+      "share_pull": {"score": 6, "why": "'You teleport when you sneeze, but always to the same llama' is easy to say at recess. The emotional payoff is strong, but nothing ironic enough makes a 15-year-old forward it."},
+      "theme": "The thing that makes you disappear can be what makes you show up for someone."
+    },
+    "ep11_var": {
+      "scores": {"hook": 8, "clarity": 6, "bad_guy": 8, "momentum": 7, "jokes": 9, "boom": 8, "outcome": 8, "finish": 8, "makes_sense": 7, "can_make": 7, "heart": 7, "tell_a_friend": 8},
+      "average": 7.58,
+      "verdict": "FRESH",
+      "swipe": "0:12-0:19: after three strong gags, the VAR-room/ref setup and 'a hundred goals' are where a non-football kid could leave; the hero isn't on screen until 0:16 and his stake (Ivy) arrives at 0:26.",
+      "switch": [
+        "Clarity: the hero's problem plus stake lands at 0:16-0:28, not by 10 s. Cut one family gag (keep 'Penalty to the cat') and move 'I've scored a hundred goals. VAR allowed zero.' up, so the hero enters by ~0:09.",
+        "Count logic: 'Kickoff. Goal. Rewind. Forty times.' (0:51) already says forty happened, then 'Match nineteen / thirty / forty' counts up again. Change it to 'Kickoff. Goal. Rewind. Again. Again.' so 'Match forty' (1:07) is the payoff.",
+        "At 90 s it runs long. 'The fans' beards reached the grass.' (1:00) is a good callback but slows the climax. Trim it or the 'first steps' line, and keep 'suspiciously calm'."
+      ],
+      "jokes": [
+        "0:02 My dad parked the car. VAR ruled it offside.",
+        "0:05 My sister Ivy blew out her candles. Nine-minute review. Disallowed.",
+        "0:09 Grandma sneezed into her hands. Handball. Penalty to the cat.",
+        "0:19 My first goal. Offside.",
+        "0:20 My first A. Offside.",
+        "0:22 My first steps. Offside. I had to learn to walk twice.",
+        "0:30 The screen says \"Checking...\" The crowd grows beards.",
+        "0:33 Offside. By one eyebrow.",
+        "0:36 The VAR room flags my celebration: \"too happy.\" Yellow card.",
+        "0:40 Ivy folded her banner in half. Now it said \"MY BRO.\"",
+        "0:47 \"Not dramatic enough. Again.\"",
+        "0:54 Match nineteen, the ref brought a sleeping bag.",
+        "0:58 Flagged anyway: \"suspiciously calm.\"",
+        "1:00 The fans' beards reached the grass.",
+        "1:10 The ball bonked off his glass and rolled in.",
+        "1:16 Four hundred screens froze. Then went plain blue.",
+        "1:22 The ref got his first highlight. As my assist.",
+        "1:27 Somewhere, VAR is still checking your friend's last goal."
+      ],
+      "gaps": [],
+      "comment_pull": {"score": 9, "why": "This has the most quotable lines: 'Penalty to the cat' (0:09), 'Offside. By one eyebrow' (0:33) and 'suspiciously calm' (0:58). VAR is also a real argument fans already have, so the comments will fight over 'VAR ruined football' vs 'VAR is fine' and post their own robbed-goal stories. That is mild controversy aimed at a referee system, not a person."},
+      "share_pull": {"score": 8, "why": "'Somewhere, VAR is still checking your friend's last goal' (1:27) makes viewers tag a friend without being asked. 'VAR can't review VAR' is the twist a teen explains at recess."},
+      "theme": "Systems that judge everything never judge themselves; your biggest fan keeps the faith when the scoreboard doesn't."
+    }
+  }
+}

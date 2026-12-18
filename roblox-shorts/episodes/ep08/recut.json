@@ -1,7 +1,63 @@
-{"note":"Dec 18 retention pass 2: cut lines 16-18 (why so mean / his room / second-place trophy). Re-voiced: 'At his house, his big brother shoved me' (Story Manager: no place cue after the cut), 'Meanwhile, my mom was making Brock my birthday pancakes' (Mom is Max's mom), ending 'Next year, I'm swapping with him again. Whose body would YOU wake up in?'. After recut.py: s03_magic ends 8.2 (hand-texture glitch 8.2-8.96), s04_mirror starts 8.2.",
- "base":"episodes/ep08/v_before",
- "items":[{"src":[0,36.45]},{"pad":0.2},
-  {"wav":"/tmp/claude-0/s/300375406314/scratchpad/e08_shove.wav","vis":[44.38,47.14]},{"pad":0.4},
-  {"src":[47.05,49.98]},{"pad":0.4},
-  {"wav":"/tmp/claude-0/s/300375406314/scratchpad/e08_pancake.wav","vis":[49.98,52.75]},{"pad":0.12},{"src":[52.75,66.95]},{"pad":0.15},
-  {"wav":"/tmp/claude-0/s/300375406314/scratchpad/e08_end.wav","vis":[67.0,70.8]},{"pad":0.1}]}
+{
+ "note": "Dec 18 retention pass 2: cut lines 16-18 (why so mean / his room / second-place trophy). Re-voiced: 'At his house, his big brother shoved me' (Story Manager: no place cue after the cut), 'Meanwhile, my mom was making Brock my birthday pancakes' (Mom is Max's mom), ending 'Next year, I'm swapping with him again. Whose body would YOU wake up in?'. After recut.py: s03_magic ends 8.2 (hand-texture glitch 8.2-8.96), s04_mirror starts 8.2. Panel round: ending re-voiced to 'One cupcake, for a whole year of lockers. I still haven't decided if that's enough.' (the 'swapping with him again' line broke the random-swap rule; the debate moves to the pinned comment).",
+ "base": "episodes/ep08/v_before",
+ "items": [
+  {
+   "src": [
+    0,
+    36.45
+   ]
+  },
+  {
+   "pad": 0.2
+  },
+  {
+   "wav": "/tmp/claude-0/s/300375406314/scratchpad/e08_shove.wav",
+   "vis": [
+    44.38,
+    47.14
+   ]
+  },
+  {
+   "pad": 0.4
+  },
+  {
+   "src": [
+    47.05,
+    49.98
+   ]
+  },
+  {
+   "pad": 0.4
+  },
+  {
+   "wav": "/tmp/claude-0/s/300375406314/scratchpad/e08_pancake.wav",
+   "vis": [
+    49.98,
+    52.75
+   ]
+  },
+  {
+   "pad": 0.12
+  },
+  {
+   "src": [
+    52.75,
+    66.95
+   ]
+  },
+  {
+   "pad": 0.15
+  },
+  {
+   "wav": "/tmp/claude-0/s/300375406314/scratchpad/e08_end.wav",
+   "vis": [
+    67.0,
+    70.8
+   ]
+  },
+  {
+   "pad": 0.1
+  }
+ ]
+}

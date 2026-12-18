@@ -87,6 +87,7 @@ in the top half, the panel is miscalibrated: fix the rubric, not the scripts (`s
 
 ## The panel (different jobs on purpose, so they don't just agree)
 - **Kid Viewer 10–12 and Teen Viewer 13–15 (play Roblox every day; D14, core audience 10–14 that must also work for 15):** where would I swipe away? What's funny? What's confusing? The younger one flags words that are too hard; the teen flags anything "cringe", babyish or lovey-dovey (cute endings, "tell me your fears" CTAs) and asks "would I send this to a friend?"
+- **Comment & Share Analyst (added Dec 18):** scores comment_pull and share_pull (1–10): does the ending leave a two-sided debatable call kids can answer in 1–3 words? Is there a "that's so you" line worth sending to a friend? Writes the pinned comment (same question as the ending). Guardrails as in LESSONS ("a little controversial, the safe way").
 - **Comedy Scout:** quotes every joke with its second-mark; flags any gap over 10 s.
 - **Story Analyst:** plot logic, beat map timing, setup → payoff.
 - **Retention Analyst:** first 3 s, the hero's problem plus stake by ~10 s, the 30–40 s danger zone (where ep01–06 lost ~40%),

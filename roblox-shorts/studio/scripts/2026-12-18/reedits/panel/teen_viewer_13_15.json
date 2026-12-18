@@ -1,0 +1,44 @@
+{
+  "analyst": "Teen Viewer 13-15",
+  "scripts": {
+    "ep08": {
+      "scores": {"hook": 9, "clarity": 8, "bad_guy": 8, "momentum": 7, "jokes": 6, "boom": 8, "outcome": 5, "finish": 6, "makes_sense": 6, "can_make": 8, "heart": 7, "tell_a_friend": 7},
+      "verdict": "FRESH",
+      "swipe": "Brock cried into the syrup.",
+      "switch": [
+        "The hero never does anything. 'Today? Payback.' sets it up, then Brock's own gang does the payback and the hero just watches. Give him one real move in Brock's body, like walking into Brock's house and standing up to the brother as Brock, so the outcome is something only he could do.",
+        "'Next year, I'm swapping with him again' breaks the rule: 'you swap bodies with another kid' sounds random, so he can't pick. Either the rule is that you swap with whoever thinks about you most, or change the line to 'Next year? I hope it's him again.' (makes sense capped at 6.)",
+        "Too soft for me: dinosaur pancakes, Brock crying into the syrup and the cupcake with one candle all come in a row. Keep one of them. Make the cupcake dry, e.g. Brock shoves it in the locker and says 'Don't make it weird.' Also give the hero a name and a funnier entry line than 'I woke up… huge.'"
+      ],
+      "comment_pull": {"score": 6, "would_type": "nah Brock's BROTHER is the real final boss 💀 also you can't even pick who you swap with??"},
+      "share_pull": {"score": 6, "to_whom": "the friend I'd swap with, as a 'bro imagine you woke up as me' joke. Not to the group chat, the cupcake ending is too wholesome."},
+      "theme": "The bully is getting bullied too. Good twist, but it lands soft when it should sting."
+    },
+    "ep09_sneeze": {
+      "scores": {"hook": 7, "clarity": 6, "bad_guy": 5, "momentum": 5, "jokes": 7, "boom": 6, "outcome": 6, "finish": 6, "makes_sense": 5, "can_make": 5, "heart": 6, "tell_a_friend": 5},
+      "verdict": "ROTTEN",
+      "swipe": "To land in his box, I had to aim. Eyes open, you land where you look.",
+      "switch": [
+        "The rule gets explained early: 'Eyes open, you land where you look. But nobody can.' That's the tutorial the story rules ban, and it tells me the ending at about 35 s. Cut it. Show Gary's never-blinking stare as a weird detail early, and have Max work out the eyes-open trick at the box on Friday. (makes sense capped at 6.)",
+        "Way too many people for 84 s: Mom in the fridge, Dad at the barber, the mayor, the rubber duck, the Bless-Bot, the farm. Mom and Dad never come back, so cut them. Merge the mayor into the Bless-Bot. Get it under 60 s, because the Monday/Tuesday/Thursday stretch drags.",
+        "The ending is babyish: 'He hugged me and whispered, \"Bless you.\"' Swap the hug for something dry. Pip opens the lid, the gym screams, and Pip says 'You're late' or 'Took you forty sneezes.' Gary spitting on the Bless-Bot is the real last laugh, so end on that. Also, staring contests train you not to blink, not to keep your eyes open while you sneeze, and a 10-year-old will point that out."
+      ],
+      "comment_pull": {"score": 7, "would_type": "i just tried to sneeze with my eyes open and almost died 💀 Gary deserves his own episode"},
+      "share_pull": {"score": 4, "to_whom": "maybe my little cousin. Too long and too wholesome to send to my friends."},
+      "theme": "The kid who always leaves learns to show up. Gary the llama carries the whole video."
+    },
+    "ep11_var": {
+      "scores": {"hook": 9, "clarity": 8, "bad_guy": 9, "momentum": 7, "jokes": 9, "boom": 8, "outcome": 8, "finish": 9, "makes_sense": 7, "can_make": 6, "heart": 6, "tell_a_friend": 9},
+      "verdict": "FRESH",
+      "swipe": "none (if anywhere, 'Kickoff. Goal. Rewind. Forty times.' through 'The fans' beards reached the grass.', where the rewind loop starts to feel like a rewind)",
+      "switch": [
+        "At ~90 s it's long. The rewind section (match nineteen sleeping bag, match thirty 'suspiciously calm', beards reaching the grass) is three beats of the same joke. Keep 'suspiciously calm', which is the funniest, and cut the sleeping bag or the beards so it reaches the bonk faster.",
+        "The hero has no name and no entry line. The first 'I' line is 'I've scored a hundred goals. VAR allowed zero.' That's a good sting, but move it up to line 2 or 3, before the ref, so the hero's problem and stake hit by 10 s. The dad and grandma gags can lose one.",
+        "Ivy finding 'VAR can't review VAR' in the rulebook at the climax is fine, but plant it as a clue: show the rulebook or the banner's back early as an odd detail, so the payoff feels earned and not like she Googled it. Also make clear the ref can't just rewind again after the screens go blue."
+      ],
+      "comment_pull": {"score": 9, "would_type": "this is literally real life VAR 😭 my team got robbed like this last week. Also 'penalty to the cat' is the funniest thing I've heard"},
+      "share_pull": {"score": 9, "to_whom": "the football group chat, and the friend who always says his goal was onside"},
+      "theme": "The system that checks everyone gets beaten by the one thing it can't check: itself. Dry, a little dark and very quotable."
+    }
+  }
+}

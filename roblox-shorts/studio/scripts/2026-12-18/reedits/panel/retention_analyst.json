@@ -1,0 +1,116 @@
+{
+  "analyst": "Retention Analyst",
+  "scripts": {
+    "ep08": {
+      "scores": {
+        "hook": 8,
+        "clarity": 7,
+        "bad_guy": 7,
+        "momentum": 7,
+        "jokes": 5,
+        "boom": 6,
+        "outcome": 5,
+        "finish": 6,
+        "makes_sense": 6,
+        "can_make": 8,
+        "heart": 8,
+        "tell_a_friend": 6
+      },
+      "verdict": "ROTTEN",
+      "watch_to_end": true,
+      "swipe": "17.50 s, \"At school, kids ran from me.\" (into 19.22 \"A teacher hid behind a plant.\"): two mood-only world gags right after the setup; nothing about the hero's problem changes. Light risk: the short runtime (63 s) carries it.",
+      "sag": "Stops at 17.50 (kids ran / teacher behind plant), picks up at 20.56 (\"Then my old body stormed in\"). Second small sag 42.80-48.26 (pancakes cutaway, hero off screen), picks up at 48.88 \"Midnight. We swapped back.\" The 30-40 s danger zone is the script's best stretch: the dad call (33.91) and brother shove (36.70) change the story every line.",
+      "switch": [
+        "Cut 17.50-20.14 (\"At school, kids ran from me. / A teacher hid behind a plant.\"): slow, one-off teacher. Spend the 3 s on a CLUE, not an explanation, at 8 s: \"Somebody else's pajamas. A shelf of trophies. All second place.\" It pays off at 33.91 \"Second place AGAIN?\" so the home reveal becomes a BOOM that makes sense.",
+        "Outcome is passive (5): the hero only watches. At 36.70 let him act with the one thing only he has today, Brock's body: brother says \"Move, loser.\" -> he doesn't move. \"Not today.\" That's the win that earns the cupcake at 54.32.",
+        "Logic hole at 59.78: the rule (0.06) says you swap with \"another kid\", so \"Next year, I'm swapping with him again\" can't be chosen. Sharpen the rule to the ironic version: \"on your birthday, you swap bodies with the kid who hates you most\". Then the loop line: \"Next birthday, I woke up as… my sister.\" Twistier (tell-a-friend up) and the last line pulls a rewatch."
+      ],
+      "comment_pull": {
+        "score": 7,
+        "why": "\"Whose body would YOU wake up in?\" is a zero-effort answer kids type instantly, and the soft-controversy beat (did Brock get forgiven too easily? would you forgive your bully?) splits the comments without anything unsafe. Pin a reply like \"Team forgive or team payback?\"."
+      },
+      "share_pull": {
+        "score": 6,
+        "why": "Relatable (everyone knows a Brock) and the cupcake is warm, but 'bully is bullied at home' is a known trope, so it's not a recess-explain premise. The 'kid who hates you most' rule would make it sendable."
+      },
+      "theme": "Payback feels empty once you see the bully's home: empathy beats revenge.",
+      "weighted": 6.67,
+      "average": 6.58,
+      "flow": 6.67
+    },
+    "ep09_sneeze": {
+      "scores": {
+        "hook": 8,
+        "clarity": 6,
+        "bad_guy": 5,
+        "momentum": 6,
+        "jokes": 7,
+        "boom": 5,
+        "outcome": 7,
+        "finish": 7,
+        "makes_sense": 6,
+        "can_make": 7,
+        "heart": 8,
+        "tell_a_friend": 6
+      },
+      "verdict": "ROTTEN",
+      "watch_to_end": false,
+      "swipe": "25.08 s, \"To land in his box, I had to aim. Eyes open, you land where you look.\" (+ 28.32 \"But nobody can, because your eyes slam shut.\"): the catch is explained early, so the climax at 72.60 is predictable from here; at 84 s that's too long to wait for a payoff you already know.",
+      "sag": "Opens slow: 2.36-6.56 (Mom fridge, Dad barber) before the hero at 6.96. Main sag 25.08-29.52 (rule explanation), picks up at 29.94 \"Monday, I stared at the box\". Second sag 56.80-64.72 (four lines of Gary staring contest), picks up at 65.28 \"Friday night, through the gym window\". The 30-40 s danger zone itself moves (tape, bathtub, Bless-Bot).",
+      "switch": [
+        "Story-rule break (catch explained early, caps makes_sense and momentum at 6): cut 25.08-29.52 (\"To land in his box, I had to aim. Eyes open, you land where you look. / But nobody can, because your eyes slam shut.\"). The clue is already planted at 11.98 (\"Eyes shut, I always land next to Gary\") and 29.94 (\"Eyes shut. Gary.\"). Let the viewer discover the rule at 72.60 when he stares like Gary and lands in the box.",
+        "Hero's problem plus stake lands at ~18-25 s, not ~10 s. Cut one of the family gags (4.68 Dad barber, a one-off) and open the hero on the sting: \"I'm Max. I sneeze forty times a day, and I've vanished from every one of my brother's birthdays.\" Pip's promise then lands by ~12 s.",
+        "Trim 56.80-64.72 (4 lines) to 2: \"Gary never blinks. So I stared at him all night. By sunrise, neither did I.\" With the two cuts above the script drops from ~84 s to ~72 s and the bubble villain (Bless-Bot, 39.70) arrives inside the danger zone instead of after it."
+      ],
+      "comment_pull": {
+        "score": 5,
+        "why": "\"Can you keep your eyes open?\" invites a dare (kids will try sneezing with eyes open and report back), but there's no side to take. A light debate hook would help, e.g. Pip's \"You always leave\": was Max a bad brother or was it not his fault?"
+      },
+      "share_pull": {
+        "score": 5,
+        "why": "Fun gags (fridge, rubber duck, Gary spitting on the Bless-Bot) but the premise isn't ironic enough to retell at recess; 'I sneeze to show up' is a nice line, not a twist."
+      },
+      "theme": "Showing up for family: the kid who always vanishes learns to land where it matters.",
+      "weighted": 6.58,
+      "average": 6.5,
+      "flow": 6.0
+    },
+    "ep11_var": {
+      "scores": {
+        "hook": 8,
+        "clarity": 6,
+        "bad_guy": 8,
+        "momentum": 5,
+        "jokes": 8,
+        "boom": 8,
+        "outcome": 7,
+        "finish": 8,
+        "makes_sense": 7,
+        "can_make": 6,
+        "heart": 7,
+        "tell_a_friend": 8
+      },
+      "verdict": "FRESH",
+      "watch_to_end": true,
+      "swipe": "34.80 s, \"Minute fifty. Bicycle kick. Top bins.\": the fifth goal-then-disallowed beat in a row (19.30, 20.74, 22.00, 29.18, 34.80); viewers can predict it, right in the 30-40 s danger zone. The 47.52 rewind twist re-hooks those who stay.",
+      "sag": "Stops changing at 19.30 (first goal/A/steps offside list) through 39.70 (\"too happy\"), one beat repeated; Ivy's banner (25.08-28.82, 40.40) is the only thing moving. Picks up at 47.52 \"He rewound the whole match.\" Second sag 54.52-61.50 (sleeping bag / zero celebration / suspiciously calm / beards), picks up at 61.80 \"Then Ivy slapped her banner on his glass.\"",
+      "switch": [
+        "Danger-zone repeat: cut 29.18-34.62 (minute-ten header, \"Checking...\", \"By one eyebrow\"; move the eyebrow gag onto the bicycle kick) and merge 20.74/22.00 into one line (\"My first steps. Offside. I had to learn to walk twice.\"). That puts the \"Not dramatic enough. Again.\" twist near 38 s, inside the 30-40 s danger zone, where it saves retention.",
+        "Hero's problem plus stake lands at 16.44/28.08, not ~10 s. Cut 2.22 (Dad parking, a one-off) and move \"I've scored a hundred goals. VAR allowed zero.\" up to ~6 s, right after Ivy's candles, so hero + problem + Ivy (the stake) are in by ~10 s.",
+        "Trim the rewind montage 54.52-61.50 from 4 lines to 2 (keep \"suspiciously calm\", the best joke) and end on one closer: drop 85.38 \"VAR checks everything. Except itself.\" and keep 87.96 \"Somewhere, VAR is still checking your friend's last goal.\" (the share line). Note: \"VAR can't review VAR\" at 63.52 is revealed at the moment it's used, which is correct; don't move it earlier."
+      ],
+      "comment_pull": {
+        "score": 8,
+        "why": "VAR is a built-in, safe controversy: every soccer kid has a 'that was NOT offside' story, and 'was it really offside by one eyebrow?' starts arguments without being mean. Pin \"Worst VAR call you've ever seen?\"."
+      },
+      "share_pull": {
+        "score": 8,
+        "why": "The last line is a tag-a-friend prompt without asking (\"your friend's last goal\"), and 'he kicked the ball at the VAR room so VAR had to check itself' is a recess-retell twist."
+      },
+      "theme": "A system that judges everyone can't judge itself; a little sister's faith gets the goal to count.",
+      "weighted": 7.09,
+      "average": 7.17,
+      "flow": 6.0
+    }
+  }
+}

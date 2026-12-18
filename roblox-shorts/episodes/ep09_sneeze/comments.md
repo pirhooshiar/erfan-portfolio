@@ -1,7 +1,8 @@
 # ep09 comments: "In This World, Every Sneeze Teleports You… I Sneeze 40 Times a Day 🤧💨"
 
 ## 1. Pinned comment (post within 5 min of upload, then pin)
-- ⭐ **Recommended:** Okay be honest… can you keep your eyes open when you sneeze? 👀🤧 Try it and tell me where you'd land 👇
+- ⭐ **Recommended (panel, Dec 18):** Gary the llama: secret coach 🦙💪 or just a menace 🦙💦?
+- Be honest… can you keep your eyes open when you sneeze? 👀🤧 yes or no
 - If YOUR sneeze teleported you, where would you want to land? 🌍👇
 - Gary the llama: hero or villain? 🦙
 

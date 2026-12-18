@@ -1,0 +1,66 @@
+{
+  "analyst": "Production Analyst",
+  "scripts": {
+    "ep08": {
+      "scores": {"hook": 8, "clarity": 8, "bad_guy": 7, "momentum": 7, "jokes": 5, "boom": 7, "outcome": 6, "finish": 7, "makes_sense": 7, "can_make": 8, "heart": 8, "tell_a_friend": 7},
+      "weighted": 7.2,
+      "flow": 7.3,
+      "verdict": "FRESH",
+      "switch": [
+        "Jokes thin out between 'Payback should feel amazing' and 'Brock cried into the syrup' (~20 s with no gag); the dark home beats are good, but the middle needs one dry laugh to keep 15-year-olds in.",
+        "'Next year, I'm swapping with him again' clashes with the rule 'you swap bodies with another kid' (random, not chosen); a kid will call it out. Hint that the swap goes to whoever you think about most, or say 'I hope I get Brock again.'",
+        "Guardrail: the +1-3 h follow-up 'check if the unibrow comes off' is an appearance joke about the bully, and the unibrow line was cut from the script. Drop it (body-shaming line) and use the pinned runner-up 'payback 😈 or cupcake 🧁?' as the follow-up instead."
+      ],
+      "pinned_comment_ok": true,
+      "pinned_comment_note": "Recommended pin ('whose body would you wake up in? Tag the friend') is safe: no personal info, no bait. Best debate option is the runner-up 'payback or cupcake?', a two-sided moral choice. Pin that one, or use it as the first follow-up.",
+      "theme": "Your bully might be getting bullied too (empathy vs payback)."
+    },
+    "ep09_sneeze": {
+      "scores": {"hook": 8, "clarity": 7, "bad_guy": 5, "momentum": 6, "jokes": 8, "boom": 7, "outcome": 8, "finish": 7, "makes_sense": 6, "can_make": 6, "heart": 7, "tell_a_friend": 7},
+      "weighted": 6.9,
+      "flow": 6.3,
+      "verdict": "ROTTEN",
+      "switch": [
+        "Story-rule break (caps makes sense at 6): 'To land in his box, I had to aim. Eyes open, you land where you look. But nobody can, because your eyes slam shut.' explains the catch at about 25 s. Show it as a clue instead (Gary staring, never blinking), and reveal the 'eyes open = aim' payoff only at the final ACHOO.",
+        "The Bless-Bot, the face of the problem, arrives at about 40 s, and the mayor is a one-off side character. Plant the Bless-Bot in the cold open (it blesses Dad on the roof) so the villain has a face by 20 s.",
+        "Production: 84 s with 38 shots across ~10 locations (store, barber, school, party, mayor's bath, farm, gym) is over the ~30-shot budget. Cut the Monday/Tuesday attempts to one beat and trim the 'Back at the farm' tag to get under 75 s."
+      ],
+      "pinned_comment_ok": true,
+      "pinned_comment_note": "'Can you keep your eyes open when you sneeze? Try it' is a harmless, impossible self-test, not an unsafe dare. 'Gary: hero or villain?' is the stronger two-sided debate; promote it to follow-up #1.",
+      "theme": "Showing up for the people who count on you."
+    },
+    "ep11_var": {
+      "scores": {"hook": 8, "clarity": 7, "bad_guy": 8, "momentum": 6, "jokes": 9, "boom": 8, "outcome": 7, "finish": 8, "makes_sense": 7, "can_make": 6, "heart": 7, "tell_a_friend": 8},
+      "weighted": 7.4,
+      "flow": 6.7,
+      "verdict": "FRESH",
+      "switch": [
+        "The rewind loop sags ('Kickoff. Goal. Rewind. Forty times.' to 'The fans' beards reached the grass.' is about 5 lines of the same joke at 90 s). Cut the 'sleeping bag' or the 'beards reached the grass' line, and tighten to 80 s or less.",
+        "The hero's win is shared: Ivy finds 'VAR can't review VAR', the hero only aims. Give him the idea ('Ivy's banner gave me the rule. I gave it a target.') so the payoff is his own.",
+        "Guardrail/storyboard: keep the ref a fictional, unnamed character with a generic kit and no league badges, and do not use real VAR graphics or broadcaster overlays. The banner and rulebook text must be legible on screen, and so must 'MY BRO' when the banner is folded (storyboard risk: lines that name text a picture must show)."
+      ],
+      "pinned_comment_ok": true,
+      "pinned_comment_note": "'Tag the friend whose goal VAR is still checking' is a share lever with no personal info or reward bait. Add a safe sports hot take as follow-up: 'VAR: keep it or bin it? ⚽👇'. Never name a real ref, club or match.",
+      "theme": "When the system is unfair, turn its own rule against it."
+    }
+  },
+  "controversy_line": {
+    "in": [
+      "Two-sided choices with no right answer: 'payback 😈 or cupcake 🧁?', 'Gary: hero or villain?'",
+      "A hero's morally grey decision: was taking payback on the bully fair? Should Max have broken out of the bubble?",
+      "Hot takes on a game or a sport's rules: 'VAR: keep it or bin it?', 'Which Roblox game would be worst in this world?'",
+      "Would-you-rather and 'wrong answers only' prompts about the story's world",
+      "Light rivalries in a clearly fictional 'In this world' frame (a cartoon schemer, roast results and form, never people)"
+    ],
+    "out": [
+      "Attacks or claims about real people (players, refs, creators, classmates), including invented quotes or rumours",
+      "Politics, religion, nationality, race or any group identity",
+      "Body shaming or appearance jokes (weight, unibrows, height), even about villains",
+      "Anything that baits fights: 'X fans are trash', team-vs-team insults, 'reply if you hate…'",
+      "Asking for personal info (age, school, birthday, location) or for kids to tag real people for roasting",
+      "Engagement bait YouTube penalises: 'comment X for part 2', fake giveaways, like/sub-for-reward",
+      "Unsafe dares or challenges kids could copy",
+      "Real logos, crests, sponsors or match footage"
+    ]
+  }
+}

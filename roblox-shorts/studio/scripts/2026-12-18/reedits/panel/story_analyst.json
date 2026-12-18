@@ -1,0 +1,51 @@
+{
+  "analyst": "Story Analyst",
+  "note": "Word counts at 3.5 w/s: ep08 191 words = ~55 s (not 63); ep09_sneeze 347 = ~99 s (not 84, runs long); ep11_var 302 = ~86 s.",
+  "scripts": {
+    "ep08": {
+      "scores": {"hook": 8, "clarity": 7, "bad_guy": 8, "momentum": 7, "jokes": 6, "boom": 7, "outcome": 6, "finish": 6, "makes_sense": 6, "can_make": 8, "heart": 8, "tell_a_friend": 6},
+      "average": 6.9,
+      "verdict": "ROTTEN",
+      "swipe": "A teacher hid behind a plant.",
+      "sag": "Sags at 0:16-0:20 ('At school, kids ran from me.' / 'A teacher hid behind a plant.' are mood gags); picks up at 'They stuffed him in my locker.'",
+      "switch": [
+        "Logic break (makes_sense capped at 6): the rule is 'on your birthday, you swap bodies with another kid' (random), but the last line says 'Next year, I'm swapping with him again.' He can't choose. Either make the rule 'you swap with the kid who's thought about you most' (a clue, not explained), or change the line to 'Next year, I hope it's him again.'",
+        "The hero wins with nothing he did. 'Then Brock's phone buzzed. His dad.' and 'At his house, his big brother shoved me.' happen TO him; outcome feels handed over. Give the hero one choice that only he could make while in Brock's body, e.g. he stands up to the big brother ('Move, loser.' -> 'No.') and that is why Brock brings the cupcake.",
+        "Stake is weak and the slow lines are one-offs: 'Today? Payback.' is a want, not a stake, and 'A teacher hid behind a plant.' is a one-off side character that doesn't pay off. Cut the teacher and add a stake by ~12 s, e.g. 'If I'm not back by midnight, I stay Brock forever.'"
+      ],
+      "comment_pull": {"score": 6, "why": "'Whose body would YOU wake up in?' gets easy one-word answers, and 'should he forgive his bully?' is debatable, but the script never makes the hero choose, so there is little to argue about. Also note the rubric says the finish must not ask for comments; a direct question is borderline."},
+      "share_pull": {"score": 6, "why": "Bully-swap with a bully-at-home twist is a familiar trope; the dinosaur pancakes and the cupcake-in-the-locker payoff are warm but not twisty enough to explain at recess."},
+      "theme": "The kid who hurts you is probably getting hurt somewhere too."
+    },
+    "ep09_sneeze": {
+      "scores": {"hook": 8, "clarity": 6, "bad_guy": 6, "momentum": 6, "jokes": 8, "boom": 6, "outcome": 8, "finish": 8, "makes_sense": 6, "can_make": 5, "heart": 9, "tell_a_friend": 7},
+      "average": 6.9,
+      "verdict": "ROTTEN",
+      "swipe": "But nobody can, because your eyes slam shut.",
+      "sag": "Sags at ~0:30-0:40 (the explained aiming rule and the Mon/Tue tries); picks up at 'I landed in the mayor's bathtub, on his rubber duck.' Sags again at 'Locked until Saturday...' -> 'No dust meant no sneezes...'; picks up at 'You always leave,' he said.",
+      "switch": [
+        "Story-rule break (makes_sense capped at 6): the catch is explained early: 'To land in his box, I had to aim. Eyes open, you land where you look. But nobody can, because your eyes slam shut.' That's the exact banned 'keep your eyes open' explanation. Cut all three lines; keep Gary's stare as a clue ('Gary stared at me, because he never blinks.') and let Max discover 'eyes open = land where you look' at the climax: 'I stared at that box like Gary, eyes wide open. ACHOO!'",
+        "Stake arrives too late: problem plus stake ('Promise you won't leave this time,' he said.) lands at ~0:30, not ~12 s. Mom, Dad and the 'twice a year' line eat the opening. Cut 'Dad sneezed at the barber...' and 'Everyone sneezes twice a year.' and open the hero's entry on the stake: 'I'm Max. I sneeze forty times a day, and I've vanished from every one of my brother's birthdays.'",
+        "Too long and too many people (~99 s; Mom, Dad, Max, Pip, Gary, mayor, Bless-Bot = 7 characters). The mayor is a one-off ('I landed in the mayor's bathtub, on his rubber duck. / So the mayor sent his Bless-Bot after me.'). Make the Bless-Bot just show up after a public sneeze ('The town's Bless-Bot caught me.') and cut the mayor; also cut 'Tuesday, I taped my eyes open, but the sneeze blew the tape off.' (taped-eye close-up is a production risk)."
+      ],
+      "comment_pull": {"score": 7, "why": "'Can you keep your eyes open?' is a challenge kids will try and report ('I sneezed with my eyes open!'), and 'where would you land?' invites answers. Debatable choice is weak, though: nobody would argue Max was wrong."},
+      "share_pull": {"score": 6, "why": "'Everyone sneezes to vanish. I sneeze to show up.' is a strong line, and the eyes-open sneeze is a real-world dare worth sending, but the story is long and the premise is less ironic than 'VAR checks everything'."},
+      "theme": "Showing up for someone matters more than your excuse for leaving."
+    },
+    "ep11_var": {
+      "scores": {"hook": 8, "clarity": 7, "bad_guy": 9, "momentum": 7, "jokes": 9, "boom": 8, "outcome": 7, "finish": 8, "makes_sense": 6, "can_make": 6, "heart": 7, "tell_a_friend": 8},
+      "average": 7.5,
+      "verdict": "FRESH",
+      "swipe": "none",
+      "sag": "Sags at the rewind loop ('Kickoff. Goal. Rewind. Forty times.' -> 'The fans' beards reached the grass.', ~0:62-0:70); picks up at 'Then Ivy slapped her banner on his glass.'",
+      "switch": [
+        "Contradiction (makes_sense capped at 6): 'He doesn't want fair calls. He wants a highlight.' but then 'Minute fifty. Bicycle kick. Top bins.' gets flagged 'too happy'. A top-bins bicycle kick IS the highlight; a 10-year-old will say so in the comments. Fix the motive to match every call: 'He doesn't want goals. He wants drama.' (the 'Not dramatic enough. Again.' line already backs this up), or make the ref say 'Great highlight. For ME.' and disallow it anyway.",
+        "Hero's problem plus stake arrives late (~0:18): the ref line ('In one VAR room with four hundred screens sits the ref.') comes before the hero's entry. Move 'I've scored a hundred goals. VAR allowed zero.' up to right after the Grandma line and put the ref after it, so the hero's problem lands at ~0:12 and Ivy's banner ('She has never seen one count.') lands by ~0:25.",
+        "Double ending and a borrowed win: 'In this world, VAR checks everything. Except itself.' is the button; 'Somewhere, VAR is still checking your friend's last goal.' is a second ending. Keep only one (the friend line is the better hidden share CTA). Also the loophole is Ivy's ('VAR can't review VAR'); give the hero the idea instead, e.g. he reads her banner, then 'I didn't aim at the goal. I aimed at the VAR room.' is his choice, so the outcome is his."
+      ],
+      "comment_pull": {"score": 8, "why": "VAR is already a real argument among soccer fans; 'is VAR ruining football?' plus 'does a goal off the VAR room count?' gives viewers a debatable call to fight over without being mean to anyone."},
+      "share_pull": {"score": 8, "why": "'VAR checks everything. Except itself.' is an ironic premise you'd explain at recess, and 'Somewhere, VAR is still checking your friend's last goal.' is a built-in send-to-a-friend line."},
+      "theme": "A system that judges everyone should be judged too."
+    }
+  }
+}

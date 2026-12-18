@@ -1,0 +1,63 @@
+{
+  "analyst": "Comment & Share Analyst",
+  "data_note": "Two-sided endings win: 'A or Z?' got 5 comments on 86 views (58 per 1k); open 'which pet would YOU get?' got 2 on 1,168 (1.7 per 1k); no question = 0-1. Kids answer a pick between two sides, not an open prompt.",
+  "scripts": {
+    "ep08": {
+      "scores": {"hook": 8, "clarity": 9, "bad_guy": 8, "momentum": 7, "jokes": 6, "boom": 7, "outcome": 7, "finish": 7, "makes_sense": 7, "can_make": 8, "heart": 9, "tell_a_friend": 8},
+      "verdict": "FRESH",
+      "switch": [
+        "'Next year, I'm swapping with him again.' A 10-year-old asks: can you pick who you swap with? The world said you swap with 'another kid', not a chosen one. Either drop the line or make the debate the ending (see new_last_line).",
+        "'Whose body would YOU wake up in?' is an open question. Open questions get 1-2 comments. The real argument in this story is whether Brock deserves forgiveness. End on that.",
+        "Jokes thin out from 'Payback should feel amazing' to the end (about 25 s with only the dinosaur pancakes). Add one dry sting in the dad/brother stretch."
+      ],
+      "comment_pull": {"score": 6, "with_fix": 8, "why": "Bully-turned-sad is the most arguable premise of the three: 'he's still a bully' vs 'poor Brock'. The current ending wastes it on an open question."},
+      "share_pull": {"score": 6, "with_fix": 7, "why": "Kids send 'this is literally [name]' videos. A forgive-or-not ending gives them a reason to send it to the friend who'd disagree."},
+      "new_pinned": "One cupcake. Is Brock forgiven? 🧁 yes or 🔒 not yet",
+      "runner_up": "In Brock's body, would you do payback 😈 or the cupcake move 🧁?",
+      "new_last_line": "One cupcake for a whole year of lockers. I still haven't decided if that's enough.",
+      "theme": "Bully or victim: does one kind act cancel a year of being mean?"
+    },
+    "ep09_sneeze": {
+      "scores": {"hook": 9, "clarity": 7, "bad_guy": 6, "momentum": 7, "jokes": 8, "boom": 7, "outcome": 8, "finish": 6, "makes_sense": 6, "can_make": 6, "heart": 8, "tell_a_friend": 7},
+      "verdict": "FRESH",
+      "switch": [
+        "'Eyes open, you land where you look. But nobody can, because your eyes slam shut.' This still explains the rule at about 30 s. It works as the hero's goal, but it is close to the 'explained catch' the story rules ban, so makes_sense is capped at 6. Show it as a clue instead: Max watches Gary stare at the box and never blink.",
+        "'I landed in the mayor's bathtub, on his rubber duck.' The mayor is a one-off who is used only to bring in the Bless-Bot. Make the Bless-Bot the school's or Pip's show security, so the villain has a face in the story.",
+        "'Can you keep your eyes open?' is a dare with a yes/no answer that kids can't check, so they don't reply. Gary is the funniest thing in the story and the best thing to argue about. End on him."
+      ],
+      "comment_pull": {"score": 5, "with_fix": 7, "why": "Gary the llama is a ready-made 'hero or villain?' debate, and 'Pip was harsh vs Max deserved it' is a second one. The current ending asks about the viewer's eyes instead."},
+      "share_pull": {"score": 5, "with_fix": 6, "why": "The premise is funny but not ironic enough to explain at recess. Gary-taught-him gives kids a line to quote."},
+      "new_pinned": "Gary the llama: secret coach 🦙💪 or just a menace 🦙💦?",
+      "runner_up": "Was Pip too harsh, or did Max deserve that? 👀",
+      "new_last_line": "Everyone sneezes to vanish. I sneeze to show up. Gary says he taught me. Gary is lying.",
+      "theme": "Gary the llama: coach or menace, plus brother loyalty"
+    },
+    "ep11_var": {
+      "scores": {"hook": 8, "clarity": 8, "bad_guy": 8, "momentum": 6, "jokes": 9, "boom": 8, "outcome": 8, "finish": 8, "makes_sense": 7, "can_make": 6, "heart": 7, "tell_a_friend": 9},
+      "verdict": "FRESH",
+      "switch": [
+        "'Kickoff. Goal. Rewind. Forty times.' to 'The fans' beards reached the grass.' The rewind loop sags for about 15 s. Cut 'Match nineteen, the ref brought a sleeping bag.' or the beards line.",
+        "'The ball bonked off his glass and rolled in.' A goal that hits the VAR booth first is a real argument kids will have. Let it stay open and don't over-explain it. The pinned comment should ask about it.",
+        "At 90 s and 39 shots it's the longest and hardest to make. Trim before the next soccer episode."
+      ],
+      "comment_pull": {"score": 7, "with_fix": 8, "why": "VAR is a real football debate that fans already argue about. 'Should that last goal count?' is a one-word yes/no fight."},
+      "share_pull": {"score": 8, "with_fix": 8, "why": "The last line ('your friend's last goal') is already a built-in tag-a-friend share. Keep it."},
+      "new_pinned": "Be the ref: should that last goal count? ✅ or ❌",
+      "runner_up": "Real football: keep VAR or ban it? ⚽👀",
+      "new_last_line": null,
+      "theme": "VAR: fair or ruining football, and was the bonk goal legal?"
+    }
+  },
+  "playbook": [
+    "Two sides, not open questions. End on a choice between two things ('A or Z', 'forgive or not', 'goal or no goal') that a kid can answer in 1-3 words or with one emoji. 'A or Z' got 58 comments per 1k views; open questions got about 2 per 1k.",
+    "Give the hero one debatable call: something half the viewers would do and half wouldn't (payback vs cupcake). Don't explain whether he was right. The comments do that.",
+    "Give the villain a point. Brock's dad, Pip's 'you always leave', and a VAR ref who just wants a highlight all leave room for a 'villain was right' camp. That camp comments to defend him.",
+    "GOAT-style debates (Ronaldo vs Messi, keep VAR or ban it, Roblox game A vs game B by mechanic) bring in fans who already argue about them. Use them as a side question in the pinned comment. Don't build the story on them, and never put made-up quotes in a real player's mouth.",
+    "End with an on-screen 'TEAM A 🧁 / TEAM B 🔒' card for the last 1.5 s, matching the pinned comment. The last narrated line sets up the argument in the story's voice ('I still haven't decided if that's enough'). Never say 'comment below'.",
+    "Keep title, caption and pinned comment on the same question, so the viewer sees it three times.",
+    "Reply to the first 10 comments within an hour: heart every comment, then reply to 'Team A' comments with the best 'Team B' argument (kindly). A reply thread counts as more comments and pushes the video. Post a +24 h 'Team Cupcake is winning 62-38' update.",
+    "Shares come from 'that's so you' lines: end on something a kid would send to a specific friend (VAR's 'your friend's last goal'). Tag-a-friend works; never ask for names, schools, ages or birthdays.",
+    "Spicy, not mean: argue about characters, rules and calls, never about real kids, looks, families, religion, politics or real tragedies. No 'ratio this', no insults in pinned comments.",
+    "Never: 'comment to unlock part 2', fake accounts or seeded comments, giveaways, links, dares to do anything unsafe, or asking for personal info."
+  ]
+}

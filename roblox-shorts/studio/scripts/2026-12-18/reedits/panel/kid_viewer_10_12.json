@@ -1,0 +1,44 @@
+{
+  "analyst": "Kid Viewer 10-12",
+  "scripts": {
+    "ep08": {
+      "scores": {"hook": 9, "clarity": 9, "bad_guy": 8, "momentum": 7, "jokes": 6, "boom": 8, "outcome": 6, "finish": 6, "makes_sense": 6, "can_make": 8, "heart": 9, "tell_a_friend": 8},
+      "verdict": "FRESH",
+      "swipe": "none (closest: line 8 'A teacher hid behind a plant.' - a filler beat, and the middle goes a bit quiet)",
+      "switch": [
+        "Line 15 '\"Second place AGAIN? Your brother never loses.\"' - second place in WHAT? Say it (wrestling? spelling bee?) or kids will ask in the comments. Also line 20 'Brock cried into the syrup' - how does Max know? He's at Brock's house. Show it on a video call or cut it.",
+        "Line 26 'Next year, I'm swapping with him again' - you can't pick who you swap with, the rule says 'another kid'. Either plant that you swap with whoever was meanest to you, or change it to 'I hope I get Brock again.' Kids WILL call this out.",
+        "Max never actually does payback (line 5 promises it, line 12 his gang does it, not him). Let Max do one mean thing in Brock's body first, so the cupcake ending is earned and there's something to argue about. The cupcake + 'Happy birthday' is a little soft; one dry line from Brock after would keep it from feeling babyish."
+      ],
+      "comment_pull": {"score": 6, "would_type": "'id swap with my teacher and give everyone an A' - the end question is easy to answer but it's a normal question, not an argument. If Max did a real payback I'd type 'nah Max was the real bully 💀'."},
+      "share_pull": {"score": 7, "to_whom": "My friend who has a mean older brother, and my class group chat with 'imagine waking up as [our class bully]'."},
+      "theme": "The bully you hate might be getting bullied at home; seeing someone's life changes payback into kindness."
+    },
+    "ep09_sneeze": {
+      "scores": {"hook": 8, "clarity": 6, "bad_guy": 5, "momentum": 6, "jokes": 8, "boom": 6, "outcome": 8, "finish": 8, "makes_sense": 6, "can_make": 6, "heart": 8, "tell_a_friend": 7},
+      "verdict": "ROTTEN",
+      "swipe": "Line 16 'So the mayor sent his Bless-Bot after me.' - around 45 s it turns into mayor + robot + bubble and I forgot about Pip for a second. It's 84 s and feels long.",
+      "switch": [
+        "Lines 11-12 'Eyes open, you land where you look. But nobody can, because your eyes slam shut.' - this explains the trick before it's used (story rule break, caps makes sense at 6). Just show him trying to land in the box and failing; let us find out the eyes-open thing when he stares at the box like Gary at the end.",
+        "The mayor (line 15) is a one-off side character and the Bless-Bot shows up at ~45 s, way past 20 s. Put the Bless-Bot in the first 15 s (it chases sneezers in town) so there's a bad guy early, and cut the mayor.",
+        "Line 7 'I've vanished from my brother Pip's birthday, his game, everything.' - Pip should be in Max's first line so the stake hits by 10 s. Also: the staring contest trains not BLINKING, but the problem was eyes shutting when you SNEEZE. Add one line like 'Gary even sneezes with his eyes open' so it connects."
+      ],
+      "comment_pull": {"score": 8, "would_type": "'i tried sneezing with my eyes open and my eyes closed anyway 😭' - everyone will actually try it, that's the best comment bait of the three."},
+      "share_pull": {"score": 6, "to_whom": "My little brother (because of the Pip part) and my friend who sneezes super loud in class."},
+      "theme": "Always leaving hurts the people who count on you; this time he uses his weakness to show up."
+    },
+    "ep11_var": {
+      "scores": {"hook": 9, "clarity": 7, "bad_guy": 9, "momentum": 7, "jokes": 9, "boom": 8, "outcome": 7, "finish": 8, "makes_sense": 7, "can_make": 6, "heart": 7, "tell_a_friend": 8},
+      "verdict": "FRESH",
+      "swipe": "none (closest: line 24 'Match nineteen, the ref brought a sleeping bag.' - the rewind loop runs 4 lines and starts to repeat; it's 90 s)",
+      "switch": [
+        "Line 7 'I've scored a hundred goals. VAR allowed zero.' - that's the hero's first line, at ~15 s. Move him up before the VAR-room line and give him the sting first. Also some 10-year-olds don't know what 'offside' or 'VAR' means - the dad-parked-the-car joke helps, but say 'VAR, the video ref' once.",
+        "Line 29 'VAR can't review VAR' - Ivy finds the rule that wins, not the hero. Let Max notice it (the ball bonks the glass by accident in an earlier rewind, screens flicker) and then do it on purpose at match forty. Then he wins with something only he has.",
+        "Line 6 'He wants a highlight' vs. disallowing every goal - kids will ask 'but goals ARE highlights?' Make it clear he wants DRAMA (line 22 'Not dramatic enough') from the start: 'He doesn't want fair calls. He wants drama.' Cut line 27 (beards again) to tighten the loop."
+      ],
+      "comment_pull": {"score": 8, "would_type": "'VAR in real life is literally like this 💀' and I'd tag my friend whose goal got called back in PE. Soccer kids already have strong opinions on VAR, so the comments would fight."},
+      "share_pull": {"score": 8, "to_whom": "My soccer team group chat and my friend who always says his goals count when they don't."},
+      "theme": "When the system is rigged, find the one rule the system can't break, and a little sister's faith keeps you going."
+    }
+  }
+}

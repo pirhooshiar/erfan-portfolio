@@ -1,7 +1,65 @@
-{"note":"Dec 18 retention pass 2 + Story Manager QC: cut the mailman/raft gag, 'He didn't believe I was stuck', and 'The llama is Gary...' (never-blinks now said once, where it's used); farm line re-voiced 'Eyes shut, I always land next to Gary, the spitting llama behind my school.' The catch moves to right after Pip's promise as Max's plan: 'To land in his box, I had to aim. Eyes open, you land where you look.' After recut.py: s07_except z=1.15 c=[0.44,0.5] (melted kid on right edge); s05_catch offset 0.2 (clip ran out); fix_words.py for caption timing.",
- "base":"episodes/ep09_sneeze/v_before",
- "items":[{"src":[0,6.78]},{"src":[13.42,18.45]},{"pad":0.1},
-  {"wav":"/tmp/claude-0/s/300375406314/scratchpad/e09_farm.wav","vis":[18.56,24.18]},{"pad":0.35},
-  {"src":[24.1,33.05]},{"pad":0.2},
-  {"wav":"/tmp/claude-0/s/300375406314/scratchpad/e09_aim.wav","vis":[9.58,12.0]},{"pad":0.3},{"src":[11.9,13.3]},{"pad":0.15},
-  {"src":[33.25,56.05]},{"pad":0.2},{"src":[57.35,999]}]}
+{
+ "note": "Dec 18 retention pass 2 + Story Manager QC: cut the mailman/raft gag, 'He didn't believe I was stuck', and 'The llama is Gary...' (never-blinks now said once, where it's used); farm line re-voiced 'Eyes shut, I always land next to Gary, the spitting llama behind my school.' The catch moves to right after Pip's promise as Max's plan: 'To land in his box, I had to aim. Eyes open, you land where you look.' After recut.py: s07_except z=1.15 c=[0.44,0.5] (melted kid on right edge); s05_catch offset 0.2 (clip ran out); fix_words.py for caption timing. Panel round (Dec 18 eve, 5/7 ROTTEN for explaining the catch early): the catch lines are CUT; the rule is shown only where it's used: 'Tuesday, I taped my eyes open, so I'd land where I looked.' s05_catch/s06_shut moved to images/cut/.",
+ "base": "episodes/ep09_sneeze/v_before",
+ "items": [
+  {
+   "src": [
+    0,
+    6.78
+   ]
+  },
+  {
+   "src": [
+    13.42,
+    18.45
+   ]
+  },
+  {
+   "pad": 0.1
+  },
+  {
+   "wav": "/tmp/claude-0/s/300375406314/scratchpad/e09_farm.wav",
+   "vis": [
+    18.56,
+    24.18
+   ]
+  },
+  {
+   "pad": 0.35
+  },
+  {
+   "src": [
+    24.1,
+    37.55
+   ]
+  },
+  {
+   "pad": 0.1
+  },
+  {
+   "wav": "/tmp/claude-0/s/300375406314/scratchpad/e09_tape.wav",
+   "vis": [
+    37.9,
+    40.96
+   ]
+  },
+  {
+   "pad": 0.3
+  },
+  {
+   "src": [
+    40.85,
+    56.05
+   ]
+  },
+  {
+   "pad": 0.2
+  },
+  {
+   "src": [
+    57.35,
+    999
+   ]
+  }
+ ]
+}

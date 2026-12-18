@@ -12,6 +12,15 @@ owner or the Director's weekly review removes one.
   their money. *(owner, Dec 17: "Don't just agree with me")*
 
 ## Writers' Room
+- **Comments and shares: "a little controversial", the safe way (owner ask + panel, Dec 18).** Data: the only two-sided ending ("A or a Z?") got 5 comments on 86 views (about 58 per 1k). Open questions ("Which pet would YOU get?") got about 2 per 1k, and no question got 0–1. That's a small sample, so test it.
+  Rules:
+  - End the story on a **debatable call** said in the narrator's voice (e.g. ep08: "I still haven't decided if that's enough."). Never say "comment below".
+  - The pinned comment asks the **same two-sided question**, answerable in 1–3 words or one emoji (🧁 / 🔒), and the title and caption point at it too.
+  - Give the hero one call half the viewers would make differently, and give the villain a point.
+  - Use GOAT or rule debates (VAR, Ronaldo vs Messi) as side questions.
+  - The owner replies to the first 10 comments within the hour, kindly arguing the other side, and posts a +24 h "Team 🧁 is winning 62–38" update.
+  - Spicy, never mean: argue about characters, rules and calls only. Never real people, looks, families, politics, religion or nationality. No unlock-bait, fake accounts, giveaways, unsafe dares or personal info.
+  - Full list: `studio/scripts/2026-12-18/reedits/panel/comment_share_analyst.json` and `production_analyst.json`. *(owner + panel)*
 - **Discover the weakness at the climax (owner, Dec 18, VAR review).** Never explain a rule, catch or weakness early "so
   it makes sense later"; reveal it when it's used. A clue shown as an odd detail is fine (ep07's tucked-in blanket);
   dramatic irony is fine. Also: no line contradicts the line before it, and the hero's entry line must be strong.
