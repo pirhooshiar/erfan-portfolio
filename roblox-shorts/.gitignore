@@ -10,3 +10,4 @@ studio/scripts/**/*.mp3
 episodes/**/*.mp3
 episodes/**/*.mp4
 studio/rnd/**/*.mp4
+__pycache__/
