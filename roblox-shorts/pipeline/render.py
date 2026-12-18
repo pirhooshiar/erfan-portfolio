@@ -33,6 +33,7 @@ def clip(n):
         p=f'{EP}/images/{n}.mp4'; clips[n]=Clip(p) if os.path.exists(p) else None
     return clips[n]
 # shots.json "shots": [start,end,image,blink(0/1),z0,z1,[cx0,cy0],[cx1,cy1],shake,fx]  (last end may be "end")
+# fx 'caplow' moves that shot's captions from 20% to 60% height (when the top would cover a face).
 S=[tuple(x[:6])+(tuple(x[6]),tuple(x[7]))+tuple(x[8:]) for x in CFG['shots']]
 S=[(s[0],DUR if s[1]=='end' else s[1])+s[2:] for s in S]
 KEY=set(CFG.get('keywords',[]))
@@ -228,7 +229,8 @@ def overlay(fr,t):
             if sc<1:
                 h,w=a.shape[:2]; a2=cv2.resize(a,(int(w*sc),int(h*sc))); pad=np.zeros_like(a)
                 oy=(h-a2.shape[0])//2; ox=(w-a2.shape[1])//2; pad[oy:oy+a2.shape[0],ox:ox+a2.shape[1]]=a2; a=pad
-            y0=int(H*0.20); al=a[:,:,3:4]/255.0; rgb=a[:,:,2::-1]
+            cur=[x for x in S if x[0]<=t<x[1]]
+            y0=int(H*(0.60 if cur and 'caplow' in cur[0][9] else 0.20)); al=a[:,:,3:4]/255.0; rgb=a[:,:,2::-1]
             reg=fr[y0:y0+a.shape[0]]; fr[y0:y0+a.shape[0]]=(reg*(1-al)+rgb*al).astype(np.uint8)
             break
     return fr
