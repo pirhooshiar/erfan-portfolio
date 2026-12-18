@@ -59,6 +59,12 @@ entries or go to the bank (`studio/scripts/BANK.md`). Unused Certified Fresh scr
 
 **Tone rule:** **Advertiser-safe, not babyish** (owner, Dec 18: "don't make it super kid-friendly… just make sure it doesn't swear… beep it out… we don't want to get demonetized… don't make it dumb"). Score down anything babyish or "dumb" as hard as anything unsafe.
 
+**Scoring v3 (Dec 18, from data):** the headline score is **weighted**: clarity, makes sense, tell-a-friend and hook ×2;
+heart and momentum ×1.5; jokes, BOOM, outcome, finish and can-make ×1; bad guy ×0.5. Across 72 blind ratings, clarity
+(+0.75) and makes sense (+0.71) predicted "I'd watch to the end" most; jokes (+0.22) and the villain (−0.02) barely did.
+Jokes keep it fun, but **a story that's easy to follow and makes sense beats a funny one**. Report **Flow** = average of
+clarity, makes sense and momentum on every scoreboard.
+
 **FRESH** = the analyst would watch to the end, the average is ≥ 7, **heart ≥ 6 and tell-a-friend ≥ 7**.
 **Anchors (rubric v2):** every panel round also scores 2 of the rival's hits blind, shuffled in. If they don't land
 in the top half, the panel is miscalibrated: fix the rubric, not the scripts (`studio/research/panel_calibration.md`). **Tomatometer** = % of the panel voting FRESH.

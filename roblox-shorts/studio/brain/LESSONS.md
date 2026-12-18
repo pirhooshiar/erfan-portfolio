@@ -12,6 +12,9 @@ owner or the Director's weekly review removes one.
   their money. *(owner, Dec 17: "Don't just agree with me")*
 
 ## Writers' Room
+- **What actually keeps viewers (scoreboard data, Dec 18):** across 72 blind ratings, "I'd watch to the end" followed
+  **clarity (+0.75)** and **makes sense (+0.71)**, then tell-a-friend and hook (+0.59). Jokes +0.22, villain −0.02.
+  Write for FLOW first: one clear rule, every beat causes the next, nothing a kid can't follow. Jokes are seasoning. *(data)*
 - **Don't force the Rulemaker (or any recurring villain) into a story that doesn't need him (Dec 18).** The ep01 remake with
   the Rulemaker bolted on scored 6.47 vs the original's 7.0; all 6 panelists swiped at his first line ("two competing
   mechanics, a random pen guy"). One rule, one problem. The rival's "call someone mom" hit has almost no villain
