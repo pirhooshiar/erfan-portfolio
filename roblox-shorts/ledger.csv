@@ -21,3 +21,4 @@ date,episode,item,credits,balance_after,notes
 2026-12-18,sneeze,Sneeze Teleport animation: 40 Grok Lite clips (36x3s + 4x5s) (higgsfield),128,1860.75,owner approved storyboard
 2026-12-18,ep10_lie_pt2,Every Lie Pt 2: 2 character refs (+1 Mia reroll) + 38 storyboard stills + 4 fixes (cartoon dog, yellow skin, box text, studded base) (higgsfield seedream),45,1815.75,storyboard gate; no animation yet
 2026-12-18,rnd_testA,Animation R&D Test A: Kling 3.0 Omni multi-shot 13 s (5 cuts) remake of ep09 s08-s12 (job c19459b0),13,1802.75,owner approved test #1 (one test at a time)
+2026-12-18,ep11_var,VAR Checks Everything: 4 character refs (Theo, Ivy, Ref Rewind, Dad+Grandma+cat) (higgsfield seedream),4,1798.75,storyboard gate step 1; first mixed K/G episode
