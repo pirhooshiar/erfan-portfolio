@@ -1,4 +1,4 @@
-# Action: share (lever: your friend who'd have handed him the bucket)
+# Action: comment (lever: whose side are you on, Ronaldo or Messi; pinned comment asks the same). v2 Dec 18 (owner): ending re-voiced so Ronaldo is a good sport; spoken "send this" line cut.
 # Source: studio/scripts/2026-12-18/soccer/drafts/01_ronaldo_vs_messi_v4.txt (Certified Fresh 7/7, R3). D16 parody: no likeness, no quotes, no crests, never say Ronaldo's celebration word.
 In this world, Ronaldo's celebration jump powers up the whole stadium.
 Even the grandmas do push-ups.
@@ -30,5 +30,4 @@ The gold went straight into me.
 Turns out the power doesn't care who jumps.
 The grandmas dropped and did push-ups.
 Mom stood on the nacho stand, screaming my name.
-Now the best player alive is a ball boy. And Messi wants me gone.
-Send this to your friend who'd have handed him the bucket.
+Now the best player alive is a ball boy. Ronaldo let me keep it. Messi wants me gone.
