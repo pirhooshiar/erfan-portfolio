@@ -1,0 +1,99 @@
+{
+ "edits": [
+  {
+   "op": "add_after",
+   "line": 0,
+   "new": "The floodlights blaze. The hot dogs cook themselves."
+  },
+  {
+   "op": "add_after",
+   "line": 2,
+   "new": "He even wears a cape. To look like a hero."
+  },
+  {
+   "op": "add_after",
+   "line": 4,
+   "new": "She waves at it every game. In case."
+  },
+  {
+   "op": "add_after",
+   "line": 7,
+   "new": "Plan two: Messi covered the pitch in cheese."
+  },
+  {
+   "op": "add_after",
+   "line": 7,
+   "new": "Ronaldo slid in. Scored lying down."
+  },
+  {
+   "op": "add_after",
+   "line": 7,
+   "new": "Plan three: a wall of grandmas."
+  },
+  {
+   "op": "add_after",
+   "line": 7,
+   "new": "Ronaldo jumped all forty. The lights got brighter."
+  },
+  {
+   "op": "add_after",
+   "line": 7,
+   "new": "Messi needed someone close. Someone nobody looks at."
+  },
+  {
+   "op": "replace",
+   "line": 8,
+   "new": "Plan four was me."
+  },
+  {
+   "op": "add_after",
+   "line": 13,
+   "new": "The floodlights died. The hot dogs went cold."
+  },
+  {
+   "op": "add_after",
+   "line": 17,
+   "new": "She stopped waving. She turned around."
+  },
+  {
+   "op": "add_after",
+   "line": 18,
+   "new": "Hand it over. Then Mom cheers for me."
+  },
+  {
+   "op": "add_after",
+   "line": 20,
+   "new": "Power needs a jumper. It waited for one."
+  },
+  {
+   "op": "add_after",
+   "line": 24,
+   "new": "So much for looking like a hero."
+  },
+  {
+   "op": "add_after",
+   "line": 27,
+   "new": "The floodlights blazed. The hot dogs sizzled."
+  },
+  {
+   "op": "add_after",
+   "line": 29,
+   "new": "I was on the big screen. As the good guy."
+  },
+  {
+   "op": "add_after",
+   "line": 30,
+   "new": "I still practice every night. Now everybody watches."
+  },
+  {
+   "op": "add_after",
+   "line": 30,
+   "new": "I jump. Every light comes on."
+  },
+  {
+   "op": "add_after",
+   "line": 30,
+   "new": "In this world, the ball boy powers the stadium."
+  }
+ ]
+}

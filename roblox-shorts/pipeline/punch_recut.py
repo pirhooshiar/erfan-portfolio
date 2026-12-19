@@ -94,7 +94,7 @@ D['shots'] = out; json.dump(D, open(f'{EP}/shots.json', 'w'))
 # 4. script.txt
 lines = open(f'{BK}/script.txt').read().split('\n')
 idx = [j for j, l in enumerate(lines) if l.strip() and not l.startswith('#')]
-for e in sorted(EDITS, key=lambda e: -e['line']):
+for _, e in sorted(enumerate(EDITS), key=lambda ke: (-ke[1]['line'], -ke[0])):  # same line: insert last-first so order holds
     j = idx[e['line']]
     if e['op'] == 'replace': lines[j] = e['new']
     elif e['op'] == 'delete': del lines[j]

@@ -1,0 +1,184 @@
+{
+ "edits": [
+  {
+   "op": "add_after",
+   "line": 4,
+   "new": "I know that locker well."
+  },
+  {
+   "op": "add_after",
+   "line": 4,
+   "new": "There's a dent shaped like my face."
+  },
+  {
+   "op": "add_after",
+   "line": 5,
+   "new": "Which meant Brock got my birthday dinner."
+  },
+  {
+   "op": "add_after",
+   "line": 5,
+   "new": "Mom's dinosaur pancakes. I always eat the head."
+  },
+  {
+   "op": "add_after",
+   "line": 7,
+   "new": "The lunch line split in half."
+  },
+  {
+   "op": "add_after",
+   "line": 7,
+   "new": "Free pizza. Four slices. I said please."
+  },
+  {
+   "op": "add_after",
+   "line": 7,
+   "new": "Dodgeball. I picked up one ball."
+  },
+  {
+   "op": "add_after",
+   "line": 7,
+   "new": "The other team surrendered."
+  },
+  {
+   "op": "add_after",
+   "line": 7,
+   "new": "Best birthday ever. Being Brock was awesome."
+  },
+  {
+   "op": "add_after",
+   "line": 9,
+   "new": "\"Can't,\" I said. \"Birthday rules.\""
+  },
+  {
+   "op": "add_after",
+   "line": 9,
+   "new": "He jumped for my collar. He missed. Twice."
+  },
+  {
+   "op": "add_after",
+   "line": 12,
+   "new": "I knew that dark. And that dent."
+  },
+  {
+   "op": "add_after",
+   "line": 12,
+   "new": "So I opened the locker."
+  },
+  {
+   "op": "add_after",
+   "line": 12,
+   "new": "Brock tumbled out. He didn't say thanks."
+  },
+  {
+   "op": "add_after",
+   "line": 12,
+   "new": "But he stopped yelling."
+  },
+  {
+   "op": "add_after",
+   "line": 14,
+   "new": "Second place in what? The spelling bee."
+  },
+  {
+   "op": "add_after",
+   "line": 14,
+   "new": "Wait. Brock can spell?"
+  },
+  {
+   "op": "add_after",
+   "line": 14,
+   "new": "Midnight, we'd swap back."
+  },
+  {
+   "op": "add_after",
+   "line": 14,
+   "new": "Until then, I was stuck being Brock."
+  },
+  {
+   "op": "replace",
+   "line": 15,
+   "new": "After school, I went home as Brock. His big brother shoved me. \"Move, loser.\""
+  },
+  {
+   "op": "add_after",
+   "line": 16,
+   "new": "His shelf had nine trophies. All silver."
+  },
+  {
+   "op": "add_after",
+   "line": 16,
+   "new": "His brother's shelf? All gold."
+  },
+  {
+   "op": "add_after",
+   "line": 16,
+   "new": "Dinner was cold cereal. Alone."
+  },
+  {
+   "op": "replace",
+   "line": 17,
+   "new": "Meanwhile, Mom made Brock my birthday pancakes."
+  },
+  {
+   "op": "add_after",
+   "line": 20,
+   "new": "Mom says I ate the head. I didn't."
+  },
+  {
+   "op": "add_after",
+   "line": 20,
+   "new": "My head! On my birthday!"
+  },
+  {
+   "op": "add_after",
+   "line": 20,
+   "new": "I let it go. Barely."
+  },
+  {
+   "op": "add_after",
+   "line": 20,
+   "new": "Before bed, I moved his trophies up. Front row."
+  },
+  {
+   "op": "add_after",
+   "line": 23,
+   "new": "His gang cracked their knuckles."
+  },
+  {
+   "op": "add_after",
+   "line": 23,
+   "new": "Here we go. Locker time."
+  },
+  {
+   "op": "add_after",
+   "line": 24,
+   "new": "It was lopsided. He baked it himself."
+  },
+  {
+   "op": "add_after",
+   "line": 25,
+   "new": "\"That was yesterday,\" I said."
+  },
+  {
+   "op": "add_after",
+   "line": 25,
+   "new": "\"I know. I was busy being you.\""
+  },
+  {
+   "op": "add_after",
+   "line": 27,
+   "new": "Saturday, I slid him the dinosaur head."
+  },
+  {
+   "op": "add_after",
+   "line": 27,
+   "new": "Okay. Maybe I've decided."
+  },
+  {
+   "op": "add_after",
+   "line": 27,
+   "new": "Brock's birthday is Tuesday. Guess who he gets?"
+  }
+ ]
+}

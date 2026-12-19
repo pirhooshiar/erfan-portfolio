@@ -1,0 +1,56 @@
+# Action: comment (lever: challenge). The last line dares kids to sneeze with their eyes open; they try it and report back.
+# Genre: dumb-funny, told dead serious (Meme Comedy desk)   Villain: the mayor's Bless-Bot (wants zero surprise landings; its bubble would make Max miss Pip's show)   Trend: none
+# Logline: In this world, when you sneeze, you teleport. Everyone sneezes twice a year except Max, who sneezes forty times a day.
+# Catch (v2 Dec 18: said right after Pip's promise, as Max's plan, ~27 s; was ~10 s): eyes open, you land where you look, but nobody can.   Pays off at: beat 7 (two days of staring contests with Gary)
+# Heart person: little brother Pip (his magic show; Max already vanished from Pip's birthday)   Running gag: Gary the llama, who spits and never blinks (pays off: eye coach + spits on the bot)
+# Callback line: "Bless you" (the bot's capture word comes back as Pip's thank-you)
+# Hero flaw: Max always leaves; he IS why Pip expects to be let down.
+# Staging: 4 characters (Max, Pip, Bless-Bot, Gary); 3 places (farm, school stage, mayor's bathtub); the farm sits behind the school, gym window in view from line 9.
+# | # | sec | beat | outcome | joke |
+# | 1 | 0-10 | rule + mom in the fridge, dad half a haircut on the roof, mailman on a raft | - | the three examples |
+# | 2 | 10-15 | catch: eyes open, land where you look; nobody can | - | "your eyes slam shut" |
+# | 3 | 15-28 | everyone twice a year, except Max: forty a day; eyes shut he lands on Gary's farm behind school; he has vanished from Pip's birthday, game, everything | hero is the problem | Gary spits and never blinks |
+# | 5 | 28-36 | heart: Pip's show Friday, the trick needs Max to land in the box; "Promise you won't leave" | stake set | - |
+# | 4a | 36-42 | Monday: stares at the box, eyes shut, Gary | no | spit |
+# | 4b | 42-52 | Tuesday: tapes eyes open; tape blows off; mayor's bathtub; so the mayor sends the Bless-Bot | no-and | rubber duck |
+# | 5b | 52-62 | Wednesday: "Bless you," sneeze-proof bubble till Saturday, parked on Gary's farm | villain move, false relief | "where you live anyway" |
+# | 6 | 62-74 | Thursday: no dust, no sneezes, no trick; Pip at the glass: "You always leave"; walks away | fall, hurts | - |
+# | 7a | 74-84 | only Gary left; Gary never blinks; staring contests all night; a whole minute | yes-but | Gary wins 200-0 |
+# | 7b | 84-100 | Friday: gym window, Pip alone, empty box; bot opens hatch for lunch, dust; stares at the box; lands in it; "Bless you" | yes | whole gym screams |
+# | 8 | 100-106 | Gary spits on the bot; rule flipped; dare | - | spit |
+In this world, when you sneeze, you teleport.
+Mom sneezed in aisle five and landed in the fridge.
+Dad sneezed at the barber and hit the roof, half a haircut.
+Everyone sneezes twice a year. Except me, Max.
+I'm allergic to dust, so I sneeze forty times a day.
+Eyes shut, I always land next to Gary, the spitting llama behind my school.
+I've vanished from my brother Pip's birthday, his game, everything.
+So for his magic show Friday, he made me promise.
+The trick: I vanish from his box, then land back in it.
+"Promise you won't leave this time," he said.
+Monday, I stared at the box and sneezed. Eyes shut. Gary. Spit.
+Tuesday, I taped my eyes open, so I'd land where I looked. The sneeze blew the tape off.
+I landed in the mayor's bathtub, on his rubber duck.
+So the mayor sent his Bless-Bot after me.
+It beeped "Bless you" and sealed me in a sneeze-proof bubble.
+Locked until Saturday, parked on Gary's farm, "since you live there."
+No dust meant no sneezes, which meant no trick.
+I fake-sneezed for an hour. Only got louder.
+Thursday, Pip pressed his show poster to the glass: "Starring Max."
+"You always leave," he said, and walked home alone.
+That hurt more than any landing.
+Gary stared at me, because he never blinks.
+So I stared back all night, eyes burning.
+Gary won two hundred times. I won zero.
+By sunrise, I could go a minute without blinking.
+The show was tonight. A minute would have to do.
+Friday night, through the gym window, I saw the stage.
+Pip stood alone by an empty box, about to quit.
+The Bless-Bot opened my hatch to slide in lunch.
+Farm dust rushed straight up my nose.
+I stared at that box like Gary, eyes wide open. ACHOO!
+Pip opened the lid, and the whole gym screamed.
+He hugged me and whispered, "Bless you."
+Back at the farm, Gary spat on the Bless-Bot.
+Win number two hundred and one.
+Everyone sneezes to vanish. I sneeze to show up. Can you keep your eyes open?

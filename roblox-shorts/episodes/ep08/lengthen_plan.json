@@ -1,0 +1,425 @@
+{
+ "ep08": {
+  "refs": {
+   "max": "6384012f-bd56-4ae5-925c-7dda68e7803c",
+   "brock": "3e67c881-f1c7-4a43-8118-7e010b588ac1",
+   "mom": "5fc6f08c-76e5-49cb-841b-41954d9b1a10",
+   "bro": "d78d85c0-adda-439b-9341-f288c5c283dc"
+  },
+  "clips": [
+   [
+    {
+     "t0": 15.27,
+     "t1": 17.71,
+     "dur": 3,
+     "refs": [
+      "max"
+     ],
+     "prompt": "Inside a dark narrow school locker, the small boy with curly black hair, round glasses and a green hoodie squished sideways, eyes wide, cheek pressed into a dent in the metal wall, thin stripes of light through the vents. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    },
+    {
+     "t0": 19.58,
+     "t1": 23.32,
+     "dur": 4,
+     "refs": [
+      "max",
+      "mom"
+     ],
+     "prompt": "Cozy home kitchen in the evening, Mom with a brown hair bun, pink cardigan and white apron flipping a big pancake shaped like a cartoon dinosaur on a pan, a birthday balloon floating by the table, the small boy with curly black hair, round glasses and a green hoodie sitting at the table watching. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    },
+    {
+     "t0": 26.31,
+     "t1": 29.89,
+     "dur": 4,
+     "refs": [
+      "brock"
+     ],
+     "prompt": "School cafeteria, a line of Roblox kids splitting in two and stepping aside as the big blond spiky-haired boy in the black leather jacket and ripped jeans walks through holding a tray, a lunch lady piling four pizza slices on his tray, he nods politely. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    }
+   ],
+   [
+    {
+     "t0": 29.89,
+     "t1": 34.52,
+     "dur": 5,
+     "refs": [
+      "brock"
+     ],
+     "prompt": "School gym, the big blond spiky-haired boy in the black leather jacket and ripped jeans holds up one red dodgeball, and the whole other team of Roblox kids drops to their knees with both block arms raised in surrender; he grins. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    },
+    {
+     "t0": 39.34,
+     "t1": 43.9,
+     "dur": 5,
+     "refs": [
+      "brock",
+      "max"
+     ],
+     "prompt": "School hallway, the big blond spiky-haired boy in the black leather jacket and ripped jeans shrugs and looks down at the small boy with curly black hair, round glasses and a green hoodie, who jumps up angrily trying to grab his collar and misses. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    }
+   ],
+   [
+    {
+     "t0": 49.03,
+     "t1": 54.42,
+     "dur": 6,
+     "refs": [
+      "brock"
+     ],
+     "prompt": "Empty school hallway, a row of lockers, one locker door shaking and rattling from the inside, the big blond spiky-haired boy in the black leather jacket and ripped jeans standing still in front of it looking guilty, then opening the locker door. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    },
+    {
+     "t0": 59.91,
+     "t1": 63.44,
+     "dur": 4,
+     "refs": [
+      "brock"
+     ],
+     "prompt": "School hallway, the big blond spiky-haired boy in the black leather jacket and ripped jeans staring down at a phone in his hand, the screen just glowing light with nothing on it, a painted cartoon bee wearing a silver medal on the wall behind him, confused face. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    },
+    {
+     "t0": 63.44,
+     "t1": 66.25,
+     "dur": 3,
+     "refs": [
+      "brock"
+     ],
+     "prompt": "Outside a school at sunset, the big blond spiky-haired boy in the black leather jacket and ripped jeans sitting on the front steps looking up at a tall clock tower with a plain clock face, orange sky. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    }
+   ],
+   [
+    {
+     "t0": 72.33,
+     "t1": 76.62,
+     "dur": 5,
+     "refs": [
+      "brock"
+     ],
+     "prompt": "A kid's bedroom, a long wall shelf of nine shiny silver trophies, the big blond spiky-haired boy in the black leather jacket and ripped jeans looking at them; through the open doorway the next room glows with gold trophies. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    },
+    {
+     "t0": 76.62,
+     "t1": 78.63,
+     "dur": 2,
+     "refs": [
+      "brock"
+     ],
+     "prompt": "Big empty dining room at night, the big blond spiky-haired boy in the black leather jacket and ripped jeans sitting alone at the end of a long table eating cereal from a bowl under one hanging lamp, quiet and sad. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    },
+    {
+     "t0": 86.33,
+     "t1": 91.8,
+     "dur": 6,
+     "refs": [
+      "max",
+      "mom"
+     ],
+     "prompt": "Home kitchen, the small boy with curly black hair, round glasses and a green hoodie holding up the pancake dinosaur head on his fork, smiling, while Mom with a brown hair bun, pink cardigan and white apron smiles and pats his shoulder. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    }
+   ],
+   [
+    {
+     "t0": 91.8,
+     "t1": 94.24,
+     "dur": 3,
+     "refs": [
+      "brock"
+     ],
+     "prompt": "A kid's bedroom at night, the big blond spiky-haired boy in the black leather jacket and ripped jeans moving silver trophies to the front of the shelf and polishing one with his jacket sleeve, small smile. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    },
+    {
+     "t0": 99.48,
+     "t1": 102.25,
+     "dur": 3,
+     "refs": [
+      "max"
+     ],
+     "prompt": "School hallway, three big Roblox bullies in black jackets leaning on the lockers cracking their knuckles, the small boy with curly black hair, round glasses and a green hoodie frozen in front of them holding his backpack straps. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    },
+    {
+     "t0": 105.51,
+     "t1": 106.94,
+     "dur": 2,
+     "refs": [],
+     "prompt": "Close-up inside an open school locker: one lopsided homemade cupcake with pink frosting sliding off and one small lit candle, a dent in the metal wall behind it. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    },
+    {
+     "t0": 109.06,
+     "t1": 112.0,
+     "dur": 3,
+     "refs": [
+      "max",
+      "brock"
+     ],
+     "prompt": "By an open school locker, the small boy with curly black hair, round glasses and a green hoodie and the big blond spiky-haired boy in the black leather jacket and ripped jeans face to face; the big blond boy rubs the back of his neck with his block arm and looks down at his shoes, shy. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    }
+   ],
+   [
+    {
+     "t0": 117.69,
+     "t1": 122.39,
+     "dur": 5,
+     "refs": [
+      "max",
+      "brock",
+      "mom"
+     ],
+     "prompt": "Saturday morning kitchen table, the small boy with curly black hair, round glasses and a green hoodie slides a plate with a dinosaur-head pancake across the table to the big blond spiky-haired boy in the black leather jacket and ripped jeans, who stares at it, then slowly grins. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    }
+   ]
+  ]
+ },
+ "ep09_sneeze": {
+  "refs": {
+   "max": "a45e841f-df5d-4997-838f-fe951775baef",
+   "gary": "ada9cbeb-e1f5-4bae-b638-72bb186ced4f",
+   "pip": "14a1df61-3b3f-4113-a819-b8d0fd6c23bb",
+   "bot": "fa4f32e6-10f7-4b0a-968e-f5aadb499418",
+   "farm": "0fd94455-6350-478b-9aff-49a1557465d2"
+  },
+  "clips": [
+   [
+    {
+     "t0": 6.72,
+     "t1": 8.78,
+     "dur": 2,
+     "refs": [],
+     "prompt": "Open sea, a Roblox mailman in a blue uniform and cap sitting on a tiny wooden raft, holding his mail bag, gentle waves, calm resigned face. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    },
+    {
+     "t0": 20.19,
+     "t1": 22.47,
+     "dur": 3,
+     "refs": [
+      "max",
+      "pip"
+     ],
+     "prompt": "Birthday party, Pip (the boy from the reference) blows out seven candles on a cake while Max (the boy in the green hoodie from the reference, clean face, no red on his nose) sneezes and vanishes in a puff of sparkly smoke beside him. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    },
+    {
+     "t0": 52.01,
+     "t1": 56.07,
+     "dur": 4,
+     "refs": [
+      "max",
+      "bot"
+     ],
+     "prompt": "Inside a clear glass bubble room, a tiny hatch in the glass slides open and the Bless-Bot robot from the reference pushes in a plain white bowl of soup; Max (the boy in the green hoodie from the reference, clean face, no red on his nose) reaches for it. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    },
+    {
+     "t0": 68.52,
+     "t1": 71.31,
+     "dur": 3,
+     "refs": [
+      "max"
+     ],
+     "prompt": "Dusk, Max (the boy in the green hoodie from the reference, clean face, no red on his nose) sits alone inside a glass bubble room, looking at a poster stuck to the glass that shows only a drawing of a top hat, no words, thoughtful. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    }
+   ],
+   [
+    {
+     "t0": 79.41,
+     "t1": 82.69,
+     "dur": 4,
+     "refs": [
+      "max",
+      "gary",
+      "farm"
+     ],
+     "prompt": "Night on the farm, lantern light, Max (the boy in the green hoodie from the reference, clean face, no red on his nose) and Gary the llama from the reference stare nose to nose through the glass, a full moon behind them; Gary yawns. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    },
+    {
+     "t0": 82.69,
+     "t1": 85.52,
+     "dur": 3,
+     "refs": [
+      "max",
+      "gary",
+      "farm"
+     ],
+     "prompt": "Sunrise on the farm, Max (the boy in the green hoodie from the reference, clean face, no red on his nose) and Gary the llama stare nose to nose; Gary spits and Max wipes his face, both stare again. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    },
+    {
+     "t0": 104.28,
+     "t1": 106.85,
+     "dur": 3,
+     "refs": [
+      "max",
+      "pip"
+     ],
+     "prompt": "Magic show stage with curtains and a cheering crowd, Max (the boy in the green hoodie from the reference, clean face, no red on his nose) in a magic box sneezes with eyes wide open, vanishes and pops back into the box, while Pip waves a wand. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    },
+    {
+     "t0": 109.35,
+     "t1": 112.48,
+     "dur": 4,
+     "refs": [
+      "max",
+      "gary",
+      "farm"
+     ],
+     "prompt": "Daytime farm, Max (the boy in the green hoodie from the reference, clean face, no red on his nose) and Gary the llama stare nose to nose with wide eyes, a blank poster with a drawn top hat pinned on the barn wall behind them. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    }
+   ]
+  ]
+ },
+ "ep12_ronaldo_messi": {
+  "refs": {
+   "milo": "21180bcc-8dac-4ce1-b917-3eaa4e6d6a7a",
+   "ron": "cc326a5e-5a6e-42a6-97d8-a51b67b537bb",
+   "mes": "575bc47b-9055-484b-8386-2a1908d02dab",
+   "mom": "320be4d6-34d9-41db-944e-8ea712e715c2",
+   "gran": "47ee4298-bcb7-4293-823a-1da3b44d409c"
+  },
+  "clips": [
+   [
+    {
+     "t0": 2.31,
+     "t1": 4.45,
+     "dur": 3,
+     "refs": [
+      "ron"
+     ],
+     "prompt": "Night stadium, the number 7 footballer in the yellow and blue kit from the reference lands a big jump on the pitch, the floodlights blaze brighter, and hot dogs on a grill at a food stand start sizzling by themselves. Plain kits, no crests, no badges, plain solid-colour stadium boards with nothing written. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    },
+    {
+     "t0": 8.91,
+     "t1": 10.78,
+     "dur": 2,
+     "refs": [
+      "mes"
+     ],
+     "prompt": "Stadium touchline, the small number 10 footballer in the pink kit with purple cape and full beard from the reference, angry evil scowl, never smiling stands with arms crossed, long cape blowing behind him, posing like a hero. Plain kits, no crests, no badges, plain solid-colour stadium boards with nothing written. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    },
+    {
+     "t0": 17.88,
+     "t1": 20.03,
+     "dur": 3,
+     "refs": [
+      "mom"
+     ],
+     "prompt": "Stadium concourse, Mom (nacho vendor in red apron and red cap from the reference) behind her nacho stand waves both block arms up at a giant big screen that shows only cheering fans. Plain kits, no crests, no badges, plain solid-colour stadium boards with nothing written. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    },
+    {
+     "t0": 27.21,
+     "t1": 30.87,
+     "dur": 4,
+     "refs": [
+      "mes",
+      "ron"
+     ],
+     "prompt": "Football pitch, the small number 10 footballer in the pink kit with purple cape and full beard from the reference, angry evil scowl, never smiling pours a big bucket of yellow nacho cheese across the grass in front of the goal; the number 7 footballer in the yellow and blue kit from the reference slides through the cheese on his back and celebrates lying down, one ball already resting inside the net. Plain kits, no crests, no badges, plain solid-colour stadium boards with nothing written. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    }
+   ],
+   [
+    {
+     "t0": 30.87,
+     "t1": 34.92,
+     "dur": 4,
+     "refs": [
+      "ron",
+      "gran"
+     ],
+     "prompt": "Football pitch, a long wall of grandmas in lilac, mint and peach cardigans holding nacho trays stands in front of the goal, and the number 7 footballer in the yellow and blue kit from the reference leaps high over all of them. Plain kits, no crests, no badges, plain solid-colour stadium boards with nothing written. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    },
+    {
+     "t0": 34.92,
+     "t1": 37.1,
+     "dur": 3,
+     "refs": [
+      "mes",
+      "milo"
+     ],
+     "prompt": "Stadium glowing gold, the small number 10 footballer in the pink kit with purple cape and full beard from the reference, angry evil scowl, never smiling sits on the bench, then slowly turns his head to look at Milo (the ball boy in the green bib vest from the reference) standing by the goal holding a white football. Plain kits, no crests, no badges, plain solid-colour stadium boards with nothing written. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    },
+    {
+     "t0": 53.49,
+     "t1": 55.78,
+     "dur": 3,
+     "refs": [],
+     "prompt": "Night stadium, the floodlights switch off one by one into darkness, and hot dogs on a grill at a food stand go cold and grey. Plain kits, no crests, no badges, plain solid-colour stadium boards with nothing written. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    },
+    {
+     "t0": 62.84,
+     "t1": 64.63,
+     "dur": 2,
+     "refs": [
+      "mom"
+     ],
+     "prompt": "Stadium concourse, Mom (nacho vendor in red apron and red cap from the reference) slowly lowers her waving arm and turns away behind her nacho stand, sad. Plain kits, no crests, no badges, plain solid-colour stadium boards with nothing written. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    },
+    {
+     "t0": 65.74,
+     "t1": 67.8,
+     "dur": 2,
+     "refs": [
+      "milo",
+      "mes"
+     ],
+     "prompt": "Dark stadium sideline, Milo (the ball boy in the green bib vest from the reference) hugs a humming glowing gold bucket, the small number 10 footballer in the pink kit with purple cape and full beard from the reference, angry evil scowl, never smiling holding out an open block hand beside him, waiting. Plain kits, no crests, no badges, plain solid-colour stadium boards with nothing written. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    }
+   ],
+   [
+    {
+     "t0": 72.93,
+     "t1": 74.83,
+     "dur": 2,
+     "refs": [
+      "gran"
+     ],
+     "prompt": "Dark stadium, a golden glowing orb floats above the centre circle pulsing slowly, players and grandmas in cardigans standing around staring up at it. Plain kits, no crests, no badges, plain solid-colour stadium boards with nothing written. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    },
+    {
+     "t0": 84.29,
+     "t1": 85.4,
+     "dur": 2,
+     "refs": [
+      "mes",
+      "mom"
+     ],
+     "prompt": "Stadium concourse, the small number 10 footballer in the pink kit with purple cape and full beard from the reference, angry evil scowl, never smiling sits inside a giant nacho tray, his cape dripping cheese, while Mom (nacho vendor in red apron and red cap from the reference) stands over him holding a ladle, unimpressed. Plain kits, no crests, no badges, plain solid-colour stadium boards with nothing written. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    },
+    {
+     "t0": 89.54,
+     "t1": 91.92,
+     "dur": 3,
+     "refs": [
+      "milo"
+     ],
+     "prompt": "Night stadium, the floodlights blaze back on around Milo (the ball boy in the green bib vest from the reference) glowing gold on the pitch, and hot dogs on a grill start sizzling again. Plain kits, no crests, no badges, plain solid-colour stadium boards with nothing written. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    },
+    {
+     "t0": 95.43,
+     "t1": 97.65,
+     "dur": 3,
+     "refs": [
+      "milo",
+      "mom"
+     ],
+     "prompt": "Stadium, a giant big screen shows Milo (the ball boy in the green bib vest from the reference) glowing mid-air, and Mom (nacho vendor in red apron and red cap from the reference) points at it with her whole block arm, waving with both arms, proud. Plain kits, no crests, no badges, plain solid-colour stadium boards with nothing written. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    },
+    {
+     "t0": 102.54,
+     "t1": 104.4,
+     "dur": 2,
+     "refs": [
+      "milo",
+      "mom"
+     ],
+     "prompt": "Night stadium practice, Milo (the ball boy in the green bib vest from the reference) practicing on the pitch while the stands are full of cheering fans and Mom (nacho vendor in red apron and red cap from the reference) waves from her nacho stand. Plain kits, no crests, no badges, plain solid-colour stadium boards with nothing written. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    }
+   ],
+   [
+    {
+     "t0": 104.4,
+     "t1": 107.94,
+     "dur": 4,
+     "refs": [
+      "milo"
+     ],
+     "prompt": "Night stadium, Milo (the ball boy in the green bib vest from the reference) spins and jumps at the centre circle, and every light in the stadium flares on at once. Plain kits, no crests, no badges, plain solid-colour stadium boards with nothing written. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. BIG wide rectangular block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text, no words, no logos."
+    }
+   ]
+  ]
+ }
+}

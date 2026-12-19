@@ -27,7 +27,7 @@ At school, kids ran from me.
 A teacher hid behind a plant.
 
 # NEW SCENE: Cafeteria, the lunch line splits in two as the Brock-body hero walks through, and a lunch lady piles four pizza slices on his tray.
-[NEW] Lunch line? It split in half.
+[NEW] The lunch line split in half.
 [NEW] Free pizza. Four slices. I said please.
 # NEW SCENE: Gym, the hero holds one dodgeball and the whole other team drops to their knees with hands up.
 [NEW] Dodgeball. I picked up one ball.
@@ -60,7 +60,7 @@ Then Brock's phone buzzed in my pocket. His dad.
 
 # NEW SCENE: The hero in Brock's body stares at the glowing phone in the school hallway, a cartoon bee wearing a silver medal painted on the wall behind him.
 [NEW] Second place in what? The spelling bee.
-[NEW] Brock can spell? Who knew.
+[NEW] Wait. Brock can spell?
 
 # NEW SCENE: School steps at sunset, the hero in Brock's body looking up at a big clock tower that reads close to evening.
 [NEW] Midnight, we'd swap back.

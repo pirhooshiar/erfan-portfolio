@@ -1,0 +1,64 @@
+{
+ "edits": [
+  {
+   "op": "add_after",
+   "line": 2,
+   "new": "The mailman sneezed once. He's still on a raft."
+  },
+  {
+   "op": "add_after",
+   "line": 6,
+   "new": "He blew out seven candles. I blew out of the room."
+  },
+  {
+   "op": "add_after",
+   "line": 15,
+   "new": "Its only opening was a tiny food hatch."
+  },
+  {
+   "op": "add_after",
+   "line": 15,
+   "new": "Soup came twice a day. Dust filter on."
+  },
+  {
+   "op": "add_after",
+   "line": 20,
+   "new": "I always left. Never on purpose."
+  },
+  {
+   "op": "add_after",
+   "line": 20,
+   "new": "This time, I had a plan."
+  },
+  {
+   "op": "add_after",
+   "line": 23,
+   "new": "Midnight: five seconds. Gary yawned."
+  },
+  {
+   "op": "add_after",
+   "line": 23,
+   "new": "Three o'clock: twenty seconds. Gary spat. Rematch."
+  },
+  {
+   "op": "replace",
+   "line": 28,
+   "new": "Friday, the bot slid in dinner. Filter off."
+  },
+  {
+   "op": "add_after",
+   "line": 32,
+   "new": "Encore: I vanished and came back. Twice."
+  },
+  {
+   "op": "add_after",
+   "line": 34,
+   "new": "Pip's next show is Saturday."
+  },
+  {
+   "op": "add_after",
+   "line": 34,
+   "new": "So I'm staring at Gary. Again."
+  }
+ ]
+}
