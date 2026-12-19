@@ -1,0 +1,483 @@
+[
+ {
+  "index": 0,
+  "name": "s01_crush",
+  "params": {
+   "model": "seedream_5_5",
+   "aspect_ratio": "9:16",
+   "use_case": "film_story",
+   "prompt": "School classroom, daytime. the boy with messy black hair over one eye, grey hoodie and black headphones from the reference sits at his desk in the front, chin on his block hand, staring dreamily across the room at the girl with long silver-white hair and teal varsity jacket from the reference, who is laughing with friends by the window. Little floating pink hearts above his head. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies for everyone: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos.",
+   "medias": [
+    {
+     "value": "7f992085-782b-4112-8ec5-102cabf9b450",
+     "role": "image_references"
+    },
+    {
+     "value": "c22da12e-af6c-4707-b22a-8257d02364f4",
+     "role": "image_references"
+    }
+   ]
+  },
+  "job_id": "f8ca87c0-929a-436c-a0f4-95212fd00ebc"
+ },
+ {
+  "index": 1,
+  "name": "s02_cake",
+  "params": {
+   "model": "seedream_5_5",
+   "aspect_ratio": "9:16",
+   "use_case": "film_story",
+   "prompt": "Bright family kitchen. A proud Roblox dad holds out a giant birthday cake that is ten layers tall and bursts up through the kitchen ceiling, plaster falling; the Roblox mom stares up at it with her hands on her cheeks. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies for everyone: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos.",
+   "medias": []
+  },
+  "job_id": "b6475fad-cbbe-4a44-8142-fcd74d57fd80"
+ },
+ {
+  "index": 2,
+  "name": "s03_grandpa",
+  "params": {
+   "model": "seedream_5_5",
+   "aspect_ratio": "9:16",
+   "use_case": "film_story",
+   "prompt": "Tidy, minimal living room with only a sofa, a rug, a lamp and a window; bare wooden floor. A white-haired Roblox grandpa with natural peach skin flexes his block arms and rockets straight up through the roof, leaving a hole with sky above; a Roblox grandma with natural peach skin and grey hair, on the sofa, watches with her knitting frozen. Every person has natural human skin tones (peach, tan, brown); nobody has yellow skin. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies for everyone: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no signs.",
+   "medias": []
+  },
+  "job_id": "360ea55b-9fd9-40f6-8184-de4ee85eb040"
+ },
+ {
+  "index": 3,
+  "name": "s04_uncle",
+  "params": {
+   "model": "seedream_5_5",
+   "aspect_ratio": "9:16",
+   "use_case": "film_story",
+   "prompt": "Suburban street at dusk. A Roblox uncle sings on one knee to a Roblox aunt on her front porch, and behind him a huge crowd of blocky Roblox dogs of every color sits in the street, all howling at the sky. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies for everyone: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos.",
+   "medias": []
+  },
+  "job_id": "f65e81d2-6de1-4b5c-84d3-ac74d616aec7"
+ },
+ {
+  "index": 4,
+  "name": "s05_noidea",
+  "params": {
+   "model": "seedream_5_5",
+   "aspect_ratio": "9:16",
+   "use_case": "film_story",
+   "prompt": "School hallway with lockers. Close-up of the boy with messy black hair over one eye, grey hoodie and black headphones from the reference hugging his books, looking sideways shyly; behind him the girl with long silver-white hair and teal varsity jacket from the reference walks past without noticing him. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies for everyone: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos.",
+   "medias": [
+    {
+     "value": "7f992085-782b-4112-8ec5-102cabf9b450",
+     "role": "image_references"
+    },
+    {
+     "value": "c22da12e-af6c-4707-b22a-8257d02364f4",
+     "role": "image_references"
+    }
+   ]
+  },
+  "job_id": "47a90eb9-eb04-4577-8624-926fbf1edbfb"
+ },
+ {
+  "index": 5,
+  "name": "s06_week",
+  "params": {
+   "model": "seedream_5_5",
+   "aspect_ratio": "9:16",
+   "use_case": "film_story",
+   "prompt": "School hallway decorated for a school carnival: balloons, striped banners with no writing, a cardboard Ferris wheel cutout. the boy with messy black hair over one eye, grey hoodie and black headphones from the reference walks in, looking around confused, a question mark feeling. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies for everyone: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos.",
+   "medias": [
+    {
+     "value": "7f992085-782b-4112-8ec5-102cabf9b450",
+     "role": "image_references"
+    }
+   ]
+  },
+  "job_id": "79029d51-26b5-4b0a-a42e-7c370446ba7d"
+ },
+ {
+  "index": 6,
+  "name": "s07_rainbow",
+  "params": {
+   "model": "seedream_5_5",
+   "aspect_ratio": "9:16",
+   "use_case": "film_story",
+   "prompt": "Classroom. A huge bright real rainbow arcs out of a small doodle on the desk of the boy with messy black hair over one eye, grey hoodie and black headphones from the reference and stretches across the whole classroom ceiling; the boy with messy black hair over one eye, grey hoodie and black headphones from the reference leans back in shock and the other blocky students gasp and point. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies for everyone: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos.",
+   "medias": [
+    {
+     "value": "7f992085-782b-4112-8ec5-102cabf9b450",
+     "role": "image_references"
+    }
+   ]
+  },
+  "job_id": "9490538b-03cc-445f-9907-fc5b1acb8c5b"
+ },
+ {
+  "index": 7,
+  "name": "s08_pizza",
+  "params": {
+   "model": "seedream_5_5",
+   "aspect_ratio": "9:16",
+   "use_case": "film_story",
+   "prompt": "School cafeteria table. In front of the boy with messy black hair over one eye, grey hoodie and black headphones from the reference sits a teetering stack of ten whole pizzas; the short boy with orange beanie and round glasses from the reference next to him has his jaw dropped, staring at it. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies for everyone: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos.",
+   "medias": [
+    {
+     "value": "7f992085-782b-4112-8ec5-102cabf9b450",
+     "role": "image_references"
+    },
+    {
+     "value": "92fb7c2e-82eb-4239-ba2d-439bb0d3fb79",
+     "role": "image_references"
+    }
+   ]
+  },
+  "job_id": "0089b37a-d700-4e96-8cf9-4cade49edbd7"
+ },
+ {
+  "index": 8,
+  "name": "s09_puzzled",
+  "params": {
+   "model": "seedream_5_5",
+   "aspect_ratio": "9:16",
+   "use_case": "film_story",
+   "prompt": "Tight close-up of the face of the boy with messy black hair over one eye, grey hoodie and black headphones from the reference, eyebrows raised, completely puzzled, looking left and right, cafeteria blurred behind him. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies for everyone: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos.",
+   "medias": [
+    {
+     "value": "7f992085-782b-4112-8ec5-102cabf9b450",
+     "role": "image_references"
+    }
+   ]
+  },
+  "job_id": "730f0078-5411-4d80-90ca-0fe0d5f4eb6c"
+ },
+ {
+  "index": 9,
+  "name": "s10_speaker",
+  "params": {
+   "model": "seedream_5_5",
+   "aspect_ratio": "9:16",
+   "use_case": "film_story",
+   "prompt": "School cafeteria. the boy with messy black hair over one eye, grey hoodie and black headphones from the reference stands next to the girl with long silver-white hair and teal varsity jacket from the reference, opening his mouth to speak shyly, while huge blasts of sound come out of every wall speaker in the cafeteria, shown as bold cartoon sound-wave rings. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies for everyone: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos.",
+   "medias": [
+    {
+     "value": "7f992085-782b-4112-8ec5-102cabf9b450",
+     "role": "image_references"
+    },
+    {
+     "value": "c22da12e-af6c-4707-b22a-8257d02364f4",
+     "role": "image_references"
+    }
+   ]
+  },
+  "job_id": "587269c4-2414-4db4-ad4f-eb9354f8e809"
+ },
+ {
+  "index": 10,
+  "name": "s11_shoes",
+  "params": {
+   "model": "seedream_5_5",
+   "aspect_ratio": "9:16",
+   "use_case": "film_story",
+   "prompt": "Wide shot of the school cafeteria. Every blocky student has turned around at their tables to stare down at the white sneakers of the girl with long silver-white hair and teal varsity jacket from the reference, who stands frozen in the middle. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies for everyone: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos.",
+   "medias": [
+    {
+     "value": "c22da12e-af6c-4707-b22a-8257d02364f4",
+     "role": "image_references"
+    }
+   ]
+  },
+  "job_id": "11301a96-2c57-4589-ba84-ac973d4cd136"
+ },
+ {
+  "index": 11,
+  "name": "s12_red",
+  "params": {
+   "model": "seedream_5_5",
+   "aspect_ratio": "9:16",
+   "use_case": "film_story",
+   "prompt": "Close-up of the girl with long silver-white hair and teal varsity jacket from the reference turning away, her cheeks glowing pink red with embarrassment, hiding her face behind her silver hair, cafeteria behind her. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies for everyone: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos.",
+   "medias": [
+    {
+     "value": "c22da12e-af6c-4707-b22a-8257d02364f4",
+     "role": "image_references"
+    }
+   ]
+  },
+  "job_id": "ffc41246-d941-4cd9-931e-7fd13b80623a"
+ },
+ {
+  "index": 12,
+  "name": "s13_kickflip",
+  "params": {
+   "model": "seedream_5_5",
+   "aspect_ratio": "9:16",
+   "use_case": "film_story",
+   "prompt": "In front of the school entrance, daytime. the boy with messy black hair over one eye, grey hoodie and black headphones from the reference, wearing a blue skate helmet, flies sky-high on a skateboard doing a kickflip, ten times higher than the school roof; far below the girl with long silver-white hair and teal varsity jacket from the reference looks up with her mouth open. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies for everyone: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos.",
+   "medias": [
+    {
+     "value": "7f992085-782b-4112-8ec5-102cabf9b450",
+     "role": "image_references"
+    },
+    {
+     "value": "c22da12e-af6c-4707-b22a-8257d02364f4",
+     "role": "image_references"
+    }
+   ]
+  },
+  "job_id": "158ba50c-9718-4473-9951-1bf007ca6638"
+ },
+ {
+  "index": 13,
+  "name": "s14_fountain",
+  "params": {
+   "model": "seedream_5_5",
+   "aspect_ratio": "9:16",
+   "use_case": "film_story",
+   "prompt": "In front of school by the bus line. the boy with messy black hair over one eye, grey hoodie and black headphones from the reference in a blue skate helmet lands with a huge splash in the school fountain; a line of blocky students waiting for a plain blank yellow bus with nothing written on it watches, shocked. No signs. Every person has natural human skin tones (peach, tan, brown); nobody has yellow skin. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies for everyone: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no signs.",
+   "medias": [
+    {
+     "value": "7f992085-782b-4112-8ec5-102cabf9b450",
+     "role": "image_references"
+    }
+   ]
+  },
+  "job_id": "5212419f-602b-4820-9758-3d1e7a917087"
+ },
+ {
+  "index": 14,
+  "name": "s15_carnival",
+  "params": {
+   "model": "seedream_5_5",
+   "aspect_ratio": "9:16",
+   "use_case": "film_story",
+   "prompt": "Wide night shot of a school carnival on the school field: a big glowing Ferris wheel, string lights, game booths, cotton candy stands, blocky Roblox kids walking around. Festive and colorful. No signs. Every person has natural human skin tones (peach, tan, brown); nobody has yellow skin. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies for everyone: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no signs.",
+   "medias": []
+  },
+  "job_id": "1c71389d-6a71-4017-b3d4-8ec1a2db8b34"
+ },
+ {
+  "index": 15,
+  "name": "s16_seat",
+  "params": {
+   "model": "seedream_5_5",
+   "aspect_ratio": "9:16",
+   "use_case": "film_story",
+   "prompt": "At the base of the Ferris wheel at night. the girl with long silver-white hair and teal varsity jacket from the reference sits in a Ferris wheel seat; the short boy with orange beanie and round glasses from the reference grins and waves the boy with messy black hair over one eye, grey hoodie and black headphones from the reference toward the empty spot next to her; the boy with messy black hair over one eye, grey hoodie and black headphones from the reference looks nervous. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies for everyone: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos.",
+   "medias": [
+    {
+     "value": "7f992085-782b-4112-8ec5-102cabf9b450",
+     "role": "image_references"
+    },
+    {
+     "value": "c22da12e-af6c-4707-b22a-8257d02364f4",
+     "role": "image_references"
+    },
+    {
+     "value": "92fb7c2e-82eb-4239-ba2d-439bb0d3fb79",
+     "role": "image_references"
+    }
+   ]
+  },
+  "job_id": "f5148b5c-a86e-4f8a-87e5-8c708c3465cd"
+ },
+ {
+  "index": 16,
+  "name": "s17_niceview",
+  "params": {
+   "model": "seedream_5_5",
+   "aspect_ratio": "9:16",
+   "use_case": "film_story",
+   "prompt": "At the very top of the Ferris wheel at night, sitting safely in the seat. Close-up of the boy with messy black hair over one eye, grey hoodie and black headphones from the reference turning to the girl with long silver-white hair and teal varsity jacket from the reference and saying something with a hopeful nervous smile, the lit-up town far below. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies for everyone: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos.",
+   "medias": [
+    {
+     "value": "7f992085-782b-4112-8ec5-102cabf9b450",
+     "role": "image_references"
+    },
+    {
+     "value": "c22da12e-af6c-4707-b22a-8257d02364f4",
+     "role": "image_references"
+    }
+   ]
+  },
+  "job_id": "7ba95131-0915-48c3-b64f-c86bea085401"
+ },
+ {
+  "index": 17,
+  "name": "s18_blackout",
+  "params": {
+   "model": "seedream_5_5",
+   "aspect_ratio": "9:16",
+   "use_case": "film_story",
+   "prompt": "Night school carnival. Loudspeakers on poles burst with cartoon sound rings and pop with sparks, and every string light and booth light goes dark, the Ferris wheel lights blinking out. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies for everyone: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos.",
+   "medias": []
+  },
+  "job_id": "49c72f7a-0365-4334-9bac-ade7aade3358"
+ },
+ {
+  "index": 18,
+  "name": "s19_dark",
+  "params": {
+   "model": "seedream_5_5",
+   "aspect_ratio": "9:16",
+   "use_case": "film_story",
+   "prompt": "Dark night. the boy with messy black hair over one eye, grey hoodie and black headphones from the reference and the girl with long silver-white hair and teal varsity jacket from the reference sit stuck together in a Ferris wheel seat at the very top, lit only by a big moon, both sitting still and safe, looking at each other awkwardly. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies for everyone: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos.",
+   "medias": [
+    {
+     "value": "7f992085-782b-4112-8ec5-102cabf9b450",
+     "role": "image_references"
+    },
+    {
+     "value": "c22da12e-af6c-4707-b22a-8257d02364f4",
+     "role": "image_references"
+    }
+   ]
+  },
+  "job_id": "f5305cb3-3b42-418d-8957-37c1f15280a5"
+ },
+ {
+  "index": 19,
+  "name": "s20_below",
+  "params": {
+   "model": "seedream_5_5",
+   "aspect_ratio": "9:16",
+   "use_case": "film_story",
+   "prompt": "In the dark at the foot of the Ferris wheel, a crowd of blocky Roblox students looks up at the top of the wheel with open mouths, arms down at their sides, everyone with peach, tan or brown skin, faces lit by the moon. Every person has natural human skin tones (peach, tan, brown); nobody has yellow skin. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies for everyone: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no signs.",
+   "medias": []
+  },
+  "job_id": "c3b0fb60-7381-42eb-93bd-7e8fa10e97f1"
+ },
+ {
+  "index": 20,
+  "name": "s21_truth",
+  "params": {
+   "model": "seedream_5_5",
+   "aspect_ratio": "9:16",
+   "use_case": "film_story",
+   "prompt": "Moonlit close-up of the boy with messy black hair over one eye, grey hoodie and black headphones from the reference sitting in the Ferris wheel seat, shoulders down, speaking honestly with a small embarrassed smile. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies for everyone: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos.",
+   "medias": [
+    {
+     "value": "7f992085-782b-4112-8ec5-102cabf9b450",
+     "role": "image_references"
+    }
+   ]
+  },
+  "job_id": "feaa34fe-02ed-4f2b-b0da-d887c64da234"
+ },
+ {
+  "index": 21,
+  "name": "s22_clicked",
+  "params": {
+   "model": "seedream_5_5",
+   "aspect_ratio": "9:16",
+   "use_case": "film_story",
+   "prompt": "Moonlit close-up of the boy with messy black hair over one eye, grey hoodie and black headphones from the reference, eyes going wide as he realizes something, a tiny glowing rainbow and pizza slice floating in a thought cloud above his head. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies for everyone: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos.",
+   "medias": [
+    {
+     "value": "7f992085-782b-4112-8ec5-102cabf9b450",
+     "role": "image_references"
+    }
+   ]
+  },
+  "job_id": "1fd90f24-bcbd-40d6-85fe-5e22391fa527"
+ },
+ {
+  "index": 22,
+  "name": "s23_avared",
+  "params": {
+   "model": "seedream_5_5",
+   "aspect_ratio": "9:16",
+   "use_case": "film_story",
+   "prompt": "Moonlit close-up of the girl with long silver-white hair and teal varsity jacket from the reference in the Ferris wheel seat, cheeks glowing red, smiling shyly and looking down. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies for everyone: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos.",
+   "medias": [
+    {
+     "value": "c22da12e-af6c-4707-b22a-8257d02364f4",
+     "role": "image_references"
+    }
+   ]
+  },
+  "job_id": "66d0f076-bd6a-4e96-b164-ff820d4102ae"
+ },
+ {
+  "index": 23,
+  "name": "s24_hi",
+  "params": {
+   "model": "seedream_5_5",
+   "aspect_ratio": "9:16",
+   "use_case": "film_story",
+   "prompt": "Moonlit two-shot at the top of the Ferris wheel: the boy with messy black hair over one eye, grey hoodie and black headphones from the reference and the girl with long silver-white hair and teal varsity jacket from the reference sitting side by side and laughing together. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies for everyone: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos.",
+   "medias": [
+    {
+     "value": "7f992085-782b-4112-8ec5-102cabf9b450",
+     "role": "image_references"
+    },
+    {
+     "value": "c22da12e-af6c-4707-b22a-8257d02364f4",
+     "role": "image_references"
+    }
+   ]
+  },
+  "job_id": "305acd57-b5f5-410d-9ab5-e3ee1c19ceba"
+ },
+ {
+  "index": 24,
+  "name": "s25_hands",
+  "params": {
+   "model": "seedream_5_5",
+   "aspect_ratio": "9:16",
+   "use_case": "film_story",
+   "prompt": "Moonlit close-up on the Ferris wheel seat bar: the big flat block hand of the girl with long silver-white hair and teal varsity jacket from the reference rests right on top of the big flat block hand of the boy with messy black hair over one eye and grey hoodie from the reference, holding hands; both blushing and smiling, sitting side by side. Flat square block hands, no fingers. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies for everyone: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no signs.",
+   "medias": [
+    {
+     "value": "7f992085-782b-4112-8ec5-102cabf9b450",
+     "role": "image_references"
+    },
+    {
+     "value": "c22da12e-af6c-4707-b22a-8257d02364f4",
+     "role": "image_references"
+    }
+   ]
+  },
+  "job_id": "ac97a19d-1ac6-465e-b64e-7df7604a1997"
+ },
+ {
+  "index": 25,
+  "name": "s26_lightson",
+  "params": {
+   "model": "seedream_5_5",
+   "aspect_ratio": "9:16",
+   "use_case": "film_story",
+   "prompt": "Night. The Ferris wheel lights snap back on, glowing warmly; the boy with messy black hair over one eye, grey hoodie and black headphones from the reference and the girl with long silver-white hair and teal varsity jacket from the reference sit at the top holding hands, smiling, the carnival lit up below. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies for everyone: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos.",
+   "medias": [
+    {
+     "value": "7f992085-782b-4112-8ec5-102cabf9b450",
+     "role": "image_references"
+    },
+    {
+     "value": "c22da12e-af6c-4707-b22a-8257d02364f4",
+     "role": "image_references"
+    }
+   ]
+  },
+  "job_id": "8c92df66-9d9c-44ee-81f4-f9e0ffabf8a5"
+ },
+ {
+  "index": 26,
+  "name": "s27_end",
+  "params": {
+   "model": "seedream_5_5",
+   "aspect_ratio": "9:16",
+   "use_case": "film_story",
+   "prompt": "Wide night shot of the whole school carnival fully lit, the Ferris wheel glowing, and at the very top of the Ferris wheel one seat holds two tiny blocky figures, the boy in the grey hoodie from the reference and the girl with silver-white hair from the reference, a big moon above. No signs, no arches with writing. Every person has natural human skin tones (peach, tan, brown); nobody has yellow skin. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox map, default Roblox lighting. Classic Roblox R6 bodies for everyone: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Booths and stalls are plain striped tents with blank fronts: no signs, no boards, no lettering or scribbles anywhere. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no signs.",
+   "medias": [
+    {
+     "value": "7f992085-782b-4112-8ec5-102cabf9b450",
+     "role": "image_references"
+    },
+    {
+     "value": "c22da12e-af6c-4707-b22a-8257d02364f4",
+     "role": "image_references"
+    }
+   ]
+  },
+  "job_id": "4fe239c6-eb4d-47e3-8eb4-7784043b6827"
+ }
+]
