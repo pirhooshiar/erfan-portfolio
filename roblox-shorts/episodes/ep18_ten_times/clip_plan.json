@@ -1,0 +1,542 @@
+[
+ {
+  "index": 0,
+  "name": "s01_crush",
+  "start": 0.0,
+  "end": 5.21,
+  "dur": 5,
+  "params": {
+   "model": "grok_video_v15_lite",
+   "resolution": "720p",
+   "duration": 5,
+   "aspect_ratio": "9:16",
+   "prompt": "The boy in the grey hoodie leans on his desk, chin on his block hand, staring dreamily across the classroom at the girl with silver-white hair; little pink hearts float up and pop above his head; she laughs with friends, not noticing. Slow camera push toward his face. Real Roblox in-game animation: classic blocky R6 avatars exactly as in the image, flat drawn-on Roblox face decals, natural skin tones, big wide block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text.",
+   "medias": [
+    {
+     "value": "f8ca87c0-929a-436c-a0f4-95212fd00ebc",
+     "role": "start_image"
+    }
+   ]
+  }
+ },
+ {
+  "index": 1,
+  "name": "s02_cake",
+  "start": 5.21,
+  "end": 7.81,
+  "dur": 3,
+  "params": {
+   "model": "grok_video_v15_lite",
+   "resolution": "720p",
+   "duration": 3,
+   "aspect_ratio": "9:16",
+   "prompt": "The dad proudly carries a slice while the giant ten-floor cake keeps wobbling and growing up through the ceiling, crumbs falling; the mom covers her mouth, shocked. Camera tilts up the tower of cake. Real Roblox in-game animation: classic blocky R6 avatars exactly as in the image, flat drawn-on Roblox face decals, natural skin tones, big wide block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text.",
+   "medias": [
+    {
+     "value": "b6475fad-cbbe-4a44-8142-fcd74d57fd80",
+     "role": "start_image"
+    }
+   ]
+  }
+ },
+ {
+  "index": 2,
+  "name": "s03_grandpa",
+  "start": 7.81,
+  "end": 9.79,
+  "dur": 3,
+  "params": {
+   "model": "grok_video_v15_lite",
+   "resolution": "720p",
+   "duration": 3,
+   "aspect_ratio": "9:16",
+   "prompt": "The grandpa flexes both block arms and shoots up through the roof hole, plaster dust raining down; the grandma on the sofa drops her knitting and stares up, mouth open. Camera tilts up following him. Real Roblox in-game animation: classic blocky R6 avatars exactly as in the image, flat drawn-on Roblox face decals, natural skin tones, big wide block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text.",
+   "medias": [
+    {
+     "value": "360ea55b-9fd9-40f6-8184-de4ee85eb040",
+     "role": "start_image"
+    }
+   ]
+  }
+ },
+ {
+  "index": 3,
+  "name": "s04_uncle",
+  "start": 9.79,
+  "end": 12.41,
+  "dur": 3,
+  "params": {
+   "model": "grok_video_v15_lite",
+   "resolution": "720p",
+   "duration": 3,
+   "aspect_ratio": "9:16",
+   "prompt": "The uncle on one knee sings with arms wide to the aunt on the porch; all the dogs on the street lift their heads and howl together, more dogs running in. Camera slowly pulls back to reveal the crowd of dogs. Real Roblox in-game animation: classic blocky R6 avatars exactly as in the image, flat drawn-on Roblox face decals, natural skin tones, big wide block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text.",
+   "medias": [
+    {
+     "value": "f65e81d2-6de1-4b5c-84d3-ac74d616aec7",
+     "role": "start_image"
+    }
+   ]
+  }
+ },
+ {
+  "index": 4,
+  "name": "s05_noidea",
+  "start": 12.41,
+  "end": 14.09,
+  "dur": 3,
+  "params": {
+   "model": "grok_video_v15_lite",
+   "resolution": "720p",
+   "duration": 3,
+   "aspect_ratio": "9:16",
+   "prompt": "The boy in the grey hoodie hugs his books and watches the girl with silver-white hair walk right past him down the hallway; she does not look at him; he sighs. Camera follows her past him. Real Roblox in-game animation: classic blocky R6 avatars exactly as in the image, flat drawn-on Roblox face decals, natural skin tones, big wide block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text.",
+   "medias": [
+    {
+     "value": "47a90eb9-eb04-4577-8624-926fbf1edbfb",
+     "role": "start_image"
+    }
+   ]
+  }
+ },
+ {
+  "index": 5,
+  "name": "s06_week",
+  "start": 14.09,
+  "end": 16.85,
+  "dur": 3,
+  "params": {
+   "model": "grok_video_v15_lite",
+   "resolution": "720p",
+   "duration": 3,
+   "aspect_ratio": "9:16",
+   "prompt": "The boy in the grey hoodie walks down the carnival-decorated school hallway, balloons swaying, and suddenly stops and looks around suspiciously. Camera tracks backward in front of him. Real Roblox in-game animation: classic blocky R6 avatars exactly as in the image, flat drawn-on Roblox face decals, natural skin tones, big wide block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text.",
+   "medias": [
+    {
+     "value": "79029d51-26b5-4b0a-a42e-7c370446ba7d",
+     "role": "start_image"
+    }
+   ]
+  }
+ },
+ {
+  "index": 6,
+  "name": "s07_rainbow",
+  "start": 16.85,
+  "end": 20.93,
+  "dur": 5,
+  "params": {
+   "model": "grok_video_v15_lite",
+   "resolution": "720p",
+   "duration": 5,
+   "aspect_ratio": "9:16",
+   "prompt": "The rainbow bursts up out of the drawing on the desk and arcs across the whole classroom, sparkling; students jump back and point with their whole arms; the boy in the grey hoodie leans away, stunned. Camera pulls back. Real Roblox in-game animation: classic blocky R6 avatars exactly as in the image, flat drawn-on Roblox face decals, natural skin tones, big wide block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text.",
+   "medias": [
+    {
+     "value": "9490538b-03cc-445f-9907-fc5b1acb8c5b",
+     "role": "start_image"
+    }
+   ]
+  }
+ },
+ {
+  "index": 7,
+  "name": "s08_pizza",
+  "start": 20.93,
+  "end": 23.69,
+  "dur": 3,
+  "params": {
+   "model": "grok_video_v15_lite",
+   "resolution": "720p",
+   "duration": 3,
+   "aspect_ratio": "9:16",
+   "prompt": "The single slice on the lunch table multiplies into a tall stack of ten pizzas that keeps growing, boxes popping into place one by one; the boy in the grey hoodie and his friend in the orange beanie stare, jaws dropping. Camera pushes in. Real Roblox in-game animation: classic blocky R6 avatars exactly as in the image, flat drawn-on Roblox face decals, natural skin tones, big wide block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text.",
+   "medias": [
+    {
+     "value": "0089b37a-d700-4e96-8cf9-4cade49edbd7",
+     "role": "start_image"
+    }
+   ]
+  }
+ },
+ {
+  "index": 8,
+  "name": "s09_puzzled",
+  "start": 23.69,
+  "end": 25.21,
+  "dur": 3,
+  "params": {
+   "model": "grok_video_v15_lite",
+   "resolution": "720p",
+   "duration": 3,
+   "aspect_ratio": "9:16",
+   "prompt": "Close-up: the boy in the grey hoodie frowns and slowly looks left, then right, confused, eyes narrowing; kids eat lunch behind him. Slow camera push in on his face. Real Roblox in-game animation: classic blocky R6 avatars exactly as in the image, flat drawn-on Roblox face decals, natural skin tones, big wide block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text.",
+   "medias": [
+    {
+     "value": "730f0078-5411-4d80-90ca-0fe0d5f4eb6c",
+     "role": "start_image"
+    }
+   ]
+  }
+ },
+ {
+  "index": 9,
+  "name": "s10_speaker",
+  "start": 25.21,
+  "end": 29.05,
+  "dur": 5,
+  "params": {
+   "model": "grok_video_v15_lite",
+   "resolution": "720p",
+   "duration": 5,
+   "aspect_ratio": "9:16",
+   "prompt": "The boy in the grey hoodie opens his mouth to talk to the girl; sound waves blast out of every wall speaker in the cafeteria, the speakers shaking; both of them flinch, kids behind them spin around. Camera shake. Real Roblox in-game animation: classic blocky R6 avatars exactly as in the image, flat drawn-on Roblox face decals, natural skin tones, big wide block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text.",
+   "medias": [
+    {
+     "value": "587269c4-2414-4db4-ad4f-eb9354f8e809",
+     "role": "start_image"
+    }
+   ]
+  }
+ },
+ {
+  "index": 10,
+  "name": "s11_shoes",
+  "start": 29.05,
+  "end": 31.09,
+  "dur": 3,
+  "params": {
+   "model": "grok_video_v15_lite",
+   "resolution": "720p",
+   "duration": 3,
+   "aspect_ratio": "9:16",
+   "prompt": "Every student at the cafeteria tables turns around at once and stares down at the girl's shoes; she freezes in the middle. Camera slowly cranes down from above. Real Roblox in-game animation: classic blocky R6 avatars exactly as in the image, flat drawn-on Roblox face decals, natural skin tones, big wide block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text.",
+   "medias": [
+    {
+     "value": "11301a96-2c57-4589-ba84-ac973d4cd136",
+     "role": "start_image"
+    }
+   ]
+  }
+ },
+ {
+  "index": 11,
+  "name": "s12_red",
+  "start": 31.09,
+  "end": 32.67,
+  "dur": 3,
+  "params": {
+   "model": "grok_video_v15_lite",
+   "resolution": "720p",
+   "duration": 3,
+   "aspect_ratio": "9:16",
+   "prompt": "Close-up: the girl with silver-white hair blushes deep red, hides her face behind her block arm and turns away, walking off quickly. Camera holds on her. Real Roblox in-game animation: classic blocky R6 avatars exactly as in the image, flat drawn-on Roblox face decals, natural skin tones, big wide block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text.",
+   "medias": [
+    {
+     "value": "ffc41246-d941-4cd9-931e-7fd13b80623a",
+     "role": "start_image"
+    }
+   ]
+  }
+ },
+ {
+  "index": 12,
+  "name": "s13_kickflip",
+  "start": 32.67,
+  "end": 35.27,
+  "dur": 3,
+  "params": {
+   "model": "grok_video_v15_lite",
+   "resolution": "720p",
+   "duration": 3,
+   "aspect_ratio": "9:16",
+   "prompt": "The boy in the blue helmet kickflips and the skateboard launches him ten times too high, soaring up into the sky, arms flailing; the girl below looks up, shading her eyes. Camera tilts up after him. Real Roblox in-game animation: classic blocky R6 avatars exactly as in the image, flat drawn-on Roblox face decals, natural skin tones, big wide block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text.",
+   "medias": [
+    {
+     "value": "158ba50c-9718-4473-9951-1bf007ca6638",
+     "role": "start_image"
+    }
+   ]
+  }
+ },
+ {
+  "index": 13,
+  "name": "s14_fountain",
+  "start": 35.27,
+  "end": 39.03,
+  "dur": 5,
+  "params": {
+   "model": "grok_video_v15_lite",
+   "resolution": "720p",
+   "duration": 5,
+   "aspect_ratio": "9:16",
+   "prompt": "The boy in the blue helmet crashes down into the school fountain with a giant splash, water flying everywhere; the students in the bus line jump back, shocked. Camera shake on impact. Real Roblox in-game animation: classic blocky R6 avatars exactly as in the image, flat drawn-on Roblox face decals, natural skin tones, big wide block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text.",
+   "medias": [
+    {
+     "value": "5212419f-602b-4820-9758-3d1e7a917087",
+     "role": "start_image"
+    }
+   ]
+  }
+ },
+ {
+  "index": 14,
+  "name": "s15_carnival",
+  "start": 39.03,
+  "end": 40.39,
+  "dur": 3,
+  "params": {
+   "model": "grok_video_v15_lite",
+   "resolution": "720p",
+   "duration": 3,
+   "aspect_ratio": "9:16",
+   "prompt": "The school carnival at night: the Ferris wheel turning with colorful lights, string lights twinkling, kids walking between the booths. Camera glides forward into the carnival. Real Roblox in-game animation: classic blocky R6 avatars exactly as in the image, flat drawn-on Roblox face decals, natural skin tones, big wide block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text.",
+   "medias": [
+    {
+     "value": "1c71389d-6a71-4017-b3d4-8ec1a2db8b34",
+     "role": "start_image"
+    }
+   ]
+  }
+ },
+ {
+  "index": 15,
+  "name": "s16_seat",
+  "start": 40.39,
+  "end": 44.21,
+  "dur": 5,
+  "params": {
+   "model": "grok_video_v15_lite",
+   "resolution": "720p",
+   "duration": 5,
+   "aspect_ratio": "9:16",
+   "prompt": "The friend in the orange beanie and green shirt grins and waves the boy in the grey hoodie over with his whole arm toward the open Ferris wheel seat where the girl with silver-white hair sits; the boy walks over, nervous. Camera pushes in. Real Roblox in-game animation: classic blocky R6 avatars exactly as in the image, flat drawn-on Roblox face decals, natural skin tones, big wide block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text.",
+   "medias": [
+    {
+     "value": "f5148b5c-a86e-4f8a-87e5-8c708c3465cd",
+     "role": "start_image"
+    }
+   ]
+  }
+ },
+ {
+  "index": 16,
+  "name": "s17_niceview",
+  "start": 44.21,
+  "end": 47.09,
+  "dur": 3,
+  "params": {
+   "model": "grok_video_v15_lite",
+   "resolution": "720p",
+   "duration": 3,
+   "aspect_ratio": "9:16",
+   "prompt": "At the top of the Ferris wheel the boy in the grey hoodie turns to the girl and says something with a hopeful smile; the town lights glitter far below; the seat rocks gently. Camera slowly circles them. Real Roblox in-game animation: classic blocky R6 avatars exactly as in the image, flat drawn-on Roblox face decals, natural skin tones, big wide block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text.",
+   "medias": [
+    {
+     "value": "7ba95131-0915-48c3-b64f-c86bea085401",
+     "role": "start_image"
+    }
+   ]
+  }
+ },
+ {
+  "index": 17,
+  "name": "s18_blackout",
+  "start": 47.09,
+  "end": 50.87,
+  "dur": 5,
+  "params": {
+   "model": "grok_video_v15_lite",
+   "resolution": "720p",
+   "duration": 5,
+   "aspect_ratio": "9:16",
+   "prompt": "The carnival speakers burst with sparks, then every light in the carnival goes dark at once and the Ferris wheel stops; kids below throw their block arms up. Camera shake, the scene goes dark. Real Roblox in-game animation: classic blocky R6 avatars exactly as in the image, flat drawn-on Roblox face decals, natural skin tones, big wide block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text.",
+   "medias": [
+    {
+     "value": "49c72f7a-0365-4334-9bac-ade7aade3358",
+     "role": "start_image"
+    }
+   ]
+  }
+ },
+ {
+  "index": 18,
+  "name": "s19_dark",
+  "start": 50.87,
+  "end": 52.61,
+  "dur": 3,
+  "params": {
+   "model": "grok_video_v15_lite",
+   "resolution": "720p",
+   "duration": 3,
+   "aspect_ratio": "9:16",
+   "prompt": "The Ferris wheel seat stuck at the very top in the dark under the moon, swinging slightly; the boy and the girl sit frozen side by side. Camera slowly pulls back. Real Roblox in-game animation: classic blocky R6 avatars exactly as in the image, flat drawn-on Roblox face decals, natural skin tones, big wide block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text.",
+   "medias": [
+    {
+     "value": "f5305cb3-3b42-418d-8957-37c1f15280a5",
+     "role": "start_image"
+    }
+   ]
+  }
+ },
+ {
+  "index": 19,
+  "name": "s20_below",
+  "start": 52.61,
+  "end": 56.01,
+  "dur": 5,
+  "params": {
+   "model": "grok_video_v15_lite",
+   "resolution": "720p",
+   "duration": 5,
+   "aspect_ratio": "9:16",
+   "prompt": "In the dark below the Ferris wheel, the crowd of students looks up, some shake their heads, one leans to another and talks. Camera slowly tilts up toward the top of the wheel. Real Roblox in-game animation: classic blocky R6 avatars exactly as in the image, flat drawn-on Roblox face decals, natural skin tones, big wide block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text.",
+   "medias": [
+    {
+     "value": "c3b0fb60-7381-42eb-93bd-7e8fa10e97f1",
+     "role": "start_image"
+    }
+   ]
+  }
+ },
+ {
+  "index": 20,
+  "name": "s21_truth",
+  "start": 56.01,
+  "end": 62.43,
+  "dur": 5,
+  "params": {
+   "model": "grok_video_v15_lite",
+   "resolution": "720p",
+   "duration": 5,
+   "aspect_ratio": "9:16",
+   "prompt": "Close-up: the boy in the grey hoodie on the Ferris wheel seat turns to the girl and talks honestly, a shy embarrassed smile, shrugging his big block arms. Slow camera push in. Real Roblox in-game animation: classic blocky R6 avatars exactly as in the image, flat drawn-on Roblox face decals, natural skin tones, big wide block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text.",
+   "medias": [
+    {
+     "value": "feaa34fe-02ed-4f2b-b0da-d887c64da234",
+     "role": "start_image"
+    }
+   ]
+  }
+ },
+ {
+  "index": 21,
+  "name": "s22_clicked",
+  "start": 62.43,
+  "end": 66.19,
+  "dur": 5,
+  "params": {
+   "model": "grok_video_v15_lite",
+   "resolution": "720p",
+   "duration": 5,
+   "aspect_ratio": "9:16",
+   "prompt": "Close-up: the boy in the grey hoodie freezes, eyes go wide as it clicks; the thought bubble with the rainbow and the pizza glows above his head. Camera pushes in quickly. Real Roblox in-game animation: classic blocky R6 avatars exactly as in the image, flat drawn-on Roblox face decals, natural skin tones, big wide block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text.",
+   "medias": [
+    {
+     "value": "1fd90f24-bcbd-40d6-85fe-5e22391fa527",
+     "role": "start_image"
+    }
+   ]
+  }
+ },
+ {
+  "index": 22,
+  "name": "s23_avared",
+  "start": 66.19,
+  "end": 71.49,
+  "dur": 5,
+  "params": {
+   "model": "grok_video_v15_lite",
+   "resolution": "720p",
+   "duration": 5,
+   "aspect_ratio": "9:16",
+   "prompt": "Close-up: the girl with silver-white hair already blushing red, smiles shyly and looks down, then looks back up at him. Slow camera push in. Real Roblox in-game animation: classic blocky R6 avatars exactly as in the image, flat drawn-on Roblox face decals, natural skin tones, big wide block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text.",
+   "medias": [
+    {
+     "value": "66d0f076-bd6a-4e96-b164-ff820d4102ae",
+     "role": "start_image"
+    }
+   ]
+  }
+ },
+ {
+  "index": 23,
+  "name": "s24_hi",
+  "start": 71.49,
+  "end": 74.57,
+  "dur": 3,
+  "params": {
+   "model": "grok_video_v15_lite",
+   "resolution": "720p",
+   "duration": 3,
+   "aspect_ratio": "9:16",
+   "prompt": "The boy and the girl on the Ferris wheel seat look at each other and both burst out laughing, rocking back in the seat. Camera holds then slowly pushes in. Real Roblox in-game animation: classic blocky R6 avatars exactly as in the image, flat drawn-on Roblox face decals, natural skin tones, big wide block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text.",
+   "medias": [
+    {
+     "value": "305acd57-b5f5-410d-9ab5-e3ee1c19ceba",
+     "role": "start_image"
+    }
+   ]
+  }
+ },
+ {
+  "index": 24,
+  "name": "s25_hands",
+  "start": 74.57,
+  "end": 77.37,
+  "dur": 3,
+  "params": {
+   "model": "grok_video_v15_lite",
+   "resolution": "720p",
+   "duration": 3,
+   "aspect_ratio": "9:16",
+   "prompt": "The girl takes the boy's block hand in hers; they hold hands and both smile, the boy blushes. Slow camera push in. Real Roblox in-game animation: classic blocky R6 avatars exactly as in the image, flat drawn-on Roblox face decals, natural skin tones, big wide block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text.",
+   "medias": [
+    {
+     "value": "ac97a19d-1ac6-465e-b64e-7df7604a1997",
+     "role": "start_image"
+    }
+   ]
+  }
+ },
+ {
+  "index": 25,
+  "name": "s26_lightson",
+  "start": 77.37,
+  "end": 79.73,
+  "dur": 3,
+  "params": {
+   "model": "grok_video_v15_lite",
+   "resolution": "720p",
+   "duration": 3,
+   "aspect_ratio": "9:16",
+   "prompt": "All the Ferris wheel lights flicker back on around them in a ring of glowing bulbs; the boy and the girl still hold hands, smiling. Camera pulls back to reveal the glowing wheel. Real Roblox in-game animation: classic blocky R6 avatars exactly as in the image, flat drawn-on Roblox face decals, natural skin tones, big wide block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text.",
+   "medias": [
+    {
+     "value": "8c92df66-9d9c-44ee-81f4-f9e0ffabf8a5",
+     "role": "start_image"
+    }
+   ]
+  }
+ },
+ {
+  "index": 26,
+  "name": "s27_end",
+  "start": 79.73,
+  "end": 84.83,
+  "dur": 5,
+  "params": {
+   "model": "grok_video_v15_lite",
+   "resolution": "720p",
+   "duration": 5,
+   "aspect_ratio": "9:16",
+   "prompt": "The whole carnival lights up again, the Ferris wheel starts turning slowly with the two of them at the top, crowds cheering below, the moon above. Camera slowly pulls back and up. Real Roblox in-game animation: classic blocky R6 avatars exactly as in the image, flat drawn-on Roblox face decals, natural skin tones, big wide block arms, flat blocky hands with no fingers. Not LEGO, no studs, no yellow skin, no text.",
+   "medias": [
+    {
+     "value": "4fe239c6-eb4d-47e3-8eb4-7784043b6827",
+     "role": "start_image"
+    }
+   ]
+  }
+ }
+]
