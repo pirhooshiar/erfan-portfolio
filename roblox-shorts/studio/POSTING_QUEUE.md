@@ -1,0 +1,17 @@
+# Posting queue: the ONE list (owner, Dec 19: "different agents tell me different things")
+
+Every session and agent reads this file before telling the owner what to post, and updates it when
+the owner posts something or approves a change. If a plan elsewhere disagrees, this file wins; say so.
+Rule: post the next ready video when the last one slows down (a few hours in is normal). Don't wait for a slot.
+
+| # | Video | State | Notes |
+|---|---|---|---|
+| 1 | ep11 VAR Checks Everything (v5, 95 s) | READY, posting Sat Dec 19 afternoon | Title, caption, pinned comment in `episodes/ep11_var/metadata.md` + `comments.md`. Related video: the compilation. |
+| 2 | ep08 Birthday Swap, long version (~2:02) | Rendering, Frame Checker next | Owner said it has NOT been posted. Send when checked. |
+| 3 | ep12 Ronaldo vs Messi, long (~1:48) | Rendering, Frame Checker next | Soccer line; good for a matchday. |
+| 4 | ep09 Sneeze, long (~1:56) | Rendering, Frame Checker next | |
+| 5 | ep14 Our Door Says Four (2:20 length test) | Script waits on owner OK (2 line changes) | Then stills, storyboard, clips. |
+| 6 | ep10 Every Lie Part 2 | Storyboard waits on owner OK (~126 credits) | |
+
+Already posted: ep01–ep07, ep13 United (and re-upload), Week 1 compilation (long-form).
+Weekly: Saturday compilation (`strategy/longform_playbook.md`).
