@@ -11,3 +11,4 @@ episodes/**/*.mp3
 episodes/**/*.mp4
 studio/rnd/**/*.mp4
 __pycache__/
+episodes/*/rejected/
