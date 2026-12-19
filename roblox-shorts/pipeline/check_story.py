@@ -6,7 +6,7 @@ Reads script.txt (+ words.json if the narration exists) and fails on:
   - no '# Action: ___ (lever: ___)' header                    (hidden CTA rule, Dec 17)
   - the narrator asking for likes / subs / comments / follows  (CTA must be hidden)
   - last line with no question mark or "you/your" (the ending must turn to the viewer; a
-    '(lever: part two)' episode may end on an open loop instead)
+    '(lever: part two)' episode, or one with a '# Pinned comment:' header, may end on a sting instead)
   - a 3-word phrase repeated within 2 lines, or an echo line     (owner: "repeating, filler")
   - filler words ("just", "really", "suddenly", "then I remembered", ...)
   - slow middle: words per second from 30 s to 70 s < 85% of the first 30 s
@@ -37,6 +37,7 @@ for l in body[-3:]:
         problems.append(f'CTA is not hidden, the narrator asks for it: "{l}"')
 last = body[-1] if body else ''
 loop = any(re.search(r'lever:\s*(part two|next part)', l, re.I) for l in head)   # a part-two cliffhanger may end on an open loop
+loop = loop or any(re.match(r'#\s*pinned comment:', l, re.I) for l in head)       # Dec 19 panel: the debate question lives in the pinned comment, not spoken
 if not loop and '?' not in last and not re.search(r'\byou(r)?\b', last, re.I):
     problems.append(f'last line does not turn to the viewer (no question, no "you/your"): "{last}"')
 
