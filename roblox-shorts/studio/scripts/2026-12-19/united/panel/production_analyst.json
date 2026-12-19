@@ -1,0 +1,28 @@
+{"analyst": "production_analyst",
+"crest_note": "The owner's call is a round gold badge with a red devil and an AI-garbled lettering ring. It is not scored down here. For the record, though, it is close to a real registered club badge, and the garbled ring is exactly the AI-drawn text the rules forbid. Keep it small and in wide shots only, and never frame it as a hero shot. Lines that would push toward a crest close-up: A: none directly ('Grandpa cried into the scarf.' and 'Grandpa took the scarf off.' are scarf shots; keep the scarf plain, with no badge or lettering). B: 'Tyler was next to him. In red. Price tag still on.' (an insert on the tag sits right by the chest; hang the tag from the sleeve or collar) and 'Tyler's ironing two shirts. One is Grandpa's size.' (overhead ironing-board shot = flat shirt with the crest centred; shoot from the back or the side).",
+"scripts": {
+"A_red_devils": {
+  "scores": {"hook":7,"clarity":6,"bad_guy":6,"momentum":6,"jokes":7,"boom":5,"outcome":4,"finish":7,"makes_sense":5,"can_make":7,"heart":7,"tell_a_friend":6},
+  "weighted_avg": 6.76, "plain_avg": 6.08, "flow": 5.67,
+  "watch_to_end": false, "verdict": "ROTTEN",
+  "swipe_line": "Every time we lose, he mails me a card.",
+  "sag": "Stalls at 'Grandma wins the pie contest' / 'My brother lost a fight to a door' (two one-off side characters before the hero's problem); picks up at 'Next game, the fans blocked our bus.' and sags again at 'That's one win in my first seven.'",
+  "switch": [
+    "Cut 'Grandma wins the pie contest every week.' and 'My brother lost a fight to a door. Medal anyway.': two one-off characters push the cast to 6 (kid, grandma, brother, grandpa, pigeon, mayor) when only kid, grandpa and pigeon matter; it also pushes the hero's entry to ~12 s and the stake ('Finish bottom three, and we go down') to ~17 s.",
+    "'That's one win in my first seven.' contradicts what we saw (three games under the kid: 4-0 loss, 2-1 win, loss) and 'Eighteen games in a row now' reads like a real stat about a real club: if it's wrong, the comments fact-check us instead of arguing. Cut both or make them obviously fictional.",
+    "The card gag needs readable text: 'Card: \"Proud of you, coach.\"' cannot be drawn by the AI, so shoot the card from behind or leave it blank and let the narration carry it. Same for 'Nineteenth' and the scorelines: no table or scoreboard graphics, use the grandpa's face and a crowd reaction instead. (Hero has no winning move ('We won two-one' happens without him), so the outcome scores low too.)"
+  ],
+  "why": "Safe to make and nothing accuses a real person, but the hero is a 12-year-old manager who does nothing, there are too many one-off side characters, and the 'one win in seven' maths breaks."},
+"B_red_devils": {
+  "scores": {"hook":7,"clarity":7,"bad_guy":7,"momentum":7,"jokes":8,"boom":6,"outcome":7,"finish":8,"makes_sense":7,"can_make":8,"heart":7,"tell_a_friend":7},
+  "weighted_avg": 7.12, "plain_avg": 7.17, "flow": 7.0,
+  "watch_to_end": true, "verdict": "FRESH",
+  "swipe_line": "none",
+  "sag": "Dips at 'His closet has every shirt in the league. Ironed.' and 'Grandpa calls the players big babies. He's being nice.' (neither moves the problem); picks up at 'Eighty-nine minutes, one-one. The ball rolled out by my feet.'",
+  "switch": [
+    "Text the AI can't draw: 'Price tag still on' and 'With the receipt' must be blank paper tags/slips, and 'Their last parade was in black and white' should be a greyscale filter on a parade, not a dated banner. Keep Tyler's 'every shirt in the league' closet to plain coloured shirts: no crests, stripes or real rival kits, and keep the first-place team's colour generic (e.g. sky blue or green) so it doesn't point at a real club. 'Tyler's ironing two shirts. One is Grandpa's size.' and 'In red. Price tag still on.' are the two lines that tempt a crest close-up: shoot the shirts from the back or the side, and hang the tag from the sleeve.",
+    "'Grandpa calls the players big babies. He's being nice.' is the only line aimed at the players rather than the results. It's opinion, not an accusation, so it isn't a hard fail, but it adds nothing; cut it for momentum and to keep the roast on results only. 'A statue of the striker' must be a generic blocky Roblox striker, never a look-alike of a real player (shirt number, hair or celebration).",
+    "Cast is clean at 4 (ball boy, Grandpa, Tyler, striker). Keep the shot count near 30 by merging 'Fireworks. A public holiday. A statue of the striker.' and 'A parade. For one win.' into one wide parade shot, and stage 'I threw it back before anyone blinked.' as a wide shot (no hand close-up)."
+  ],
+  "why": "Makeable with 4 characters and no text, roasts only results and fan behaviour (no real people named or accused), the hero wins with something only he has (being fast), and 'Tyler's ironing two shirts. One is Grandpa's size.' is a two-sided ending fans will argue about."}
+}}

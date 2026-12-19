@@ -1,0 +1,26 @@
+{"analyst": "story_analyst", "scripts": {
+"A_red_devils": {
+  "scores": {"hook":6,"clarity":4,"bad_guy":5,"momentum":6,"jokes":7,"boom":5,"outcome":3,"finish":6,"makes_sense":5,"can_make":7,"heart":6,"tell_a_friend":5},
+  "weighted_avg": 5.36, "flow": 5.0,
+  "watch_to_end": false, "verdict": "ROTTEN",
+  "swipe_line": "My brother lost a fight to a door. Medal anyway.",
+  "sag": "Lines 5-9 are world gags and a results recap with no hero; it picks up at 'The new manager? Me. I'm twelve.' (~0:11), then sags again at 'We still let in a goal. Eighteen games in a row now.' through 'That's one win in my first seven.', where nothing changes.",
+  "switch": [
+    "Hero problem + stake by ~10 s broken (caps makes sense at 6): the hero first appears at 'The new manager? Me. I'm twelve.' and the stake at 'Finish bottom three, and we go down. First time in fifty years.' (~0:17). Cut 'Grandma wins the pie contest every week.' and 'My brother lost a fight to a door. Medal anyway.' (one-off side characters) and open with the 12-year-old manager.",
+    "The hero never wins with anything only he has: the only win comes from 'Next game, the fans blocked our bus. Kickoff was ninety-five minutes late. We won two-one.' The coach does nothing in his own story. Plant one odd thing he has (the 'pizza shop in a video game' experience) and pay it off in the win.",
+    "Unclear lines a kid will call out: 'Every time we lose, he mails me a card.' (the 'he' could be the pigeon or Grandpa, and 'Proud of you, coach.' reads like Grandpa), and 'Seven games, no win.' set against 'That's one win in my first seven.' (are these the same seven?). Name the pigeon in the card line and drop the second count."
+  ],
+  "why": "Strong ending image (scarf off, moving box), but the hero is a passenger: he shows up late, stakes come at ~17 s, and the one win just happens to him, so the outcome isn't earned."},
+"B_red_devils": {
+  "scores": {"hook":7,"clarity":6,"bad_guy":8,"momentum":7,"jokes":8,"boom":7,"outcome":7,"finish":8,"makes_sense":6,"can_make":7,"heart":7,"tell_a_friend":7},
+  "weighted_avg": 6.91, "flow": 6.33,
+  "watch_to_end": true, "verdict": "ROTTEN",
+  "swipe_line": "none",
+  "sag": "Stalls at 'Grandpa calls the players big babies. He's being nice.' (a mood line after the 4-0) and at 'The town lost its mind.' (it just repeats the next line); it picks up at 'Eighty-nine minutes, one-one. The ball rolled out by my feet.' and runs clean to the end.",
+  "switch": [
+    "Stake by ~10 s broken (caps makes sense at 6): 'If they go down, he's switching teams.' lands at ~0:15, behind two results lines. Move Grandpa's scarf and the switching threat right after 'I'm their ball boy. I'm twelve. Fastest one in the league.' and push 'Game one, they lost to the newly promoted side.' / 'Then four-one to a team from a lake.' later. That alone puts it over FRESH.",
+    "The opener contradicts the payoff: 'In this town, every win gets a parade. Except Red Devils FC.' says their wins don't get parades, then 'A parade. For one win.' gives them one. Try: 'In this town, every win gets a parade. Red Devils FC haven't had one since black and white.' (this merges line 5 and saves a line).",
+    "Cut the slow lines: 'Grandpa calls the players big babies. He's being nice.' (mood only, no plant) and 'The town lost its mind.' (repeats 'Fireworks. A public holiday...'). Use the time on one beat of Grandpa looking at Tyler's ironed shirts, so 'Tyler's ironing two shirts. One is Grandpa's size.' hits harder."
+  ],
+  "why": "Clean setup/payoff ('Fastest one in the league' leads to the quick throw-in winner, Tyler's ironing leads to Grandpa's shirt), a consistent glory-hunter villain and a loyalty-vs-switching ending that will get two-sided comments; only the late stake and the opener contradiction keep it under 7."}
+}}

@@ -1,0 +1,31 @@
+{"analyst": "comment_share_analyst", "scripts": {
+"A_red_devils": {
+  "scores": {"hook":8,"clarity":7,"bad_guy":6,"momentum":6,"jokes":8,"boom":6,"outcome":4,"finish":7,"makes_sense":6,"can_make":8,"heart":7,"tell_a_friend":7},
+  "weighted_average": 6.76, "flow": 6.33,
+  "watch_to_end": true, "verdict": "ROTTEN",
+  "swipe_line": "Every time we lose, he mails me a card.",
+  "sag": "Sags at lines 5-6 (world gags before the hero) and 13-16 (Grandpa intro, the big-babies line, the pigeon setup). Picks up at 'Next game, the fans blocked our bus.' and lands at 'Grandpa took the scarf off.'",
+  "switch": [
+    "'Every time we lose, he mails me a card.' / 'Card: \"Proud of you, coach.\"' -- 'he' could be Grandpa or the pigeon. Kids will argue about the pronoun in the comments, not about the club. Make it 'The pigeon mails me a card every time we lose.' Makes sense is capped at 6 until this is fixed.",
+    "Pinned comment 'Name a team worse than Red Devils FC. You can't.' -- rival fans will pile on, but United fans can only reply 'your team is worse'. This ending is about loyalty, so pin: 'Grandpa took the scarf off after 50 years. Fair, or the worst betrayal in football? 👇' That splits United fans from each other as well as from rival fans.",
+    "'The new manager? Me. I'm twelve.' -- the hero never wins with anything only he has. From 'My first home game, we lost four-nil' to the end, things just happen to him. Give the 2-1 win to one kid-manager move (for example the pizza-shop game tactic), so United fans have something to defend and rivals have something to mock."
+  ],
+  "comment_forecast": "Medium-high. Rival fans will comment 'real' and 'Manchester, we see you', and the 'fifty years' line will get 'they won't actually go down' replies. United fans will argue back mostly by naming other teams. The sad scarf ending gets 'bro this hurt' comments from United fans, but a sad ending gets fewer forwards than a funny one: a kid will send it to a United friend as a dig, and that friend is more likely to go quiet than to argue.",
+  "soccer_guardrail": "Clean. Only results and fan-reaction beats, no one named and no misconduct claimed. 'Eighteen games in a row' conceding is a stat for the fictional club. Keep it that way, and don't swap in a real number unless it has been checked.",
+  "why": "The roast hooks fast and the scarf ending hits, but the hero doesn't cause the win, the card line confuses viewers, and the pinned comment is a one-way dunk instead of a two-sided fight."
+},
+"B_red_devils": {
+  "scores": {"hook":7,"clarity":7,"bad_guy":6,"momentum":7,"jokes":8,"boom":7,"outcome":7,"finish":8,"makes_sense":7,"can_make":8,"heart":6,"tell_a_friend":8},
+  "weighted_average": 7.18, "flow": 7.0,
+  "watch_to_end": true, "verdict": "FRESH",
+  "swipe_line": "none",
+  "sag": "Dips at 'Grandpa calls the players big babies. He's being nice.' (line 16, a mood-only line between the 4-0 loss and the bus beat). Picks up at 'Eighty-nine minutes, one-one. The ball rolled out by my feet.' and holds to the end.",
+  "switch": [
+    "Pinned comment 'Name a team worse than Red Devils FC. You can't.' -- this wastes the best argument in the script. The Tyler ending asks: stay loyal or switch? Pin: 'Grandpa's had the scarf 50 years. Stay or switch to Tyler's team? 👇' Loyal fans of every club will fight the glory-hunters, and United fans get a side worth defending.",
+    "'Grandpa calls the players big babies. He's being nice.' -- cut it. It moves nothing here, and line 15 'Tyler sang at our window' already gives the sting. That frees about 3 s for a beat where Grandpa holds the scarf, which lifts heart above 6.",
+    "'Tyler's ironing two shirts. One is Grandpa's size.' -- a great last line, but a beat earlier a 15-year-old may not know whether Grandpa is really switching. Keep it and don't explain it, because the doubt is what makes viewers comment. Make sure the final shot shows the red scarf still on the hook, not packed, so both sides have evidence to point at."
+  ],
+  "comment_forecast": "High. Kids will tag their glory-hunter friend ('everyone knows a Tyler'), and that, not the United dunk, is why it gets shared. 'Their last parade was in black and white' and 'Price tag still on' are the lines people will quote in the comments. The ball-boy quick throw will start a 'that's cheating' vs 'that's football' sub-thread, which is safe controversy. United fans can argue back ('one win and you're all out here'), and rival fans will lie about not being a Tyler.",
+  "soccer_guardrail": "Clean. The statue, parade and holiday are obviously fictional exaggeration. No one is named and no one is accused of anything. The quick-throw ball boy is a fictional kid helping his own team, not a claim about anyone real.",
+  "why": "The Tyler glory-hunter angle makes it a send-to-a-friend short that both sides will argue about, and the hero's speed wins the game. Swap the pinned comment to the stay-or-switch question and it gets a lot more comments."
+}}}

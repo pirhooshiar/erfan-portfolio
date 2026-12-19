@@ -1,0 +1,26 @@
+{"analyst": "kid_viewer_10_12", "scripts": {
+"A_red_devils": {
+  "scores": {"hook":7,"clarity":6,"bad_guy":5,"momentum":6,"jokes":7,"boom":5,"outcome":4,"finish":6,"makes_sense":5,"can_make":7,"heart":6,"tell_a_friend":6},
+  "watch_to_end": false, "verdict": "ROTTEN",
+  "swipe_line": "Every time we lose, he mails me a card.",
+  "sag": "Strong to 'The new manager? Me. I'm twelve.' then the pigeon and his cards get confusing around 0:18-0:24; picks up at the bus block and the paper-cup trophy, then fizzles because the ending is just more losing.",
+  "switch": [
+    "'Every time we lose, he mails me a card.' - who is he? The pigeon keeper? I had to rewind. Say 'The pigeon mails me a card' or I swipe.",
+    "'That's one win in my first seven.' - I only saw three games (lost, won, lost). Kids in the comments will count. Makes sense capped at 5 for this.",
+    "'Kickoff was ninety-five minutes late. We won two-one.' - the 12-year-old coach does nothing to win. The pizza-shop-video-game experience never pays off; make his game skill win it."
+  ],
+  "avg_simple": 5.83, "avg_weighted": 5.91, "flow": 5.67,
+  "why": "Twelve-year-old manager is a great hook and I'd know it's United instantly, but the pigeon-card stuff confused me, the numbers don't add up and the coach never actually does anything, so it's just a list of losses."},
+"B_red_devils": {
+  "scores": {"hook":7,"clarity":7,"bad_guy":7,"momentum":7,"jokes":8,"boom":7,"outcome":8,"finish":8,"makes_sense":7,"can_make":7,"heart":7,"tell_a_friend":8},
+  "watch_to_end": true, "verdict": "FRESH",
+  "swipe_line": "none",
+  "sag": "Dips at 'Grandpa calls the players big babies. He's being nice.' (old joke, doesn't move anything) and 'The town lost its mind.'; picks up hard at 'The ball rolled out by my feet.'",
+  "switch": [
+    "'Grandpa calls the players big babies. He's being nice.' - funny but stalls right after the four-nil; cut it or move it so the bus block comes faster.",
+    "'Their last parade was in black and white.' - good roast, but a 15-year-old United fan wants to argue back, so add one more sting they can fight about (e.g. the statue line: 'A statue of the striker. For one goal.').",
+    "'Tyler's ironing two shirts. One is Grandpa's size.' - best line, I'd tell my friend this one, but say first place is Tyler's team again right before it so a fast scroller gets why it hurts."
+  ],
+  "avg_simple": 7.33, "avg_weighted": 7.30, "flow": 7.0,
+  "why": "Being the fast ball boy actually wins the game, Tyler the glory hunter is someone everyone knows, and Grandpa about to switch teams is funny and a bit sad, so I'd send it to my friend who supports United."}
+}}

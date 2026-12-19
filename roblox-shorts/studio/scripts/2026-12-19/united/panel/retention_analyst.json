@@ -1,0 +1,28 @@
+{"analyst": "retention_analyst", "scripts": {
+  "A_red_devils": {
+    "scores": {"hook":7,"clarity":5,"bad_guy":5,"momentum":5,"jokes":7,"boom":4,"outcome":3,"finish":6,"makes_sense":5,"can_make":7,"heart":6,"tell_a_friend":6},
+    "weighted_avg": 5.58, "flow": 5.0,
+    "watch_to_end": false, "verdict": "ROTTEN",
+    "swipe_line": "That's one win in my first seven. (~0:47, second stat recap in a row after the win peak; non-fans already wobble at 0:09 'Seven games, no win. The manager got fired.' before the hero exists)",
+    "sag": "0:04-0:13 is world gags plus a results news-reel with no hero (Grandma, brother, three result lines); picks up at 0:14 'The new manager? Me. I'm twelve.' Peaks 0:34-0:41 (bus, win, paper-cup trophy), then stops changing 0:42-0:49 ('We still let in a goal. Eighteen games in a row now.' / 'Next game, we lost again. Nineteenth.' / 'That's one win in my first seven.' / 'The pigeon's cards fill a shoebox.') and only recovers on the moving box at 0:51.",
+    "switch": [
+      "Story-rule break (problem + stake by ~10 s; caps momentum and makes sense at 6): the hero enters at ~14 s and the stake 'Finish bottom three, and we go down. First time in fifty years.' lands at ~20 s. Cut 'Grandma wins the pie contest every week.' and 'My brother lost a fight to a door. Medal anyway.' (one-off side characters) and open on 'The new manager? Me. I'm twelve.' straight after the hook, folding the three result lines into one.",
+      "Cut the end-sag recap: 'We still let in a goal. Eighteen games in a row now.' and 'That's one win in my first seven.' restate what we saw and kill the post-win high; the 18-game stat is also an invented-sounding real-club stat (not in the brief's news beats), so drop it on guardrail grounds too.",
+      "The hero never does anything: the only win comes from 'Kickoff was ninety-five minutes late. We won two-one.' with no move from the 12-year-old manager (his 'pizza shop in a video game' plant never pays off). Make the winner come from a pizza-shop-style trick only he would try, and fix the ambiguous 'Every time we lose, he mails me a card.' (reads as Grandpa, who was 'He' one line earlier) to 'the pigeon mails me a card'."
+    ],
+    "why": "Funny world and a sharp hero entry, but the hero shows up at 14 s, does nothing to cause the one win, and the last 10 seconds recap stats instead of escalating, so I'd swipe before the moving-box sting."
+  },
+  "B_red_devils": {
+    "scores": {"hook":8,"clarity":7,"bad_guy":8,"momentum":6,"jokes":8,"boom":7,"outcome":6,"finish":8,"makes_sense":6,"can_make":7,"heart":7,"tell_a_friend":7},
+    "weighted_avg": 7.0, "flow": 6.33,
+    "watch_to_end": true, "verdict": "FRESH",
+    "swipe_line": "none (softest point: 'Grandpa calls the players big babies. He's being nice.' at ~0:25)",
+    "sag": "Hero lands at 0:05 with a sting ('It's the only fast thing at the club.'), then two result lines with no hero 0:09-0:13; picks up at 0:15 with Grandpa's threat and Tyler. Stalls 0:24-0:30 ('big babies' plus the 95-minute kick-off, which changes nothing), picks up at 0:30 'Eighty-nine minutes, one-one. The ball rolled out by my feet.' Small wobble 0:37-0:41 (three celebration lines), then the Tyler price-tag / receipt / two-shirts run carries to the last word.",
+    "switch": [
+      "Story-rule break (problem + stake by ~10 s; caps momentum and makes sense at 6): the stake 'If they go down, he's switching teams.' lands at ~17 s behind 'Game one, they lost to the newly promoted side.' / 'Then four-one to a team from a lake.' Move 'Grandpa's worn one red scarf for fifty years. If they go down, he's switching teams. To Tyler's team.' to right after 'It's the only fast thing at the club.' and compress the two results into one line.",
+      "Cut 'Grandpa calls the players big babies. He's being nice.' (mood-only, repeats nothing new about Grandpa) and squash 'Next game, the fans blocked the team bus.' / 'Kickoff was ninety-five minutes late.' into one line; it's the recognisable roast beat but changes nothing for the hero.",
+      "Trim the celebration stack: cut 'The town lost its mind.' and let 'Fireworks. A public holiday. A statue of the striker.' run straight into 'A parade. For one win.' The ending 'Tyler's ironing two shirts. One is Grandpa's size.' is the best line in either script: keep it last, add nothing after it."
+    ],
+    "why": "Hero with a planted skill that actually wins the game, a glory-hunter villain every 12-15 fan knows, and an ending that makes comments argue whether Grandpa switches; only the late stake and one mood line around 0:25 cost retention."
+  }
+}}

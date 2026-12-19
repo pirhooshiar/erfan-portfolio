@@ -1,0 +1,24 @@
+{"analyst": "comedy_scout", "scripts": {
+"A_red_devils": {
+  "scores": {"hook":7,"clarity":6,"bad_guy":6,"momentum":6,"jokes":7,"boom":5,"outcome":4,"finish":6,"makes_sense":5,"can_make":7,"heart":6,"tell_a_friend":6},
+  "watch_to_end": false, "verdict": "ROTTEN",
+  "swipe_line": "We still let in a goal. Eighteen games in a row now.",
+  "sag": "Lines 5-6 are world gags before the hero shows up (he only enters at 'The new manager? Me. I'm twelve.', about 13 s). The middle hits hard from the home loss to the paper-cup trophy. After 'Grandpa cried into the scarf.' it turns into a stat list ('Eighteen games in a row', 'Nineteenth', 'one win in my first seven') and picks up again only at the moving box.",
+  "switch": [
+    "Logic hole a 10-year-old will post: 'That's one win in my first seven.' We only see three of his games (4-0 loss, 2-1 win, a loss), so the count doesn't add up. Makes-sense is capped at 6. Cut it, or switch to 'One win in three. Best run in a year.'",
+    "The hero wins nothing himself: 'Kickoff was ninety-five minutes late. We won two-one.' The pizza-shop plant never pays off. Switch: 'I ran it like the pizza shop. Nobody leaves the kitchen. Ten defenders. We won two-one.' That turns a dead stat into a joke and earns the win.",
+    "Cut the one-off side characters 'Grandma wins the pie contest every week.' and 'My brother lost a fight to a door. Medal anyway.' They never come back and they push the hero past 10 s. Open with 'In this town, everybody wins. Except Red Devils FC. Their new manager? Me. I'm twelve. My experience? A pizza shop in a video game.'"
+  ],
+  "why": "The roast beats are recognizable, and the pigeon keeper mailing sympathy cards is the best joke on the panel, but the kid manager never does anything, the math breaks, and the second half reads like a results table."},
+"B_red_devils": {
+  "scores": {"hook":7,"clarity":7,"bad_guy":7,"momentum":6,"jokes":8,"boom":7,"outcome":7,"finish":8,"makes_sense":7,"can_make":7,"heart":7,"tell_a_friend":7},
+  "watch_to_end": true, "verdict": "FRESH",
+  "swipe_line": "none",
+  "sag": "It stalls at 'Grandpa calls the players big babies. He's being nice.' (a mood line between the 4-0 loss and the bus) and again at 'The town lost its mind.' plus the fireworks/holiday/statue list. It picks up at 'Tyler was next to him. In red. Price tag still on.' and lands on the two-shirts ending.",
+  "switch": [
+    "Cut 'Grandpa calls the players big babies. He's being nice.' It's a recycled stall that breaks Tyler's run from the window-singing to the bus. Replace it with a Tyler sting: 'Tyler sang at our window. In tune. Glory hunters practise.'",
+    "The winning moment is undersold: 'I threw it back before anyone blinked.' This is where the plant ('Fastest one in the league') pays off and should get a laugh. Switch: 'I threw it back before anyone blinked. Best assist at the club all season.' That roasts the team and credits the ball boy in one line.",
+    "Cut 'The town lost its mind.' It only sets mood, and the next two lines already show the madness. That gives 'A parade. For one win.' room to land. Also, 'Their last parade was in black and white.' is the line United fans will argue back on (good), so keep it exactly as written."
+  ],
+  "why": "Tyler the next-door glory hunter is a villain every fan has met, the ball boy's speed is planted and then wins the game, and Grandpa's shirt switch at the end will start a 'loyal or done?' fight in the comments with no real person named or accused."}
+}}

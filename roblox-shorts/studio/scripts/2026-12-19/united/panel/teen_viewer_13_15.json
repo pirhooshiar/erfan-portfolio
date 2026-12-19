@@ -1,0 +1,24 @@
+{"analyst": "teen_viewer_13_15", "scripts": {
+"A_red_devils": {
+  "scores": {"hook":8,"clarity":6,"bad_guy":6,"momentum":6,"jokes":8,"boom":5,"outcome":4,"finish":7,"makes_sense":6,"can_make":7,"heart":7,"tell_a_friend":6},
+  "watch_to_end": true, "verdict": "ROTTEN",
+  "swipe_line": "none, but almost at 'Next game, we lost again. Nineteenth.' because it's just the results list again",
+  "sag": "Lines 7-9 ('Red Devils opened by losing...' / 'four-one to a team from a lake' / 'Seven games, no win') read like a news recap before I even know who the hero is; picks up at 'The new manager? Me. I'm twelve.' and 'Card: \"Proud of you, coach.\"', sags again at 'We still let in a goal. Eighteen games in a row now.' through 'That's one win in my first seven.'",
+  "switch": [
+    "Hero enters too late: move 'The new manager? Me. I'm twelve.' to line 2 and cut 'Grandma wins the pie contest every week.' (one-off side character, never back; the door medal is funnier, keep that one only if there's room)",
+    "The hero does nothing to win: 'Next game, the fans blocked our bus. Kickoff was ninety-five minutes late. We won two-one.' just happens to him. Give the twelve-year-old manager one move only he'd make (the video-game pizza-shop experience is planted at 'My experience? A pizza shop in a video game.' and never pays off)",
+    "'That's one win in my first seven.' doesn't add up with what we saw (lost four-nil, won, lost again = three games), a commenter will count; cut it or make the maths match"
+  ],
+  "why": "The pigeon keeper mailing 'Proud of you, coach' cards is genuinely dry and funny, and Grandpa taking the scarf off hits, but it's a list of real results with a passive hero who never does anything, so I'd watch it once and not send it."},
+"B_red_devils": {
+  "scores": {"hook":8,"clarity":8,"bad_guy":8,"momentum":7,"jokes":9,"boom":7,"outcome":7,"finish":8,"makes_sense":7,"can_make":8,"heart":7,"tell_a_friend":8},
+  "watch_to_end": true, "verdict": "FRESH",
+  "swipe_line": "none",
+  "sag": "Slight dip at 'Grandpa calls the players big babies. He's being nice.' (it's a repeat beat, Grandpa's grumpiness was already set) and 'The town lost its mind.' (mood-only line); picks up hard at 'Eighty-nine minutes, one-one. The ball rolled out by my feet.'",
+  "switch": [
+    "Cut 'The town lost its mind.' and go straight to 'Fireworks. A public holiday. A statue of the striker.' (the list already says it, the mood line slows the best bit)",
+    "Cut or replace 'Grandpa calls the players big babies. He's being nice.' with a Tyler beat; it stalls between two Tyler jokes and is the one line that roasts players instead of results",
+    "Make the ball boy's throw land as HIS win: after 'I threw it back before anyone blinked.' add a short sting tying it to the plant 'It's the only fast thing at the club.' so it's clear only he could have done it, then the ending 'Tyler's ironing two shirts. One is Grandpa's size.' hits even harder because his assist didn't save Grandpa"
+  ],
+  "why": "Everyone knows a Tyler ('He supports first place. Since Tuesday.', 'Price tag still on', 'With the receipt'), the ball boy speed plant pays off, and the last line makes you argue whether Grandpa's a traitor, so I'd actually send this to my mate who supports United."}
+}}
