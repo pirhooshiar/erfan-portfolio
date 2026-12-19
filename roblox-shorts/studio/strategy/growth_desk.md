@@ -47,6 +47,17 @@ They report to the Strategy Manager. The Compilation and Gameplay Strategists mo
   - **Why now:** a trend or date that makes it timely, if there is one.
 - The top idea goes straight to the Writers' Pool. The owner sees all 3 on the Studio page and can veto, but **doesn't have to pick**: no answer by the daily run means the top one is made.
 
+### 4. Trend Spotter (owner request, Dec 19: "find a trend that's going on and make a cartoon parody of it")
+- **Every day, before the daily run:** one trend that's live right now. That means a meme, a game or Roblox update, a big sports moment, a movie or show moment, or new slang. It has to be trending **today**, not this month. Sources: web search, YouTube and Shorts trending, and Google Trends.
+- **Pitches it as a video, not as research:** the trend in one line, then the "In this world…" / "In this town…" parody logline, the funniest joke, and how long it stays hot (hours or days). Hot ones skip the queue.
+- The best pitch goes straight to the Writers' Pool alongside the Ideas Strategist's ideas.
+- **Rules (same as the soccer desk):**
+  - Parody of the trend, framed as clearly fictional.
+  - No real-person likeness, no invented quotes, no rumours.
+  - No logos or real footage, and no famous meme characters.
+  - Kid-safe.
+- **Replaces the weekly hand-offs:** the Roblox Trend Researcher and the soccer Trend Scout feed this role instead of reporting weekly on their own.
+
 ## Training (what makes them better, not just more)
 - **One shared playbook:** how Shorts distribution works (test batch, wider push, stall), our bars, our lessons (`LESSONS.md`, `RETENTION_PLAYBOOK.md`), and the owner's story rules ("discover the weakness at the climax", "the villain's motive must match every joke", "hero by 10 s").
 - **Scored predictions.** Every verdict and every idea predicts a number. On Sundays the Strategy Manager scores them (RIGHT / WRONG / PARTLY in DECISIONS.md), and repeated misses get the strategist's brief rewritten.
