@@ -963,6 +963,7 @@ function buildHall(){
  s.chairs=[[7,4,"down"],[10,4,"down"],[13,4,"down"],[16,4,"down"],[8,8,"up"],[11,8,"up"],[14,8,"up"],[17,8,"up"]].map(([x,y,dir])=>({pt:[x*TS+8,y*TS+12],dir}));
  s.head={pt:[5*TS+8,6*TS+12],dir:"right"};s.foot={pt:[18*TS+8,6*TS+12],dir:"left"};
  s.desk={x:2,y:2,w:3,mgr:true,seat:[3.5*TS,4*TS+12],owner:null,scene:"hall"};block(s,2,2,4,3);
+ s.office=[{x:18,y:2,w:3,seat:[19.5*TS,4*TS+12],owner:null,scene:"hall"},{x:18,y:10,w:3,seat:[19.5*TS,12*TS+4],owner:null,scene:"hall"}];s.office.forEach(dk=>block(s,dk.x,dk.y,dk.x+2,dk.y+1));
  for(let y=2;y<H-1;y++)for(let x=1;x<W-1;x++)if(free(s,x,y))s.spots.push([x*TS+8,y*TS+10]);
  const bg=document.createElement("canvas");bg.width=W*TS;bg.height=H*TS;const g=bg.getContext("2d");
  for(let y=2;y<H;y++)for(let x=0;x<W;x++){R(g,x*TS,y*TS,TS,TS,(x+y)%2?"#b98d5e":"#b28657");R(g,x*TS,y*TS+15,TS,1,"#9c7448")}
@@ -975,6 +976,7 @@ function buildHall(){
  s.items.push({y:8*TS,draw(c){const x=6*TS,y=5*TS;R(c,x,y-2,12*TS,3*TS,"#6b3f2a");R(c,x,y-2,12*TS,3,"#8a5a3c");R(c,x,y+3*TS-2,12*TS,6,"#4a2a1c");for(let i=0;i<8;i++){R(c,x+10+i*24,y+8,10,8,"#f4f5f8");R(c,x+12+i*24,y+10,6,1,"#c9ccd8")}blob(c,x+6*TS,y+20,6,"#3f9a52")}});
  s.chairs.forEach(ch=>s.items.push({y:ch.pt[1]+(ch.dir==="up"?1:-14),draw(c){const [x,y]=ch.pt;R(c,x-7,y-(ch.dir==="up"?8:14),14,6,"#5a2f3a");R(c,x-7,y-(ch.dir==="up"?8:14),14,1,"#7a4552")}}));
  s.items.push({y:4*TS,draw(c,t){drawDesk(c,s.desk,t)}});
+ s.office.forEach(dk=>s.items.push({y:(dk.y+2)*TS,draw(c,t){drawDesk(c,dk,t)}}));
  for(const [x,y] of [[1,2],[22,2],[1,12],[22,12]]){block(s,x,y,x,y);s.items.push(plantItem(x,y))}
  s.desk.scene="hall";
  return s;
@@ -987,7 +989,12 @@ function mkPerson(src,o){const h=hash(src.name);const p=Object.assign({src,name:
 function set(d,AG){
  D=d;AGI=new Map(AG.map((g,i)=>[g.a.name,i]));
  for(const k in scenes)delete scenes[k];people=[];
- const deps=d.departments||[],byName=new Map(deps.map(x=>[x.name,x]));
+ const OFFICE="Director's office",RET="Retention";
+ const deps=(d.departments||[]).filter(x=>x.name!==OFFICE&&x.name!==RET).map(x=>Object.assign({},x));
+ const byName=new Map(deps.map(x=>[x.name,x]));
+ const ret=(d.departments||[]).find(x=>x.name===RET),strat=byName.get("Strategy");
+ if(ret&&strat)strat.agents=[...(strat.agents||[]),...[ret.manager,ret.lead,...(ret.agents||[])].filter(Boolean)];
+ const officeCrew=((d.departments||[]).find(x=>x.name===OFFICE)||{}).agents||[];
  const order=[...HOUSE_ORDER.map(n=>byName.get(n)).filter(Boolean),...deps.filter(x=>!HOUSE_ORDER.includes(x.name))].slice(0,8);
  buildVillage(order);houses.forEach(h=>buildHouseInterior(h));buildHall();
  houses.forEach(h=>{const s=scenes[h.id];s.desks.forEach(dk=>dk.scene=h.id);if(!h.dep)return;
@@ -999,6 +1006,8 @@ function set(d,AG){
  const dd=d.director||{name:"Studio Director",status:"working",task:""};
  director=mkPerson(dd,{role:"director",dept:"Bridge",shirt:"#2b2f55",pants:"#1f2238",tie:"#ffd23f",cap:"#ffd23f",skin:"#b07a52",hair:"#1a1a1a",speed:46,up:"Owner",desk:scenes.hall.desk});
  scenes.hall.desk.owner=director;people.push(director);
+ officeCrew.forEach(src=>{const desk=scenes.hall.office.find(x=>!x.owner);if(!desk)return;
+  const p=mkPerson(src,{role:"agent",dept:OFFICE,shirt:"#ffd400",vest:true,desk,up:dd.name});desk.owner=p;people.push(p)});
  owner=mkPerson({name:"You",status:"working",task:"Owner"},{role:"owner",shirt:"#2ec4b6",pants:"#33405f",skin:"#c58c63",hair:"#2b1d14",badge:"#ffd23f",speed:72});
  owner.scene="village";[owner.x,owner.y]=[27*TS,(11)*TS+10];people.push(owner);
  [director.x,director.y]=[25*TS+8,11*TS+10];director.dir="down";
