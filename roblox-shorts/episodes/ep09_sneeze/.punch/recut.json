@@ -2,46 +2,600 @@
  "base": "episodes/ep09_sneeze/v_punch_before",
  "items": [
   {
-   "src": [
-    0.0,
-    29.13
-   ]
-  },
-  {
-   "pad": 0.12
+   "pad": 0.25
   },
   {
    "wav": "episodes/ep09_sneeze/.punch/e0.wav",
-   "shots": [
-    [
-     0,
-     3.366485,
-     "__HOLD__",
-     0,
-     1.0,
-     1.0,
-     [
-      0.5,
-      0.5
-     ],
-     [
-      0.5,
-      0.5
-     ],
-     0,
-     "",
-     0
-    ]
+   "vis": [
+    0.04,
+    1.7
    ]
   },
   {
-   "pad": 0.12
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e1.wav",
+   "vis": [
+    2.36,
+    4.08
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e2.wav",
+   "vis": [
+    4.68,
+    6.56
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e3.wav",
+   "vis": [
+    6.88,
+    8.62
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e4.wav",
+   "vis": [
+    8.94,
+    11.04
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e5.wav",
+   "vis": [
+    11.7,
+    13.34
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e6.wav",
+   "vis": [
+    13.96,
+    17.5
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e7.wav",
+   "vis": [
+    18.06,
+    20.02
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e8.wav",
+   "vis": [
+    20.36,
+    22.3
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e9.wav",
+   "vis": [
+    22.64,
+    24.42
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e10.wav",
+   "vis": [
+    25.08,
+    27.14
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e11.wav",
+   "vis": [
+    27.14,
+    28.84
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e12.wav",
+   "vis": [
+    29.28,
+    31.92
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e13.wav",
+   "vis": [
+    33.02,
+    38.1
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e14.wav",
+   "vis": [
+    38.58,
+    42.88
+   ]
+  },
+  {
+   "pad": 0.25
   },
   {
    "src": [
-    29.13,
-    115.752
+    43.09,
+    45.08
    ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e15.wav",
+   "vis": [
+    45.4,
+    47.92
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e16.wav",
+   "vis": [
+    48.32,
+    50.44
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e17.wav",
+   "vis": [
+    51.1,
+    55.26
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e18.wav",
+   "vis": [
+    56.0,
+    57.46
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e19.wav",
+   "vis": [
+    57.76,
+    59.3
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e20.wav",
+   "vis": [
+    60.04,
+    61.8
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e21.wav",
+   "vis": [
+    62.38,
+    64.739
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e22.wav",
+   "vis": [
+    65.3,
+    68.04
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e23.wav",
+   "vis": [
+    68.04,
+    70.42
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e24.wav",
+   "vis": [
+    70.98,
+    71.9
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e25.wav",
+   "vis": [
+    72.34,
+    73.4
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e26.wav",
+   "vis": [
+    73.68,
+    74.7
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e27.wav",
+   "vis": [
+    75.12,
+    76.5
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e28.wav",
+   "vis": [
+    77.06,
+    80.22
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "src": [
+    80.5,
+    83.02
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e29.wav",
+   "vis": [
+    83.24,
+    86.12
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e30.wav",
+   "vis": [
+    87.02,
+    88.9
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e31.wav",
+   "vis": [
+    89.34,
+    90.6
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e32.wav",
+   "vis": [
+    91.0,
+    92.82
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e33.wav",
+   "vis": [
+    93.28,
+    94.78
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e34.wav",
+   "vis": [
+    95.24,
+    96.98
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e35.wav",
+   "vis": [
+    97.48,
+    99.12
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e36.wav",
+   "vis": [
+    100.22,
+    101.24
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e37.wav",
+   "vis": [
+    101.54,
+    103.98
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e38.wav",
+   "vis": [
+    104.52,
+    105.92
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e39.wav",
+   "vis": [
+    106.24,
+    107.64
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e40.wav",
+   "vis": [
+    108.14,
+    110.22
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "src": [
+    110.45,
+    111.84
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e41.wav",
+   "vis": [
+    112.1,
+    112.54
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "src": [
+    112.96,
+    114.36
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e42.wav",
+   "vis": [
+    114.52,
+    115.66
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep09_sneeze/.punch/e43.wav",
+   "vis": [
+    116.5,
+    119.08
+   ]
+  },
+  {
+   "pad": 0.25
   }
  ]
 }
