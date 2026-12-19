@@ -1,6 +1,6 @@
 # Long-Form Specialist playbook: how a compilation picks up
 
-Owner: Long-Form Specialist (ex-Compilation Strategist, promoted Dec 19 by the Director) · Written Dec 19, 2026
+Owner: Long-Form Specialist (ex-Compilation Strategist, promoted Dec 19 by the Director) · Written Dec 19, 2026 · **Status: approved by the owner Dec 19 ("add that strategy")**
 Owner's goal: weekly Saturday compilations that reach 1,000-2,000 views and slowly grow, feeding the Shorts.
 
 ## 1. What is working right now (search data, Dec 19, sorted by views)
