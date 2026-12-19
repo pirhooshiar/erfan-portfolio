@@ -1,4 +1,4 @@
-# Week 1 compilation (long-form, 16:9) — 10:57
+# Week 1 compilation (long-form, 16:9) — 10:57 (657 s)
 
 Built Dec 19 from the 8 posted Shorts, best to worst by the data we had (YouTube view counts not reachable from here):
 likes (Nightmare 63, Snail 49), owner notes Dec 17 (Snail + Shadow best, Powerless low, Mirror worst), Every Lie ~236 views in 3 h, United 36 views / 57% stayed.
@@ -20,12 +20,12 @@ New stories every day on our Shorts.
 
 0:00 Your Worst Nightmare Becomes Your Superpower
 1:10 Your Pet Matches You… I Got a Snail
-2:41 Your Shadow Does What You Secretly Want
+2:42 Your Shadow Does What You Secretly Want
 4:07 Every Lie Shrinks You
-5:23 Last Names = Power… I'm an A
+5:24 Last Names = Power… I'm an A
 6:54 Every Team Gets a Parade… Except Man United
 7:56 Everyone Gets a Power at 10… Except Me
-9:26 My Mirror Shows Nothing
+9:27 My Mirror Shows Nothing
 
 #story #animation
 
