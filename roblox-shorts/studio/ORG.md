@@ -18,7 +18,8 @@
 
 | Department | Manager (brief) | Lead | Agents | Output |
 |---|---|---|---|---|
-| Writers' Room | Writers' Room Manager (`managers/story_manager.md`) | Head Writer | Hook Scout, **Writers' Pool (5 genre desks × 2: Comedy, Spooky, Heart, Superpower, Villain)**, **Audience Panel (Kid Viewer 10–12, Teen Viewer 13–15, Story Analyst, Retention Analyst, Production Analyst, Comedy Scout; + Soccer Critic on the soccer desk)**, **Shortlister**, **Genre Critics (5)**, **Story Critic**, **Punch-up Writer**, **Story Researcher**, **Script Editor**, **Head Critic**, **Slate Keeper**, **Hype Editor** (also checks the Voice), Series Keeper | `script.txt`, HOOKS.md, BLOKKO_SERIES.md |
+| Director's office | Studio Director (`managers/studio_director.md`) | — | **Hit Breakdown Analyst** (was Channel Researcher; runs the 1M-View Hit Lab with the Director) | `studio/research/hit_gap_*.md` |
+| Writers' Room | Writers' Room Manager (`managers/story_manager.md`) | Head Writer | Hook Scout, **Writers' Pool (5 genre desks × 2: Comedy, Spooky, Heart, Superpower, Villain)**, **Audience Panel (Kid Viewer 10–12, Teen Viewer 13–15, Story Analyst, Retention Analyst, Production Analyst, Comedy Scout; + Soccer Critic on the soccer desk)**, **Shortlister**, **Genre Critics (5)**, **Story Critic**, **Punch-up Writer**, **Story Researcher**, **Script Editor**, **Head Critic**, **Slate Keeper**, **Hype Editor** (also checks the Voice), **Beat Doctor** (fresh-eyes beat gate, Dec 19), Series Keeper | `script.txt`, HOOKS.md, BLOKKO_SERIES.md |
 | Retention | **Retention Strategist** (`managers/retention_strategist.md`, Dec 19, owner) | Retention Strategist | owns average view duration: researches what holds attention on Shorts, diagnoses our drop points line by line, feeds rules to Writers, Critics, Hype Editor, Animators and Voice via `studio/brain/RETENTION_PLAYBOOK.md`; clarity gate before credits; 24 h post-mortems | RETENTION_PLAYBOOK.md |
 | Art | Art Manager (`managers/visual_manager.md`) | Art Lead | Character Keeper, Scene Painter, Face Artist | images, character refs |
 | Animation | Animation Manager (`managers/animation_manager.md`) | Animation Lead | Clip Animator, **Frame Checker** (Motion QA upgraded Dec 18: a fresh agent that did not make the clips checks every shot at 4 fps against its line with `pipeline/qc_sheets.py`, before the owner sees anything), **Animation R&D Researcher** (`managers/animation_research.md`, every Monday: learns new techniques, teaches via `brain/ANIMATION_PLAYBOOK.md`, D17) | clips (`images/*.mp4`) |
@@ -26,7 +27,7 @@
 | Packaging | Packaging Manager (`managers/packaging_manager.md`) | Packaging Lead | Title Writer, Thumbnail Designer | `metadata.md`, `thumbnail.jpg` |
 | Audience & Growth | Growth Manager (`managers/data_manager.md`) | Community Lead (`managers/comment_manager.md`, hourly 24/7 Community Watch) | Analyst, Trend Scout (+ 3 live roast targets a week for the Roast lane, D15), Release Scheduler, **Test Planner** | reports, `comments.md`, post time |
 | Operations | Operations Manager (`managers/main_manager.md`) | Ops Lead | Budget Keeper, Pipeline Mechanic, Archivist | ledger, checks, commits |
-| Strategy | Strategy Manager (`managers/strategy_manager.md`) | Compilation Strategist | Gameplay Strategist, Channel Researcher, **Roblox Trend Researcher** | `studio/strategy/*.md` proposals |
+| Strategy | Strategy Manager (`managers/strategy_manager.md`) | Channel Strategist (Growth Desk, Dec 19) | **Growth Desk** (`studio/strategy/growth_desk.md`): Channel Strategist, Performance Analyst, Ideas Strategist, Trend Spotter; on call: Compilation Strategist, Gameplay Strategist; Roblox Trend Researcher (feeds the Trend Spotter) | `studio/strategy/*.md` proposals |
 
 ## Daily flow
 Director opens (reads the brain, sets each Manager's goal) → **Script Factory** (`managers/script_factory.md`: 10 scripts → panel → 3 → critic → 2 → editor → Head Critic → SLATE.md; 0 credits) → Growth (report, post time) → Writers'
@@ -66,7 +67,7 @@ Community (comments) → Operations pre-check (rules + `check_assets`, `check_pa
   it up → BOOM → the trade-off → hidden CTA. Checks the Script Writer before credits and the Voice
   after narration with `pipeline/check_story.py`; can send either back once with exact line fixes.
   Brief: `managers/hype_editor.md`.
-- **Channel Researcher (reports to the Strategy Manager; owner request Dec 17):** studies the two
+- **Hit Breakdown Analyst (was Channel Researcher; reports to the Studio Director from Dec 19, 1M-View Hit Lab):** each Sunday also brings 5 new 1M+ Shorts from our niche (title, views, length, structure in our words) for the Director's gap report (`studio/research/hit_gap_*.md`). Works from scrapetube search sorted by views plus the owner's screenshots; per-Short view counts are often hidden, so say so instead of guessing. Original brief: studies the two studies the two
   fastest-growing rivals' storytelling: The Bloxy Productions (@TheBloxyProductions) and Team Deam.
   Every Sunday pulls both channels' newest Shorts and videos via the YouTube Data API v3 (NO Apify, D15; public data only,
   streamers~youtube-scraper with subtitles); tracks subs, views per video, upload rate and outliers
@@ -74,6 +75,8 @@ Community (comments) → Operations pre-check (rules + `check_assets`, `check_pa
   twist / loop with transcript timestamps; adds transferable patterns to HOOKS.md and LESSONS.md
   (Writers' Room) as "rival research" with evidence. **Never copies a story, character or line.**
   Owns `studio/research/rival_storytelling.md`.
+- **Growth Desk (Strategy, Dec 19, owner):** Channel Strategist (the owner's calm 5-line coach at every post check-in), Performance Analyst (predicts then scores every post at 1/3/24/48 h), Ideas Strategist (3 next-video ideas a day; the top one goes to the Writers' Pool unless vetoed), Trend Spotter (one live trend a day pitched as an "In this world/town…" parody; no likeness, quotes, logos or meme characters). Full brief: `studio/strategy/growth_desk.md`. All read `studio/brain/NORTH_STAR.md` first.
+- **Beat Doctor (Writers' Room, Dec 19, Director hire for gap #2):** a fresh agent that did not write or edit the script. Runs twice: on the script before voicing, and on the voiced `words.json`. Flags (1) any stretch over 5 s with no new event or punchline, (2) no heart person (someone small and real to lose), (3) a last line that isn't the rule flipped or a loop back to line 1, (4) sentences over 8 words. Sends exact line fixes to the Hype Editor once. Scorecard (2 weeks): average longest stall in our scripts under 5 s, and 30-s retention up versus ep01–13.
 - **Hook Scout:** each Sunday runs `/yt-viral` on 5–10 rival "In this world" / Roblox story channels
   (public data via the YouTube Data API v3; NO Apify, D15), adds the top 3 outlier hooks to HOOKS.md with views and multiple.
 - **Script Writer:** writes the script per PRODUCTION.md and voice.md; 205–240 words (60–70 s); hero

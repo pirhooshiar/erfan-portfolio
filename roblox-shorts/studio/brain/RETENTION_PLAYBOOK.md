@@ -181,3 +181,13 @@ as a hint, not a rule.
   Anatoly UgMQ92GJ3C3bUAtHUKyd, Liam "Viral" VCgLBmBjldJmfphyB8sZ.
 - Next: owner picks 1-2; add to the account's library; re-sample our lines at speed ~1.05; then switch VOICE in line_tts.py / audio.sh.
 - Fallback: owner uploads a rival Short's audio; ElevenLabs Voice Design can make a similar (not cloned) voice from a description.
+
+## Correction (Director, Dec 19, gap report #1): speed is not the problem
+The rival Shorts at 11–15M views run at **~4.1 words/s** with ~7-word sentences (`research/rival_playbook.md`). The earlier "≤ 3.2 words/s" target is withdrawn.
+New rule:
+- Narration at **3.8–4.2 words/s**.
+- **Sentences ≤ 8 words.**
+- **A new event or punchline every ≤ 5 s** (Beat Doctor checks).
+- **A smoother voice** (voice test running).
+
+What lost viewers on United was long sentences, insider jokes and a results list, not the pace.

@@ -9,8 +9,8 @@
  "director": {
   "name": "Studio Director",
   "status": "working",
-  "task": "Every Lie Pt 2 storyboard waiting on owner; slate filled through Thu Dec 24",
-  "note": "Every clip we pay for plays in the cut. New rule, new check (check_assets.py)."
+  "task": "1M-View Hit Lab: gap report #1 done; hired the Growth Desk (4), Beat Doctor, Hit Breakdown Analyst",
+  "note": "Top gap: their 11–15M Shorts run 2:30–2:50 with a beat every 5 s. Length test needs owner OK (~200 credits)."
  },
  "pipeline": [
   {
@@ -47,6 +47,23 @@
   }
  ],
  "departments": [
+  {
+   "name": "Director's office",
+   "color": "#ffd400",
+   "manager": {
+    "name": "Studio Director",
+    "status": "working",
+    "task": "Owns the 1M-View Hit Lab: gap report #1 done (hit_gap_2026-12-19.md)"
+   },
+   "agents": [
+    {
+     "name": "Hit Breakdown Analyst",
+     "status": "idle",
+     "task": "Sun: 5 new 1M+ niche Shorts for gap report #2 (Dec 27)",
+     "new": true
+    }
+   ]
+  },
   {
    "name": "Writers' Room",
    "color": "#ff7a45",
@@ -171,6 +188,12 @@
      "name": "Comedy Scout",
      "status": "idle",
      "task": "Joins the panel in round 2: quotes every joke with its second-mark",
+     "new": true
+    },
+    {
+     "name": "Beat Doctor",
+     "status": "idle",
+     "task": "Fresh-eyes gate: no stall over 5 s, heart person, flipped-rule last line, sentences ≤ 8 words",
      "new": true
     }
    ]
@@ -379,22 +402,39 @@
     "new": true
    },
    "lead": {
-    "name": "Compilation Strategist",
-    "status": "done",
-    "task": "Vol 1 plan: 11.5 min, Dec 23, 0 credits",
+    "name": "Channel Strategist",
+    "status": "idle",
+    "task": "Owner's coach: 5-line answer at every post check-in (United 3 h, ep08 ~5 PM)",
     "new": true
    },
    "agents": [
     {
-     "name": "Gameplay Strategist",
-     "status": "done",
-     "task": "Gameplay Stories plan: test 3 Shorts",
+     "name": "Performance Analyst",
+     "status": "idle",
+     "task": "Predict ep08's 3 h / 24 h numbers before it posts; verdicts at 1/3/24/48 h",
      "new": true
     },
     {
-     "name": "Channel Researcher",
-     "status": "working",
-     "task": "Studying Bloxy Productions + Team Deam storytelling",
+     "name": "Ideas Strategist",
+     "status": "idle",
+     "task": "First 3 next-video ideas in tomorrow's daily run",
+     "new": true
+    },
+    {
+     "name": "Trend Spotter",
+     "status": "idle",
+     "task": "One live trend a day as an 'In this town…' parody pitch (e.g. the 'in this town' meme wave)",
+     "new": true
+    },
+    {
+     "name": "Compilation Strategist",
+     "status": "done",
+     "task": "On call. Week 1 compilation made Dec 19 (10:56, 0 credits); number them as a series"
+    },
+    {
+     "name": "Gameplay Strategist",
+     "status": "done",
+     "task": "On call (weekly)",
      "new": true
     },
     {

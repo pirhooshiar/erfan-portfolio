@@ -72,3 +72,10 @@ Plus the rule change: at most 1 school-bully villain per factory round, and a re
 | Script Editor | Writers' Room | "The editor will refine it again." |
 | Head Critic | Writers' Room | "Thumbs up: great hook, great plot, great story building, great outcome, great finish"; ranks main vs backup, says if a 3rd post is worth it. |
 | Slate Keeper | Writers' Room | "Next week's main plots, the first one for each day… and the second one as a backup." Owns `studio/scripts/SLATE.md`. |
+
+## Dec 19: 1M-View Hit Lab (owner: "the Director is in charge… keep coming up with agents that make these videos better")
+| Hire / change | Department | Why |
+|---|---|---|
+| Growth Desk: Channel Strategist (Strategy Lead), Performance Analyst, Ideas Strategist, Trend Spotter | Strategy | Owner: strategists who guide and calm, own "how is today's post doing" and "what next", and parody live trends. Brief: `studio/strategy/growth_desk.md`. Compilation and Gameplay Strategists move to on-call. |
+| Beat Doctor | Writers' Room | Gap #2 in `research/hit_gap_2026-12-19.md`: rivals hit a beat every ~5 s, ours stall 30–70 s. Fresh-eyes gate, separate from the Hype Editor. 2-week scorecard. |
+| Channel Researcher → Hit Breakdown Analyst | Director's office | Runs the weekly 1M gap report with the Director. Repurposed, not a new head (team stays small). |
