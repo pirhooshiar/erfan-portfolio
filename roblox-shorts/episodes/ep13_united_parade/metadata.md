@@ -12,6 +12,8 @@ In this town, every team gets a parade. Except Manchester United. Then they won 
 
 **Pinned comment (owner posts):** Should Grandpa stay, or switch to Tyler's team? 👇 (see comments.md)
 
+**Status:** owner OK'd v2 on Dec 19: ready to post (owner uploads).
+
 **Post timing:** Sunday Dec 20, morning UK, before Arsenal v Manchester United (16:30 UK). Last line: "Next up: away at Arsenal."
 
 **Length:** 57.9 s, 28 shots (27 clips + an end still), all Grok Lite clips (G) from Seedream stills. Narration v4.2 (Liam, speed 1.2), music Numbers.
