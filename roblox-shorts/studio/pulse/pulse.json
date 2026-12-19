@@ -1,40 +1,66 @@
 {
- "updated": "2026-12-19T14:05:15Z",
- "total_views": 4730,
+ "updated": "2026-12-19T17:04:25Z",
+ "total_views": 5124,
  "median_like_rate": 4.2,
  "source": "YouTube public RSS feed (views, likes). Watch time and swipe rate come from YouTube Studio.",
  "videos": [
   {
+   "id": "sWMoAkorOTg",
+   "title": "In This World, Everyone Has a Weird Rule\u2026 8 Stories \ud83d\ude31",
+   "published": "2026-12-19T15:40:44Z",
+   "age_h": 1.4,
+   "views": 0,
+   "likes": 1,
+   "like_rate": null,
+   "views_per_h": 0.0,
+   "prev_views_per_h": null,
+   "spark": [
+    [
+     "2026-12-19T17:04:25Z",
+     0
+    ]
+   ],
+   "baseline_views": 128,
+   "vs_baseline": 0.0,
+   "signal": "steady",
+   "signal_text": "Steady",
+   "engagement": null
+  },
+  {
    "id": "I9fDf4LHwMY",
    "title": "In This Town, Every Team Gets a Parade\u2026 Except Man United \ud83c\udf89",
    "published": "2026-12-19T13:40:46Z",
-   "age_h": 0.4,
-   "views": 4,
-   "likes": 1,
-   "like_rate": null,
-   "views_per_h": 9.8,
+   "age_h": 3.4,
+   "views": 385,
+   "likes": 16,
+   "like_rate": 4.2,
+   "views_per_h": 127.6,
    "prev_views_per_h": null,
    "spark": [
     [
      "2026-12-19T14:05:15Z",
      4
+    ],
+    [
+     "2026-12-19T17:04:25Z",
+     385
     ]
    ],
    "baseline_views": null,
    "vs_baseline": null,
-   "signal": "early",
-   "signal_text": "Too early: YouTube is still testing it on a small group",
-   "engagement": null
+   "signal": "steady",
+   "signal_text": "Steady",
+   "engagement": "normal"
   },
   {
    "id": "k5Ti-fS09bo",
    "title": "In This World, Your Worst Nightmare Becomes Your Superpower\u2026 \ud83d\ude31",
    "published": "2026-12-18T14:26:33Z",
-   "age_h": 23.6,
+   "age_h": 26.6,
    "views": 1311,
    "likes": 63,
    "like_rate": 4.8,
-   "views_per_h": 46.6,
+   "views_per_h": 40.9,
    "prev_views_per_h": null,
    "spark": [
     [
@@ -52,6 +78,10 @@
     [
      "2026-12-19T14:05:15Z",
      1311
+    ],
+    [
+     "2026-12-19T17:04:25Z",
+     1311
     ]
    ],
    "baseline_views": null,
@@ -64,10 +94,10 @@
    "id": "Qr-8pY9hwiE",
    "title": "In This World, Last Names = Power\u2026 I\u2019m an A \ud83d\ude2d\u26a1",
    "published": "2026-12-17T16:51:53Z",
-   "age_h": 45.2,
-   "views": 111,
+   "age_h": 48.2,
+   "views": 117,
    "likes": 4,
-   "like_rate": 3.6,
+   "like_rate": 3.4,
    "views_per_h": 1.6,
    "prev_views_per_h": null,
    "spark": [
@@ -94,20 +124,24 @@
     [
      "2026-12-19T14:05:15Z",
      111
+    ],
+    [
+     "2026-12-19T17:04:25Z",
+     117
     ]
    ],
-   "baseline_views": 395,
-   "vs_baseline": 0.28,
+   "baseline_views": 401,
+   "vs_baseline": 0.29,
    "signal": "steady",
    "signal_text": "Steady",
-   "engagement": "normal"
+   "engagement": "below"
   },
   {
    "id": "vFxw6F5inGQ",
    "title": "Every Lie Shrinks You\u2026 I Had to Lie \ud83d\ude31\ud83e\udd0f",
    "published": "2026-12-17T13:37:56Z",
-   "age_h": 48.5,
-   "views": 375,
+   "age_h": 51.4,
+   "views": 382,
    "likes": 11,
    "like_rate": 2.9,
    "views_per_h": 2.7,
@@ -136,10 +170,14 @@
     [
      "2026-12-19T14:05:15Z",
      375
+    ],
+    [
+     "2026-12-19T17:04:25Z",
+     382
     ]
    ],
-   "baseline_views": 783,
-   "vs_baseline": 0.48,
+   "baseline_views": 786,
+   "vs_baseline": 0.49,
    "signal": "steady",
    "signal_text": "Steady",
    "engagement": "below"
@@ -148,11 +186,11 @@
    "id": "VLSCHJ8xUOU",
    "title": "My Mirror Shows Nothing. Tomorrow Everyone Sees.",
    "published": "2026-12-16T23:43:52Z",
-   "age_h": 62.4,
+   "age_h": 65.3,
    "views": 40,
    "likes": 7,
    "like_rate": 17.5,
-   "views_per_h": 0.3,
+   "views_per_h": 0.2,
    "prev_views_per_h": null,
    "spark": [
     [
@@ -178,6 +216,10 @@
     [
      "2026-12-19T14:05:15Z",
      40
+    ],
+    [
+     "2026-12-19T17:04:25Z",
+     40
     ]
    ],
    "baseline_views": 1166,
@@ -190,7 +232,7 @@
    "id": "IRJMfPnf3B8",
    "title": "In This World, Your Shadow Does What You Secretly Want\u2026 Mine Never Moved \ud83d\udc64",
    "published": "2026-12-16T13:42:05Z",
-   "age_h": 72.4,
+   "age_h": 75.4,
    "views": 1293,
    "likes": 81,
    "like_rate": 6.3,
@@ -220,6 +262,10 @@
     [
      "2026-12-19T14:05:15Z",
      1293
+    ],
+    [
+     "2026-12-19T17:04:25Z",
+     1293
     ]
    ],
    "baseline_views": 799,
@@ -232,7 +278,7 @@
    "id": "0wTgj_KQaKo",
    "title": "In This World, Your Pet Matches You\u2026 I Got a Snail \ud83d\udc0c",
    "published": "2026-12-16T03:08:21Z",
-   "age_h": 82.9,
+   "age_h": 85.9,
    "views": 1168,
    "likes": 49,
    "like_rate": 4.2,
@@ -262,6 +308,10 @@
     [
      "2026-12-19T14:05:15Z",
      1168
+    ],
+    [
+     "2026-12-19T17:04:25Z",
+     1168
     ]
    ],
    "baseline_views": null,
@@ -274,7 +324,7 @@
    "id": "6B-jCzH9QHE",
    "title": "In This World, Everyone Gets a Power at 10\u2026 Except Me",
    "published": "2026-12-16T00:03:10Z",
-   "age_h": 86.0,
+   "age_h": 89.0,
    "views": 428,
    "likes": 13,
    "like_rate": 3.0,
@@ -303,6 +353,10 @@
     ],
     [
      "2026-12-19T14:05:15Z",
+     428
+    ],
+    [
+     "2026-12-19T17:04:25Z",
      428
     ]
    ],
