@@ -6,7 +6,7 @@ Rule: post the next ready video when the last one slows down (a few hours in is 
 
 | # | Video | State | Notes |
 |---|---|---|---|
-| 1 | ep11 VAR Checks Everything (v5, 95 s) | READY, posting Sat Dec 19 afternoon | Title, caption, pinned comment in `episodes/ep11_var/metadata.md` + `comments.md`. Related video: the compilation. |
+| 1 | ep11 VAR Checks Everything (v5, 95 s) | POSTED Sat Dec 19 afternoon; slow start, waiting on Studio numbers | Title, caption, pinned comment in `episodes/ep11_var/metadata.md` + `comments.md`. Related video: the compilation. |
 | 2 | ep08 Birthday Swap, long version (~2:02) | Rendering, Frame Checker next | Owner said it has NOT been posted. Send when checked. |
 | 3 | ep12 Ronaldo vs Messi, long (~1:48) | Rendering, Frame Checker next | Soccer line; good for a matchday. |
 | 4 | ep09 Sneeze, long (~1:56) | Rendering, Frame Checker next | |
