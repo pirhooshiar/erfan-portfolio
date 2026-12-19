@@ -1,0 +1,30 @@
+{
+ "base": "ep13_united_parade/v_punch_before",
+ "items": [
+  {
+   "src": [
+    0.0,
+    14.02
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "ep13_united_parade/.punch/e0.wav",
+   "vis": [
+    14.32,
+    16.56
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "src": [
+    16.86,
+    61.032
+   ]
+  }
+ ]
+}

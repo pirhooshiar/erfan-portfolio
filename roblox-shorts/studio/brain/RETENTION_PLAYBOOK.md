@@ -171,3 +171,13 @@ as a hint, not a rule.
 - Narration speed guides: https://fluxnote.io/guides/faceless-shorts-retention-tips-2026 · https://flowshorts.app/blog/words-per-minute-speaking · https://syllaby.io/blog/voiceover-pacing-silence-trimming-retention-editing/
 - Captions and sound-off: https://kapwing.com/resources/subtitle-statistics · https://www.opus.pro/blog/youtube-shorts-caption-subtitle-best-practices
 - TikTok creative tips (key message in first 3 s, 63%): https://ads.tiktok.com/business/library/Auction_Ads_Creative_Tips.pdf
+
+## Narration voice test (Dec 19, owner: "smoother, high-pitched but soothing, like the rivals")
+- Current: Liam (premade) at speed 1.2, pitch x1.26 = ~4.4 words/s on the United lines. Over the 3.2 w/s target.
+- Same lines at speed 1.05: Liam 3.1 w/s, Will 2.9, Charlie 3.3, Harry 2.9, Eric 3.2, Erfan v3 clone 3.8. Owner: "it's none of these".
+- Rivals' sound is most likely a popular Voice Library voice pitched up. Most-cloned young-American Shorts voices auditioned (previews, x1.15):
+  Alex yl2ZDV1MzN4HbQJbMihG, Dan 9F4C8ztpNUmXkdDDbz3J, Ryan Kurk rU18Fk3uSDhmg5Xh41o4, Adam (bright) s3TPKV1kjDlVtZbl4Ksh,
+  Finn vBKc2FfBKJfcZNyEt1n6, Aidan EOVAuWqgSZN2Oel78Psj, Lowy 24EI9FmmGvJruwUi7TJM, Patrick IoYPiP0wwoQzmraBbiju,
+  Anatoly UgMQ92GJ3C3bUAtHUKyd, Liam "Viral" VCgLBmBjldJmfphyB8sZ.
+- Next: owner picks 1-2; add to the account's library; re-sample our lines at speed ~1.05; then switch VOICE in line_tts.py / audio.sh.
+- Fallback: owner uploads a rival Short's audio; ElevenLabs Voice Design can make a similar (not cloned) voice from a description.
