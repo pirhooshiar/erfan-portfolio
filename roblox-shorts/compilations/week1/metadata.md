@@ -28,7 +28,7 @@ New stories every day on our Shorts.
 7:56 Everyone Gets a Power at 10… Except Me
 9:26 My Mirror Shows Nothing
 
-#story #animation
+#roblox #robloxstory #robloxanimation #inthisworld #storytime #animation #compilation #superpowers #plottwist #blokko
 
 ## Pinned comment (owner posts)
 Which world would you want to live in? 1️⃣ Nightmare power 2️⃣ Secret shadow 3️⃣ Snail pet 👇
@@ -36,3 +36,4 @@ Which world would you want to live in? 1️⃣ Nightmare power 2️⃣ Secret sh
 ## Notes
 - Over 8 min: mid-roll ads possible if the channel is monetized; put mid-rolls at chapter breaks.
 - Thumbnail: use the Nightmare or Snail thumbnail art, landscape crop (ask Claude to make a 1280x720 one).
+- Hashtags: the first 3 show above the title. No #shorts here (this is long-form). Keep it under 15, or YouTube ignores them all.
