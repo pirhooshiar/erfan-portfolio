@@ -33,3 +33,12 @@ These get channels demonetized or terminated, which ends the goal:
 - No misleading titles or thumbnails, and no reuploading other people's content.
 - No defamation or real-person likeness; kid-safe always.
 - No spending past the credit budget without the owner's yes.
+
+## Cadence: be proactive (owner, Dec 19)
+- **4 Shorts every weekend** (2 on Saturday, 2 on Sunday, ~10 AM and ~5 PM ET), plus 1 a day on weekdays.
+- **Weekend videos are made by Thursday night.** On Friday the owner gets a "weekend pack": 4 finished cuts, each with its title, caption, pinned comment and post time. No one waits for the owner to ask.
+- **Credits are the limit, so plan for them.** Balance on Dec 19 was 1,111 credits; an episode costs ~130–145, so that's ~8 episodes. 9 posts a week costs ~1,200 credits, more than the plan gives.
+  - Get episodes down to ~80–100 credits: reuse sets and cast, all-G builds, fewer rerolls.
+  - Fill 1–2 weekday slots with zero-credit posts (compilations, re-cuts).
+  - Tell the owner a week ahead if the money runs short, with the exact top-up or plan upgrade needed. Never discover it on the day.
+- **No idle days:** if a slot is empty 48 hours out, the Ideas Strategist and Trend Spotter fill it that day.
