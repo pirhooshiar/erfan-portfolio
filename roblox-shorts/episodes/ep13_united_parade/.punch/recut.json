@@ -1,0 +1,132 @@
+{
+ "base": "episodes/ep13_united_parade/v_punch_before",
+ "items": [
+  {
+   "src": [
+    0.0,
+    8.34
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep13_united_parade/.punch/e0.wav",
+   "vis": [
+    8.48,
+    10.44
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep13_united_parade/.punch/e1.wav",
+   "vis": [
+    11.18,
+    13.04
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "src": [
+    13.34,
+    16.22
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep13_united_parade/.punch/e2.wav",
+   "vis": [
+    16.54,
+    18.26
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "src": [
+    18.55,
+    25.39
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep13_united_parade/.punch/e3.wav",
+   "vis": [
+    25.54,
+    28.14
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep13_united_parade/.punch/e4.wav",
+   "vis": [
+    29.12,
+    30.02
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "src": [
+    30.22,
+    34.07
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep13_united_parade/.punch/e5.wav",
+   "vis": [
+    34.2,
+    36.4
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "src": [
+    36.71,
+    52.02
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep13_united_parade/.punch/e6.wav",
+   "vis": [
+    52.34,
+    53.24
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "src": [
+    53.6,
+    57.6
+   ]
+  }
+ ]
+}
