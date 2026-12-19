@@ -2,7 +2,7 @@
 
 Usage: python3 pipeline/punch_recut.py episodes/epNN edits.json [--speed 1.2] [--dry]
 
-edits.json: {"edits": [{"op": "replace"|"add_after", "line": i, "new": "text"}, ...]}  (i = line_times index)
+edits.json: {"edits": [{"op": "replace"|"add_after"|"delete", "line": i, "new": "text"}, ...]}  (i = line_times index)
 
 What it does:
   1. backs up narration/shots/words/line_times/script to <ep>/v_punch_before/ (first run only)
@@ -34,6 +34,7 @@ def cut_before(i): return 0.0 if i == 0 else cut_after(i - 1)
 wdir = f'{EP}/.punch'; os.makedirs(wdir, exist_ok=True)
 for k, e in enumerate(EDITS):
     i = e['line']
+    if e['op'] == 'delete': e['len'] = 0; continue
     prev = TXT[i] if e['op'] == 'add_after' else (TXT[i - 1] if i else '')
     nxt = TXT[i + 1] if i + 1 < N else ''
     e['wav'] = f'{wdir}/e{k}.wav'
@@ -48,6 +49,10 @@ items, pos = [], 0.0
 holds = []   # (shot name, new time span) of added lines, to merge into the shot before
 for e in sorted(EDITS, key=lambda e: (e['line'], e['op'] == 'add_after')):
     i = e['line']
+    if e['op'] == 'delete':
+        a = cut_before(i)
+        if a > pos: items.append({'src': [pos, a]})
+        pos = cut_after(i); continue
     if e['op'] == 'replace':
         a, b = cut_before(i), cut_after(i)
         if a > pos: items.append({'src': [pos, a]})
@@ -92,6 +97,7 @@ idx = [j for j, l in enumerate(lines) if l.strip() and not l.startswith('#')]
 for e in sorted(EDITS, key=lambda e: -e['line']):
     j = idx[e['line']]
     if e['op'] == 'replace': lines[j] = e['new']
+    elif e['op'] == 'delete': del lines[j]
     else: lines.insert(j + 1, e['new'])
 open(f'{EP}/script.txt', 'w').write('\n'.join(lines))
 
