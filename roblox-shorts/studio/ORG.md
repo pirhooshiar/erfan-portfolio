@@ -27,7 +27,7 @@
 | Packaging | Packaging Manager (`managers/packaging_manager.md`) | Packaging Lead | Title Writer, Thumbnail Designer | `metadata.md`, `thumbnail.jpg` |
 | Audience & Growth | Growth Manager (`managers/data_manager.md`) | Community Lead (`managers/comment_manager.md`, hourly 24/7 Community Watch) | Analyst, Trend Scout (+ 3 live roast targets a week for the Roast lane, D15), Release Scheduler, **Test Planner** | reports, `comments.md`, post time |
 | Operations | Operations Manager (`managers/main_manager.md`) | Ops Lead | Budget Keeper, Pipeline Mechanic, Archivist | ledger, checks, commits |
-| Strategy | Strategy Manager (`managers/strategy_manager.md`) | Channel Strategist (Growth Desk, Dec 19) | **Growth Desk** (`studio/strategy/growth_desk.md`): Channel Strategist, Performance Analyst, Ideas Strategist, Trend Spotter; on call: Compilation Strategist, Gameplay Strategist; Roblox Trend Researcher (feeds the Trend Spotter) | `studio/strategy/*.md` proposals |
+| Strategy | Strategy Manager (`managers/strategy_manager.md`) | Channel Strategist (Growth Desk, Dec 19) | **Growth Desk** (`studio/strategy/growth_desk.md`): Channel Strategist, Performance Analyst, Ideas Strategist, Trend Spotter; Long-Form Specialist (weekly compilations), Gameplay Strategist; Roblox Trend Researcher (feeds the Trend Spotter) | `studio/strategy/*.md` proposals |
 
 ## Daily flow
 Director opens (reads the brain, sets each Manager's goal) → **Script Factory** (`managers/script_factory.md`: 10 scripts → panel → 3 → critic → 2 → editor → Head Critic → SLATE.md; 0 credits) → Growth (report, post time) → Writers'
@@ -37,10 +37,10 @@ Community (comments) → Operations pre-check (rules + `check_assets`, `check_pa
 (brain, agents.json, DAILY.md, Studio page).
 
 ## Briefs for agents without their own file
-- **Compilation Strategist:** plans long-form "In This World" compilations (10–12 min) from our
-  Shorts: when there's enough footage, format (16:9), order, chapters, music rights, title and
-  thumbnail. Owns `studio/strategy/compilation.md`; says in the daily report when a compilation is ready
-  to make.
+- **Long-Form Specialist** (ex-Compilation Strategist, Dec 19): one ~20-min "In This World Roblox Stories
+  Compilation #N" every Saturday from our Shorts; owns the long-form math (impressions × CTR × AVD), the
+  thumbnail tests, the Related-video links and the weekly reach report. Playbook:
+  `studio/strategy/longform_playbook.md` (older plan: `studio/strategy/compilation.md`).
 - **Gameplay Strategist:** works out what gameplay content means for Blokko (story over real
   gameplay, our own game, etc.), proposes one test. Owns `studio/strategy/gameplay.md`.
 - **Script Factory (Writers' Room; owner request Dec 17):** the Writers' Pool writes 10 scripts a day (text only, 0

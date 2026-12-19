@@ -29,3 +29,8 @@ Before a new call on a topic, read the earlier calls on it. Change a call only w
 - Call: make ONE long episode on the rival 8-step engine; don't lengthen the made/unposted ones (it would cost new clips and they were written short).
 - Prediction (check at 48 h after posting): ep14 average % viewed >= 50% (about 70 s watched, about 3x our ~20-25 s) and views at 48 h >= our channel median. If both hold, new scripts default to 2:00-2:30. If % viewed < 40%, stay at 60-90 s and fix the 0:03-0:30 leak first.
 - Cast: anime-inspired originals per owner (Sora, Yumi): a style nod, no character's signature outfit or name.
+
+## Dec 19: Weekly Saturday compilations, Long-Form Specialist (owner)
+- Rivals' "In This World" compilations (1.3M-2.7M views in 2-4 weeks) are ~20-22 min with plain search titles. Ours: 10:56.
+- Call: ~20 min, title "In This World Roblox Stories Compilation #N", Related-video link on every Short, Saturday 10 AM ET.
+- Prediction (check Jan 2): Week 1 gets 100-300 views in 14 days with Related-video links set; Vol 2 doubles it.
