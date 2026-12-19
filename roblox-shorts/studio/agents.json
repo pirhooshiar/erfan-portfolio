@@ -404,6 +404,17 @@
      "new": true
     }
    ]
+  },
+  {
+   "name": "Retention",
+   "color": "#22c55e",
+   "manager": {
+    "name": "Retention Strategist",
+    "status": "working",
+    "task": "First research run: what drives average view duration on story Shorts → RETENTION_PLAYBOOK.md",
+    "new": true
+   },
+   "agents": []
   }
  ],
  "numbers": [
