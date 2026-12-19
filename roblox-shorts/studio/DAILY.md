@@ -1,5 +1,24 @@
 # Daily studio log
 
+## Sat Dec 19, 2026 (7:41 AM ET run)
+
+**Morning data:** the YouTube Data API key isn't configured on this environment (401, "credentials missing"). Fallback scrapetube + oEmbed listed 7 public Shorts with titles; view counts were blocked by YouTube (429), not retried. Likes seen: Worst Nightmare (ep07, posted Fri) 63, Pet/Snail 49. No Studio exports from the owner.
+
+**Episodes**
+| Episode | State | Length | Clips | Credits |
+|---|---|---|---|---|
+| ep08 Birthday Swap | posts today | | made | 0 |
+| ep12 Ronaldo vs Messi | v4 made, **waiting on owner OK** | 69.6 s | 30/30 | 273 total |
+| ep13 United Parade | **made Dec 19 (v2 with owner fixes)**, Sun morning UK before Arsenal v United | 57.9 s | 27 + end still | 145 (incl. 4 kit refs) |
+
+Credits left: **1,111** of 3,000.
+
+**Script Factory:** today's round already ran this morning in this session (Two of My Brother, 7/7 FRESH, avg 7.75 → Mon Dec 21; United roast v4.2, panel 7.20, 6/7 FRESH → made as ep13). No duplicate round.
+
+**QC catches:** realistic-human statue → Roblox build (owner then asked for hair); garbled lettering on the parade bus; a double ball in the roll-out shot, ball popping out of the net, and the wrong shirt being returned (owner caught the last three). Owner added a closing question. Declined again: a real player shown as a rat (incl. an owner-supplied edited photo).
+
+**Lesson:** Frame Checker must also scrub ball/prop continuity (duplicates, objects passing through nets) and check that props match the story (which shirt is returned), not just look rules.
+
 ## Fri Dec 18, 2026 (7:41 AM run)
 
 **Morning data:** Apify is over its monthly limit, so there's no channel pull today (not retried). No Studio exports from the owner yet.
