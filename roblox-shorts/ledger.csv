@@ -44,4 +44,4 @@ date,episode,item,credits,balance_after,notes
 2026-12-19,ep13_united_parade,"Owner fixes v2: s15 double ball, s17 ball out of the net (no foreground net), s25 returned shirt made United, s28 end still for the new closing question: 4 stills + 3 clips; voice line free",13,1111,balance checked
 2026-12-19,ep14_door_says_four,character refs (4 + 2 anime redesign per owner),6,1105,balance after refs
 2026-12-19,ep14_door_says_four,ref redo: hero style match + sister 4-arm fix (owner caught),2,1103,QC reroll
-2026-12-19,ep08+ep09+ep12 lengthen,"Owner OK: Kling 3.0 Omni multi-shot new scenes, 12 clips / 131 s (ep08 63, ep09 26, ep12 42); voice lines free",131,972,quoted 1 cr/s
+2026-12-19,ep08+ep09+ep12 lengthen,"Kling multi-shot new scenes: 12 submitted; 10 multi-shot FAILED (cut prompts too long, no charge; 12 cr for one failed job still showing, refund expected); 2 single-shot done (ep08 end 5 s, ep12 end 4 s)",9,1082,balance checked (1094 once refund lands)

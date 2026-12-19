@@ -10,5 +10,24 @@
  "8": "a89a88e0-3842-48e5-bf64-8b970f324e15",
  "9": "628ba864-ae44-4961-8ef0-1068bd5dc971",
  "10": "e279078a-611e-441f-a2d5-143467f5507b",
- "11": "868014b9-98c7-4fc7-add5-71a154b6ac1a"
+ "11": "868014b9-98c7-4fc7-add5-71a154b6ac1a",
+ "status": {
+  "completed": [
+   5,
+   11
+  ],
+  "failed_refunded": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "cause_guess": "per-cut multi_prompt prompts 550-800 chars (Kling limit ~500)"
+ }
 }
