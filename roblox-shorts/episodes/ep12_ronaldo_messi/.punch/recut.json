@@ -2,268 +2,114 @@
  "base": "episodes/ep12_ronaldo_messi/v_punch_before",
  "items": [
   {
-   "src": [
-    0.0,
-    2.32
-   ]
-  },
-  {
-   "pad": 0.12
+   "pad": 0.25
   },
   {
    "wav": "episodes/ep12_ronaldo_messi/.punch/e0.wav",
-   "shots": [
-    [
-     0,
-     1.933764,
-     "__HOLD__",
-     0,
-     1.0,
-     1.0,
-     [
-      0.5,
-      0.5
-     ],
-     [
-      0.5,
-      0.5
-     ],
-     0,
-     "",
-     0
-    ]
+   "vis": [
+    0.06,
+    2.14
    ]
   },
   {
-   "pad": 0.12
+   "pad": 0.25
   },
   {
-   "src": [
-    2.32,
-    6.84
-   ]
-  },
-  {
-   "pad": 0.12
+   "pad": 0.25
   },
   {
    "wav": "episodes/ep12_ronaldo_messi/.punch/e1.wav",
-   "shots": [
-    [
-     0,
-     1.426168,
-     "__HOLD__",
-     0,
-     1.0,
-     1.0,
-     [
-      0.5,
-      0.5
-     ],
-     [
-      0.5,
-      0.5
-     ],
-     0,
-     "",
-     0
-    ]
+   "vis": [
+    2.48,
+    4.22
    ]
   },
   {
-   "pad": 0.12
+   "pad": 0.25
   },
   {
    "src": [
-    6.84,
-    14.04
+    4.45,
+    5.5
    ]
   },
   {
-   "pad": 0.12
+   "pad": 0.25
   },
   {
    "wav": "episodes/ep12_ronaldo_messi/.punch/e2.wav",
-   "shots": [
-    [
-     0,
-     1.89102,
-     "__HOLD__",
-     0,
-     1.0,
-     1.0,
-     [
-      0.5,
-      0.5
-     ],
-     [
-      0.5,
-      0.5
-     ],
-     0,
-     "",
-     0
-    ]
+   "vis": [
+    5.78,
+    8.68
    ]
   },
   {
-   "pad": 0.12
+   "pad": 0.25
   },
   {
-   "src": [
-    14.04,
-    21.29
-   ]
-  },
-  {
-   "pad": 0.12
+   "pad": 0.25
   },
   {
    "wav": "episodes/ep12_ronaldo_messi/.punch/e3.wav",
-   "shots": [
-    [
-     0,
-     1.666463,
-     "__HOLD__",
-     0,
-     1.0,
-     1.0,
-     [
-      0.5,
-      0.5
-     ],
-     [
-      0.5,
-      0.5
-     ],
-     0,
-     "",
-     0
-    ]
+   "vis": [
+    9.14,
+    10.54
    ]
   },
   {
-   "pad": 0.12
+   "pad": 0.25
   },
   {
-   "pad": 0.12
+   "pad": 0.25
   },
   {
    "wav": "episodes/ep12_ronaldo_messi/.punch/e4.wav",
-   "shots": [
-    [
-     0,
-     1.464853,
-     "__HOLD__",
-     0,
-     1.0,
-     1.0,
-     [
-      0.5,
-      0.5
-     ],
-     [
-      0.5,
-      0.5
-     ],
-     0,
-     "",
-     0
-    ]
+   "vis": [
+    11.02,
+    14.08
    ]
   },
   {
-   "pad": 0.12
+   "pad": 0.25
   },
   {
-   "pad": 0.12
+   "pad": 0.25
   },
   {
    "wav": "episodes/ep12_ronaldo_messi/.punch/e5.wav",
-   "shots": [
-    [
-     0,
-     1.692041,
-     "__HOLD__",
-     0,
-     1.0,
-     1.0,
-     [
-      0.5,
-      0.5
-     ],
-     [
-      0.5,
-      0.5
-     ],
-     0,
-     "",
-     0
-    ]
+   "vis": [
+    15.28,
+    17.72
    ]
   },
   {
-   "pad": 0.12
+   "pad": 0.25
   },
   {
-   "pad": 0.12
+   "pad": 0.25
   },
   {
    "wav": "episodes/ep12_ronaldo_messi/.punch/e6.wav",
-   "shots": [
-    [
-     0,
-     1.885351,
-     "__HOLD__",
-     0,
-     1.0,
-     1.0,
-     [
-      0.5,
-      0.5
-     ],
-     [
-      0.5,
-      0.5
-     ],
-     0,
-     "",
-     0
-    ]
+   "vis": [
+    18.04,
+    19.88
    ]
   },
   {
-   "pad": 0.12
+   "pad": 0.25
   },
   {
-   "pad": 0.12
+   "pad": 0.25
   },
   {
    "wav": "episodes/ep12_ronaldo_messi/.punch/e7.wav",
-   "shots": [
-    [
-     0,
-     1.869501,
-     "__HOLD__",
-     0,
-     1.0,
-     1.0,
-     [
-      0.5,
-      0.5
-     ],
-     [
-      0.5,
-      0.5
-     ],
-     0,
-     "",
-     0
-    ]
+   "vis": [
+    20.18,
+    22.44
    ]
   },
   {
-   "pad": 0.12
+   "pad": 0.25
   },
   {
    "pad": 0.25
@@ -271,8 +117,86 @@
   {
    "wav": "episodes/ep12_ronaldo_messi/.punch/e8.wav",
    "vis": [
-    21.54,
-    22.1
+    23.14,
+    24.86
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep12_ronaldo_messi/.punch/e9.wav",
+   "vis": [
+    25.3,
+    27.02
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep12_ronaldo_messi/.punch/e10.wav",
+   "vis": [
+    27.4,
+    29.04
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep12_ronaldo_messi/.punch/e11.wav",
+   "vis": [
+    29.3,
+    30.74
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep12_ronaldo_messi/.punch/e12.wav",
+   "vis": [
+    31.0,
+    32.659
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep12_ronaldo_messi/.punch/e13.wav",
+   "vis": [
+    32.94,
+    34.78
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep12_ronaldo_messi/.punch/e14.wav",
+   "vis": [
+    35.06,
+    36.9
    ]
   },
   {
@@ -280,351 +204,363 @@
   },
   {
    "src": [
-    22.43,
-    37.76
+    37.1,
+    38.26
    ]
   },
   {
-   "pad": 0.12
-  },
-  {
-   "wav": "episodes/ep12_ronaldo_messi/.punch/e9.wav",
-   "shots": [
-    [
-     0,
-     1.928254,
-     "__HOLD__",
-     0,
-     1.0,
-     1.0,
-     [
-      0.5,
-      0.5
-     ],
-     [
-      0.5,
-      0.5
-     ],
-     0,
-     "",
-     0
-    ]
-   ]
-  },
-  {
-   "pad": 0.12
-  },
-  {
-   "src": [
-    37.76,
-    44.99
-   ]
-  },
-  {
-   "pad": 0.12
-  },
-  {
-   "wav": "episodes/ep12_ronaldo_messi/.punch/e10.wav",
-   "shots": [
-    [
-     0,
-     1.31263,
-     "__HOLD__",
-     0,
-     1.0,
-     1.0,
-     [
-      0.5,
-      0.5
-     ],
-     [
-      0.5,
-      0.5
-     ],
-     0,
-     "",
-     0
-    ]
-   ]
-  },
-  {
-   "pad": 0.12
-  },
-  {
-   "src": [
-    44.99,
-    46.32
-   ]
-  },
-  {
-   "pad": 0.12
-  },
-  {
-   "wav": "episodes/ep12_ronaldo_messi/.punch/e11.wav",
-   "shots": [
-    [
-     0,
-     1.659478,
-     "__HOLD__",
-     0,
-     1.0,
-     1.0,
-     [
-      0.5,
-      0.5
-     ],
-     [
-      0.5,
-      0.5
-     ],
-     0,
-     "",
-     0
-    ]
-   ]
-  },
-  {
-   "pad": 0.12
-  },
-  {
-   "src": [
-    46.32,
-    51.59
-   ]
-  },
-  {
-   "pad": 0.12
-  },
-  {
-   "wav": "episodes/ep12_ronaldo_messi/.punch/e12.wav",
-   "shots": [
-    [
-     0,
-     1.507914,
-     "__HOLD__",
-     0,
-     1.0,
-     1.0,
-     [
-      0.5,
-      0.5
-     ],
-     [
-      0.5,
-      0.5
-     ],
-     0,
-     "",
-     0
-    ]
-   ]
-  },
-  {
-   "pad": 0.12
-  },
-  {
-   "src": [
-    51.59,
-    61.16
-   ]
-  },
-  {
-   "pad": 0.12
-  },
-  {
-   "wav": "episodes/ep12_ronaldo_messi/.punch/e13.wav",
-   "shots": [
-    [
-     0,
-     0.814127,
-     "__HOLD__",
-     0,
-     1.0,
-     1.0,
-     [
-      0.5,
-      0.5
-     ],
-     [
-      0.5,
-      0.5
-     ],
-     0,
-     "",
-     0
-    ]
-   ]
-  },
-  {
-   "pad": 0.12
-  },
-  {
-   "src": [
-    61.16,
-    65.41
-   ]
-  },
-  {
-   "pad": 0.12
-  },
-  {
-   "wav": "episodes/ep12_ronaldo_messi/.punch/e14.wav",
-   "shots": [
-    [
-     0,
-     2.150249,
-     "__HOLD__",
-     0,
-     1.0,
-     1.0,
-     [
-      0.5,
-      0.5
-     ],
-     [
-      0.5,
-      0.5
-     ],
-     0,
-     "",
-     0
-    ]
-   ]
-  },
-  {
-   "pad": 0.12
-  },
-  {
-   "src": [
-    65.41,
-    68.9
-   ]
-  },
-  {
-   "pad": 0.12
+   "pad": 0.25
   },
   {
    "wav": "episodes/ep12_ronaldo_messi/.punch/e15.wav",
-   "shots": [
-    [
-     0,
-     1.931134,
-     "__HOLD__",
-     0,
-     1.0,
-     1.0,
-     [
-      0.5,
-      0.5
-     ],
-     [
-      0.5,
-      0.5
-     ],
-     0,
-     "",
-     0
-    ]
+   "vis": [
+    38.56,
+    40.98
    ]
   },
   {
-   "pad": 0.12
+   "pad": 0.25
   },
   {
-   "src": [
-    68.9,
-    73.848
-   ]
-  },
-  {
-   "pad": 0.12
+   "pad": 0.25
   },
   {
    "wav": "episodes/ep12_ronaldo_messi/.punch/e16.wav",
-   "shots": [
-    [
-     0,
-     1.552086,
-     "__HOLD__",
-     0,
-     1.0,
-     1.0,
-     [
-      0.5,
-      0.5
-     ],
-     [
-      0.5,
-      0.5
-     ],
-     0,
-     "",
-     0
-    ]
+   "vis": [
+    41.52,
+    46.38
    ]
   },
   {
-   "pad": 0.12
+   "pad": 0.25
   },
   {
-   "pad": 0.12
+   "pad": 0.25
   },
   {
    "wav": "episodes/ep12_ronaldo_messi/.punch/e17.wav",
-   "shots": [
-    [
-     0,
-     1.226689,
-     "__HOLD__",
-     0,
-     1.0,
-     1.0,
-     [
-      0.5,
-      0.5
-     ],
-     [
-      0.5,
-      0.5
-     ],
-     0,
-     "",
-     0
-    ]
+   "vis": [
+    46.9,
+    48.54
    ]
   },
   {
-   "pad": 0.12
+   "pad": 0.25
   },
   {
-   "pad": 0.12
+   "pad": 0.25
   },
   {
    "wav": "episodes/ep12_ronaldo_messi/.punch/e18.wav",
-   "shots": [
-    [
-     0,
-     1.459887,
-     "__HOLD__",
-     0,
-     1.0,
-     1.0,
-     [
-      0.5,
-      0.5
-     ],
-     [
-      0.5,
-      0.5
-     ],
-     0,
-     "",
-     0
-    ]
+   "vis": [
+    49.14,
+    51.06
    ]
   },
   {
-   "pad": 0.12
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep12_ronaldo_messi/.punch/e19.wav",
+   "vis": [
+    51.7,
+    53.3
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep12_ronaldo_messi/.punch/e20.wav",
+   "vis": [
+    53.68,
+    55.58
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "src": [
+    55.78,
+    56.92
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep12_ronaldo_messi/.punch/e21.wav",
+   "vis": [
+    57.2,
+    58.96
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "src": [
+    59.5,
+    60.63
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep12_ronaldo_messi/.punch/e22.wav",
+   "vis": [
+    60.88,
+    62.58
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep12_ronaldo_messi/.punch/e23.wav",
+   "vis": [
+    63.1,
+    64.379
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "src": [
+    64.629,
+    65.74
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep12_ronaldo_messi/.punch/e24.wav",
+   "vis": [
+    65.94,
+    67.58
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep12_ronaldo_messi/.punch/e25.wav",
+   "vis": [
+    68.02,
+    71.16
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep12_ronaldo_messi/.punch/e26.wav",
+   "vis": [
+    71.76,
+    72.72
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep12_ronaldo_messi/.punch/e27.wav",
+   "vis": [
+    73.14,
+    74.62
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep12_ronaldo_messi/.punch/e28.wav",
+   "vis": [
+    75.04,
+    76.18
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep12_ronaldo_messi/.punch/e29.wav",
+   "vis": [
+    76.74,
+    78.56
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep12_ronaldo_messi/.punch/e30.wav",
+   "vis": [
+    79.08,
+    81.2
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep12_ronaldo_messi/.punch/e31.wav",
+   "vis": [
+    81.82,
+    84.1
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "src": [
+    84.29,
+    86.68
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep12_ronaldo_messi/.punch/e32.wav",
+   "vis": [
+    86.9,
+    87.7
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "src": [
+    87.89,
+    89.54
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep12_ronaldo_messi/.punch/e33.wav",
+   "vis": [
+    89.76,
+    91.54
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "src": [
+    91.92,
+    93.29
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep12_ronaldo_messi/.punch/e34.wav",
+   "vis": [
+    93.6,
+    95.22
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep12_ronaldo_messi/.punch/e35.wav",
+   "vis": [
+    95.64,
+    97.32
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep12_ronaldo_messi/.punch/e36.wav",
+   "vis": [
+    97.98,
+    102.34
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep12_ronaldo_messi/.punch/e37.wav",
+   "vis": [
+    102.74,
+    104.26
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep12_ronaldo_messi/.punch/e38.wav",
+   "vis": [
+    104.54,
+    105.74
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "src": [
+    105.87,
+    107.592
+   ]
   }
  ]
 }
