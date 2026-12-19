@@ -17,3 +17,12 @@
 
 ## Out (owner): brother/sister stories ("no one cares about that").
 - Affects: The Door Says Four (Sam + little sister Rosie), Every Lie Pt 2 (sister Mia), Sneeze (little brother Pip; already finished, posting Sun).
+
+## Lane 4: Crossover / "collab" episodes (owner, Dec 19)
+Owner: "a Lego Roblox characters collab, or Rick and Morty coming to this SpongeBob world as Roblox… a Batman, Spider-Man collab… something cool and crazy."
+- **We can't use those characters** (Rick and Morty, SpongeBob, Batman, Spider-Man, LEGO): they're owned by studios. Content ID claims and strikes can demonetize the channel, and it breaks our no-recreating-characters and no-LEGO-look rules.
+- **What we do instead, same "crazy crossover" energy with our own characters:**
+  - **Portal episodes:** "In this world, portals open between worlds" and Miguel's school collides with a cartoon underwater town, a cereal-box world or a video-game boss level. All original characters and places.
+  - **Our own superhero crossover:** original heroes and villains (our names, our costumes, no bat, spider or other signature symbols), e.g. "every kid gets a superhero partner at 13… mine is the worst hero alive".
+  - **Our cast crossovers:** characters from different Blokko stories meet (Miguel meets Gary the llama, Brock from Birthday Swap shows up at Westbrook). That's a real "collab" viewers recognize.
+  - **Real collabs with other creators:** a joint episode or shout-out swap with another Roblox story channel. The strongest growth lever of the four, and allowed.
