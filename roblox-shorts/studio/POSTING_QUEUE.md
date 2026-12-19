@@ -9,7 +9,7 @@ Rule: post the next ready video when the last one slows down (a few hours in is 
 | 1 | ep11 VAR Checks Everything (v5, 95 s) | POSTED Sat Dec 19 afternoon; slow start, waiting on Studio numbers | Title, caption, pinned comment in `episodes/ep11_var/metadata.md` + `comments.md`. Related video: the compilation. |
 | 2 | ep08 Birthday Swap, long version (~2:02) | Rendering, Frame Checker next | Owner said it has NOT been posted. Send when checked. |
 | 3 | ep12 Ronaldo vs Messi, long (~1:48) | Rendering, Frame Checker next | Soccer line; good for a matchday. |
-| 4 | ep09 Sneeze, long (~1:56) | Rendering, Frame Checker next | |
+| 4 | ep09 Sneeze, long (~1:56) | READY, schedule Sun Dec 20 8:40 AM ET (next up; VAR set to Private) | Text in `episodes/ep09_sneeze/metadata.md` + `comments.md`. |
 | 5 | ep14 Our Door Says Four (2:20 length test) | Script waits on owner OK (2 line changes) | Then stills, storyboard, clips. |
 | 6 | ep10 Every Lie Part 2 | Storyboard waits on owner OK (~126 credits) | |
 

@@ -10,9 +10,9 @@ In this world, when you sneeze, you teleport 🤧✨ Everyone sneezes twice a ye
 
 **Thumbnail:** thumbnail.jpg (s09 farm landing with Gary; title "EVERY SNEEZE TELEPORTS ME", sticker "40 TIMES A DAY!", green accent)
 
-**Post time:** Sun Dec 20 (slate). Owner posts.
+**Post time:** Sun Dec 20, 8:40 AM ET (owner schedules it in Studio). Only upload that day. Replaces VAR (set to Private, flopped: 3rd upload of Dec 19, afternoon, soccer).
 
-**Length:** 80.9 s (v3 Dec 18: catch lines cut, rule shown only in the Tuesday tape line; v2: mailman, 'didn't believe' and 'The llama is Gary' cut; catch moved after the promise; 2 QC rounds; was 88.8 s), 38 shots. Re-cut with pipeline/recut.py (see recut.json). Before: 88.8 s, 40 shots, 40 Grok Lite clips (36×3 s + 4×5 s), 0 stills, 0 blocked. Opening motion 25.2.
+**Length:** 116.1 s LONG version (Dec 19: lengthened, frame-checked, free fixes). Earlier short cut: 80.9 s (v3 Dec 18: catch lines cut, rule shown only in the Tuesday tape line; v2: mailman, 'didn't believe' and 'The llama is Gary' cut; catch moved after the promise; 2 QC rounds; was 88.8 s), 38 shots. Re-cut with pipeline/recut.py (see recut.json). Before: 88.8 s, 40 shots, 40 Grok Lite clips (36×3 s + 4×5 s), 0 stills, 0 blocked. Opening motion 25.2.
 Script: studio/scripts/2026-12-18/rewrite_v4/sneeze_teleport_v4.txt (blind panel 7.5, our top score, Dec 18).
 Credits: 8 concepts + 42 storyboard stills + 128 clips = 178.
 
