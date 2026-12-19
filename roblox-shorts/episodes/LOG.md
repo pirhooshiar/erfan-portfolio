@@ -21,3 +21,4 @@ Owner stats (Dec 17): ep02 and ep03 performed best; ep01 low (stills, rough grap
 | 08 | TBD (after ep07) | — | Birthday swap (look C matte), was ep07; no hook card; v3 narration (clear opening, keep it moving, hidden CTA), 70.8 s |
 | 09 (draft folder ep09_sneeze) | planned Sun Dec 20 | — | Sneeze Teleport, pure Roblox + big arms, 88.8 s, 40 clips; renumber if another episode ships first |
 | Blokko Pt 2 | owner posts sometime Fri | Fri Dec 18 | made in Fri 7:41 AM run, pure Roblox look; numbered when posted |
+| 13 (ep13_united_parade) | posted Sat Dec 19 (owner, a day early) | Sat Dec 19 | Soccer/Roast "In This Town, Every Team Gets a Parade… Except Man United", 57.9 s, 27 clips + end still, 145 credits; pinned: "Be honest… can United beat Arsenal? 👀⚽". Arsenal v United Sun Dec 20 16:30 UK: check comments after the match |

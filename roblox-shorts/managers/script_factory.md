@@ -40,6 +40,14 @@ horror-mystery arcs (3 parts, back-to-back days; `series_plan.md`). The Head Cri
 | 7 | **Head Critic** | Final read. **Certified Fresh** only if the weighted total ≥ 8.0, no line below 6, and all 9 story criteria score ≥ 8 (great hook, great plot, great story building, great outcome, great finish). Otherwise back to the Editor (max 2 rounds; then the script goes to the bank as "almost"). Ranks the 2: **main** vs **backup**, and says whether a 3rd post that day is worth it. | `verdict.md` |
 | 8 | **Slate Keeper** | Puts Certified Fresh scripts on `studio/scripts/SLATE.md`: next 7 days, each day **main + backup**. Best ones first; spreads themes across the week; keeps the A/B test plan (`AB_TESTS.md`) in mind. | `SLATE.md` |
 
+**Owner rules for jokes and story (Dec 19, after ep13 United):**
+- **Every fact gets a punchline right after it.** A fact on its own ("Kickoff ran an hour and a half late") is dead air. Turn it into a joke ("Our own fans blocked our bus. Best defending we'd seen all season."), the way "Como's on a lake. We sank." works.
+- **Call back to an early line near the end** ("He'd been waiting since black and white").
+- **Remind the viewer of the stake once in the middle**, just before the climax ("Grandpa's one loss from switching").
+- **The hero does something in the last 10 seconds.** Never just narrate the ending ("I've been practising my throw.").
+- No filler side-character setups; get to the point (owner).
+The Punch-up Writer (step 6) checks these four for every final script.
+
 Critics run as local background subagents (Agent tool), never as separate sessions — the owner sees every session in their sidebar.
 
 When the slate is full 7 days ahead, the pool still writes 10 a day; new winners replace weaker slate

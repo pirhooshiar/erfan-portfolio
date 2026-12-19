@@ -12,7 +12,7 @@ In this town, every team gets a parade. Except Manchester United. Then they won 
 
 **Pinned comment (owner posts):** Should Grandpa stay, or switch to Tyler's team? 👇 (see comments.md)
 
-**Status:** owner OK'd v2 on Dec 19: ready to post (owner uploads).
+**Status:** POSTED by the owner Sat Dec 19. Pinned comment: "Be honest… can United beat Arsenal? 👀⚽".
 
 **Post timing:** Sunday Dec 20, morning UK, before Arsenal v Manchester United (16:30 UK). Last line: "Next up: away at Arsenal."
 
