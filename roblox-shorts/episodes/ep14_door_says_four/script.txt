@@ -1,9 +1,10 @@
 # Title: Our Door Says Four. There Are Three of Us.
 # LENGTH TEST (owner OK Dec 19): ~2:20 on the rival 8-step engine (research/rival_playbook.md) vs our ~85 s. Base: 03_door_says_four (Certified Fresh 8.70).
-# Rules: a beat every <= 5 s; sentences <= 8 words; heart person (Yumi, 6); plant (breath record) pays off; callback ("liar" / "favorite"); last line = the rule flipped; ~4 words/s.
+# Rules: a beat every <= 5 s; sentences <= 8 words; heart person (Rosie, 6); plant (breath record) pays off; callback ("liar" / "favorite"); last line = the rule flipped; ~4 words/s.
 # Engine map: 1 rule + 3 joke examples (0-10 s) | 2 everyone right, except us (10-25 s) | 3 heart + villain + flaw (25-40 s) | 4 ladder Mon-Thu, one punchline each (40-80 s) | 5 stake reminder + flaw peak (80-90 s) | 6 fall: Friday, empty bed (90-100 s) | 7 catch pays off + rescue + record (100-130 s) | 8 callback + flipped rule + dare (130-140 s)
 # Action: comment (lever: challenge). The last line dares kids to count the people in their own house.
-# Characters: Sora (12, hero), Yumi (6), Dad, Mr. Tall (ten feet tall, grey, NO eyes, one huge nose, bow tie, cardigan; deliberately not faceless or suited, so he is not Slender Man). Places: porch with the glowing door number, hallway, Yumi's room + vent, the lost-things room inside the walls.
+# Characters: Sam (12, hero), Rosie (6), Dad, Mr. Tall (ten feet tall, grey, NO eyes, one huge nose, bow tie, cardigan; deliberately not faceless or suited, so he is not Slender Man). Places: porch with the glowing door number, hallway, Rosie's room + vent, the lost-things room inside the walls.
+# v5 (Dec 19, owner): 'Don't give them Asian names, keep it simple': back to Sam and Rosie (TTS-checked). Anime-inspired LOOKS stay.
 # v4 (Dec 19, owner): anime-inspired cast, 'similar inspired, not identical, with the name': Sam -> Sora (nod to Satoru; 'sky'), Rosie -> Yumi (nod to Yuji). Looks: anime-hero styling, no character's signature outfit. TTS-checked.
 # v3 (Dec 19, Director): Mr. Tall = no eyes + huge nose + bow tie + cardigan, not faceless (too close to a famous internet horror character); sniffing fits the breathing rule.
 # v2 (Dec 19, panel: Kid Viewer 8 FRESH, Beat Doctor FIX minor, Story Critic clarity 7): names Leo/Mia -> Sam/Rosie (Leo is ep06's hero, Mia is Every Lie's sister; both TTS-checked); breath record planted at ~17 s; Rosie's motive ('If I don't, he takes Dad'); door math said in full; 'Only Mr. Tall'; Thursday = Mr. Tall steals; street search calls back the burglars; why they stay ('couldn't afford to move'); last line 'Rosie never lied. I just never listened.'; +4th opening joke, escape suspense, Rosie copies him.
@@ -12,13 +13,13 @@ Hide-and-seek lasts four seconds.
 Surprise parties don't exist.
 Burglars gave up years ago.
 Every door in town is right. Except ours.
-I'm Sora. That's Dad. That's my little sister, Yumi.
+I'm Sam. That's Dad. That's my little sister, Rosie.
 She's six, and she lies about everything.
 Last week she said our dog can talk. We don't have a dog.
 Me? I hold the school breath record. Forty seconds.
 Three of us. Our door says four.
 Dad said it was broken. That's why the house was cheap.
-Yumi said, "It's not broken. It's Mr. Tall."
+Rosie said, "It's not broken. It's Mr. Tall."
 "He lives in the walls. And I'm his favorite."
 I said, "You're a liar." Like always.
 Monday, I searched every room. Every closet. Even the dryer.
@@ -26,11 +27,11 @@ Three people. One ancient sandwich.
 The door still said four.
 Tuesday, I poured flour on the hallway floor.
 In the morning: long, thin footprints. Walking into the wall.
-Yumi's teddy bear was gone. "He borrowed it," she said.
+Rosie's teddy bear was gone. "He borrowed it," she said.
 Dad knocked to prove the wall was empty.
 The wall knocked back.
 Dad slept in the car. We couldn't afford to move.
-Wednesday, Yumi drew our family. Four people.
+Wednesday, Rosie drew our family. Four people.
 The tallest had no eyes, a huge nose, and a bow tie.
 "He wants a family," she said. "On Friday, I move into his room."
 "If I don't, he takes Dad."
@@ -39,28 +40,28 @@ I laughed. "Then he'll never find me. Stop lying."
 Thursday, Mr. Tall started stealing our stuff.
 Dad's keys. The TV remote. Every left sock.
 Dad blamed me. I blamed the sandwich.
-That night, Yumi packed her backpack. Pajamas. Crayons. Her toothbrush.
-She whispered into her vent, "Goodnight, Sora. Goodnight, Dad."
+That night, Rosie packed her backpack. Pajamas. Crayons. Her toothbrush.
+She whispered into her vent, "Goodnight, Sam. Goodnight, Dad."
 I put my headphones on.
 Friday morning, her bed was empty. Her vent was open.
 Dad ran into the street, shouting her name.
 The whole street searched. Even the retired burglars helped.
 Then I looked at our door. It said three.
-Dad was outside. So inside: me, Yumi, and Mr. Tall.
-Yumi never left. She was in the walls.
+Dad was outside. So inside: me, Rosie, and Mr. Tall.
+Rosie never left. She was in the walls.
 She went to save Dad. And I didn't believe her.
 I squeezed into her vent.
 Crayon arrows on the walls. One said, "This way, dummy."
 Behind the walls was a giant room. Everything we ever lost.
 Dad's keys. The remote. A thousand left socks.
-Yumi sat at a tiny table. Teddy too.
+Rosie sat at a tiny table. Teddy too.
 Over her stood Mr. Tall. No eyes. Huge nose. Bow tie.
 He turned toward me. Sniffing.
-No eyes. He hunted by breathing. Yumi told me. I never listened.
+No eyes. He hunted by breathing. Rosie told me. I never listened.
 I grabbed her hand. "Hold your breath. Copy me."
 She copied me. Like always.
 We crawled under his legs. Ten seconds. Twenty.
-Yumi's cheeks went red. Thirty.
+Rosie's cheeks went red. Thirty.
 He sniffed right next to her ear.
 My chest was burning. Thirty-five.
 Forty. My record.
@@ -68,10 +69,10 @@ Forty-one. New record.
 We burst out the front door and breathed.
 Dad grabbed us both. He didn't let go.
 Our door flickered to one. Only Mr. Tall.
-Yumi squeezed my hand. "You're my favorite now."
+Rosie squeezed my hand. "You're my favorite now."
 I never called her a liar again.
 We moved out that weekend. The new family is three people.
 Their door says four.
 I taped a note to their door: "Believe your little sister."
-Yumi never lied. I never listened.
+Rosie never lied. I never listened.
 How many people live in your house? Count again.

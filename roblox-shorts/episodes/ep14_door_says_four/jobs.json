@@ -1,8 +1,7 @@
 {
- "REF_sora": "619f9afb-dba5-4a7e-88ac-77ed9ff26bf6",
- "REF_yumi": "1415f148-eadc-4e8b-afa7-28870f8f2c50",
+ "REF_sam": "ac30ab20-a8c8-421a-baf2-9cfb32140fbd",
+ "REF_rosie": "8f3c8867-a3c0-4b15-9468-f48b43e8d8e9",
  "REF_dad": "da46d10b-a4e2-41a8-9288-7618a2825569",
  "REF_mr_tall": "2b606547-2b5b-4a9c-af53-665b7268f924",
- "REF_unused_plain_sam": "5d6bc495-6222-4cc9-bc4f-3b801972036d",
- "REF_unused_plain_rosie": "e46a535b-7544-459b-82eb-d7f6087a613d"
+ "rejected": {"sam_plain": "5d6bc495-6222-4cc9-bc4f-3b801972036d", "rosie_plain": "e46a535b-7544-459b-82eb-d7f6087a613d", "sora_v1_off_style": "619f9afb-dba5-4a7e-88ac-77ed9ff26bf6", "yumi_v1_four_arms": "1415f148-eadc-4e8b-afa7-28870f8f2c50"}
 }
