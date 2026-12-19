@@ -1,0 +1,43 @@
+{
+ "base": "episodes/ep12_ronaldo_messi/v_punch_before",
+ "items": [
+  {
+   "src": [
+    0.0,
+    25.1
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep12_ronaldo_messi/.punch/e0.wav",
+   "vis": [
+    25.42,
+    29.62
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "src": [
+    29.87,
+    65.17
+   ]
+  },
+  {
+   "pad": 0.25
+  },
+  {
+   "wav": "episodes/ep12_ronaldo_messi/.punch/e1.wav",
+   "vis": [
+    65.48,
+    69.16
+   ]
+  },
+  {
+   "pad": 0.25
+  }
+ ]
+}
