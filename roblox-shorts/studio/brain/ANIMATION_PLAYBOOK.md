@@ -147,3 +147,12 @@ Open question for the next test: do K and G clips cut together without looking l
 - Shots that were cut go to `images/cut/`, so check_assets still passes.
 - After every re-cut: re-scribe words.json, rebuild line_times.json, run mix.sh, render.py and check_assets.py, then a fresh Frame Checker + Story Manager agent before the owner sees it.
 - Watch for: slivers under 0.45 s, merged Kling sub-shots (the punch-in is lost), a pause under ~0.3 s that makes two lines run together ("At home, I ran home"), and the same word in back-to-back lines.
+
+## Face close-ups to save credits (owner, Dec 19)
+Owner: "For the longer stories, zoom on the person's face for some of the scenes, their facial expressions, so we don't use a lot of credits."
+- **Rule:** in every long story (~2 min, ~40 shots), about 40% of shots are **face close-up stills**: one still per emotion (shock, crush-stare, embarrassed, heartbroken, smug, hopeful). render.py animates them for free: slow push-in (z0 1.0 → z1 1.12), the blink flag on, a short shake on shock lines.
+- **Clips only for action:** falls, dumps, crowds laughing, the big reveal. Talking, thinking and reacting lines get a face.
+- **Hold:** a face still stays on screen ≤ 2 s (frame checks flag anything frozen longer). Cut between two faces (him, then her) on dialogue for a free back-and-forth.
+- **Expression-grid test (next episode, 1 credit):** one image with a 2×2 grid of the same character showing 4 expressions, cropped into 4 shots. If the faces match, that's 4 shots for 1 credit. Never AI text in it.
+- **Cost (from the ledger):** still ≈ 1 credit; Grok Lite 3 s clip = 3; Kling = 1 per second. 40 shots all clips ≈ 120–150 credits. With 16 face stills + 24 action clips ≈ 16 + 72 = **~90 credits, about a third cheaper**.
+- **Look:** big expressive Roblox face decals (wide eyes, tears, blush stickers), same R6 style, natural skin, never yellow, never LEGO. Close-ups hide hands, which is where LEGO claws show up.
