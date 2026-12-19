@@ -1,0 +1,412 @@
+[
+ {
+  "index": 0,
+  "name": "s01_parades",
+  "start": 0,
+  "end": 3.0,
+  "method": "G",
+  "refs": [
+   "c006d95d-0bd5-4bf9-a767-89f84abb62cb"
+  ],
+  "prompt": "A Roblox town street: a colourful parade with confetti and balloons rolls past, while at the edge of the street the red-kit team players stand in a sad little huddle, left out, heads down. Real Roblox in-game screenshot, classic blocky R6 avatars like the references, BIG wide block arms, flat blocky hands with no fingers, flat face decals, natural skin tones, smooth plastic, default Roblox lighting. Red-kit players wear the reference red kit, crest small and far away, generic players with no numbers. Other teams: plain kits, no crests. Plain boards, no text, no letters, no numbers, no logos. 9:16. Not LEGO, no studs, no yellow skin, not cinematic.",
+  "motion": "The parade rolls past with confetti; the red-kit players droop and one kicks a pebble. Camera pans along the parade to the sad huddle. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, no fingers, flat face decals. No text, no logos.",
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "job_id": "adcea3a9-0814-4825-aa33-60c4ed5d45d8"
+ },
+ {
+  "index": 1,
+  "name": "s02_blackwhite",
+  "start": 3.0,
+  "end": 4.6,
+  "method": "G",
+  "refs": [
+   "c006d95d-0bd5-4bf9-a767-89f84abb62cb"
+  ],
+  "prompt": "An old framed photo on a dusty wall showing a red-kit team on an open-top parade bus, the photo itself fully black and white and faded, cobweb on the frame corner. Real Roblox in-game screenshot, classic blocky R6 avatars like the references, BIG wide block arms, flat blocky hands with no fingers, flat face decals, natural skin tones, smooth plastic, default Roblox lighting. Red-kit players wear the reference red kit, crest small and far away, generic players with no numbers. Other teams: plain kits, no crests. Plain boards, no text, no letters, no numbers, no logos. 9:16. Not LEGO, no studs, no yellow skin, not cinematic.",
+  "motion": "Slow push-in on the faded black-and-white photo; dust drifts past. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, no fingers, flat face decals. No text, no logos.",
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "job_id": "690ae171-19c0-4edd-8625-05133cd2759b"
+ },
+ {
+  "index": 2,
+  "name": "s03_fastboy",
+  "start": 4.6,
+  "end": 7.1,
+  "method": "G",
+  "refs": [
+   "ee70d826-f1b6-419f-87c9-2697949eb717"
+  ],
+  "prompt": "The ball boy from the reference sprinting along the touchline of a Roblox football pitch at super speed, motion blur streaks behind him, the crowd's hair blown back. Real Roblox in-game screenshot, classic blocky R6 avatars like the references, BIG wide block arms, flat blocky hands with no fingers, flat face decals, natural skin tones, smooth plastic, default Roblox lighting. Red-kit players wear the reference red kit, crest small and far away, generic players with no numbers. Other teams: plain kits, no crests. Plain boards, no text, no letters, no numbers, no logos. 9:16. Not LEGO, no studs, no yellow skin, not cinematic.",
+  "motion": "The ball boy zooms along the touchline in a blur, wind whooshing the crowd's hair. Camera whips to follow. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, no fingers, flat face decals. No text, no logos.",
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "job_id": "739dd331-d0e6-47d2-8afb-28e157592e9f"
+ },
+ {
+  "index": 3,
+  "name": "s04_slowteam",
+  "start": 7.1,
+  "end": 8.4,
+  "method": "G",
+  "refs": [
+   "c006d95d-0bd5-4bf9-a767-89f84abb62cb"
+  ],
+  "prompt": "Red-kit team players jogging on the pitch extremely slowly, one yawning, one tying a shoelace mid-jog, a snail on the grass overtaking them. Real Roblox in-game screenshot, classic blocky R6 avatars like the references, BIG wide block arms, flat blocky hands with no fingers, flat face decals, natural skin tones, smooth plastic, default Roblox lighting. Red-kit players wear the reference red kit, crest small and far away, generic players with no numbers. Other teams: plain kits, no crests. Plain boards, no text, no letters, no numbers, no logos. 9:16. Not LEGO, no studs, no yellow skin, not cinematic.",
+  "motion": "The players jog in painfully slow motion; the snail overtakes them. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, no fingers, flat face decals. No text, no logos.",
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "job_id": "3f59da85-2de0-4ff1-9964-82fd5a283411"
+ },
+ {
+  "index": 4,
+  "name": "s05_stake",
+  "start": 8.4,
+  "end": 10.9,
+  "method": "G",
+  "refs": [
+   "92e41ec5-d4d2-4c9d-9793-c771839dbf84",
+   "b5c63946-3d9b-4db9-956c-aad4ea32948c"
+  ],
+  "prompt": "A cosy living room: grandpa from the reference in his armchair with arms crossed and a stubborn frown, while Tyler from the reference leans in the doorway smugly holding up a spare red-body white-sleeved football shirt in grandpa's size. Real Roblox in-game screenshot, classic blocky R6 avatars like the references, BIG wide block arms, flat blocky hands with no fingers, flat face decals, natural skin tones, smooth plastic, default Roblox lighting. Red-kit players wear the reference red kit, crest small and far away, generic players with no numbers. Other teams: plain kits, no crests. Plain boards, no text, no letters, no numbers, no logos. 9:16. Not LEGO, no studs, no yellow skin, not cinematic.",
+  "motion": "Tyler wiggles the spare shirt temptingly; grandpa glares and turns his head away. Small push-in. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, no fingers, flat face decals. No text, no logos.",
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "job_id": "16f83221-836d-48ce-8344-193658726b5e"
+ },
+ {
+  "index": 5,
+  "name": "s06_hull",
+  "start": 10.9,
+  "end": 13.4,
+  "method": "G",
+  "refs": [
+   "c006d95d-0bd5-4bf9-a767-89f84abb62cb"
+  ],
+  "prompt": "A football pitch on a sunny day: players in a plain amber and black striped kit celebrating wildly, while red-kit players lie face-down on the grass in defeat. Real Roblox in-game screenshot, classic blocky R6 avatars like the references, BIG wide block arms, flat blocky hands with no fingers, flat face decals, natural skin tones, smooth plastic, default Roblox lighting. Red-kit players wear the reference red kit, crest small and far away, generic players with no numbers. Other teams: plain kits, no crests. Plain boards, no text, no letters, no numbers, no logos. 9:16. Not LEGO, no studs, no yellow skin, not cinematic.",
+  "motion": "The amber-and-black players jump and celebrate; the red-kit players stay flat on the grass, one weakly lifts a hand. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, no fingers, flat face decals. No text, no logos.",
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "job_id": "f3f9c57e-ca53-4c69-9de9-8d4b0c37161a"
+ },
+ {
+  "index": 6,
+  "name": "s07_como",
+  "start": 13.4,
+  "end": 15.0,
+  "method": "G",
+  "refs": [
+   "c006d95d-0bd5-4bf9-a767-89f84abb62cb"
+  ],
+  "prompt": "A small football pitch right on the shore of a beautiful mountain lake: players in a plain blue kit celebrating, red-kit players slumped by the water's edge. Real Roblox in-game screenshot, classic blocky R6 avatars like the references, BIG wide block arms, flat blocky hands with no fingers, flat face decals, natural skin tones, smooth plastic, default Roblox lighting. Red-kit players wear the reference red kit, crest small and far away, generic players with no numbers. Other teams: plain kits, no crests. Plain boards, no text, no letters, no numbers, no logos. 9:16. Not LEGO, no studs, no yellow skin, not cinematic.",
+  "motion": "The blue-kit players high-five; the lake glitters; a red-kit player sighs. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, no fingers, flat face decals. No text, no logos.",
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "job_id": "0354922f-204f-43f0-bc4c-309ebf6b3d5e"
+ },
+ {
+  "index": 7,
+  "name": "s08_sank",
+  "start": 15.0,
+  "end": 16.3,
+  "method": "G",
+  "refs": [
+   "c006d95d-0bd5-4bf9-a767-89f84abb62cb"
+  ],
+  "prompt": "Red-kit players standing in the middle of a lake, sunk up to their chins in the water, glum faces, a duck floating past them. Real Roblox in-game screenshot, classic blocky R6 avatars like the references, BIG wide block arms, flat blocky hands with no fingers, flat face decals, natural skin tones, smooth plastic, default Roblox lighting. Red-kit players wear the reference red kit, crest small and far away, generic players with no numbers. Other teams: plain kits, no crests. Plain boards, no text, no letters, no numbers, no logos. 9:16. Not LEGO, no studs, no yellow skin, not cinematic.",
+  "motion": "The red-kit players slowly sink lower; the duck paddles past, unimpressed. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, no fingers, flat face decals. No text, no logos.",
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "job_id": "acdc3526-276e-43bd-b50c-9b158101498c"
+ },
+ {
+  "index": 8,
+  "name": "s09_tyler",
+  "start": 16.3,
+  "end": 18.6,
+  "method": "G",
+  "refs": [
+   "b5c63946-3d9b-4db9-956c-aad4ea32948c"
+  ],
+  "prompt": "Tyler from the reference standing on his front porch next door in his red-body white-sleeved shirt, waving a big plain foam finger, smug grin. Real Roblox in-game screenshot, classic blocky R6 avatars like the references, BIG wide block arms, flat blocky hands with no fingers, flat face decals, natural skin tones, smooth plastic, default Roblox lighting. Red-kit players wear the reference red kit, crest small and far away, generic players with no numbers. Other teams: plain kits, no crests. Plain boards, no text, no letters, no numbers, no logos. 9:16. Not LEGO, no studs, no yellow skin, not cinematic.",
+  "motion": "Tyler pumps the foam finger and winks at the camera. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, no fingers, flat face decals. No text, no logos.",
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "job_id": "c22095af-810b-4aa3-b50f-d86e21a46ce5"
+ },
+ {
+  "index": 9,
+  "name": "s10_closet",
+  "start": 18.6,
+  "end": 20.2,
+  "method": "G",
+  "refs": [
+   "b5c63946-3d9b-4db9-956c-aad4ea32948c"
+  ],
+  "prompt": "Tyler from the reference opening a huge closet packed with dozens of football shirts in every colour, all plain with no badges, hanging in neat rows. Real Roblox in-game screenshot, classic blocky R6 avatars like the references, BIG wide block arms, flat blocky hands with no fingers, flat face decals, natural skin tones, smooth plastic, default Roblox lighting. Red-kit players wear the reference red kit, crest small and far away, generic players with no numbers. Other teams: plain kits, no crests. Plain boards, no text, no letters, no numbers, no logos. 9:16. Not LEGO, no studs, no yellow skin, not cinematic.",
+  "motion": "The closet doors swing open and the shirts glow; Tyler gestures proudly. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, no fingers, flat face decals. No text, no logos.",
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "job_id": "88298dc6-772c-4bf0-ade3-f5208b89b89d"
+ },
+ {
+  "index": 10,
+  "name": "s11_poop",
+  "start": 20.2,
+  "end": 22.7,
+  "method": "G",
+  "refs": [
+   "c006d95d-0bd5-4bf9-a767-89f84abb62cb"
+  ],
+  "prompt": "Medium shot of one red-kit player from the reference standing on the pitch, a big cartoon smiling brown poop printed across the middle of his red shirt as the sponsor, the player shrugging. Real Roblox in-game screenshot, classic blocky R6 avatars like the references, BIG wide block arms, flat blocky hands with no fingers, flat face decals, natural skin tones, smooth plastic, default Roblox lighting. Red-kit players wear the reference red kit, crest small and far away, generic players with no numbers. Other teams: plain kits, no crests. Plain boards, no text, no letters, no numbers, no logos. 9:16. Not LEGO, no studs, no yellow skin, not cinematic.",
+  "motion": "The player looks down at the poop on his shirt and shrugs. The poop sponsor smiles. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, no fingers, flat face decals. No text, no logos.",
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "job_id": "2a017bfa-d8ec-4599-b033-252633f63fa9"
+ },
+ {
+  "index": 11,
+  "name": "s12_brentford",
+  "start": 22.7,
+  "end": 24.0,
+  "method": "G",
+  "refs": [
+   "c006d95d-0bd5-4bf9-a767-89f84abb62cb"
+  ],
+  "prompt": "A home stadium with half-empty stands: players in a plain red-and-white striped kit celebrating, red-kit players kneeling on the pitch with hands on heads. Real Roblox in-game screenshot, classic blocky R6 avatars like the references, BIG wide block arms, flat blocky hands with no fingers, flat face decals, natural skin tones, smooth plastic, default Roblox lighting. Red-kit players wear the reference red kit, crest small and far away, generic players with no numbers. Other teams: plain kits, no crests. Plain boards, no text, no letters, no numbers, no logos. 9:16. Not LEGO, no studs, no yellow skin, not cinematic.",
+  "motion": "The striped-kit players celebrate; the red-kit players sink lower, a fan in the stands leaves. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, no fingers, flat face decals. No text, no logos.",
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "job_id": "08a6f00e-7d13-4ef5-b199-990e9add0509"
+ },
+ {
+  "index": 12,
+  "name": "s13_window",
+  "start": 24.0,
+  "end": 25.4,
+  "method": "G",
+  "refs": [
+   "b5c63946-3d9b-4db9-956c-aad4ea32948c",
+   "ee70d826-f1b6-419f-87c9-2697949eb717"
+  ],
+  "prompt": "Night outside a house: Tyler from the reference standing on the lawn singing loudly at a bedroom window with arms wide, while the ball boy from the reference peeks out of the window, annoyed. Real Roblox in-game screenshot, classic blocky R6 avatars like the references, BIG wide block arms, flat blocky hands with no fingers, flat face decals, natural skin tones, smooth plastic, default Roblox lighting. Red-kit players wear the reference red kit, crest small and far away, generic players with no numbers. Other teams: plain kits, no crests. Plain boards, no text, no letters, no numbers, no logos. 9:16. Not LEGO, no studs, no yellow skin, not cinematic.",
+  "motion": "Tyler sings with arms wide; the ball boy slams the curtain shut. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, no fingers, flat face decals. No text, no logos.",
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "job_id": "e8d8f7d4-a00b-46d3-a25a-8da8a694c2c0"
+ },
+ {
+  "index": 13,
+  "name": "s14_bus",
+  "start": 25.4,
+  "end": 28.6,
+  "method": "G",
+  "refs": [
+   "c006d95d-0bd5-4bf9-a767-89f84abb62cb"
+  ],
+  "prompt": "A big crowd of blocky Roblox fans in red scarves surrounding a red team bus outside a training ground, blocking the road, no signs, no banners; red-kit players peeking nervously out of the bus windows. Real Roblox in-game screenshot, classic blocky R6 avatars like the references, BIG wide block arms, flat blocky hands with no fingers, flat face decals, natural skin tones, smooth plastic, default Roblox lighting. Red-kit players wear the reference red kit, crest small and far away, generic players with no numbers. Other teams: plain kits, no crests. Plain boards, no text, no letters, no numbers, no logos. 9:16. Not LEGO, no studs, no yellow skin, not cinematic.",
+  "motion": "The crowd shuffles around the bus; the players duck down behind the windows; a clock-shaped shadow drifts across the scene. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, no fingers, flat face decals. No text, no logos.",
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "job_id": "557c5a23-21fc-459a-b984-a3bfeadc6e2d"
+ },
+ {
+  "index": 14,
+  "name": "s15_rollout",
+  "start": 28.6,
+  "end": 30.4,
+  "method": "G",
+  "refs": [
+   "ee70d826-f1b6-419f-87c9-2697949eb717",
+   "c006d95d-0bd5-4bf9-a767-89f84abb62cb"
+  ],
+  "prompt": "During a match, the football rolls out of play across the touchline and stops right at the feet of the ball boy from the reference, who is crouched ready. Real Roblox in-game screenshot, classic blocky R6 avatars like the references, BIG wide block arms, flat blocky hands with no fingers, flat face decals, natural skin tones, smooth plastic, default Roblox lighting. Red-kit players wear the reference red kit, crest small and far away, generic players with no numbers. Other teams: plain kits, no crests. Plain boards, no text, no letters, no numbers, no logos. 9:16. Not LEGO, no studs, no yellow skin, not cinematic.",
+  "motion": "The ball rolls out and stops at the ball boy's feet; his eyes go wide. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, no fingers, flat face decals. No text, no logos.",
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "job_id": "79a04ea9-8b5f-4666-9994-65fb60fc53cf"
+ },
+ {
+  "index": 15,
+  "name": "s16_throw",
+  "start": 30.4,
+  "end": 31.4,
+  "method": "G",
+  "refs": [
+   "ee70d826-f1b6-419f-87c9-2697949eb717"
+  ],
+  "prompt": "The ball boy from the reference flinging the ball back onto the pitch at blinding speed, a streak of motion blur, his arms a blur. Real Roblox in-game screenshot, classic blocky R6 avatars like the references, BIG wide block arms, flat blocky hands with no fingers, flat face decals, natural skin tones, smooth plastic, default Roblox lighting. Red-kit players wear the reference red kit, crest small and far away, generic players with no numbers. Other teams: plain kits, no crests. Plain boards, no text, no letters, no numbers, no logos. 9:16. Not LEGO, no studs, no yellow skin, not cinematic.",
+  "motion": "The ball boy flings the ball back so fast it leaves a streak. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, no fingers, flat face decals. No text, no logos.",
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "job_id": "58dc7dc1-4929-42fa-87e9-53ea0d3bf6e8"
+ },
+ {
+  "index": 16,
+  "name": "s17_goal",
+  "start": 31.4,
+  "end": 34.1,
+  "method": "G",
+  "refs": [
+   "c006d95d-0bd5-4bf9-a767-89f84abb62cb"
+  ],
+  "prompt": "A generic red-kit striker smashing the ball into the net, the goalkeeper in a plain sky-blue kit diving the wrong way, the net bulging. Real Roblox in-game screenshot, classic blocky R6 avatars like the references, BIG wide block arms, flat blocky hands with no fingers, flat face decals, natural skin tones, smooth plastic, default Roblox lighting. Red-kit players wear the reference red kit, crest small and far away, generic players with no numbers. Other teams: plain kits, no crests. Plain boards, no text, no letters, no numbers, no logos. 9:16. Not LEGO, no studs, no yellow skin, not cinematic.",
+  "motion": "The striker strikes, the ball hits the net, the keeper dives the wrong way; the striker runs off celebrating. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, no fingers, flat face decals. No text, no logos.",
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "job_id": "2c106427-16de-4e73-9e6a-218393256cbc"
+ },
+ {
+  "index": 17,
+  "name": "s18_win",
+  "start": 34.1,
+  "end": 36.9,
+  "method": "G",
+  "refs": [
+   "c006d95d-0bd5-4bf9-a767-89f84abb62cb"
+  ],
+  "prompt": "Red-kit players celebrating like they won the World Cup: crying, hugging, sliding on knees, one kissing the grass, while sky-blue-kit players look on confused. Real Roblox in-game screenshot, classic blocky R6 avatars like the references, BIG wide block arms, flat blocky hands with no fingers, flat face decals, natural skin tones, smooth plastic, default Roblox lighting. Red-kit players wear the reference red kit, crest small and far away, generic players with no numbers. Other teams: plain kits, no crests. Plain boards, no text, no letters, no numbers, no logos. 9:16. Not LEGO, no studs, no yellow skin, not cinematic.",
+  "motion": "The red-kit players knee-slide and hug, sobbing with joy; the sky-blue players scratch their heads. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, no fingers, flat face decals. No text, no logos.",
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "job_id": "ccf2b41a-91c0-49cd-9a8f-8d2a2db7157e"
+ },
+ {
+  "index": 18,
+  "name": "s19_worth",
+  "start": 36.9,
+  "end": 38.4,
+  "method": "G",
+  "refs": [
+   "92e41ec5-d4d2-4c9d-9793-c771839dbf84"
+  ],
+  "prompt": "Grandpa from the reference in the stands, wiping a happy tear under his glasses, giving a slow approving nod, red scarf on. Real Roblox in-game screenshot, classic blocky R6 avatars like the references, BIG wide block arms, flat blocky hands with no fingers, flat face decals, natural skin tones, smooth plastic, default Roblox lighting. Red-kit players wear the reference red kit, crest small and far away, generic players with no numbers. Other teams: plain kits, no crests. Plain boards, no text, no letters, no numbers, no logos. 9:16. Not LEGO, no studs, no yellow skin, not cinematic.",
+  "motion": "Grandpa wipes a tear and nods slowly, proud. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, no fingers, flat face decals. No text, no logos.",
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "job_id": "e2a2da4e-708c-4ad2-ba5d-dbe3af29f2c9"
+ },
+ {
+  "index": 19,
+  "name": "s20_statue",
+  "start": 38.4,
+  "end": 40.75,
+  "method": "G",
+  "refs": [
+   "c006d95d-0bd5-4bf9-a767-89f84abb62cb"
+  ],
+  "prompt": "Fireworks exploding over the Roblox town at dusk, and in the town square a giant shiny bronze statue of a generic red-kit striker mid-celebration being unveiled. Real Roblox in-game screenshot, classic blocky R6 avatars like the references, BIG wide block arms, flat blocky hands with no fingers, flat face decals, natural skin tones, smooth plastic, default Roblox lighting. Red-kit players wear the reference red kit, crest small and far away, generic players with no numbers. Other teams: plain kits, no crests. Plain boards, no text, no letters, no numbers, no logos. 9:16. Not LEGO, no studs, no yellow skin, not cinematic.",
+  "motion": "Fireworks burst; a sheet drops to reveal the giant statue. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, no fingers, flat face decals. No text, no logos.",
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "job_id": "b6bd3112-203b-49c4-94e3-97e239ea0562"
+ },
+ {
+  "index": 20,
+  "name": "s21_parade",
+  "start": 40.75,
+  "end": 42.2,
+  "method": "G",
+  "refs": [
+   "c006d95d-0bd5-4bf9-a767-89f84abb62cb"
+  ],
+  "prompt": "An open-top red parade bus driving through a crowded street showered in confetti, red-kit players on top waving like champions. Real Roblox in-game screenshot, classic blocky R6 avatars like the references, BIG wide block arms, flat blocky hands with no fingers, flat face decals, natural skin tones, smooth plastic, default Roblox lighting. Red-kit players wear the reference red kit, crest small and far away, generic players with no numbers. Other teams: plain kits, no crests. Plain boards, no text, no letters, no numbers, no logos. 9:16. Not LEGO, no studs, no yellow skin, not cinematic.",
+  "motion": "The parade bus rolls through the confetti; the players wave. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, no fingers, flat face decals. No text, no logos.",
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "job_id": "2c34e42f-e240-439a-a38c-ed1fdfcb4ac0"
+ },
+ {
+  "index": 21,
+  "name": "s22_grandpa_top",
+  "start": 42.2,
+  "end": 43.25,
+  "method": "G",
+  "refs": [
+   "92e41ec5-d4d2-4c9d-9793-c771839dbf84"
+  ],
+  "prompt": "Grandpa from the reference standing on top of the open-top parade bus, waving his red scarf over his head, overjoyed. Real Roblox in-game screenshot, classic blocky R6 avatars like the references, BIG wide block arms, flat blocky hands with no fingers, flat face decals, natural skin tones, smooth plastic, default Roblox lighting. Red-kit players wear the reference red kit, crest small and far away, generic players with no numbers. Other teams: plain kits, no crests. Plain boards, no text, no letters, no numbers, no logos. 9:16. Not LEGO, no studs, no yellow skin, not cinematic.",
+  "motion": "Grandpa waves the scarf over his head, beaming. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, no fingers, flat face decals. No text, no logos.",
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "job_id": "59e15090-b3fb-4308-aa54-7cb84629eb14"
+ },
+ {
+  "index": 22,
+  "name": "s23_pricetag",
+  "start": 43.25,
+  "end": 45.9,
+  "method": "G",
+  "refs": [
+   "b5c63946-3d9b-4db9-956c-aad4ea32948c",
+   "92e41ec5-d4d2-4c9d-9793-c771839dbf84"
+  ],
+  "prompt": "On top of the parade bus, Tyler from the reference stands next to grandpa now wearing a brand-new all-red football shirt with a big blank white price tag dangling from his sleeve, smug wave. Real Roblox in-game screenshot, classic blocky R6 avatars like the references, BIG wide block arms, flat blocky hands with no fingers, flat face decals, natural skin tones, smooth plastic, default Roblox lighting. Red-kit players wear the reference red kit, crest small and far away, generic players with no numbers. Other teams: plain kits, no crests. Plain boards, no text, no letters, no numbers, no logos. 9:16. Not LEGO, no studs, no yellow skin, not cinematic.",
+  "motion": "Tyler waves smugly to the crowd; the blank price tag swings from his sleeve. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, no fingers, flat face decals. No text, no logos.",
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "job_id": "e15fb2ba-1e3d-4e4e-a17a-0ac5bafd68f0"
+ },
+ {
+  "index": 23,
+  "name": "s24_palace",
+  "start": 45.9,
+  "end": 48.2,
+  "method": "G",
+  "refs": [
+   "c006d95d-0bd5-4bf9-a767-89f84abb62cb"
+  ],
+  "prompt": "Rainy football pitch: players in a plain red-and-blue striped kit celebrating, red-kit players sitting in a puddle, soaked and miserable. Real Roblox in-game screenshot, classic blocky R6 avatars like the references, BIG wide block arms, flat blocky hands with no fingers, flat face decals, natural skin tones, smooth plastic, default Roblox lighting. Red-kit players wear the reference red kit, crest small and far away, generic players with no numbers. Other teams: plain kits, no crests. Plain boards, no text, no letters, no numbers, no logos. 9:16. Not LEGO, no studs, no yellow skin, not cinematic.",
+  "motion": "Rain pours; the striped-kit players celebrate; a red-kit player slaps the puddle. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, no fingers, flat face decals. No text, no logos.",
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "job_id": "b5eb598c-85c5-483d-b1c4-51f742ba1a20"
+ },
+ {
+  "index": 24,
+  "name": "s25_return",
+  "start": 48.2,
+  "end": 50.4,
+  "method": "G",
+  "refs": [
+   "b5c63946-3d9b-4db9-956c-aad4ea32948c"
+  ],
+  "prompt": "Inside a shop: Tyler from the reference at the counter handing back a folded red football shirt and a small blank white receipt slip to the shopkeeper, already wearing his red-body white-sleeved shirt again. Real Roblox in-game screenshot, classic blocky R6 avatars like the references, BIG wide block arms, flat blocky hands with no fingers, flat face decals, natural skin tones, smooth plastic, default Roblox lighting. Red-kit players wear the reference red kit, crest small and far away, generic players with no numbers. Other teams: plain kits, no crests. Plain boards, no text, no letters, no numbers, no logos. 9:16. Not LEGO, no studs, no yellow skin, not cinematic.",
+  "motion": "Tyler slides the red shirt and blank receipt across the counter with a smug grin. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, no fingers, flat face decals. No text, no logos.",
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "job_id": "fa4919d1-8492-4eec-84db-f67a535d22ec"
+ },
+ {
+  "index": 25,
+  "name": "s26_away",
+  "start": 50.4,
+  "end": 52.1,
+  "method": "G",
+  "refs": [
+   "c006d95d-0bd5-4bf9-a767-89f84abb62cb"
+  ],
+  "prompt": "A huge modern football stadium at dusk, lit up, while a small red team bus pulls up outside looking tiny and nervous, no signs, no names. Real Roblox in-game screenshot, classic blocky R6 avatars like the references, BIG wide block arms, flat blocky hands with no fingers, flat face decals, natural skin tones, smooth plastic, default Roblox lighting. Red-kit players wear the reference red kit, crest small and far away, generic players with no numbers. Other teams: plain kits, no crests. Plain boards, no text, no letters, no numbers, no logos. 9:16. Not LEGO, no studs, no yellow skin, not cinematic.",
+  "motion": "The tiny red bus pulls up to the huge stadium; camera tilts up the giant stadium. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, no fingers, flat face decals. No text, no logos.",
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "job_id": "c06b251f-3684-4721-a8f0-6b3969836d42"
+ },
+ {
+  "index": 26,
+  "name": "s27_shirt",
+  "start": 52.1,
+  "end": "end",
+  "method": "G",
+  "refs": [
+   "92e41ec5-d4d2-4c9d-9793-c771839dbf84",
+   "ee70d826-f1b6-419f-87c9-2697949eb717"
+  ],
+  "prompt": "The living room: grandpa from the reference standing sheepishly in a brand-new red-body white-sleeved football shirt like Tyler's, his old red scarf folded on the armchair, while the ball boy from the reference stares at him in shock from the doorway. Real Roblox in-game screenshot, classic blocky R6 avatars like the references, BIG wide block arms, flat blocky hands with no fingers, flat face decals, natural skin tones, smooth plastic, default Roblox lighting. Red-kit players wear the reference red kit, crest small and far away, generic players with no numbers. Other teams: plain kits, no crests. Plain boards, no text, no letters, no numbers, no logos. 9:16. Not LEGO, no studs, no yellow skin, not cinematic.",
+  "motion": "Grandpa tugs at his new shirt and avoids eye contact; the ball boy's jaw drops. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, no fingers, flat face decals. No text, no logos.",
+  "clip_credits": 3,
+  "clip_dur": 3,
+  "job_id": "bc700764-ec23-419d-909a-c136a5298bc0"
+ }
+]
