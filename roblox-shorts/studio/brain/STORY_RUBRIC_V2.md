@@ -119,3 +119,10 @@ for 6 of 9, not all 9. n = 9, and views also depend on post time and topic: trea
    no more than 3 new names after 0:10; no real clubs, players or news.
 5. **End by flipping the rule or looping to line 1, and resolve the story.** No question endings, no cliffhangers,
    no "will they?". The last line should make the first line mean something new.
+
+## Voice rule (owner, Dec 19): talk normally, not in punchlines
+Owner: "Don't make it so punchliney, like 'Midnight: five seconds. My eyes were on fire.' Just talk normally: 'It was midnight, my eyes were on fire…'"
+- Write the narration the way a kid tells a friend what happened: full sentences joined with "and", "so", "then", "but".
+- No telegraph fragments ("Gary. Spit." / "Fifty phones filmed."), and not every line ending on a joke.
+- Short sentences are still good, but keep them natural. Rivals keep ~7-word sentences but say them as one flowing story; the jokes come from what happens, not from the rhythm.
+- Critics flag any run of 3+ fragment lines as a style fail.
