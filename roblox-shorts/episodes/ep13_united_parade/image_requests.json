@@ -239,8 +239,9 @@
   "motion": "The ball rolls out and stops at the ball boy's feet; his eyes go wide. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, no fingers, flat face decals. No text, no logos.",
   "clip_credits": 3,
   "clip_dur": 3,
-  "job_id": "79a04ea9-8b5f-4666-9994-65fb60fc53cf",
-  "clip_job": "2cd24a73-270e-4c48-aefc-a5b263ef0cfb"
+  "job_id": "0defcfd6-7b27-4787-8baa-653c3d332589",
+  "clip_job": "5eda7dca-08d7-4d67-aa17-6373f26b0b05",
+  "qc_reroll_of": "79a04ea9-8b5f-4666-9994-65fb60fc53cf"
  },
  {
   "index": 15,
@@ -271,8 +272,9 @@
   "motion": "The striker strikes, the ball hits the net, the keeper dives the wrong way; the striker runs off celebrating. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, no fingers, flat face decals. No text, no logos.",
   "clip_credits": 3,
   "clip_dur": 3,
-  "job_id": "2c106427-16de-4e73-9e6a-218393256cbc",
-  "clip_job": "49f94d8e-2650-4210-888d-3a87caa33549"
+  "job_id": "9e074e55-a4bf-45db-af99-9e3e5adaa885",
+  "clip_job": "d8d555e2-3ec9-404b-8a2e-507bd76f96b3",
+  "qc_reroll_of": "2c106427-16de-4e73-9e6a-218393256cbc"
  },
  {
   "index": 17,
@@ -401,8 +403,9 @@
   "motion": "Tyler slides the red shirt and blank receipt across the counter with a smug grin. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, no fingers, flat face decals. No text, no logos.",
   "clip_credits": 3,
   "clip_dur": 3,
-  "job_id": "fa4919d1-8492-4eec-84db-f67a535d22ec",
-  "clip_job": "c81a02cd-f3a4-43dd-8750-2f431c6d7b9e"
+  "job_id": "e3e364e1-b484-4f6e-869c-0e8f9ac0c607",
+  "clip_job": "9fd7737f-f56b-4fbf-9fa3-676d9e7195e9",
+  "qc_reroll_of": "fa4919d1-8492-4eec-84db-f67a535d22ec"
  },
  {
   "index": 25,
@@ -436,5 +439,18 @@
   "clip_dur": 3,
   "job_id": "bc700764-ec23-419d-909a-c136a5298bc0",
   "clip_job": "70b9d15d-eba8-4df7-924c-7187ce94131a"
+ },
+ {
+  "index": 27,
+  "name": "s28_faceoff",
+  "start": 53.89,
+  "end": "end",
+  "refs": [
+   "c006d95d-0bd5-4bf9-a767-89f84abb62cb",
+   "ee70d826-f1b6-419f-87c9-2697949eb717"
+  ],
+  "prompt": "Tunnel face-off before Arsenal: nervous United-style team left, confident red-body white-sleeved team right, ball boy in the middle with the ball. Still only (slow push-in).",
+  "motion": "",
+  "job_id": "cdc205fc-848f-4d6a-8a04-b1a0ed3e4888"
  }
 ]
