@@ -34,21 +34,22 @@
  },
  {
   "index": 2,
-  "name": "s03_cape",
+  "name": "s03_steal",
   "start": 3.6,
-  "end": 4.8,
+  "end": 5.39,
   "method": "G",
   "refs": [
    "575bc47b-9055-484b-8386-2a1908d02dab"
   ],
-  "prompt": "On the stadium pitch, the number 10 footballer in the pink kit with purple cape from the reference standing alone with arms crossed, his shiny purple cape blowing dramatically, jealous side-eye toward the celebrating crowd. Real Roblox in-game screenshot: classic blocky R6 avatars like the references, flat drawn-on Roblox face decals, natural skin tones, smooth Roblox plastic, simple Roblox stadium map, default Roblox lighting. Classic Roblox R6 bodies for everyone including the grandmas: BIG wide rectangular block arms, each as wide as a leg and as long as the torso, square torso, flat blocky hands with no fingers. Plain kits, no crests, no badges, no sponsor logos, plain solid-colour stadium boards with nothing written, big screen shows only pictures. 9:16. Not cinematic, not Pixar, not LEGO, no studs, no fingers, no yellow skin, no text, no words, no letters, no logos, no blood. The #10 footballer has a full thick brown beard covering his jaw (not a goatee) and a grey tattoo sleeve of stars and roses on his right block arm, exactly as in his reference.",
-  "job_id": "91a3464c-6ac2-4ba2-8e16-dba0684b5f80",
+  "prompt": "Daytime Roblox stadium trophy room: #10 pink-kit, purple-cape, full-beard Messi (REF_messi) tiptoes away with a plain gold ball trophy (no logo, no text) tucked under his arm, angry evil scowl, never smiling, cape behind him. Pure Roblox R6, no text.",
+  "job_id": "b80ac552-ae28-42e0-8297-a566a099c977",
   "clip_credits": 3,
   "clip_dur": 3,
-  "motion": "The number 10 footballer crosses his arms tighter, his purple cape billows in the wind, he side-eyes the celebrating crowd and huffs. Keep the exact Roblox look of the start image: blocky R6 avatars, big block arms, flat block hands with no fingers, flat decal faces, natural skin. No text, no new characters, no extra balls. Smooth, lively motion.",
-  "clip_job": "5455a18a-f207-4802-b512-63c3ea08eae8",
+  "motion": "Sneaks forward hugging the trophy, angry scowl the whole time, cape stays behind.",
+  "clip_job": "30a9bcea-ee2c-42f1-a476-137fccb1dd30",
   "old_job_id": "bc491959-e12f-4983-998d-8011b083f8bb",
-  "old_clip_job": "fcf3b34b-5a56-4f3a-b86d-9df55f20bdb7"
+  "old_clip_job": "fcf3b34b-5a56-4f3a-b86d-9df55f20bdb7",
+  "note": "Dec 19 owner: cape line replaced with 'And Messi stole a Ballon d'Or. Ronaldo's.'"
  },
  {
   "index": 3,
