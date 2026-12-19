@@ -30,7 +30,9 @@ for sh in shots:
         cl = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration',
                                             '-of', 'csv=p=0', clip]))
         off = sh[10] if len(sh) > 10 else 0
-        if off + (sh[1] - sh[0]) > cl + 0.05:
+        fx = sh[9] if len(sh) > 9 and isinstance(sh[9], str) else ''
+        slow = next((float(x.split(':')[1]) for x in fx.split(';') if x.startswith('slow:')), 1.0)
+        if off + (sh[1] - sh[0]) * slow > cl + 0.05:
             bad += 1
             print(f'CLIP OVERRUN: {sh[2]} at {sh[0]:.1f}s, offset {off} + {sh[1]-sh[0]:.1f}s > {cl:.2f}s clip (freezes). Lower the offset.')
 print('pacing OK' if not bad else f'{bad} pacing problem(s): fix before rendering')

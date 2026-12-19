@@ -33,6 +33,7 @@ def clip(n):
         p=f'{EP}/images/{n}.mp4'; clips[n]=Clip(p) if os.path.exists(p) else None
     return clips[n]
 # shots.json "shots": [start,end,image,blink(0/1),z0,z1,[cx0,cy0],[cx1,cy1],shake,fx]  (last end may be "end")
+# fx 'slow:K' plays that shot's clip at K speed (stretch a clip under a longer re-voiced line without freezing).
 # fx 'caplow' moves that shot's captions from 20% to 60% height (when the top would cover a face).
 S=[tuple(x[:6])+(tuple(x[6]),tuple(x[7]))+tuple(x[8:]) for x in CFG['shots']]
 S=[(s[0],DUR if s[1]=='end' else s[1])+s[2:] for s in S]
@@ -75,7 +76,8 @@ def frame(t):
         if k=='fadeout' and t>en-1.5: bright=max(0,(en-t)/1.5)
     off=S[i][10] if len(S[i])>10 else 0.0
     c=clip(fn)
-    src=c.at(off+dt) if c else img(fn)
+    slow=next((float(x.split(':')[1]) for x in fx.split(';') if x.startswith('slow:')),1.0)  # fx 'slow:0.7' plays the clip at 70% speed
+    src=c.at(off+dt*slow) if c else img(fn)
     if not c and bl and i in blinks and any(0<=t-b<0.14 for b in blinks[i]): src=img(fn+'_blink')
     sh_,sw_=src.shape[:2]
     cw=sw_/z; ch=cw*H/W

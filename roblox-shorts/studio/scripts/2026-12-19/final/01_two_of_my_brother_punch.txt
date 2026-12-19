@@ -1,0 +1,63 @@
+# Action: comment (lever: Real brother or better brother? He keeps the mean real one; the fake was nicer and said so. Half the viewers would keep the fake.)
+# Title: In This World, I Have to Pick Which Brother Is Fake
+# Pinned comment: Real brother or better brother? 🔦 / 😇
+# Desk: Spooky (writer 1, Dec 19)   Forced constraint: TOLD AS A COUNTDOWN (one night, 10 PM to sunrise; every beat is stamped)
+# Genre: spooky fair-play mystery ("which one is the copy")   Villain: the Copy, a too-nice Cal (wants to stay: a family of its own; gets cleverer: apologises, then offers to be "the brother you deserve")   Trend: survive the night / anomalies, "someone in your house isn't who they say" (mechanic only)
+# Logline: In this world, one night a year something copies someone in your house, and at sunrise you point at the fake. Everyone points at the copy, except Owen, who decides to keep the nicer one.
+# Catch (a CLUE by ~18 s, never explained): somebody leaves the hall light on for Owen every night and nobody admits it.   Pays off at: beat 7 (Mean Cal flicks it on without looking; he's the real one)
+# Heart person: big brother Cal (Owen could lose the real one forever)   Running gag: "Shrimp" (both Cals say it; the real one says it last: "Night, Shrimp.")
+# Callback line: "Your call, Shrimp." -> "Night, Shrimp."   That's-so-you line: "Mean all day. Light on all night."
+# Editor (Dec 19): panel 7/7 FRESH avg 7.75 + Line Checker 8/10; fixes applied: parents' whereabouts, 'Cal calls me Shrimp', cut label line + 'It was always him.' + spoken question, Mean Cal joke in the 41-72 s gap. Clock times in VO/edit only, never AI-drawn.
+# v-punch (Dec 19): +punch 'Twice the wedgies.' (10 PM) and 'It took an hour.' (apology); +stake line at 5 AM 'One hour left. Pick wrong, and Cal's gone for good.'; +last-line action/callback: Owen leaves the hall light on for Cal. Order unchanged.
+# Staging: 3 characters (Owen, Cal, Copy-Cal; Dad/Mom only in the 2-shot gag). One house: living room couch, kitchen, dark upstairs hall with the light switch. A clock in shot at every stamp.
+# | # | sec | beat | outcome | joke |
+# | 1 | 0-8 | rule + point-wrong rule + Dad copied last year | - | Mom kept the one who does dishes |
+# | 3 | 8-12 | Owen home alone with Cal. Both of him. | hero problem + stake | "Both of him." |
+# | 2 | 12-20 | 10 PM; real Cal calls me Shrimp; the hall light clue | clue | never said thanks |
+# | 4a | 20-25 | 11 PM: middle-name test | no | both say "Shrimp" |
+# | 4b | 25-32 | midnight: hot chocolate; Nice Cal / Mean Cal | no-and | the other one drank it |
+# | 4c | 32-38 | 2 AM: volcano project | yes-but (he can tell nice, not real) | sad potato |
+# | 4d | 38-44 | 3 AM: both standing over the couch | scare | one drooling |
+# | 5 | 44-52 | 4 AM: villain move: apologizes for everything; "the brother you deserve"; Mean Cal: "Your call, Shrimp." | villain move | the potato apology |
+# | 6 | 52-55 | Owen decides to keep the nice one, real or not | fall / wrong fix | - |
+# | 7 | 55-66 | 5:50 dark hall; Owen freezes; Mean Cal flicks the light on: "Night, Shrimp." | catch pays off | - |
+# | 8 | 66-76 | sunrise; "I'd be better than him." He was right. Points anyway. Fades smiling. Real Cal still never says thanks. Debate. | flip | - |
+In this world, one night a year, something copies someone in your house.
+At sunrise, you point at the fake, and it disappears.
+Pick wrong, and you lose the real one.
+Last year it copied Dad. Mom kept the one who does dishes.
+Dad still won't ask which one he is.
+I'm Owen. Tonight it copied my big brother, Cal.
+Mom and Dad slept in the car. In case.
+So it's me and Cal.
+Both of him.
+Ten PM. Eight hours to sunrise. Twice the wedgies.
+Cal calls me Shrimp. He's never said thanks in his life.
+Somebody leaves the hall light on for me every night. Nobody admits it.
+Eleven PM. I asked them my middle name.
+Both said, "Shrimp."
+Midnight. One Cal made me hot chocolate.
+The other Cal drank it.
+Two AM. Nice Cal helped with my volcano project.
+Mean Cal said it looked like a sad potato. He wasn't wrong.
+Three AM. I woke up. Both of them stood over me.
+One was smiling. One was drooling.
+Four AM. Nice Cal apologized for every mean thing ever. It took an hour.
+Nice Cal whispered, "Point at him. I'll be the brother you deserve."
+Mean Cal didn't look up. "Your call, Shrimp."
+Then he ate my cereal. Out of the box.
+One hour left. Pick wrong, and Cal's gone for good.
+So I'd keep the nice one. Real or not.
+Five fifty. I went upstairs. The hall was pitch black.
+I froze. I always do.
+Nice Cal laughed. "It's only the dark, buddy."
+Mean Cal walked past and flicked it on. Didn't even look.
+"Night, Shrimp."
+Mean all day. Light on all night.
+Six AM. The sun came up.
+Nice Cal grabbed my arm. "I'd be better than him. You know it."
+He was right.
+I pointed at him anyway.
+He faded out, still smiling at me.
+Real Cal still never says thanks.
+So tonight, I left the hall light on for him.
