@@ -1,0 +1,45 @@
+# rule: In this world, Ronaldo's celebration jump powers the whole stadium.
+# pitch: A ball boy gets tricked into stealing Ronaldo's jump power for a caped cartoon Messi, and the drained Ronaldo wins it back by trusting that same kid with one last boost.
+# spine: Messi steals Ronaldo's jump power, and Ronaldo gets it back.
+# plant -> payoff: "someone watches from the dark tunnel" (line 11) -> "Milo. Like every night. It was him in the tunnel." (line 27); "cape too long to jump in" (line 5) -> trips into the nachos (line 29)
+# hero move: Ronaldo, too drained to jump, chooses to boost the kid who just robbed him (lines 27-28)
+# clips: sNN = images/sNN_*.mp4. L0/L1/L2 are multi-shot clips; @a-b = seconds inside that clip
+#   L0@0-2.9 jump + lights + hot dogs | L0@2.9-5.0 Messi cape pose | L1@2.9-5.7 Messi on bench turns to Milo
+#   L1@5.7-8.4 lights die, hot dogs cold | L2@6.9-10.0 big screen shows Milo, Mom proud | L3 Milo jump, every light flares
+# words: 362 (~1:28). NEW shots: 2 (NEW-1 tunnel watcher, NEW-2 Ronaldo's boost). Unused: s03_steal (trophy), s23_milorun, s29_momcheer, R22, L1 grandma wall.
+In this world, Ronaldo's celebration jump powers the whole stadium.	s01_jump
+And tonight, I'm the kid who switches it off.	s04_picked
+When he jumps, the floodlights blaze and hot dogs cook themselves.	L0@0-2.9
+Even the grandmas do push-ups.	s02_pushups
+Then there's Messi. His purple cape makes him look like a hero, but it's too long to jump in.	L0@2.9-5.0
+He wants Ronaldo's power. First, he swapped the ball for a beach ball.	s07_beachball
+Ronaldo scored with it anyway, into the wind.	s08_wind
+So Messi needed someone nobody looks at. Me, the ball boy.	L1@2.9-5.7
+My mom runs the nacho stand. She's never seen me on the big screen.	s05_momstand
+Every night, I practise Ronaldo's jump on the empty pitch.	s06_practice
+Every night, someone watches from the dark tunnel. I never see who.	NEW-1: Night, empty stadium, one floodlight on. A dark tunnel mouth by the pitch; a tall shadowy figure leans in the doorway, face hidden in shadow, watching Milo (small, mid-pitch) practise. No yellow kit visible, no number.
+Messi handed me a glowing bucket. It hummed like a fridge full of bees.	s09_bucket
+He pointed at the big screen, then at Mom. Do this, and she'll see you as a hero. I nodded.	s10_deal
+Ronaldo scored. He spun, and he jumped.	s11_spin
+I held the bucket under him, and it sucked the power right out.	s12_suck
+He landed, and nothing happened.	s13_landed
+The floodlights died. The hot dogs went cold.	L1@5.7-8.4
+The grandmas sat down.	s14_sitdown
+Then the big screen found me, holding the bucket.	s15_bigscreen
+Sixty thousand people booed.	s16_boo
+Mom finally saw me on the big screen. As the bad guy.	s17_momsees
+Messi held out his hand for the bucket.	s18_hand
+I didn't want to be the bad guy. I tipped it over.	s19_tip
+The gold hung in the air, waiting for the next jump.	s20_gold
+Ronaldo was too drained to stand.	s21_drained
+Messi was already running for it, cape flapping.	s22_runup
+Ronaldo got to one knee and cupped his hands. "Milo. Like every night." It was him in the tunnel.	NEW-2: Pitch at night, dim lights. Ronaldo (#7 yellow kit, drained grey colours) on one knee, block hands cupped low like a step; Milo running toward him, about to plant his foot in Ronaldo's hands. Gold cloud above. Then Ronaldo heaves Milo straight up into the air.
+He couldn't jump, so he threw me up.	NEW-2 (same shot, second half: Milo launched upward toward the gold, Ronaldo watching from his knee)
+Messi jumped too, tripped on his cape, and landed in Mom's nachos.	s24_nachos
+I spun twice and landed it.	s25_double
+And the gold went straight into me.	s26_goldin
+The floodlights blazed back on.	s27_lights
+The grandmas dropped and did push-ups.	s28_pushups2
+And Mom saw me on the big screen. As the good guy.	L2@6.9-10.0
+I fist-bumped Ronaldo and gave his power back.	s30_end
+In this world, Ronaldo's jump powers the stadium. Tonight, he trusted a ball boy with it.	L3
