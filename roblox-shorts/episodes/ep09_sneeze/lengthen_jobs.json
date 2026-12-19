@@ -29,5 +29,17 @@
    10
   ],
   "cause_guess": "per-cut multi_prompt prompts 550-800 chars (Kling limit ~500)"
+ },
+ "retry_owner_ok": {
+  "0": "b2d8099c-e046-4edd-b51d-e9eaeeaea4b9",
+  "1": "6d8dd5f4-70b2-4d10-a898-81774d08e7a0",
+  "2": "7d6eaf07-a33e-47cd-954c-632d9d14b831",
+  "3": "09f74c7c-6c3d-4881-9bef-126dfe70d02b",
+  "4": "1ed2705d-2746-4d6b-bc8e-f9f4279a2fb1",
+  "6": "a2caa2a2-4659-4e61-835d-e6aad08b6e99",
+  "7": "c8db087c-e30d-4baf-83dc-e701bc70f021",
+  "8": "3731380c-bd64-4444-817d-1c5150ae2073",
+  "9": "9dd83ee3-75ea-4715-b779-8b4f3bf4ec84",
+  "10": "b5c66c1a-d987-4e0e-94cc-377d2705d45a"
  }
 }
