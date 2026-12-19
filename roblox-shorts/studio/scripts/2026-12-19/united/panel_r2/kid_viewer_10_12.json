@@ -1,0 +1,28 @@
+{"analyst": "kid_viewer_10_12", "scripts": {
+"B_red_devils_v2": {
+  "scores": {"hook":8,"clarity":8,"bad_guy":6,"momentum":7,"jokes":7,"boom":6,"outcome":7,"finish":8,"makes_sense":7,"can_make":8,"heart":6,"tell_a_friend":7},
+  "weighted_avg": 7.18, "plain_avg": 7.08, "flow": 7.33,
+  "watch_to_end": true, "verdict": "FRESH",
+  "swipe_line": "none (closest: 'Then four-one to a team from a lake.' which is kinda vague, what team, I don't know any lake team)",
+  "sag": "Sags at 'Game one, we lost to the newly promoted side.' / 'Then four-one to a team from a lake.' because it sounds like a news report and doesn't say who. Picks up at 'Eighty-nine minutes, one-one. The ball rolled out by my feet.' because now there's a clock and it's HIS moment.",
+  "switch": [
+    "'Game one, we lost to the newly promoted side.' says nothing to a kid. Say the team. Losing to a team that just came up is only funny if I know who they are.",
+    "'Even our shirt sponsor is a poop. It fits.' is funny but it just appears out of nowhere between two losses. Put it right when we first see the kit (line 1 or the ball boy line) so it's a picture joke, not a random line.",
+    "'Next up: away at first place.' 'first place' is boring. If it said the real team the ending would hit way harder, I'd tag my Arsenal friend."
+  ],
+  "prefer": "v3",
+  "why": "Easy to follow, the 89th-minute throw is a real 'only he could do it' moment and Tyler with the price tag is so funny, but without real team names it feels like a made-up league and I wouldn't argue about it."},
+"B_red_devils_v3": {
+  "scores": {"hook":8,"clarity":7,"bad_guy":6,"momentum":7,"jokes":8,"boom":6,"outcome":6,"finish":8,"makes_sense":7,"can_make":8,"heart":6,"tell_a_friend":8},
+  "weighted_avg": 7.18, "plain_avg": 7.08, "flow": 7.0,
+  "watch_to_end": true, "verdict": "FRESH",
+  "swipe_line": "none (closest: 'Brentford beat us four-nil. At home. For goodness' sake.' sounds like my teacher)",
+  "sag": "Sags at 'For goodness' sake.' / 'Tyler sang at our window till daybreak.' because the rhymes feel forced and slow it down. Picks up at 'Ninety-five minutes. Grandpa said, \"Worth the wait.\"' which is the best rhyme, an actual joke.",
+  "switch": [
+    "'Brentford beat us four-nil. At home. For goodness' sake.' + 'Tyler sang at our window till daybreak.' is a forced rhyme and 'for goodness' sake' is babyish. Cut it: 'Brentford beat us four-nil. At home. Tyler sang at our window.'",
+    "'One-one. The ball rolled out by my feet.' lost the 'Eighty-nine minutes' from v2. Put the clock back so it feels urgent, and 'feet / blinked' doesn't rhyme anyway so the rhyme isn't worth it.",
+    "'Then he scored again. Three-one, Coventry.' makes my throw matter less, because if he scored again anyway my assist wasn't the winner. Make the throw the winning goal (two-one, Coventry) and say Coventry earlier so I know which game it is."
+  ],
+  "prefer": "v3",
+  "why": "Real names make it hit way harder ('Como's a lake' made me laugh, 'Next up: away at Arsenal' is a way better last line and every fan in my class would comment), and the original order is fine, but Grandpa's stake now comes after Hull and Como so I wait longer to care, and the 'goodness' sake / daybreak' rhyme is cringe."}
+}}

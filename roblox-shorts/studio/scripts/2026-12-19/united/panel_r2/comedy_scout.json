@@ -1,0 +1,36 @@
+{"analyst": "comedy_scout", "scripts": {
+"B_red_devils_v2": {
+  "scores": {"hook":8,"clarity":7,"bad_guy":6,"momentum":7,"jokes":8,"boom":6,"outcome":7,"finish":8,"makes_sense":8,"can_make":7,"heart":6,"tell_a_friend":6},
+  "weighted_avg": 7.06, "avg": 7.0, "flow": 7.33,
+  "watch_to_end": true, "verdict": "ROTTEN",
+  "swipe_line": "none (closest: 'Game one, we lost to the newly promoted side.', which reads like a match report)",
+  "sag": "Lines 1-8 are dense: one joke per line, and the stake ('If they go down, he's switching teams. To Tyler's.') lands at about 10 s. It sags at 'Game one, we lost to the newly promoted side.' / 'Then four-one to a team from a lake.' because unnamed opponents read as stats, not roasts. It picks up at 'Tyler sang at our window.' and holds through the payoff 'One is Grandpa's size.'",
+  "switch": [
+    "Name the teams. That's where the roast hits hardest. 'Game one, we lost to the newly promoted side.' / 'Then four-one to a team from a lake.' -> port v3's 'Day one, we lost to Hull.' / 'Then Como beat us four-one. Como's a lake.' 'Como's a lake' is the driest joke across both scripts. Drop 'Hull came up in May' because it fakes a rhyme with 'lake' and only explains the joke. Better: 'Day one, we lost to Hull. Hull were in the Championship in May.' Or keep it short: 'Day one, Hull beat us. Hull.'",
+    "'Even our shirt sponsor is a poop. It fits.' is the babyish beat a 15-year-old cringes at: the word 'poop' said out loud does the work, not a joke. Keep the cartoon poop on the shirt (the owner wants it), but make the line dry: 'Our new shirt sponsor is a cartoon poop. Honestly? Most accurate badge in the league.' Or say nothing and let the visual land on 'We lost four-nil at home.'",
+    "Tell-a-friend stalls at 6 because there's no named opponent anywhere, so no rival fanbase gets pulled into the comments. 'Next up: away at first place.' -> 'Next up: away at Arsenal.' (from v3). Arsenal fans, Hull fans and Como fans all get a reason to comment, and United fans will fight 'Their last parade was in black and white.' (keep that, because it's the line they'll argue with)."
+  ],
+  "rhymes": "No rhymes. It doesn't need them: its rhythm comes from short sting tags ('Since Tuesday.' 'Ironed.' 'With the receipt.'), and those land better than v3's couplets.",
+  "real_names": "Only Manchester United FC is named, and the unnamed opponents blunt the roast. A 12-15 fan recognises United from the title and the red kit, but 'a team from a lake' makes them stop and decode it instead of laughing.",
+  "guardrails": "Clean. Results only, no real people named or accused. 'Last parade was in black and white' is fan-opinion hyperbole: they had recent cup parades, so United fans will correct it in the comments, which is fine and is engagement.",
+  "prefer": "v2",
+  "prefer_why": "v2's order flows better for jokes: Grandpa's stake and Tyler are set up before the results, so every loss after that is a Tyler joke rather than a stat, and the 89th-minute throw stays the hero's win. Port in v3's real team names, 'Como's a lake', 'Worth the wait' and 'Arsenal'.",
+  "why": "The tightest joke density of the round, about one sting every 4-5 s, with a real plant ('Fastest one in the league') that pays off in the throw. It loses out only by hiding the opponents' names."},
+"B_red_devils_v3": {
+  "scores": {"hook":8,"clarity":6,"bad_guy":6,"momentum":6,"jokes":7,"boom":6,"outcome":5,"finish":8,"makes_sense":6,"can_make":7,"heart":6,"tell_a_friend":7},
+  "weighted_avg": 6.55, "avg": 6.5, "flow": 6.0,
+  "watch_to_end": true, "verdict": "ROTTEN",
+  "swipe_line": "Brentford beat us four-nil. At home. For goodness' sake.",
+  "sag": "The opener is the same strong start, but it front-loads two results ('Day one, we lost to Hull...', 'Then Como beat us four-one...') before the hero's stake, so 'If we go down, he's switching. To Tyler's team.' only lands at about 15 s (a story-rule break, so makes sense is capped at 6). It sags at the rhyme-padding run 'For goodness' sake.' / 'Tyler sang at our window till daybreak.' It picks up at 'Grandpa said, \"Worth the wait.\"' and dips again at 'Then he scored again.'",
+  "switch": [
+    "The rhymes are half-committed, and that makes them read forced. Only 2 of the 5 attempts land: 'Kickoff ran late.' / 'Grandpa said, \"Worth the wait.\"' works (a real joke and a real rhyme), and 'sake/daybreak' rhymes but both words are filler. 'May/lake' and 'feet/blinked' don't rhyme at all, so the ear expects a couplet and gets nothing. 'For goodness' sake' is the babyish line the tone rule bans. Cut it to 'Brentford beat us four-nil. At home.', and 'Tyler sang at our window till daybreak.' to 'Tyler sang at our window.' Keep only the 'late/wait' couplet. One good rhyme beats four forced ones.",
+    "'Then he scored again. Three-one, Coventry.' kills the hero's win: if the striker scores twice more anyway, the ball boy's throw didn't matter. It also cut 'Eighty-nine minutes', so the throw has no clock pressure. Switch: 'Eighty-nine minutes, one-one. The ball rolled out by my feet.' ... 'Our striker scored. Then again in stoppage time. Three-one, Coventry. Best assist at the club all season.' That keeps the real score and keeps the throw as the game-changer.",
+    "The scene order is the problem the owner felt in reverse: 'Day one, we lost to Hull...' before 'Grandpa's worn one red scarf for fifty years.' means the losses land before we care. Put Grandpa + Tyler first, as v2 does, then the named results. 'Como's a lake' still lands in either spot, so nothing funny is lost."
+  ],
+  "rhymes": "These help: 'Kickoff ran late.' / 'Ninety-five minutes. Grandpa said, \"Worth the wait.\"' (the best new joke in v3). These feel forced: 'Hull came up in May.' / 'Como's a lake.' (not a rhyme), 'At home. For goodness' sake.' / 'Tyler sang at our window till daybreak.' (padding plus a babyish phrase), and 'by my feet.' / 'before anyone blinked.' (not a rhyme).",
+  "real_names": "Yes, it hits much harder. 'Como's a lake' and 'Next up: away at Arsenal.' are the two most commentable lines in the round. A 12-15 fan clocks every result instantly, and Hull, Brentford, Coventry, Palace and Arsenal fans all get pulled into the comments. United fans get 'black and white' and 'Hull' to fight over.",
+  "guardrails": "Clean, as long as the scores are verified as this season's real results (the header says Hull, Como 4-1, Brentford 4-0, Coventry 3-1, Palace). A wrong score would be a 'fake stat' comment magnet, so double-check them before recording. No real players or the manager are named. Keep it that way, and don't caricature any real player as an animal or object.",
+  "prefer": "v2",
+  "prefer_why": "v3 has the better individual jokes (real names, 'Como's a lake', 'Worth the wait', 'Arsenal'), but its order buries the stake and its brace line steals the hero's win. Paste those four into v2's order instead.",
+  "why": "The real names make it the sharper roast, but the forced rhymes ('For goodness' sake', 'till daybreak') and the late stake cost more than the names add."}
+}}

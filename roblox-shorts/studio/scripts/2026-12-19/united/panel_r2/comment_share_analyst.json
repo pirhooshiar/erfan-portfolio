@@ -1,0 +1,74 @@
+{
+ "analyst": "comment_share_analyst",
+ "scripts": {
+  "B_red_devils_v2": {
+   "scores": {
+    "hook": 8,
+    "clarity": 8,
+    "bad_guy": 6,
+    "momentum": 7,
+    "jokes": 8,
+    "boom": 6,
+    "outcome": 7,
+    "finish": 8,
+    "makes_sense": 7,
+    "can_make": 7,
+    "heart": 7,
+    "tell_a_friend": 7
+   },
+   "watch_to_end": true,
+   "verdict": "FRESH",
+   "swipe_line": "none (the softest moment is 'Even our shirt sponsor is a poop. It fits.')",
+   "sag": "Moves well from the stake at about 10 s. It slows at 'Even our shirt sponsor is a poop. It fits.', which interrupts the run of results, and at 'Kickoff was ninety-five minutes late.', which delivers a fact without a joke. It picks up at 'The ball rolled out by my feet.' and lands at 'One is Grandpa's size.'",
+   "switch": [
+    "'Game one, we lost to the newly promoted side.' / 'Then four-one to a team from a lake.' Without names, rival fans have nothing to claim. No Hull fan comments 'that was us' under 'the newly promoted side'. v3's 'Day one, we lost to Hull. Hull came up in May.' and 'Como's a lake.' are the strongest lines for comments across both scripts. Put them into this order.",
+    "Pinned comment: 'Stay, or switch to Tyler's team?' Tyler's team is never named, so the argument has no second club to rally around. Once the opponents are named, pin: 'Grandpa's had the United scarf 50 years. Stay, or switch to Tyler's team? 👇'. Keep Tyler a glory hunter. Do not make him a fan of one real club, or Arsenal fans will only defend Arsenal and the loyalty fight gets lost.",
+    "'Kickoff was ninety-five minutes late.' followed two lines later by 'Eighty-nine minutes, one-one.' puts two kinds of 'minutes' back to back. A 10-year-old will read 95 as stoppage time and comment 'the game was already over?'. Say 'Kickoff was an hour and a half late.'"
+   ],
+   "comment_forecast": "Medium-high. 'Everyone knows a Tyler' is the share lever, and 'Tyler's shirt went back to the store. With the receipt.' is the line kids will tag a friend under. United fans will argue the stay-or-switch question with each other, which suits the pinned comment. Rival fans have less to grab because no opponent is named; most will comment 'black and white' or 'nineteenth'.",
+   "rhymes": "No rhymes are attempted, and the dry, flat delivery suits the teen tone.",
+   "real_names": "Only the club is named. The opponents stay generic, so the pile-on by rival fans is weaker.",
+   "soccer_guardrail": "Clean. Results and fan protest only. No person is named, and the striker and the statue are fictional.",
+   "why": "It is the cleaner story: the stake comes by 10 s and the throw is clearly the hero's win, but the generic opponents leave comment volume on the table.",
+   "average": 7.17,
+   "weighted_average": 7.27,
+   "flow": 7.33
+  },
+  "B_red_devils_v3": {
+   "scores": {
+    "hook": 8,
+    "clarity": 7,
+    "bad_guy": 6,
+    "momentum": 7,
+    "jokes": 8,
+    "boom": 6,
+    "outcome": 6,
+    "finish": 8,
+    "makes_sense": 7,
+    "can_make": 7,
+    "heart": 7,
+    "tell_a_friend": 9
+   },
+   "watch_to_end": true,
+   "verdict": "FRESH",
+   "swipe_line": "none (closest: 'Tyler sang at our window till daybreak.')",
+   "sag": "Lines 9-10 (Hull, Como) are joke-dense, but they delay Grandpa's stake to about 15-17 s, which is round 1's note undone. The worst sag is lines 16-19, where the forced rhymes slow it: 'For goodness' sake' / 'till daybreak' / 'Kickoff ran late' / 'Worth the wait'. It picks up at 'The ball rolled out by my feet.' and lands at 'One is Grandpa's size.'",
+   "switch": [
+    "Cut the forced rhymes: 'Brentford beat us four-nil. At home. For goodness' sake.' / 'Tyler sang at our window till daybreak.' 'For goodness' sake' sounds babyish to a 15-year-old, and they will quote it in the comments to mock it. 'Till daybreak' stretches a joke that was finished. Go back to 'Brentford beat us four-nil at home. Tyler sang at our window.' The only rhyme that earns its place is 'Kickoff ran late. / Ninety-five minutes. Grandpa said, \"Worth the wait.\"', and it works only if it's clearly sarcastic: Grandpa still holding the scarf, deadpan. 'feet / blinked' and 'season / months' read like rhymes that missed. Keep at most one rhyme.",
+    "'Our striker scored. Best assist at the club all season.' / 'Then he scored again. Three-one, Coventry.' The second goal takes the win away from the hero. United fans will comment 'so the ball boy didn't win it', and the parade stops being his doing. Keep the hero's throw as the winner: 'One-one. ... Our striker scored. Two-one, Coventry. Best assist at the club all season.' Only change it if the real score has to be 3-1. If it does, add 'He's still taking credit for my throw.'",
+    "'Day one, we lost to Hull. Hull came up in May.' / 'Then Como beat us four-one. Como's a lake.' come before 'Grandpa's worn one red scarf for fifty years.', so the stake slips past 10 s. Keep the original order the owner wants, but put Grandpa first: line 7 'I'm their ball boy...', then the Grandpa and scarf stake, then Hull and Como. That one move keeps B's order and fixes the clarity note."
+   ],
+   "comment_forecast": "High, the best of both. Real names give every named club a reason to comment: Hull fans 'we did that', Como fans 'Como's a lake 💀', Brentford, Coventry, Palace, and Arsenal fans on 'away at Arsenal'. The 'Tyler supports first place' plus 'away at Arsenal' ending lets Arsenal fans say 'welcome, Grandpa' and United fans say 'never'. That is a two-sided fight in the pinned comment without anyone being insulted. The kid will send it to their own Tyler. Biggest risk: if any score or result is wrong ('Coventry 3-1', 'Palace beat us', 'nineteenth'), the top comment becomes 'that never happened' and credibility goes. Production must check every result against this season's real table before publishing.",
+   "rhymes": "Mostly forced. 'sake/daybreak' hurts, 'late/wait' is fine, 'feet/blinked' doesn't rhyme. The real names did more for it than the rhymes did.",
+   "real_names": "Yes, they hit much harder. 'Como's a lake' and 'Hull came up in May' are the lines a kid would repeat at recess.",
+   "order": "v2's order flows better because the stake comes by 10 s. v3's order is fine if Grandpa's two lines move up ahead of Hull and Como.",
+   "soccer_guardrail": "Clean, as long as the results are accurate. Only clubs and results are named, no people. The bus protest is described as a fan reaction, not misconduct. The statue striker is unnamed, so keep his shirt number and face generic.",
+   "why": "Real opponent names make this the most commentable and shareable version, but the rhymes and the second Coventry goal need fixing.",
+   "average": 7.17,
+   "weighted_average": 7.33,
+   "flow": 7.0
+  }
+ },
+ "prefer": "v3",
+ "prefer_why": "Named opponents ('Hull came up in May', 'Como's a lake', 'away at Arsenal') roughly double the reasons a rival fan has to comment. Take v3, cut its forced rhymes, and move Grandpa's stake above Hull so it keeps v2's clarity."
+}

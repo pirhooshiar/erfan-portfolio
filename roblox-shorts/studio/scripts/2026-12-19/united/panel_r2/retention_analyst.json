@@ -1,0 +1,32 @@
+{"analyst": "retention_analyst", "scripts": {
+  "B_red_devils_v2": {
+    "scores": {"hook":8,"clarity":8,"bad_guy":8,"momentum":7,"jokes":8,"boom":7,"outcome":7,"finish":8,"makes_sense":7,"can_make":7,"heart":7,"tell_a_friend":7},
+    "weighted_avg": 7.39, "simple_avg": 7.5, "flow": 7.33,
+    "watch_to_end": true, "verdict": "FRESH",
+    "swipe_line": "none (softest point: 'Kickoff was ninety-five minutes late.' at ~0:30, which changes nothing for the hero)",
+    "sag": "Timed at 4 words/s, it runs about 55 s. The hook and the hero's sting land by 0:10, and the stake ('If they go down, he's switching teams. To Tyler's.') lands by ~0:14, which fixes round 1's biggest leak. Tyler, from 0:14 to 0:19, is the strongest early run. It sags at 0:19-0:25, where three results lines in a row don't involve Tyler ('Game one, we lost to the newly promoted side.' / 'Then four-one to a team from a lake.' / the sponsor line), then picks up at 0:26 with 'Tyler sang at our window.' It stalls again from 0:28 to 0:31 (bus plus the late kick-off) and picks up for good at 0:31 with 'The ball rolled out by my feet.' The parade, the price tag, the receipt and the two shirts carry it to the last word.",
+    "switch": [
+      "Bring in v3's real opponents and v3's one rhyme that works. Replace 'Game one, we lost to the newly promoted side.' / 'Then four-one to a team from a lake.' with v3's 'Day one, we lost to Hull.' / 'Then Como beat us four-one. Como's a lake.' Replace 'Kickoff was ninety-five minutes late.' with v3's 'Kickoff ran late. / Ninety-five minutes. Grandpa said, \"Worth the wait.\"' That turns the only dead beat (~0:30) into a Grandpa joke and keeps the stake in front of 0:15.",
+      "Change 'Next up: away at first place.' to 'Next up: away at Arsenal.' It's the same story beat, but it hands a second fanbase a reason to argue in the comments. The last line 'Tyler's ironing two shirts. One is Grandpa's size.' stays last, with nothing after it.",
+      "The pronouns slip from 'they' to 'we'. 'If they go down, he's switching teams.' sits next to 'we lost four-nil at home', so a kid notices the narrator flip. Make it 'If we go down' (as v3 does) and leave 'Their last parade was in black and white.' as the only outsider-voice joke."
+    ],
+    "prefer": "v2",
+    "prefer_why": "v2's order puts the hero's problem and Tyler on the clock by 0:14, so every results line after that is a hit on Grandpa and a win for Tyler; v3's order runs 7 s of scores before anyone has anything to lose.",
+    "why": "The stake by 0:14, the throw that wins the game and the two-shirts sting keep a 12-15 fan to the end; the only sags are the Tyler-less results reel at 0:19-0:25 and the late kick-off line."
+  },
+  "B_red_devils_v3": {
+    "scores": {"hook":8,"clarity":6,"bad_guy":8,"momentum":6,"jokes":8,"boom":7,"outcome":7,"finish":9,"makes_sense":6,"can_make":7,"heart":7,"tell_a_friend":8},
+    "weighted_avg": 7.12, "simple_avg": 7.25, "flow": 6.0,
+    "watch_to_end": true, "verdict": "FRESH",
+    "swipe_line": "'Brentford beat us four-nil. At home. For goodness' sake.' (~0:26). It's the 4th results line in the middle stretch, and 'For goodness' sake' is a babyish filler that only exists to rhyme. Viewers who aren't football fans can already leave at 'Day one, we lost to Hull. Hull came up in May.' (~0:10-0:12), because nothing is at stake yet.",
+    "sag": "Runs ~59 s. Strong to 0:10. Then 0:10-0:14 is a scoreline reel before the problem. Football fans enjoy it (Hull and Como are instantly recognisable); for everyone else it's a gap. The stake lands only at ~0:19, the same late point that round 1 flagged. It picks up 0:19-0:24 with Tyler. It sags hardest at 0:24-0:34: sponsor, then Brentford, then 'Tyler sang at our window till daybreak.', then the bus. That's 10 s with one real Tyler beat, padded for rhyme. 'Worth the wait.' at ~0:34 rescues it. A small wobble at 0:40-0:43: the 'Then he scored again. Three-one, Coventry. First league win in months.' line packs three facts into the climax. From 0:43 the ending matches v2.",
+    "switch": [
+      "Story-rule break: the stake isn't there by ~10 s, so momentum and makes sense are capped at 6. 'Grandpa's worn one red scarf for fifty years. / If we go down, he's switching. To Tyler's team.' lands at ~0:17-0:19, behind 'Day one, we lost to Hull. Hull came up in May.' / 'Then Como beat us four-one. Como's a lake.' Put the Grandpa/Tyler lines straight after 'It's the only fast thing at the club.', as v2 does. The owner's 'moved too much' worry is really about one swap, and that swap is the one that saves the first 20 s.",
+      "Rhymes, line by line. 'For goodness' sake' / 'till daybreak' are forced padding: they add ~1.5 s, sound babyish, and break the tone rule. Cut them back to 'Brentford beat us four-nil. At home.' / 'Tyler sang at our window.' 'Kickoff ran late.' / 'Worth the wait.' does help: it's the best new joke in the round and it fixes the dead bus beat. Keep it. 'feet / blinked' and 'season / months' don't rhyme, which is fine; don't force them.",
+      "The climax lines are in the wrong order. 'Our striker scored. Best assist at the club all season.' / 'Then he scored again. Three-one, Coventry. First league win in months.' gives the hero his win and then steps on it with a second goal. Make it 'One-one. Ball rolled out by my feet. I threw it back before anyone blinked. Our striker scored. Best assist at the club all season. First league win in months.' and drop the 3-1 detail, or move 'Coventry' to the parade line ('A parade. For beating Coventry.'). Also, 'Como's a lake' is technically wrong (Como is a town on a lake), so expect 'well actually' replies. That's fine as comment bait, but know it's coming."
+    ],
+    "prefer": "v2",
+    "prefer_why": "v3's real names (Hull, Como, Brentford, Palace, Arsenal) make it hit harder and pull in more comments from rival fans, but they are word swaps; v3's order costs the stake ~5 s and its two forced rhymes pad the weakest stretch.",
+    "why": "The real club names and 'Worth the wait.' make it the most shareable version for football fans, but the stake at 0:19 and a padded 0:24-0:34 results run make it leakier than v2."
+  }
+}}
