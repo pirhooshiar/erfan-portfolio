@@ -43,3 +43,41 @@ YouTube blocks downloads from this server (bot check), and we don't use cookies.
   first ~8–15 s, or a montage where gore is the point. So: #1 sits at the end, cut the blood shots, and keep any early glimpse of it blood-free.
 - Bigger risk for the whole video: the reused-content rule. Permission doesn't count; a compilation needs real added value (commentary). Our
   Blokko voice must react on every spot (setup line before, reaction after), not just read rank numbers.
+
+## FINAL upload text (Dec 20)
+**Title:** TOP 10 Funniest ROBLOX Moments of 2026 😂 (#1 is CRAZY)
+
+**Description:**
+The 10 funniest Roblox moments of 2026, counted down from #10 to #1. Stay for #1… it's insane 😳
+Which one made you laugh the most? Tell us your #1 in the comments 👇
+
+⏱️ Chapters
+0:00 Intro
+0:12 #10 Mukbang Game
+1:38 #9 Animal Hospital
+4:12 #8 Build a Boat
+8:11 #7 Scary Shawarma
+10:08 #6 Rainbow Friends
+12:58 #5 99 Nights in the Forest
+16:54 #4 Knockout
+20:25 #3 A Desert Trip
+23:11 #2 Kick Ball to Space
+25:55 #1 Ink Game
+
+🎬 Clips from these amazing creators (go subscribe to them!)
+#10 Mukbang – Foltyn: https://youtube.com/watch?v=P7myjJ_nK1s
+#9 Animal Hospital – Foltyn: https://youtube.com/watch?v=8jpDxbX7t00
+#8 Build a Boat – BlockSoup: https://youtube.com/watch?v=ZFzk8Mff7D0
+#7 Scary Shawarma – Foltyn: https://youtube.com/watch?v=cvTwktQvEig
+#6 Rainbow Friends – Folix: https://youtube.com/watch?v=8-EHKX4IUi4
+#5 99 Nights in the Forest – Folix: https://youtube.com/watch?v=S8rP7WO-B6o
+#4 Knockout – Quimic: https://youtube.com/watch?v=a0P2pBclNEw
+#3 A Desert Trip – Folix: https://youtube.com/watch?v=xDM9U-QPlak
+#2 Kick Ball to Space – Foltyn: https://youtube.com/watch?v=IaqQeBs6xL0
+#1 Ink Game – GibbsonTV: https://youtube.com/watch?v=hCnsaahr2cc
+
+🎁 (add ONLY once the game + code work) FREE Roblox item: search "Blokko Hero HQ" on Roblox and use code WRAP26.
+
+Subscribe for a new blocky story every day ✨
+
+#roblox #robloxfunny #robloxmemes
