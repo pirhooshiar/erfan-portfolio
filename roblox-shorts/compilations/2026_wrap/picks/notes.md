@@ -37,3 +37,9 @@ Backups: 04:52.9–05:04.8, 18:38.3–18:51.5
 00:23.1–00:51.5, 02:15.2–02:40 (shoots the fish), 03:36.4–04:03 (muscles keep me warm, then freezes), 04:38.4–05:00.3, 05:48–06:26.8 (mammoth, 9/10, trim at 6:06 if needed), 07:59.8–08:14.7, 08:19.1–08:43 (frog slap), 08:44.8–09:01.5 ("idiot"), 09:26.1–09:57.1, 11:22.6–11:38.6
 - SpongeBob cards at 1:35.8 and 8:43.2 stay out. Usernames and chat bubbles to blur.
 
+
+## #1 Ink Game (GibbsonTV): ~3:00, blood-free, in story order
+00:46.6–00:50.4 (title card; duck any song tail), 00:53–01:13.9 (wake-up and goofy avatars), 01:36–02:07.3 (Red Light Green Light, doll's eyes; HARD out), 03:17.5–03:32.9 (stampede; HARD out), 03:56.5–03:58.7 + 04:04.3–04:06.1 + 04:07–04:09.7 (doge throws his buddy over the line; MUTE the "Money for Nothing" parody under these), 04:55–05:08.9 (cookie swap, 10/10), 08:03–08:08.9, 08:17.5–08:38.8 (drop-kick), 09:21.5–09:54.5 (lightning vs pole), 09:57.5–10:03.4, 11:00.3–11:15.4 (finale win), 11:41.5–11:45 (To be continued)
+- Teaser glimpse for the STAY FOR #1 bumpers: 09:30.0 (spark clash, no blood). Backup: 02:06.5 (doll's eyes).
+- NEVER use 0:00–0:46 ("Backstreet's Back" parody), the 7:09 "SKY SQUID GAME" card, or anything near the blood list (2:12–2:22, 3:33–3:43, 4:03, 4:45, 5:09, 6:06–6:38, 6:59–7:08, 8:42, 10:04–10:56, 10:58–11:00, 11:16–11:37).
+- The announcer is Korean with English subtitles; the only English dialogue is the cookie gag. Our voice has to carry this spot.
