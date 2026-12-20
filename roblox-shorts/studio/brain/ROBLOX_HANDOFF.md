@@ -1,0 +1,27 @@
+# Handoff: Blokko Hero HQ (Roblox game) — Dec 20, 2026
+
+Read this first in a new session.
+
+## Status
+- Roblox account **@heyitsblokko** is made, with email verified, 2-Step Verification on, and age/ID check done ("full access").
+- An Open Cloud API key has been created with these permissions, applied to all of the account's experiences (no experience restriction):
+  - universe-datastores.objects: read, create, update, list
+  - universe-places: write
+  - universe: write
+  - assets: read and write (if the owner added them)
+  - Expires 2/18/2027.
+- The key is saved (by the owner) as a **Network secret**: host `apis.roblox.com`, header `x-api-key`. Clients that need a key value get a dummy; the proxy injects the real one. Never ask for the key in chat.
+- Not done yet / unknown:
+  - whether Blokko Hero HQ has been published from Studio (the owner must do New → Baseplate → Publish once)
+  - the Universe ID and Place ID (ask the owner; they're not secret)
+- The owner's PC is not connected via Remote Control yet. The owner may also run a local Claude with the Roblox Studio MCP.
+
+## Plan (owner-approved direction)
+- A small free game: hangout + code box + free item per code + "collect all 4" badge + progress saving. Codes stay free forever.
+- Reward = the code shown at the END of the video. Never require subscribe/comment/share to get an item.
+- First test: the 2026 Wrap (code in a pinned comment, e.g. "WRAP26", only after the code works in-game). Then one code per hero-series part.
+- Build approach: write Luau in a Rojo project in the repo (roblox-shorts/roblox/hero_hq/), build the .rbxl with Rojo, publish via the Open Cloud Place Publishing API: `POST https://apis.roblox.com/universes/v1/{universeId}/places/{placeId}/versions?versionType=Published` with the .rbxl body. Store codes in a DataStore so new codes are added without republishing.
+- Characters: Blokko (red hoodie, messy brown hair, peach skin, never yellow), and from the hero series Max Shine, Gloom and Kai. Original characters only.
+- Kid-safe: no combat; no random/loot-box sales; fixed-price cosmetics only, later.
+
+See also: ROBLOX_GAME_SETUP.md, research/2026-12-20_sanji_roblox_game_analysis.md, scripts/2026-12-20/series_hero/SERIES_FINAL.md.
