@@ -191,3 +191,14 @@ New rule:
 - **A smoother voice** (voice test running).
 
 What lost viewers on United was long sentences, insider jokes and a results list, not the pace.
+
+---
+
+## Owner rule (Dec 20): hype the ending on every video
+Every Short and long video tells the viewer early that the ending is worth staying for.
+- **Shorts:** `pipeline/end_tease.py final.mp4 final_tease.mp4 "WAIT FOR THE ENDING" 😳` burns a banner over the first ~3 s. Upload `final_tease.mp4`.
+  Writers also plant a spoken or visual hint that a turn is coming (rule 7: the ending loops back to the start).
+- **Long videos and countdowns:** the intro promises the #1 ("…and number one? You won't see it coming"). Short "stay for #1" bumpers
+  flash a 2 s glimpse of the #1 clip after a few spots (code-made, 0 credits).
+- **Honesty gate:** only promise what the video delivers. The ending must hold a real twist or reveal; Story Critic v3
+  Gate 4 (the ending lands in one listen) must pass. No fake "you won't believe" on a flat ending, and never "comment to unlock part 2".
