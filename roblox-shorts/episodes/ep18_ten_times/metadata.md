@@ -12,6 +12,8 @@ In this world, when you try to impress your crush, it comes out TEN times bigger
 
 **Thumbnail:** thumbnail.jpg (s17 Ferris wheel seat; title "MY CRUSH POWER IS 10X TOO BIG", sticker "OOPS!", pink accent)
 
+**Post time:** Sun Dec 20 ~4:15 PM ET (the afternoon slot: Sneeze went up 4:50 PM ET Sat and is our fastest start, 1,166 views in 15 h). That leaves ~19 h after Sneeze, so the two do not compete.
+
 **Length:** 84.8 s, 27 shots, 27 Grok Lite clips (15×3 s, 12×5 s), 0 stills. Narration recorded in one take, every word right.
 Script: studio/scripts/2026-12-19/highschool/ten_times_v4.txt (blind gate PASS, Rubric v2 95/120).
 Credits: refs ~37 + storyboard 64.5 + clips 103 + 1 QC reroll 5 = ~209.
