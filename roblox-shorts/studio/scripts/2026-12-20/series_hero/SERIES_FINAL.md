@@ -1,6 +1,6 @@
 # The Wrong Guy to Cheer For (CERTIFIED FINAL)
 
-**Series rule:** In this world, heroes get their power from cheering, and when a city boos you, your glow fades.
+**Series rule:** In this town, heroes get their power from cheering, and when the town boos you, your glow fades.
 
 **Tell-a-friend premise:** There's a city where heroes run on cheers, and the famous hero secretly makes disasters and blames the gray guy everybody boos, because his glove drinks the glow of whoever the city boos, until the loudest kid in town gets them to stop booing and start cheering for the real hero.
 
@@ -51,7 +51,7 @@
 ```
 The hero I cheer for has never once looked at me, not even when I was hanging off a Ferris wheel.
 Right before every rescue, he checks his gold glove, like he's waiting for something.
-In this world, heroes get their power from cheering, and when a city boos you, your glow fades.
+In this town, heroes get their power from cheering, and when the town boos you, your glow fades.
 My grandpa won at bingo, got cheered, and floated for three days.
 One cheer, and our crossing guard can stop a truck with one finger.
 The kid who spoiled a movie got booed gray.
@@ -76,7 +76,7 @@ Then Max swooped down, and the crowd cheered like he had saved me.
 Gloom, covered in cotton candy, said, "Nobody's cheered for me in three years. Thanks, kid."
 A girl in a yellow headband gave back my foam finger and whispered, "I saw his button too."
 Max patted my head for the cameras. He was finally looking at me, and I didn't want him to anymore.
-In this world, heroes get their power from cheering.
+In this town, heroes get their power from cheering.
 And for years, I'd been cheering for the wrong one.
 ```
 
@@ -133,7 +133,7 @@ And for years, I'd been cheering for the wrong one.
 ```
 Our city's hero has a secret button that breaks things, and nobody believes me.
 And at every disaster, the gray guy everybody boos shows up first, holding his ear.
-In this world, heroes get their power from cheering, and when a city boos you, your glow fades.
+In this town, heroes get their power from cheering, and when the town boos you, your glow fades.
 Cheer for our lunch lady, and her pizzas land on the roof.
 One cheer, and our math teacher floated up and taught from the ceiling.
 Our neighbor mows at dawn, so he's gray, and so is his grass.
@@ -214,7 +214,7 @@ Shot fix (critic): Kai hides behind the mailbox only (one hiding spot, shot 11 =
 
 **Heart line:** Lines 25-27: "Then one clap came from the high window. / Gloom had heard the click and come running. / And the guy I used to boo louder than anybody was clapping for me."
 
-**Last line:** Lines 32-33 restate the rule and flip it with the twist: "when a city boos you, your glow fades. And now I know exactly where it goes."
+**Last line:** Lines 32-33 restate the rule and flip it with the twist: "when the town boos you, your glow fades. And now I know exactly where it goes."
 
 ### Narration
 
@@ -222,7 +222,7 @@ Shot fix (critic): Kai hides behind the mailbox only (one hiding spot, shot 11 =
 Since I posted one video, the whole city boos me, and I'm turning gray.
 I'm Kai, the loudest kid in Brightville, and I used to boo Gloom, the gray guy.
 And every time they boo, my fingertips tingle, like somebody's tugging on them.
-In this world, heroes get their power from cheering, and when a city boos you, your glow fades.
+In this town, heroes get their power from cheering, and when the town boos you, your glow fades.
 One cheer, and our gym teacher dunked from the parking lot.
 The weatherman promised sun, it rained, and now he's cloud-colored.
 The guy who invented homework got booed into a gray statue.
@@ -250,7 +250,7 @@ One gold spark lit up in my hands, so I grabbed the climbing rope and swung acro
 I kicked the scoreboard sideways just as it fell, and the first graders were safe, saved by "Gloom's helper."
 Max yelled, "Gloom's helper!" again, but this time nobody booed, and his glow flickered.
 And my fingertips finally stopped tingling.
-In this world, when a city boos you, your glow fades.
+In this town, when the town boos you, your glow fades.
 And now I know exactly where it goes.
 ```
 
@@ -311,7 +311,7 @@ Shot fix (critic): the key clue gets its own shots: shot 14 shows the thread ove
 ```
 The whole city thinks I'm the bad guy's helper, so on Hero Day, I'm going to show forty thousand people the hero's glove.
 He's Max Shine, and his gold star has always been a little too big.
-In this world, heroes get their power from cheering, and when a city boos you, your glow fades.
+In this town, heroes get their power from cheering, and when the town boos you, your glow fades.
 One cheer, and the hot dog mascot lifted the hot dog stand.
 A cheered pigeon flew off with the goalpost.
 Max's glove drinks the glow of whoever the city boos, so he blames the gray guy, Gloom, and now me.
@@ -338,7 +338,7 @@ It showed Gloom wearing this star, beside a kid with a red foam finger like mine
 Max used to cheer for Gloom, the way I used to cheer for Max, and then he stole his star.
 I pressed the star onto Gloom's gray spot, and it fit perfectly.
 Then the girl in the yellow headband ran down and held my hand.
-In this world, heroes get their power from cheering.
+In this town, heroes get their power from cheering.
 And that star was never too big. It was just on the wrong guy.
 ```
 
