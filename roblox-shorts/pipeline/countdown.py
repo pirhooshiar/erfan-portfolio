@@ -57,6 +57,9 @@ for i,s in enumerate(P['segments']):
     else: run(['-i',c,'-f','lavfi','-t',str(d),'-i','anullsrc=r=48000:cl=stereo','-map','0:v','-map','1:a','-t',str(d)]+ENC+[o])
   elif t=='clip':
     a,b=ts(s['start']),ts(s['end']); src=os.path.join(SRC,s['src']); ins=['-ss',str(a),'-t',str(b-a),'-i',src]; fc=f'[0:v]scale={W}:{H},setsar=1,fps=30[v0]'; n=1; last='v0'
+    for k,(h0,h1) in enumerate(s.get('hold',[])):  # hide a webcam cutaway: freeze the last good frame, keep the audio
+      fp=f'{WK}/hold{i}_{k}.png'; run(['-ss',str(a+h0-0.05),'-i',src,'-frames:v','1','-update','1',fp])
+      ins+=['-loop','1','-t',str(b-a),'-i',fp]; fc+=f";[{n}:v]scale={W}:{H}[h{n}];[{last}][h{n}]overlay=0:0:enable='between(t,{h0},{h1})'[v{n}]"; last=f'v{n}'; n+=1
     if s.get('cover'):
       ins+=['-i',credit_cover(s['cover'],s.get('credit',''),f'{WK}/cov{i}.png')]; fc+=f';[{last}][{n}:v]overlay=0:0[v{n}]'; last=f'v{n}'; n+=1
     if s.get('pill'):

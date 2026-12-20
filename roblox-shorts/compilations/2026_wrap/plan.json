@@ -1,0 +1,943 @@
+{
+ "out": "/home/user/wrap_src/wrap_2026.mp4",
+ "work": "/home/user/wrap_src/build",
+ "src_dir": "/home/user/wrap_src",
+ "segments": [
+  {
+   "type": "video",
+   "path": "/home/user/wrap_src/intro_main.mp4"
+  },
+  {
+   "type": "card",
+   "rank": 10,
+   "title": "MUKBANG GAME",
+   "credit": "@Foltyn",
+   "vo": "/home/user/wrap_src/vo/10_card.wav"
+  },
+  {
+   "type": "clip",
+   "src": "10_mukbang.mp4",
+   "start": "00:35.0",
+   "end": "00:50.7",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    445,
+    445
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "10_mukbang.mp4",
+   "start": "01:04.9",
+   "end": "01:15.5",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    445,
+    445
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "10_mukbang.mp4",
+   "start": "03:36.3",
+   "end": "03:51.0",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    445,
+    445
+   ],
+   "pill": true
+  },
+  {
+   "type": "clip",
+   "src": "10_mukbang.mp4",
+   "start": "04:18.8",
+   "end": "04:26.4",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    445,
+    445
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "10_mukbang.mp4",
+   "start": "08:01.8",
+   "end": "08:13.7",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    445,
+    445
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "10_mukbang.mp4",
+   "start": "11:03.6",
+   "end": "11:20.0",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    445,
+    445
+   ],
+   "pill": true
+  },
+  {
+   "type": "clip",
+   "src": "10_mukbang.mp4",
+   "start": "13:51.2",
+   "end": "13:56.2",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    445,
+    445
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "10_mukbang.mp4",
+   "start": "14:05.4",
+   "end": "14:13.8",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    445,
+    445
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "10_mukbang.mp4",
+   "start": "12:35.3",
+   "end": "12:59.6",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    445,
+    445
+   ]
+  },
+  {
+   "type": "react",
+   "vo": "/home/user/wrap_src/vo/10_react.wav"
+  },
+  {
+   "type": "card",
+   "rank": 9,
+   "title": "ANIMAL HOSPITAL",
+   "credit": "@Foltyn",
+   "vo": "/home/user/wrap_src/vo/9_card.wav"
+  },
+  {
+   "type": "clip",
+   "src": "09_animal_hospital.mp4",
+   "start": "03:37.3",
+   "end": "03:58.9",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    520,
+    500
+   ],
+   "hold": [
+    [
+     11.6,
+     13.4
+    ]
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "09_animal_hospital.mp4",
+   "start": "05:50.9",
+   "end": "06:00.4",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    520,
+    500
+   ],
+   "hold": [
+    [
+     5.6,
+     9.5
+    ]
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "09_animal_hospital.mp4",
+   "start": "12:51.7",
+   "end": "13:25.7",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    520,
+    500
+   ],
+   "pill": true
+  },
+  {
+   "type": "clip",
+   "src": "09_animal_hospital.mp4",
+   "start": "16:28.0",
+   "end": "16:41.8",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    520,
+    500
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "09_animal_hospital.mp4",
+   "start": "19:29.1",
+   "end": "19:44.1",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    520,
+    500
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "09_animal_hospital.mp4",
+   "start": "20:27.4",
+   "end": "20:39.8",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    520,
+    500
+   ],
+   "pill": true
+  },
+  {
+   "type": "clip",
+   "src": "09_animal_hospital.mp4",
+   "start": "21:47.8",
+   "end": "22:01.6",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    520,
+    500
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "09_animal_hospital.mp4",
+   "start": "30:07.9",
+   "end": "30:24.9",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    520,
+    500
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "09_animal_hospital.mp4",
+   "start": "31:17.2",
+   "end": "31:39.8",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    520,
+    500
+   ]
+  },
+  {
+   "type": "react",
+   "vo": "/home/user/wrap_src/vo/9_react.wav"
+  },
+  {
+   "type": "card",
+   "rank": 8,
+   "title": "BUILD A BOAT",
+   "credit": "@BlockSoup",
+   "vo": "/home/user/wrap_src/vo/8_card.wav"
+  },
+  {
+   "type": "clip",
+   "src": "08_build_a_boat.mp4",
+   "start": "00:25.8",
+   "end": "00:58.6",
+   "credit": "@BlockSoup"
+  },
+  {
+   "type": "clip",
+   "src": "08_build_a_boat.mp4",
+   "start": "01:26.0",
+   "end": "01:49.2",
+   "credit": "@BlockSoup"
+  },
+  {
+   "type": "clip",
+   "src": "08_build_a_boat.mp4",
+   "start": "02:09.0",
+   "end": "02:28.8",
+   "credit": "@BlockSoup",
+   "pill": true
+  },
+  {
+   "type": "clip",
+   "src": "08_build_a_boat.mp4",
+   "start": "02:35.5",
+   "end": "02:47.4",
+   "credit": "@BlockSoup"
+  },
+  {
+   "type": "clip",
+   "src": "08_build_a_boat.mp4",
+   "start": "04:18.7",
+   "end": "04:31.5",
+   "credit": "@BlockSoup"
+  },
+  {
+   "type": "clip",
+   "src": "08_build_a_boat.mp4",
+   "start": "04:35.3",
+   "end": "05:05.6",
+   "credit": "@BlockSoup",
+   "pill": true
+  },
+  {
+   "type": "clip",
+   "src": "08_build_a_boat.mp4",
+   "start": "06:54.0",
+   "end": "07:18.6",
+   "credit": "@BlockSoup"
+  },
+  {
+   "type": "clip",
+   "src": "08_build_a_boat.mp4",
+   "start": "07:46.0",
+   "end": "08:14.6",
+   "credit": "@BlockSoup"
+  },
+  {
+   "type": "clip",
+   "src": "08_build_a_boat.mp4",
+   "start": "12:49.0",
+   "end": "13:16.0",
+   "credit": "@BlockSoup",
+   "pill": true
+  },
+  {
+   "type": "clip",
+   "src": "08_build_a_boat.mp4",
+   "start": "10:14.5",
+   "end": "10:34.6",
+   "credit": "@BlockSoup"
+  },
+  {
+   "type": "react",
+   "vo": "/home/user/wrap_src/vo/8_react.wav"
+  },
+  {
+   "type": "card",
+   "rank": 7,
+   "title": "SCARY SHAWARMA",
+   "credit": "@Foltyn",
+   "vo": "/home/user/wrap_src/vo/7_card.wav"
+  },
+  {
+   "type": "clip",
+   "src": "07_shawarma.mp4",
+   "start": "02:43.5",
+   "end": "03:04.2",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    470,
+    425
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "07_shawarma.mp4",
+   "start": "06:24.5",
+   "end": "06:34.0",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    470,
+    425
+   ],
+   "pill": true
+  },
+  {
+   "type": "clip",
+   "src": "07_shawarma.mp4",
+   "start": "07:31.7",
+   "end": "07:42.6",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    470,
+    425
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "07_shawarma.mp4",
+   "start": "08:37.0",
+   "end": "08:56.0",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    470,
+    425
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "07_shawarma.mp4",
+   "start": "11:35.9",
+   "end": "12:02.2",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    470,
+    425
+   ],
+   "pill": true
+  },
+  {
+   "type": "clip",
+   "src": "07_shawarma.mp4",
+   "start": "12:41.5",
+   "end": "12:58.6",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    470,
+    425
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "07_shawarma.mp4",
+   "start": "10:46.4",
+   "end": "10:59.7",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    470,
+    425
+   ]
+  },
+  {
+   "type": "react",
+   "vo": "/home/user/wrap_src/vo/7_react.wav"
+  },
+  {
+   "type": "bumper",
+   "src": "01_ink_game.mp4",
+   "at": "09:30.0",
+   "vo": "/home/user/wrap_src/vo/stay1.wav"
+  },
+  {
+   "type": "card",
+   "rank": 6,
+   "title": "RAINBOW FRIENDS",
+   "credit": "@Folix",
+   "vo": "/home/user/wrap_src/vo/6_card.wav"
+  },
+  {
+   "type": "clip",
+   "src": "06_rainbow_friends.mp4",
+   "start": "04:44.6",
+   "end": "04:56.8",
+   "credit": "@Folix",
+   "pill": true
+  },
+  {
+   "type": "clip",
+   "src": "06_rainbow_friends.mp4",
+   "start": "04:56.8",
+   "end": "05:11.5",
+   "credit": "@Folix"
+  },
+  {
+   "type": "clip",
+   "src": "06_rainbow_friends.mp4",
+   "start": "07:18.6",
+   "end": "07:44.0",
+   "credit": "@Folix"
+  },
+  {
+   "type": "clip",
+   "src": "06_rainbow_friends.mp4",
+   "start": "13:43.4",
+   "end": "14:00.3",
+   "credit": "@Folix",
+   "pill": true
+  },
+  {
+   "type": "clip",
+   "src": "06_rainbow_friends.mp4",
+   "start": "16:28.2",
+   "end": "16:39.5",
+   "credit": "@Folix"
+  },
+  {
+   "type": "clip",
+   "src": "06_rainbow_friends.mp4",
+   "start": "21:15.9",
+   "end": "21:26.0",
+   "credit": "@Folix"
+  },
+  {
+   "type": "clip",
+   "src": "06_rainbow_friends.mp4",
+   "start": "23:56.0",
+   "end": "24:19.0",
+   "credit": "@Folix",
+   "pill": true
+  },
+  {
+   "type": "clip",
+   "src": "06_rainbow_friends.mp4",
+   "start": "28:05.0",
+   "end": "28:28.5",
+   "credit": "@Folix"
+  },
+  {
+   "type": "clip",
+   "src": "06_rainbow_friends.mp4",
+   "start": "31:10.0",
+   "end": "31:26.0",
+   "credit": "@Folix"
+  },
+  {
+   "type": "clip",
+   "src": "06_rainbow_friends.mp4",
+   "start": "16:14.2",
+   "end": "16:22.6",
+   "credit": "@Folix"
+  },
+  {
+   "type": "react",
+   "vo": "/home/user/wrap_src/vo/6_react.wav"
+  },
+  {
+   "type": "card",
+   "rank": 5,
+   "title": "99 NIGHTS IN THE FOREST",
+   "credit": "@Folix",
+   "vo": "/home/user/wrap_src/vo/5_card.wav"
+  },
+  {
+   "type": "clip",
+   "src": "05_99_nights.mp4",
+   "start": "00:23.1",
+   "end": "00:51.5",
+   "credit": "@Folix"
+  },
+  {
+   "type": "clip",
+   "src": "05_99_nights.mp4",
+   "start": "02:15.2",
+   "end": "02:40.0",
+   "credit": "@Folix"
+  },
+  {
+   "type": "clip",
+   "src": "05_99_nights.mp4",
+   "start": "04:38.4",
+   "end": "05:00.3",
+   "credit": "@Folix",
+   "pill": true
+  },
+  {
+   "type": "clip",
+   "src": "05_99_nights.mp4",
+   "start": "05:48.0",
+   "end": "06:26.8",
+   "credit": "@Folix"
+  },
+  {
+   "type": "clip",
+   "src": "05_99_nights.mp4",
+   "start": "07:59.8",
+   "end": "08:14.7",
+   "credit": "@Folix"
+  },
+  {
+   "type": "clip",
+   "src": "05_99_nights.mp4",
+   "start": "08:19.1",
+   "end": "08:43.0",
+   "credit": "@Folix",
+   "pill": true
+  },
+  {
+   "type": "clip",
+   "src": "05_99_nights.mp4",
+   "start": "09:26.1",
+   "end": "09:57.1",
+   "credit": "@Folix"
+  },
+  {
+   "type": "clip",
+   "src": "05_99_nights.mp4",
+   "start": "11:22.6",
+   "end": "11:38.6",
+   "credit": "@Folix"
+  },
+  {
+   "type": "clip",
+   "src": "05_99_nights.mp4",
+   "start": "03:36.4",
+   "end": "04:03.0",
+   "credit": "@Folix"
+  },
+  {
+   "type": "react",
+   "vo": "/home/user/wrap_src/vo/5_react.wav"
+  },
+  {
+   "type": "bumper",
+   "src": "01_ink_game.mp4",
+   "at": "09:30.0",
+   "vo": "/home/user/wrap_src/vo/stay2.wav"
+  },
+  {
+   "type": "card",
+   "rank": 4,
+   "title": "KNOCKOUT",
+   "credit": "@Quimic",
+   "vo": "/home/user/wrap_src/vo/4_card.wav"
+  },
+  {
+   "type": "clip",
+   "src": "04_knockout.mp4",
+   "start": "00:30.7",
+   "end": "00:44.0",
+   "credit": "@Quimic"
+  },
+  {
+   "type": "clip",
+   "src": "04_knockout.mp4",
+   "start": "01:40.0",
+   "end": "01:54.8",
+   "credit": "@Quimic"
+  },
+  {
+   "type": "clip",
+   "src": "04_knockout.mp4",
+   "start": "02:17.0",
+   "end": "02:48.5",
+   "credit": "@Quimic",
+   "pill": true
+  },
+  {
+   "type": "clip",
+   "src": "04_knockout.mp4",
+   "start": "03:08.8",
+   "end": "03:16.5",
+   "credit": "@Quimic"
+  },
+  {
+   "type": "clip",
+   "src": "04_knockout.mp4",
+   "start": "04:30.0",
+   "end": "04:54.0",
+   "credit": "@Quimic"
+  },
+  {
+   "type": "clip",
+   "src": "04_knockout.mp4",
+   "start": "06:20.0",
+   "end": "06:40.0",
+   "credit": "@Quimic",
+   "pill": true
+  },
+  {
+   "type": "clip",
+   "src": "04_knockout.mp4",
+   "start": "06:40.0",
+   "end": "06:53.0",
+   "credit": "@Quimic"
+  },
+  {
+   "type": "clip",
+   "src": "04_knockout.mp4",
+   "start": "07:00.5",
+   "end": "07:13.6",
+   "credit": "@Quimic"
+  },
+  {
+   "type": "clip",
+   "src": "04_knockout.mp4",
+   "start": "07:24.0",
+   "end": "07:54.3",
+   "credit": "@Quimic",
+   "pill": true
+  },
+  {
+   "type": "clip",
+   "src": "04_knockout.mp4",
+   "start": "08:13.8",
+   "end": "08:26.0",
+   "credit": "@Quimic"
+  },
+  {
+   "type": "clip",
+   "src": "04_knockout.mp4",
+   "start": "05:29.0",
+   "end": "05:54.0",
+   "credit": "@Quimic"
+  },
+  {
+   "type": "react",
+   "vo": "/home/user/wrap_src/vo/4_react.wav"
+  },
+  {
+   "type": "card",
+   "rank": 3,
+   "title": "A DESERT TRIP",
+   "credit": "@Folix",
+   "vo": "/home/user/wrap_src/vo/3_card.wav"
+  },
+  {
+   "type": "clip",
+   "src": "03_desert_trip.mp4",
+   "start": "01:13.5",
+   "end": "01:42.5",
+   "credit": "@Folix",
+   "pill": true
+  },
+  {
+   "type": "clip",
+   "src": "03_desert_trip.mp4",
+   "start": "02:22.0",
+   "end": "02:41.0",
+   "credit": "@Folix"
+  },
+  {
+   "type": "clip",
+   "src": "03_desert_trip.mp4",
+   "start": "02:50.0",
+   "end": "03:06.0",
+   "credit": "@Folix"
+  },
+  {
+   "type": "clip",
+   "src": "03_desert_trip.mp4",
+   "start": "04:50.0",
+   "end": "05:13.0",
+   "credit": "@Folix",
+   "pill": true
+  },
+  {
+   "type": "clip",
+   "src": "03_desert_trip.mp4",
+   "start": "05:44.0",
+   "end": "05:59.5",
+   "credit": "@Folix"
+  },
+  {
+   "type": "clip",
+   "src": "03_desert_trip.mp4",
+   "start": "07:45.5",
+   "end": "07:51.0",
+   "credit": "@Folix"
+  },
+  {
+   "type": "clip",
+   "src": "03_desert_trip.mp4",
+   "start": "08:10.0",
+   "end": "08:38.5",
+   "credit": "@Folix",
+   "pill": true
+  },
+  {
+   "type": "clip",
+   "src": "03_desert_trip.mp4",
+   "start": "09:03.0",
+   "end": "09:23.0",
+   "credit": "@Folix"
+  },
+  {
+   "type": "react",
+   "vo": "/home/user/wrap_src/vo/3_react.wav"
+  },
+  {
+   "type": "bumper",
+   "src": "01_ink_game.mp4",
+   "at": "09:30.0",
+   "vo": "/home/user/wrap_src/vo/stay3.wav"
+  },
+  {
+   "type": "card",
+   "rank": 1,
+   "title": "INK GAME",
+   "credit": "@GibbsonTV",
+   "vo": "/home/user/wrap_src/vo/1_card.wav"
+  },
+  {
+   "type": "clip",
+   "src": "01_ink_game.mp4",
+   "start": "00:46.6",
+   "end": "00:50.4",
+   "credit": "@GibbsonTV",
+   "mute": [
+    [
+     0,
+     99
+    ]
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "01_ink_game.mp4",
+   "start": "00:53.0",
+   "end": "01:13.9",
+   "credit": "@GibbsonTV"
+  },
+  {
+   "type": "clip",
+   "src": "01_ink_game.mp4",
+   "start": "01:36.0",
+   "end": "02:07.3",
+   "credit": "@GibbsonTV"
+  },
+  {
+   "type": "clip",
+   "src": "01_ink_game.mp4",
+   "start": "03:17.5",
+   "end": "03:32.9",
+   "credit": "@GibbsonTV"
+  },
+  {
+   "type": "clip",
+   "src": "01_ink_game.mp4",
+   "start": "03:56.5",
+   "end": "03:58.7",
+   "credit": "@GibbsonTV",
+   "mute": [
+    [
+     0,
+     99
+    ]
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "01_ink_game.mp4",
+   "start": "04:04.3",
+   "end": "04:06.1",
+   "credit": "@GibbsonTV",
+   "mute": [
+    [
+     0,
+     99
+    ]
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "01_ink_game.mp4",
+   "start": "04:07.0",
+   "end": "04:09.7",
+   "credit": "@GibbsonTV",
+   "mute": [
+    [
+     0,
+     99
+    ]
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "01_ink_game.mp4",
+   "start": "04:55.0",
+   "end": "05:08.9",
+   "credit": "@GibbsonTV"
+  },
+  {
+   "type": "clip",
+   "src": "01_ink_game.mp4",
+   "start": "08:03.0",
+   "end": "08:08.9",
+   "credit": "@GibbsonTV"
+  },
+  {
+   "type": "clip",
+   "src": "01_ink_game.mp4",
+   "start": "08:17.5",
+   "end": "08:38.8",
+   "credit": "@GibbsonTV"
+  },
+  {
+   "type": "clip",
+   "src": "01_ink_game.mp4",
+   "start": "09:21.5",
+   "end": "09:54.5",
+   "credit": "@GibbsonTV"
+  },
+  {
+   "type": "clip",
+   "src": "01_ink_game.mp4",
+   "start": "09:57.5",
+   "end": "10:03.4",
+   "credit": "@GibbsonTV"
+  },
+  {
+   "type": "clip",
+   "src": "01_ink_game.mp4",
+   "start": "11:00.3",
+   "end": "11:15.4",
+   "credit": "@GibbsonTV"
+  },
+  {
+   "type": "clip",
+   "src": "01_ink_game.mp4",
+   "start": "11:41.5",
+   "end": "11:45.0",
+   "credit": "@GibbsonTV"
+  },
+  {
+   "type": "react",
+   "vo": "/home/user/wrap_src/vo/1_react.wav"
+  }
+ ]
+}
