@@ -18,7 +18,20 @@
   {
    "type": "clip",
    "src": "10_mukbang.mp4",
-   "start": "00:35.0",
+   "start": "00:38.1",
+   "end": "00:41.4",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    445,
+    445
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "10_mukbang.mp4",
+   "start": "00:43.0",
    "end": "00:50.7",
    "credit": "@Foltyn",
    "cover": [
@@ -32,20 +45,7 @@
    "type": "clip",
    "src": "10_mukbang.mp4",
    "start": "01:04.9",
-   "end": "01:15.5",
-   "credit": "@Foltyn",
-   "cover": [
-    0,
-    0,
-    445,
-    445
-   ]
-  },
-  {
-   "type": "clip",
-   "src": "10_mukbang.mp4",
-   "start": "03:36.3",
-   "end": "03:51.0",
+   "end": "01:10.0",
    "credit": "@Foltyn",
    "cover": [
     0,
@@ -72,7 +72,7 @@
    "type": "clip",
    "src": "10_mukbang.mp4",
    "start": "08:01.8",
-   "end": "08:13.7",
+   "end": "08:11.2",
    "credit": "@Foltyn",
    "cover": [
     0,
@@ -85,7 +85,7 @@
    "type": "clip",
    "src": "10_mukbang.mp4",
    "start": "11:03.6",
-   "end": "11:20.0",
+   "end": "11:06.5",
    "credit": "@Foltyn",
    "cover": [
     0,
@@ -94,6 +94,19 @@
     445
    ],
    "pill": true
+  },
+  {
+   "type": "clip",
+   "src": "10_mukbang.mp4",
+   "start": "11:08.0",
+   "end": "11:20.0",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    445,
+    445
+   ]
   },
   {
    "type": "clip",
@@ -125,6 +138,32 @@
    "type": "clip",
    "src": "10_mukbang.mp4",
    "start": "12:35.3",
+   "end": "12:41.8",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    445,
+    445
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "10_mukbang.mp4",
+   "start": "12:45.8",
+   "end": "12:49.8",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    445,
+    445
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "10_mukbang.mp4",
+   "start": "12:53.8",
    "end": "12:59.6",
    "credit": "@Foltyn",
    "cover": [
@@ -151,36 +190,21 @@
    "start": "03:37.3",
    "end": "03:58.9",
    "credit": "@Foltyn",
-   "cover": [
-    0,
-    0,
-    520,
-    500
-   ],
    "hold": [
     [
      11.6,
      13.4
+    ],
+    [
+     8.35,
+     9.35
     ]
-   ]
-  },
-  {
-   "type": "clip",
-   "src": "09_animal_hospital.mp4",
-   "start": "05:50.9",
-   "end": "06:00.4",
-   "credit": "@Foltyn",
+   ],
    "cover": [
     0,
     0,
     520,
     500
-   ],
-   "hold": [
-    [
-     5.6,
-     9.5
-    ]
    ]
   },
   {
@@ -194,14 +218,27 @@
     0,
     520,
     500
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "09_animal_hospital.mp4",
+   "start": "16:28.0",
+   "end": "16:34.2",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    520,
+    500
    ],
    "pill": true
   },
   {
    "type": "clip",
    "src": "09_animal_hospital.mp4",
-   "start": "16:28.0",
-   "end": "16:41.8",
+   "start": "16:36.5",
+   "end": "16:40.5",
    "credit": "@Foltyn",
    "cover": [
     0,
@@ -267,7 +304,7 @@
    "type": "clip",
    "src": "09_animal_hospital.mp4",
    "start": "31:17.2",
-   "end": "31:39.8",
+   "end": "31:39.0",
    "credit": "@Foltyn",
    "cover": [
     0,
@@ -375,7 +412,7 @@
    "type": "clip",
    "src": "07_shawarma.mp4",
    "start": "02:43.5",
-   "end": "03:04.2",
+   "end": "02:49.8",
    "credit": "@Foltyn",
    "cover": [
     0,
@@ -387,8 +424,8 @@
   {
    "type": "clip",
    "src": "07_shawarma.mp4",
-   "start": "06:24.5",
-   "end": "06:34.0",
+   "start": "02:52.3",
+   "end": "03:04.2",
    "credit": "@Foltyn",
    "cover": [
     0,
@@ -401,7 +438,47 @@
   {
    "type": "clip",
    "src": "07_shawarma.mp4",
+   "start": "06:24.5",
+   "end": "06:26.9",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    470,
+    425
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "07_shawarma.mp4",
+   "start": "06:29.0",
+   "end": "06:34.0",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    470,
+    425
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "07_shawarma.mp4",
    "start": "07:31.7",
+   "end": "07:35.6",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    470,
+    425
+   ],
+   "pill": true
+  },
+  {
+   "type": "clip",
+   "src": "07_shawarma.mp4",
+   "start": "07:38.2",
    "end": "07:42.6",
    "credit": "@Foltyn",
    "cover": [
@@ -428,15 +505,20 @@
    "type": "clip",
    "src": "07_shawarma.mp4",
    "start": "11:35.9",
-   "end": "12:02.2",
+   "end": "12:01.8",
    "credit": "@Foltyn",
+   "hold": [
+    [
+     17.0,
+     17.95
+    ]
+   ],
    "cover": [
     0,
     0,
     470,
     425
-   ],
-   "pill": true
+   ]
   },
   {
    "type": "clip",
@@ -455,6 +537,19 @@
    "type": "clip",
    "src": "07_shawarma.mp4",
    "start": "10:46.4",
+   "end": "10:53.0",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    470,
+    425
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "07_shawarma.mp4",
+   "start": "10:56.2",
    "end": "10:59.7",
    "credit": "@Foltyn",
    "cover": [
@@ -486,30 +581,39 @@
    "src": "06_rainbow_friends.mp4",
    "start": "04:44.6",
    "end": "04:56.8",
-   "credit": "@Folix",
-   "pill": true
+   "credit": "@Folix"
   },
   {
    "type": "clip",
    "src": "06_rainbow_friends.mp4",
    "start": "04:56.8",
    "end": "05:11.5",
-   "credit": "@Folix"
+   "credit": "@Folix",
+   "hold": [
+    [
+     5.48,
+     6.72
+    ],
+    [
+     5.48,
+     6.72
+    ]
+   ]
   },
   {
    "type": "clip",
    "src": "06_rainbow_friends.mp4",
    "start": "07:18.6",
    "end": "07:44.0",
-   "credit": "@Folix"
+   "credit": "@Folix",
+   "pill": true
   },
   {
    "type": "clip",
    "src": "06_rainbow_friends.mp4",
    "start": "13:43.4",
    "end": "14:00.3",
-   "credit": "@Folix",
-   "pill": true
+   "credit": "@Folix"
   },
   {
    "type": "clip",
@@ -523,15 +627,15 @@
    "src": "06_rainbow_friends.mp4",
    "start": "21:15.9",
    "end": "21:26.0",
-   "credit": "@Folix"
+   "credit": "@Folix",
+   "pill": true
   },
   {
    "type": "clip",
    "src": "06_rainbow_friends.mp4",
    "start": "23:56.0",
    "end": "24:19.0",
-   "credit": "@Folix",
-   "pill": true
+   "credit": "@Folix"
   },
   {
    "type": "clip",
@@ -545,7 +649,8 @@
    "src": "06_rainbow_friends.mp4",
    "start": "31:10.0",
    "end": "31:26.0",
-   "credit": "@Folix"
+   "credit": "@Folix",
+   "pill": true
   },
   {
    "type": "clip",
@@ -577,15 +682,15 @@
    "src": "05_99_nights.mp4",
    "start": "02:15.2",
    "end": "02:40.0",
-   "credit": "@Folix"
+   "credit": "@Folix",
+   "pill": true
   },
   {
    "type": "clip",
    "src": "05_99_nights.mp4",
    "start": "04:38.4",
    "end": "05:00.3",
-   "credit": "@Folix",
-   "pill": true
+   "credit": "@Folix"
   },
   {
    "type": "clip",
@@ -599,15 +704,15 @@
    "src": "05_99_nights.mp4",
    "start": "07:59.8",
    "end": "08:14.7",
-   "credit": "@Folix"
+   "credit": "@Folix",
+   "pill": true
   },
   {
    "type": "clip",
    "src": "05_99_nights.mp4",
    "start": "08:19.1",
    "end": "08:43.0",
-   "credit": "@Folix",
-   "pill": true
+   "credit": "@Folix"
   },
   {
    "type": "clip",
@@ -621,7 +726,8 @@
    "src": "05_99_nights.mp4",
    "start": "11:22.6",
    "end": "11:38.6",
-   "credit": "@Folix"
+   "credit": "@Folix",
+   "pill": true
   },
   {
    "type": "clip",
@@ -659,15 +765,15 @@
    "src": "04_knockout.mp4",
    "start": "01:40.0",
    "end": "01:54.8",
-   "credit": "@Quimic"
+   "credit": "@Quimic",
+   "pill": true
   },
   {
    "type": "clip",
    "src": "04_knockout.mp4",
    "start": "02:17.0",
    "end": "02:48.5",
-   "credit": "@Quimic",
-   "pill": true
+   "credit": "@Quimic"
   },
   {
    "type": "clip",
@@ -681,15 +787,15 @@
    "src": "04_knockout.mp4",
    "start": "04:30.0",
    "end": "04:54.0",
-   "credit": "@Quimic"
+   "credit": "@Quimic",
+   "pill": true
   },
   {
    "type": "clip",
    "src": "04_knockout.mp4",
-   "start": "06:20.0",
+   "start": "06:20.6",
    "end": "06:40.0",
-   "credit": "@Quimic",
-   "pill": true
+   "credit": "@Quimic"
   },
   {
    "type": "clip",
@@ -703,15 +809,15 @@
    "src": "04_knockout.mp4",
    "start": "07:00.5",
    "end": "07:13.6",
-   "credit": "@Quimic"
+   "credit": "@Quimic",
+   "pill": true
   },
   {
    "type": "clip",
    "src": "04_knockout.mp4",
    "start": "07:24.0",
    "end": "07:54.3",
-   "credit": "@Quimic",
-   "pill": true
+   "credit": "@Quimic"
   },
   {
    "type": "clip",
@@ -743,8 +849,7 @@
    "src": "03_desert_trip.mp4",
    "start": "01:13.5",
    "end": "01:42.5",
-   "credit": "@Folix",
-   "pill": true
+   "credit": "@Folix"
   },
   {
    "type": "clip",
@@ -758,15 +863,15 @@
    "src": "03_desert_trip.mp4",
    "start": "02:50.0",
    "end": "03:06.0",
-   "credit": "@Folix"
+   "credit": "@Folix",
+   "pill": true
   },
   {
    "type": "clip",
    "src": "03_desert_trip.mp4",
    "start": "04:50.0",
    "end": "05:13.0",
-   "credit": "@Folix",
-   "pill": true
+   "credit": "@Folix"
   },
   {
    "type": "clip",
@@ -780,15 +885,15 @@
    "src": "03_desert_trip.mp4",
    "start": "07:45.5",
    "end": "07:51.0",
-   "credit": "@Folix"
+   "credit": "@Folix",
+   "pill": true
   },
   {
    "type": "clip",
    "src": "03_desert_trip.mp4",
    "start": "08:10.0",
    "end": "08:38.5",
-   "credit": "@Folix",
-   "pill": true
+   "credit": "@Folix"
   },
   {
    "type": "clip",
@@ -825,7 +930,8 @@
     0,
     470,
     425
-   ]
+   ],
+   "pill": true
   },
   {
    "type": "clip",
@@ -838,8 +944,7 @@
     0,
     470,
     425
-   ],
-   "pill": true
+   ]
   },
   {
    "type": "clip",
@@ -850,8 +955,8 @@
    "cover": [
     0,
     0,
-    470,
-    425
+    610,
+    570
    ]
   },
   {
@@ -865,7 +970,8 @@
     0,
     470,
     425
-   ]
+   ],
+   "pill": true
   },
   {
    "type": "clip",
@@ -878,8 +984,7 @@
     0,
     470,
     425
-   ],
-   "pill": true
+   ]
   },
   {
    "type": "clip",
@@ -905,7 +1010,8 @@
     0,
     470,
     425
-   ]
+   ],
+   "pill": true
   },
   {
    "type": "clip",
@@ -918,8 +1024,7 @@
     0,
     470,
     425
-   ],
-   "pill": true
+   ]
   },
   {
    "type": "clip",
@@ -945,7 +1050,8 @@
     0,
     470,
     425
-   ]
+   ],
+   "pill": true
   },
   {
    "type": "clip",
@@ -958,8 +1064,7 @@
     0,
     470,
     425
-   ],
-   "pill": true
+   ]
   },
   {
    "type": "clip",
@@ -970,8 +1075,8 @@
    "cover": [
     0,
     0,
-    470,
-    425
+    610,
+    570
    ]
   },
   {
@@ -1031,21 +1136,8 @@
   {
    "type": "clip",
    "src": "01_ink_game.mp4",
-   "start": "04:04.3",
-   "end": "04:06.1",
-   "credit": "@GibbsonTV",
-   "mute": [
-    [
-     0,
-     99
-    ]
-   ]
-  },
-  {
-   "type": "clip",
-   "src": "01_ink_game.mp4",
    "start": "04:07.0",
-   "end": "04:09.7",
+   "end": "04:09.3",
    "credit": "@GibbsonTV",
    "mute": [
     [
