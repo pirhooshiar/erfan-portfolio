@@ -25,6 +25,7 @@ step("WorldBuilder", function()
 end)
 step("NPCs", NPCs.init)
 step("DataService", DataService.init)
+step("PetMeshes", require(game:GetService("ReplicatedStorage").Shared.PetModels).loadMeshes)
 step("PetService", PetService.init)
 step("CodeService", CodeService.init)
 

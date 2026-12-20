@@ -376,7 +376,9 @@ local function setPreview(slot: Slot, itemId: string)
 	preview.Parent = slot.viewport
 	local camera = Instance.new("Camera")
 	camera.FieldOfView = 40
-	camera.CFrame = CFrame.lookAt(Vector3.new(1.2, 0.8, -3.6), Vector3.new(0, 0.1, 0))
+	-- Frame the whole pet, whatever its size (part pet ~1.5 studs, mesh pet ~2).
+	local fit = math.max(preview:GetExtentsSize().Magnitude / 1.9, 1)
+	camera.CFrame = CFrame.lookAt(Vector3.new(1.2, 0.8, -3.6) * fit, Vector3.new(0, 0.1, 0))
 	camera.Parent = slot.viewport
 	slot.viewport.CurrentCamera = camera
 	slot.model = preview

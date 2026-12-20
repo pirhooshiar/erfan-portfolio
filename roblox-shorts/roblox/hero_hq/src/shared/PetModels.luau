@@ -1,7 +1,7 @@
 --[[
 	PetModels
 	---------
-	Builds pet models from plain parts (no uploaded meshes needed).
+	Builds pet models: the real uploaded mesh when it loads, else plain parts.
 
 	Used by:
 	  * the server (PetService) to make the pet that follows a player, and
@@ -180,6 +180,104 @@ local function buildShadowBat(anchored: boolean): Model
 	return model
 end
 
+--[[
+	Real 3D meshes (uploaded through Open Cloud, owned by the game's creator).
+	The server loads each one once at startup with InsertService and keeps a
+	template in ReplicatedStorage.PetMeshes, so the client can clone it for the
+	Collection preview. If a mesh fails to load, the part-built pet is used.
+]]
+PetModels.MESH_ASSETS = {
+	ShadowBat = { assetId = 127603127312776, height = 2, yaw = math.pi },
+} :: { [string]: { assetId: number, height: number, yaw: number } }
+
+local MESH_FOLDER = "PetMeshes"
+
+-- Server only. Loads every mesh template into ReplicatedStorage.PetMeshes.
+function PetModels.loadMeshes()
+	local ReplicatedStorage = game:GetService("ReplicatedStorage")
+	local InsertService = game:GetService("InsertService")
+	local folder = ReplicatedStorage:FindFirstChild(MESH_FOLDER) or Instance.new("Folder")
+	folder.Name = MESH_FOLDER
+	folder.Parent = ReplicatedStorage
+	for itemId, info in PetModels.MESH_ASSETS do
+		local ok, result = pcall(function()
+			return InsertService:LoadAsset(info.assetId)
+		end)
+		local mesh = ok and result and result:FindFirstChildWhichIsA("MeshPart", true)
+		if mesh then
+			local template = mesh:Clone()
+			template.Name = itemId
+			template.Parent = folder
+		else
+			warn("[PetModels] mesh for " .. itemId .. " did not load, using the part pet:", result)
+		end
+		if ok and result then
+			result:Destroy()
+		end
+	end
+	folder:SetAttribute("Loaded", true)
+end
+
+local function findTemplate(itemId: string): MeshPart?
+	local ReplicatedStorage = game:GetService("ReplicatedStorage")
+	local folder = ReplicatedStorage:FindFirstChild(MESH_FOLDER)
+	if folder and not folder:GetAttribute("Loaded") then
+		folder:GetAttributeChangedSignal("Loaded"):Wait()
+	elseif not folder then
+		folder = ReplicatedStorage:WaitForChild(MESH_FOLDER, 10)
+		if folder and not folder:GetAttribute("Loaded") then
+			folder:GetAttributeChangedSignal("Loaded"):Wait()
+		end
+	end
+	local template = folder and folder:FindFirstChild(itemId)
+	if template and template:IsA("MeshPart") then
+		return template
+	end
+	return nil
+end
+
+-- Builds a pet from its real mesh, with the same parts the part-built pets have
+-- (Body, PetAlign, Glow). Returns nil if there is no mesh.
+local function buildFromMesh(itemId: string, anchored: boolean): Model?
+	local info = PetModels.MESH_ASSETS[itemId]
+	local template = info and findTemplate(itemId)
+	if not info or not template then
+		return nil
+	end
+	local model = Instance.new("Model")
+	model.Name = itemId
+	local body = template:Clone()
+	body.Name = "Body"
+	local scale = info.height / math.max(body.Size.Y, 0.01)
+	body.Size = body.Size * scale
+	body.CFrame = CFrame.Angles(0, info.yaw, 0)
+	body.Anchored = anchored
+	body.CanCollide = false
+	body.CanQuery = false
+	body.CanTouch = false
+	body.Massless = false
+	body.CastShadow = true
+	body.CustomPhysicalProperties = PhysicalProperties.new(0.05, 0.3, 0, 1, 1)
+	body.Parent = model
+	model.PrimaryPart = body
+
+	local align = Instance.new("Attachment")
+	align.Name = "PetAlign"
+	align.CFrame = CFrame.Angles(0, -info.yaw, 0)
+	align.Parent = body
+
+	local light = Instance.new("PointLight")
+	light.Name = "Glow"
+	light.Color = PetModels.GLOW_COLOR
+	light.Brightness = 0
+	light.Range = 12
+	light.Shadows = false
+	light.Parent = body
+
+	model.WorldPivot = CFrame.new(body.Position)
+	return model
+end
+
 PetModels.builders = {
 	ShadowBat = buildShadowBat,
 } :: { [string]: (boolean) -> Model }
@@ -191,7 +289,7 @@ function PetModels.build(itemId: string, options: BuildOptions?): Model?
 		return nil
 	end
 	local anchored = options ~= nil and options.anchored == true
-	return builder(anchored)
+	return buildFromMesh(itemId, anchored) or builder(anchored)
 end
 
 return PetModels
