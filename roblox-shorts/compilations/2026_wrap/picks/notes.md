@@ -24,3 +24,14 @@ Not Roblox: it's a realistic PC horror game. Webcam in every frame, real-person 
 ## #3 Desert Trip (Folix #1): ~2:36
 01:13.5–01:42.5, 02:22–02:41, 02:50–03:06 (after a SpongeBob card), 04:50–05:13 (pro drift), 05:44–05:59.5 (crash into building), 07:45.5–07:51 + 08:10–08:38.5 (bomb engine), 09:03–09:23 (finale crash; HARD end, outro card at 9:23)
 - SpongeBob "minutes later" cards at 2:48 and 5:38 must stay out. The background music is unknown: check for a Content ID risk.
+
+## #6 Rainbow Friends (Folix #1): ~2:50 (tight, so DON'T widen the clip edges)
+04:44.6–04:56.8, 04:56.8–05:11.5, 07:18.6–07:44 (bus to Brookhaven), 13:43.4–14:00.3, 16:14.2–16:22.6 (fart scorches Blue), 16:28.2–16:39.5, 21:15.9–21:26, 23:56–24:19 (turret snipes Yellow), 28:05–28:28.5, 31:10–31:26 (tank finale)
+- Almost every gag elsewhere has a real face, a swear or a copyrighted sound. These are the only clean stretches.
+- Several clips carry meme audio (Star Wars line, Inside Out trailer line): mute those words or check Content ID.
+
+## #5 99 Nights (Folix #4): ~4:05, clean
+00:23.1–00:51.5, 02:15.2–02:40 (shoots the fish), 03:36.4–04:03 (muscles keep me warm, then freezes), 04:38.4–05:00.3, 05:48–06:26.8 (mammoth, 9/10, trim at 6:06 if needed), 07:59.8–08:14.7, 08:19.1–08:43 (frog slap), 08:44.8–09:01.5 ("idiot"), 09:26.1–09:57.1, 11:22.6–11:38.6
+- SpongeBob cards at 1:35.8 and 8:43.2 stay out. Usernames and chat bubbles to blur.
+
+## #7 Scary Shawarma: owner wants to KEEP (English). Frames checked Dec 20: realistic PC horror game, not Roblox; a big webcam of the creator in every frame. Waiting on the owner's final call.
