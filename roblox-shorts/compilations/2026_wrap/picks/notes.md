@@ -13,8 +13,11 @@ Full clip lists with timestamps are in the analysts' reports. Main picks:
 ## #8 Build a Boat (BlockSoup): ~4:00, no webcam
 00:25.8–00:58.6, 01:26–01:49.2, 02:09–02:28.8 (burgers), 02:35.5–02:47.4, 04:18.7–04:31.5, 04:35.3–05:05.6, 06:54–07:18.6 (shield), 07:46–08:14.6, 10:14.5–10:34.6 (eat the bombs), 12:49–13:16
 
-## #7 Scary Shawarma (Foltyn): REPLACE
-Not Roblox: it's a realistic PC horror game. Webcam in every frame, real-person meme inserts, and a jump scare at 14:12 that's genuinely scary for young kids. Analyst and editor both recommend swapping it.
+## #7 Scary Shawarma (Foltyn): KEEP (owner, Dec 20). ~1:40
+02:43.5–03:04.2 (where's the grill), 06:24.5–06:34 (t-t-tortilla), 07:31.7–07:42.6, 08:37–08:56 (you can starve, bop), 10:46.4–10:59.7 (Shawarma King, yapping; 9/10), 11:35.9–12:02.2, 12:41.5–12:58.6, 15:20.2–15:30 (Big Mac joke: brand, trim it)
+Backups: 04:52.9–05:04.8, 18:38.3–18:51.5
+- Webcam top-left in every frame: cover it. AVOID: full-screen webcam cutaways, real-face meme inserts (0:44, 1:32, 4:08, 9:20), the zombie jump scare at ~14:12, 18:16+ and 21:40+ webcam.
+- Not a Roblox game (realistic horror). The Blokko voice can call that out as the joke ("this isn't even Roblox").
 
 ## #4 Knockout (Quimic): ~3:25
 00:30.7–00:44, 01:40–01:54.8, 02:17–02:48.5 (best: double knockout), 03:08.8–03:16.5, 04:30–04:54, 05:29–05:54 (10/10: quack duck finishes himself), 06:20–06:40, 06:40–06:53 (HARD end), 07:00.5–07:13.6 (HARD end), 07:24–07:54.3, 08:13.8–08:26
@@ -34,4 +37,3 @@ Not Roblox: it's a realistic PC horror game. Webcam in every frame, real-person 
 00:23.1–00:51.5, 02:15.2–02:40 (shoots the fish), 03:36.4–04:03 (muscles keep me warm, then freezes), 04:38.4–05:00.3, 05:48–06:26.8 (mammoth, 9/10, trim at 6:06 if needed), 07:59.8–08:14.7, 08:19.1–08:43 (frog slap), 08:44.8–09:01.5 ("idiot"), 09:26.1–09:57.1, 11:22.6–11:38.6
 - SpongeBob cards at 1:35.8 and 8:43.2 stay out. Usernames and chat bubbles to blur.
 
-## #7 Scary Shawarma: owner wants to KEEP (English). Frames checked Dec 20: realistic PC horror game, not Roblox; a big webcam of the creator in every frame. Waiting on the owner's final call.

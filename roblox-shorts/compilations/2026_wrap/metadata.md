@@ -14,7 +14,7 @@ FINAL source list (owner confirmed Dec 20). 7 creators to credit and ask: Foltyn
 | 10 | Mukbang | Foltyn | youtube.com/watch?v=P7myjJ_nK1s |
 | 9 | Animal Hospital | Foltyn | youtube.com/watch?v=8jpDxbX7t00 |
 | 8 | Build a Boat | BlockSoup | youtube.com/watch?v=ZFzk8Mff7D0 |
-| 7 | Kitten Keyboard Escape | Foltyn | youtube.com/watch?v=Q4vgplK_jeU (owner OK Dec 20; Shawarma dropped, not Roblox) |
+| 7 | Scary Shawarma | Foltyn | youtube.com/watch?v=cvTwktQvEig (owner kept it Dec 20) |
 | 6 | Rainbow Friends | Folix | youtube.com/watch?v=8-EHKX4IUi4 |
 | 5 | 99 Nights in the Forest | Folix (Memes #4) | youtube.com/watch?v=S8rP7WO-B6o |
 | 4 | Knockout | Quimic (#1) | youtube.com/watch?v=a0P2pBclNEw |
