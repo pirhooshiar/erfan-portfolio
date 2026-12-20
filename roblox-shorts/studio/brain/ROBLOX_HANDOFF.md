@@ -13,7 +13,7 @@ Read this first in a new session.
 - The key is saved (by the owner) as a **Network secret**: host `apis.roblox.com`, header `x-api-key`. Clients that need a key value get a dummy; the proxy injects the real one. Never ask for the key in chat.
 - Not done yet / unknown:
   - whether Blokko Hero HQ has been published from Studio (the owner must do New → Baseplate → Publish once)
-  - the Universe ID and Place ID (ask the owner; they're not secret)
+  - Universe ID 10791657493, Place ID 139666384880541 ("Blokko Hero HQ", published 2026-12-20 as a private baseplate; Open Cloud key verified: universe read OK, datastore entry read OK, datastore list = scope not authorized, which is fine)
 - The owner's PC is not connected via Remote Control yet. The owner may also run a local Claude with the Roblox Studio MCP.
 
 ## Plan (owner-approved direction)
