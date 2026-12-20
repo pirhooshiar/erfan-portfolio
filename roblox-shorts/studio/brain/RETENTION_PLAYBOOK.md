@@ -206,3 +206,13 @@ Every Short and long video tells the viewer early that the ending is worth stayi
   Glimpses of #1 must not show blood or violence: graphic game violence early in a video limits ads (YouTube gaming ad rules).
 - **Honesty gate:** only promise what the video delivers. The ending must hold a real twist or reveal; Story Critic v3
   Gate 4 (the ending lands in one listen) must pass. No fake "you won't believe" on a flat ending, and never "comment to unlock part 2".
+
+## Added Dec 20, 2026: lessons from the laSenu breakdown (research/2026-12-20_lasenu_viral_roblox_shorts.md)
+Every storyboard must pass these before any credits are spent:
+1. **Face in frame 1.** The first shot shows a character's face big and readable at 0.0 s, not a wide establishing shot.
+2. **1–2 lively locations per Short.** Fewer places, more life in them (crowds, background action), instead of many empty sets.
+3. **≥40% of shots have 2+ characters interacting** (a "player camera": over-the-shoulder, two-shots, reactions). Count them on the shot list.
+4. **Side characters get one job and one signature colour**, so a viewer can tell them apart in under a second.
+5. **Specifics beat vague lines:** at least one exact number and one real spoken line of dialogue per Short.
+6. **Comments come from the story, never from bait:** a character asks a real question near the end, about something planted in the first 10 s.
+Research habit: when studying a rival, compare their flops against their hits, not just the hits.
