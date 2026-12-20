@@ -43,3 +43,7 @@ One wide picture (new 16:9 art: the Nightmare hero up close with the monster beh
 - thumbnail_nightmare.jpg: "MY NIGHTMARE IS MY POWER" (our best-liked story)
 - thumbnail_8worlds.jpg: "8 WEIRD WORLDS"
 Title to pair with it: **In This World, My Nightmare Is My Power… + 7 More Roblox Stories 😱**
+Round 2 (owner: "a better one that makes people wanna click"): curiosity headlines, 0 credits (same art).
+- thumbnail_dont_turn_around.jpg: "DON'T TURN AROUND" (kid grinning, monster right behind him) — pick. Title: **Don't Turn Around… 8 Roblox Stories Where One Rule Changes Everything 😱**
+- thumbnail_would_you_survive.jpg: "WOULD YOU SURVIVE THESE WORLDS?" Title: **Would You Survive These 8 Roblox Worlds? 😱**
+- thumbnail_right_behind_you.jpg: "IT'S RIGHT BEHIND YOU"
