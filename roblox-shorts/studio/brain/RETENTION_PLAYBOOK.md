@@ -196,9 +196,13 @@ What lost viewers on United was long sentences, insider jokes and a results list
 
 ## Owner rule (Dec 20): hype the ending on every video
 Every Short and long video tells the viewer early that the ending is worth staying for.
-- **Shorts:** `pipeline/end_tease.py final.mp4 final_tease.mp4 "WAIT FOR THE ENDING" 😳` burns a banner over the first ~3 s. Upload `final_tease.mp4`.
+- **Shorts (owner, Dec 20: say it more than once):** `pipeline/end_tease.py final.mp4 final_tease.mp4` burns "WAIT FOR THE ENDING 😳" over 0–3 s
+  plus one reminder "THE ENDING THOUGH… 👀" for 2.5 s at the middle (`--mid SECONDS` to move it off a key caption). Upload `final_tease.mp4`.
+  Not every 20 s on a 60–90 s Short: more than twice covers the captions and reads as spam.
   Writers also plant a spoken or visual hint that a turn is coming (rule 7: the ending loops back to the start).
-- **Long videos and countdowns:** the intro promises the #1 ("…and number one? You won't see it coming"). Short "stay for #1" bumpers
-  flash a 2 s glimpse of the #1 clip after a few spots (code-made, 0 credits).
+- **Long videos and countdowns (owner asked for ~every 20 s):** the intro promises the #1. Between every spot, a 2 s "STAY FOR #1 😳"
+  bumper with a glimpse of the #1 clip. Inside the spots, a small corner pill "#1 IS CRAZY 👀" pops for 2 s about every 60 s, never over
+  a punchline (code-made, 0 credits). Every 20 s would stack 60 pop-ups on a 20-min video and bury the clips' own jokes.
+  Glimpses of #1 must not show blood or violence: graphic game violence early in a video limits ads (YouTube gaming ad rules).
 - **Honesty gate:** only promise what the video delivers. The ending must hold a real twist or reveal; Story Critic v3
   Gate 4 (the ending lands in one listen) must pass. No fake "you won't believe" on a flat ending, and never "comment to unlock part 2".

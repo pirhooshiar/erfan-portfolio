@@ -19,8 +19,8 @@ FINAL source list (owner confirmed Dec 20). 7 creators to credit and ask: Foltyn
 | 5 | 99 Nights in the Forest | Folix (Memes #4) | youtube.com/watch?v=S8rP7WO-B6o |
 | 4 | Knockout | Quimic (#1) | youtube.com/watch?v=a0P2pBclNEw |
 | 3 | A Desert Trip | Folix (#1) | youtube.com/watch?v=xDM9U-QPlak |
-| 2 | Break Your Bones | Tyro Gaming | youtube.com/watch?v=krGzXubLDSU |
-| 1 | Ink Game | GibbsonTV (animation; owner kept it) | youtube.com/watch?v=hCnsaahr2cc |
+| 2 | OPEN (Break Your Bones dropped: narrated in Hindi) | | suggest Foltyn Kick Ball to Space IaqQeBs6xL0 |
+| 1 | Ink Game | GibbsonTV (animation; KEEP, rules checked Dec 20) | youtube.com/watch?v=hCnsaahr2cc |
 YouTube blocks downloads from this server (bot check), and we don't use cookies. The owner downloads the files and shares them (a Google Drive folder works).
 
 ## Title ideas
@@ -37,3 +37,9 @@ YouTube blocks downloads from this server (bot check), and we don't use cookies.
 - Clips keep their own audio. Numbers plays only under the intro, chapter cards and outro.
 - Credit every creator on screen and in the description. Blur chat and other usernames.
 - No real streamer faces on the thumbnail.
+
+## Monetization check (Dec 20, YouTube Help)
+- Ink Game OK at #1: cartoon/game violence that isn't the focus is fine for ads. Limited ads hit graphic game violence in the thumbnail or the
+  first ~8–15 s, or a montage where gore is the point. So: #1 sits at the end, cut the blood shots, and keep any early glimpse of it blood-free.
+- Bigger risk for the whole video: the reused-content rule. Permission doesn't count; a compilation needs real added value (commentary). Our
+  Blokko voice must react on every spot (setup line before, reaction after), not just read rank numbers.
