@@ -1,0 +1,89 @@
+{
+  "name": "hero_hq",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Shared": {
+        "$path": "src/shared"
+      },
+      "FilmSet": {
+        "$path": "src/filmset"
+      },
+      "Remotes": {
+        "$className": "Folder",
+        "RedeemCode": { "$className": "RemoteFunction" },
+        "GetProfile": { "$className": "RemoteFunction" },
+        "ProfileChanged": { "$className": "RemoteEvent" },
+        "SetPetEquipped": { "$className": "RemoteEvent" },
+        "PetJumped": { "$className": "RemoteEvent" }
+      }
+    },
+    "ServerScriptService": {
+      "HeroHQ": {
+        "$path": "src/server"
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "HeroHQClient": {
+          "$path": "src/client"
+        }
+      }
+    },
+    "Workspace": {
+      "$properties": {
+        "StreamingEnabled": false
+      },
+      "Ground": {
+        "$className": "Part",
+        "$properties": {
+          "Anchored": true,
+          "Size": [800, 2, 800],
+          "CFrame": {
+            "CFrame": {
+              "position": [0, -1, 0],
+              "orientation": [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+            }
+          },
+          "Color": [0.416, 0.745, 0.361],
+          "Material": "Grass",
+          "TopSurface": "Smooth",
+          "BottomSurface": "Smooth"
+        }
+      },
+      "SpawnLocation": {
+        "$className": "SpawnLocation",
+        "$properties": {
+          "Anchored": true,
+          "Neutral": true,
+          "Duration": 0,
+          "Size": [8, 1, 8],
+          "CFrame": {
+            "CFrame": {
+              "position": [0, 0.5, 30],
+              "orientation": [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+            }
+          },
+          "Color": [1, 0.769, 0.18],
+          "Material": "SmoothPlastic",
+          "TopSurface": "Smooth",
+          "BottomSurface": "Smooth"
+        }
+      }
+    },
+    "Lighting": {
+      "$properties": {
+        "ClockTime": 14.5,
+        "Brightness": 2.6,
+        "GlobalShadows": true,
+        "Ambient": [0.47, 0.47, 0.51],
+        "OutdoorAmbient": [0.59, 0.59, 0.65]
+      }
+    },
+    "SoundService": {
+      "$properties": {
+        "RespectFilteringEnabled": true
+      }
+    }
+  }
+}

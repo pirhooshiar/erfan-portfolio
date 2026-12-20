@@ -1,0 +1,6 @@
+# Built place files never go in the repo (build into /home/user/hero_hq_build/ instead).
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+sourcemap.json

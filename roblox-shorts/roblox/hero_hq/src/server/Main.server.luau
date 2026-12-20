@@ -1,0 +1,31 @@
+--[[
+	Blokko Hero HQ - server entry point
+	-----------------------------------
+	Order matters:
+	  1. Build the world first (fast, no waiting) so players land on solid ground.
+	  2. Build/wire the NPCs.
+	  3. Start saving/loading, pets and the code box.
+]]
+
+local WorldBuilder = require(script.Parent.WorldBuilder)
+local NPCs = require(script.Parent.NPCs)
+local DataService = require(script.Parent.DataService)
+local PetService = require(script.Parent.PetService)
+local CodeService = require(script.Parent.CodeService)
+
+local function step(name: string, fn: () -> ())
+	local ok, err = pcall(fn)
+	if not ok then
+		warn(string.format("[HeroHQ] %s failed: %s", name, tostring(err)))
+	end
+end
+
+step("WorldBuilder", function()
+	WorldBuilder.build()
+end)
+step("NPCs", NPCs.init)
+step("DataService", DataService.init)
+step("PetService", PetService.init)
+step("CodeService", CodeService.init)
+
+print("[HeroHQ] Brightville is ready.")
