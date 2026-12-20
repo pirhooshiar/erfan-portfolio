@@ -1172,21 +1172,38 @@
    "src": "01_ink_game.mp4",
    "start": "09:21.5",
    "end": "09:54.5",
-   "credit": "@GibbsonTV"
+   "credit": "@GibbsonTV",
+   "fill": [
+    20.8,
+    33.0
+   ],
+   "bed_at": 30
   },
   {
    "type": "clip",
    "src": "01_ink_game.mp4",
    "start": "09:57.5",
    "end": "10:03.4",
-   "credit": "@GibbsonTV"
+   "credit": "@GibbsonTV",
+   "mute": [
+    [
+     0,
+     99
+    ]
+   ],
+   "bed_at": 42.2
   },
   {
    "type": "clip",
    "src": "01_ink_game.mp4",
    "start": "11:00.3",
    "end": "11:15.4",
-   "credit": "@GibbsonTV"
+   "credit": "@GibbsonTV",
+   "fill": [
+    1.5,
+    15.1
+   ],
+   "bed_at": 48.1
   },
   {
    "type": "clip",

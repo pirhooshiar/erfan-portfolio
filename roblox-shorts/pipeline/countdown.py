@@ -67,10 +67,14 @@ for i,s in enumerate(P['segments']):
       ins+=['-loop','1','-t','2.6','-i',pillp]; fc+=f';[{n}:v]format=rgba,fade=in:st=0.3:d=0.2:alpha=1,fade=out:st=2.3:d=0.3:alpha=1[p];[{last}][p]overlay=W-w-40:40:enable=\'between(t,0.3,2.6)\'[v{n}]'; last=f'v{n}'; n+=1
     af='loudnorm=I=-16:TP=-1.5'
     if s.get('mute')==[[0,99]] and P.get('bed'):  # whole clip muted: play our own music bed instead of silence
-      ins+=['-ss',str(P.get('bed_at',30)),'-i',P['bed']]; fc+=f';[{n}:a]volume=0.35,atrim=0:{b-a},asetpts=PTS-STARTPTS,afade=t=in:d=0.3,afade=t=out:st={max(0,b-a-0.4)}:d=0.4[a]'; n+=1
+      ins+=['-ss',str(s.get('bed_at',P.get('bed_at',30))),'-i',P['bed']]; fc+=f';[{n}:a]volume=0.35,atrim=0:{b-a},asetpts=PTS-STARTPTS,afade=t=in:d=0.3,afade=t=out:st={max(0,b-a-0.4)}:d=0.4[a]'; n+=1
     else:
       for m0,m1 in s.get('mute',[]): af=f"volume=enable='between(t,{m0},{m1})':volume=0,"+af
-      fc+=f';[0:a]{af},afade=t=in:d=0.08,afade=t=out:st={b-a-0.12}:d=0.12[a]'
+      if s.get('fill') and P.get('bed'):  # source goes silent in these windows: lay our music bed under them
+        f0,f1=s['fill']; ins+=['-ss',str(s.get('bed_at',P.get('bed_at',30))),'-i',P['bed']]; ms=int(f0*1000)
+        fc+=f';[{n}:a]volume=0.35,atrim=0:{f1-f0},asetpts=PTS-STARTPTS,afade=t=in:d=0.4,afade=t=out:st={max(0,f1-f0-0.4)}:d=0.4,adelay={ms}|{ms},apad[bd];[0:a][bd]amix=inputs=2:duration=first:normalize=0[mx]'; n+=1
+        fc+=f';[mx]{af},afade=t=in:d=0.08,afade=t=out:st={b-a-0.12}:d=0.12[a]'
+      else: fc+=f';[0:a]{af},afade=t=in:d=0.08,afade=t=out:st={b-a-0.12}:d=0.12[a]'
     run(ins+['-filter_complex',fc,'-map',f'[{last}]','-map','[a]']+ENC+[o]); last_clip=o
   elif t=='react':
     vo=s['vo']; d=dur(vo)+0.7; fr=f'{WK}/fr{i}.png'

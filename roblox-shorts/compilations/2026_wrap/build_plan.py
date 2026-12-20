@@ -19,6 +19,8 @@ SP=[
 ]
 HOLD={('06_rainbow_friends.mp4','04:56.8'):[[5.48,6.72]],('09_animal_hospital.mp4','03:37.3'):[[11.6,13.4]],('09_animal_hospital.mp4','05:50.9'):[[5.6,9.5]]}
 BIGCAM={('02_kick_ball.mp4','00:47.5'),('02_kick_ball.mp4','27:32.6')}
+# source audio drops out here: fill with our music bed (bed_at keeps the track continuous)
+FILL={('01_ink_game.mp4','09:21.5'):{'fill':[20.8,33.0],'bed_at':30},('01_ink_game.mp4','09:57.5'):{'mute':[[0,99]],'bed_at':42.2},('01_ink_game.mp4','11:00.3'):{'fill':[1.5,15.1],'bed_at':48.1}}
 MUTE_ALL={('01_ink_game.mp4','00:46.6'),('01_ink_game.mp4','03:56.5'),('01_ink_game.mp4','04:04.3'),('01_ink_game.mp4','04:07.0')}
 import os
 def ts(t): a,b=t.split(':'); return float(a)*60+float(b)
@@ -49,6 +51,7 @@ for s in SP:
     if (src,a) in BIGCAM: d['cover']=[0,0,610,570]
     if (src,a) in HOLD: d['hold']=HOLD[(src,a)]+d.get('hold',[])
     if (src,a) in MUTE_ALL: d['mute']=[[0,99]]
+    if (src,a) in FILL: d.update(FILL[(src,a)])
     seg.append(d)
   if os.path.exists(V+f'{r}_react.wav'): seg.append({'type':'react','vo':V+f'{r}_react.wav'})
 json.dump({'out':'/home/user/wrap_src/wrap_2026.mp4','work':'/home/user/wrap_src/build','src_dir':'/home/user/wrap_src','bed':'/home/user/erfan-portfolio/roblox-shorts/assets/music/private/numbers.mp3','segments':seg},open('plan.json','w'),indent=1)
