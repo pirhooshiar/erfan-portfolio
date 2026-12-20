@@ -6,16 +6,30 @@
 	What we store (and nothing else; no personal info):
 	    key   "player_<UserId>"
 	    value {
-	        schema   = 1,
-	        owned    = { ShadowBat = true, ... },   -- items the player has
-	        redeemed = { WRAP26 = true, ... },      -- codes the player has used
-	        equipped = "ShadowBat" | nil,           -- the pet that follows them
+	        schema     = 2,
+	        owned      = { ShadowBat = true, ... },   -- items the player has
+	        redeemed   = { WRAP26 = true, ... },      -- codes the player has used
+	        equipped   = "ShadowBat" | nil,           -- the pet that follows them
+	        -- Glow Quests (schema 2):
+	        glow       = 0..100000,                   -- pet Glow (level is worked out, never stored)
+	        questsDone = { KaiFingers = true, ... },
+	        questStep  = { KaiFingers = 3, ... },     -- see Quests.luau
+	        found      = { GrayStar = true, ... },    -- hidden collectibles
+	        unlocked   = { MaxClick = true, ... },    -- quest chapters unlocked by codes
+	        daily      = { day = <UTC day>, streak = <days claimed> },
 	    }
+
+	Migration: schema 1 saves simply have no Glow fields. sanitize() fills
+	them with defaults (0 / empty), and the next save writes schema 2.
+	Nothing is ever removed.
 
 	Safety rules:
 	  * Every DataStore call is wrapped in pcall, with a few retries.
-	  * Saves use UpdateAsync and MERGE (owned and redeemed are unions), so a
+	  * Saves use UpdateAsync and MERGE (owned, redeemed, questsDone, found and
+	    unlocked are unions; glow, questStep and daily take the max), so a
 	    failed load can never wipe what is already saved.
+	  * Star glow is capped per rolling session-hour (Glow.HOURLY_CAP), and
+	    the saved value is clamped again on save.
 	  * If DataStores are not available (for example in Studio without
 	    "Enable Studio Access to API Services"), the game keeps working for
 	    the session and tells the player that progress may not save.
@@ -25,13 +39,14 @@ local DataStoreService = game:GetService("DataStoreService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local Glow = require(ReplicatedStorage.Shared.Glow)
 local Items = require(ReplicatedStorage.Shared.Items)
 
 local DataService = {}
 
 local STORE_NAME = "PlayerData"
 local KEY_PREFIX = "player_"
-local SCHEMA = 1
+local SCHEMA = 2
 local LOAD_RETRIES = 3
 local SAVE_RETRIES = 3
 local AUTOSAVE_SECONDS = 120
@@ -41,6 +56,12 @@ export type Data = {
 	owned: { [string]: boolean },
 	redeemed: { [string]: boolean },
 	equipped: string?,
+	glow: number,
+	questsDone: { [string]: boolean },
+	questStep: { [string]: number },
+	found: { [string]: boolean },
+	unlocked: { [string]: boolean },
+	daily: { day: number, streak: number },
 }
 
 type Session = {
@@ -49,6 +70,10 @@ type Session = {
 	persistent: boolean, -- true if the load worked, so saves are trustworthy
 	dirty: boolean,
 	saving: boolean,
+	startedAt: number, -- os.clock() when the session began
+	baseGlow: number, -- glow right after loading
+	fixedGlow: number, -- once-only glow this session (codes, daily, quests, secrets; not hourly-capped)
+	glowLog: { { number } }, -- { os.clock(), amount } for play glow in the last hour
 }
 
 local sessions: { [Player]: Session } = {}
@@ -64,7 +89,36 @@ local function keyFor(player: Player): string
 end
 
 local function newData(): Data
-	return { schema = SCHEMA, owned = {}, redeemed = {}, equipped = nil }
+	return {
+		schema = SCHEMA,
+		owned = {},
+		redeemed = {},
+		equipped = nil,
+		glow = 0,
+		questsDone = {},
+		questStep = {},
+		found = {},
+		unlocked = {},
+		daily = { day = 0, streak = 0 },
+	}
+end
+
+local MAX_ID_LENGTH = 40
+
+local function isNumber(value: any): boolean
+	return type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge
+end
+
+-- Copies { [string] = true } entries from `source` into `target`.
+local function copyFlags(source: any, target: { [string]: boolean })
+	if type(source) ~= "table" then
+		return
+	end
+	for key, value in source do
+		if type(key) == "string" and #key <= MAX_ID_LENGTH and value == true then
+			target[key] = true
+		end
+	end
 end
 
 -- Turns whatever came out of the DataStore into a clean Data table.
@@ -89,6 +143,28 @@ local function sanitize(raw: any): Data
 	end
 	if type(raw.equipped) == "string" then
 		data.equipped = raw.equipped
+	end
+
+	-- Glow Quests fields (schema 2). Old saves have none of these; the
+	-- defaults from newData() stay, which is the whole migration.
+	if isNumber(raw.glow) then
+		data.glow = math.clamp(math.floor(raw.glow), 0, Glow.MAX_GLOW)
+	end
+	copyFlags(raw.questsDone, data.questsDone)
+	copyFlags(raw.found, data.found)
+	copyFlags(raw.unlocked, data.unlocked)
+	if type(raw.questStep) == "table" then
+		for questId, step in raw.questStep do
+			if type(questId) == "string" and #questId <= MAX_ID_LENGTH and isNumber(step) then
+				data.questStep[questId] = math.clamp(math.floor(step), 0, 1000)
+			end
+		end
+	end
+	if type(raw.daily) == "table" and isNumber(raw.daily.day) and isNumber(raw.daily.streak) then
+		data.daily = {
+			day = math.max(0, math.floor(raw.daily.day)),
+			streak = math.max(0, math.floor(raw.daily.streak)),
+		}
 	end
 	return data
 end
@@ -137,6 +213,10 @@ local function loadPlayer(player: Player)
 		persistent = false,
 		dirty = false,
 		saving = false,
+		startedAt = os.clock(),
+		baseGlow = 0,
+		fixedGlow = 0,
+		glowLog = {},
 	}
 	sessions[player] = session
 
@@ -146,6 +226,7 @@ local function loadPlayer(player: Player)
 		end)
 		if ok then
 			session.data = sanitize(result)
+			session.baseGlow = session.data.glow
 			session.persistent = true
 		else
 			warn("[DataService] Could not load data; this session will merge-save only.")
@@ -192,6 +273,15 @@ function DataService.save(player: Player): boolean
 	local redeemed = table.clone(session.data.redeemed)
 	local equipped = session.data.equipped
 	local trustEquipped = session.persistent
+	local questsDone = table.clone(session.data.questsDone)
+	local questStep = table.clone(session.data.questStep)
+	local found = table.clone(session.data.found)
+	local unlocked = table.clone(session.data.unlocked)
+	local daily = table.clone(session.data.daily)
+	-- Clamp on save: never more glow than this session could fairly earn.
+	local hours = math.floor((os.clock() - session.startedAt) / 3600) + 1
+	local allowed = session.baseGlow + session.fixedGlow + Glow.HOURLY_CAP * hours
+	local glow = math.clamp(session.data.glow, 0, math.min(allowed, Glow.MAX_GLOW))
 
 	local ok = withRetries(SAVE_RETRIES, "save " .. keyFor(player), function()
 		return (store :: DataStore):UpdateAsync(keyFor(player), function(old)
@@ -206,6 +296,24 @@ function DataService.save(player: Player): boolean
 			-- or if the player picked something this session.
 			if trustEquipped or equipped ~= nil then
 				merged.equipped = equipped
+			end
+			merged.glow = math.max(merged.glow, glow)
+			for questId in questsDone do
+				merged.questsDone[questId] = true
+			end
+			for questId, step in questStep do
+				merged.questStep[questId] = math.max(merged.questStep[questId] or 0, step)
+			end
+			for secretId in found do
+				merged.found[secretId] = true
+			end
+			for questId in unlocked do
+				merged.unlocked[questId] = true
+			end
+			if daily.day > merged.daily.day then
+				merged.daily = { day = daily.day, streak = math.max(daily.streak, merged.daily.streak) }
+			elseif daily.day == merged.daily.day then
+				merged.daily.streak = math.max(daily.streak, merged.daily.streak)
 			end
 			merged.schema = SCHEMA
 			return merged
@@ -277,6 +385,90 @@ function DataService.setEquipped(player: Player, itemId: string?)
 	local session = sessions[player]
 	if session then
 		session.data.equipped = itemId
+		session.dirty = true
+	end
+end
+
+---------------------------------------------------------------------------
+-- Glow Quests helpers. Only server code calls these; amounts are always
+-- decided on the server.
+---------------------------------------------------------------------------
+
+-- Adds Glow and returns how much was really added.
+-- Repeatable glow (exempt = false, i.e. Cheer Stars) is capped at
+-- Glow.HOURLY_CAP per rolling hour. Fixed, once-only grants (codes, Daily
+-- Cheer, quest rewards, hidden collectibles) pass exempt = true.
+function DataService.addGlow(player: Player, amount: number, exempt: boolean?): number
+	local session = sessions[player]
+	if not session or not session.ready or not isNumber(amount) then
+		return 0
+	end
+	amount = math.floor(amount)
+	if amount <= 0 then
+		return 0
+	end
+	if exempt then
+		session.fixedGlow += amount
+	else
+		local now = os.clock()
+		local kept = {}
+		local used = 0
+		for _, entry in session.glowLog do
+			if now - entry[1] < 3600 then
+				table.insert(kept, entry)
+				used += entry[2]
+			end
+		end
+		session.glowLog = kept
+		local room = Glow.HOURLY_CAP - used
+		if room <= 0 then
+			return 0
+		end
+		amount = math.min(amount, room)
+		table.insert(kept, { now, amount })
+	end
+	local before = session.data.glow
+	session.data.glow = math.min(before + amount, Glow.MAX_GLOW)
+	session.dirty = true
+	return session.data.glow - before
+end
+
+function DataService.setQuestStep(player: Player, questId: string, step: number)
+	local session = sessions[player]
+	if session and session.ready then
+		session.data.questStep[questId] = step
+		session.dirty = true
+	end
+end
+
+function DataService.markQuestDone(player: Player, questId: string)
+	local session = sessions[player]
+	if session and session.ready then
+		session.data.questsDone[questId] = true
+		session.dirty = true
+	end
+end
+
+function DataService.markFound(player: Player, secretId: string)
+	local session = sessions[player]
+	if session and session.ready then
+		session.data.found[secretId] = true
+		session.dirty = true
+	end
+end
+
+function DataService.unlockQuest(player: Player, questId: string)
+	local session = sessions[player]
+	if session and session.ready then
+		session.data.unlocked[questId] = true
+		session.dirty = true
+	end
+end
+
+function DataService.setDaily(player: Player, day: number, streak: number)
+	local session = sessions[player]
+	if session and session.ready then
+		session.data.daily = { day = day, streak = streak }
 		session.dirty = true
 	end
 end

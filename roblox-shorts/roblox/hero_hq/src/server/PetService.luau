@@ -14,12 +14,17 @@
 
 	Glow: when the player jumps, their client fires PetJumped. The server then
 	tints the pet gold and turns its light up for a moment, so everyone sees it.
+
+	Glow levels (Glow Quests): the pet also shows its owner's Glow level all the
+	time (PetModels.applyGlowLevel). GlowService calls PetService.refreshGlow
+	when the level changes.
 ]]
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 
+local Glow = require(ReplicatedStorage.Shared.Glow)
 local Items = require(ReplicatedStorage.Shared.Items)
 local PetModels = require(ReplicatedStorage.Shared.PetModels)
 local DataService = require(script.Parent.DataService)
@@ -36,6 +41,7 @@ local petsFolder: Folder
 local activePets: { [Player]: Model } = {}
 local lastGlow: { [Player]: number } = {}
 local equipLimiter = RateLimiter.new(10, 30, 0.5)
+local jumpLimiter = RateLimiter.new(120, 60, 0.2)
 
 local function getRoot(player: Player): BasePart?
 	local character = player.Character
@@ -55,6 +61,19 @@ function PetService.despawn(player: Player)
 	local target = root and root:FindFirstChild(TARGET_NAME)
 	if target then
 		target:Destroy()
+	end
+end
+
+local function glowLevelFor(player: Player): number
+	local data = DataService.get(player)
+	return if data then Glow.levelFor(data.glow) else 1
+end
+
+-- Re-applies the Glow level look to the player's pet (if it is out).
+function PetService.refreshGlow(player: Player)
+	local model = activePets[player]
+	if model and model.Parent then
+		PetModels.applyGlowLevel(model, glowLevelFor(player))
 	end
 end
 
@@ -105,6 +124,7 @@ function PetService.spawn(player: Player, itemId: string)
 	model.Name = tostring(player.UserId)
 	model:SetAttribute("OwnerUserId", player.UserId)
 	model:SetAttribute("ItemId", itemId)
+	PetModels.applyGlowLevel(model, glowLevelFor(player))
 	model.Parent = petsFolder
 
 	-- Let the owner's device simulate it, for the smoothest motion.
@@ -153,7 +173,8 @@ function PetService.glow(player: Player)
 		local tweenUp = TweenService:Create(light, up, { Brightness = 4 })
 		tweenUp.Completed:Connect(function(state)
 			if state == Enum.PlaybackState.Completed then
-				TweenService:Create(light, down, { Brightness = 0 }):Play()
+				local base = light:GetAttribute("BaseBrightness")
+				TweenService:Create(light, down, { Brightness = if type(base) == "number" then base else 0 }):Play()
 			end
 		end)
 		tweenUp:Play()
@@ -214,6 +235,9 @@ function PetService.init()
 	end)
 
 	petJumped.OnServerEvent:Connect(function(player: Player)
+		if not jumpLimiter:check(player.UserId) then
+			return
+		end
 		PetService.glow(player)
 	end)
 
@@ -245,6 +269,7 @@ function PetService.init()
 		PetService.despawn(player)
 		lastGlow[player] = nil
 		equipLimiter:clear(player.UserId)
+		jumpLimiter:clear(player.UserId)
 	end)
 
 	-- Safety net: if a pet ever gets stuck far away, snap it back.

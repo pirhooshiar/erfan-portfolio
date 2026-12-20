@@ -19,6 +19,10 @@
 	NPCs.build() only makes the models, so it is safe to run from the Studio
 	command bar in Edit mode to "bake" them into the place.
 	NPCs.init() builds any that are missing and wires up talking + idling.
+
+	Quests: NPCs.setTalkHandler(fn) lets QuestService answer a talk first.
+	fn(player, npcId) returns a line to say (quest / Daily Cheer text) or nil
+	to fall back to the NPC's normal lines.
 ]]
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -29,6 +33,14 @@ local RigBuilder = require(script.Parent.RigBuilder)
 
 local C = Layout.Colors
 local NPCs = {}
+
+type TalkHandler = (Player, string) -> string?
+local talkHandler: TalkHandler? = nil
+
+-- QuestService plugs in here. Only one handler; the last one set wins.
+function NPCs.setTalkHandler(handler: TalkHandler?)
+	talkHandler = handler
+end
 
 local FOLDER_NAME = "HeroNPCs"
 local IDLE_ANIMATION = "rbxassetid://180435571" -- Roblox's built-in R6 idle
@@ -637,14 +649,28 @@ local function wire(model: Model, def: NpcDef)
 
 	local nextLine = 1
 	local busyUntil = 0
-	(prompt :: ProximityPrompt).Triggered:Connect(function()
+	(prompt :: ProximityPrompt).Triggered:Connect(function(player: Player)
+		-- Quests first: a quest line always shows, even if the NPC just spoke.
+		local questLine: string? = nil
+		if talkHandler then
+			local ok, line = pcall(talkHandler, player, def.id)
+			if ok and type(line) == "string" then
+				questLine = line
+			elseif not ok then
+				warn("[NPCs] talk handler error: " .. tostring(line))
+			end
+		end
 		local now = os.clock()
-		if now < busyUntil then
+		if now < busyUntil and not questLine then
 			return
 		end
 		busyUntil = now + 1.2
-		showBubble(model, def.lines[nextLine])
-		nextLine = nextLine % #def.lines + 1
+		if questLine then
+			showBubble(model, questLine)
+		else
+			showBubble(model, def.lines[nextLine])
+			nextLine = nextLine % #def.lines + 1
+		end
 		if wave and def.id ~= "Kai" then -- Kai's arm is busy holding his foam finger
 			wave:Play(0.2)
 		end

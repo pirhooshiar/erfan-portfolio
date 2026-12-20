@@ -3,6 +3,7 @@
 A small, free Roblox game for the Blokko channel. It is two things at once:
 
 1. **A hangout game.** Brightville has a town plaza (with a stadium edge, a giant screen and a Ferris wheel) and a school gym (with bleachers, a scoreboard and a climbable rope). Blokko, Max Shine, Gloom and Kai stand around and talk when you use their prompt. A code box gives free rewards: `WRAP26` unlocks **Gloom's Shadow Bat**, a pet that follows you and glows gold when you jump.
+   **Glow Quests** give a reason to stay: grab your own spinning gold **Cheer Stars** (+1 Glow each, they come back after 45 s), do quests for Kai, Gloom and Max Shine (+30 Glow each), get Blokko's **Daily Cheer** (+25 Glow, the "Day N" streak pauses on missed days and never resets) and find 2 hidden secrets (+20 Glow each). Glow fills a bar at the bottom of the screen and levels your pet from 1 (gray) to 5 ("Fully Cheered" gold aura).
 2. **A film set.** `CameraRig` has named, repeatable camera moves for recording smooth in-engine shots.
 
 Kid-safe: no combat, no purchases, no chat features added, no personal info collected.
@@ -16,6 +17,9 @@ src/shared/    -> ReplicatedStorage.Shared
   Items.luau                    the collectable items (4 Collection slots)
   PetModels.luau                builds pets from parts (Shadow Bat)
   Geometry.luau                 triangle/star helpers made of WedgeParts
+  Glow.luau                     Glow levels, reward amounts, hourly cap
+  Quests.luau                   the Glow Quests (text, counts, rewards, chapters)
+  QuestSpots.luau               ONE table of star / quest item / secret positions
 src/server/    -> ServerScriptService.HeroHQ
   Main.server.luau              entry point
   WorldBuilder.luau             builds Brightville from code
@@ -25,9 +29,13 @@ src/server/    -> ServerScriptService.HeroHQ
   CodeService.luau              "Codes" DataStore lookups, validation, rate limiting
   PetService.luau               pet spawning, smooth follow, jump glow
   RateLimiter.luau
+  games/GlowService.luau        Glow Quests remotes, granting Glow, pet glow refresh
+  games/StarService.luau        Cheer Stars (server checks)
+  games/QuestService.luau       NPC quests, Daily Cheer, hidden secrets, chapter unlocks
 src/client/    -> StarterPlayerScripts.HeroHQClient
   HUD.client.luau               CODES / COLLECTION / PET buttons and panels
   PetClient.client.luau         pet bob + jump signal
+  GlowQuests.client.luau        stars, quest items, markers, Glow bar, quest tracker, cards
   WorldFX.client.luau           Ferris wheel spin, screen ticker, glove counter
 src/filmset/   -> ReplicatedStorage.FilmSet
   CameraRig.luau                Studio-only preset camera shots
@@ -113,8 +121,19 @@ Codes live in the DataStore **`Codes`** (default scope `global`):
 |---|---|
 | `WRAP26` | `{"itemId": "ShadowBat", "active": true}` |
 
+A code can give an item, a Glow amount, a quest chapter, or a mix (at least one):
+
+| value | gives |
+|---|---|
+| `{"itemId": "ShadowBat", "active": true}` | the item |
+| `{"glow": 50, "active": true}` | +50 Glow (1–1000) |
+| `{"questId": "MaxClick", "glow": 50, "active": true}` | unlocks the quest chapter, plus +50 Glow |
+| `{"itemId": "ShadowBat", "glow": 25, "active": true}` | the item, plus +25 Glow |
+
 Rules:
 - The key must be UPPERCASE letters and numbers, 3–20 characters.
+- `questId` must be a `chapter = true` quest in `src/shared/Quests.luau` (`MaxClick` is the example chapter). An unknown `questId` also says "coming soon" and the code is not marked as used.
+- Nothing is given unless every part of the code is valid.
 - `itemId` must be an item that exists in `src/shared/Items.luau`. A code for an item that isn't in the game yet tells players "coming soon", and it isn't marked as used.
 - A DataStore entry always beats the built-in default table. Setting `"active": false` switches a code off, even `WRAP26`.
 - The server caches each code for about 60 seconds, so a change goes live within a minute.
@@ -136,7 +155,12 @@ curl "https://apis.roblox.com/cloud/v2/universes/$UNIVERSE_ID/data-stores/Codes/
   -H "x-api-key: $ROBLOX_API_KEY"
 ```
 
-Or use the helper: `tools/codes.sh set $UNIVERSE_ID GLOOM ShadowBat` (also `get` and `list`).
+Or use the helper: `tools/codes.sh set $UNIVERSE_ID GLOOM ShadowBat` (also `set-glow`, `set-quest`, `get` and `list`):
+
+```bash
+tools/codes.sh set-glow  $UNIVERSE_ID CHEER50 50
+tools/codes.sh set-quest $UNIVERSE_ID CLICK26 MaxClick 50
+```
 
 If the v2 endpoint is unavailable, the older v1 API works too. It needs a `content-md5` header (base64 MD5 of the exact body):
 
@@ -152,7 +176,7 @@ curl -X POST \
 ```
 
 **Order for each episode:**
-1. If it's a NEW item: add it to `Items.luau` and add a builder in `PetModels`, then publish.
+1. If it's a NEW item: add it to `Items.luau` and add a builder in `PetModels`, then publish. If it's a NEW quest chapter: add it to `Quests.luau` (`chapter = true`) and its spots to `QuestSpots.items`, then publish.
 2. Add the code via Open Cloud.
 3. Test the code in the live game.
 4. Only then put the code in the video and the pinned comment.
@@ -215,8 +239,9 @@ Recording tips:
 
 ## Data and privacy
 
-- `PlayerData` key `player_<UserId>` stores only `owned`, `redeemed`, `equipped` and a schema number.
+- `PlayerData` key `player_<UserId>` stores only `owned`, `redeemed`, `equipped`, a schema number (now 2), and the Glow Quests progress: `glow`, `questsDone`, `questStep`, `found`, `unlocked` and `daily` (`{day, streak}`). Schema 1 saves are migrated on load by filling in the defaults.
 - Saves merge, so they never wipe data. Every DataStore call is wrapped in `pcall` with retries.
+- Glow Quests anti-cheat: the client only says "I reached star 7 / item 3 / secret X"; the server checks range (10 studs), respawn time, order, a 2 s gap between quest steps, at most 40 stars a minute and 1,500 star Glow per session-hour. Every remote is rate limited.
 - If Roblox sends a "Right to Erasure" request for a user, delete that key:
 
 ```bash
