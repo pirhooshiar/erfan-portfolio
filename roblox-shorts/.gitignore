@@ -15,3 +15,6 @@ episodes/*/rejected/
 episodes/*/.qc/
 episodes/*/.punch/*.wav
 *.wav
+compilations/*/art/
+compilations/**/*.mp4
+compilations/**/*.mp3
