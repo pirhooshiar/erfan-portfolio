@@ -25,3 +25,7 @@ Read this first in a new session.
 - Kid-safe: no combat; no random/loot-box sales; fixed-price cosmetics only, later.
 
 See also: ROBLOX_GAME_SETUP.md, research/2026-12-20_sanji_roblox_game_analysis.md, scripts/2026-12-20/series_hero/SERIES_FINAL.md.
+
+## Direction update (Dec 20, later)
+Hero HQ is BOTH the free-item game AND our film set. Build Brightville with 1–2 lively locations (the stadium/plaza and the school gym from the hero series) plus the hero-series characters as rigged NPCs. Record smooth in-engine shots there (walks, crowds, wide shots, 2-character shots). Use Higgsfield only for the big emotional or action moments, starting from in-game screenshots so the look matches. Every storyboard must pass the 6 checks in RETENTION_PLAYBOOK.md ("lessons from the laSenu breakdown").
+First production: hero series Part 1 ("One Cheer"), with the end-of-video code reward.
