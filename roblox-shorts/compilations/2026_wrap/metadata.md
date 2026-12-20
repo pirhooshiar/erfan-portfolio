@@ -8,21 +8,20 @@
 
 ## Countdown format (#10 to #1)
 Each spot is about 1.5–2 min of clips, opened by a rank card (pipeline/rank_card.py, 0 credits).
-Source videos (exact links, views on Dec 20). Only 4 creators to ask: Foltyn, Folix, Tyro Gaming, BlockSoup.
-| # | Game | Creator | Video | Backup |
-|---|---|---|---|---|
-| 10 | Mukbang | Foltyn | youtube.com/watch?v=P7myjJ_nK1s ✅ owner sent | Kat: Nlnkxg5uzQA |
-| 9 | Animal Hospital | Foltyn | youtube.com/watch?v=8jpDxbX7t00 ✅ owner sent | Tyler & Snowi: G4x7Zjuubnk |
-| 8 | Build a Boat | BlockSoup | youtube.com/watch?v=ZFzk8Mff7D0 (7.9M) | none |
-| 7 | Scary Shawarma | Foltyn | youtube.com/watch?v=cvTwktQvEig (9.4M) | Foltyn Kick Ball to Space: IaqQeBs6xL0 |
-| 6 | Rainbow Friends | Folix | youtube.com/watch?v=8-EHKX4IUi4 (6.0M) | none |
-| 5 | 99 Nights in the Forest | Folix | youtube.com/watch?v=p7XUepuhQ9A (#6, 6.5M) | Folix #7: hdtmfCxgNp8 |
-| 4 | Knockout | Quimic | youtube.com/watch?v=kMlJTmbpNWw | kwesow: _tNRz1b1FJE |
-| 3 | A Desert Trip | Folix | youtube.com/watch?v=EJe3VwKPfsQ (#5, 10.7M) | Folix #4: gCgjZzbhGEA |
-| 2 | Break Your Bones | Tyro Gaming | youtube.com/watch?v=krGzXubLDSU (22.6M) | none |
-| 1 | Ink Game | GibbsonTV | youtube.com/watch?v=hCnsaahr2cc (32.5M) | this is an ANIMATION (a made short film), not gameplay; needs extra-clear permission, or swap in Folix Desert Trip #4 |
-Note: these were sorted from a view-count search, not read video by video. Knockout (#4) adds a 5th creator; swap in Foltyn Kick Ball to Space to stay at 4.
-YouTube blocks downloads from this server (bot check), and we don't use cookies. The owner downloads the files or gets them from the creators.
+FINAL source list (owner confirmed Dec 20). 7 creators to credit and ask: Foltyn, BlockSoup, Folix, Quimic, Tyro Gaming, GibbsonTV.
+| # | Game | Creator | Video |
+|---|---|---|---|
+| 10 | Mukbang | Foltyn | youtube.com/watch?v=P7myjJ_nK1s |
+| 9 | Animal Hospital | Foltyn | youtube.com/watch?v=8jpDxbX7t00 |
+| 8 | Build a Boat | BlockSoup | youtube.com/watch?v=ZFzk8Mff7D0 |
+| 7 | Scary Shawarma | Foltyn | youtube.com/watch?v=cvTwktQvEig |
+| 6 | Rainbow Friends | Folix | youtube.com/watch?v=8-EHKX4IUi4 |
+| 5 | 99 Nights in the Forest | Folix (Memes #4) | youtube.com/watch?v=S8rP7WO-B6o |
+| 4 | Knockout | Quimic (#1) | youtube.com/watch?v=a0P2pBclNEw |
+| 3 | A Desert Trip | Folix (#1) | youtube.com/watch?v=xDM9U-QPlak |
+| 2 | Break Your Bones | Tyro Gaming | youtube.com/watch?v=krGzXubLDSU |
+| 1 | Ink Game | GibbsonTV (animation; owner kept it) | youtube.com/watch?v=hCnsaahr2cc |
+YouTube blocks downloads from this server (bot check), and we don't use cookies. The owner downloads the files and shares them (a Google Drive folder works).
 
 ## Title ideas
 - TOP 10 Funniest ROBLOX Moments of 2026 (MEMES) 😂
