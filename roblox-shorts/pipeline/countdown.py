@@ -8,7 +8,7 @@ plan = {"out": "...mp4", "work": "dir", "segments": [
 ]}
 Every segment is rendered to 1920x1080 30 fps, AAC 48 kHz stereo, loudness -16 LUFS, then concatenated.
 Code-made graphics only (0 credits)."""
-import json, sys, os, subprocess
+import json, sys, os, subprocess, hashlib
 from PIL import Image, ImageDraw, ImageFont
 P=json.load(open(sys.argv[1])); WK=P['work']; os.makedirs(WK,exist_ok=True)
 HERE=os.path.dirname(os.path.abspath(__file__)); SRC=P.get('src_dir','.')
@@ -43,7 +43,8 @@ pillp=pill('#1 IS CRAZY','👀',(120,60,255,235),path=f'{WK}/pill.png')
 stayp=pill('STAY FOR #1','😳',(255,40,90,240),size=96,path=f'{WK}/stay.png')
 parts=[]; last_clip=None
 for i,s in enumerate(P['segments']):
-  o=f'{WK}/seg{i:03d}.mp4'; parts.append(o)
+  key=json.dumps(s,sort_keys=True)+(last_clip or '' if s['type']=='react' else '')
+  o=f"{WK}/seg_{s['type']}_{hashlib.md5(key.encode()).hexdigest()[:10]}.mp4"; parts.append(o)
   if os.path.exists(o) and not P.get('force'): 
     if s['type']=='clip': last_clip=o
     continue

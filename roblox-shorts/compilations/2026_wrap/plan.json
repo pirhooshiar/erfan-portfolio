@@ -808,6 +808,173 @@
   },
   {
    "type": "card",
+   "rank": 2,
+   "title": "KICK BALL TO SPACE",
+   "credit": "@Foltyn",
+   "vo": "/home/user/wrap_src/vo/2_card.wav"
+  },
+  {
+   "type": "clip",
+   "src": "02_kick_ball.mp4",
+   "start": "00:06.6",
+   "end": "00:14.8",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    470,
+    425
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "02_kick_ball.mp4",
+   "start": "00:18.0",
+   "end": "00:26.4",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    470,
+    425
+   ],
+   "pill": true
+  },
+  {
+   "type": "clip",
+   "src": "02_kick_ball.mp4",
+   "start": "00:47.5",
+   "end": "00:57.8",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    470,
+    425
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "02_kick_ball.mp4",
+   "start": "02:28.2",
+   "end": "02:35.6",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    470,
+    425
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "02_kick_ball.mp4",
+   "start": "02:37.5",
+   "end": "02:55.0",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    470,
+    425
+   ],
+   "pill": true
+  },
+  {
+   "type": "clip",
+   "src": "02_kick_ball.mp4",
+   "start": "03:03.5",
+   "end": "03:14.0",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    470,
+    425
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "02_kick_ball.mp4",
+   "start": "07:08.0",
+   "end": "07:30.6",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    470,
+    425
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "02_kick_ball.mp4",
+   "start": "10:20.5",
+   "end": "10:42.0",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    470,
+    425
+   ],
+   "pill": true
+  },
+  {
+   "type": "clip",
+   "src": "02_kick_ball.mp4",
+   "start": "12:01.6",
+   "end": "12:11.6",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    470,
+    425
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "02_kick_ball.mp4",
+   "start": "23:07.0",
+   "end": "23:14.8",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    470,
+    425
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "02_kick_ball.mp4",
+   "start": "23:28.0",
+   "end": "23:35.3",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    470,
+    425
+   ],
+   "pill": true
+  },
+  {
+   "type": "clip",
+   "src": "02_kick_ball.mp4",
+   "start": "27:32.6",
+   "end": "28:02.1",
+   "credit": "@Foltyn",
+   "cover": [
+    0,
+    0,
+    470,
+    425
+   ]
+  },
+  {
+   "type": "card",
    "rank": 1,
    "title": "INK GAME",
    "credit": "@GibbsonTV",
