@@ -187,7 +187,7 @@ end
 	Collection preview. If a mesh fails to load, the part-built pet is used.
 ]]
 PetModels.MESH_ASSETS = {
-	ShadowBat = { assetId = 127603127312776, height = 2, yaw = math.pi },
+	ShadowBat = { assetId = 127603127312776, height = 2, yaw = 0 },
 } :: { [string]: { assetId: number, height: number, yaw: number } }
 
 local MESH_FOLDER = "PetMeshes"
