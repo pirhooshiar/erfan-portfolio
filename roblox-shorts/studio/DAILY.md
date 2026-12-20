@@ -1,5 +1,23 @@
 # Daily studio log
 
+## Sun Dec 20, 2026 (7:41 AM run)
+
+**Morning data (public RSS; the API key gets 401 on search: it needs OAuth, not a key):** Sneeze 1,166 views / 49 likes in 15 h (fastest start yet, posted 4:50 PM ET Sat). United parade 923 / 22. Nightmare 1,308 / 63 (stalled). Compilation "Don't Turn Around…" 11 views (new thumbnail + title from the owner this morning). VAR is private.
+
+**Episodes**
+| Episode | State | Length | Clips | Credits |
+|---|---|---|---|---|
+| ep18 Ten Times | **made**, post today ~4:15 PM ET | 84.8 s | 27/27 (+1 QC reroll) | 108 clips (+64.5 storyboard, ~37 refs) |
+
+Credits left: **~730** of 3,000.
+
+**Script Factory (Story Critic v3):** 1 writer wrote 4 new stories in the owner's lanes; a blind hard critic judged them with yesterday's backup, anonymously.
+- MAIN for Mon: **Say It First v2** (invisible kid, pencil-sharpener twist). #1 of 5 (99), fixes applied, fresh blind cold viewer **PASS 102/120**.
+- BACKUP: School Photo (97, needs one fix). Rejected: Backpack for Two (Gate 1+2 FAIL), Feet Walk You to Your Crush (twist obvious by line 11), Gold Stars (middle stalls).
+- **Sharpest analyst note:** "Move the pencil clue to line 1, it arrives at 37 s" (the plant now lands in the first 3 seconds).
+
+**Thumbnail:** compilation thumbnail remade (one wide picture, one headline); owner picked "Don't Turn Around". 3 credits.
+
 ## Sat Dec 19, 2026 (7:41 AM ET run)
 
 **Morning data:** the YouTube Data API key isn't configured on this environment (401, "credentials missing"). Fallback scrapetube + oEmbed listed 7 public Shorts with titles; view counts were blocked by YouTube (429), not retried. Likes seen: Worst Nightmare (ep07, posted Fri) 63, Pet/Snail 49. No Studio exports from the owner.

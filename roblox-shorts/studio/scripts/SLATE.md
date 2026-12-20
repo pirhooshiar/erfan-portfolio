@@ -5,6 +5,20 @@ Only Certified Fresh scripts go here. Budget note: one animated episode costs ~1
 
 Dec 19: Mon–Tue scripts now point to the `_clear` versions (owner jokes/story rules + clarity pass; Door Says Four sister renamed to Mia, since TTS couldn't say "Ivy"). No trimming needed anymore: all are ≤ 90 s at the real voice pace.
 
+## Dec 20 slate (owner rules now: harder critics = Story Critic v3 gates; crush / popular kids / invisible kid; NO brother/sister stories; owner sees only the final certified story)
+
+| Day | Main | Backup | Status (Sun Dec 20, ~8 AM ET) |
+|---|---|---|---|
+| Sun Dec 20, ~4:15 PM ET | **ep18 "Ten Times"** (`episodes/ep18_ten_times/`, 84.8 s, 27 Grok Lite clips, v3 PASS 95/120) | Say It First (below) | **made, ready to post** |
+| Mon Dec 21 | **"In This World, If Nobody Says Your Name, You Disappear… 👻"** Say It First v2 (`2026-12-20/final/say_it_first_v2.txt`), invisible kid → somebody, kid-safe crush. Blind hard critic #1 of 5, fresh blind cold viewer **PASS 102/120** | School Photo (`2026-12-20/writers/w4.txt`, 97/120, needs the L22–24 fix; friendship, not crush) | needs narration, storyboard, owner OK, ~110 credits |
+| Tue Dec 22 | Rewind a Year (`2026-12-18/factory/final/08_rewind_a_year_clear.txt`): certified under the OLD critics, must re-pass v3 gates first | Gold Stars (`w3.txt`, 88, needs the L21–25 stall fix + crush planted) | factory |
+| Wed Dec 23 – Sat Dec 26 | open: tomorrow's factory rounds fill these in the owner's lanes | — | |
+| Fri Dec 25 (Christmas) | no new spend; Week 2 compilation candidate | | |
+
+Dropped (owner Dec 19–20): Two of My Brother, Door Says Four (brother/sister lane is out); Birthday Swap ep08 and Ronaldo ep12 shelved for compilations; VAR set private.
+Credits left: **~730** of 3,000.
+
+### Old table (Dec 19, kept for history)
 | Day | Main | Backup | Status (Dec 19, 7:41 AM ET) |
 |---|---|---|---|
 | Fri Dec 18, **late afternoon (owner, ~4 PM ET)** | **ep07** "Your Worst Nightmare Becomes Your Superpower" (animated, re-voiced v3, 72.8 s) | Blokko Pt 2 (lie world) | **ready to post** |
