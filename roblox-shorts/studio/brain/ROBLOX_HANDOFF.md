@@ -29,3 +29,11 @@ See also: ROBLOX_GAME_SETUP.md, research/2026-12-20_sanji_roblox_game_analysis.m
 ## Direction update (Dec 20, later)
 Hero HQ is BOTH the free-item game AND our film set. Build Brightville with 1–2 lively locations (the stadium/plaza and the school gym from the hero series) plus the hero-series characters as rigged NPCs. Record smooth in-engine shots there (walks, crowds, wide shots, 2-character shots). Use Higgsfield only for the big emotional or action moments, starting from in-game screenshots so the look matches. Every storyboard must pass the 6 checks in RETENTION_PLAYBOOK.md ("lessons from the laSenu breakdown").
 First production: hero series Part 1 ("One Cheer"), with the end-of-video code reward.
+
+## Publishing (works, 2026-12-20)
+- `rojo build roblox-shorts/roblox/hero_hq/default.project.json -o hero_hq.rbxl`, then POST it to
+  `https://apis.roblox.com/universes/v1/10791657493/places/139666384880541/versions?versionType=Published`
+  (Content-Type application/octet-stream). First success: version 10.
+- It fails with "Server is busy" while the place is open in Studio (Team Create session). Studio closed = it works.
+- Shadow Bat mesh: asset 127603127312776 (uploaded via Open Cloud Assets API, approved). Loaded at runtime by InsertService.
+- Codes live in the "Codes" DataStore; `tools/codes.sh` works (key has datastore control + objects scopes).
