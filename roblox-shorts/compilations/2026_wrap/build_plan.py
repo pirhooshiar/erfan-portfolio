@@ -38,5 +38,5 @@ for s in SP:
     if (src,a) in MUTE_ALL: d['mute']=[[0,99]]
     seg.append(d)
   if os.path.exists(V+f'{r}_react.wav'): seg.append({'type':'react','vo':V+f'{r}_react.wav'})
-json.dump({'out':'/home/user/wrap_src/wrap_2026.mp4','work':'/home/user/wrap_src/build','src_dir':'/home/user/wrap_src','segments':seg},open('plan.json','w'),indent=1)
+json.dump({'out':'/home/user/wrap_src/wrap_2026.mp4','work':'/home/user/wrap_src/build','src_dir':'/home/user/wrap_src','bed':'/home/user/erfan-portfolio/roblox-shorts/assets/music/private/numbers.mp3','segments':seg},open('plan.json','w'),indent=1)
 print(len(seg),'segments')

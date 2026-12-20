@@ -2,6 +2,7 @@
  "out": "/home/user/wrap_src/wrap_2026.mp4",
  "work": "/home/user/wrap_src/build",
  "src_dir": "/home/user/wrap_src",
+ "bed": "/home/user/erfan-portfolio/roblox-shorts/assets/music/private/numbers.mp3",
  "segments": [
   {
    "type": "video",
