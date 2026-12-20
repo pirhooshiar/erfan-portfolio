@@ -35,5 +35,6 @@ local QuestService = require(script.Parent.games.QuestService)
 step("GlowService", GlowService.init)
 step("StarService", StarService.init)
 step("QuestService", QuestService.init)
+step("FilmService", require(script.Parent.FilmService).init)
 
 print("[HeroHQ] Brightville is ready.")

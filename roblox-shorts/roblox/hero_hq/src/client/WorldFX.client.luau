@@ -53,7 +53,13 @@ if ferris then
 
 		local angle = 0
 		RunService.RenderStepped:Connect(function(dt)
-			angle += dt * WHEEL_SPEED
+			-- Film set: a scene can hold the wheel at a fixed angle.
+			local held = workspace:GetAttribute("FilmWheelAngle")
+			if type(held) == "number" then
+				angle = held
+			else
+				angle += dt * WHEEL_SPEED
+			end
 			wheel:PivotTo(basePivot * CFrame.Angles(0, 0, angle))
 			for _, cart in carts do
 				local a = cart.angle0 + angle

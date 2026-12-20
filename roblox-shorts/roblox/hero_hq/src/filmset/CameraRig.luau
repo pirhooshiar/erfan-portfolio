@@ -28,6 +28,12 @@
 	Shots can also be functions that build one of the above at play time
 	(used for anything that depends on where the player or their pet is).
 
+	Film scenes (FilmDirector, keys 1-9 / 0 / Shift+1-9) use two more helpers:
+	  CameraRig.sampleKeys(keys, t, resolve)  -- keyframed path, see below
+	  CameraRig.evaluate(name, alpha)         -- a preset's frame at 0..1
+	and set CameraRig.liveAllowed = true once the server has confirmed the
+	owner, so these presets also work for the owner in the live game.
+
 	Options for play():
 	  duration   - override the shot length in seconds
 	  fov        - override the field of view
@@ -289,8 +295,11 @@ local hiddenParts: { BasePart } = {}
 local promptsWereEnabled = true
 local finishedSignal = Instance.new("BindableEvent")
 
+-- Set by the FilmDirector after the server confirms the owner (live game).
+CameraRig.liveAllowed = false
+
 local function isAllowed(): boolean
-	if not RunService:IsStudio() then
+	if not RunService:IsStudio() and not CameraRig.liveAllowed then
 		warn("[CameraRig] Studio only.")
 		return false
 	end
@@ -407,6 +416,72 @@ local function everyFrame(callback: (number) -> ()): RBXScriptConnection
 		return RunService.RenderStepped:Connect(callback)
 	end
 	return RunService.Heartbeat:Connect(callback)
+end
+
+---------------------------------------------------------------------------
+-- Film-scene helpers (keyframed paths)
+---------------------------------------------------------------------------
+
+-- One camera keyframe. `pos` / `look` are Vector3s, or anything `resolve`
+-- turns into a Vector3 (the scene player uses actor-relative points).
+-- `ease` shapes the move INTO this key: "inout" (default), "in", "out", "linear".
+export type CameraKey = { t: number, pos: any, look: any, fov: number?, ease: string? }
+
+local EASES = {
+	inout = { Enum.EasingStyle.Sine, Enum.EasingDirection.InOut },
+	["in"] = { Enum.EasingStyle.Sine, Enum.EasingDirection.In },
+	out = { Enum.EasingStyle.Sine, Enum.EasingDirection.Out },
+	quadout = { Enum.EasingStyle.Quad, Enum.EasingDirection.Out },
+}
+
+-- Samples a keyframed path at time t (seconds). Returns the camera CFrame and
+-- the FOV (nil if no key sets one).
+function CameraRig.sampleKeys(keys: { CameraKey }, t: number, resolve: ((any) -> Vector3)?): (CFrame, number?)
+	local function point(p: any): Vector3
+		if typeof(p) == "Vector3" then
+			return p
+		end
+		return if resolve then resolve(p) else Vector3.zero
+	end
+	local a, b = keys[1], keys[1]
+	for i = 1, #keys - 1 do
+		if t >= keys[i].t then
+			a, b = keys[i], keys[i + 1]
+		end
+	end
+	local alpha = 0
+	if b ~= a and b.t > a.t then
+		alpha = math.clamp((t - a.t) / (b.t - a.t), 0, 1)
+		if b.ease ~= "linear" then
+			local e = EASES[b.ease or "inout"] or EASES.inout
+			alpha = TweenService:GetValue(alpha, e[1], e[2])
+		end
+	end
+	local pos = point(a.pos):Lerp(point(b.pos), alpha)
+	local look = point(a.look):Lerp(point(b.look), alpha)
+	local fov: number? = nil
+	if a.fov and b.fov then
+		fov = a.fov + (b.fov - a.fov) * alpha
+	else
+		fov = a.fov or b.fov
+	end
+	if (look - pos).Magnitude < 1e-3 then
+		look = pos + Vector3.new(0, 0, -1)
+	end
+	return CFrame.lookAt(pos, look), fov
+end
+
+-- A preset shot's camera frame at alpha (0..1, eased like play()). Lets film
+-- scenes reuse the named presets above.
+function CameraRig.evaluate(name: string, alpha: number): (CFrame?, number?)
+	local shot = resolve(name)
+	if not shot then
+		return nil, nil
+	end
+	local a = if shot.kind == "follow"
+		then alpha
+		else TweenService:GetValue(math.clamp(alpha, 0, 1), Enum.EasingStyle.Sine, Enum.EasingDirection.InOut)
+	return frameAt(shot, a), shot.fov
 end
 
 ---------------------------------------------------------------------------
