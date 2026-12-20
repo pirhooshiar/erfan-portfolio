@@ -7,7 +7,7 @@
 - Waiting on the owner: clip files or links plus creator handles and permission.
 
 ## Countdown format (#10 to #1)
-Each spot is about 1.5–2 min of clips, opened by a rank card (pipeline/rank_card.py, 0 credits).
+Each spot runs as long as its funny bits need (owner: no hard 2-min cap; going over is fine), opened by a rank card (pipeline/rank_card.py, 0 credits).
 FINAL source list (owner confirmed Dec 20). 7 creators to credit and ask: Foltyn, BlockSoup, Folix, Quimic, Tyro Gaming, GibbsonTV.
 | # | Game | Creator | Video |
 |---|---|---|---|
