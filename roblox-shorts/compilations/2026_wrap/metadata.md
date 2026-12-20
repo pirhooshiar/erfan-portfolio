@@ -14,12 +14,12 @@ FINAL source list (owner confirmed Dec 20). 7 creators to credit and ask: Foltyn
 | 10 | Mukbang | Foltyn | youtube.com/watch?v=P7myjJ_nK1s |
 | 9 | Animal Hospital | Foltyn | youtube.com/watch?v=8jpDxbX7t00 |
 | 8 | Build a Boat | BlockSoup | youtube.com/watch?v=ZFzk8Mff7D0 |
-| 7 | Scary Shawarma | Foltyn | youtube.com/watch?v=cvTwktQvEig |
+| 7 | Kitten Keyboard Escape | Foltyn | youtube.com/watch?v=Q4vgplK_jeU (owner OK Dec 20; Shawarma dropped, not Roblox) |
 | 6 | Rainbow Friends | Folix | youtube.com/watch?v=8-EHKX4IUi4 |
 | 5 | 99 Nights in the Forest | Folix (Memes #4) | youtube.com/watch?v=S8rP7WO-B6o |
 | 4 | Knockout | Quimic (#1) | youtube.com/watch?v=a0P2pBclNEw |
 | 3 | A Desert Trip | Folix (#1) | youtube.com/watch?v=xDM9U-QPlak |
-| 2 | OPEN (Break Your Bones dropped: narrated in Hindi) | | suggest Foltyn Kick Ball to Space IaqQeBs6xL0 |
+| 2 | Kick Ball to Space | Foltyn | youtube.com/watch?v=IaqQeBs6xL0 (owner OK Dec 20; Bones dropped, Hindi) |
 | 1 | Ink Game | GibbsonTV (animation; KEEP, rules checked Dec 20) | youtube.com/watch?v=hCnsaahr2cc |
 YouTube blocks downloads from this server (bot check), and we don't use cookies. The owner downloads the files and shares them (a Google Drive folder works).
 
