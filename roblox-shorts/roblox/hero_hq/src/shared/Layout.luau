@@ -75,6 +75,51 @@ Layout.Gym = {
 	rope = Vector3.new(182, 0, 10),
 }
 
+-- Main street along the south side of the plaza (runs east-west).
+-- Road surface is Z 74..86; sidewalks (top Y 0.4) are Z 70..74 and 86..90.
+-- A zebra crosswalk sits at X = 0, lined up with the plaza's south entrance.
+-- The grass strip Z 65..70 between the plaza and the north sidewalk is left free.
+Layout.Road = {
+	z = 80, -- centre line
+	width = 12,
+	sidewalk = 4, -- width of each sidewalk
+	from = -378,
+	to = 378,
+	crosswalkWidth = 10,
+}
+
+-- Reserved for a small dance stage in the plaza (nothing is built here yet).
+-- `center` is on the floor; `size` is the footprint (X, height, Z).
+Layout.DanceStage = {
+	center = Vector3.new(40, 0, 4),
+	size = Vector3.new(14, 1.2, 10),
+}
+
+-- Open ground left free for the Decor layer (trees, lamps, benches, props).
+-- Rectangles are { minX, maxX, minZ, maxZ } on the ground; all are clear of
+-- roads, buildings, the stadium, the gym and the camera shots' main sightlines.
+Layout.DecorSpaces = {
+	PlazaSouthWest = { -62, -20, 36, 62 }, -- plaza floor (Y 0.2) between spawn and the west edge
+	PlazaSouthEast = { 20, 62, 36, 62 },
+	PlazaWest = { -58, -36, -30, 30 }, -- market row along the west edge
+	PlazaEastNorth = { 30, 62, -40, -10 }, -- between the gym path and the stadium end
+	StreetVergeNorth = { -378, 378, 65.5, 69.5 }, -- grass strip between the plaza and the north sidewalk
+	FrontYards = { -120, 120, 90.5, 92 }, -- south sidewalk to the south row; skip each front path (X = -105..105 step 30, 4 wide)
+	WestLawn = { -100, -68, -38, 64 }, -- grass west of the plaza; keep the FerrisReveal sightline below clear
+	GymPathNorth = { 68, 118, -38, -9 }, -- lawns either side of the gym path
+	GymPathSouth = { 68, 118, 9, 38 },
+	BehindStadium = { -60, 60, -135, -100 }, -- behind the giant screen, in front of the skyline
+}
+
+-- Camera sightlines (on the ground, X/Z) that tall props should stay out of,
+-- so the CameraRig shots keep framing their subjects. `width` is the full width.
+Layout.ShotSightlines = {
+	FerrisReveal = { from = Vector3.new(-60, 0, 12), to = Vector3.new(-108, 0, -42), width = 14 },
+	PlazaWide = { from = Vector3.new(0, 0, 78), to = Vector3.new(0, 0, -40), width = 8 },
+	StadiumPan = { from = Vector3.new(0, 0, -44), to = Vector3.new(0, 0, -70), width = 44 },
+	TwoShot = { from = Vector3.new(0.5, 0, -18), to = Vector3.new(0.5, 0, -36), width = 16 },
+}
+
 -- NPC spots. `pos` is on the floor; `lookAt` is the point they face.
 Layout.NPC = {
 	Blokko = { pos = Vector3.new(-12, 0, 20), lookAt = Vector3.new(0, 0, 32) },

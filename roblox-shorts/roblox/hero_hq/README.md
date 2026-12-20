@@ -22,7 +22,7 @@ src/shared/    -> ReplicatedStorage.Shared
   QuestSpots.luau               ONE table of star / quest item / secret positions
 src/server/    -> ServerScriptService.HeroHQ
   Main.server.luau              entry point
-  WorldBuilder.luau             builds Brightville from code
+  WorldBuilder.luau             builds Brightville from code (lighting, ground, streets, plaza floor, buildings, stadium, gym)
   RigBuilder.luau               builds R6 rigs + part accessories
   NPCs.luau                     the four characters, their lines and idle animations
   DataService.luau              "PlayerData" DataStore (owned items, used codes, equipped pet)

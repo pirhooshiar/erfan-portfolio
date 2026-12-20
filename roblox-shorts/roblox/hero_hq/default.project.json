@@ -45,7 +45,7 @@
               "orientation": [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
             }
           },
-          "Color": [0.416, 0.745, 0.361],
+          "Color": [0.416, 0.729, 0.329],
           "Material": "Grass",
           "TopSurface": "Smooth",
           "BottomSurface": "Smooth"
@@ -73,11 +73,18 @@
     },
     "Lighting": {
       "$properties": {
-        "ClockTime": 14.5,
-        "Brightness": 2.6,
+        "Technology": "Future",
+        "ClockTime": 14.6,
+        "GeographicLatitude": 30,
+        "Brightness": 3,
+        "ExposureCompensation": 0.1,
         "GlobalShadows": true,
-        "Ambient": [0.47, 0.47, 0.51],
-        "OutdoorAmbient": [0.59, 0.59, 0.65]
+        "ShadowSoftness": 0.25,
+        "EnvironmentDiffuseScale": 0.6,
+        "EnvironmentSpecularScale": 0.5,
+        "Ambient": [0.408, 0.408, 0.471],
+        "OutdoorAmbient": [0.549, 0.549, 0.627],
+        "ColorShift_Top": [1, 0.925, 0.839]
       }
     },
     "SoundService": {

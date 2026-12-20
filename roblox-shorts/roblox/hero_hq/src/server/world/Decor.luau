@@ -1588,9 +1588,9 @@ local PLACEMENTS: { Placement } = {
 	{ kind = "ferrisTrim" },
 
 	-- West green belt (grass between the plaza and the Ferris wheel).
-	{ kind = "tree", at = V(-74, 0, -22), style = "pine" },
-	{ kind = "tree", at = V(-79, 0, -8), style = "round" },
-	{ kind = "tree", at = V(-73, 0, 6), style = "blossom" },
+	{ kind = "tree", at = V(-92, 0, 40), style = "pine" },
+	{ kind = "tree", at = V(-86, 0, 54), style = "round" },
+	{ kind = "tree", at = V(-97, 0, 24), style = "blossom" },
 	{ kind = "tree", at = V(-80, 0, 20), style = "pine" },
 	{ kind = "tree", at = V(-74, 0, 34), style = "round" },
 	{ kind = "tree", at = V(-80, 0, 48), style = "blossom" },
