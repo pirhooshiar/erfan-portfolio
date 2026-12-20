@@ -37,3 +37,9 @@ Which world would you want to live in? 1️⃣ Nightmare power 2️⃣ Secret sh
 - Over 8 min: mid-roll ads possible if the channel is monetized; put mid-rolls at chapter breaks.
 - Thumbnail: use the Nightmare or Snail thumbnail art, landscape crop (ask Claude to make a 1280x720 one).
 - Hashtags: the first 3 show above the title. No #shorts here (this is long-form). Keep it under 15, or YouTube ignores them all.
+
+## Thumbnail v2 (Dec 20, owner: the 3-panel one is "busy as hell")
+One wide picture (new 16:9 art: the Nightmare hero up close with the monster behind him, job f7c3e564-fa75-42a1-9ad5-4ad5e022661c), one headline, no sticker, no bottom bar.
+- thumbnail_nightmare.jpg: "MY NIGHTMARE IS MY POWER" (our best-liked story)
+- thumbnail_8worlds.jpg: "8 WEIRD WORLDS"
+Title to pair with it: **In This World, My Nightmare Is My Power… + 7 More Roblox Stories 😱**
