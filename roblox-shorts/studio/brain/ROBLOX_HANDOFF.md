@@ -37,3 +37,10 @@ First production: hero series Part 1 ("One Cheer"), with the end-of-video code r
 - It fails with "Server is busy" while the place is open in Studio (Team Create session). Studio closed = it works.
 - Shadow Bat mesh: asset 127603127312776 (uploaded via Open Cloud Assets API, approved). Loaded at runtime by InsertService.
 - Codes live in the "Codes" DataStore; `tools/codes.sh` works (key has datastore control + objects scopes).
+
+## Money plan (owner's vision, 2026-12-20)
+- Weeks 1–2: everything free. Measure: visits from Shorts, code redemptions, session length, Day-1 return rate (Creator Dashboard).
+- Free money first: Premium Payouts (Roblox pays for time Premium players spend in the game). Needs no paid items.
+- Later, if engagement works: cosmetic-only paid items (pet skins, trails, glow colours), an optional VIP game pass, private servers.
+- Hard rules: never pay-to-win, never paid random boxes, codes from videos always stay free, nothing the story needs is paid.
+- DevEx (Robux to cash) needs 30,000 earned Robux, a verified 13+ account and an email.
