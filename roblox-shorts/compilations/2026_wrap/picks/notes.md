@@ -1,0 +1,26 @@
+# Moment picks (analyst subagents, Dec 20)
+
+Full clip lists with timestamps are in the analysts' reports. Main picks:
+
+## #10 Mukbang (Foltyn): ~1:55 strong
+00:35–00:50.7, 01:04.9–01:15.5, 03:36.3–03:51 (blur chat), 04:18.8–04:26.4, 08:01.8–08:13.7, 11:03.6–11:20, 12:35.3–12:59.6 (best: mussel), 13:51.2–13:56.2, 14:05.4–14:13.8
+- Foltyn's webcam box sits top-left in every frame: cover it. Full-screen webcam cutaways and real-person meme inserts: cut them.
+
+## #9 Animal Hospital (Foltyn): ~3:00
+03:37.3–03:58.9 (coffee kills patient; cover webcam at 3:48), 05:50.9–06:00.4 ("I did."), 12:51.7–13:25.7 (candle ritual), 16:28–16:41.8, 19:29.1–19:44.1 (maple syrup), 20:27.4–20:50.4 (taser; cover meme at 20:40), 21:47.8–22:01.6 (tases a real player; NEVER past 22:30), 30:07.9–30:24.9, 31:17.2–31:48.5 (finale; cover webcam and meme at 31:40–31:48)
+- Same webcam box top-left.
+
+## #8 Build a Boat (BlockSoup): ~4:00, no webcam
+00:25.8–00:58.6, 01:26–01:49.2, 02:09–02:28.8 (burgers), 02:35.5–02:47.4, 04:18.7–04:31.5, 04:35.3–05:05.6, 06:54–07:18.6 (shield), 07:46–08:14.6, 10:14.5–10:34.6 (eat the bombs), 12:49–13:16
+
+## #7 Scary Shawarma (Foltyn): REPLACE
+Not Roblox: it's a realistic PC horror game. Webcam in every frame, real-person meme inserts, and a jump scare at 14:12 that's genuinely scary for young kids. Analyst and editor both recommend swapping it.
+
+## #4 Knockout (Quimic): ~3:25
+00:30.7–00:44, 01:40–01:54.8, 02:17–02:48.5 (best: double knockout), 03:08.8–03:16.5, 04:30–04:54, 05:29–05:54 (10/10: quack duck finishes himself), 06:20–06:40, 06:40–06:53 (HARD end), 07:00.5–07:13.6 (HARD end), 07:24–07:54.3, 08:13.8–08:26
+- Full of real-face and meme inserts (0:23, 1:02, 1:09, 1:18.5, 1:30, 3:53, 3:59, 4:17, 4:24, 4:28, 5:09, 5:19, 5:59, 6:11, 6:53, 7:13.75, 7:20, 8:01, 8:11). Picks avoid all of them; respect the hard ends.
+- Usernames and chat everywhere: blur the whole clip, not single moments.
+
+## #3 Desert Trip (Folix #1): ~2:36
+01:13.5–01:42.5, 02:22–02:41, 02:50–03:06 (after a SpongeBob card), 04:50–05:13 (pro drift), 05:44–05:59.5 (crash into building), 07:45.5–07:51 + 08:10–08:38.5 (bomb engine), 09:03–09:23 (finale crash; HARD end, outro card at 9:23)
+- SpongeBob "minutes later" cards at 2:48 and 5:38 must stay out. The background music is unknown: check for a Content ID risk.
