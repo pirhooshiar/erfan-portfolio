@@ -31,6 +31,7 @@ local UserInputService = game:GetService("UserInputService")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Items = require(Shared:WaitForChild("Items"))
 local PetModels = require(Shared:WaitForChild("PetModels"))
+local HeldModels = require(Shared:WaitForChild("HeldModels"))
 local QuestSpots = require(Shared:WaitForChild("QuestSpots"))
 
 local player = Players.LocalPlayer
@@ -535,7 +536,7 @@ end)
 
 -- Fills a ViewportFrame with a slowly-turning preview of an item.
 local function fillViewport(viewport: ViewportFrame, itemId: string): Model?
-	local preview = PetModels.build(itemId, { anchored = true })
+	local preview = PetModels.build(itemId, { anchored = true }) or HeldModels.build(itemId, { anchored = true })
 	if not preview then
 		return nil
 	end
@@ -803,7 +804,7 @@ local function showReward(message: string, itemId: string?)
 	end
 	popupViewport.Visible = popupModel ~= nil
 	popupGlowBadge.Visible = popupModel == nil
-	popupTitle.Text = if item then "NEW " .. string.upper(item.kind) .. "!" else "CODE WORKS!"
+	popupTitle.Text = if item and item.kind == "Pet" then "NEW PET!" elseif item then "NEW ITEM!" else "CODE WORKS!"
 	popupMessage.Text = message
 
 	popupOpen = true

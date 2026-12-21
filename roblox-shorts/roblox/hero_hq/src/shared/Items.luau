@@ -15,7 +15,7 @@
 export type Item = {
 	id: string,
 	name: string,
-	kind: "Pet",
+	kind: "Pet" | "Held",
 	slot: number,
 	blurb: string,
 }
@@ -31,6 +31,13 @@ Items.list = {
 		kind = "Pet",
 		slot = 1,
 		blurb = "A tiny bat that glows gold when you jump.",
+	},
+	{
+		id = "FoamFinger",
+		name = "Kai's Foam Finger",
+		kind = "Held",
+		slot = 2,
+		blurb = "Kai's giant red foam finger. Hold it up and cheer!",
 	},
 } :: { Item }
 

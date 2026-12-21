@@ -54,6 +54,7 @@ type CodeEntry = { itemId: string?, questId: string?, glow: number?, active: boo
 
 local DEFAULT_CODES: { [string]: CodeEntry } = {
 	WRAP26 = { itemId = "ShadowBat", active = true },
+	GOGLOOM = { itemId = "FoamFinger", active = true }, -- hero series Part 1
 }
 
 type CacheRecord = { entry: CodeEntry | false, expires: number }
@@ -206,6 +207,11 @@ function CodeService.redeem(player: Player, rawCode: any): RedeemResult
 		-- First pet? Put it on right away so the player sees it.
 		if item.kind == "Pet" and data.equipped == nil then
 			PetService.equip(player, item.id)
+		elseif item.kind == "Held" then
+			-- Held items arrive as a Tool in the hotbar.
+			pcall(function()
+				require(script.Parent.HeldService).give(player, item.id)
+			end)
 		end
 
 		if alreadyOwned then
