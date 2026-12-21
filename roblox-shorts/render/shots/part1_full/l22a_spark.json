@@ -1,0 +1,225 @@
+{
+ "name": "l22a_spark",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "fair_corner",
+ "light": "sunny_day",
+ "props": [
+  {
+   "id": "cart",
+   "asset": "gondola",
+   "pos": [
+    2.4,
+    24.2,
+    -19.4
+   ],
+   "size": 1.55,
+   "tilt": [
+    30,
+    0,
+    0
+   ],
+   "swing": {
+    "axis": "z",
+    "amp": 5,
+    "hz": 0.55
+   }
+  }
+ ],
+ "actors": [
+  {
+   "id": "gloom",
+   "asset": "gloom",
+   "pos": [
+    2.4,
+    20.4,
+    -19.8
+   ],
+   "rotY": 0,
+   "gray": [
+    {
+     "t": 0.0,
+     "v": 0.88
+    },
+    {
+     "t": 1.335,
+     "v": 0.55
+    }
+   ],
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "kneel_reach"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "gritted"
+    },
+    {
+     "t": 0.8900000000000001,
+     "face": "awe"
+    },
+    {
+     "t": 1.6687500000000002,
+     "face": "determined"
+    }
+   ],
+   "look": [
+    {
+     "t": 0.0,
+     "yaw": 0,
+     "pitch": 30
+    },
+    {
+     "t": 0.8900000000000001,
+     "yaw": 0,
+     "pitch": 50
+    }
+   ],
+   "glow": [
+    {
+     "t": 0.0,
+     "v": 0
+    },
+    {
+     "t": 0.7787499999999999,
+     "v": 0.0
+    },
+    {
+     "t": 1.335,
+     "v": 0.7
+    }
+   ],
+   "halo": [
+    {
+     "t": 0.0,
+     "v": 0
+    },
+    {
+     "t": 1.1125,
+     "v": 0.7
+    }
+   ],
+   "sparkle": [
+    {
+     "t": 0.0,
+     "v": 0
+    },
+    {
+     "t": 0.7787499999999999,
+     "v": 0.15
+    },
+    {
+     "t": 1.5574999999999999,
+     "v": 1
+    }
+   ]
+  },
+  {
+   "id": "kai",
+   "asset": "kai",
+   "parent": "cart",
+   "pos": [
+    1.38,
+    -10.25,
+    -0.94
+   ],
+   "rotY": 0,
+   "idle": 0.4,
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "hang_two"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "awe"
+    }
+   ],
+   "look": [
+    {
+     "t": 0.0,
+     "yaw": 50,
+     "pitch": -20
+    }
+   ]
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 61,
+   "n": 26,
+   "area": [
+    -10,
+    -8,
+    16,
+    6
+   ],
+   "face": [
+    5,
+    -19
+   ],
+   "poses": [
+    "boo",
+    "point_up",
+    "boo",
+    "shout"
+   ],
+   "faces": [
+    "boo",
+    "angry",
+    "shouting"
+   ],
+   "pitch": -22,
+   "talk": true,
+   "puffs": 0.0
+  }
+ ],
+ "camera": {
+  "handheld": 0.7,
+  "keys": [
+   {
+    "t": 0.0,
+    "look": "gloom.Torso",
+    "off": [
+     0,
+     1.0,
+     0
+    ],
+    "orbit": [
+     20,
+     -25,
+     11
+    ],
+    "fov": 46
+   },
+   {
+    "t": 2.225,
+    "look": "gloom.Torso",
+    "off": [
+     0,
+     1.0,
+     0
+    ],
+    "orbit": [
+     15,
+     -22,
+     9.5
+    ],
+    "fov": 44
+   }
+  ],
+  "focus": "gloom.Head",
+  "bokeh": 0
+ },
+ "duration": 2.225,
+ "line": 22,
+ "weight": 0.9
+}

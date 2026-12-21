@@ -135,6 +135,151 @@ def torus(name, major, minor, center, material, parent=None, rot=(0, 0, 0), segs
     return ob
 
 
+def sculpt(name, shapes, material, parent=None, voxel=0.04, smooth=28, decimate=0.35):
+    """Smooth 'sculpted' accessory (Roblox-style hair): union of rough shapes, voxel-remeshed and relaxed.
+
+    shapes: list of ("box"|"ball", size(x,y,z), center(x,y,z), rot_deg(x,y,z) or None), world coords.
+    The result is one watertight smooth mesh, origin at the parent's joint so it follows posing.
+    """
+    from mathutils import Euler, Matrix, Vector
+    bm = bmesh.new()
+    for kind, size, center, rot in shapes:
+        tmp = bmesh.new()
+        if kind == "box":
+            bmesh.ops.create_cube(tmp, size=1.0)
+        else:
+            bmesh.ops.create_uvsphere(tmp, u_segments=20, v_segments=12, radius=0.5)
+        m = (Matrix.Translation(Vector(center)) @ Euler([math.radians(a) for a in (rot or (0, 0, 0))]).to_matrix().to_4x4()
+             @ Matrix.Diagonal(Vector((*size, 1))))
+        bmesh.ops.transform(tmp, matrix=m, verts=tmp.verts)
+        me_tmp = bpy.data.meshes.new("tmp"); tmp.to_mesh(me_tmp); tmp.free()
+        bm.from_mesh(me_tmp); bpy.data.meshes.remove(me_tmp)
+    ob = _obj(name, bm, material, None, bevel=0)
+    rm = ob.modifiers.new("remesh", "REMESH"); rm.mode = "VOXEL"; rm.voxel_size = voxel
+    sm = ob.modifiers.new("smooth", "LAPLACIANSMOOTH"); sm.iterations = smooth; sm.lambda_factor = 0.5
+    sm.use_volume_preserve = True
+    if decimate < 1:
+        dc = ob.modifiers.new("decimate", "DECIMATE"); dc.ratio = decimate
+    # bake modifiers so the origin can be moved onto the joint
+    dg = bpy.context.evaluated_depsgraph_get()
+    me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
+    ob.modifiers.clear(); old = ob.data; ob.data = me; bpy.data.meshes.remove(old)
+    for poly in me.polygons:
+        poly.use_smooth = True
+    if parent is not None:
+        bpy.context.view_layer.update()
+        piv = parent.matrix_world.translation.copy()
+        me.transform(Matrix.Translation(-piv)); ob.location = piv
+        _parent_keep(ob, parent)
+    return ob
+
+
+def strands(name, paths, material, parent=None, sides=10, center=(0, 0, 0)):
+    """Hair locks: tapered tubes along smooth paths, flattened against the head (modern Roblox UGC look).
+
+    paths: list of dict(pts=[(x,y,z), ...] root first, w=width, t=thickness, tip=0.04 tip radius factor).
+    UVs run along each lock (Blender v=0 at the root, 1 at the tip; glTF flips it) so the painted strands follow the clump.
+    """
+    from mathutils import Matrix, Vector
+    bm = bmesh.new()
+    uvl = bm.loops.layers.uv.new("UVMap")
+    C = Vector(center)
+    for P in paths:
+        pts = _catmull([Vector(p) for p in P["pts"]], P.get("n", 14))
+        w, t, tip = P["w"], P.get("t", P["w"] * 0.55), P.get("tip", 0.04)
+        rings, N = [], len(pts)
+        for i, p in enumerate(pts):
+            s = i / (N - 1)
+            T = (pts[min(i + 1, N - 1)] - pts[max(i - 1, 0)]).normalized()
+            O = p - C
+            O = (O - O.dot(T) * T)
+            O = O.normalized() if O.length > 1e-6 else Vector((0, 0, 1))
+            S = T.cross(O).normalized()
+            f = max(tip, (1 - s ** 1.6) * (1 + 0.12 * math.sin(math.pi * s)))
+            ring = []
+            for j in range(sides):
+                q = 2 * math.pi * j / sides
+                ring.append(bm.verts.new(p + S * (math.cos(q) * w / 2 * f) + O * (math.sin(q) * t / 2 * f)))
+            rings.append((ring, s))
+        for i in range(N - 1):
+            (r0, s0), (r1, s1) = rings[i], rings[i + 1]
+            for j in range(sides):
+                k = (j + 1) % sides
+                fc = bm.faces.new((r0[j], r0[k], r1[k], r1[j]))
+                for lp, (u, v) in zip(fc.loops, ((j / sides, s0), ((j + 1) / sides, s0), ((j + 1) / sides, s1), (j / sides, s1))):
+                    lp[uvl].uv = (u, v)
+        for (ring, s), endp in ((rings[0], pts[0]), (rings[-1], pts[-1])):
+            c = bm.verts.new(endp)
+            for j in range(sides):
+                k = (j + 1) % sides
+                fc = bm.faces.new((ring[k], ring[j], c) if s == 0 else (ring[j], ring[k], c))
+                for lp in fc.loops:
+                    lp[uvl].uv = (j / sides, s)
+    bm.normal_update()
+    ob = _obj(name, bm, material, None, bevel=0)
+    for poly in ob.data.polygons:
+        poly.use_smooth = True
+    if parent is not None:
+        bpy.context.view_layer.update()
+        piv = parent.matrix_world.translation.copy()
+        ob.data.transform(Matrix.Translation(-piv)); ob.location = piv
+        _parent_keep(ob, parent)
+    return ob
+
+
+def _catmull(P, n):
+    """Resample a polyline as a Catmull-Rom spline with n points."""
+    if len(P) < 3:
+        return [P[0].lerp(P[-1], i / (n - 1)) for i in range(n)]
+    Q = [P[0] * 2 - P[1]] + P + [P[-1] * 2 - P[-2]]
+    segs = len(P) - 1
+    out = []
+    for i in range(n):
+        u = i / (n - 1) * segs
+        k = min(int(u), segs - 1); t = u - k
+        p0, p1, p2, p3 = Q[k], Q[k + 1], Q[k + 2], Q[k + 3]
+        out.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3))
+    return out
+
+
+def star(name, r_out, r_in, depth, center, material, parent=None, rot=(90, 0, 0), points=5, bevel=0.06):
+    """Extruded star, built flat in XY then rotated (default: facing -Y, i.e. the front)."""
+    bm = bmesh.new()
+    ring = []
+    for i in range(points * 2):
+        a = math.pi / 2 + math.pi * i / points
+        r = r_out if i % 2 == 0 else r_in
+        ring.append(bm.verts.new((r * math.cos(a), r * math.sin(a), -depth / 2)))
+    f = bm.faces.new(ring)
+    ext = bmesh.ops.extrude_face_region(bm, geom=[f])
+    bmesh.ops.translate(bm, vec=(0, 0, depth), verts=[v for v in ext["geom"] if isinstance(v, bmesh.types.BMVert)])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    ob = _obj(name, bm, material, None, bevel=bevel, segs=2)
+    ob.location = center
+    ob.rotation_euler = [math.radians(a) for a in rot]
+    _parent_keep(ob, parent)
+    return ob
+
+
+def tri(name, w, h, d, center, material, parent=None, rot=None):
+    """Pennant: a thin triangular prism pointing down (bunting flags)."""
+    bm = bmesh.new()
+    pts = [(-w / 2, 0, 0), (w / 2, 0, 0), (0, 0, -h)]
+    a = [bm.verts.new((x, -d / 2, z)) for x, _, z in pts]
+    b = [bm.verts.new((x, d / 2, z)) for x, _, z in pts]
+    bm.faces.new(a); bm.faces.new(b[::-1])
+    for i in range(3):
+        j = (i + 1) % 3
+        bm.faces.new((a[i], a[j], b[j], b[i]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    ob = _obj(name, bm, material, None, bevel=0, smooth=False)
+    ob.location = center
+    if rot:
+        ob.rotation_euler = [math.radians(x) for x in rot]
+    _parent_keep(ob, parent)
+    return ob
+
+
 def empty(name, loc=(0, 0, 0), parent=None):
     ob = bpy.data.objects.new(name, None)
     bpy.context.scene.collection.objects.link(ob)

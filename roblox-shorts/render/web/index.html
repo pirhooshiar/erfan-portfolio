@@ -8,6 +8,8 @@
 <script type="module">
 import { createStage } from './scene.js';
 const shot = await (await fetch('/shots/' + new URLSearchParams(location.search).get('shot') + '.json')).json();
+window.addEventListener('error', () => { window.failed = true; });
+window.addEventListener('unhandledrejection', () => { window.failed = true; });
 const stage = await createStage(shot, document.getElementById('c'));
 window.renderAt = (t) => stage.renderAt(t);
 window.ready = true;

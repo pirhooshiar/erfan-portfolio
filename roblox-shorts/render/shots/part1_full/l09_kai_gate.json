@@ -1,0 +1,134 @@
+{
+ "name": "l09_kai_gate",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "fair_corner",
+ "light": "sunny_day",
+ "actors": [
+  {
+   "id": "kai",
+   "asset": "kai",
+   "move": [
+    {
+     "t": 0.0,
+     "pos": [
+      -20,
+      0,
+      -8
+     ]
+    },
+    {
+     "t": 3.644,
+     "pos": [
+      -20,
+      0,
+      6
+     ],
+     "ease": "linear"
+    }
+   ],
+   "rotY": 0,
+   "props": [
+    {
+     "asset": "foam_finger",
+     "on": "LeftArm"
+    }
+   ],
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "walk_finger"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "grin"
+    }
+   ],
+   "look": [
+    {
+     "t": 0.0,
+     "yaw": 0,
+     "pitch": -4
+    }
+   ],
+   "pos": [
+    -20,
+    0,
+    -8
+   ]
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 76,
+   "n": 12,
+   "area": [
+    -30,
+    -22,
+    -10,
+    -12
+   ],
+   "face": [
+    -20,
+    0
+   ],
+   "poses": [
+    "walk",
+    "stand",
+    "point",
+    "wave"
+   ],
+   "faces": [
+    "happy",
+    "smile_small",
+    "awe"
+   ]
+  }
+ ],
+ "camera": {
+  "handheld": 0.8,
+  "keys": [
+   {
+    "t": 0.0,
+    "look": "kai.Head",
+    "off": [
+     0,
+     -1.4,
+     0
+    ],
+    "orbit": [
+     -8,
+     4,
+     12
+    ],
+    "fov": 48
+   },
+   {
+    "t": 3.644,
+    "look": "kai.Head",
+    "off": [
+     0,
+     -1.2,
+     0
+    ],
+    "orbit": [
+     -4,
+     2,
+     9.5
+    ],
+    "fov": 46
+   }
+  ],
+  "focus": "kai.Head",
+  "bokeh": 2,
+  "focusRange": 6
+ },
+ "duration": 3.644,
+ "line": 9,
+ "weight": 1
+}

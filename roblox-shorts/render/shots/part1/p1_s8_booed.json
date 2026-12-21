@@ -1,0 +1,185 @@
+{
+ "name": "p1_s8_booed",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "fair_corner",
+ "light": "sunny_day",
+ "duration": 2.1,
+ "actors": [
+  {
+   "id": "booed",
+   "asset": "booed_man",
+   "pos": [
+    3,
+    0,
+    -9.5
+   ],
+   "rotY": -12,
+   "gray": [
+    {
+     "t": 0,
+     "v": 0
+    },
+    {
+     "t": 0.4,
+     "v": 0.1
+    },
+    {
+     "t": 1.6,
+     "v": 1.0
+    }
+   ],
+   "poses": [
+    {
+     "t": 0,
+     "pose": "recoil"
+    },
+    {
+     "t": 0.9,
+     "pose": "sad",
+     "blend": 0.5
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "shocked"
+    },
+    {
+     "t": 0.55,
+     "face": "sad"
+    },
+    {
+     "t": 1.25,
+     "face": "crying"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": -20,
+     "pitch": -6
+    },
+    {
+     "t": 1.0,
+     "yaw": 0,
+     "pitch": 14
+    }
+   ]
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 41,
+   "n": 14,
+   "area": [
+    -8,
+    -19,
+    13,
+    -13
+   ],
+   "face": [
+    3,
+    -9.5
+   ],
+   "poses": [
+    "boo",
+    "point",
+    "boo",
+    "point"
+   ],
+   "faces": [
+    "boo",
+    "angry",
+    "shouting"
+   ],
+   "puffs": 0.0,
+   "talk": true
+  },
+  {
+   "seed": 42,
+   "n": 3,
+   "area": [
+    -6,
+    -9,
+    -2,
+    -4
+   ],
+   "face": [
+    3,
+    -9.5
+   ],
+   "poses": [
+    "boo",
+    "point"
+   ],
+   "faces": [
+    "boo"
+   ],
+   "puffs": 0.2
+  },
+  {
+   "seed": 43,
+   "n": 3,
+   "area": [
+    7,
+    -9,
+    11,
+    -4
+   ],
+   "face": [
+    3,
+    -9.5
+   ],
+   "poses": [
+    "boo",
+    "point"
+   ],
+   "faces": [
+    "angry"
+   ],
+   "puffs": 0.4
+  }
+ ],
+ "camera": {
+  "handheld": 1.0,
+  "keys": [
+   {
+    "t": 0,
+    "look": "booed.Head",
+    "off": [
+     0,
+     -0.6,
+     0
+    ],
+    "orbit": [
+     22,
+     6,
+     9.5
+    ],
+    "fov": 36
+   },
+   {
+    "t": 2.1,
+    "look": "booed.Head",
+    "off": [
+     0,
+     -0.4,
+     0
+    ],
+    "orbit": [
+     14,
+     4,
+     6.4
+    ],
+    "fov": 32
+   }
+  ],
+  "focus": "booed.Head",
+  "bokeh": 4,
+  "focusRange": 2.5
+ }
+}

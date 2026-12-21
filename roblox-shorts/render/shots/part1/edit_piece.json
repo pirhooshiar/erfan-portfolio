@@ -1,0 +1,31 @@
+{
+ "name": "part1_piece",
+ "fps": 30, "size": [1080, 1920],
+ "lines": ["The hero I cheer for has never once looked at me, not even when I was hanging off a Ferris wheel.",
+           "Right before every rescue, he checks his gold glove, like he's waiting for something.",
+           "In this town, heroes get their power from cheering, and when the town boos you, your glow fades."],
+ "voice": { "segments": [[0.0, 3.63], [3.91, 7.13], [7.59, 11.544]] },
+ "shots": [
+  { "file": "p1_s1_kai_hang.mp4",    "dur": 1.15, "in": "cut" },
+  { "file": "p1_s2_max_ignores.mp4", "dur": 1.10, "in": "cut" },
+  { "file": "p1_s3_wheel_wide.mp4",  "dur": 1.38, "in": "cut" },
+  { "file": "p1_s4_sign_rescue.mp4", "dur": 1.22, "in": "whip" },
+  { "file": "p1_s5_glove_check.mp4", "dur": 1.05, "in": "cut" },
+  { "file": "p1_s6_glove_macro.mp4", "dur": 0.95, "in": "cut" },
+  { "file": "p1_s7_cheered.mp4",     "dur": 2.10, "in": "whip" },
+  { "file": "p1_s8_booed.mp4",       "dur": 1.85, "in": "cut" }
+ ],
+ "tail": 0.2,
+ "sfx": [
+  { "kind": "murmur", "t0": 0.0, "t1": 11.0, "vol": 0.16 },
+  { "kind": "thud", "t": 0.02, "vol": 0.45 },
+  { "kind": "whoosh", "t": 3.63, "vol": 0.55 },
+  { "kind": "click", "t": 6.15, "vol": 0.8 },
+  { "kind": "whoosh", "t": 6.85, "vol": 0.55 },
+  { "kind": "murmur", "t0": 6.9, "t1": 8.95, "vol": 0.32 },
+  { "kind": "chime", "t": 7.75, "vol": 0.45 },
+  { "kind": "boo", "t0": 8.95, "t1": 10.7, "vol": 0.28 }
+ ],
+ "music": { "volume": 0.22, "start": 0 },
+ "captions": { "y": 0.7, "size": 104 }
+}

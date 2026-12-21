@@ -1,0 +1,202 @@
+{
+ "name": "l29_wrong_one",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "fair_corner",
+ "light": "sunny_day",
+ "actors": [
+  {
+   "id": "kai",
+   "asset": "kai",
+   "pos": [
+    0,
+    0,
+    2
+   ],
+   "rotY": -10,
+   "props": [
+    {
+     "asset": "foam_finger",
+     "on": "RightArm"
+    }
+   ],
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "stand"
+    },
+    {
+     "t": 1.5011999999999999,
+     "pose": "point_side",
+     "blend": 0.3
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "neutral"
+    },
+    {
+     "t": 1.668,
+     "face": "determined"
+    }
+   ],
+   "look": [
+    {
+     "t": 0.0,
+     "yaw": 0,
+     "pitch": 0
+    },
+    {
+     "t": 1.668,
+     "yaw": -35,
+     "pitch": 0
+    }
+   ]
+  },
+  {
+   "id": "max",
+   "asset": "max",
+   "pos": [
+    5,
+    0.4,
+    -9
+   ],
+   "rotY": -30,
+   "float": 0.15,
+   "halo": 1,
+   "glow": 0.4,
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "float_cross"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "smug"
+    }
+   ],
+   "look": [
+    {
+     "t": 0.0,
+     "yaw": -15,
+     "pitch": 0
+    }
+   ]
+  },
+  {
+   "id": "gloom",
+   "asset": "gloom",
+   "move": [
+    {
+     "t": 0.0,
+     "pos": [
+      -17,
+      0,
+      -16
+     ],
+     "rotY": 210
+    },
+    {
+     "t": 3.336,
+     "pos": [
+      -19,
+      0,
+      -20
+     ],
+     "rotY": 210,
+     "ease": "linear"
+    }
+   ],
+   "gray": 0.35,
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "walk"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "tired"
+    }
+   ],
+   "pos": [
+    -17,
+    0,
+    -16
+   ],
+   "rotY": 210
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 85,
+   "n": 10,
+   "area": [
+    -6,
+    -16,
+    14,
+    -9
+   ],
+   "face": [
+    0,
+    2
+   ],
+   "poses": [
+    "stand",
+    "clap"
+   ],
+   "faces": [
+    "happy",
+    "smile_small"
+   ]
+  }
+ ],
+ "camera": {
+  "handheld": 0.6,
+  "keys": [
+   {
+    "t": 0.0,
+    "look": "kai.Head",
+    "off": [
+     0,
+     0.3,
+     0
+    ],
+    "orbit": [
+     14,
+     -5,
+     11.5
+    ],
+    "fov": 36
+   },
+   {
+    "t": 3.336,
+    "look": "kai.Head",
+    "off": [
+     0,
+     0.3,
+     0
+    ],
+    "orbit": [
+     10,
+     -4,
+     9.0
+    ],
+    "fov": 34
+   }
+  ],
+  "focus": "kai.Head",
+  "bokeh": 4,
+  "focusRange": 1.8
+ },
+ "duration": 3.336,
+ "line": 29,
+ "weight": 1
+}

@@ -33,8 +33,11 @@ const server = http.createServer((req, res) => {
   const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
   page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.log('[page]', m.text()); });
   page.on('pageerror', (e) => console.log('[pageerror]', e.message));
+  const tl = Date.now();
   await page.goto(`http://localhost:${port}/?shot=${path.basename(shotPath, '.json')}`);
-  await page.waitForFunction('window.ready === true', null, { timeout: 120000 });
+  await page.waitForFunction('window.ready === true || window.failed === true', null, { timeout: 300000 });
+  if (await page.evaluate('window.failed === true')) throw new Error('scene failed to build (see [pageerror] above)');
+  console.log(`scene ready in ${((Date.now() - tl) / 1000).toFixed(1)} s`);
   fs.mkdirSync(path.dirname(out), { recursive: true });
   const vf = blur > 1 ? ['-vf', `tmix=frames=${blur},framestep=${blur}`] : [];
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(shot.fps * blur), '-i', '-',

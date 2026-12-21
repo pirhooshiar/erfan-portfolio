@@ -1,0 +1,283 @@
+{
+ "name": "l27b_kai_flat",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "fair_corner",
+ "light": "sunny_day",
+ "actors": [
+  {
+   "id": "max",
+   "asset": "max",
+   "pos": [
+    -3.3,
+    0,
+    -2.0
+   ],
+   "rotY": 35,
+   "halo": 1,
+   "glow": 0.45,
+   "sparkle": 0.6,
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "pat"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "grin"
+    }
+   ],
+   "look": [
+    {
+     "t": 0.0,
+     "yaw": -15,
+     "pitch": 0
+    }
+   ]
+  },
+  {
+   "id": "kai",
+   "asset": "kai",
+   "pos": [
+    -5.0,
+    0,
+    -1.2
+   ],
+   "rotY": 20,
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "neutral"
+    },
+    {
+     "t": 1.3887500000000002,
+     "face": "tired"
+    }
+   ],
+   "look": [
+    {
+     "t": 0.0,
+     "yaw": -30,
+     "pitch": 0
+    },
+    {
+     "t": 1.01,
+     "yaw": -45,
+     "pitch": -2
+    }
+   ]
+  },
+  {
+   "id": "gloom",
+   "asset": "gloom",
+   "move": [
+    {
+     "t": 0.0,
+     "pos": [
+      -13,
+      0,
+      -14
+     ],
+     "rotY": 200
+    },
+    {
+     "t": 2.525,
+     "pos": [
+      -15,
+      0,
+      -19
+     ],
+     "rotY": 200,
+     "ease": "linear"
+    }
+   ],
+   "gray": 0.4,
+   "props": [
+    {
+     "asset": "fluff",
+     "on": "Head",
+     "offset": [
+      0,
+      1.15,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "walk"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "tired"
+    }
+   ],
+   "pos": [
+    -13,
+    0,
+    -14
+   ],
+   "rotY": 200
+  },
+  {
+   "id": "news0",
+   "asset": "ex_cap",
+   "pos": [
+    1.5,
+    0,
+    1.0
+   ],
+   "rotY": 245,
+   "props": [
+    {
+     "asset": "news_cam",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -1.0,
+      -0.4
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ]
+    }
+   ],
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "offer"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "happy"
+    }
+   ]
+  },
+  {
+   "id": "news1",
+   "asset": "ex_cap",
+   "pos": [
+    -9.5,
+    0,
+    2.0
+   ],
+   "rotY": 135,
+   "props": [
+    {
+     "asset": "news_cam",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -1.0,
+      -0.4
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ]
+    }
+   ],
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "offer"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "happy"
+    }
+   ]
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 83,
+   "n": 12,
+   "area": [
+    -14,
+    -12,
+    8,
+    -6
+   ],
+   "face": [
+    -4,
+    -2
+   ],
+   "poses": [
+    "cheer",
+    "clap"
+   ],
+   "faces": [
+    "cheering"
+   ],
+   "pitch": -4
+  }
+ ],
+ "camera": {
+  "handheld": 0.6,
+  "keys": [
+   {
+    "t": 0.0,
+    "look": "kai.Head",
+    "off": [
+     0,
+     0.2,
+     0
+    ],
+    "orbit": [
+     -25,
+     2,
+     7.0
+    ],
+    "fov": 40
+   },
+   {
+    "t": 2.525,
+    "look": "kai.Head",
+    "off": [
+     0,
+     0.2,
+     0
+    ],
+    "orbit": [
+     -30,
+     2,
+     4.6
+    ],
+    "fov": 36
+   }
+  ],
+  "focus": "kai.Head",
+  "bokeh": 4,
+  "focusRange": 1.8
+ },
+ "duration": 2.525,
+ "line": 27,
+ "weight": 1
+}

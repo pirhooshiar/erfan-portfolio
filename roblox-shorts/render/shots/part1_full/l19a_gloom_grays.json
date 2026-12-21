@@ -1,0 +1,203 @@
+{
+ "name": "l19a_gloom_grays",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "fair_corner",
+ "light": "sunny_day",
+ "props": [
+  {
+   "id": "cart",
+   "asset": "gondola",
+   "pos": [
+    2.4,
+    24.2,
+    -19.4
+   ],
+   "size": 1.55,
+   "tilt": [
+    30,
+    0,
+    0
+   ],
+   "swing": {
+    "axis": "z",
+    "amp": 5,
+    "hz": 0.55
+   }
+  }
+ ],
+ "actors": [
+  {
+   "id": "gloom",
+   "asset": "gloom",
+   "move": [
+    {
+     "t": 0.0,
+     "pos": [
+      7.0,
+      12.5,
+      -19.3
+     ]
+    },
+    {
+     "t": 2.524,
+     "pos": [
+      6.8,
+      14.0,
+      -19.3
+     ],
+     "ease": "linear"
+    }
+   ],
+   "rotY": 180,
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "climb"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "gritted"
+    }
+   ],
+   "look": [
+    {
+     "t": 0.0,
+     "yaw": 0,
+     "pitch": -30
+    }
+   ],
+   "gray": [
+    {
+     "t": 0.0,
+     "v": 0.4
+    },
+    {
+     "t": 0.7572,
+     "v": 0.55
+    },
+    {
+     "t": 1.5144,
+     "v": 0.72
+    },
+    {
+     "t": 2.2716000000000003,
+     "v": 0.88
+    }
+   ],
+   "puffs": 0.0,
+   "pos": [
+    7.0,
+    12.5,
+    -19.3
+   ]
+  },
+  {
+   "id": "kai",
+   "asset": "kai",
+   "parent": "cart",
+   "pos": [
+    1.38,
+    -10.25,
+    -0.94
+   ],
+   "rotY": 0,
+   "idle": 0.4,
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "hang"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "scared"
+    }
+   ],
+   "look": [
+    {
+     "t": 0.0,
+     "yaw": 0,
+     "pitch": -14
+    }
+   ]
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 61,
+   "n": 26,
+   "area": [
+    -10,
+    -8,
+    16,
+    6
+   ],
+   "face": [
+    5,
+    -19
+   ],
+   "poses": [
+    "boo",
+    "point_up",
+    "boo",
+    "shout"
+   ],
+   "faces": [
+    "boo",
+    "angry",
+    "shouting"
+   ],
+   "pitch": -22,
+   "talk": true,
+   "puffs": 0.0
+  }
+ ],
+ "camera": {
+  "handheld": 0.9,
+  "keys": [
+   {
+    "t": 0.0,
+    "look": "gloom.Head",
+    "off": [
+     0,
+     -0.8,
+     0
+    ],
+    "orbit": [
+     60,
+     10,
+     9
+    ],
+    "fov": 44
+   },
+   {
+    "t": 2.524,
+    "look": "gloom.Head",
+    "off": [
+     0,
+     -0.8,
+     0
+    ],
+    "orbit": [
+     55,
+     8,
+     7.5
+    ],
+    "fov": 42
+   }
+  ],
+  "focus": "gloom.Head",
+  "bokeh": 3,
+  "focusRange": 3
+ },
+ "duration": 2.524,
+ "line": 19,
+ "weight": 1.1
+}

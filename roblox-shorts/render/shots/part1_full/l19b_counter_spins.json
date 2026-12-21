@@ -1,0 +1,123 @@
+{
+ "name": "l19b_counter_spins",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "fair_corner",
+ "light": "sunny_day",
+ "actors": [
+  {
+   "id": "max",
+   "asset": "max",
+   "pos": [
+    3.5,
+    27.0,
+    -12.5
+   ],
+   "rotY": 0,
+   "float": 0.0,
+   "idle": 0.2,
+   "halo": 1,
+   "glow": 0.35,
+   "sparkle": 0.5,
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "check_glove"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "grin"
+    }
+   ],
+   "look": [
+    {
+     "t": 0.0,
+     "yaw": 16,
+     "pitch": 32
+    }
+   ],
+   "counter": {
+    "from": 4830,
+    "to": 6950,
+    "t0": 0.0,
+    "t1": 2.087,
+    "ease": "inCubic"
+   }
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 61,
+   "n": 26,
+   "area": [
+    -10,
+    -8,
+    16,
+    6
+   ],
+   "face": [
+    5,
+    -19
+   ],
+   "poses": [
+    "boo",
+    "point_up",
+    "boo",
+    "shout"
+   ],
+   "faces": [
+    "boo",
+    "angry",
+    "shouting"
+   ],
+   "pitch": -22,
+   "talk": true,
+   "puffs": 0.0
+  }
+ ],
+ "camera": {
+  "handheld": 0.5,
+  "keys": [
+   {
+    "t": 0.0,
+    "look": "max.GloveScreen",
+    "orbit": [
+     12,
+     50,
+     3.0
+    ],
+    "fov": 28,
+    "roll": 34
+   },
+   {
+    "t": 2.087,
+    "look": "max.GloveScreen",
+    "orbit": [
+     10,
+     48,
+     2.6
+    ],
+    "fov": 26,
+    "roll": 34
+   }
+  ],
+  "shake": [
+   {
+    "t": 1.0435,
+    "amp": 0.05,
+    "dur": 0.5
+   }
+  ],
+  "focus": "max.GloveScreen",
+  "bokeh": 5,
+  "focusRange": 0.9
+ },
+ "duration": 2.087,
+ "line": 19,
+ "weight": 0.9
+}

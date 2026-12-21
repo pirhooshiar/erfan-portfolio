@@ -1,0 +1,121 @@
+{
+ "name": "l28_sparkles_to_max",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "fair_corner",
+ "light": "sunny_day",
+ "actors": [
+  {
+   "id": "max",
+   "asset": "max",
+   "pos": [
+    0,
+    8.5,
+    -7
+   ],
+   "rotY": 0,
+   "float": 0.2,
+   "halo": 1,
+   "glow": [
+    {
+     "t": 0.0,
+     "v": 0.35
+    },
+    {
+     "t": 2.654,
+     "v": 0.8
+    }
+   ],
+   "sparkle": 1,
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "cheer"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "grin"
+    }
+   ],
+   "look": [
+    {
+     "t": 0.0,
+     "yaw": 0,
+     "pitch": -10
+    }
+   ]
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 84,
+   "n": 30,
+   "area": [
+    -13,
+    -4,
+    13,
+    10
+   ],
+   "face": [
+    0,
+    -7
+   ],
+   "poses": [
+    "cheer",
+    "cheer_one",
+    "clap"
+   ],
+   "faces": [
+    "cheering",
+    "happy",
+    "awe"
+   ],
+   "pitch": -24,
+   "talk": true,
+   "sparkle": 0.7
+  }
+ ],
+ "camera": {
+  "handheld": 0.6,
+  "keys": [
+   {
+    "t": 0.0,
+    "pos": [
+     0,
+     3.2,
+     24
+    ],
+    "target": [
+     0,
+     3.5,
+     0
+    ],
+    "fov": 64
+   },
+   {
+    "t": 2.654,
+    "pos": [
+     0,
+     3.6,
+     23
+    ],
+    "target": [
+     0,
+     11.5,
+     -7
+    ],
+    "fov": 64
+   }
+  ],
+  "focus": "max.Head",
+  "bokeh": 0
+ },
+ "duration": 2.654,
+ "line": 28,
+ "weight": 1
+}

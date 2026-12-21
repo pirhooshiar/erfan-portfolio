@@ -1,0 +1,305 @@
+#!/usr/bin/env python3
+"""Edit layer: rendered shots -> finished Short (cuts/whip pans, word captions, voice, SFX, music).
+
+  python3 edit.py shots/part1/edit_piece.json --shots out/part1 --voice narration.mp3 --words words.json \
+      --music ../assets/music/private/numbers.mp3 --out out/part1_piece.mp4
+
+Edit JSON (see README "Edit format"):
+  shots:   [{file, dur, in: "cut"|"whip"}]  - dur = seconds on screen; the shot file needs >= 0.15 s of tail handle
+  voice:   {segments: [[a, b], ...]}        - source ranges of the narration to keep (tightens pauses); words follow
+  sfx:     [{kind: whoosh|click|murmur|chime|boo|thud, t | t0+t1, vol}]  - all synthesised here, no sample files
+  music:   {volume, start}                   - the owner's track goes UNDER the voice (file passed with --music, never committed)
+  captions:{y, size}                         - one bold word at a time, white with a black outline (Inter Black, OFL)
+"""
+import argparse, json, os, subprocess, tempfile
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+from scipy.io import wavfile
+from scipy.signal import butter, sosfilt
+
+SR = 44100
+FONT = '/usr/share/fonts/opentype/inter/Inter-Black.otf'
+WHIP = 0.2
+
+
+def run(cmd):
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode: raise SystemExit(f'ffmpeg failed: {r.stderr[-2000:]}')
+
+
+def dur_of(f):
+    return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]))
+
+
+# ------------------------------------------------------------------ voice
+def cut_voice(src, segments, tmp):
+    parts = []
+    for i, (a, b) in enumerate(segments):
+        p = f'{tmp}/v{i}.wav'
+        run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-ss', str(a), '-to', str(b), '-ac', '1', '-ar', str(SR), p])
+        parts.append(p)
+    lst = f'{tmp}/v.txt'
+    open(lst, 'w').write(''.join(f"file '{p}'\n" for p in parts))
+    out = f'{tmp}/voice.wav'
+    run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', out])
+    return out
+
+
+def map_words(words, segments):
+    """Scribe words -> times on the tightened timeline."""
+    out, off = [], 0.0
+    ws = [w for w in words['words'] if w['type'] == 'word']
+    for a, b in segments:
+        for w in ws:
+            if a <= w['start'] < b:
+                out.append(dict(text=w['text'], start=w['start'] - a + off, end=min(w['end'], b) - a + off))
+        off += b - a
+    return out
+
+
+# ------------------------------------------------------------------ SFX (synthesised)
+def env(n, att, rel):
+    e = np.ones(n)
+    a, r = int(att * SR), int(rel * SR)
+    if a: e[:a] = np.linspace(0, 1, a)
+    if r: e[-r:] *= np.linspace(1, 0, r) ** 2
+    return e
+
+
+def bp(x, lo, hi, order=2):
+    return sosfilt(butter(order, [lo, hi], btype='band', fs=SR, output='sos'), x)
+
+
+def sfx_whoosh(rng):
+    n = int(0.42 * SR); t = np.arange(n) / SR
+    noise = rng.standard_normal(n)
+    out = np.zeros(n)
+    for k, (lo, hi) in enumerate([(300, 900), (700, 1800), (1500, 3500), (2500, 6000)]):  # sweep up through bands
+        band = bp(noise, lo, hi)
+        centre = 0.1 + 0.07 * k
+        out += band * np.exp(-((t - centre) / 0.07) ** 2)
+    return out / (np.abs(out).max() + 1e-9) * 0.7
+
+
+def sfx_click(rng):
+    n = int(0.12 * SR); t = np.arange(n) / SR
+    tick = np.sin(2 * np.pi * 2600 * t) * np.exp(-t / 0.006) + 0.5 * rng.standard_normal(n) * np.exp(-t / 0.002)
+    tick2 = np.roll(np.sin(2 * np.pi * 1900 * t) * np.exp(-t / 0.005), int(0.055 * SR)) * 0.6
+    return (tick + tick2) * 0.5
+
+
+def sfx_chime(rng):
+    n = int(1.0 * SR); t = np.arange(n) / SR
+    out = np.zeros(n)
+    for k, f in enumerate([1568, 2093, 2637, 3136]):
+        d = int(k * 0.06 * SR)
+        s = np.sin(2 * np.pi * f * t[:n - d]) * np.exp(-t[:n - d] / 0.35)
+        out[d:] += s * (0.8 - 0.12 * k)
+    return out * 0.25
+
+
+def sfx_thud(rng):
+    n = int(0.5 * SR); t = np.arange(n) / SR
+    f = 90 * np.exp(-t / 0.15) + 45
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.12) * 0.8 + bp(rng.standard_normal(n), 200, 1200) * np.exp(-t / 0.03) * 0.3
+
+
+def sfx_murmur(rng, length):
+    n = int(length * SR); t = np.arange(n) / SR
+    out = np.zeros(n)
+    for v in range(14):  # many 'voices': band-limited noise with syllable-rate amplitude wobble
+        lo = rng.uniform(180, 420); band = bp(rng.standard_normal(n), lo, lo * rng.uniform(2.2, 3.5))
+        rate = rng.uniform(2.5, 5.5)
+        am = np.clip(np.sin(2 * np.pi * rate * t + rng.uniform(0, 6)) + rng.uniform(-0.2, 0.5), 0, None)
+        out += band * am
+    out = sosfilt(butter(2, 2500, btype='low', fs=SR, output='sos'), out)
+    return out / (np.abs(out).max() + 1e-9) * 0.5 * env(n, 0.3, 0.4)
+
+
+def sfx_boo(rng, length):
+    n = int(length * SR); t = np.arange(n) / SR
+    out = np.zeros(n)
+    for v in range(10):  # low 'oooo' voices with drifting pitch
+        f0 = rng.uniform(110, 210) * (1 - 0.08 * t / length) + 3 * np.sin(2 * np.pi * rng.uniform(4, 6) * t)
+        ph = 2 * np.pi * np.cumsum(f0) / SR
+        out += (np.sin(ph) + 0.4 * np.sin(2 * ph) + 0.15 * np.sin(3 * ph)) * rng.uniform(0.5, 1)
+    out = sosfilt(butter(2, 900, btype='low', fs=SR, output='sos'), out)
+    return out / (np.abs(out).max() + 1e-9) * 0.5 * env(n, 0.25, 0.5)
+
+
+def sfx_puff(rng):  # soft "fwump" (cotton candy, dust)
+    n = int(0.7 * SR); t = np.arange(n) / SR
+    body = sosfilt(butter(2, 700, btype='low', fs=SR, output='sos'), rng.standard_normal(n)) * np.exp(-t / 0.18)
+    return body / (np.abs(body).max() + 1e-9) * 0.8 + np.sin(2 * np.pi * 70 * t) * np.exp(-t / 0.09) * 0.4
+
+
+def sfx_ting(rng):  # single bright spark
+    n = int(1.2 * SR); t = np.arange(n) / SR
+    return (np.sin(2 * np.pi * 3520 * t) + 0.5 * np.sin(2 * np.pi * 5280 * t)) * np.exp(-t / 0.4) * 0.3
+
+
+def sfx_creak(rng):  # metal creak: slow-wobbling low saw, band-passed
+    n = int(0.9 * SR); t = np.arange(n) / SR
+    f = 140 + 40 * np.sin(2 * np.pi * 1.3 * t) + 25 * rng.standard_normal(n).cumsum() / np.sqrt(n)
+    saw = 2 * ((np.cumsum(f) / SR) % 1) - 1
+    return bp(saw, 300, 2200) * env(n, 0.08, 0.3) * 0.5
+
+
+def sfx_screech(rng):  # tyre squeal for the truck stop
+    n = int(0.6 * SR); t = np.arange(n) / SR
+    f = 1900 - 500 * t
+    return (np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.5 + bp(rng.standard_normal(n), 1500, 4500) * 0.4) * env(n, 0.02, 0.25) * 0.5
+
+
+def build_sfx(spec, total, path):
+    rng = np.random.default_rng(7)
+    mix = np.zeros(int((total + 1) * SR))
+    for s in spec:
+        k = s['kind']
+        if k in ('murmur', 'boo'):
+            snd = (sfx_murmur if k == 'murmur' else sfx_boo)(rng, s['t1'] - s['t0']); t = s['t0']
+        else:
+            snd = {'whoosh': sfx_whoosh, 'click': sfx_click, 'chime': sfx_chime, 'thud': sfx_thud, 'puff': sfx_puff, 'ting': sfx_ting,
+                   'creak': sfx_creak, 'screech': sfx_screech}[k](rng); t = s['t']
+            if k == 'whoosh': t -= 0.17  # peak lands on the cut
+        i = max(0, int(t * SR)); snd = snd[: len(mix) - i]
+        mix[i:i + len(snd)] += snd * s.get('vol', 1.0)
+    wavfile.write(path, SR, (np.clip(mix[: int(total * SR)], -1, 1) * 32767).astype(np.int16))
+
+
+# ------------------------------------------------------------------ captions
+def caption_png(word, path, size=104, scale=1.0):
+    f = ImageFont.truetype(FONT, int(size * scale))
+    sw = max(4, int(size * scale * 0.1))
+    d0 = ImageDraw.Draw(Image.new('RGBA', (8, 8)))
+    l, t, r, b = d0.textbbox((0, 0), word, font=f, stroke_width=sw)
+    im = Image.new('RGBA', (r - l + 16, b - t + 24), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.text((8 - l + 3, 8 - t + 7), word, font=f, fill=(0, 0, 0, 120), stroke_width=sw, stroke_fill=(0, 0, 0, 120))  # drop shadow
+    d.text((8 - l, 8 - t), word, font=f, fill=(255, 255, 255, 255), stroke_width=sw, stroke_fill=(0, 0, 0, 255))
+    im.save(path)
+    return im.size
+
+
+def card_png(card, W, path):
+    """End card (code-drawn text, never AI): rounded dark panel with a gold border and stacked lines."""
+    rows = []
+    for ln in card['lines']:
+        f = ImageFont.truetype(FONT, ln.get('size', 70))
+        l, t, r, b = ImageDraw.Draw(Image.new('RGBA', (8, 8))).textbbox((0, 0), ln['text'], font=f, stroke_width=6)
+        rows.append((ln, f, r - l, b - t, l, t))
+    pw = min(W - 80, max(r[2] for r in rows) + 120); ph = sum(r[3] for r in rows) + 40 * (len(rows) - 1) + 110
+    im = Image.new('RGBA', (pw, ph), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((4, 4, pw - 5, ph - 5), radius=46, fill=(20, 18, 34, 220), outline=(255, 205, 64, 255), width=8)
+    y = 55
+    for ln, f, w, h, l, t in rows:
+        d.text(((pw - w) // 2 - l, y - t), ln['text'], font=f, fill=ln.get('color', '#ffffff'), stroke_width=6, stroke_fill=(0, 0, 0, 255))
+        y += h + 40
+    im.save(path)
+    return im.size
+
+
+def clean(w):
+    return ''.join(c for c in w if c.isalnum() or c in "'’").upper()
+
+
+# ------------------------------------------------------------------ main
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('edit'); ap.add_argument('--shots', required=True); ap.add_argument('--voice', required=True)
+    ap.add_argument('--words', required=True); ap.add_argument('--music'); ap.add_argument('--out', required=True)
+    a = ap.parse_args()
+    E = json.load(open(a.edit))
+    W, H = E.get('size', [1080, 1920]); fps = E.get('fps', 30)
+    tmp = tempfile.mkdtemp()
+    shots = E['shots']
+    total = sum(s['dur'] for s in shots) + E.get('tail', 0.0)
+
+    # --- picture: trims, cuts, whip pans
+    inputs, flt, cuts = [], [], []
+    T = 0.0
+    for i, s in enumerate(shots):
+        nxt_whip = i + 1 < len(shots) and shots[i + 1].get('in') == 'whip'
+        L = s['dur'] + (WHIP / 2 if nxt_whip else 0) + (WHIP / 2 if s.get('in') == 'whip' else 0) + (E.get('tail', 0) if i == len(shots) - 1 else 0)
+        inputs += ['-i', os.path.join(a.shots, s['file'])]
+        flt.append(f'[{i}:v]trim=0:{L:.4f},setpts=PTS-STARTPTS,fps={fps},format=yuv420p,settb=1/{fps}[s{i}]')
+        s['_L'] = L
+    chain, Lc = 's0', shots[0]['_L']
+    T = shots[0]['dur']
+    for i in range(1, len(shots)):
+        s = shots[i]
+        if s.get('in') == 'whip':
+            off = Lc - WHIP
+            flt.append(f'[{chain}][s{i}]xfade=transition=slideleft:duration={WHIP}:offset={off:.4f},settb=1/{fps}[c{i}]')
+            cuts.append(T); Lc = Lc + s['_L'] - WHIP
+        else:
+            flt.append(f'[{chain}][s{i}]concat=n=2:v=1:a=0,settb=1/{fps}[c{i}]')
+            Lc += s['_L']
+        chain = f'c{i}'; T += s['dur']
+    if cuts:  # horizontal smear across each whip
+        en = '+'.join(f'between(t,{c - WHIP / 2 - 0.02:.3f},{c + WHIP / 2 + 0.02:.3f})' for c in cuts)
+        flt.append(f"[{chain}]avgblur=sizeX=48:sizeY=1:enable='{en}'[cb]"); chain = 'cb'
+
+    # --- audio: voice (tightened), sfx, music
+    voice = cut_voice(a.voice, E['voice']['segments'], tmp)
+    words = map_words(json.load(open(a.words)), E['voice']['segments'])
+    sfx = f'{tmp}/sfx.wav'; build_sfx(E.get('sfx', []), total, sfx)
+    n_in = len(shots)
+    inputs += ['-i', voice, '-i', sfx]
+    vi, si = n_in, n_in + 1
+    amix = [f'[{vi}:a]adelay={int(E["voice"].get("delay", 0) * 1000)}|{int(E["voice"].get("delay", 0) * 1000)},apad=whole_dur={total:.3f}[va]',
+            f'[{si}:a]atrim=0:{total:.3f}[sa]']
+    mixin = '[va][sa]'; n_mix = 2
+    if a.music:
+        mu = E.get('music', {})
+        inputs += ['-ss', str(mu.get('start', 0)), '-i', a.music]
+        mi = n_in + 2
+        amix.append(f'[{mi}:a]atrim=0:{total:.3f},asetpts=PTS-STARTPTS,volume={mu.get("volume", 0.15)},afade=t=in:d=0.3,afade=t=out:st={total - 0.5:.3f}:d=0.5[ma]')
+        mixin += '[ma]'; n_mix = 3
+    amix.append(f'{mixin}amix=inputs={n_mix}:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5,aresample={SR}[aout]')
+
+    # --- captions: one word at a time with a 2-frame pop, baked into one full-frame RGBA track (concat demuxer)
+    cap = E.get('captions', {})
+    y_c = cap.get('y', 0.6) * H
+    events = []  # (t0, t1, png)
+    blank = f'{tmp}/blank.png'; Image.new('RGBA', (W, H), (0, 0, 0, 0)).save(blank)
+    for j, w in enumerate(words):
+        txt = clean(w['text'])
+        if not txt: continue
+        end = words[j + 1]['start'] if j + 1 < len(words) and words[j + 1]['start'] - w['end'] < 0.45 else w['end'] + 0.3
+        for sc, (t0, t1) in ((1.14, (w['start'], min(end, w['start'] + 2 / fps))), (1.0, (w['start'] + 2 / fps, end))):
+            if t1 <= t0: continue
+            wp = f'{tmp}/w{j}_{sc}.png'; cw, ch = caption_png(txt, wp, cap.get('size', 104), sc)
+            full = Image.new('RGBA', (W, H), (0, 0, 0, 0)); full.paste(Image.open(wp), ((W - cw) // 2, int(y_c - ch / 2)))
+            fp = f'{tmp}/f{j}_{sc}.png'; full.save(fp); events.append((t0, t1, fp))
+    lines, t = [], 0.0
+    for t0, t1, fp in events:
+        if t0 > t: lines += [f"file '{blank}'", f'duration {t0 - t:.4f}']
+        lines += [f"file '{fp}'", f'duration {t1 - max(t, t0):.4f}']; t = t1
+    lines += [f"file '{blank}'", f'duration {max(0.1, total - t):.4f}', f"file '{blank}'"]
+    open(f'{tmp}/cap.txt', 'w').write('\n'.join(lines) + '\n')
+    ci = n_in + (3 if a.music else 2)
+    inputs += ['-f', 'concat', '-safe', '0', '-i', f'{tmp}/cap.txt']
+    flt.append(f'[{ci}:v]fps={fps},format=rgba[cap];[{chain}][cap]overlay=0:0:shortest=0[vout]'); chain = 'vout'
+
+    card = E.get('card')
+    if card:  # end card over the tag shot, pops in with a short fade
+        cp = f'{tmp}/card.png'; cw, ch = card_png(card, W, cp)
+        ki = ci + 1
+        inputs += ['-loop', '1', '-t', f'{total:.3f}', '-i', cp]
+        t0, t1 = card['t0'], card.get('t1', total)
+        flt.append(f"[{ki}:v]format=rgba,fade=t=in:st={t0:.3f}:d=0.25:alpha=1[kc];"
+                   f"[{chain}][kc]overlay=(W-w)/2:{int(card.get('y', 0.3) * H - ch / 2)}:enable='between(t,{t0:.3f},{t1:.3f})'[vcard]")
+        chain = 'vcard'
+
+    graph = ';'.join(flt + amix)
+    run(['ffmpeg', '-v', 'error', '-y', *inputs, '-filter_complex', graph, '-map', f'[{chain}]', '-map', '[aout]',
+         '-t', f'{total:.3f}', '-r', str(fps), '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p',
+         '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', a.out])
+    json.dump(words, open(os.path.splitext(a.out)[0] + '_words.json', 'w'), indent=0)
+    print(f'{a.out}: {dur_of(a.out):.2f} s, {len(words)} caption words, whips at {cuts}')
+
+
+if __name__ == '__main__':
+    main()

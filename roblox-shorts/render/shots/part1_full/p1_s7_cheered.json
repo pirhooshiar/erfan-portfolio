@@ -1,0 +1,199 @@
+{
+ "name": "p1_s7_cheered",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "fair_corner",
+ "light": "sunny_day",
+ "duration": 2.841,
+ "actors": [
+  {
+   "id": "jogger",
+   "asset": "jogger",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rotY": 0,
+   "halo": [
+    {
+     "t": 0.0,
+     "v": 0
+    },
+    {
+     "t": 1.450723404255319,
+     "v": 1
+    }
+   ],
+   "glow": [
+    {
+     "t": 0.0,
+     "v": 0
+    },
+    {
+     "t": 1.5716170212765956,
+     "v": 0.28
+    }
+   ],
+   "sparkle": [
+    {
+     "t": 0.0,
+     "v": 0
+    },
+    {
+     "t": 1.0880425531914892,
+     "v": 0.3
+    },
+    {
+     "t": 1.8134042553191487,
+     "v": 1
+    }
+   ],
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "hands_hips"
+    },
+    {
+     "t": 1.208936170212766,
+     "pose": "cheer_one",
+     "blend": 0.35
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "happy"
+    },
+    {
+     "t": 1.0880425531914892,
+     "face": "cheering"
+    }
+   ],
+   "look": [
+    {
+     "t": 0.0,
+     "yaw": -10,
+     "pitch": 0
+    },
+    {
+     "t": 1.208936170212766,
+     "yaw": 0,
+     "pitch": -8
+    }
+   ]
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 31,
+   "n": 16,
+   "area": [
+    -10,
+    -11,
+    10,
+    -3.5
+   ],
+   "face": [
+    0,
+    0
+   ],
+   "poses": [
+    "cheer",
+    "cheer",
+    "clap",
+    "cheer_one"
+   ],
+   "faces": [
+    "cheering",
+    "happy",
+    "awe"
+   ],
+   "talk": true
+  },
+  {
+   "seed": 32,
+   "n": 3,
+   "area": [
+    -9,
+    3.5,
+    -3.5,
+    7
+   ],
+   "face": [
+    0,
+    0
+   ],
+   "poses": [
+    "cheer",
+    "clap"
+   ],
+   "faces": [
+    "cheering"
+   ]
+  },
+  {
+   "seed": 33,
+   "n": 3,
+   "area": [
+    3.5,
+    3.5,
+    9,
+    7
+   ],
+   "face": [
+    0,
+    0
+   ],
+   "poses": [
+    "cheer",
+    "clap"
+   ],
+   "faces": [
+    "cheering"
+   ]
+  }
+ ],
+ "camera": {
+  "handheld": 0.9,
+  "keys": [
+   {
+    "t": 0.0,
+    "pos": [
+     3,
+     15,
+     18
+    ],
+    "target": [
+     0,
+     3.0,
+     -1
+    ],
+    "fov": 42
+   },
+   {
+    "t": 2.8409999999999997,
+    "pos": [
+     1.5,
+     6.6,
+     11.5
+    ],
+    "target": [
+     0,
+     4.4,
+     -1
+    ],
+    "fov": 38,
+    "ease": "inOutCubic"
+   }
+  ],
+  "focus": "jogger.Head",
+  "bokeh": 1.6,
+  "focusRange": 6
+ },
+ "line": 1,
+ "weight": 2.1
+}

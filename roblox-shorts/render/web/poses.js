@@ -1,13 +1,74 @@
-// Named R6 poses: joint -> [x, y, z] degrees (Three.js local axes; -x raises an arm forward/up).
+// Named R6 poses: joint -> [x, y, z] degrees (Three.js local axes).
+//   Arms/legs: -x swings forward/up. LeftArm +z / RightArm -z swing outward (away from the body).
+//   Torso (the whole body pivots at the waist): +x leans forward, -x leans back.
 // Right side is the character's right (screen-left when they face camera).
+// osc: looping motion on top of the pose { joint, axis 0|1|2, amp deg, hz, phase (turns) }.
+// Poses cross-fade with an eased blend (see scene.js), so nothing pops.
 export const POSES = {
-  stand:     { LeftArm: [-4, 0, 4],    RightArm: [-4, 0, -4],    LeftLeg: [0, 0, 2],  RightLeg: [0, 0, -2] },
-  finger_up: { LeftArm: [-166, 0, 12], RightArm: [-10, 0, -6], LeftLeg: [0, 0, 3],  RightLeg: [0, 0, -3], Torso: [0, 0, 2] },
-  point_up:  { LeftArm: [-6, 0, 5],    RightArm: [-172, 0, -6],  LeftLeg: [0, 0, 2],  RightLeg: [0, 0, -2] },
-  wave:      { LeftArm: [-4, 0, 4],    RightArm: [-150, 0, -30], LeftLeg: [2, 0, 2],  RightLeg: [-2, 0, -2],
-               osc: [{ joint: 'RightArm', axis: 2, amp: 18, hz: 1.6 }] },
-  hands_hips:{ LeftArm: [-8, 0, 28],   RightArm: [-8, 0, -28],   LeftLeg: [0, 0, 5],  RightLeg: [0, 0, -5] },
-  shrug:     { LeftArm: [-30, 0, 30],  RightArm: [-30, 0, -30],  LeftLeg: [0, 0, 2],  RightLeg: [0, 0, -2] },
+  stand:      { LeftArm: [-4, 0, 4], RightArm: [-4, 0, -4], LeftLeg: [0, 0, 2], RightLeg: [0, 0, -2] },
+  finger_up:  { LeftArm: [-166, 0, 12], RightArm: [-10, 0, -6], LeftLeg: [0, 0, 3], RightLeg: [0, 0, -3], Torso: [0, 0, 2] },
+  point_up:   { LeftArm: [-6, 0, 5], RightArm: [-172, 0, -6], LeftLeg: [0, 0, 2], RightLeg: [0, 0, -2] },
+  point:      { LeftArm: [-6, 0, 6], RightArm: [-88, 0, -4], LeftLeg: [-4, 0, 3], RightLeg: [4, 0, -3], Torso: [3, 0, 0] },
+  point_side: { LeftArm: [-6, 0, 6], RightArm: [-20, 0, -86], LeftLeg: [0, 0, 4], RightLeg: [0, 0, -6], Torso: [0, 0, 3] },
+  point_down: { LeftArm: [-6, 0, 6], RightArm: [-50, 0, -10], LeftLeg: [0, 0, 3], RightLeg: [0, 0, -3], Torso: [6, 0, 0] },
+  wave:       { LeftArm: [-4, 0, 4], RightArm: [-150, 0, -30], LeftLeg: [2, 0, 2], RightLeg: [-2, 0, -2],
+                osc: [{ joint: 'RightArm', axis: 2, amp: 18, hz: 1.6 }] },
+  cheer:      { LeftArm: [-168, 0, 26], RightArm: [-168, 0, -26], LeftLeg: [0, 0, 5], RightLeg: [0, 0, -5], Torso: [-3, 0, 0],
+                osc: [{ joint: 'LeftArm', axis: 0, amp: 12, hz: 2.2 }, { joint: 'RightArm', axis: 0, amp: 12, hz: 2.2, phase: 0.5 },
+                      { joint: 'Torso', axis: 2, amp: 3, hz: 1.1 }] },
+  cheer_one:  { LeftArm: [-10, 0, 8], RightArm: [-165, 0, -14], LeftLeg: [0, 0, 4], RightLeg: [0, 0, -4],
+                osc: [{ joint: 'RightArm', axis: 0, amp: 16, hz: 2.4 }] },
+  clap:       { LeftArm: [-70, 0, -14], RightArm: [-70, 0, 14], LeftLeg: [0, 0, 3], RightLeg: [0, 0, -3],
+                osc: [{ joint: 'LeftArm', axis: 2, amp: 9, hz: 3.0 }, { joint: 'RightArm', axis: 2, amp: -9, hz: 3.0 }] },
+  shout:      { LeftArm: [-128, 0, -14], RightArm: [-128, 0, 14], LeftLeg: [-4, 0, 4], RightLeg: [4, 0, -4], Torso: [-6, 0, 0] }, // hands cupped to mouth
+  boo:        { LeftArm: [-120, 0, -12], RightArm: [-120, 0, 12], LeftLeg: [0, 0, 4], RightLeg: [0, 0, -4], Torso: [5, 0, 0],
+                osc: [{ joint: 'Torso', axis: 0, amp: 3, hz: 1.8 }] },
+  run:        { LeftArm: [0, 0, 8], RightArm: [0, 0, -8], LeftLeg: [0, 0, 0], RightLeg: [0, 0, 0], Torso: [12, 0, 0],
+                osc: [{ joint: 'LeftArm', axis: 0, amp: 50, hz: 2.2 }, { joint: 'RightArm', axis: 0, amp: 50, hz: 2.2, phase: 0.5 },
+                      { joint: 'LeftLeg', axis: 0, amp: 42, hz: 2.2, phase: 0.5 }, { joint: 'RightLeg', axis: 0, amp: 42, hz: 2.2 }] },
+  walk:       { LeftArm: [0, 0, 6], RightArm: [0, 0, -6], LeftLeg: [0, 0, 0], RightLeg: [0, 0, 0], Torso: [3, 0, 0],
+                osc: [{ joint: 'LeftArm', axis: 0, amp: 28, hz: 1.7 }, { joint: 'RightArm', axis: 0, amp: 28, hz: 1.7, phase: 0.5 },
+                      { joint: 'LeftLeg', axis: 0, amp: 30, hz: 1.7, phase: 0.5 }, { joint: 'RightLeg', axis: 0, amp: 30, hz: 1.7 }] },
+  walk_finger:{ LeftArm: [-150, 0, -20], RightArm: [0, 0, -6], LeftLeg: [0, 0, 0], RightLeg: [0, 0, 0], Torso: [2, 0, 0], // foam finger on the shoulder
+                osc: [{ joint: 'RightArm', axis: 0, amp: 28, hz: 1.7, phase: 0.5 },
+                      { joint: 'LeftLeg', axis: 0, amp: 30, hz: 1.7, phase: 0.5 }, { joint: 'RightLeg', axis: 0, amp: 30, hz: 1.7 }] },
+  sit:        { LeftArm: [-20, 0, 10], RightArm: [-20, 0, -10], LeftLeg: [-90, 0, 4], RightLeg: [-90, 0, -4] },
+  sit_wave:   { LeftArm: [-166, 0, 12], RightArm: [-20, 0, -10], LeftLeg: [-90, 0, 4], RightLeg: [-90, 0, -4],
+                osc: [{ joint: 'LeftArm', axis: 2, amp: 14, hz: 1.8 }] },
+  offer:      { LeftArm: [-6, 0, 6], RightArm: [-82, 0, 6], LeftLeg: [0, 0, 3], RightLeg: [0, 0, -3], Torso: [4, 0, 0] },
+  pat:        { LeftArm: [-8, 0, 6], RightArm: [-120, 0, 22], LeftLeg: [0, 0, 3], RightLeg: [0, 0, -3],
+                osc: [{ joint: 'RightArm', axis: 0, amp: 7, hz: 3.2 }] },
+  reach_down: { LeftArm: [-30, 0, 20], RightArm: [-150, 0, -6], LeftLeg: [-20, 0, 6], RightLeg: [10, 0, -6], Torso: [10, 0, 0],
+                osc: [{ joint: 'RightArm', axis: 2, amp: 5, hz: 9 }, { joint: 'Torso', axis: 0, amp: 2, hz: 8 }] },     // shaking grip
+  kneel_reach:{ LeftArm: [-50, 0, 10], RightArm: [-50, 0, -10], LeftLeg: [-90, 0, 6], RightLeg: [-90, 0, -6], Torso: [32, 0, 0],
+                osc: [{ joint: 'LeftArm', axis: 0, amp: 4, hz: 9 }, { joint: 'RightArm', axis: 0, amp: 4, hz: 8.3, phase: 0.3 }] },   // shaking arms
+  carry:      { LeftArm: [-70, 0, -30], RightArm: [-70, 0, 30], LeftLeg: [-30, 0, 6], RightLeg: [14, 0, -6], Torso: [-6, 0, 0] },
+  shrug_sad:  { LeftArm: [-12, 0, 10], RightArm: [-12, 0, -10], LeftLeg: [0, 0, 2], RightLeg: [0, 0, -2], Torso: [10, 0, 0] },
+  jump:       { LeftArm: [-150, 0, 40], RightArm: [-150, 0, -40], LeftLeg: [-24, 0, 8], RightLeg: [18, 0, -6], Torso: [-4, 0, 0] },
+  hang:       { LeftArm: [-30, 0, 34], RightArm: [-180, 0, -2], LeftLeg: [0, 0, 6], RightLeg: [0, 0, -4], Torso: [0, 0, 4],
+                osc: [{ joint: 'LeftArm', axis: 0, amp: 34, hz: 2.6 }, { joint: 'LeftArm', axis: 2, amp: 14, hz: 1.7 },
+                      { joint: 'LeftLeg', axis: 0, amp: 30, hz: 2.8 }, { joint: 'RightLeg', axis: 0, amp: 30, hz: 2.8, phase: 0.5 }] },
+  hang_two:   { LeftArm: [-180, 0, 4], RightArm: [-180, 0, -4], LeftLeg: [0, 0, 6], RightLeg: [0, 0, -6],
+                osc: [{ joint: 'LeftLeg', axis: 0, amp: 26, hz: 2.4 }, { joint: 'RightLeg', axis: 0, amp: 26, hz: 2.4, phase: 0.5 }] },
+  climb:      { LeftArm: [-150, 0, 10], RightArm: [-150, 0, -10], LeftLeg: [-30, 0, 4], RightLeg: [-30, 0, -4], Torso: [8, 0, 0],
+                osc: [{ joint: 'LeftArm', axis: 0, amp: 25, hz: 1.4 }, { joint: 'RightArm', axis: 0, amp: 25, hz: 1.4, phase: 0.5 },
+                      { joint: 'LeftLeg', axis: 0, amp: 25, hz: 1.4, phase: 0.5 }, { joint: 'RightLeg', axis: 0, amp: 25, hz: 1.4 }] },
+  fall:       { LeftArm: [-160, 0, 50], RightArm: [-160, 0, -50], LeftLeg: [-30, 0, 14], RightLeg: [20, 0, -14], Torso: [-10, 0, 0],
+                osc: [{ joint: 'LeftArm', axis: 2, amp: 25, hz: 3.0 }, { joint: 'RightArm', axis: 2, amp: -25, hz: 3.0 },
+                      { joint: 'LeftLeg', axis: 0, amp: 20, hz: 2.5 }, { joint: 'RightLeg', axis: 0, amp: 20, hz: 2.5, phase: 0.5 }] },
+  cross_arms: { LeftArm: [-72, 0, -52], RightArm: [-80, 0, 54], LeftLeg: [0, 0, 6], RightLeg: [0, 0, -6], Torso: [-3, 0, 0] },
+  hands_hips: { LeftArm: [-8, 0, 28], RightArm: [-8, 0, -28], LeftLeg: [0, 0, 5], RightLeg: [0, 0, -5] },
+  look_up:    { LeftArm: [-8, 0, 8], RightArm: [-8, 0, -8], LeftLeg: [0, 0, 3], RightLeg: [0, 0, -3], Torso: [-7, 0, 0] },
+  recoil:     { LeftArm: [-115, 0, 30], RightArm: [-115, 0, -30], LeftLeg: [-12, 0, 5], RightLeg: [16, 0, -5], Torso: [-12, 0, 0] },
+  cower:      { LeftArm: [-160, 0, -12], RightArm: [-160, 0, 12], LeftLeg: [-10, 0, 6], RightLeg: [10, 0, -6], Torso: [16, 0, 0],
+                osc: [{ joint: 'Torso', axis: 2, amp: 2.5, hz: 7 }] },
+  whisper:    { LeftArm: [-6, 0, 6], RightArm: [-145, 0, 32], LeftLeg: [0, 0, 3], RightLeg: [0, 0, -3], Torso: [6, 0, -4] },
+  sad:        { LeftArm: [0, 0, 1], RightArm: [0, 0, -1], LeftLeg: [0, 0, 1], RightLeg: [0, 0, -1], Torso: [8, 0, 0] },
+  shrug:      { LeftArm: [-30, 0, 30], RightArm: [-30, 0, -30], LeftLeg: [0, 0, 2], RightLeg: [0, 0, -2] },
+  float:      { LeftArm: [-12, 0, 14], RightArm: [-12, 0, -14], LeftLeg: [10, 0, 4], RightLeg: [-14, 0, -3] },
+  float_cross:{ LeftArm: [-72, 0, -52], RightArm: [-80, 0, 54], LeftLeg: [12, 0, 4], RightLeg: [-16, 0, -3], Torso: [-3, 0, 0] },
+  check_glove:{ LeftArm: [-98, 0, -30], RightArm: [-14, 0, -10], LeftLeg: [10, 0, 4], RightLeg: [-14, 0, -3], Torso: [5, 0, 0] },
+  dive:       { LeftArm: [-175, 0, 8], RightArm: [-175, 0, -8], LeftLeg: [10, 0, 3], RightLeg: [14, 0, -3], Torso: [70, 0, 0] },
 };
 
 export const JOINTS = ['Torso', 'LeftArm', 'RightArm', 'LeftLeg', 'RightLeg'];

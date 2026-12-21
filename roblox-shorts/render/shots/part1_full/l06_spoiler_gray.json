@@ -1,0 +1,141 @@
+{
+ "name": "l06_spoiler_gray",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "fair_corner",
+ "light": "sunny_day",
+ "props": [
+  {
+   "id": "screen",
+   "asset": "movie_screen",
+   "pos": [
+    -36,
+    0,
+    -6
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "spoiler",
+   "asset": "spoiler_kid",
+   "pos": [
+    -20,
+    0,
+    -6
+   ],
+   "rotY": -55,
+   "gray": [
+    {
+     "t": 0.0,
+     "v": 0
+    },
+    {
+     "t": 0.614,
+     "v": 0.15
+    },
+    {
+     "t": 2.3331999999999997,
+     "v": 1.0
+    }
+   ],
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "recoil"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "shocked"
+    },
+    {
+     "t": 1.3508,
+     "face": "crying"
+    }
+   ],
+   "look": [
+    {
+     "t": 0.0,
+     "yaw": 0,
+     "pitch": 0
+    }
+   ]
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 73,
+   "n": 16,
+   "area": [
+    -32,
+    -13,
+    -24,
+    1
+   ],
+   "face": [
+    -20,
+    -6
+   ],
+   "poses": [
+    "boo",
+    "point",
+    "boo"
+   ],
+   "faces": [
+    "boo",
+    "angry"
+   ],
+   "spacing": 2.0,
+   "puffs": 0.0,
+   "talk": true
+  }
+ ],
+ "camera": {
+  "handheld": 0.8,
+  "keys": [
+   {
+    "t": 0.0,
+    "pos": [
+     -25,
+     6,
+     15
+    ],
+    "target": [
+     -26,
+     4.5,
+     -6
+    ],
+    "fov": 60
+   },
+   {
+    "t": 2.456,
+    "pos": [
+     -24,
+     5.6,
+     12.5
+    ],
+    "target": [
+     -24,
+     4.2,
+     -6
+    ],
+    "fov": 56
+   }
+  ],
+  "focus": "spoiler.Head",
+  "bokeh": 0
+ },
+ "duration": 2.456,
+ "line": 6,
+ "weight": 1
+}

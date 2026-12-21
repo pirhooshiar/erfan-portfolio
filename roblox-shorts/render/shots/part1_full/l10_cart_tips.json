@@ -1,0 +1,226 @@
+{
+ "name": "l10_cart_tips",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "fair_corner",
+ "light": "sunny_day",
+ "props": [
+  {
+   "id": "cart",
+   "asset": "gondola",
+   "pos": [
+    2.4,
+    24.2,
+    -19.4
+   ],
+   "size": 1.55,
+   "keys": [
+    {
+     "t": 0.0,
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1.811,
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 2.1732,
+     "rot": [
+      30,
+      0,
+      -12
+     ],
+     "ease": "outBack"
+    },
+    {
+     "t": 2.8976,
+     "rot": [
+      26,
+      0,
+      -6
+     ]
+    },
+    {
+     "t": 3.622,
+     "rot": [
+      30,
+      0,
+      -9
+     ]
+    }
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "kai",
+   "asset": "kai",
+   "parent": "cart",
+   "move": [
+    {
+     "t": 0.0,
+     "pos": [
+      0,
+      -9.0,
+      -0.6
+     ]
+    },
+    {
+     "t": 1.9921000000000002,
+     "pos": [
+      0,
+      -9.0,
+      -0.6
+     ]
+    },
+    {
+     "t": 2.8976,
+     "pos": [
+      0.3,
+      -9.2,
+      0.4
+     ],
+     "ease": "inCubic"
+    }
+   ],
+   "rotY": 0,
+   "props": [
+    {
+     "asset": "foam_finger",
+     "on": "LeftArm"
+    }
+   ],
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "sit_wave"
+    },
+    {
+     "t": 1.9921000000000002,
+     "pose": "recoil",
+     "blend": 0.12
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "cheering"
+    },
+    {
+     "t": 1.811,
+     "face": "confused"
+    },
+    {
+     "t": 2.1007599999999997,
+     "face": "shocked",
+     "lift": 1
+    }
+   ],
+   "look": [
+    {
+     "t": 0.0,
+     "yaw": -10,
+     "pitch": 20
+    },
+    {
+     "t": 1.88344,
+     "yaw": -25,
+     "pitch": -25
+    }
+   ],
+   "pos": [
+    0,
+    -9.0,
+    -0.6
+   ]
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 11,
+   "n": 18,
+   "area": [
+    -8,
+    -12,
+    16,
+    2
+   ],
+   "face": [
+    4,
+    -19
+   ],
+   "poses": [
+    "point_up",
+    "look_up",
+    "recoil",
+    "shout",
+    "stand"
+   ],
+   "faces": [
+    "shocked",
+    "scared",
+    "awe"
+   ],
+   "pitch": -25
+  }
+ ],
+ "camera": {
+  "handheld": 1.0,
+  "keys": [
+   {
+    "t": 0.0,
+    "look": "kai.Head",
+    "off": [
+     0,
+     -0.8,
+     0
+    ],
+    "orbit": [
+     -35,
+     -5,
+     19
+    ],
+    "fov": 50
+   },
+   {
+    "t": 3.622,
+    "look": "kai.Head",
+    "off": [
+     0,
+     -0.8,
+     0
+    ],
+    "orbit": [
+     -28,
+     -4,
+     16.5
+    ],
+    "fov": 48
+   }
+  ],
+  "shake": [
+   {
+    "t": 1.811,
+    "amp": 0.3,
+    "dur": 0.5
+   }
+  ],
+  "focus": "kai.Head",
+  "bokeh": 2,
+  "focusRange": 4
+ },
+ "duration": 3.622,
+ "line": 10,
+ "weight": 1
+}

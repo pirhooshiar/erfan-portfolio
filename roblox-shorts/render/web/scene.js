@@ -1,36 +1,52 @@
-// Blokko house-style renderer: loads a shot JSON, builds the scene, renders any time t on demand.
+// Blokko house-style renderer: loads a shot, builds the scene, renders any time t on demand.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { EffectComposer, RenderPass, EffectPass, DepthOfFieldEffect, BloomEffect, VignetteEffect,
   ToneMappingEffect, ToneMappingMode, HueSaturationEffect, BrightnessContrastEffect } from 'postprocessing';
 import { POSES, JOINTS } from './poses.js';
-import { addFaceDecal, setFace } from './faces.js';
+import { addFaceDecal, setFace, blinkAt, visemeAt } from './faces.js';
+import { boxUV, atlas, paintTorso, paintArm, paintLeg, paintShoe, rng } from './clothes.js';
+import { WARDROBE, crowdWear, mergeWear } from './wardrobe.js';
+import { makeSparkles, makeHalo, makePuffs, patchMaterial, makeCounter, makeBurst } from './fx.js';
 
-const D = THREE.MathUtils.degToRad;
+const D = THREE.MathUtils.degToRad, clamp = THREE.MathUtils.clamp;
 const EASE = {
   linear: (x) => x,
   inOutSine: (x) => -(Math.cos(Math.PI * x) - 1) / 2,
   outCubic: (x) => 1 - (1 - x) ** 3,
+  inCubic: (x) => x ** 3,
   inOutCubic: (x) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2),
+  outBack: (x) => 1 + 2.70158 * (x - 1) ** 3 + 1.70158 * (x - 1) ** 2,
 };
 
 // ---------------------------------------------------------------- house style (lighting looks)
 export const LOOKS = {
+  sunny_day: { // bright Roblox daylight: blue sky, puffy clouds, sun disk behind the subjects, warm haze
+    sky: { top: '#2f7fe0', hor: '#bfe0fb', sun: '#fff3d6', cloud: '#ffffff', shadow: '#b9c9de' }, sunDisk: [0.5, 0.32, -0.8],
+    fog: ['#f1e4cf', 120, 420], exposure: 0.95,
+    sun: { color: '#fff5ea', intensity: 3.9, dir: [-0.5, 0.8, 0.55] },
+    rim: { color: '#ffe0b0', intensity: 2.4, dir: [0.55, 0.45, -0.7] },
+    hemi: { sky: '#cfe3ff', ground: '#c9a27a', intensity: 0.6 }, env: 0.38, fill: 0.55,
+  },
   golden_hour: {
-    sky: ['#3a5cb4', '#ff9a58', '#ffcf8a'], fog: ['#e9a878', 45, 220], exposure: 1.0,
+    sky: { top: '#3a5cb4', hor: '#ffb27a', sun: '#ffd9a0', cloud: '#ffe2c6', shadow: '#c58c8c' }, sunDisk: [0.45, 0.12, -0.88],
+    fog: ['#e9a878', 45, 220], exposure: 1.0,
     sun: { color: '#ffb06a', intensity: 4.4, dir: [-0.62, 0.38, 0.68] },
     rim: { color: '#ff9447', intensity: 3.4, dir: [0.6, 0.35, -0.75] },
-    hemi: { sky: '#9db4f2', ground: '#b9805a', intensity: 0.65 }, env: 0.35,
+    hemi: { sky: '#9db4f2', ground: '#b9805a', intensity: 0.65 }, env: 0.35, fill: 0.8,
   },
 };
 
 const loader = new GLTFLoader();
-const loadGLB = (name) => new Promise((ok, err) => loader.load(`/assets/${name}.glb`, (g) => ok(g.scene), undefined, err));
+const glbCache = {};
+const loadGLB = (name) => (glbCache[name] ||= new Promise((ok, err) => loader.load(`/assets/${name}.glb`, (g) => ok(g.scene), undefined, err)));
+const instance = async (name) => (await loadGLB(name)).clone(true);
 
 export async function createStage(shot, canvas) {
   const [W, H] = shot.size;
-  const look = LOOKS[shot.light] || LOOKS.golden_hour;
+  const look = LOOKS[shot.light] || LOOKS.sunny_day;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, stencil: false, depth: true,
     powerPreference: 'high-performance', preserveDrawingBuffer: true });
   renderer.setPixelRatio(1); renderer.setSize(W, H, false);
@@ -42,56 +58,194 @@ export async function createStage(shot, canvas) {
   scene.fog = new THREE.Fog(look.fog[0], look.fog[1], look.fog[2]);
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environmentIntensity = look.env;
-  scene.add(skyDome(look.sky), ground());
-  addLights(scene, look);
+  scene.add(skyDome(look), ground());
+  const camera = new THREE.PerspectiveCamera(36, W / H, 0.1, 500);
+  const lights = addLights(scene, look, camera);
 
-  const camera = new THREE.PerspectiveCamera(36, W / H, 0.1, 400);
+  if (shot.set) { const set = await loadGLB(shot.set); scene.add(mergeStatic(set)); }
 
-  const set = await loadGLB(shot.set);
-  prep(set);
-  scene.add(set);
-  const actors = {};
-  for (const a of shot.actors) {
-    const root = await loadGLB(a.asset);
-    prep(root);
-    root.position.set(...a.pos); root.rotation.y = D(a.rotY || 0);
-    const parts = {};
-    root.traverse((o) => { if ([...JOINTS, 'Head'].includes(o.name)) parts[o.name] = o; });
-    for (const k in parts) parts[k].userData.rest = parts[k].rotation.clone();
-    parts.Torso.userData.restPos = parts.Torso.position.clone();
-    const decal = addFaceDecal(parts.Head, a.faces?.[0]?.face || 'neutral');
-    for (const p of a.props || []) {
-      const prop = await loadGLB(p.asset); prep(prop);
-      prop.position.set(...(p.offset || [0, -1.05, 0])); prop.rotation.set(0, Math.PI / 2, Math.PI); // worn on the hand
-      parts[p.on].add(prop);
-    }
-    scene.add(root);
-    actors[a.id] = { spec: a, root, parts, decal, seed: hash(a.id) };
+  // free-standing props (gondola, signs...): can be keyed and swung; actors can be parented to them
+  const props = {};
+  for (const p of shot.props || []) {
+    const o = await instance(p.asset); prep(o);
+    const g = new THREE.Group(); g.add(o);
+    if (p.size) o.scale.setScalar(p.size); // size: the prop mesh only (children keep their scale)
+    if (p.tilt) o.rotation.set(...p.tilt.map(D)); // fixed tilt of the prop itself; children of the prop group don't inherit it
+    g.position.set(...(p.pos || [0, 0, 0])); g.rotation.set(...(p.rot || [0, 0, 0]).map(D)); if (p.scale) g.scale.setScalar(p.scale);
+    scene.add(g); props[p.id || p.asset] = { spec: p, obj: g };
   }
 
+  const specs = [...(shot.actors || []), ...(shot.crowd || []).flatMap(crowdSpecs)];
+  const actors = {};
+  for (const a of specs) actors[a.id] = await buildActor(a, scene, props);
+
   // post: DOF -> bloom -> grade -> ACES -> vignette
-  const composer = new EffectComposer(renderer, { frameBufferType: THREE.HalfFloatType, multisampling: 4 });
+  const composer = new EffectComposer(renderer, { frameBufferType: THREE.HalfFloatType, multisampling: shot.msaa ?? 0 });
   composer.addPass(new RenderPass(scene, camera));
-  const dof = new DepthOfFieldEffect(camera, { focusDistance: 8, focusRange: shot.camera.focusRange ?? 1.1, bokehScale: shot.camera.bokeh ?? 4, resolutionScale: 0.75 });
+  const cam = shot.camera;
+  const dof = new DepthOfFieldEffect(camera, { focusDistance: 8, focusRange: cam.focusRange ?? 1.1, bokehScale: cam.bokeh ?? 4, resolutionScale: 0.5 });
   dof.target = new THREE.Vector3();
-  const bloom = new BloomEffect({ intensity: 0.9, luminanceThreshold: 0.95, luminanceSmoothing: 0.25, mipmapBlur: true, radius: 0.7 });
-  composer.addPass(new EffectPass(camera, dof));
-  composer.addPass(new EffectPass(camera, bloom, new HueSaturationEffect({ saturation: 0.12 }),
-    new BrightnessContrastEffect({ contrast: 0.06 }), new ToneMappingEffect({ mode: ToneMappingMode.ACES_FILMIC }),
-    new VignetteEffect({ offset: 0.32, darkness: 0.45 })));
+  const bloom = new BloomEffect({ intensity: 0.35, luminanceThreshold: 1.1, luminanceSmoothing: 0.25, mipmapBlur: true, radius: 0.7 });
+  if ((cam.bokeh ?? 4) > 0) composer.addPass(new EffectPass(camera, dof));
+  composer.addPass(new EffectPass(camera, bloom, new HueSaturationEffect({ saturation: shot.saturation ?? 0.28 }),
+    new BrightnessContrastEffect({ contrast: 0.18 }), new ToneMappingEffect({ mode: ToneMappingMode.ACES_FILMIC }),
+    new VignetteEffect({ offset: 0.35, darkness: 0.3 })));
   renderer.toneMappingExposure = look.exposure;
-
-  const [fid, fpart] = (shot.camera.focus || '').split('.');
-  const focusObj = actors[fid]?.parts[fpart || 'Head'];
   const tmp = new THREE.Vector3();
+  const where = (ref) => { // "actor.Part" -> world point (Head -> centre of the head)
+    const [id, part = 'Head'] = ref.split('.');
+    const o = actors[id]?.parts[part] || actors[id]?.root.getObjectByName(part) || props[id]?.obj; if (!o) return [0, 0, 0];
+    o.updateWorldMatrix(true, false);
+    return o.localToWorld(new THREE.Vector3(0, part === 'Head' ? 0.62 : 0, 0)).toArray();
+  };
 
+  const bursts = (shot.bursts || []).map((b) => { const g = makeBurst(b); scene.add(g); return g; });
   function renderAt(t) {
+    for (const b of bursts) b.userData.update(t);
+    for (const id in props) animateProp(props[id], t);
     for (const id in actors) animateActor(actors[id], t);
-    cameraAt(shot.camera, t, camera);
-    if (focusObj) { focusObj.updateWorldMatrix(true, false); dof.target.copy(focusObj.localToWorld(tmp.set(0, 0.6, 0))); }
+    const target = cameraAt(cam, t, camera, where);
+    lights.fill.position.copy(camera.position).add(new THREE.Vector3(-1.5, 2, 0).applyQuaternion(camera.quaternion));
+    lights.fill.target.position.copy(target);
+    const focus = keyAt(cam.focusKeys || [{ t: 0, focus: cam.focus }], t)[0].focus;
+    if (focus) dof.target.set(...(Array.isArray(focus) ? focus : where(focus)));
     composer.render();
   }
   return { renderAt, scene, camera, renderer };
+}
+
+// ------------------------------------------------------------------ actors
+const texCache = new Map();
+const uvCache = new Map();
+function partKind(name) {
+  if (name === 'Torso') return 'torso';
+  if (/^(Left|Right)Arm$/.test(name)) return 'arm';
+  if (/^(Left|Right)Leg$/.test(name)) return 'leg';
+  if (/Shoe$/.test(name)) return 'shoe';
+  return null;
+}
+const baseName = (n) => (n || '').replace(/\.\d+$/, '');
+
+function dress(root, wear, U, seed) {
+  root.traverse((o) => {
+    if (!o.isMesh) return;
+    const mn = baseName(o.material.name), kind = partKind(o.name);
+    let m;
+    const std = (opt) => new THREE.MeshStandardMaterial({ roughness: 0.7, ...opt });
+    if (mn === 'skin') m = std({ color: wear.skin, roughness: 0.55 });
+    else if (mn === 'hair' && o.name.startsWith('Hair')) { const lk = o.name.startsWith('HairLocks'); if (!lk) o.geometry = hairUV(o.geometry); m = std({ map: hairTex(wear.hair, lk ? wear.hairTip : null), roughness: wear.hairRough ?? 0.4 }); }
+    else if (mn === 'hair') m = std({ color: wear.hair, roughness: wear.hairRough ?? 0.42 });
+    else if (mn === 'acc') m = std({ color: wear.acc || o.material.color, roughness: 0.6 });
+    else if ((mn === 'top' || mn === 'pants' || mn === 'shoes') && kind) {
+      const side = o.name.startsWith('Left') ? 'L' : 'R';
+      let geo = uvCache.get(o.geometry.uuid);
+      if (!geo) { geo = boxUV(o.geometry); uvCache.set(o.geometry.uuid, geo); }
+      o.geometry = geo.geo;
+      const key = JSON.stringify([wear.top, wear.pants, wear.shoes, wear.skin, kind, side, geo.size.toArray().map((v) => v.toFixed(2))]);
+      let tex = texCache.get(key);
+      if (!tex) {
+        const painter = kind === 'torso' ? paintTorso(wear) : kind === 'arm' ? paintArm(wear, side) : kind === 'leg' ? paintLeg(wear, side) : paintShoe(wear);
+        tex = atlas(geo.size, painter, seed); texCache.set(key, tex);
+      }
+      const src = mn === 'pants' ? wear.pants : mn === 'shoes' ? wear.shoes : wear.top;
+      m = std({ map: tex, roughness: src.rough ?? 0.78, metalness: src.metal ?? 0 });
+    } else if (mn === 'top') m = std({ color: wear.top.color, roughness: 0.8 });
+    else m = o.material.clone();
+    patchMaterial(m, U);
+    o.material = m;
+  });
+}
+
+// Hair: spherical UVs around the head so painted strands flow from the crown down, plus a glossy sheen band.
+function hairUV(geo) {
+  if (uvCache.has(geo.uuid)) return uvCache.get(geo.uuid);
+  const g = geo.clone(); g.computeBoundingBox();
+  const { min, max } = g.boundingBox, cx = (min.x + max.x) / 2, cz = (min.z + max.z) / 2 - 0.1;
+  const p = g.attributes.position, uv = new Float32Array(p.count * 2);
+  for (let i = 0; i < p.count; i++) {
+    uv[i * 2] = Math.atan2(p.getX(i) - cx, p.getZ(i) - cz) / (2 * Math.PI) + 0.5;
+    uv[i * 2 + 1] = (p.getY(i) - min.y) / (max.y - min.y);
+  }
+  g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  uvCache.set(geo.uuid, g);
+  return g;
+}
+const hairTexCache = {};
+function hairTex(col, tip) {
+  const key = col + (tip || '');
+  if (hairTexCache[key]) return hairTexCache[key];
+  const c = document.createElement('canvas'); c.width = c.height = 512;
+  const g = c.getContext('2d'), r = rng(5);
+  g.fillStyle = col; g.fillRect(0, 0, 512, 512);
+  if (tip) { // two-tone: dyed tips fading up the lock (v=0 is the tip end)
+    const tg = g.createLinearGradient(0, 512, 0, 150);
+    tg.addColorStop(0, tip); tg.addColorStop(0.45, tip); tg.addColorStop(1, tip + '00');
+    g.fillStyle = tg; g.fillRect(0, 0, 512, 512);
+  }
+  for (let i = 0; i < 220; i++) { // strands
+    const x = r() * 512, w = 2 + r() * 6;
+    g.strokeStyle = r() < 0.6 ? `rgba(0,0,0,${0.08 + r() * 0.14})` : `rgba(255,255,255,${0.05 + r() * 0.1})`;
+    g.lineWidth = w; g.beginPath(); g.moveTo(x, 0); g.bezierCurveTo(x + (r() - 0.5) * 40, 170, x + (r() - 0.5) * 40, 340, x + (r() - 0.5) * 30, 512); g.stroke();
+  }
+  const sheen = g.createLinearGradient(0, 512 * 0.12, 0, 512 * 0.42);
+  sheen.addColorStop(0, 'rgba(255,255,255,0)'); sheen.addColorStop(0.5, 'rgba(255,255,255,0.22)'); sheen.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = sheen; g.fillRect(0, 0, 512, 512);
+  const shadow = g.createLinearGradient(0, 512, 0, 0); // darker towards the ends (v=0 is the bottom)
+  shadow.addColorStop(0, 'rgba(0,0,0,0.25)'); shadow.addColorStop(0.4, 'rgba(0,0,0,0)');
+  g.fillStyle = shadow; g.fillRect(0, 0, 512, 512);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.repeat.set(3, 1); t.anisotropy = 8;
+  return (hairTexCache[key] = t);
+}
+
+function crowdSpecs(c, ci) {
+  const r = rng((c.seed || 1) * 101 + ci), out = [];
+  const bodies = c.bodies || ['ex_short', 'ex_bun', 'ex_afro', 'ex_pony', 'ex_cap', 'ex_long', 'ex_curly'];
+  const [x0, z0, x1, z1] = c.area;
+  const pts = [];
+  for (let i = 0; i < c.n; i++) { // jittered rows so nobody stands inside anybody
+    let p, tries = 0;
+    do { p = [x0 + r() * (x1 - x0), z0 + r() * (z1 - z0)]; tries++; } while (tries < 40 && pts.some((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) < (c.spacing || 2.3)));
+    pts.push(p);
+    const [fx, fz] = c.face || [0, 10];
+    const rotY = THREE.MathUtils.radToDeg(Math.atan2(fx - p[0], fz - p[1])) + (r() - 0.5) * 20;
+    const pose = c.poses[Math.floor(r() * c.poses.length)], face = c.faces[Math.floor(r() * c.faces.length)];
+    const sc = c.scale ? c.scale[0] + r() * (c.scale[1] - c.scale[0]) : 0.9 + r() * 0.15;
+    out.push({ id: `crowd${ci}_${i}`, asset: bodies[Math.floor(r() * bodies.length)], pos: [p[0], 0, p[1]], rotY, scale: sc,
+      wear: crowdWear((c.seed || 1) * 1000 + i), poses: [{ t: 0, pose }], faces: [{ t: 0, face }], phase: r(),
+      look: [{ t: 0, yaw: (r() - 0.5) * 20, pitch: c.pitch ?? -6 }], idle: 1, talk: c.talk ? [[0, 99]] : undefined, puffs: c.puffs,
+      gray: c.gray, sparkle: c.sparkle });
+  }
+  return out;
+}
+
+async function buildActor(a, scene, props) {
+  const root = await instance(a.asset);
+  root.position.set(...a.pos); root.rotation.y = D(a.rotY || 0);
+  if (a.scale) root.scale.multiplyScalar(a.scale);
+  const parts = {};
+  root.traverse((o) => { if ([...JOINTS, 'Head'].includes(o.name)) parts[o.name] = o; });
+  for (const k in parts) parts[k].userData.rest = parts[k].rotation.clone();
+  parts.Torso.userData.restPos = parts.Torso.position.clone();
+  const wear = mergeWear(WARDROBE[a.asset] || crowdWear(hash(a.id) * 1000), a.wear);
+  const U = { gray: { value: 0 }, glow: { value: 0 }, glowCol: { value: new THREE.Color(a.glowColor || '#ffc23a') } };
+  dress(root, wear, U, Math.floor(hash(a.id) * 1000));
+  prep(root);
+  const decal = addFaceDecal(parts.Head, wear.face);
+  for (const p of a.props || []) {
+    const prop = await instance(p.asset); prep(prop);
+    prop.position.set(...(p.offset || [0, -1.05, 0])); prop.rotation.set(...(p.rot || [0, 90, 180]).map(D)); // worn on the hand
+    parts[p.on].add(prop);
+  }
+  const A = { spec: a, root, parts, decal, seed: hash(a.id), U, fx: {} };
+  if (a.sparkle) { A.fx.sparkle = makeSparkles(a.sparkleColor || '#ffd34d'); root.add(A.fx.sparkle); }
+  if (a.halo) { A.fx.halo = makeHalo(a.glowColor || '#ffc93a'); root.add(A.fx.halo); }
+  if (a.puffs !== undefined && a.puffs !== null) { A.fx.puffs = makePuffs(6, a.puffColor); A.fx.puffs.position.set(0, 5.2, 0.6); root.add(A.fx.puffs); }
+  if (a.counter) {
+    const scr = root.getObjectByName('GloveScreen');
+    if (scr) { A.fx.counter = makeCounter(); A.fx.counter.mesh.position.set(0, 0, 0.035); scr.add(A.fx.counter.mesh); }
+  }
+  (a.parent ? props[a.parent].obj : scene).add(root);
+  return A;
 }
 
 // ------------------------------------------------------------------ animation
@@ -99,63 +253,138 @@ function keyAt(keys, t) {
   let i = 0; while (i < keys.length - 1 && keys[i + 1].t <= t) i++;
   return [keys[i], keys[Math.min(i + 1, keys.length - 1)]];
 }
+const lerp = (a, b, x) => a + (b - a) * x;
 const lerp3 = (a, b, x) => a.map((n, i) => n + (b[i] - n) * x);
+/** Eased value between scalar keys [{t, v, ease?}]. */
+function track(keys, t, def = 0) {
+  if (!keys) return def;
+  if (typeof keys === 'number') return keys;
+  const [a, b] = keyAt(keys, t);
+  if (a === b || t <= a.t) return a.v;
+  return lerp(a.v, b.v, (EASE[b.ease] || EASE.inOutSine)(clamp((t - a.t) / (b.t - a.t), 0, 1)));
+}
+function trackVec(keys, t, field) {
+  const [a, b] = keyAt(keys, t);
+  if (a === b || t <= a.t || b.cut) return a[field];
+  return lerp3(a[field], b[field] ?? a[field], (EASE[b.ease] || EASE.inOutSine)(clamp((t - a.t) / (b.t - a.t), 0, 1)));
+}
 
-function animateActor(A, t) {
-  const { spec, parts, decal, seed } = A;
-  const idle = spec.idle ?? 1;
-  // pose: each key holds; transition into the next key over `blend` s before it (eased, no popping)
+function animateProp(P, t) {
+  const p = P.spec, o = P.obj;
+  if (p.keys) {
+    if (p.keys[0].pos) o.position.set(...trackVec(p.keys, t, 'pos'));
+    if (p.keys[0].rot) o.rotation.set(...trackVec(p.keys, t, 'rot').map(D));
+  }
+  if (p.swing) { const s = p.swing; if (!p.keys) o.rotation.set(...(p.rot || [0, 0, 0]).map(D)); o.rotation[s.axis || 'z'] += D(s.amp * Math.sin(2 * Math.PI * s.hz * t + (s.phase || 0)) * Math.exp(-(s.decay || 0) * t)); }
+}
+
+function applyPose(A, t) {
+  const { spec, parts, seed } = A;
   const poses = spec.poses || [{ t: 0, pose: 'stand' }];
-  const [k0, k1] = keyAt(poses, t);
+  const [k0] = keyAt(poses, t);
   const nxt = poses[poses.indexOf(k0) + 1];
   let p0 = POSES[k0.pose] || POSES.stand, p1 = p0, x = 0;
-  if (nxt) { const bl = nxt.blend ?? 0.35; x = EASE.inOutCubic(THREE.MathUtils.clamp((t - (nxt.t - bl)) / bl, 0, 1)); p1 = POSES[nxt.pose] || POSES.stand; }
+  if (nxt) { const bl = nxt.blend ?? 0.35; x = EASE.inOutCubic(clamp((t - (nxt.t - bl)) / bl, 0, 1)); p1 = POSES[nxt.pose] || POSES.stand; }
   for (const j of JOINTS) {
     const o = parts[j]; if (!o) continue;
     const r = o.userData.rest, v = lerp3(p0[j] || [0, 0, 0], p1[j] || [0, 0, 0], x);
     o.rotation.set(r.x + D(v[0]), r.y + D(v[1]), r.z + D(v[2]));
   }
-  for (const osc of p0.osc || []) {
-    parts[osc.joint].rotation[['x', 'y', 'z'][osc.axis]] += (1 - x) * D(osc.amp) * Math.sin(2 * Math.PI * osc.hz * t + seed);
+  const ph = (spec.phase || 0) * 2 * Math.PI, sp = spec.oscSpeed || 1;
+  const layers = p0 === p1 ? [[p0, 1]] : [[p0, 1 - x], [p1, x]];
+  for (const [pp, w] of layers) for (const osc of pp.osc || []) {
+    parts[osc.joint].rotation[['x', 'y', 'z'][osc.axis]] += w * D(osc.amp) * Math.sin(2 * Math.PI * (osc.hz * sp * t + (osc.phase || 0)) + ph);
   }
-  // idle: breathing + sway (smooth sines, deterministic per actor)
-  const br = Math.sin(2 * Math.PI * t / 3.1 + seed);
-  parts.Torso.position.y = parts.Torso.userData.restPos.y + 0.025 * idle * br;
-  parts.Torso.rotation.z += D(0.8 * idle * Math.sin(2 * Math.PI * t / 4.3 + seed));
-  parts.LeftArm.rotation.z += D(1.5 * idle * br);
-  parts.RightArm.rotation.z -= D(1.5 * idle * br);
-  // head look (eased between keys) + micro drift
-  const look = spec.look || [{ t: 0, yaw: 0, pitch: 0 }];
-  const [l0, l1] = keyAt(look, t);
-  const lb = l1 === l0 ? 0 : EASE.inOutSine(THREE.MathUtils.clamp((t - l0.t) / (l1.t - l0.t), 0, 1));
-  const h = parts.Head, hr = h.userData.rest;
-  h.rotation.set(hr.x + D(l0.pitch + (l1.pitch - l0.pitch) * lb + 1.2 * idle * Math.sin(t * 1.7 + seed)),
-    hr.y + D(l0.yaw + (l1.yaw - l0.yaw) * lb + 2 * idle * Math.sin(t * 0.9 + seed * 2)), hr.z);
-  // face swaps on its key (a cut, like a Roblox decal swap)
-  const faces = spec.faces || [{ t: 0, face: 'neutral' }];
-  setFace(decal, keyAt(faces, t)[0].face);
 }
 
-function cameraAt(cam, t, camera) {
+function animateActor(A, t) {
+  const { spec, parts, decal, seed, root } = A;
+  const idle = spec.idle ?? 1;
+  if (spec.move) {
+    root.position.set(...trackVec(spec.move, t, 'pos'));
+    if (spec.move[0].rotY !== undefined) root.rotation.y = D(track(spec.move.map((k) => ({ t: k.t, v: k.rotY, ease: k.ease })), t));
+  }
+  if (spec.float) root.position.y += spec.float * Math.sin(2 * Math.PI * t / 2.2 + seed);
+  applyPose(A, t);
+  // idle: breathing + sway (smooth sines, deterministic per actor)
+  const br = Math.sin(2 * Math.PI * t / 3.1 + seed * 6);
+  parts.Torso.position.y = parts.Torso.userData.restPos.y + 0.025 * idle * br;
+  parts.Torso.rotation.z += D(0.8 * idle * Math.sin(2 * Math.PI * t / 4.3 + seed * 6));
+  parts.LeftArm.rotation.z += D(1.5 * idle * br);
+  parts.RightArm.rotation.z -= D(1.5 * idle * br);
+  // head look (eased between keys) + micro drift; talking adds small nods
+  const look = spec.look || [{ t: 0, yaw: 0, pitch: 0 }];
+  const yaw = track(look.map((k) => ({ t: k.t, v: k.yaw, ease: k.ease })), t), pitch = track(look.map((k) => ({ t: k.t, v: k.pitch, ease: k.ease })), t);
+  const roll = track(look.map((k) => ({ t: k.t, v: k.roll || 0 })), t);
+  const vis = visemeAt(t, seed, spec.talk);
+  const nod = vis ? 2.2 * Math.sin(t * 11 + seed) : 0;
+  const h = parts.Head, hr = h.userData.rest;
+  h.rotation.set(hr.x + D(pitch + nod + 1.2 * idle * Math.sin(t * 1.7 + seed)), hr.y + D(yaw + 2 * idle * Math.sin(t * 0.9 + seed * 2)), hr.z + D(roll));
+  // face: expression keys, auto blink, lip flap while talking, brow lift (keys + emphasis while talking)
+  const faces = spec.faces || [{ t: 0, face: 'neutral' }];
+  const fk = keyAt(faces, t)[0];
+  const lift = track(faces.map((k) => ({ t: k.t, v: k.lift || 0 })), t) + (vis ? 0.6 * Math.max(0, Math.sin(t * 4.3 + seed * 3)) : 0);
+  setFace(decal, { expr: fk.face, blink: spec.blink === false ? 0 : blinkAt(t, seed), viseme: vis, lift: Math.round(lift * 5) / 5, look: fk.eyeLook || [0, 0] });
+  // gray drain / glow / effects
+  A.U.gray.value = track(spec.gray, t, 0);
+  A.U.glow.value = track(spec.glow, t, 0);
+  if (A.fx.sparkle) A.fx.sparkle.userData.update(t, track(spec.sparkle, t, 0));
+  if (A.fx.halo) A.fx.halo.material.opacity = 0.55 * track(spec.halo, t, 0);
+  if (A.fx.puffs) A.fx.puffs.userData.update(t, typeof spec.puffs === 'number' ? spec.puffs + seed * 0.3 : 0);
+  if (A.fx.counter) { const c = spec.counter; A.fx.counter.set(lerp(c.from, c.to, (EASE[c.ease] || EASE.linear)(clamp((t - c.t0) / (c.t1 - c.t0), 0, 1)))); }
+}
+
+function noise1(t, s) { return Math.sin(t * 1.31 + s) * 0.5 + Math.sin(t * 2.17 + s * 2.3) * 0.3 + Math.sin(t * 3.73 + s * 4.1) * 0.2; }
+
+/** A camera key is either literal ({pos, target}) or framed on an actor part:
+ *  { look: "max.Head", off: [x,y,z], orbit: [yawDeg, pitchDeg, dist] } -> camera sits on that orbit around the point. */
+function resolveKey(k, where) {
+  if (!k.look) return [k.pos, k.target];
+  const tg = where(k.look).map((v, i) => v + (k.off?.[i] || 0));
+  const [yw, pt, ds] = k.orbit || [0, 0, 8];
+  return [[tg[0] + ds * Math.cos(D(pt)) * Math.sin(D(yw)), tg[1] + ds * Math.sin(D(pt)), tg[2] + ds * Math.cos(D(pt)) * Math.cos(D(yw))], tg];
+}
+
+function cameraAt(cam, t, camera, where) {
   const [a, b] = keyAt(cam.keys, t);
-  const x = b === a ? 0 : (EASE[cam.ease] || EASE.inOutSine)(THREE.MathUtils.clamp((t - a.t) / (b.t - a.t), 0, 1));
-  camera.position.set(...lerp3(a.pos, b.pos, x));
-  camera.fov = a.fov + (b.fov - a.fov) * x; camera.updateProjectionMatrix();
-  camera.lookAt(...lerp3(a.target, b.target, x));
+  const x = a === b || b.cut || t <= a.t ? 0 : (EASE[b.ease || cam.ease] || EASE.inOutSine)(clamp((t - a.t) / (b.t - a.t), 0, 1));
+  const [pa, ta] = resolveKey(a, where), [pb, tb] = resolveKey(b, where);
+  const pos = lerp3(pa, pb, x), target = lerp3(ta, tb, x);
+  camera.fov = lerp(a.fov, b.cut ? a.fov : b.fov ?? a.fov, x);
+  const roll = lerp(a.roll || 0, b.cut ? a.roll || 0 : b.roll || 0, x);
+  // handheld drift: slow multi-sine wander of position + aim
+  const hh = cam.handheld ?? 0.6;
+  const off = [noise1(t * 0.9, 1) * 0.06 * hh, noise1(t * 0.8, 7) * 0.05 * hh, 0];
+  const aim = [noise1(t * 0.7, 3) * 0.08 * hh, noise1(t * 0.75, 5) * 0.06 * hh, 0];
+  // impact shake: decaying high-frequency jolt
+  for (const s of cam.shake || []) {
+    const d = t - s.t; if (d < 0 || d > (s.dur || 0.5)) continue;
+    const k = s.amp * Math.exp(-d * 9);
+    off[0] += k * Math.sin(d * 71); off[1] += k * Math.sin(d * 53 + 1); aim[0] += k * 1.5 * Math.sin(d * 61 + 2); aim[1] += k * Math.sin(d * 47);
+  }
+  camera.position.set(pos[0] + off[0], pos[1] + off[1], pos[2]);
+  const tgt = new THREE.Vector3(target[0] + aim[0], target[1] + aim[1], target[2]);
+  camera.up.set(Math.sin(D(roll)), Math.cos(D(roll)), 0);
+  camera.updateProjectionMatrix();
+  camera.lookAt(tgt);
+  return tgt;
 }
 
 // ------------------------------------------------------------------ environment
-function addLights(scene, look) {
+function addLights(scene, look, camera) {
   const sun = new THREE.DirectionalLight(look.sun.color, look.sun.intensity);
   sun.position.set(...look.sun.dir).multiplyScalar(40);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
-  Object.assign(sun.shadow.camera, { left: -18, right: 18, top: 18, bottom: -18, near: 1, far: 120 });
-  sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
+  Object.assign(sun.shadow.camera, { left: -24, right: 24, top: 24, bottom: -24, near: 1, far: 120 });
+  sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; sun.shadow.radius = 3;
   scene.add(sun, sun.target);
   const rim = new THREE.DirectionalLight(look.rim.color, look.rim.intensity);
   rim.position.set(...look.rim.dir).multiplyScalar(40);
-  scene.add(rim, new THREE.HemisphereLight(look.hemi.sky, look.hemi.ground, look.hemi.intensity));
+  // fill rides with the camera (slightly up-left of it) so every face towards camera gets lit
+  const fill = new THREE.DirectionalLight('#fff4ea', look.fill ?? 1.0);
+  scene.add(rim, fill, fill.target, new THREE.HemisphereLight(look.hemi.sky, look.hemi.ground, look.hemi.intensity));
+  return { sun, rim, fill };
 }
 
 function prep(root) {
@@ -166,36 +395,80 @@ function prep(root) {
   });
 }
 
-function skyDome([top, horizon, glow]) {
+/** Sets are hundreds of little blocks: merge them per material so the CPU WebGL draws a few dozen batches. */
+function mergeStatic(root) {
+  root.updateMatrixWorld(true);
+  const groups = new Map();
+  root.traverse((o) => {
+    if (!o.isMesh) return;
+    const g = o.geometry.clone().applyMatrix4(o.matrixWorld);
+    for (const k of Object.keys(g.attributes)) if (!['position', 'normal'].includes(k)) g.deleteAttribute(k);
+    const ng = g.index ? g.toNonIndexed() : g;
+    const key = o.material.uuid;
+    if (!groups.has(key)) groups.set(key, { m: o.material, gs: [] });
+    groups.get(key).gs.push(ng);
+  });
+  const out = new THREE.Group(); out.name = 'set';
+  for (const { m, gs } of groups.values()) {
+    const mesh = new THREE.Mesh(mergeGeometries(gs), m);
+    const glow = m.emissiveIntensity > 1;
+    mesh.castShadow = !glow; mesh.receiveShadow = !glow;
+    out.add(mesh);
+  }
+  return out;
+}
+
+function skyDome(look) {
+  const s = look.sky, C = (c) => new THREE.Color(c);
   const m = new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, fog: false,
-    uniforms: { top: { value: new THREE.Color(top) }, hor: { value: new THREE.Color(horizon) }, glow: { value: new THREE.Color(glow) } },
+    uniforms: { top: { value: C(s.top) }, hor: { value: C(s.hor) }, sunCol: { value: C(s.sun) }, cloud: { value: C(s.cloud) }, shadow: { value: C(s.shadow) },
+      sunDir: { value: new THREE.Vector3(...look.sunDisk).normalize() } },
     vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-    fragmentShader: `uniform vec3 top, hor, glow; varying vec3 vP;
-      void main(){ float h = clamp(vP.y, 0., 1.);
-        vec3 c = mix(hor, top, pow(h, 0.55));
-        c += glow * pow(max(dot(vP, normalize(vec3(-0.35, 0.12, -1.))), 0.), 8.) * 0.6;
-        gl_FragColor = vec4(c * 0.9, 1.); }`,
+    fragmentShader: `uniform vec3 top, hor, sunCol, cloud, shadow, sunDir; varying vec3 vP;
+      float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
+        return mix(mix(h21(i), h21(i+vec2(1,0)), f.x), mix(h21(i+vec2(0,1)), h21(i+vec2(1,1)), f.x), f.y); }
+      float fbm(vec2 p){ float a = .5, s = 0.; for (int i = 0; i < 5; i++){ s += a*vn(p); p *= 2.03; a *= .5; } return s; }
+      void main(){
+        vec3 d = normalize(vP); float h = d.y;
+        vec3 c = mix(hor, top, pow(clamp(h, 0., 1.), 0.6));
+        float sd = max(dot(d, sunDir), 0.);
+        c += sunCol * (pow(sd, 6.) * 0.25 + pow(sd, 60.) * 0.5);
+        if (h > 0.0) {
+          vec2 uv = d.xz / (h + 0.12) * 1.1;
+          float n = fbm(uv * 0.9 + vec2(3.1, 7.7));
+          float puff = smoothstep(0.44, 0.6, n) * smoothstep(0.0, 0.12, h) * (1. - smoothstep(0.55, 0.9, h));
+          float lit = smoothstep(0.45, 0.75, fbm(uv * 0.9 + vec2(3.1, 7.7) + sunDir.xz * 0.12));
+          vec3 cc = mix(cloud, shadow, clamp(lit * 0.8 - 0.1, 0., 1.)) + sunCol * pow(sd, 4.) * 0.3;
+          c = mix(c, cc, puff * 0.95);
+        }
+        c = mix(c, sunCol * 2.4, smoothstep(0.9985, 0.9992, sd)); // sun disk
+        gl_FragColor = vec4(c, 1.); }`,
   });
-  return new THREE.Mesh(new THREE.SphereGeometry(300, 32, 16), m);
+  return new THREE.Mesh(new THREE.SphereGeometry(400, 48, 24), m);
 }
 
 function ground() {
   const c = document.createElement('canvas'); c.width = c.height = 512;
   const g = c.getContext('2d');
-  const rnd = mulberry(7), tile = 64;
+  const rnd = rng(7), tile = 64;
   g.fillStyle = '#9c8a74'; g.fillRect(0, 0, 512, 512);
   for (let y = 0; y < 512; y += tile) for (let x = -tile; x < 512; x += tile) {
-    const v = 196 + rnd() * 34, off = (y / tile) % 2 ? tile / 2 : 0;
-    g.fillStyle = `rgb(${v},${v * 0.88},${v * 0.74})`;
+    const v = 168 + rnd() * 34, off = (y / tile) % 2 ? tile / 2 : 0;
+    g.fillStyle = `rgb(${v},${v * 0.9},${v * 0.78})`;
     g.beginPath(); g.roundRect(x + off + 3, y + 3, tile - 6, tile - 6, 6); g.fill();
   }
   const tex = new THREE.CanvasTexture(c);
-  tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(40, 40); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
-  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(160, 160), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85 }));
-  mesh.rotation.x = -Math.PI / 2; mesh.receiveShadow = true;
-  return mesh;
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(30, 30); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const grp = new THREE.Group();
+  const plaza = new THREE.Mesh(new THREE.CircleGeometry(60, 64), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85 }));
+  plaza.rotation.x = -Math.PI / 2; plaza.receiveShadow = true;
+  tex.repeat.set(22, 22);
+  const grass = new THREE.Mesh(new THREE.PlaneGeometry(800, 800), new THREE.MeshStandardMaterial({ color: '#7bc35a', roughness: 0.95 }));
+  grass.rotation.x = -Math.PI / 2; grass.position.y = -0.02; grass.receiveShadow = true;
+  grp.add(plaza, grass);
+  return grp;
 }
 
 function hash(s) { let h = 0; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) | 0; return (Math.abs(h) % 1000) / 159; }
-function mulberry(a) { return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
