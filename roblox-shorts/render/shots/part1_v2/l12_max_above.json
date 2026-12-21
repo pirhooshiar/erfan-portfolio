@@ -135,46 +135,49 @@
     "ex_curly",
     "ex_spiky",
     "ex_spiky2"
-   ]
+   ],
+   "avoid": []
   }
  ],
  "camera": {
-  "handheld": 0.48,
+  "handheld": 0.35,
   "keys": [
    {
     "t": 0.0,
     "pos": [
-     9.5,
-     18.5,
-     -3.5
+     11.83,
+     27.69,
+     -0.0
     ],
     "target": [
      3.5,
      29.0,
      -12.5
     ],
-    "fov": 50
+    "fov": 50,
+    "roll": 0
    },
    {
     "t": 2.786,
     "pos": [
-     8.81,
-     19.49,
-     -4.99
+     11.36,
+     28.41,
+     -1.38
     ],
     "target": [
      3.5,
      29.6,
      -12.5
     ],
-    "fov": 46
+    "fov": 46,
+    "roll": 0
    }
   ],
   "focus": "max.Head",
   "bokeh": 0
  },
  "duration": 2.786,
- "line": 12,
+ "line": 13,
  "weight": 1,
  "city": {
   "traffic": {

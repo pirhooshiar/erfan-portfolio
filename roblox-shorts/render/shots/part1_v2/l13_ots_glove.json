@@ -60,7 +60,7 @@
      "pitch": -35
     },
     {
-     "t": 1.7864000000000002,
+     "t": 1.8469000000000002,
      "yaw": 12,
      "pitch": -30
     }
@@ -86,7 +86,7 @@
      "pose": "float_cross"
     },
     {
-     "t": 1.2992000000000001,
+     "t": 1.3432000000000002,
      "pose": "check_glove",
      "blend": 0.4
     }
@@ -97,7 +97,7 @@
      "face": "smug"
     },
     {
-     "t": 1.4616000000000002,
+     "t": 1.5111,
      "face": "determined"
     }
    ],
@@ -108,7 +108,7 @@
      "pitch": 18
     },
     {
-     "t": 1.4616000000000002,
+     "t": 1.5111,
      "yaw": 16,
      "pitch": 32
     }
@@ -117,7 +117,7 @@
     "from": 4812,
     "to": 4812,
     "t0": 0.0,
-    "t1": 3.248
+    "t1": 3.358
    },
    "gloveGlow": 0.25
   }
@@ -160,31 +160,34 @@
     "ex_curly",
     "ex_spiky",
     "ex_spiky2"
-   ]
+   ],
+   "avoid": []
   }
  ],
  "camera": {
-  "handheld": 0.48,
+  "handheld": 0.35,
   "keys": [
    {
     "t": 0.0,
     "look": "max.Torso",
     "orbit": [
      28,
-     -12,
+     -5,
      13.03
     ],
-    "fov": 48
+    "fov": 48,
+    "roll": 0
    },
    {
-    "t": 3.248,
+    "t": 3.358,
     "look": "max.Torso",
     "orbit": [
-     34,
-     -6,
+     28,
+     -5,
      13.66
     ],
-    "fov": 46
+    "fov": 46,
+    "roll": 0
    }
   ],
   "focus": "max.Head",
@@ -194,15 +197,15 @@
     "focus": "max.Head"
    },
    {
-    "t": 1.9488,
+    "t": 2.0148,
     "focus": "max.GloveScreen"
    }
   ],
   "bokeh": 1.5,
   "focusRange": 3
  },
- "duration": 3.248,
- "line": 13,
+ "duration": 3.358,
+ "line": 14,
  "weight": 1,
  "city": {
   "traffic": {

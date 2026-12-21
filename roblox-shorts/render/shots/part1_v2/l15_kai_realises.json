@@ -53,7 +53,7 @@
      "face": "confused"
     },
     {
-     "t": 1.47,
+     "t": 1.503,
      "face": "shocked",
      "lift": 1
     }
@@ -65,12 +65,12 @@
      "pitch": -30
     },
     {
-     "t": 1.029,
+     "t": 1.0520999999999998,
      "yaw": -35,
      "pitch": -40
     },
     {
-     "t": 1.617,
+     "t": 1.6533,
      "yaw": 0,
      "pitch": -5
     }
@@ -150,18 +150,19 @@
     "ex_curly",
     "ex_spiky",
     "ex_spiky2"
-   ]
+   ],
+   "avoid": []
   }
  ],
  "camera": {
-  "handheld": 0.42,
+  "handheld": 0.35,
   "keys": [
    {
     "t": 0.0,
     "look": "kai.Head",
     "off": [
      0,
-     0.1,
+     -1.73,
      0
     ],
     "orbit": [
@@ -169,22 +170,24 @@
      4,
      15.94
     ],
-    "fov": 40
+    "fov": 40,
+    "roll": 0
    },
    {
-    "t": 2.94,
+    "t": 3.006,
     "look": "kai.Head",
     "off": [
      0,
-     0.1,
+     -1.73,
      0
     ],
     "orbit": [
-     10,
+     14,
      3,
      15.94
     ],
-    "fov": 40
+    "fov": 40,
+    "roll": 0
    }
   ],
   "focus": "kai.Head",
@@ -194,19 +197,19 @@
     "focus": "kai.Head"
    },
    {
-    "t": 1.2348,
+    "t": 1.2625199999999999,
     "focus": "cart"
    },
    {
-    "t": 1.764,
+    "t": 1.8035999999999999,
     "focus": "kai.Head"
    }
   ],
   "bokeh": 1.5,
   "focusRange": 1.2
  },
- "duration": 2.94,
- "line": 15,
+ "duration": 3.006,
+ "line": 16,
  "weight": 1,
  "city": {
   "traffic": {

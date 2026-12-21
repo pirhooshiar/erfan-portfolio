@@ -164,3 +164,12 @@ New Part 1 cast (Higgsfield-concept style, `blender/build_assets.py` + `web/ward
 spiky hair, black zip jacket with orange stripes, headphones, baggy jeans, orange sneakers, red foam finger in the right
 hand: poses `walk_finger_r`, `finger_up_r`); Max = gold suit, white armour, cape, gauntlet with button + counter, and
 `gloveGlow` (0..1 track) that makes the glove glow brighter; Gloom = grey coat, scarf, black hair with blue tips.
+
+### Pets and camera targets (Part 1 v2)
+- `shadow_bat` (blender/build_assets.py `shadow_bat()`): original pet, no text. Wings `WingL`/`WingR` pivot at the shoulder.
+  Prop spec: `{asset:'shadow_bat', keys:[...], bob:{amp,hz}, flap:{hz, amp, rest}}`. `bob` and `flap` work on any prop.
+- Camera `look`/`focus` on a limb part (e.g. `max.GloveScreen`) uses the posed offset at t=0, not the rest pose.
+- Actors parented to a moving prop (Kai on the cart): the camera target lives in the parent's space and follows the
+  parent through a ±0.9 s moving average. That cancels the swing but follows big moves, and it is the same in every
+  render chunk (this used to cause a camera jump at chunk boundaries).
+- Crowd `avoid: [[x, z, r], ...]` keeps extras off the leads; an extra with no free spot is left out instead of overlapping.

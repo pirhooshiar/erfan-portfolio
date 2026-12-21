@@ -35,7 +35,7 @@ export const LOOKS = {
     rim: { color: '#ffb36a', intensity: 2.0, dir: [0.6, 0.35, -0.7] },              // warm fair-light rim; city.js adds a pink one
     hemi: { sky: '#6a78b8', ground: '#6a4a3a', intensity: 0.7 }, env: 0.36, fill: 0.85,
     // background parts of the old daytime fair set that the city replaces (cartoon houses, hills, trees, stadium, hay)
-    setStrip: '^(Building|Win|Hill|Crown|Trunk|Stand|Hay)',
+    setStrip: '^(Building|Win|Hill|Crown|Trunk|Stand|Hay|LightPole[4-7]|PoleTop[4-7])',
   },
   golden_hour: {
     sky: { top: '#3a5cb4', hor: '#ffb27a', sun: '#ffd9a0', cloud: '#ffe2c6', shadow: '#c58c8c' }, sunDisk: [0.45, 0.12, -0.88],
@@ -136,13 +136,33 @@ export async function createStage(shot, canvas) {
       for (const j in A.parts) A.parts[j].rotation.copy(A.parts[j].userData.rest);
       A.parts.Torso.position.copy(A.parts.Torso.userData.restPos);
       A.root.updateMatrixWorld(true);
-      restOff[key] = o.localToWorld(new THREE.Vector3(0, part === 'Head' ? 0.62 : 0, 0));
+      // offsets live in the actor's PARENT space (a cart, a prop...), so a moving parent never leaks into the cache
+      const par = A.root.parent; par.updateWorldMatrix(true, false);
+      restOff[key] = par.worldToLocal(o.localToWorld(new THREE.Vector3(0, part === 'Head' ? 0.62 : 0, 0)));
       A.root.position.copy(save[0]); A.root.rotation.y = save[1];
       for (const j in A.parts) A.parts[j].rotation.copy(save[2][j]);
       A.parts.Torso.position.copy(save[3]); A.root.updateMatrixWorld(true);
+      if (part !== 'Head' && part !== 'Torso') {
+        // limb-mounted targets (e.g. the glove screen): use the POSED offset at t=0 (baked, so the same in every chunk)
+        animateActor(A, 0); A.root.updateMatrixWorld(true);
+        const S0 = A.bake.sample(0), w = par.worldToLocal(o.localToWorld(new THREE.Vector3()));
+        restOff[key] = new THREE.Vector3(w.x - S0.pos[0], w.y - S0.pos[1], w.z - S0.pos[2]).applyAxisAngle(new THREE.Vector3(0, 1, 0), -D(S0.heading));
+        animateActor(A, t); A.root.updateMatrixWorld(true);
+      }
     }
     const S = A.bake.sample(t), v = restOff[key].clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), D(S.heading));
-    return [S.pos[0] + v.x, S.pos[1] + v.y, S.pos[2] + v.z];
+    const par = A.root.parent, lp = new THREE.Vector3(S.pos[0] + v.x, S.pos[1] + v.y, S.pos[2] + v.z);
+    const P = A.spec.parent && props[A.spec.parent];
+    if (!P) { par.updateWorldMatrix(true, false); return par.localToWorld(lp).toArray(); }
+    // riding a moving prop (swinging cart): follow it through a moving average over ~one swing period, a pure
+    // function of t (same in every render chunk) that cancels the sway but keeps big moves like the cart tipping
+    const acc = new THREE.Vector3(), N = 13;
+    for (let i = 0; i < N; i++) {
+      animateProp(P, Math.max(0, t + (i / (N - 1) - 0.5) * 1.8)); P.obj.updateWorldMatrix(true, false);
+      acc.add(P.obj.localToWorld(lp.clone()));
+    }
+    animateProp(P, t); P.obj.updateWorldMatrix(true, false);
+    return acc.divideScalar(N).toArray();
   };
 
   const bursts = (shot.bursts || []).map((b) => { const g = makeBurst(b); scene.add(g); return g; });
@@ -286,7 +306,10 @@ function crowdSpecs(c, ci) {
   const pts = [];
   for (let i = 0; i < c.n; i++) { // jittered rows so nobody stands inside anybody
     let p, tries = 0;
-    do { p = [x0 + r() * (x1 - x0), z0 + r() * (z1 - z0)]; tries++; } while (tries < 40 && pts.some((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) < (c.spacing || 2.3)));
+    const bad = (p) => pts.some((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) < (c.spacing || 2.3))
+      || (c.avoid || []).some(([ax, az, ar]) => Math.hypot(ax - p[0], az - p[1]) < ar);
+    do { p = [x0 + r() * (x1 - x0), z0 + r() * (z1 - z0)]; tries++; } while (tries < 40 && bad(p));
+    if (bad(p)) continue; // no free spot left: leave this extra out rather than stand them inside someone
     pts.push(p);
     const [fx, fz] = c.face || [0, 10];
     const rotY = THREE.MathUtils.radToDeg(Math.atan2(fx - p[0], fz - p[1])) + (r() - 0.5) * 20;
@@ -390,6 +413,13 @@ function animateProp(P, t) {
   if (p.keys) {
     if (p.keys[0].pos) o.position.set(...trackVec(p.keys, t, 'pos'));
     if (p.keys[0].rot) o.rotation.set(...trackVec(p.keys, t, 'rot').map(D));
+  }
+  if (p.bob && !p.keys && p.pos) o.position.set(...p.pos);
+  if (p.bob) o.position.y += p.bob.amp * Math.sin(2 * Math.PI * p.bob.hz * t + (p.bob.phase || 0)); // hovering pets
+  if (p.flap) { // pet wings: WingL / WingR pivot at the shoulder
+    P.wings = P.wings || [o.getObjectByName('WingL'), o.getObjectByName('WingR')];
+    const a = D(p.flap.amp ?? 35) * Math.sin(2 * Math.PI * p.flap.hz * t), [l, r] = P.wings;
+    if (l) l.rotation.z = a + D(p.flap.rest ?? 8); if (r) r.rotation.z = -a - D(p.flap.rest ?? 8);
   }
   if (p.swing) { const s = p.swing; if (!p.keys) o.rotation.set(...(p.rot || [0, 0, 0]).map(D)); o.rotation[s.axis || 'z'] += D(s.amp * Math.sin(2 * Math.PI * s.hz * t + (s.phase || 0)) * Math.exp(-(s.decay || 0) * t)); }
 }

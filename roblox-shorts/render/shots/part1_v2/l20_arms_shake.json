@@ -131,11 +131,12 @@
     "ex_curly",
     "ex_spiky",
     "ex_spiky2"
-   ]
+   ],
+   "avoid": []
   }
  ],
  "camera": {
-  "handheld": 0.66,
+  "handheld": 0.35,
   "keys": [
    {
     "t": 0.0,
@@ -149,10 +150,11 @@
      20.5,
      -20
     ],
-    "fov": 46
+    "fov": 46,
+    "roll": 0
    },
    {
-    "t": 3.16,
+    "t": 3.05,
     "pos": [
      11.65,
      21.61,
@@ -163,12 +165,13 @@
      20.8,
      -20
     ],
-    "fov": 44
+    "fov": 44,
+    "roll": 0
    }
   ],
   "shake": [
    {
-    "t": 0.6320000000000001,
+    "t": 0.61,
     "amp": 0.028,
     "dur": 0.8
    }
@@ -177,8 +180,8 @@
   "bokeh": 1.5,
   "focusRange": 4
  },
- "duration": 3.16,
- "line": 20,
+ "duration": 3.05,
+ "line": 21,
  "weight": 1,
  "city": {
   "traffic": {

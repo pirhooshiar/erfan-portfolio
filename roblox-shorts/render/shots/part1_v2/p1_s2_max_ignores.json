@@ -7,7 +7,7 @@
  ],
  "set": "fair_corner",
  "light": "fair_dusk",
- "duration": 1.578,
+ "duration": 1.624,
  "props": [
   {
    "id": "cart",
@@ -95,7 +95,7 @@
      "pitch": 20
     },
     {
-     "t": 1.4026666666666665,
+     "t": 1.4435555555555555,
      "yaw": 4,
      "pitch": 24
     }
@@ -141,41 +141,44 @@
     "ex_curly",
     "ex_spiky",
     "ex_spiky2"
-   ]
+   ],
+   "avoid": []
   }
  ],
  "camera": {
-  "handheld": 0.6,
+  "handheld": 0.35,
   "keys": [
    {
     "t": 0.0,
     "look": "max.Head",
     "off": [
      0,
-     -0.6,
+     -1.73,
      0
     ],
     "orbit": [
      48,
-     -16,
+     -5,
      15.94
     ],
-    "fov": 40
+    "fov": 40,
+    "roll": 0
    },
    {
-    "t": 1.578,
+    "t": 1.624,
     "look": "max.Head",
     "off": [
      0,
-     -0.5,
+     -1.73,
      0
     ],
     "orbit": [
-     44,
-     -13,
+     48,
+     -5,
      15.94
     ],
-    "fov": 40
+    "fov": 40,
+    "roll": 0
    }
   ],
   "focus": "max.Head",

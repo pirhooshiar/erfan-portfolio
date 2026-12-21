@@ -462,6 +462,32 @@ def foam_finger():
     r6.export(os.path.join(OUT, "foam_finger.glb"))
 
 
+def shadow_bat():
+    """Shadow Bat pet (original design): round blocky body, pointed ears, glowing violet eyes, two flapping wings.
+    WingL / WingR have their origin at the shoulder so Three.js can flap them (prop spec `flap`). Faces -Y (= +Z in Three.js)."""
+    r6.reset()
+    root = empty("shadow_bat")
+    fur = mat("batfur", "#2b2442", 0.7)
+    belly = mat("batbelly", "#56478a", 0.7)
+    wing = mat("batwing", "#3d3168", 0.6)
+    bone = mat("batbone", "#211b33", 0.6)
+    eye = mat("bateye", "#c9a6ff", 0.3, emit="#b98cff", emit_strength=4.0)
+    white = mat("batfang", "#f4f0ff", 0.4)
+    sculpt("Body", [("box", (0.9, 0.8, 0.86), (0, 0, 0), None), ("ball", (0.5, 0.42, 0.4), (0, 0.02, -0.3), None)], fur, root, voxel=0.03, smooth=8, decimate=0.5)
+    for sx in (-1, 1):
+        tri("Ear" + ("L" if sx > 0 else "R"), 0.3, 0.42, 0.12, (sx * 0.26, 0.02, 0.4), fur, root, rot=(0, 180 + sx * 12, 0))
+        box("Eye" + ("L" if sx > 0 else "R"), (0.17, 0.05, 0.2), (sx * 0.19, -0.43, 0.08), eye, root, bevel=0.04)
+        tri("Fang" + ("L" if sx > 0 else "R"), 0.07, 0.1, 0.03, (sx * 0.08, -0.44, -0.1), white, root)
+        box("Foot" + ("L" if sx > 0 else "R"), (0.12, 0.14, 0.1), (sx * 0.16, -0.05, -0.47), bone, root, bevel=0.03)
+        side = "L" if sx > 0 else "R"
+        w = box("Wing" + side, (0.95, 0.07, 0.5), (sx * 0.9, 0.04, 0.12), wing, root, pivot=(sx * 0.42, 0.04, 0.12), bevel=0.03)
+        box("WingBone" + side, (1.0, 0.1, 0.09), (sx * 0.92, 0.03, 0.38), bone, w, bevel=0.03)
+        for k, (x, h) in enumerate(((0.62, 0.3), (0.98, 0.34), (1.3, 0.24))):
+            tri("WingTip%s%d" % (side, k), 0.36, h, 0.07, (sx * x, 0.04, -0.12), wing, w)
+    box("Belly", (0.46, 0.05, 0.36), (0, -0.42, -0.2), belly, root, bevel=0.05)
+    r6.export(os.path.join(OUT, "shadow_bat.glb"))
+
+
 def gondola():
     """Ferris-wheel cart. Origin = hanger pivot at the top, so Three.js can tip/swing it."""
     r6.reset()
@@ -835,7 +861,7 @@ if __name__ == "__main__":
     for cid, spec in CHARACTERS.items():
         if not only or cid in only:
             character(cid, spec)
-    for name, fn in (("foam_finger", foam_finger), ("gondola", gondola), ("sign_board", sign_board), ("truck", truck),
+    for name, fn in (("foam_finger", foam_finger), ("shadow_bat", shadow_bat), ("gondola", gondola), ("sign_board", sign_board), ("truck", truck),
                      ("movie_screen", movie_screen), ("crosswalk", crosswalk), ("hand_props", hand_props), ("fair_corner", fair_set)):
         if not only or name in only:
             fn()

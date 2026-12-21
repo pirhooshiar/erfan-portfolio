@@ -19,7 +19,7 @@
    "rotY": 0,
    "float": 0.0,
    "idle": 0.2,
-   "halo": 1,
+   "halo": 0,
    "glow": 0.35,
    "sparkle": 0.5,
    "poses": [
@@ -44,8 +44,8 @@
    "counter": {
     "from": 4812,
     "to": 4830,
-    "t0": 0.43700000000000006,
-    "t1": 4.1514999999999995
+    "t0": 0.45460000000000006,
+    "t1": 4.3187
    },
    "gloveGlow": 0.3
   }
@@ -88,11 +88,12 @@
     "ex_curly",
     "ex_spiky",
     "ex_spiky2"
-   ]
+   ],
+   "avoid": []
   }
  ],
  "camera": {
-  "handheld": 0.3,
+  "handheld": 0.25,
   "keys": [
    {
     "t": 0.0,
@@ -103,10 +104,10 @@
      3.9
     ],
     "fov": 30,
-    "roll": 34
+    "roll": -56
    },
    {
-    "t": 4.37,
+    "t": 4.546,
     "look": "max.GloveScreen",
     "orbit": [
      12,
@@ -114,15 +115,15 @@
      3.3
     ],
     "fov": 28,
-    "roll": 34
+    "roll": -56
    }
   ],
   "focus": "max.GloveScreen",
   "bokeh": 5,
   "focusRange": 0.9
  },
- "duration": 4.37,
- "line": 14,
+ "duration": 4.546,
+ "line": 15,
  "weight": 1,
  "city": {
   "traffic": {

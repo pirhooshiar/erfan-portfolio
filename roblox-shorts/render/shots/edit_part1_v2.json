@@ -1,0 +1,514 @@
+{
+ "name": "part1_v2",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "lines": [
+  "In this town, heroes get their power from cheering, and when the town boos you, your glow fades.",
+  "The hero I cheer for has never once looked at me, not even when I was hanging off a Ferris wheel.",
+  "Right before every rescue, he checks his gold glove, like he's waiting for something.",
+  "Stay till the end. There's a free Shadow Bat pet for your Roblox avatar.",
+  "My grandpa won at bingo, got cheered, and floated for three days.",
+  "One cheer, and our crossing guard can stop a truck with one finger.",
+  "The kid who spoiled a movie got booed gray.",
+  "I'm Kai, the loudest kid in town, and I cheer for Max Shine, our gold hero.",
+  "And I boo Gloom, the gray guy, louder than anybody.",
+  "So on Saturday, I took my giant red foam finger to the fair.",
+  "At the top of the Ferris wheel, I heard a tiny click, and my cart tipped.",
+  "I grabbed the bar, and my foam finger fell into the crowd.",
+  "Max was already floating above me, like he knew it would break.",
+  "But he didn't grab me. He checked his glove, and this time, I saw it.",
+  "His thumb was on a gold button, next to a tiny screen counting every boo in town.",
+  "That button was the click. Max had broken the wheel himself.",
+  "He looked right past me, at the crowd, and whispered, \"Not yet. Bigger.\"",
+  "Then Gloom started climbing the wheel with his bare hands.",
+  "Max pointed and yelled, \"Gloom did this!\" and the whole fair booed.",
+  "The louder they booed, the grayer Gloom got, and Max's glove glowed brighter with every boo.",
+  "Gloom reached me, but his arms shook too much to pull me up.",
+  "Everybody was booing, so I did what I'm good at and yelled, \"Go, Gloom!\"",
+  "One gold spark lit up in his chest, and he grabbed me and jumped as my cart snapped off.",
+  "We crashed into the cotton candy stand in a pink puff.",
+  "Then Max swooped down, and the crowd cheered like he had saved me.",
+  "Gloom, covered in cotton candy, said, \"Nobody's cheered for me in three years. Thanks, kid.\"",
+  "A girl in a yellow headband gave back my foam finger and whispered, \"I saw his button too.\"",
+  "Max patted my head for the cameras. He was finally looking at me, and I didn't want him to anymore.",
+  "In this town, heroes get their power from cheering.",
+  "And for years, I'd been cheering for the wrong one.",
+  "Secret code, Go Gloom: free Shadow Bat pet in Blokko Hero HQ."
+ ],
+ "voice": {
+  "segments": [
+   [
+    0.0,
+    96.65
+   ]
+  ]
+ },
+ "shots": [
+  {
+   "file": "p1_s7_cheered.mp4",
+   "dur": 2.509,
+   "in": "cut"
+  },
+  {
+   "file": "p1_s8_booed.mp4",
+   "dur": 2.211,
+   "in": "cut"
+  },
+  {
+   "file": "p1_s1_kai_hang.mp4",
+   "dur": 1.343,
+   "in": "cut"
+  },
+  {
+   "file": "p1_s2_max_ignores.mp4",
+   "dur": 1.285,
+   "in": "cut"
+  },
+  {
+   "file": "p1_s3_wheel_wide.mp4",
+   "dur": 1.612,
+   "in": "cut"
+  },
+  {
+   "file": "p1_s4_sign_rescue.mp4",
+   "dur": 1.303,
+   "in": "whip"
+  },
+  {
+   "file": "p1_s5_glove_check.mp4",
+   "dur": 1.122,
+   "in": "cut"
+  },
+  {
+   "file": "p1_s6_glove_macro.mp4",
+   "dur": 1.015,
+   "in": "cut"
+  },
+  {
+   "file": "l04p_bat_promo.mp4",
+   "dur": 3.24,
+   "in": "cut"
+  },
+  {
+   "file": "l04_grandpa_floats.mp4",
+   "dur": 3.24,
+   "in": "cut"
+  },
+  {
+   "file": "l05_guard_truck.mp4",
+   "dur": 2.82,
+   "in": "cut"
+  },
+  {
+   "file": "l06_spoiler_gray.mp4",
+   "dur": 2.0,
+   "in": "cut"
+  },
+  {
+   "file": "l07_kai_cheers_max.mp4",
+   "dur": 3.78,
+   "in": "cut"
+  },
+  {
+   "file": "l08_kai_boos_gloom.mp4",
+   "dur": 2.36,
+   "in": "cut"
+  },
+  {
+   "file": "l09_kai_gate.mp4",
+   "dur": 3.08,
+   "in": "cut"
+  },
+  {
+   "file": "l10_cart_tips.mp4",
+   "dur": 2.94,
+   "in": "cut"
+  },
+  {
+   "file": "l11_finger_falls.mp4",
+   "dur": 2.5,
+   "in": "cut"
+  },
+  {
+   "file": "l12_max_above.mp4",
+   "dur": 2.26,
+   "in": "cut"
+  },
+  {
+   "file": "l13_ots_glove.mp4",
+   "dur": 2.78,
+   "in": "cut"
+  },
+  {
+   "file": "l14_glove_macro.mp4",
+   "dur": 3.86,
+   "in": "cut"
+  },
+  {
+   "file": "l15_kai_realises.mp4",
+   "dur": 2.46,
+   "in": "cut"
+  },
+  {
+   "file": "l16_not_yet.mp4",
+   "dur": 2.76,
+   "in": "cut"
+  },
+  {
+   "file": "l17_gloom_climbs.mp4",
+   "dur": 2.42,
+   "in": "cut"
+  },
+  {
+   "file": "l18_max_blames.mp4",
+   "dur": 2.86,
+   "in": "cut"
+  },
+  {
+   "file": "l19a_gloom_grays.mp4",
+   "dur": 2.244,
+   "in": "cut"
+  },
+  {
+   "file": "l19b_counter_spins.mp4",
+   "dur": 1.836,
+   "in": "cut"
+  },
+  {
+   "file": "l20_arms_shake.mp4",
+   "dur": 2.5,
+   "in": "cut"
+  },
+  {
+   "file": "l21_go_gloom.mp4",
+   "dur": 2.8,
+   "in": "cut"
+  },
+  {
+   "file": "l22a_spark.mp4",
+   "dur": 1.773,
+   "in": "cut"
+  },
+  {
+   "file": "l22b_leap.mp4",
+   "dur": 2.167,
+   "in": "whip"
+  },
+  {
+   "file": "l23_candy_crash.mp4",
+   "dur": 2.24,
+   "in": "cut"
+  },
+  {
+   "file": "l24_max_lands.mp4",
+   "dur": 3.12,
+   "in": "cut"
+  },
+  {
+   "file": "l25_thanks_kid.mp4",
+   "dur": 4.18,
+   "in": "cut"
+  },
+  {
+   "file": "l26_girl_returns_finger.mp4",
+   "dur": 3.8,
+   "in": "cut"
+  },
+  {
+   "file": "l27a_head_pat.mp4",
+   "dur": 1.95,
+   "in": "cut"
+  },
+  {
+   "file": "l27b_kai_flat.mp4",
+   "dur": 1.95,
+   "in": "cut"
+  },
+  {
+   "file": "l28_sparkles_to_max.mp4",
+   "dur": 2.02,
+   "in": "cut"
+  },
+  {
+   "file": "l29_wrong_one.mp4",
+   "dur": 2.44,
+   "in": "cut"
+  },
+  {
+   "file": "l30_tag.mp4",
+   "dur": 5.32,
+   "in": "cut"
+  }
+ ],
+ "tail": 0.2,
+ "sfx": [
+  {
+   "kind": "murmur",
+   "t0": 0.0,
+   "t1": 98.1,
+   "vol": 0.12
+  },
+  {
+   "kind": "chime",
+   "t": 0.9,
+   "vol": 0.4
+  },
+  {
+   "kind": "murmur",
+   "t0": 0.0,
+   "t1": 2.509,
+   "vol": 0.28
+  },
+  {
+   "kind": "boo",
+   "t0": 2.509,
+   "t1": 4.92,
+   "vol": 0.3
+  },
+  {
+   "kind": "creak",
+   "t": 4.82,
+   "vol": 0.55
+  },
+  {
+   "kind": "thud",
+   "t": 4.77,
+   "vol": 0.35
+  },
+  {
+   "kind": "click",
+   "t": 11.535,
+   "vol": 0.7
+  },
+  {
+   "kind": "chime",
+   "t": 16.04,
+   "vol": 0.4
+  },
+  {
+   "kind": "murmur",
+   "t0": 15.64,
+   "t1": 18.88,
+   "vol": 0.3
+  },
+  {
+   "kind": "screech",
+   "t": 19.764,
+   "vol": 0.6
+  },
+  {
+   "kind": "thud",
+   "t": 20.064,
+   "vol": 0.6
+  },
+  {
+   "kind": "boo",
+   "t0": 21.7,
+   "t1": 23.7,
+   "vol": 0.3
+  },
+  {
+   "kind": "murmur",
+   "t0": 23.7,
+   "t1": 27.48,
+   "vol": 0.3
+  },
+  {
+   "kind": "boo",
+   "t0": 27.78,
+   "t1": 29.84,
+   "vol": 0.28
+  },
+  {
+   "kind": "click",
+   "t": 34.68,
+   "vol": 0.9
+  },
+  {
+   "kind": "creak",
+   "t": 35.03,
+   "vol": 0.6
+  },
+  {
+   "kind": "thud",
+   "t": 35.5,
+   "vol": 0.45
+  },
+  {
+   "kind": "whoosh",
+   "t": 36.46,
+   "vol": 0.45
+  },
+  {
+   "kind": "click",
+   "t": 43.7,
+   "vol": 0.5
+  },
+  {
+   "kind": "click",
+   "t": 44.6,
+   "vol": 0.5
+  },
+  {
+   "kind": "click",
+   "t": 45.5,
+   "vol": 0.5
+  },
+  {
+   "kind": "click",
+   "t": 47.94,
+   "vol": 0.9
+  },
+  {
+   "kind": "creak",
+   "t": 52.88,
+   "vol": 0.5
+  },
+  {
+   "kind": "creak",
+   "t": 54.08,
+   "vol": 0.4
+  },
+  {
+   "kind": "boo",
+   "t0": 57.16,
+   "t1": 65.84,
+   "vol": 0.32
+  },
+  {
+   "kind": "click",
+   "t": 58.96,
+   "vol": 0.45
+  },
+  {
+   "kind": "click",
+   "t": 59.76,
+   "vol": 0.45
+  },
+  {
+   "kind": "click",
+   "t": 60.36,
+   "vol": 0.45
+  },
+  {
+   "kind": "ting",
+   "t": 67.7,
+   "vol": 0.8
+  },
+  {
+   "kind": "creak",
+   "t": 69.113,
+   "vol": 0.5
+  },
+  {
+   "kind": "puff",
+   "t": 71.43,
+   "vol": 0.9
+  },
+  {
+   "kind": "thud",
+   "t": 71.43,
+   "vol": 0.4
+  },
+  {
+   "kind": "murmur",
+   "t0": 73.92,
+   "t1": 76.44,
+   "vol": 0.4
+  },
+  {
+   "kind": "click",
+   "t": 84.82,
+   "vol": 0.6
+  },
+  {
+   "kind": "click",
+   "t": 85.52,
+   "vol": 0.6
+  },
+  {
+   "kind": "chime",
+   "t": 88.52,
+   "vol": 0.45
+  },
+  {
+   "kind": "murmur",
+   "t0": 88.32,
+   "t1": 90.34,
+   "vol": 0.38
+  },
+  {
+   "kind": "chime",
+   "t": 92.88,
+   "vol": 0.55
+  },
+  {
+   "kind": "chime",
+   "t": 12.5,
+   "vol": 0.45
+  },
+  {
+   "kind": "whoosh",
+   "t": 12.85,
+   "vol": 0.4
+  },
+  {
+   "kind": "ting",
+   "t": 13.45,
+   "vol": 0.6
+  },
+  {
+   "kind": "murmur",
+   "t0": 12.4,
+   "t1": 15.64,
+   "vol": 0.25
+  },
+  {
+   "kind": "whoosh",
+   "t": 8.96,
+   "vol": 0.5
+  },
+  {
+   "kind": "whoosh",
+   "t": 68.913,
+   "vol": 0.5
+  }
+ ],
+ "music": {
+  "volume": 0.2,
+  "start": 0
+ },
+ "captions": {
+  "y": 0.6,
+  "size": 104
+ },
+ "card": {
+  "t0": 92.78,
+  "y": 0.3,
+  "lines": [
+   {
+    "text": "SECRET CODE: GOGLOOM",
+    "size": 70,
+    "color": "#ffcd40"
+   },
+   {
+    "text": "free Shadow Bat pet",
+    "size": 56,
+    "color": "#ffffff"
+   },
+   {
+    "text": "Blokko Hero HQ on Roblox",
+    "size": 44,
+    "color": "#ffffff"
+   },
+   {
+    "text": "Part 2 gift: Kai's foam finger",
+    "size": 32,
+    "color": "#c9b8ff"
+   }
+  ]
+ }
+}

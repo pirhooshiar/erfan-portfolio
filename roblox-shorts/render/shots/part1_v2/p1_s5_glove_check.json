@@ -119,7 +119,8 @@
     "ex_curly",
     "ex_spiky",
     "ex_spiky2"
-   ]
+   ],
+   "avoid": []
   },
   {
    "seed": 22,
@@ -153,7 +154,8 @@
     "ex_curly",
     "ex_spiky",
     "ex_spiky2"
-   ]
+   ],
+   "avoid": []
   },
   {
    "seed": 23,
@@ -187,41 +189,44 @@
     "ex_curly",
     "ex_spiky",
     "ex_spiky2"
-   ]
+   ],
+   "avoid": []
   }
  ],
  "camera": {
-  "handheld": 0.48,
+  "handheld": 0.35,
   "keys": [
    {
     "t": 0.0,
     "look": "max.Head",
     "off": [
      0.5,
-     -0.8,
+     -1.73,
      0
     ],
     "orbit": [
      -30,
-     8,
+     5,
      15.94
     ],
-    "fov": 40
+    "fov": 40,
+    "roll": 0
    },
    {
     "t": 1.452,
     "look": "max.Head",
     "off": [
      0.6,
-     -0.9,
+     -1.73,
      0
     ],
     "orbit": [
-     -24,
-     6,
+     -30,
+     5,
      15.94
     ],
-    "fov": 40
+    "fov": 40,
+    "roll": 0
    }
   ],
   "focus": "max.Head",

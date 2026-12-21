@@ -74,7 +74,7 @@
      ]
     },
     {
-     "t": 2.918,
+     "t": 2.962,
      "pos": [
       7.4,
       10.5,
@@ -183,32 +183,34 @@
     "ex_curly",
     "ex_spiky",
     "ex_spiky2"
-   ]
+   ],
+   "avoid": []
   }
  ],
  "camera": {
-  "handheld": 0.54,
+  "handheld": 0.35,
   "keys": [
    {
     "t": 0.0,
     "pos": [
-     5.0,
-     1.5,
-     -6.0
+     4.72,
+     6.2,
+     -4.83
     ],
     "target": [
      8.2,
      7.5,
      -19.3
     ],
-    "fov": 54
+    "fov": 54,
+    "roll": 0
    },
    {
-    "t": 2.918,
+    "t": 2.962,
     "pos": [
-     5.2,
-     6.5,
-     -6.5
+     4.82,
+     13.65,
+     -4.05
     ],
     "target": [
      7.2,
@@ -216,14 +218,15 @@
      -19.3
     ],
     "fov": 54,
-    "ease": "inOutCubic"
+    "ease": "inOutCubic",
+    "roll": 0
    }
   ],
   "focus": "gloom.Head",
   "bokeh": 0
  },
- "duration": 2.918,
- "line": 17,
+ "duration": 2.962,
+ "line": 18,
  "weight": 1,
  "city": {
   "traffic": {

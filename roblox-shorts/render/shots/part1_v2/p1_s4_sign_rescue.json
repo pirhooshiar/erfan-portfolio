@@ -153,6 +153,13 @@
     "ex_curly",
     "ex_spiky",
     "ex_spiky2"
+   ],
+   "avoid": [
+    [
+     3.0,
+     -6.3,
+     2.3
+    ]
    ]
   },
   {
@@ -187,6 +194,13 @@
     "ex_curly",
     "ex_spiky",
     "ex_spiky2"
+   ],
+   "avoid": [
+    [
+     3.0,
+     -6.3,
+     2.3
+    ]
    ]
   },
   {
@@ -221,41 +235,50 @@
     "ex_curly",
     "ex_spiky",
     "ex_spiky2"
+   ],
+   "avoid": [
+    [
+     3.0,
+     -6.3,
+     2.3
+    ]
    ]
   }
  ],
  "camera": {
-  "handheld": 0.6,
+  "handheld": 0.35,
   "keys": [
    {
     "t": 0.0,
     "look": "kid.Head",
     "off": [
      0,
-     4.0,
+     -1.78,
      0
     ],
     "orbit": [
      6,
      3,
-     14
+     14.0
     ],
-    "fov": 46
+    "fov": 46,
+    "roll": 0
    },
    {
     "t": 1.6670000000000003,
     "look": "kid.Head",
     "off": [
      0,
-     4.4,
+     -1.73,
      0
     ],
     "orbit": [
-     3,
+     6,
      5,
      14.36
     ],
-    "fov": 44
+    "fov": 44,
+    "roll": 0
    }
   ],
   "shake": [

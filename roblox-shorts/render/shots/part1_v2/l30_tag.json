@@ -29,9 +29,9 @@
      "pose": "stand"
     },
     {
-     "t": 0.5993999999999999,
+     "t": 0.73824,
      "pose": "finger_up_r",
-     "blend": 0.3
+     "blend": 0.6
     }
    ],
    "faces": [
@@ -40,7 +40,7 @@
      "face": "happy"
     },
     {
-     "t": 0.999,
+     "t": 1.538,
      "face": "cheering"
     }
    ],
@@ -87,11 +87,18 @@
     "ex_curly",
     "ex_spiky",
     "ex_spiky2"
+   ],
+   "avoid": [
+    [
+     0,
+     2,
+     2.3
+    ]
    ]
   }
  ],
  "camera": {
-  "handheld": 0.24,
+  "handheld": 0.35,
   "keys": [
    {
     "t": 0.0,
@@ -105,10 +112,11 @@
      4.4,
      2
     ],
-    "fov": 46
+    "fov": 46,
+    "roll": 0
    },
    {
-    "t": 3.996,
+    "t": 6.152,
     "pos": [
      0.0,
      4.9,
@@ -119,15 +127,16 @@
      4.4,
      2
     ],
-    "fov": 46
+    "fov": 46,
+    "roll": 0
    }
   ],
   "focus": "kai.Head",
   "bokeh": 1.5,
   "focusRange": 4
  },
- "duration": 3.996,
- "line": 30,
+ "duration": 6.152,
+ "line": 31,
  "weight": 1,
  "city": {
   "traffic": {

@@ -7,7 +7,7 @@
  ],
  "set": "fair_corner",
  "light": "fair_dusk",
- "duration": 1.644,
+ "duration": 1.693,
  "props": [
   {
    "id": "cart",
@@ -54,7 +54,7 @@
      "face": "scared"
     },
     {
-     "t": 0.8807142857142858,
+     "t": 0.9069642857142857,
      "face": "shocked"
     }
    ],
@@ -65,7 +65,7 @@
      "pitch": 14
     },
     {
-     "t": 0.8220000000000001,
+     "t": 0.8464999999999999,
      "yaw": 4,
      "pitch": 2
     }
@@ -145,48 +145,51 @@
     "ex_curly",
     "ex_spiky",
     "ex_spiky2"
-   ]
+   ],
+   "avoid": []
   }
  ],
  "camera": {
-  "handheld": 0.84,
+  "handheld": 0.35,
   "keys": [
    {
     "t": 0.0,
     "look": "kai.Head",
     "off": [
      0,
-     0.4,
+     -1.73,
      0
     ],
     "orbit": [
      16,
-     -6,
-     15.94
-    ],
-    "fov": 40
-   },
-   {
-    "t": 1.6440000000000001,
-    "look": "kai.Head",
-    "off": [
-     0,
-     0.4,
-     0
-    ],
-    "orbit": [
-     12,
      -5,
      15.94
     ],
     "fov": 40,
-    "ease": "outCubic"
+    "roll": 0
+   },
+   {
+    "t": 1.6929999999999998,
+    "look": "kai.Head",
+    "off": [
+     0,
+     -1.73,
+     0
+    ],
+    "orbit": [
+     16,
+     -5,
+     15.94
+    ],
+    "fov": 40,
+    "ease": "outCubic",
+    "roll": 0
    }
   ],
   "shake": [
    {
     "t": 0.0,
-    "amp": 0.126,
+    "amp": 0.063,
     "dur": 0.6
    }
   ],

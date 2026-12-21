@@ -87,7 +87,7 @@
      "face": "smug"
     },
     {
-     "t": 1.5104,
+     "t": 1.3344,
      "face": "whisper"
     }
    ],
@@ -100,8 +100,8 @@
    ],
    "talk": [
     [
-     1.6992,
-     3.5871999999999997
+     1.5011999999999999,
+     3.1691999999999996
     ]
    ],
    "gloveGlow": 0.35
@@ -142,49 +142,52 @@
     "ex_curly",
     "ex_spiky",
     "ex_spiky2"
-   ]
+   ],
+   "avoid": []
   }
  ],
  "camera": {
-  "handheld": 0.42,
+  "handheld": 0.35,
   "keys": [
    {
     "t": 0.0,
     "look": "max.Head",
     "off": [
      0,
-     -0.6,
+     -1.73,
      0
     ],
     "orbit": [
      -18,
-     26,
+     5,
      12.44
     ],
-    "fov": 50
+    "fov": 50,
+    "roll": 0
    },
    {
-    "t": 3.776,
+    "t": 3.336,
     "look": "max.Head",
     "off": [
      0,
-     -0.6,
+     -1.73,
      0
     ],
     "orbit": [
-     -14,
-     24,
+     -18,
+     5,
      13.03
     ],
-    "fov": 48
+    "fov": 48,
+    "roll": 0
    }
   ],
   "focus": "max.Head",
   "bokeh": 1.5,
   "focusRange": 2.5
  },
- "duration": 3.776,
- "line": 16,
+ "duration": 3.336,
+ "line": 17,
  "weight": 1,
  "city": {
   "traffic": {

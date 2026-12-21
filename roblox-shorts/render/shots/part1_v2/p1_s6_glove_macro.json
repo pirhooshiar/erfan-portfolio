@@ -20,7 +20,7 @@
    "rotY": 0,
    "float": 0.0,
    "idle": 0.2,
-   "halo": 1,
+   "halo": 0,
    "glow": 0.3,
    "sparkle": 0.3,
    "poses": [
@@ -49,7 +49,7 @@
     "t1": 1.2145833333333336,
     "ease": "inCubic"
    },
-   "gloveGlow": 0.2
+   "gloveGlow": 0.3
   }
  ],
  "crowd": [
@@ -91,7 +91,8 @@
     "ex_curly",
     "ex_spiky",
     "ex_spiky2"
-   ]
+   ],
+   "avoid": []
   },
   {
    "seed": 22,
@@ -125,7 +126,8 @@
     "ex_curly",
     "ex_spiky",
     "ex_spiky2"
-   ]
+   ],
+   "avoid": []
   },
   {
    "seed": 23,
@@ -159,11 +161,12 @@
     "ex_curly",
     "ex_spiky",
     "ex_spiky2"
-   ]
+   ],
+   "avoid": []
   }
  ],
  "camera": {
-  "handheld": 0.3,
+  "handheld": 0.25,
   "keys": [
    {
     "t": 0.0,
@@ -174,7 +177,7 @@
      3.8
     ],
     "fov": 30,
-    "roll": 34
+    "roll": -56
    },
    {
     "t": 1.325,
@@ -185,7 +188,7 @@
      3.2
     ],
     "fov": 28,
-    "roll": 34
+    "roll": -56
    }
   ],
   "shake": [

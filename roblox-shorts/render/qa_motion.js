@@ -85,6 +85,11 @@ const qAng = (a, b) => { const d = Math.abs(a[0] * b[0] + a[1] * b[1] + a[2] * b
       const oy = Math.min(p[1][1], q[1][1]) - Math.max(p[0][1], q[0][1]);
       if (ox > TH.overlap && oz > TH.overlap && oy > 0) flag(f, 'overlap', `${ids[i]}+${ids[k]}`, Math.min(ox, oz));
     }
+    // camera clipping: the lens inside (or brushing) a character's body or head
+    for (const id of ids) {
+      const b = A1[id].body, c = F[f].cam.pos, m = 0.5;
+      if (c[0] > b[0][0] - m && c[0] < b[1][0] + m && c[2] > b[0][2] - m && c[2] < b[1][2] + m && c[1] > b[0][1] - m && c[1] < b[1][1] + 2.2) flag(f, 'camclip', id, 1, 'camera inside a character');
+    }
     if (!cuts.has(f)) {
       const c0 = F[f - 1].cam, c1 = F[f].cam;
       const dp = len(sub(c1.pos, c0.pos)), da = qAng(c1.quat, c0.quat);
@@ -101,6 +106,7 @@ const qAng = (a, b) => { const d = Math.abs(a[0] * b[0] + a[1] * b[1] + a[2] * b
     const worst = by[k].sort((a, b) => b.v - a.v).slice(0, 6);
     console.log(`  ${k}: ${by[k].length}  worst: ` + worst.map((w) => `${w.who}@${w.t}s=${w.v}${w.note ? ' (' + w.note + ')' : ''}`).join(', '));
   }
+  console.log('SUMMARY ' + shot.name + ' ' + ['pop', 'teleport', 'sink', 'slide', 'overlap', 'camjerk', 'camclip'].map((k) => `${k}=${(by[k] || []).length}`).join(' '));
   if (opt('json')) fs.writeFileSync(opt('json'), JSON.stringify({ shot: shot.name, thresholds: TH, issues }, null, 1));
   process.exit(args.includes('--strict') && issues.length ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(2); });
