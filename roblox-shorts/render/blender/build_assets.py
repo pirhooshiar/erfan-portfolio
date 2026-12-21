@@ -463,28 +463,33 @@ def foam_finger():
 
 
 def shadow_bat():
-    """Shadow Bat pet (original design): round blocky body, pointed ears, glowing violet eyes, two flapping wings.
-    WingL / WingR have their origin at the shoulder so Three.js can flap them (prop spec `flap`). Faces -Y (= +Z in Three.js)."""
+    """Shadow Bat pet, matching the in-game Blokko Hero HQ pet: charcoal-black chubby body (big head on a
+    small round body), tall pointed ears, big pale-yellow eyes, little pink tongue, a gold star on the belly,
+    dark scalloped wings. WingL / WingR have their origin at the shoulder so Three.js can flap them
+    (prop spec `flap`). Faces -Y (= +Z in Three.js)."""
     r6.reset()
     root = empty("shadow_bat")
-    fur = mat("batfur", "#2b2442", 0.7)
-    belly = mat("batbelly", "#56478a", 0.7)
-    wing = mat("batwing", "#3d3168", 0.6)
-    bone = mat("batbone", "#211b33", 0.6)
-    eye = mat("bateye", "#c9a6ff", 0.3, emit="#b98cff", emit_strength=4.0)
-    white = mat("batfang", "#f4f0ff", 0.4)
-    sculpt("Body", [("box", (0.9, 0.8, 0.86), (0, 0, 0), None), ("ball", (0.5, 0.42, 0.4), (0, 0.02, -0.3), None)], fur, root, voxel=0.03, smooth=8, decimate=0.5)
+    fur = mat("batfur", "#26252d", 0.55)
+    wing = mat("batwing", "#1d1c23", 0.6)
+    edge = mat("batedge", "#3a3944", 0.5)
+    eye = mat("bateye", "#f6df6a", 0.25, emit="#f2d54e", emit_strength=0.5)
+    pupil = mat("batshine", "#ffffff", 0.2)
+    tongue = mat("battongue", "#f2a0b4", 0.45)
+    gold = mat("batstar", "#f2c94c", 0.3, 0.6)
+    sculpt("Body", [("box", (0.98, 0.84, 0.8), (0, 0, 0.18), None),
+                    ("box", (0.66, 0.58, 0.56), (0, 0.02, -0.4), None)], fur, root, voxel=0.03, smooth=40, decimate=0.5)
     for sx in (-1, 1):
-        tri("Ear" + ("L" if sx > 0 else "R"), 0.3, 0.42, 0.12, (sx * 0.26, 0.02, 0.4), fur, root, rot=(0, 180 + sx * 12, 0))
-        box("Eye" + ("L" if sx > 0 else "R"), (0.17, 0.05, 0.2), (sx * 0.19, -0.43, 0.08), eye, root, bevel=0.04)
-        tri("Fang" + ("L" if sx > 0 else "R"), 0.07, 0.1, 0.03, (sx * 0.08, -0.44, -0.1), white, root)
-        box("Foot" + ("L" if sx > 0 else "R"), (0.12, 0.14, 0.1), (sx * 0.16, -0.05, -0.47), bone, root, bevel=0.03)
         side = "L" if sx > 0 else "R"
-        w = box("Wing" + side, (0.95, 0.07, 0.5), (sx * 0.9, 0.04, 0.12), wing, root, pivot=(sx * 0.42, 0.04, 0.12), bevel=0.03)
-        box("WingBone" + side, (1.0, 0.1, 0.09), (sx * 0.92, 0.03, 0.38), bone, w, bevel=0.03)
-        for k, (x, h) in enumerate(((0.62, 0.3), (0.98, 0.34), (1.3, 0.24))):
-            tri("WingTip%s%d" % (side, k), 0.36, h, 0.07, (sx * x, 0.04, -0.12), wing, w)
-    box("Belly", (0.46, 0.05, 0.36), (0, -0.42, -0.2), belly, root, bevel=0.05)
+        tri("Ear" + side, 0.44, 0.48, 0.14, (sx * 0.27, 0.02, 0.46), fur, root, rot=(0, 180 + sx * 18, 0))
+        sphere("Eye" + side, 0.155, (sx * 0.22, -0.4, 0.14), eye, root, scale=(1, 0.35, 1.05), segs=20)
+        sphere("Shine" + side, 0.035, (sx * 0.22 - 0.05, -0.455, 0.2), pupil, root, scale=(1, 0.4, 1), segs=8)
+        box("Foot" + side, (0.16, 0.18, 0.12), (sx * 0.17, -0.04, -0.7), fur, root, bevel=0.05)
+        w = box("Wing" + side, (0.8, 0.06, 0.42), (sx * 0.72, 0.06, -0.12), wing, root, pivot=(sx * 0.32, 0.06, -0.1), bevel=0.03)
+        box("WingBone" + side, (0.86, 0.09, 0.08), (sx * 0.74, 0.05, 0.1), edge, w, bevel=0.03)
+        for k, (x, h) in enumerate(((0.5, 0.22), (0.78, 0.28), (1.06, 0.22))):
+            tri("WingTip%s%d" % (side, k), 0.3, h, 0.06, (sx * x, 0.06, -0.32), wing, w)
+    box("Tongue", (0.12, 0.04, 0.08), (0, -0.425, -0.04), tongue, root, bevel=0.03)
+    star("Star", 0.11, 0.05, 0.04, (0, -0.33, -0.4), gold, root, bevel=0.012)
     r6.export(os.path.join(OUT, "shadow_bat.glb"))
 
 
