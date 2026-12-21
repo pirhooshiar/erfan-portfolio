@@ -54,7 +54,6 @@ type CodeEntry = { itemId: string?, questId: string?, glow: number?, active: boo
 
 local DEFAULT_CODES: { [string]: CodeEntry } = {
 	WRAP26 = { itemId = "ShadowBat", active = true },
-	GOGLOOM = { itemId = "FoamFinger", active = true }, -- hero series Part 1
 }
 
 type CacheRecord = { entry: CodeEntry | false, expires: number }

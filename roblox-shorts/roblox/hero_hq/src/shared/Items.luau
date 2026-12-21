@@ -32,13 +32,8 @@ Items.list = {
 		slot = 1,
 		blurb = "A tiny bat that glows gold when you jump.",
 	},
-	{
-		id = "FoamFinger",
-		name = "Kai's Foam Finger",
-		kind = "Held",
-		slot = 2,
-		blurb = "Kai's giant red foam finger. Hold it up and cheer!",
-	},
+	-- On hold (Part 1 is being rewritten): Kai's Foam Finger, kind "Held",
+	-- model in HeldModels.FoamFinger. Re-add it here with its new code later.
 } :: { Item }
 
 Items.byId = {} :: { [string]: Item }
