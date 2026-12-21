@@ -190,3 +190,5 @@ carry it); the 248-word count needs a fast voice (Adam, about 1.2x) to stay unde
 - Niko uses the "headphone guy" concept (roblox-shorts/assets/characters/kai.png): white spiky hair, black zip jacket with orange stripes, headphones, orange sneakers.
 - Ren "Undertow" switches to black spiky hair with blue tips, navy hood, teal glowing eyes.
 - Free-item tease added as line 3 ("Stay till the end. There's a free hood for your Roblox avatar."). Show the Undertow Hood for ~1 s on screen there. The item must be live in the game before posting.
+- FRAMING RULE (owner + test viewer): mostly wide and medium-wide, full-body in the city. Close-ups only for key facial expressions, max 1-2 per scene, never back to back, never the opening shot.
+- CITY: richly detailed "proper city" in the Roblox universe (showcase-map level detail), not fog-heavy.
