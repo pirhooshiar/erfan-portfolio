@@ -1,0 +1,13 @@
+{
+  "name": "blokko-render",
+  "private": true,
+  "description": "Blokko house-style renderer: Blender (bpy) assets + Three.js animation in headless Chromium + ffmpeg",
+  "scripts": {
+    "assets": "python blender/build_assets.py",
+    "render": "node render.js"
+  },
+  "dependencies": {
+    "postprocessing": "^6.39.6",
+    "three": "^0.187.0"
+  }
+}

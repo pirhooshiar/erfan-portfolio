@@ -1,0 +1,6 @@
+node_modules/
+out/
+*.mp4
+*.png
+*.jpg
+# .glb files are small (<2 MB) and committed; regenerate with `npm run assets`
