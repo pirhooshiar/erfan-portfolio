@@ -1,0 +1,256 @@
+{
+ "name": "glimmer_bay",
+ "style": "seaside",
+ "theme": "Glimmer Bay: a bright hillside beach town for 'Mom Picks Your Power' (summer + a snow-globe variant for the Big Freeze)",
+ "seed": 33,
+ "layout": {
+  "x_half": 150,
+  "shore_z": -70,
+  "beach_z": -48,
+  "boardwalk_z": -40,
+  "promenade_z": -30,
+  "road_z": [
+   -30,
+   -20
+  ],
+  "town_z": -16,
+  "plaza": {
+   "x": [
+    -24,
+    24
+   ],
+   "z": [
+    -16,
+    36
+   ],
+   "shops_z": [
+    -9,
+    2,
+    13
+   ]
+  },
+  "fountain": [
+   0,
+   0,
+   8
+  ],
+  "pool": {
+   "area": [
+    -64,
+    -40,
+    -6,
+    12
+   ],
+   "water_y": 0.9
+  },
+  "playground": {
+   "area": [
+    36,
+    62,
+    -6,
+    14
+   ]
+  },
+  "court": {
+   "area": [
+    34,
+    62,
+    42,
+    66
+   ]
+  },
+  "school": {
+   "x": 0,
+   "z": 40,
+   "w": 36
+  },
+  "shell_lane_z": 22,
+  "benji_house": {
+   "x": -46
+  },
+  "cobble_areas": [
+   [
+    -150,
+    150,
+    18,
+    25
+   ]
+  ],
+  "terraces": [
+   {
+    "z": 74,
+    "y": 5
+   },
+   {
+    "z": 102,
+    "y": 10
+   },
+   {
+    "z": 130,
+    "y": 15
+   }
+  ],
+  "funicular_x": 84,
+  "stairs_x": -30,
+  "stadium": {
+   "x": [
+    82,
+    146
+   ],
+   "z": [
+    -68,
+    -36
+   ]
+  },
+  "cafe": {
+   "x": -30
+  },
+  "icecream_x": 12,
+  "lifeguard_x": 34,
+  "pier_x": -62,
+  "beach_spot": [
+   -8,
+   0,
+   -58
+  ],
+  "lighthouse": [
+   -100,
+   -150
+  ],
+  "sailboats": [
+   [
+    30,
+    -130
+   ],
+   [
+    -40,
+    -190
+   ],
+   [
+    95,
+    -165
+   ]
+  ],
+  "town_sign_x": -140
+ },
+ "palette": {
+  "water": "#2fc6d6",
+  "foam": "#e9fbff",
+  "sand": "#f2dca8",
+  "land": "#8fd16a",
+  "cobble": "#d6c8b2",
+  "road": "#9a9ea8",
+  "curb": "#ebe4d6",
+  "plaza": "#efe2c8",
+  "deck": "#c99a62",
+  "wood_dark": "#8a5f3a",
+  "trim": "#fbf8f0",
+  "stone": "#cdbfa8",
+  "leaf": "#4fae4a",
+  "leaf2": "#3f9a44",
+  "palm_leaf": "#3fae55",
+  "palm_trunk": "#a77b4f",
+  "pool_water": "#5fd8f0",
+  "rubber": "#4fa0d8",
+  "court": "#e07a4a",
+  "turf": "#6fc35a",
+  "stucco": [
+   "#f6c6a3",
+   "#bfe8d0",
+   "#bcdcf5",
+   "#f6e7a6",
+   "#d8c9f0",
+   "#f4a58f",
+   "#f5ecd9",
+   "#a8e3e0"
+  ],
+  "roof_tiles": [
+   "#d0643c",
+   "#c4553a",
+   "#b9733f",
+   "#3f8f9a"
+  ],
+  "shutters": [
+   "#2f7fb8",
+   "#3aa58a",
+   "#e0703a",
+   "#f4f1ea",
+   "#6a5acd"
+  ],
+  "awnings": [
+   "#e0453a",
+   "#2f7fb8",
+   "#3aa58a",
+   "#f2b33d",
+   "#7a5ad8"
+  ],
+  "umbrellas": [
+   "#ff6b5a",
+   "#ffd04a",
+   "#3fb6e8",
+   "#49c49a",
+   "#ff9a3c"
+  ],
+  "flowers": [
+   "#ff6b8a",
+   "#ffd24a",
+   "#ff8a3c",
+   "#c76bff",
+   "#ffffff"
+  ],
+  "seats": [
+   "#2f7fb8",
+   "#f2b33d",
+   "#e0453a",
+   "#3aa58a"
+  ],
+  "hulls": [
+   "#e0453a",
+   "#2f7fb8",
+   "#f2b33d"
+  ],
+  "school": "#fbf3e2",
+  "school_roof": "#2f6fb0",
+  "funicular": "#e0453a"
+ },
+ "variants": {
+  "snow": {
+   "water": "#dff3ff",
+   "foam": "#ffffff",
+   "sand": "#f3f8fd",
+   "land": "#eef5fb",
+   "cobble": "#e3e9f0",
+   "road": "#c9d2de",
+   "curb": "#f4f8fc",
+   "plaza": "#eef3f8",
+   "leaf": "#d9e8e0",
+   "leaf2": "#c8dcd2",
+   "palm_leaf": "#6fae8a",
+   "pool_water": "#d0efff",
+   "rubber": "#cfe2f2",
+   "court": "#e8eef5",
+   "turf": "#eef5fb"
+  }
+ },
+ "look": {
+  "summer": "sunny_day (scene.js) / Eevee sunny_day; dusk rooftop: golden_hour",
+  "snow": "snow_day (scene.js): ice-blue sky, cool sun, white haze"
+ },
+ "crowd": {
+  "palette": "fair",
+  "bodies": [
+   "cast/crowd_01",
+   "cast/crowd_02",
+   "cast/crowd_03",
+   "cast/crowd_04",
+   "cast/crowd_05",
+   "cast/crowd_06",
+   "cast/crowd_07",
+   "cast/crowd_08",
+   "cast/crowd_09",
+   "cast/crowd_10",
+   "cast/crowd_11",
+   "cast/crowd_12"
+  ]
+ }
+}

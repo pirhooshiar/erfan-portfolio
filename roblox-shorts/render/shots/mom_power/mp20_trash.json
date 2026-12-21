@@ -1,0 +1,319 @@
+{
+ "name": "mp20_trash",
+ "duration": 1.8,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "glimmer_bay",
+ "light": "sunny_day",
+ "lines": [
+  30
+ ],
+ "line": 30,
+ "t_start": 49.965,
+ "t_end": 51.465,
+ "saturation": 0.34,
+ "props": [
+  {
+   "id": "can",
+   "asset": "cast/props/trash_can",
+   "pos": [
+    -40.5,
+    0,
+    20.6
+   ]
+  },
+  {
+   "id": "lid",
+   "asset": "cast/props/trash_lid",
+   "pos": [
+    -40.5,
+    2.6,
+    20.6
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      -39.1,
+      1.4,
+      21.200000000000003
+     ],
+     "rot": [
+      0,
+      0,
+      70
+     ]
+    },
+    {
+     "t": 0.845,
+     "pos": [
+      -39.1,
+      1.4,
+      21.200000000000003
+     ],
+     "rot": [
+      0,
+      0,
+      70
+     ]
+    },
+    {
+     "t": 1.045,
+     "pos": [
+      -40.5,
+      2.62,
+      20.6
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ease": "inQuad",
+     "stop": true
+    },
+    {
+     "t": 1.8,
+     "pos": [
+      -40.5,
+      2.62,
+      20.6
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jkA",
+   "asset": "cast/props/jacket_green",
+   "pos": [
+    -40.5,
+    2.9,
+    20.6
+   ],
+   "rot": [
+    60,
+    0,
+    30
+   ]
+  },
+  {
+   "id": "jkB",
+   "asset": "cast/props/jacket_blue",
+   "pos": [
+    -40.9,
+    2.7,
+    21.1
+   ],
+   "rot": [
+    -40,
+    20,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "benji",
+   "asset": "cast/benji_tee",
+   "wear": {
+    "skin": "#6b4430",
+    "hair": "#1f3a8a",
+    "hairTip": "#cfe3ff",
+    "hairRough": 0.38,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#3f6fd8",
+     "stripe": "#ffb04a",
+     "tee": "#3f6fd8",
+     "cuff": "#e07614",
+     "trim": "#2f58b8"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3b4660"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#f6f2ea",
+     "toe": "#ff9d3a",
+     "stripe": "#ff8a1e",
+     "lace": "#ff8a1e"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -42.7,
+    0,
+    20.6
+   ],
+   "rotY": 95,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "carry"
+    },
+    {
+     "t": 0.695,
+     "pose": "reach_down",
+     "blend": 0.5
+    },
+    {
+     "t": 1.295,
+     "pose": "cross_arms",
+     "blend": 0.5
+    }
+   ],
+   "props": [
+    {
+     "asset": "cast/props/jacket",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -1.8,
+      0.6
+     ],
+     "rot": [
+      0,
+      0,
+      180
+     ]
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "angry"
+    },
+    {
+     "t": 1.345,
+     "face": "determined"
+    }
+   ],
+   "move": [
+    {
+     "t": -1.0,
+     "pos": [
+      -42.7,
+      0.071,
+      20.6
+     ]
+    },
+    {
+     "t": 0.195,
+     "pos": [
+      -42.7,
+      0.071,
+      20.6
+     ]
+    },
+    {
+     "t": 0.695,
+     "pos": [
+      -42.7,
+      0.112,
+      20.6
+     ]
+    },
+    {
+     "t": 0.795,
+     "pos": [
+      -42.7,
+      0.112,
+      20.6
+     ]
+    },
+    {
+     "t": 1.295,
+     "pos": [
+      -42.7,
+      0.0,
+      20.6
+     ]
+    },
+    {
+     "t": 99,
+     "pos": [
+      -42.7,
+      0.0,
+      20.6
+     ]
+    }
+   ],
+   "gait": false
+  }
+ ],
+ "bursts": [
+  {
+   "t": 1.045,
+   "pos": [
+    -40.5,
+    2.8,
+    20.6
+   ],
+   "color": "#d9dde3",
+   "n": 10,
+   "size": 0.5,
+   "spread": 1.4,
+   "life": 0.5
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -45.0,
+     3.3,
+     9.6
+    ],
+    "target": [
+     -40.9,
+     2.9,
+     20.6
+    ],
+    "fov": 48,
+    "roll": 0
+   },
+   {
+    "t": 1.8,
+    "pos": [
+     -44.5,
+     3.3,
+     11.0
+    ],
+    "target": [
+     -40.9,
+     2.9,
+     20.6
+    ],
+    "fov": 48,
+    "roll": 0
+   }
+  ],
+  "handheld": 0.25,
+  "bokeh": 0,
+  "shake": [
+   {
+    "t": 1.045,
+    "amp": 0.06,
+    "dur": 0.25
+   }
+  ],
+  "focus": "benji.Head"
+ }
+}

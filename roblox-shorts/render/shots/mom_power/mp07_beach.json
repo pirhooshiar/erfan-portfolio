@@ -1,0 +1,401 @@
+{
+ "name": "mp07_beach",
+ "duration": 1.42,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "glimmer_bay",
+ "light": "sunny_day",
+ "lines": [
+  9
+ ],
+ "line": 9,
+ "t_start": 15.255,
+ "t_end": 16.375,
+ "saturation": 0.34,
+ "actors": [
+  {
+   "id": "benji",
+   "asset": "cast/benji",
+   "wear": {
+    "skin": "#6b4430",
+    "hair": "#1f3a8a",
+    "hairTip": "#cfe3ff",
+    "hairRough": 0.38,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "zip_jacket",
+     "color": "#ff8a1e",
+     "stripe": "#ffb04a",
+     "tee": "#3f6fd8",
+     "cuff": "#e07614"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3b4660"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#f6f2ea",
+     "toe": "#ff9d3a",
+     "stripe": "#ff8a1e",
+     "lace": "#ff8a1e"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -8.6,
+    -1.35,
+    -57.8
+   ],
+   "rotY": 175,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "sit"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "tired"
+    }
+   ],
+   "gait": false,
+   "look": [
+    {
+     "t": 0,
+     "yaw": -10,
+     "pitch": -3
+    }
+   ]
+  },
+  {
+   "id": "s10_0",
+   "asset": "cast/crowd_11",
+   "pos": [
+    7.397848682947414,
+    0,
+    -66.71085103064615
+   ],
+   "rotY": -90,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "happy"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.10000000000000009,
+   "move": [
+    {
+     "t": -1.2,
+     "pos": [
+      10.89,
+      0,
+      -66.71
+     ]
+    },
+    {
+     "t": -0.4,
+     "pos": [
+      8.56,
+      0,
+      -66.71
+     ]
+    },
+    {
+     "t": 0.4,
+     "pos": [
+      6.23,
+      0,
+      -66.71
+     ]
+    },
+    {
+     "t": 1.2,
+     "pos": [
+      3.91,
+      0,
+      -66.71
+     ]
+    },
+    {
+     "t": 2.0,
+     "pos": [
+      1.58,
+      0,
+      -66.71
+     ]
+    },
+    {
+     "t": 2.8,
+     "pos": [
+      -0.74,
+      0,
+      -66.71
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s10_1",
+   "asset": "cast/crowd_06",
+   "pos": [
+    -6.2964878743204515,
+    0,
+    -68.01458242802619
+   ],
+   "rotY": -90,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "smile_small"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.4700000000000002,
+   "move": [
+    {
+     "t": -1.2,
+     "pos": [
+      -3.42,
+      0,
+      -68.01
+     ]
+    },
+    {
+     "t": -0.4,
+     "pos": [
+      -5.34,
+      0,
+      -68.01
+     ]
+    },
+    {
+     "t": 0.4,
+     "pos": [
+      -7.26,
+      0,
+      -68.01
+     ]
+    },
+    {
+     "t": 1.2,
+     "pos": [
+      -9.18,
+      0,
+      -68.01
+     ]
+    },
+    {
+     "t": 2.0,
+     "pos": [
+      -11.1,
+      0,
+      -68.01
+     ]
+    },
+    {
+     "t": 2.8,
+     "pos": [
+      -13.01,
+      0,
+      -68.01
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s10_2",
+   "asset": "cast/crowd_01",
+   "pos": [
+    -19.251541577018266,
+    0,
+    -66.64845880709618
+   ],
+   "rotY": -90,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "neutral"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.8400000000000001,
+   "move": [
+    {
+     "t": -1.2,
+     "pos": [
+      -15.73,
+      0,
+      -66.65
+     ]
+    },
+    {
+     "t": -0.4,
+     "pos": [
+      -18.08,
+      0,
+      -66.65
+     ]
+    },
+    {
+     "t": 0.4,
+     "pos": [
+      -20.42,
+      0,
+      -66.65
+     ]
+    },
+    {
+     "t": 1.2,
+     "pos": [
+      -22.77,
+      0,
+      -66.65
+     ]
+    },
+    {
+     "t": 2.0,
+     "pos": [
+      -25.12,
+      0,
+      -66.65
+     ]
+    },
+    {
+     "t": 2.8,
+     "pos": [
+      -27.46,
+      0,
+      -66.65
+     ]
+    }
+   ]
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 9,
+   "n": 10,
+   "area": [
+    -24,
+    -65,
+    6,
+    -52
+   ],
+   "face": [
+    -8,
+    -48
+   ],
+   "poses": [
+    "stand",
+    "wave",
+    "cheer",
+    "clap",
+    "pockets"
+   ],
+   "faces": [
+    "happy",
+    "cheering",
+    "smile_small"
+   ],
+   "pitch": -4,
+   "palette": "fair",
+   "bodies": [
+    "cast/crowd_01",
+    "cast/crowd_02",
+    "cast/crowd_03",
+    "cast/crowd_04",
+    "cast/crowd_05",
+    "cast/crowd_06",
+    "cast/crowd_07",
+    "cast/crowd_08",
+    "cast/crowd_09",
+    "cast/crowd_10",
+    "cast/crowd_11",
+    "cast/crowd_12"
+   ],
+   "spacing": 2.4,
+   "avoid": [
+    [
+     -8,
+     -58,
+     4.5
+    ],
+    [
+     -3,
+     -46,
+     6
+    ]
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -1.5,
+     3.3,
+     -41.0
+    ],
+    "target": [
+     -9.0,
+     2.0,
+     -60.0
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 1.42,
+    "pos": [
+     -1.8,
+     3.3,
+     -42.2
+    ],
+    "target": [
+     -9.0,
+     2.0,
+     -60.0
+    ],
+    "fov": 50,
+    "roll": 0
+   }
+  ],
+  "handheld": 0.2,
+  "bokeh": 0,
+  "focus": "benji.Head"
+ }
+}

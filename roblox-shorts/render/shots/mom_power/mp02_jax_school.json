@@ -1,0 +1,292 @@
+{
+ "name": "mp02_jax_school",
+ "duration": 2.76,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "glimmer_bay",
+ "light": "sunny_day",
+ "lines": [
+  2
+ ],
+ "line": 2,
+ "t_start": 1.835,
+ "t_end": 4.295,
+ "saturation": 0.34,
+ "actors": [
+  {
+   "id": "jax",
+   "asset": "cast/jax",
+   "wear": {
+    "skin": "#f3cfb3",
+    "hair": "#f4f6fa",
+    "hairTip": "#cfe9ff",
+    "hairRough": 0.38,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "track",
+     "color": "#8e98a8",
+     "trim": "#39b8ff",
+     "cuff": "#7a8496"
+    },
+    "pants": {
+     "style": "track",
+     "color": "#7f899a",
+     "trim": "#39b8ff"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#39b8ff",
+     "toe": "#eaf6ff",
+     "stripe": "#39b8ff",
+     "lace": "#39b8ff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -22,
+    0,
+    33
+   ],
+   "rotY": 90,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "run"
+    },
+    {
+     "t": 1.415,
+     "pose": "cool_stand",
+     "blend": 0.5
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "determined"
+    },
+    {
+     "t": 1.5150000000000001,
+     "face": "smug"
+    }
+   ],
+   "gait": false,
+   "move": [
+    {
+     "t": 0,
+     "pos": [
+      -26,
+      0.15,
+      30.5
+     ]
+    },
+    {
+     "t": 1.415,
+     "pos": [
+      -2.6,
+      0.0,
+      35.8
+     ],
+     "stop": true,
+     "ease": "outCubic"
+    },
+    {
+     "t": 2.76,
+     "pos": [
+      -2.6,
+      0.0,
+      35.8
+     ]
+    }
+   ],
+   "embers": [
+    {
+     "t": 0,
+     "v": 1
+    },
+    {
+     "t": 1.715,
+     "v": 0
+    }
+   ],
+   "embersColor": "#39b8ff",
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 0
+    },
+    {
+     "t": 1.615,
+     "yaw": -25,
+     "pitch": -2
+    }
+   ]
+  },
+  {
+   "id": "jax_mom",
+   "asset": "cast/jax_mom",
+   "wear": {
+    "skin": "#f1cdb0",
+    "hair": "#f2ead2",
+    "hairTip": "#ffffff",
+    "hairRough": 0.32,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "track",
+     "color": "#a9b8cc",
+     "trim": "#ffffff",
+     "cuff": "#8e98a8"
+    },
+    "pants": {
+     "style": "track",
+     "color": "#1f2128",
+     "trim": "#39b8ff"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#39b8ff",
+     "toe": "#eaf6ff",
+     "stripe": "#39b8ff",
+     "lace": "#39b8ff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": true
+    }
+   },
+   "pos": [
+    4.5,
+    0,
+    30.5
+   ],
+   "rotY": -150,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    },
+    {
+     "t": 1.615,
+     "pose": "cheer_one",
+     "blend": 0.5
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "happy"
+    }
+   ]
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 4,
+   "n": 5,
+   "area": [
+    0,
+    32,
+    9,
+    35.5
+   ],
+   "face": [
+    0,
+    38
+   ],
+   "poses": [
+    "stand",
+    "wave",
+    "pockets"
+   ],
+   "faces": [
+    "happy",
+    "smile_small"
+   ],
+   "pitch": -4,
+   "palette": "fair",
+   "bodies": [
+    "cast/crowd_01",
+    "cast/crowd_02",
+    "cast/crowd_03",
+    "cast/crowd_04",
+    "cast/crowd_05",
+    "cast/crowd_06",
+    "cast/crowd_07",
+    "cast/crowd_08",
+    "cast/crowd_09",
+    "cast/crowd_10",
+    "cast/crowd_11",
+    "cast/crowd_12"
+   ],
+   "spacing": 2.4,
+   "avoid": [
+    [
+     4.5,
+     30.5,
+     2.4
+    ],
+    [
+     -2.6,
+     35.8,
+     2.4
+    ]
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     9.5,
+     3.4,
+     16.0
+    ],
+    "target": [
+     -1.0,
+     4.0,
+     36.0
+    ],
+    "fov": 48,
+    "roll": 0
+   },
+   {
+    "t": 2.76,
+    "pos": [
+     8.6,
+     3.4,
+     18.0
+    ],
+    "target": [
+     -1.2,
+     4.0,
+     36.0
+    ],
+    "fov": 48,
+    "roll": 0
+   }
+  ],
+  "handheld": 0.25,
+  "bokeh": 0,
+  "shake": [
+   {
+    "t": 1.415,
+    "amp": 0.08,
+    "dur": 0.3
+   }
+  ],
+  "focus": "jax.Head"
+ }
+}

@@ -43,6 +43,10 @@ A new character = copy a JSON, change hair/garments/accessories/wear, build (~2 
 | `pip_gelled` | Pip (gelled) | Variant of Pip | 'Short King' narrator (11, four feet tall in a six-foot town). Cereal-box crown. Appears in: Short King | `cast/pip.json` -> `assets/cast/pip_gelled.glb` |
 | `theo` | Theo | Light-brown skin, tousled dark-blue hair with a long swoop over one eye, oversized grey hoodie (hood down, big pocket, drawstrings), jeans, white chunky sneakers, a frayed glowing gold string on his left wrist. | 'The Loose String' narrator (11). Also the Blokko crew's Theo. Appears in: The Loose String, Blokko crew | `cast/theo.json` -> `assets/cast/theo.glb` |
 | `wren` | Wren | Olive skin, fluffy silver-grey cloud hair with a tiny rain cloud floating above, teal-and-cream striped scarf, red nose tip, navy rain jacket with yellow piping, grey cargo pants, yellow rain boots; holds a tissue. | The weather kid. One sneeze: summer to snowstorm. Appears in: Mom Picks Your Power | `cast/wren.json` -> `assets/cast/wren.glb` |
+| `mom_scarf` | Mom (scarf) | Variant of Mom: red-and-cream striped scarf (in summer). | Mom Picks Your Power: the morning before the Big Freeze | `cast/mom.json` -> `assets/cast/mom_scarf.glb` |
+| `benji_tee` | Benji (tee) | Variant of Benji: no puffer, plain blue tee. | Mom Picks Your Power: the trash-can scene, just before the jacket comes back | `cast/benji.json` -> `assets/cast/benji_tee.glb` |
+| `jax_mom` | Jax's Mom | Light skin, platinum-blonde high ponytail, silver-blue track top, whistle on a cord, track pants, white sneakers. | Picked super speed for Jax. Appears in: Mom Picks Your Power | `cast/jax_mom.json` -> `assets/cast/jax_mom.glb` |
+| `ms_reyes` | Ms Reyes | Tan skin, copper-red bun with orange tips, teal track jacket, whistle on a lanyard, joggers, sneakers. | Teacher and coach (dodgeball, lunch duty); gets zipped up in the Big Freeze. Appears in: Mom Picks Your Power | `cast/ms_reyes.json` -> `assets/cast/ms_reyes.glb` |
 | `leo` | Leo | Brown skin, curly brown hair, lime-green hoodie with a round power-button badge (no text), hood down, grey joggers, white chunky sneakers. | Blokko crew: the upbeat one. Concept leo. Appears in: Blokko crew | `cast/leo.json` -> `assets/cast/leo.glb` |
 | `nova` | Nova | Light skin, black bob with a heavy side fringe and one purple streak, dark-green hooded jacket open over a white tee, silver star pin, black jeans, yellow rain boots. | Blokko crew: the cool quiet one. Concept nova. Appears in: Blokko crew | `cast/nova.json` -> `assets/cast/nova.glb` |
 | `rex` | Rex | Light skin, messy black spikes, olive zip hoodie jacket open over a grey tee, hood down, grey cargo pants, black chunky sneakers with white soles. | Blokko crew: the worrier. Concept rex. Appears in: Blokko crew | `cast/rex.json` -> `assets/cast/rex.glb` |
@@ -64,3 +68,7 @@ A new character = copy a JSON, change hair/garments/accessories/wear, build (~2 
 
 Crowd kit usage: `"crowd": [{"bodies": ["cast/crowd_01", ..., "cast/crowd_12"], "palette": "fair", ...}]`.
 Requests for the core renderer: see `cast/NEEDS.md`.
+
+Story props added for Mom Picks Your Power (`castlib.STORY_PROPS`, built to `assets/cast/props/`): `jacket`, `jacket_green`,
+`jacket_blue`, `pickle` / `pickle_jacket` (the dog), `snowman` / `snowman_jacket` / `snowman_summer`, `cricket`, `power_card`,
+`dodgeball`, `trash_can`, `trash_lid`, `jungle_gym`, `bus_town` (no text), `snow_pile`.

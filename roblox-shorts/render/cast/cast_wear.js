@@ -31,6 +31,37 @@ export const CAST_WEAR = {
    "lashes": false
   }
  },
+ "cast/benji_tee": {
+  "skin": "#6b4430",
+  "hair": "#1f3a8a",
+  "hairTip": "#cfe3ff",
+  "hairRough": 0.38,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "tee",
+   "color": "#3f6fd8",
+   "stripe": "#ffb04a",
+   "tee": "#3f6fd8",
+   "cuff": "#e07614",
+   "trim": "#2f58b8"
+  },
+  "pants": {
+   "style": "jeans",
+   "color": "#3b4660"
+  },
+  "shoes": {
+   "color": "#ffffff",
+   "sole": "#f6f2ea",
+   "toe": "#ff9d3a",
+   "stripe": "#ff8a1e",
+   "lace": "#ff8a1e"
+  },
+  "face": {
+   "freckles": false,
+   "lashes": false
+  }
+ },
  "cast/booed_man": {
   "skin": "#e3a982",
   "hair": "#5b3a24",
@@ -396,6 +427,36 @@ export const CAST_WEAR = {
    "lashes": false
   }
  },
+ "cast/jax_mom": {
+  "skin": "#f1cdb0",
+  "hair": "#f2ead2",
+  "hairTip": "#ffffff",
+  "hairRough": 0.32,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "track",
+   "color": "#a9b8cc",
+   "trim": "#ffffff",
+   "cuff": "#8e98a8"
+  },
+  "pants": {
+   "style": "track",
+   "color": "#1f2128",
+   "trim": "#39b8ff"
+  },
+  "shoes": {
+   "color": "#ffffff",
+   "sole": "#39b8ff",
+   "toe": "#eaf6ff",
+   "stripe": "#39b8ff",
+   "lace": "#39b8ff"
+  },
+  "face": {
+   "freckles": false,
+   "lashes": true
+  }
+ },
  "cast/kai": {
   "skin": "#e9b48f",
   "hair": "#eef0f4",
@@ -610,6 +671,68 @@ export const CAST_WEAR = {
    "freckles": false,
    "lashes": true,
    "tired": true
+  }
+ },
+ "cast/mom_scarf": {
+  "skin": "#8d5a3b",
+  "hair": "#121318",
+  "hairTip": "#2a2b33",
+  "hairRough": 0.3,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "cardigan",
+   "color": "#efe3c8",
+   "pattern": "knit",
+   "shirt": "#ffffff",
+   "button": "#c9a46a",
+   "cuff": "#e3d6b8"
+  },
+  "pants": {
+   "style": "slacks",
+   "color": "#4a4f5c"
+  },
+  "shoes": {
+   "color": "#6b4630",
+   "sole": "#2b1d14",
+   "toe": "#7a5238",
+   "stripe": "#3a281b",
+   "lace": "#3a281b"
+  },
+  "face": {
+   "freckles": false,
+   "lashes": true,
+   "tired": true
+  }
+ },
+ "cast/ms_reyes": {
+  "skin": "#c98e66",
+  "hair": "#c2502a",
+  "hairTip": "#ff8a4a",
+  "hairRough": 0.38,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "track",
+   "color": "#2a9d92",
+   "trim": "#f4f1ea",
+   "cuff": "#1f7a72"
+  },
+  "pants": {
+   "style": "track",
+   "color": "#26324d",
+   "trim": "#2a9d92"
+  },
+  "shoes": {
+   "color": "#ffffff",
+   "sole": "#f4f1ea",
+   "toe": "#eaf6f4",
+   "stripe": "#2a9d92",
+   "lace": "#2a9d92"
+  },
+  "face": {
+   "freckles": true,
+   "lashes": true
   }
  },
  "cast/nova": {
@@ -940,4 +1063,4 @@ export const CAST_WEAR = {
   }
  }
 };
-export const CAST_FACES = {"cast/benji": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/booed_man": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/brock": {"neutral": "smug", "happy": "smug", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/crossing_guard": {"neutral": "neutral", "happy": "happy", "laugh": "grin", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/crowd_01": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/crowd_02": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/crowd_03": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/crowd_04": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/crowd_05": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/crowd_06": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/crowd_07": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/crowd_08": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/crowd_09": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/crowd_10": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/crowd_11": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/crowd_12": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/dax": {"neutral": "smile_small", "happy": "grin", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/gloom": {"neutral": "neutral", "happy": "smile_small", "laugh": "grin", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/gloom_grayer": {"neutral": "neutral", "happy": "smile_small", "laugh": "grin", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/gloom_gray": {"neutral": "neutral", "happy": "smile_small", "laugh": "grin", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/grandma_ines": {"neutral": "neutral", "happy": "happy", "laugh": "grin", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/grandpa": {"neutral": "neutral", "happy": "happy", "laugh": "grin", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/gus": {"neutral": "tired", "happy": "smile_small", "laugh": "smile_small", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/headband_girl": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/jax": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/kai": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/kara": {"neutral": "neutral", "happy": "smile_small", "laugh": "grin", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/leo": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/lulu": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "crying", "angry": "crying", "smug": "happy", "scared": "scared", "determined": "awe"}, "cast/max": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/mia": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/mom": {"neutral": "tired", "happy": "smile_small", "laugh": "smile_small", "shocked": "tired", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "neutral", "determined": "determined"}, "cast/nova": {"neutral": "neutral", "happy": "smile_small", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/otto": {"neutral": "sad", "happy": "smile_small", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/pip": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/pip_gelled": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/rex": {"neutral": "sad", "happy": "relieved", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/sister": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/spoiler_kid": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/theo": {"neutral": "neutral", "happy": "happy", "laugh": "grin", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/tim": {"neutral": "neutral", "happy": "grin", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/wren": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/zack": {"neutral": "neutral", "happy": "grin", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}};
+export const CAST_FACES = {"cast/benji": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/benji_tee": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/booed_man": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/brock": {"neutral": "smug", "happy": "smug", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/crossing_guard": {"neutral": "neutral", "happy": "happy", "laugh": "grin", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/crowd_01": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/crowd_02": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/crowd_03": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/crowd_04": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/crowd_05": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/crowd_06": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/crowd_07": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/crowd_08": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/crowd_09": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/crowd_10": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/crowd_11": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/crowd_12": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/dax": {"neutral": "smile_small", "happy": "grin", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/gloom": {"neutral": "neutral", "happy": "smile_small", "laugh": "grin", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/gloom_grayer": {"neutral": "neutral", "happy": "smile_small", "laugh": "grin", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/gloom_gray": {"neutral": "neutral", "happy": "smile_small", "laugh": "grin", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/grandma_ines": {"neutral": "neutral", "happy": "happy", "laugh": "grin", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/grandpa": {"neutral": "neutral", "happy": "happy", "laugh": "grin", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/gus": {"neutral": "tired", "happy": "smile_small", "laugh": "smile_small", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/headband_girl": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/jax": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/jax_mom": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/kai": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/kara": {"neutral": "neutral", "happy": "smile_small", "laugh": "grin", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/leo": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/lulu": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "crying", "angry": "crying", "smug": "happy", "scared": "scared", "determined": "awe"}, "cast/max": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/mia": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/mom": {"neutral": "tired", "happy": "smile_small", "laugh": "smile_small", "shocked": "tired", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "neutral", "determined": "determined"}, "cast/mom_scarf": {"neutral": "tired", "happy": "smile_small", "laugh": "smile_small", "shocked": "tired", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "neutral", "determined": "determined"}, "cast/ms_reyes": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/nova": {"neutral": "neutral", "happy": "smile_small", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/otto": {"neutral": "sad", "happy": "smile_small", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/pip": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/pip_gelled": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/rex": {"neutral": "sad", "happy": "relieved", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/sister": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/spoiler_kid": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/theo": {"neutral": "neutral", "happy": "happy", "laugh": "grin", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/tim": {"neutral": "neutral", "happy": "grin", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/wren": {"neutral": "neutral", "happy": "happy", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}, "cast/zack": {"neutral": "neutral", "happy": "grin", "laugh": "cheering", "shocked": "shocked", "sad": "sad", "angry": "angry", "smug": "smug", "scared": "scared", "determined": "determined"}};

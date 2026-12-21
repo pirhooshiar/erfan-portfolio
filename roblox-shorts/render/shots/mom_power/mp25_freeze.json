@@ -1,0 +1,468 @@
+{
+ "name": "mp25_freeze",
+ "duration": 2.21,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "glimmer_bay_snow",
+ "light": "snow_day",
+ "lines": [
+  36
+ ],
+ "line": 36,
+ "t_start": 60.465,
+ "t_end": 62.375,
+ "saturation": 0.34,
+ "actors": [
+  {
+   "id": "hookmom",
+   "asset": "cast/crowd_07",
+   "pos": [
+    -0.6,
+    0,
+    -23.6
+   ],
+   "rotY": 90,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cross_arms"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "scared"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.0,
+   "puffs": 0.3,
+   "puffColor": "#ffffff"
+  },
+  {
+   "id": "leo",
+   "asset": "cast/leo",
+   "wear": {
+    "skin": "#a8704c",
+    "hair": "#3a2216",
+    "hairTip": "#6b4430",
+    "hairRough": 0.38,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#8ad13a",
+     "string": "#f3efe6",
+     "cuff": "#79bd2f"
+    },
+    "pants": {
+     "style": "track",
+     "color": "#9a9fa8",
+     "trim": "#9a9fa8"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#f2f2f2",
+     "toe": "#ffffff",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    1.5,
+    0,
+    -23.6
+   ],
+   "rotY": -90,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cross_arms"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "scared"
+    }
+   ],
+   "puffs": 0.3,
+   "puffColor": "#ffffff"
+  },
+  {
+   "id": "mom2",
+   "asset": "cast/crowd_08",
+   "pos": [
+    11.0,
+    0,
+    -21.6
+   ],
+   "rotY": 90,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cross_arms"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "scared"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.37,
+   "puffs": 0.5,
+   "puffColor": "#ffffff"
+  },
+  {
+   "id": "kid2",
+   "asset": "cast/sister",
+   "wear": {
+    "skin": "#f0c39e",
+    "hair": "#f2cf6a",
+    "hairTip": "#fff0b8",
+    "hairRough": 0.38,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie_zip",
+     "color": "#8b5cf6",
+     "string": "#ffffff",
+     "piping": "#ffffff",
+     "cuff": "#7a4be0",
+     "collar": "#7a4be0"
+    },
+    "pants": {
+     "style": "track",
+     "color": "#17181d",
+     "trim": "#17181d"
+    },
+    "shoes": {
+     "color": "#ffd21f",
+     "sole": "#ffffff",
+     "toe": "#ffdc4a",
+     "stripe": "#8b5cf6",
+     "lace": "#8b5cf6"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": true
+    }
+   },
+   "pos": [
+    13.0,
+    0,
+    -21.6
+   ],
+   "rotY": -90,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cross_arms"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "sad"
+    }
+   ],
+   "puffs": 0.4,
+   "puffColor": "#ffffff"
+  },
+  {
+   "id": "mom3",
+   "asset": "cast/crowd_03",
+   "pos": [
+    22.0,
+    0,
+    -22.4
+   ],
+   "rotY": 90,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cross_arms"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "shocked"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.74
+  },
+  {
+   "id": "kid3",
+   "asset": "cast/tim",
+   "wear": {
+    "skin": "#f3cfb3",
+    "hair": "#121318",
+    "hairTip": "#2a2b33",
+    "hairRough": 0.38,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#f4f4f2",
+     "trim": "#e6e6e2"
+    },
+    "pants": {
+     "style": "track",
+     "color": "#6b4426",
+     "trim": "#6b4426"
+    },
+    "shoes": {
+     "color": "#6b4426",
+     "sole": "#3a2414",
+     "toe": "#7a5232",
+     "stripe": "#3a2414",
+     "lace": "#3a2414"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    24.0,
+    0,
+    -22.4
+   ],
+   "rotY": -90,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cross_arms"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "scared"
+    }
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.0,
+   "pos": [
+    -4.0,
+    12,
+    -24
+   ],
+   "color": "#ffffff",
+   "n": 30,
+   "size": 0.5,
+   "spread": 8,
+   "life": 2.2
+  },
+  {
+   "t": 0.1,
+   "pos": [
+    -1.0,
+    10,
+    -21
+   ],
+   "color": "#ffffff",
+   "n": 30,
+   "size": 0.5,
+   "spread": 8,
+   "life": 2.2
+  },
+  {
+   "t": 0.2,
+   "pos": [
+    2.0,
+    8,
+    -18
+   ],
+   "color": "#ffffff",
+   "n": 30,
+   "size": 0.5,
+   "spread": 8,
+   "life": 2.2
+  },
+  {
+   "t": 0.30000000000000004,
+   "pos": [
+    5.0,
+    12,
+    -15
+   ],
+   "color": "#ffffff",
+   "n": 30,
+   "size": 0.5,
+   "spread": 8,
+   "life": 2.2
+  },
+  {
+   "t": 0.4,
+   "pos": [
+    8.0,
+    10,
+    -24
+   ],
+   "color": "#ffffff",
+   "n": 30,
+   "size": 0.5,
+   "spread": 8,
+   "life": 2.2
+  },
+  {
+   "t": 0.5,
+   "pos": [
+    11.0,
+    8,
+    -21
+   ],
+   "color": "#ffffff",
+   "n": 30,
+   "size": 0.5,
+   "spread": 8,
+   "life": 2.2
+  },
+  {
+   "t": 0.6000000000000001,
+   "pos": [
+    14.0,
+    12,
+    -18
+   ],
+   "color": "#ffffff",
+   "n": 30,
+   "size": 0.5,
+   "spread": 8,
+   "life": 2.2
+  },
+  {
+   "t": 0.7000000000000001,
+   "pos": [
+    17.0,
+    10,
+    -15
+   ],
+   "color": "#ffffff",
+   "n": 30,
+   "size": 0.5,
+   "spread": 8,
+   "life": 2.2
+  },
+  {
+   "t": 0.8,
+   "pos": [
+    20.0,
+    8,
+    -24
+   ],
+   "color": "#ffffff",
+   "n": 30,
+   "size": 0.5,
+   "spread": 8,
+   "life": 2.2
+  },
+  {
+   "t": 0.9,
+   "pos": [
+    23.0,
+    12,
+    -21
+   ],
+   "color": "#ffffff",
+   "n": 30,
+   "size": 0.5,
+   "spread": 8,
+   "life": 2.2
+  },
+  {
+   "t": 1.0,
+   "pos": [
+    26.0,
+    10,
+    -18
+   ],
+   "color": "#ffffff",
+   "n": 30,
+   "size": 0.5,
+   "spread": 8,
+   "life": 2.2
+  },
+  {
+   "t": 1.1,
+   "pos": [
+    29.0,
+    8,
+    -15
+   ],
+   "color": "#ffffff",
+   "n": 30,
+   "size": 0.5,
+   "spread": 8,
+   "life": 2.2
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -5.0,
+     3.5,
+     -37.5
+    ],
+    "target": [
+     3.0,
+     3.3,
+     -21.0
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 2.21,
+    "pos": [
+     -4.6,
+     3.5,
+     -36.6
+    ],
+    "target": [
+     3.0,
+     3.3,
+     -21.0
+    ],
+    "fov": 50,
+    "roll": 0
+   }
+  ],
+  "handheld": 0.3,
+  "bokeh": 0,
+  "shake": [
+   {
+    "t": 0.0,
+    "amp": 0.12,
+    "dur": 0.5
+   }
+  ],
+  "focus": "hookmom.Head"
+ }
+}

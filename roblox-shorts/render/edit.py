@@ -10,6 +10,7 @@ Edit JSON (see README "Edit format"):
   sfx:     [{kind: whoosh|click|murmur|chime|boo|thud, t | t0+t1, vol}]  - all synthesised here, no sample files
   music:   {volume, start}                   - the owner's track goes UNDER the voice (file passed with --music, never committed)
   captions:{y, size}                         - one bold word at a time, white with a black outline (Inter Black, OFL)
+  card:    {t0, t1?, y, lines}               - end card; cards: [{t0, t1, y, lines}] optional extra cards (early promo)
 """
 import argparse, json, os, subprocess, tempfile
 
@@ -283,15 +284,18 @@ def main():
     inputs += ['-f', 'concat', '-safe', '0', '-i', f'{tmp}/cap.txt']
     flt.append(f'[{ci}:v]fps={fps},format=rgba[cap];[{chain}][cap]overlay=0:0:shortest=0[vout]'); chain = 'vout'
 
-    card = E.get('card')
-    if card:  # end card over the tag shot, pops in with a short fade
-        cp = f'{tmp}/card.png'; cw, ch = card_png(card, W, cp)
-        ki = ci + 1
+    # cards: optional mid-video cards (e.g. an early promo for the free item) plus the end card; each pops in with a
+    # short fade, and a card with an explicit t1 before the end also fades out
+    cards = list(E.get('cards', [])) + ([E['card']] if E.get('card') else [])
+    for k, card in enumerate(cards):
+        cp = f'{tmp}/card{k}.png'; cw, ch = card_png(card, W, cp)
+        ki = ci + 1 + k
         inputs += ['-loop', '1', '-t', f'{total:.3f}', '-i', cp]
         t0, t1 = card['t0'], card.get('t1', total)
-        flt.append(f"[{ki}:v]format=rgba,fade=t=in:st={t0:.3f}:d=0.25:alpha=1[kc];"
-                   f"[{chain}][kc]overlay=(W-w)/2:{int(card.get('y', 0.3) * H - ch / 2)}:enable='between(t,{t0:.3f},{t1:.3f})'[vcard]")
-        chain = 'vcard'
+        fo = f',fade=t=out:st={t1 - 0.25:.3f}:d=0.25:alpha=1' if t1 < total - 0.3 else ''
+        flt.append(f"[{ki}:v]format=rgba,fade=t=in:st={t0:.3f}:d=0.25:alpha=1{fo}[kc{k}];"
+                   f"[{chain}][kc{k}]overlay=(W-w)/2:{int(card.get('y', 0.3) * H - ch / 2)}:enable='between(t,{t0:.3f},{t1:.3f})'[vcard{k}]")
+        chain = f'vcard{k}'
 
     graph = ';'.join(flt + amix)
     run(['ffmpeg', '-v', 'error', '-y', *inputs, '-filter_complex', graph, '-map', f'[{chain}]', '-map', '[aout]',

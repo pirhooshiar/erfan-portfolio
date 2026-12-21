@@ -1,0 +1,137 @@
+{
+ "name": "mp06_cu_benji",
+ "duration": 1.77,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "glimmer_bay",
+ "light": "sunny_day",
+ "lines": [
+  8
+ ],
+ "line": 8,
+ "t_start": 13.785,
+ "t_end": 15.255,
+ "saturation": 0.34,
+ "actors": [
+  {
+   "id": "benji",
+   "asset": "cast/benji",
+   "wear": {
+    "skin": "#6b4430",
+    "hair": "#1f3a8a",
+    "hairTip": "#cfe3ff",
+    "hairRough": 0.38,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "zip_jacket",
+     "color": "#ff8a1e",
+     "stripe": "#ffb04a",
+     "tee": "#3f6fd8",
+     "cuff": "#e07614"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3b4660"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#f6f2ea",
+     "toe": "#ff9d3a",
+     "stripe": "#ff8a1e",
+     "lace": "#ff8a1e"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -44.4,
+    0,
+    19.6
+   ],
+   "rotY": 190,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "neutral"
+    },
+    {
+     "t": 0.9,
+     "face": "tired"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 0
+    }
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.5,
+   "pos": [
+    -44.75,
+    5.25,
+    20.25
+   ],
+   "color": "#9fd8ff",
+   "n": 2,
+   "size": 0.22,
+   "spread": 0.05,
+   "life": 1.2
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -44.9,
+     4.75,
+     15.2
+    ],
+    "target": [
+     -44.15,
+     4.55,
+     19.8
+    ],
+    "fov": 42,
+    "roll": 0
+   },
+   {
+    "t": 1.77,
+    "pos": [
+     -44.85,
+     4.75,
+     15.8
+    ],
+    "target": [
+     -44.15,
+     4.55,
+     19.8
+    ],
+    "fov": 42,
+    "roll": 0
+   }
+  ],
+  "handheld": 0.15,
+  "bokeh": 2,
+  "focus": "benji.Head"
+ }
+}

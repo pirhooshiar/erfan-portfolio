@@ -52,6 +52,60 @@
   "variant_of": null,
   "scale": 0.9174838922174462
  },
+ "benji_tee": {
+  "name": "Benji (no jacket)",
+  "series": "oneoff",
+  "asset": "cast/benji_tee",
+  "wear": {
+   "skin": "#6b4430",
+   "hair": "#1f3a8a",
+   "hairTip": "#cfe3ff",
+   "hairRough": 0.38,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "tee",
+    "color": "#3f6fd8",
+    "stripe": "#ffb04a",
+    "tee": "#3f6fd8",
+    "cuff": "#e07614",
+    "trim": "#2f58b8"
+   },
+   "pants": {
+    "style": "jeans",
+    "color": "#3b4660"
+   },
+   "shoes": {
+    "color": "#ffffff",
+    "sole": "#f6f2ea",
+    "toe": "#ff9d3a",
+    "stripe": "#ff8a1e",
+    "lace": "#ff8a1e"
+   },
+   "face": {
+    "freckles": false,
+    "lashes": false
+   }
+  },
+  "faces": {
+   "neutral": "neutral",
+   "happy": "happy",
+   "laugh": "cheering",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "shrug",
+   "face": "grin"
+  },
+  "fx": {},
+  "variant_of": "benji",
+  "scale": 0.9174838922174462
+ },
  "booed_man": {
   "name": "Booed Man",
   "series": "superhero",
@@ -1037,6 +1091,59 @@
   "variant_of": null,
   "scale": 0.9334999384751665
  },
+ "jax_mom": {
+  "name": "Jax's Mom",
+  "series": "oneoff",
+  "asset": "cast/jax_mom",
+  "wear": {
+   "skin": "#f1cdb0",
+   "hair": "#f2ead2",
+   "hairTip": "#ffffff",
+   "hairRough": 0.32,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "track",
+    "color": "#a9b8cc",
+    "trim": "#ffffff",
+    "cuff": "#8e98a8"
+   },
+   "pants": {
+    "style": "track",
+    "color": "#1f2128",
+    "trim": "#39b8ff"
+   },
+   "shoes": {
+    "color": "#ffffff",
+    "sole": "#39b8ff",
+    "toe": "#eaf6ff",
+    "stripe": "#39b8ff",
+    "lace": "#39b8ff"
+   },
+   "face": {
+    "freckles": false,
+    "lashes": true
+   }
+  },
+  "faces": {
+   "neutral": "neutral",
+   "happy": "happy",
+   "laugh": "cheering",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "cheer_one",
+   "face": "happy"
+  },
+  "fx": {},
+  "variant_of": null,
+  "scale": 1.0
+ },
  "kai": {
   "name": "Kai",
   "series": "superhero",
@@ -1483,6 +1590,137 @@
    "eyeGlow": "one glint at the end (eyeGlowColor #fff2c0)",
    "prop": "cast/props/mug in the right hand"
   },
+  "variant_of": null,
+  "scale": 1.0
+ },
+ "mom_scarf": {
+  "name": "Mom (summer scarf)",
+  "series": "oneoff",
+  "asset": "cast/mom_scarf",
+  "wear": {
+   "skin": "#8d5a3b",
+   "hair": "#121318",
+   "hairTip": "#2a2b33",
+   "hairRough": 0.3,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "cardigan",
+    "color": "#efe3c8",
+    "pattern": "knit",
+    "shirt": "#ffffff",
+    "button": "#c9a46a",
+    "cuff": "#e3d6b8"
+   },
+   "pants": {
+    "style": "slacks",
+    "color": "#4a4f5c"
+   },
+   "shoes": {
+    "color": "#6b4630",
+    "sole": "#2b1d14",
+    "toe": "#7a5238",
+    "stripe": "#3a281b",
+    "lace": "#3a281b"
+   },
+   "face": {
+    "freckles": false,
+    "lashes": true,
+    "tired": true
+   }
+  },
+  "faces": {
+   "neutral": "tired",
+   "happy": "smile_small",
+   "laugh": "smile_small",
+   "shocked": "tired",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "neutral",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "offer",
+   "face": "smug",
+   "props": [
+    {
+     "asset": "cast/props/mug",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -1.3,
+      0.1
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "actor": {
+    "eyeGlow": 1,
+    "eyeGlowColor": "#fff2c0"
+   }
+  },
+  "fx": {
+   "eyeGlow": "one glint at the end (eyeGlowColor #fff2c0)",
+   "prop": "cast/props/mug in the right hand"
+  },
+  "variant_of": "mom",
+  "scale": 1.0
+ },
+ "ms_reyes": {
+  "name": "Ms. Reyes",
+  "series": "oneoff",
+  "asset": "cast/ms_reyes",
+  "wear": {
+   "skin": "#c98e66",
+   "hair": "#c2502a",
+   "hairTip": "#ff8a4a",
+   "hairRough": 0.38,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "track",
+    "color": "#2a9d92",
+    "trim": "#f4f1ea",
+    "cuff": "#1f7a72"
+   },
+   "pants": {
+    "style": "track",
+    "color": "#26324d",
+    "trim": "#2a9d92"
+   },
+   "shoes": {
+    "color": "#ffffff",
+    "sole": "#f4f1ea",
+    "toe": "#eaf6f4",
+    "stripe": "#2a9d92",
+    "lace": "#2a9d92"
+   },
+   "face": {
+    "freckles": true,
+    "lashes": true
+   }
+  },
+  "faces": {
+   "neutral": "neutral",
+   "happy": "happy",
+   "laugh": "cheering",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "hands_hips",
+   "face": "smile_small"
+  },
+  "fx": {},
   "variant_of": null,
   "scale": 1.0
  },

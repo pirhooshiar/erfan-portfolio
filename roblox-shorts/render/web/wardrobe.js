@@ -70,6 +70,10 @@ export function crowdWear(seed, palette) {
   const rain = palette === 'rain', fair = palette === 'fair';
   // fair: an evening crowd, richer than the daytime pastels, jackets over tees (Higgsfield-style layers), still readable
   const top = pick(rain ? RAIN_TOPS : fair ? FAIR_TOPS : CROWD_TOPS), style = pick(rain || fair ? RAIN_STYLES : STYLES);
+  if (palette === 'coat') { // Mom Picks Your Power, the chant: everyone zipped into Coat Boy's orange puffy jackets
+    const base = crowdWear(seed, 'fair');
+    return { ...base, top: { ...base.top, style: 'zip_jacket', color: '#ff8a1e', stripe: '#ffb04a', tee: pick(['#2fa36b', '#3f6fd8', '#ffcf4a']), cuff: '#e07614', trim: '#e07614' } };
+  }
   if (rain || fair) return {
     skin: pick(SKINS), hair: pick(HAIRS), acc: pick(RAIN_TOPS), acc2: '#1b1c22',
     hairTip: r() < 0.3 ? pick(['#2f8cff', '#e8352c', '#f3e2a0', '#b06cff']) : undefined,

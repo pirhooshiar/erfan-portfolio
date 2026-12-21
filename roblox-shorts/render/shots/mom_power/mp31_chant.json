@@ -1,0 +1,297 @@
+{
+ "name": "mp31_chant",
+ "duration": 3.29,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "glimmer_bay_snow",
+ "light": "snow_day",
+ "lines": [
+  47,
+  48
+ ],
+ "line": 47,
+ "t_start": 77.575,
+ "t_end": 80.565,
+ "saturation": 0.34,
+ "actors": [
+  {
+   "id": "otto",
+   "asset": "cast/otto",
+   "wear": {
+    "top": {
+     "style": "zip_jacket",
+     "color": "#ff8a1e",
+     "stripe": "#ffb04a",
+     "tee": "#7b8494",
+     "cuff": "#e07614"
+    }
+   },
+   "pos": [
+    -0.9,
+    0,
+    1.5
+   ],
+   "rotY": 185,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cheer"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "cheering"
+    }
+   ]
+  },
+  {
+   "id": "mia",
+   "asset": "cast/mia",
+   "wear": {
+    "top": {
+     "style": "zip_jacket",
+     "color": "#ff8a1e",
+     "stripe": "#ffb04a",
+     "tee": "#8b5cf6",
+     "cuff": "#e07614"
+    }
+   },
+   "pos": [
+    1.4,
+    0,
+    1.7
+   ],
+   "rotY": 175,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cheer"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "cheering"
+    }
+   ]
+  },
+  {
+   "id": "benji",
+   "asset": "cast/benji",
+   "wear": {
+    "skin": "#6b4430",
+    "hair": "#1f3a8a",
+    "hairTip": "#cfe3ff",
+    "hairRough": 0.38,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "zip_jacket",
+     "color": "#ff8a1e",
+     "stripe": "#ffb04a",
+     "tee": "#3f6fd8",
+     "cuff": "#e07614"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3b4660"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#f6f2ea",
+     "toe": "#ff9d3a",
+     "stripe": "#ff8a1e",
+     "lace": "#ff8a1e"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    0.2,
+    4.6,
+    1.6
+   ],
+   "rotY": 180,
+   "blink": true,
+   "idle": 1.0,
+   "gait": false,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cheer_one"
+    },
+    {
+     "t": 1.865,
+     "pose": "cheer",
+     "blend": 0.5
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "happy"
+    },
+    {
+     "t": 1.865,
+     "face": "cheering"
+    }
+   ],
+   "move": [
+    {
+     "t": 0,
+     "pos": [
+      0.2,
+      4.2,
+      1.6
+     ]
+    },
+    {
+     "t": 0.6,
+     "pos": [
+      0.2,
+      4.8,
+      1.6
+     ]
+    },
+    {
+     "t": 1.2,
+     "pos": [
+      0.2,
+      4.4,
+      1.6
+     ]
+    },
+    {
+     "t": 1.8,
+     "pos": [
+      0.2,
+      4.9,
+      1.6
+     ]
+    },
+    {
+     "t": 2.4,
+     "pos": [
+      0.2,
+      4.4,
+      1.6
+     ]
+    },
+    {
+     "t": 3.29,
+     "pos": [
+      0.2,
+      4.8,
+      1.6
+     ]
+    }
+   ],
+   "glow": 0.5,
+   "glowColor": "#ffae4a",
+   "sparkle": 1,
+   "sparkleColor": "#ffd34d"
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 25,
+   "n": 26,
+   "area": [
+    -16,
+    -1.5,
+    16,
+    15.5
+   ],
+   "face": [
+    0,
+    1.5
+   ],
+   "poses": [
+    "cheer",
+    "cheer_one",
+    "clap"
+   ],
+   "faces": [
+    "cheering",
+    "happy"
+   ],
+   "pitch": -10,
+   "palette": "coat",
+   "bodies": [
+    "cast/crowd_01",
+    "cast/crowd_02",
+    "cast/crowd_03",
+    "cast/crowd_04",
+    "cast/crowd_05",
+    "cast/crowd_06",
+    "cast/crowd_07",
+    "cast/crowd_08",
+    "cast/crowd_09",
+    "cast/crowd_10",
+    "cast/crowd_11",
+    "cast/crowd_12"
+   ],
+   "spacing": 2.4,
+   "avoid": [
+    [
+     0,
+     1.5,
+     3.6
+    ],
+    [
+     0,
+     8,
+     5.2
+    ]
+   ],
+   "talk": true
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     2.0,
+     2.4,
+     -11.5
+    ],
+    "target": [
+     0.3,
+     5.0,
+     1.5
+    ],
+    "fov": 52,
+    "roll": 0
+   },
+   {
+    "t": 3.29,
+    "pos": [
+     2.6,
+     4.2,
+     -14.0
+    ],
+    "target": [
+     0.3,
+     6.6,
+     1.5
+    ],
+    "fov": 52,
+    "roll": 0
+   }
+  ],
+  "handheld": 0.25,
+  "bokeh": 0,
+  "focus": "otto.Head"
+ }
+}

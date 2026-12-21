@@ -1,0 +1,141 @@
+{
+ "name": "mp35_end",
+ "duration": 6.745,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "glimmer_bay",
+ "light": "sunny_day",
+ "lines": [
+  53,
+  54
+ ],
+ "line": 53,
+ "t_start": 87.175,
+ "t_end": 92.42,
+ "saturation": 0.34,
+ "props": [
+  {
+   "id": "sm",
+   "asset": "cast/props/snowman_summer",
+   "pos": [
+    -6.0,
+    0,
+    -55.4
+   ],
+   "rot": [
+    0,
+    10,
+    0
+   ],
+   "swing": {
+    "axis": "z",
+    "amp": 6,
+    "hz": 1.6
+   }
+  }
+ ],
+ "actors": [
+  {
+   "id": "benji",
+   "asset": "cast/benji",
+   "wear": {
+    "skin": "#6b4430",
+    "hair": "#1f3a8a",
+    "hairTip": "#cfe3ff",
+    "hairRough": 0.38,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "zip_jacket",
+     "color": "#ff8a1e",
+     "stripe": "#ffb04a",
+     "tee": "#3f6fd8",
+     "cuff": "#e07614"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3b4660"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#f6f2ea",
+     "toe": "#ff9d3a",
+     "stripe": "#ff8a1e",
+     "lace": "#ff8a1e"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -9.4,
+    0,
+    -55.0
+   ],
+   "rotY": 180,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "wave"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "grin"
+    }
+   ],
+   "talk": [],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": -2
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -7.4,
+     3.4,
+     -45.0
+    ],
+    "target": [
+     -7.8,
+     3.6,
+     -55.4
+    ],
+    "fov": 48,
+    "roll": 0
+   },
+   {
+    "t": 6.745,
+    "pos": [
+     -7.5,
+     3.4,
+     -46.6
+    ],
+    "target": [
+     -7.8,
+     3.6,
+     -55.4
+    ],
+    "fov": 48,
+    "roll": 0
+   }
+  ],
+  "handheld": 0.15,
+  "bokeh": 0,
+  "focus": "benji.Head"
+ }
+}

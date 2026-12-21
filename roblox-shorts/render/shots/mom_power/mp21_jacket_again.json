@@ -1,0 +1,303 @@
+{
+ "name": "mp21_jacket_again",
+ "duration": 1.51,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "glimmer_bay",
+ "light": "sunny_day",
+ "lines": [
+  31
+ ],
+ "line": 31,
+ "t_start": 51.465,
+ "t_end": 52.675,
+ "saturation": 0.34,
+ "props": [
+  {
+   "id": "can",
+   "asset": "cast/props/trash_can",
+   "pos": [
+    -40.5,
+    0,
+    20.6
+   ]
+  },
+  {
+   "id": "lid",
+   "asset": "cast/props/trash_lid",
+   "pos": [
+    -40.5,
+    2.62,
+    20.6
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "benji_t",
+   "asset": "cast/benji_tee",
+   "wear": {
+    "skin": "#6b4430",
+    "hair": "#1f3a8a",
+    "hairTip": "#cfe3ff",
+    "hairRough": 0.38,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#3f6fd8",
+     "stripe": "#ffb04a",
+     "tee": "#3f6fd8",
+     "cuff": "#e07614",
+     "trim": "#2f58b8"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3b4660"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#f6f2ea",
+     "toe": "#ff9d3a",
+     "stripe": "#ff8a1e",
+     "lace": "#ff8a1e"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -42.7,
+    0,
+    20.6
+   ],
+   "rotY": 270,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cross_arms"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "determined"
+    }
+   ],
+   "move": [
+    {
+     "t": 0,
+     "pos": [
+      -42.7,
+      0.0,
+      20.6
+     ],
+     "rotY": 275
+    },
+    {
+     "t": 0.725,
+     "pos": [
+      -42.7,
+      0.0,
+      20.6
+     ],
+     "rotY": 200
+    },
+    {
+     "t": 0.735,
+     "pos": [
+      -42.7,
+      -12,
+      20.6
+     ],
+     "rotY": 200,
+     "cut": true
+    },
+    {
+     "t": 1.51,
+     "pos": [
+      -42.7,
+      -12,
+      20.6
+     ],
+     "rotY": 200
+    }
+   ],
+   "gait": false
+  },
+  {
+   "id": "benji",
+   "asset": "cast/benji",
+   "wear": {
+    "skin": "#6b4430",
+    "hair": "#1f3a8a",
+    "hairTip": "#cfe3ff",
+    "hairRough": 0.38,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "zip_jacket",
+     "color": "#ff8a1e",
+     "stripe": "#ffb04a",
+     "tee": "#3f6fd8",
+     "cuff": "#e07614"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3b4660"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#f6f2ea",
+     "toe": "#ff9d3a",
+     "stripe": "#ff8a1e",
+     "lace": "#ff8a1e"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -42.7,
+    -12,
+    20.6
+   ],
+   "rotY": 200,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    },
+    {
+     "t": 0.875,
+     "pose": "shrug",
+     "blend": 0.5
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "shocked"
+    },
+    {
+     "t": 1.225,
+     "face": "tired"
+    }
+   ],
+   "move": [
+    {
+     "t": 0,
+     "pos": [
+      -42.7,
+      -12,
+      20.6
+     ],
+     "rotY": 200
+    },
+    {
+     "t": 0.725,
+     "pos": [
+      -42.7,
+      -12,
+      20.6
+     ],
+     "rotY": 200
+    },
+    {
+     "t": 0.735,
+     "pos": [
+      -42.7,
+      0.0,
+      20.6
+     ],
+     "rotY": 195,
+     "cut": true
+    },
+    {
+     "t": 1.51,
+     "pos": [
+      -42.7,
+      0.0,
+      20.6
+     ],
+     "rotY": 190
+    }
+   ],
+   "gait": false
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.725,
+   "pos": [
+    -42.7,
+    3.0,
+    20.1
+   ],
+   "color": "#ff8a1e",
+   "n": 26,
+   "size": 0.8,
+   "spread": 1.8,
+   "life": 0.6
+  },
+  {
+   "t": 0.775,
+   "pos": [
+    -42.7,
+    5.2,
+    20.1
+   ],
+   "color": "#ffd34d",
+   "n": 10,
+   "size": 0.5,
+   "spread": 1.2,
+   "life": 0.7
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -46.5,
+     3.3,
+     11.6
+    ],
+    "target": [
+     -42.3,
+     3.0,
+     20.6
+    ],
+    "fov": 48,
+    "roll": 0
+   },
+   {
+    "t": 1.51,
+    "pos": [
+     -45.9,
+     3.3,
+     12.8
+    ],
+    "target": [
+     -42.3,
+     3.1,
+     20.6
+    ],
+    "fov": 48,
+    "roll": 0
+   }
+  ],
+  "handheld": 0.2,
+  "bokeh": 0,
+  "focus": "benji_t.Head"
+ }
+}

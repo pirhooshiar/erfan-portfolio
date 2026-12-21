@@ -1,0 +1,672 @@
+{
+ "name": "mp09_dodgeball",
+ "duration": 2.86,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "glimmer_bay",
+ "light": "sunny_day",
+ "lines": [
+  11
+ ],
+ "line": 11,
+ "t_start": 18.195,
+ "t_end": 20.755,
+ "saturation": 0.34,
+ "props": [
+  {
+   "id": "ball0",
+   "asset": "cast/props/dodgeball",
+   "pos": [
+    39.0,
+    3.0,
+    60.0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      39.0,
+      -3,
+      60.0
+     ]
+    },
+    {
+     "t": 0.24,
+     "pos": [
+      39.0,
+      -3,
+      60.0
+     ],
+     "cut": true
+    },
+    {
+     "t": 0.25,
+     "pos": [
+      39.0,
+      3.0,
+      60.0
+     ],
+     "cut": true
+    },
+    {
+     "t": 0.6,
+     "pos": [
+      49.0,
+      2.8,
+      49.1
+     ],
+     "ease": "linear",
+     "stop": true
+    },
+    {
+     "t": 1.25,
+     "pos": [
+      46.5,
+      0.6,
+      44.0
+     ],
+     "ease": "outQuad"
+    }
+   ]
+  },
+  {
+   "id": "ball1",
+   "asset": "cast/props/dodgeball",
+   "pos": [
+    43.0,
+    3.0,
+    62.0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      43.0,
+      -3,
+      62.0
+     ]
+    },
+    {
+     "t": 0.5700000000000001,
+     "pos": [
+      43.0,
+      -3,
+      62.0
+     ],
+     "cut": true
+    },
+    {
+     "t": 0.5800000000000001,
+     "pos": [
+      43.0,
+      3.0,
+      62.0
+     ],
+     "cut": true
+    },
+    {
+     "t": 0.93,
+     "pos": [
+      49.0,
+      2.8,
+      49.1
+     ],
+     "ease": "linear",
+     "stop": true
+    },
+    {
+     "t": 1.58,
+     "pos": [
+      52.3,
+      0.6,
+      44.0
+     ],
+     "ease": "outQuad"
+    }
+   ]
+  },
+  {
+   "id": "ball2",
+   "asset": "cast/props/dodgeball",
+   "pos": [
+    47.0,
+    3.0,
+    60.5
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      47.0,
+      -3,
+      60.5
+     ]
+    },
+    {
+     "t": 0.9,
+     "pos": [
+      47.0,
+      -3,
+      60.5
+     ],
+     "cut": true
+    },
+    {
+     "t": 0.91,
+     "pos": [
+      47.0,
+      3.0,
+      60.5
+     ],
+     "cut": true
+    },
+    {
+     "t": 1.26,
+     "pos": [
+      49.0,
+      2.8,
+      49.1
+     ],
+     "ease": "linear",
+     "stop": true
+    },
+    {
+     "t": 1.9100000000000001,
+     "pos": [
+      46.1,
+      0.6,
+      44.0
+     ],
+     "ease": "outQuad"
+    }
+   ]
+  },
+  {
+   "id": "ball3",
+   "asset": "cast/props/dodgeball",
+   "pos": [
+    51.0,
+    3.0,
+    62.5
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      51.0,
+      -3,
+      62.5
+     ]
+    },
+    {
+     "t": 1.23,
+     "pos": [
+      51.0,
+      -3,
+      62.5
+     ],
+     "cut": true
+    },
+    {
+     "t": 1.24,
+     "pos": [
+      51.0,
+      3.0,
+      62.5
+     ],
+     "cut": true
+    },
+    {
+     "t": 1.5899999999999999,
+     "pos": [
+      49.0,
+      2.8,
+      49.1
+     ],
+     "ease": "linear",
+     "stop": true
+    },
+    {
+     "t": 2.24,
+     "pos": [
+      51.9,
+      0.6,
+      44.0
+     ],
+     "ease": "outQuad"
+    }
+   ]
+  },
+  {
+   "id": "ball4",
+   "asset": "cast/props/dodgeball",
+   "pos": [
+    55.0,
+    3.0,
+    60.0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      55.0,
+      -3,
+      60.0
+     ]
+    },
+    {
+     "t": 1.56,
+     "pos": [
+      55.0,
+      -3,
+      60.0
+     ],
+     "cut": true
+    },
+    {
+     "t": 1.57,
+     "pos": [
+      55.0,
+      3.0,
+      60.0
+     ],
+     "cut": true
+    },
+    {
+     "t": 1.92,
+     "pos": [
+      49.0,
+      2.8,
+      49.1
+     ],
+     "ease": "linear",
+     "stop": true
+    },
+    {
+     "t": 2.5700000000000003,
+     "pos": [
+      45.7,
+      0.6,
+      44.0
+     ],
+     "ease": "outQuad"
+    }
+   ]
+  },
+  {
+   "id": "ball5",
+   "asset": "cast/props/dodgeball",
+   "pos": [
+    58.0,
+    3.0,
+    62.0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      58.0,
+      -3,
+      62.0
+     ]
+    },
+    {
+     "t": 1.8900000000000001,
+     "pos": [
+      58.0,
+      -3,
+      62.0
+     ],
+     "cut": true
+    },
+    {
+     "t": 1.9000000000000001,
+     "pos": [
+      58.0,
+      3.0,
+      62.0
+     ],
+     "cut": true
+    },
+    {
+     "t": 2.25,
+     "pos": [
+      49.0,
+      2.8,
+      49.1
+     ],
+     "ease": "linear",
+     "stop": true
+    },
+    {
+     "t": 2.9000000000000004,
+     "pos": [
+      51.55,
+      0.6,
+      44.0
+     ],
+     "ease": "outQuad"
+    }
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "benji",
+   "asset": "cast/benji",
+   "wear": {
+    "skin": "#6b4430",
+    "hair": "#1f3a8a",
+    "hairTip": "#cfe3ff",
+    "hairRough": 0.38,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "zip_jacket",
+     "color": "#ff8a1e",
+     "stripe": "#ffb04a",
+     "tee": "#3f6fd8",
+     "cuff": "#e07614"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3b4660"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#f6f2ea",
+     "toe": "#ff9d3a",
+     "stripe": "#ff8a1e",
+     "lace": "#ff8a1e"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    49.0,
+    0,
+    48.5
+   ],
+   "rotY": 20,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "hands_hips"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "neutral"
+    },
+    {
+     "t": 1.4,
+     "face": "smug"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 0
+    }
+   ]
+  },
+  {
+   "id": "x12_0",
+   "asset": "cast/crowd_01",
+   "pos": [
+    39.0,
+    0,
+    60.0
+   ],
+   "rotY": 138.9909130984298,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    },
+    {
+     "t": 0.1,
+     "pose": "point",
+     "blend": 0.5
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "determined"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.32000000000000006
+  },
+  {
+   "id": "x12_1",
+   "asset": "cast/crowd_08",
+   "pos": [
+    43.0,
+    0,
+    62.0
+   ],
+   "rotY": 156.03751102542182,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    },
+    {
+     "t": 0.43000000000000005,
+     "pose": "point",
+     "blend": 0.5
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "determined"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.69
+  },
+  {
+   "id": "x12_2",
+   "asset": "cast/crowd_03",
+   "pos": [
+    47.0,
+    0,
+    60.5
+   ],
+   "rotY": 170.53767779197437,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    },
+    {
+     "t": 0.76,
+     "pose": "point",
+     "blend": 0.5
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "determined"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.06000000000000005
+  },
+  {
+   "id": "x12_3",
+   "asset": "cast/crowd_10",
+   "pos": [
+    51.0,
+    0,
+    62.5
+   ],
+   "rotY": -171.86989764584402,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    },
+    {
+     "t": 1.09,
+     "pose": "point",
+     "blend": 0.5
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "determined"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.4299999999999997
+  },
+  {
+   "id": "x12_4",
+   "asset": "cast/crowd_05",
+   "pos": [
+    55.0,
+    0,
+    60.0
+   ],
+   "rotY": -152.4471884232822,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    },
+    {
+     "t": 1.4200000000000002,
+     "pose": "point",
+     "blend": 0.5
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "determined"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.7999999999999998
+  },
+  {
+   "id": "x12_5",
+   "asset": "cast/crowd_12",
+   "pos": [
+    58.0,
+    0,
+    62.0
+   ],
+   "rotY": -146.30993247402023,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    },
+    {
+     "t": 1.7500000000000002,
+     "pose": "point",
+     "blend": 0.5
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "determined"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.16999999999999993
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     61.5,
+     3.5,
+     39.0
+    ],
+    "target": [
+     47.5,
+     2.6,
+     54.5
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 2.86,
+    "pos": [
+     60.5,
+     3.5,
+     40.2
+    ],
+    "target": [
+     47.5,
+     2.6,
+     54.5
+    ],
+    "fov": 50,
+    "roll": 0
+   }
+  ],
+  "handheld": 0.25,
+  "bokeh": 0,
+  "shake": [
+   {
+    "t": 0.6,
+    "amp": 0.04,
+    "dur": 0.15
+   },
+   {
+    "t": 0.93,
+    "amp": 0.04,
+    "dur": 0.15
+   },
+   {
+    "t": 1.26,
+    "amp": 0.04,
+    "dur": 0.15
+   },
+   {
+    "t": 1.5899999999999999,
+    "amp": 0.04,
+    "dur": 0.15
+   },
+   {
+    "t": 1.92,
+    "amp": 0.04,
+    "dur": 0.15
+   },
+   {
+    "t": 2.25,
+    "amp": 0.04,
+    "dur": 0.15
+   }
+  ],
+  "focus": "benji.Head"
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "id": "ms_reyes",
+ "name": "Ms. Reyes",
+ "series": "oneoff",
+ "role": "Teacher and gym coach at the clock-tower school. First grown-up Benji zips up in the freeze.",
+ "look": "Tan skin, copper-red hair in a high bun, teal zip track jacket over a white tee, navy joggers, white chunky sneakers, silver whistle on a red cord, staff lanyard (blank card).",
+ "appears_in": [
+  "Mom Picks Your Power"
+ ],
+ "build": {
+  "scale": 1.0,
+  "body": {
+   "soft": true,
+   "shoes": "chunky",
+   "legs": "long",
+   "cuffs": true,
+   "head": 1.0,
+   "shoe_colors": {
+    "outsole": "#2a8f86",
+    "tongue": "#ffffff",
+    "heel": "#2a8f86"
+   }
+  },
+  "hair": {
+   "style": "bun"
+  },
+  "garments": [
+   {
+    "type": "collar",
+    "color": "#1f7a72",
+    "zip": "#f4f1ea",
+    "h": 0.32
+   }
+  ],
+  "accessories": [
+   {
+    "type": "whistle"
+   },
+   {
+    "type": "lanyard",
+    "color": "#2f3a5a"
+   }
+  ]
+ },
+ "wear": {
+  "skin": "#c98e66",
+  "hair": "#c2502a",
+  "hairTip": "#ff8a4a",
+  "hairRough": 0.38,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "track",
+   "color": "#2a9d92",
+   "trim": "#f4f1ea",
+   "cuff": "#1f7a72"
+  },
+  "pants": {
+   "style": "track",
+   "color": "#26324d",
+   "trim": "#2a9d92"
+  },
+  "shoes": {
+   "color": "#ffffff",
+   "sole": "#f4f1ea",
+   "toe": "#eaf6f4",
+   "stripe": "#2a9d92",
+   "lace": "#2a9d92"
+  },
+  "face": {
+   "freckles": true,
+   "lashes": true
+  }
+ },
+ "faces": {},
+ "signature": {
+  "pose": "hands_hips",
+  "face": "smile_small"
+ },
+ "fx": {}
+}

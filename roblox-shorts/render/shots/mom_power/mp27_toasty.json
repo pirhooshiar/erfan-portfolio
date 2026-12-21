@@ -1,0 +1,351 @@
+{
+ "name": "mp27_toasty",
+ "duration": 1.7,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "glimmer_bay_snow",
+ "light": "snow_day",
+ "lines": [
+  39,
+  40
+ ],
+ "line": 39,
+ "t_start": 66.225,
+ "t_end": 67.625,
+ "saturation": 0.34,
+ "actors": [
+  {
+   "id": "benji",
+   "asset": "cast/benji",
+   "wear": {
+    "skin": "#6b4430",
+    "hair": "#1f3a8a",
+    "hairTip": "#cfe3ff",
+    "hairRough": 0.38,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "zip_jacket",
+     "color": "#ff8a1e",
+     "stripe": "#ffb04a",
+     "tee": "#3f6fd8",
+     "cuff": "#e07614"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3b4660"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#f6f2ea",
+     "toe": "#ff9d3a",
+     "stripe": "#ff8a1e",
+     "lace": "#ff8a1e"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    3,
+    0,
+    15
+   ],
+   "rotY": 185,
+   "blink": true,
+   "idle": 1.0,
+   "move": [
+    {
+     "t": -1.0,
+     "pos": [
+      3.4,
+      0.0,
+      9.8
+     ]
+    },
+    {
+     "t": 0.6950000000000001,
+     "pos": [
+      3.0,
+      0.0,
+      3.0
+     ],
+     "stop": true
+    },
+    {
+     "t": 1.7,
+     "pos": [
+      3.0,
+      0.0,
+      3.0
+     ]
+    }
+   ],
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    },
+    {
+     "t": 0.895,
+     "pose": "hands_hips",
+     "blend": 0.5
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "smile_small"
+    },
+    {
+     "t": 0.895,
+     "face": "smug"
+    }
+   ],
+   "glow": 0.45,
+   "glowColor": "#ffae4a",
+   "aura": 0.6,
+   "auraColor": "#ffb04a",
+   "embers": 0.6,
+   "embersColor": "#ffcf7a"
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 22,
+   "n": 16,
+   "area": [
+    -14,
+    -2,
+    14,
+    22
+   ],
+   "face": [
+    0,
+    8
+   ],
+   "poses": [
+    "sad",
+    "cross_arms"
+   ],
+   "faces": [
+    "scared",
+    "sad",
+    "shocked"
+   ],
+   "pitch": -2,
+   "palette": "fair",
+   "bodies": [
+    "cast/crowd_01",
+    "cast/crowd_02",
+    "cast/crowd_03",
+    "cast/crowd_04",
+    "cast/crowd_05",
+    "cast/crowd_06",
+    "cast/crowd_07",
+    "cast/crowd_08",
+    "cast/crowd_09",
+    "cast/crowd_10",
+    "cast/crowd_11",
+    "cast/crowd_12"
+   ],
+   "spacing": 2.4,
+   "avoid": [
+    [
+     3,
+     3,
+     3
+    ],
+    [
+     3,
+     8,
+     3
+    ],
+    [
+     3.4,
+     12,
+     3
+    ],
+    [
+     0,
+     8,
+     5.2
+    ]
+   ],
+   "puffs": 0.3
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.0,
+   "pos": [
+    -10.0,
+    13,
+    6
+   ],
+   "color": "#ffffff",
+   "n": 24,
+   "size": 0.45,
+   "spread": 8,
+   "life": 2.4
+  },
+  {
+   "t": 0.2,
+   "pos": [
+    -7.8,
+    13,
+    10
+   ],
+   "color": "#ffffff",
+   "n": 24,
+   "size": 0.45,
+   "spread": 8,
+   "life": 2.4
+  },
+  {
+   "t": 0.4,
+   "pos": [
+    -5.6,
+    13,
+    14
+   ],
+   "color": "#ffffff",
+   "n": 24,
+   "size": 0.45,
+   "spread": 8,
+   "life": 2.4
+  },
+  {
+   "t": 0.6000000000000001,
+   "pos": [
+    -3.3999999999999995,
+    13,
+    6
+   ],
+   "color": "#ffffff",
+   "n": 24,
+   "size": 0.45,
+   "spread": 8,
+   "life": 2.4
+  },
+  {
+   "t": 0.8,
+   "pos": [
+    -1.1999999999999993,
+    13,
+    10
+   ],
+   "color": "#ffffff",
+   "n": 24,
+   "size": 0.45,
+   "spread": 8,
+   "life": 2.4
+  },
+  {
+   "t": 1.0,
+   "pos": [
+    1.0,
+    13,
+    14
+   ],
+   "color": "#ffffff",
+   "n": 24,
+   "size": 0.45,
+   "spread": 8,
+   "life": 2.4
+  },
+  {
+   "t": 1.2000000000000002,
+   "pos": [
+    3.200000000000001,
+    13,
+    6
+   ],
+   "color": "#ffffff",
+   "n": 24,
+   "size": 0.45,
+   "spread": 8,
+   "life": 2.4
+  },
+  {
+   "t": 1.4000000000000001,
+   "pos": [
+    5.400000000000002,
+    13,
+    10
+   ],
+   "color": "#ffffff",
+   "n": 24,
+   "size": 0.45,
+   "spread": 8,
+   "life": 2.4
+  },
+  {
+   "t": 1.6,
+   "pos": [
+    7.600000000000001,
+    13,
+    14
+   ],
+   "color": "#ffffff",
+   "n": 24,
+   "size": 0.45,
+   "spread": 8,
+   "life": 2.4
+  },
+  {
+   "t": 1.8,
+   "pos": [
+    9.8,
+    13,
+    6
+   ],
+   "color": "#ffffff",
+   "n": 24,
+   "size": 0.45,
+   "spread": 8,
+   "life": 2.4
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     6.0,
+     3.5,
+     -9.5
+    ],
+    "target": [
+     2.2,
+     3.3,
+     5.0
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 1.7,
+    "pos": [
+     5.6,
+     3.5,
+     -7.5
+    ],
+    "target": [
+     2.2,
+     3.4,
+     4.5
+    ],
+    "fov": 50,
+    "roll": 0
+   }
+  ],
+  "handheld": 0.2,
+  "bokeh": 0,
+  "focus": "benji.Head"
+ }
+}

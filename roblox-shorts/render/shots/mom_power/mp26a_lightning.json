@@ -1,0 +1,156 @@
+{
+ "name": "mp26a_lightning",
+ "duration": 0.901,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "glimmer_bay_snow",
+ "light": "snow_day",
+ "lines": [
+  37
+ ],
+ "line": 37,
+ "t_start": 62.375,
+ "t_end": 62.976,
+ "saturation": 0.34,
+ "actors": [
+  {
+   "id": "zack",
+   "asset": "cast/zack",
+   "wear": {
+    "skin": "#f0c39e",
+    "hair": "#f2cc5a",
+    "hairTip": "#fff0b0",
+    "hairRough": 0.3,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "track",
+     "color": "#d42a2a",
+     "trim": "#f2c230",
+     "cuff": "#b82222"
+    },
+    "pants": {
+     "style": "track",
+     "color": "#17181d",
+     "trim": "#f2c230"
+    },
+    "shoes": {
+     "color": "#d42a2a",
+     "sole": "#ffffff",
+     "toe": "#e84a4a",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    6,
+    0,
+    2
+   ],
+   "rotY": 200,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "point_up"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "determined"
+    },
+    {
+     "t": 0.35,
+     "face": "sad"
+    }
+   ],
+   "puffs": 0.2,
+   "puffColor": "#ffffff",
+   "hum": [
+    {
+     "t": 0,
+     "v": 1
+    },
+    {
+     "t": 0.3,
+     "v": 0.2
+    }
+   ],
+   "humColor": "#7fd0ff"
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.15,
+   "pos": [
+    6.6,
+    5.6,
+    1.5999999999999996
+   ],
+   "color": "#bfe8ff",
+   "n": 8,
+   "size": 0.35,
+   "spread": 0.6,
+   "life": 0.5
+  },
+  {
+   "t": 0.35,
+   "pos": [
+    6.6,
+    5.2,
+    1.5999999999999996
+   ],
+   "color": "#9fb4c8",
+   "n": 6,
+   "size": 0.3,
+   "spread": 0.4,
+   "life": 0.6
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     9.5,
+     3.6,
+     -7.5
+    ],
+    "target": [
+     5.6,
+     3.8,
+     2
+    ],
+    "fov": 46,
+    "roll": 0
+   },
+   {
+    "t": 0.901,
+    "pos": [
+     9.2,
+     3.6,
+     -6.6
+    ],
+    "target": [
+     5.6,
+     3.8,
+     2
+    ],
+    "fov": 46,
+    "roll": 0
+   }
+  ],
+  "handheld": 0.25,
+  "bokeh": 0,
+  "focus": "zack.Head"
+ }
+}

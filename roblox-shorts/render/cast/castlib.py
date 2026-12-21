@@ -787,10 +787,194 @@ def prop(name, out_path):
         cyl("CupcakeCup", 0.2, 0.22, (0, -0.5, 0.05), fixed("cup", "#6fb8ff", 0.6), root, radius2=0.25, bevel=0.02)
         sphere("Frosting", 0.24, (0, -0.5, 0.25), fixed("frosting", "#fff1f4", 0.6), root, scale=(1, 1, 0.7))
         cyl("Candle", 0.03, 0.2, (0, -0.5, 0.46), fixed("candle", "#ffd24a", 0.5), root, segs=8, bevel=0.0)
+    elif name in STORY_PROPS:
+        STORY_PROPS[name](root)
     r6.export(out_path)
 
 
-PROPS = ["mug", "toast", "broccoli", "tissue", "measuring_stick", "stop_paddle", "cupcake"]
+# ------------------------------------------------------------------ story props ('Mom Picks Your Power'): no text, no logos
+def _jacket(root, col, s=1.0, collar2=None):
+    """Puffy zip jacket laid out flat (held up, thrown, flying): quilted body, two sleeves, collar, zip. Origin = centre."""
+    c, d = fixed("jacket_" + col[1:], col, 0.55), fixed("jacket_d_" + col[1:], shade(col, -0.18), 0.6)
+    for i in range(4):  # quilted puff bands
+        box(f"JPuff{i}", (2.0 * s, 0.7 * s, 0.5 * s), (0, 0, (-0.75 + i * 0.5) * s), c, root, bevel=0.22 * s)
+    for sx in (-1, 1):
+        box(f"JSleeve{sx}", (0.75 * s, 0.6 * s, 1.7 * s), (sx * 1.35 * s, 0, -0.1 * s), c, root, bevel=0.22 * s, rot=(0, sx * 28, 0))
+        box(f"JCuff{sx}", (0.62 * s, 0.5 * s, 0.25 * s), (sx * 1.78 * s, 0, -0.82 * s), d, root, bevel=0.08 * s, rot=(0, sx * 28, 0))
+    box("JCollar", (1.3 * s, 0.75 * s, 0.35 * s), (0, 0, 1.05 * s), d, root, bevel=0.12 * s)
+    if collar2:
+        box("JCollarIn", (1.0 * s, 0.6 * s, 0.25 * s), (0, -0.05 * s, 1.3 * s), fixed("jacket_" + collar2[1:], collar2, 0.55), root, bevel=0.08 * s)
+    box("JZip", (0.08 * s, 0.1 * s, 1.9 * s), (0, -0.37 * s, 0), fixed("zip", "#d9dde3", 0.3, 0.8), root, bevel=0.0)
+    box("JZipPull", (0.16 * s, 0.08 * s, 0.26 * s), (0, -0.42 * s, 0.75 * s), fixed("zip", "#d9dde3", 0.3, 0.8), root, bevel=0.03 * s)
+
+
+def p_jacket(root):
+    _jacket(root, "#ff8a1e", collar2="#2fa36b")
+
+
+def p_jacket_green(root):
+    _jacket(root, "#2fa36b", collar2="#3f6fd8")
+
+
+def p_jacket_blue(root):
+    _jacket(root, "#3f6fd8", collar2="#ffcf4a")
+
+
+def p_pickle(root, jacket=False):
+    """Pickle the dog: scruffy grey mutt, floppy ears, stubby tail. Faces -Y (towards the camera in Three.js), ~2.2 studs tall."""
+    fur, fur2 = fixed("dogfur", "#8f939b", 0.95), fixed("dogfur2", "#c9ccd2", 0.95)
+    sculpt("DogBody", [("box", (1.2, 2.2, 1.0), (0, 0.2, 1.1), None), ("ball", (1.1, 0.9, 1.0), (0, -0.7, 1.2), None)], fur, root, voxel=0.06, smooth=6)
+    for sx in (-1, 1):
+        for sy in (-0.6, 0.9):
+            box(f"DogLeg{sx}{sy}", (0.34, 0.34, 0.8), (sx * 0.38, sy, 0.4), fur, root, bevel=0.1)
+            box(f"DogPaw{sx}{sy}", (0.38, 0.44, 0.16), (sx * 0.38, sy - 0.05, 0.08), fur2, root, bevel=0.06)
+    sculpt("DogHead", [("ball", (1.1, 1.0, 1.0), (0, -1.25, 1.95), None), ("box", (0.6, 0.7, 0.5), (0, -1.75, 1.8), None)], fur, root, voxel=0.05, smooth=6)
+    box("DogMuzzle", (0.55, 0.3, 0.4), (0, -2.0, 1.78), fur2, root, bevel=0.12)
+    sphere("DogNose", 0.12, (0, -2.16, 1.9), fixed("dognose", "#1b1c22", 0.3), root, segs=8)
+    for sx in (-1, 1):
+        sphere(f"DogEye{sx}", 0.09, (sx * 0.24, -1.72, 2.15), fixed("dogeye", "#1b1c22", 0.2), root, segs=8)
+        sphere(f"DogEyeShine{sx}", 0.03, (sx * 0.22, -1.8, 2.19), fixed("dogshine", "#ffffff", 0.2), root, segs=6)
+        box(f"DogEar{sx}", (0.28, 0.45, 0.75), (sx * 0.55, -1.2, 1.85), fixed("dogear", "#6b6f77", 0.95), root, bevel=0.1, rot=(0, sx * -18, 0))
+    box("DogTail", (0.2, 0.7, 0.2), (0, 1.35, 1.55), fur, root, bevel=0.08, rot=(-40, 0, 0))
+    box("DogTongue", (0.2, 0.08, 0.25), (0, -2.12, 1.55), fixed("dogtongue", "#e8707a", 0.5), root, bevel=0.04)
+    if jacket:  # tiny orange dog jacket
+        j = fixed("jacket_ff8a1e", "#ff8a1e", 0.55)
+        box("DogJacket", (1.32, 1.6, 0.85), (0, 0.15, 1.35), j, root, bevel=0.25)
+        box("DogJacketCollar", (1.0, 0.3, 0.5), (0, -0.7, 1.55), fixed("jacket_d_ff8a1e", shade("#ff8a1e", -0.18), 0.6), root, bevel=0.1)
+
+
+def p_pickle_jacket(root):
+    p_pickle(root, jacket=True)
+
+
+def p_snowman(root, jacket=False, summer=False):
+    """Snowman: three snowballs, coal eyes + smile, carrot nose, stick arms. Variants: in the orange jacket; summer (jacket,
+    sunglasses, popsicle). ~6.5 studs tall, faces -Y."""
+    sn = fixed("snowball", "#f7fbff", 0.7)
+    sphere("SnowBase", 1.5, (0, 0, 1.35), sn, root, segs=18)
+    sphere("SnowMid", 1.15, (0, 0, 3.35), sn, root, segs=18)
+    sphere("SnowHead", 0.85, (0, 0, 4.95), sn, root, segs=16)
+    coal = fixed("coal", "#1b1c22", 0.4)
+    for sx in (-1, 1):
+        sphere(f"SnowEye{sx}", 0.1, (sx * 0.3, -0.76, 5.15), coal, root, segs=8)
+    for i in range(5):
+        a = math.radians(-50 + i * 25)
+        sphere(f"SnowSmile{i}", 0.065, (math.sin(a) * 0.42, -0.8, 4.78 - math.cos(a) * 0.18 + 0.18), coal, root, segs=6)
+    cyl("Carrot", 0.12, 0.7, (0, -1.1, 4.98), fixed("carrot", "#ff8a1e", 0.6), root, axis="Y", segs=8, bevel=0.0, radius2=0.01, rot=(0, 0, 0))
+    stick = fixed("stick", "#6b4a2e", 0.9)
+    for sx in (-1, 1):
+        box(f"SnowArm{sx}", (1.6, 0.12, 0.12), (sx * 1.75, 0, 3.75), stick, root, bevel=0.0, rot=(0, sx * -25, 0))
+        box(f"SnowTwig{sx}", (0.5, 0.08, 0.08), (sx * 2.4, 0, 4.25), stick, root, bevel=0.0, rot=(0, sx * -70, 0))
+    if not jacket:
+        for i in range(3):
+            sphere(f"SnowButton{i}", 0.09, (0, -1.1, 3.0 + i * 0.35), coal, root, segs=6)
+    if jacket or summer:
+        j, jd = fixed("jacket_ff8a1e", "#ff8a1e", 0.55), fixed("jacket_d_ff8a1e", shade("#ff8a1e", -0.18), 0.6)
+        sphere("SnowJacket", 1.22, (0, 0, 3.35), j, root, segs=16, scale=(1, 1, 1.05))
+        torus("SnowJacketCollar", 0.72, 0.2, (0, 0, 4.25), jd, root, segs=(24, 8))
+        box("SnowZip", (0.07, 0.08, 1.9), (0, -1.24, 3.35), fixed("zip", "#d9dde3", 0.3, 0.8), root, bevel=0.0)
+    if summer:
+        g = fixed("shades", "#15171c", 0.2, 0.3)
+        for sx in (-1, 1):
+            box(f"Shade{sx}", (0.42, 0.08, 0.3), (sx * 0.3, -0.82, 5.15), g, root, bevel=0.06)
+        box("ShadeBridge", (0.25, 0.06, 0.06), (0, -0.84, 5.2), g, root, bevel=0.0)
+        cyl("PopStick", 0.04, 0.5, (1.9, -0.4, 3.5), fixed("popstick", "#e8c98a", 0.8), root, segs=6, bevel=0.0)
+        box("Popsicle", (0.36, 0.2, 0.65), (1.9, -0.4, 4.0), fixed("popsicle", "#ff6b5a", 0.5), root, bevel=0.12)
+
+
+def p_snowman_jacket(root):
+    p_snowman(root, jacket=True)
+
+
+def p_snowman_summer(root):
+    p_snowman(root, jacket=True, summer=True)
+
+
+def p_cricket(root):
+    """A small green cricket (scaled up so it reads on stage: ~0.6 studs long)."""
+    g, gd = fixed("cricket", "#5fae3a", 0.5), fixed("cricket_d", "#3f7f2a", 0.5)
+    sphere("CricketBody", 0.18, (0, 0.05, 0.22), g, root, segs=10, scale=(0.8, 1.8, 0.8))
+    sphere("CricketHead", 0.12, (0, -0.32, 0.27), g, root, segs=10)
+    for sx in (-1, 1):
+        sphere(f"CricketEye{sx}", 0.04, (sx * 0.08, -0.4, 0.33), fixed("coal", "#1b1c22", 0.4), root, segs=6)
+        box(f"CricketLeg{sx}", (0.04, 0.42, 0.04), (sx * 0.17, 0.25, 0.2), gd, root, bevel=0.0, rot=(-35, 0, sx * 10))
+        box(f"CricketAntenna{sx}", (0.02, 0.4, 0.02), (sx * 0.05, -0.6, 0.38), gd, root, bevel=0.0, rot=(25, 0, sx * 20))
+
+
+def p_power_card(root):
+    """Glowing power card (held up by a mom): gold-rimmed card with a star icon. Hand prop, grip at the bottom edge."""
+    box("Card", (0.9, 0.06, 1.25), (0, -0.55, 0.65), fixed("card", "#fff3c4", 0.3, emit="#ffd25a", es=2.2), root, bevel=0.05)
+    box("CardRim", (1.0, 0.05, 1.35), (0, -0.52, 0.65), fixed("cardrim", "#e8b84a", 0.3, 0.8), root, bevel=0.05)
+    star("CardStar", 0.32, 0.14, 0.05, (0, -0.6, 0.65), fixed("cardstar", "#ffffff", 0.2, emit="#fff6dc", es=4.0), root)
+
+
+def p_dodgeball(root):
+    sphere("Dodgeball", 0.55, (0, 0, 0), fixed("dodgeball", "#e8453a", 0.5), root, segs=16)
+    torus("DodgeballSeam", 0.55, 0.03, (0, 0, 0), fixed("dodgeseam", "#b8322a", 0.5), root, segs=(24, 4))
+
+
+def p_trash_can(root):
+    """Curbside bin (lid is a separate prop, trash_lid, so it can slam)."""
+    m = fixed("bin_metal", "#8f99a6", 0.35, 0.7)
+    cyl("Bin", 1.0, 2.6, (0, 0, 1.3), m, root, segs=16, bevel=0.0, radius2=0.9)
+    for z in (0.5, 1.3, 2.1):
+        torus("BinRib", 0.97, 0.05, (0, 0, z), fixed("bin_rib", "#6f7884", 0.4, 0.7), root, segs=(24, 4))
+    for i in range(3):  # jacket sleeves poking out of the top
+        box(f"BinJacket{i}", (0.6, 0.4, 0.8), (-0.4 + i * 0.4, 0, 2.6), fixed("jacket_ff8a1e", "#ff8a1e", 0.55), root, bevel=0.15, rot=(0, -20 + i * 20, 0))
+
+
+def p_trash_lid(root):
+    m = fixed("bin_metal", "#8f99a6", 0.35, 0.7)
+    cyl("BinLid", 1.08, 0.2, (0, 0, 0.1), m, root, segs=16, bevel=0.0)
+    cyl("BinLidTop", 0.6, 0.15, (0, 0, 0.27), m, root, segs=16, bevel=0.0, radius2=0.5)
+    box("BinHandle", (0.6, 0.12, 0.12), (0, 0, 0.42), fixed("bin_rib", "#6f7884", 0.4, 0.7), root, bevel=0.03)
+
+
+def p_jungle_gym(root):
+    """Climbing frame Otto lifts one-handed: bright bars, a roof panel and a little platform. Origin = bottom centre."""
+    bar = fixed("gymbar", "#2f7fb8", 0.4, 0.3)
+    bar2 = fixed("gymbar2", "#f2b33d", 0.4, 0.3)
+    W, D, H = 6.0, 4.0, 4.5
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            box(f"GymPost{sx}{sy}", (0.25, 0.25, H), (sx * W / 2, sy * D / 2, H / 2), bar, root, bevel=0.06)
+    for z in (1.5, 3.0, H):
+        for sy in (-1, 1):
+            box("GymRail", (W, 0.18, 0.18), (0, sy * D / 2, z), bar2 if z < H else bar, root, bevel=0.05)
+        for sx in (-1, 1):
+            box("GymRail", (0.18, D, 0.18), (sx * W / 2, 0, z), bar2 if z < H else bar, root, bevel=0.05)
+    for i in range(1, 5):
+        box("GymRung", (0.16, D, 0.16), (-W / 2 + i * W / 5, 0, H), bar2, root, bevel=0.04)
+    box("GymDeck", (W / 2, D, 0.2), (W / 4, 0, 3.0), fixed("gymdeck", "#e0453a", 0.6), root, bevel=0.05)
+
+
+def p_bus_school(root):
+    """Town bus (plain, no text): Otto lifts it on Power Day."""
+    paint = fixed("buspaint", "#ffc23a", 0.4)
+    box("BusBody", (3.8, 14.0, 4.0), (0, 0, 2.6), paint, root, bevel=0.35)
+    box("BusStripe", (3.86, 13.6, 0.35), (0, 0, 1.4), fixed("busstripe", "#1d2026", 0.5), root, bevel=0.1)
+    win = fixed("buswin", "#9fd4f0", 0.1, 0.2)
+    for sx in (-1, 1):
+        for k in range(5):
+            box("BusWin", (0.1, 2.0, 1.4), (sx * 1.92, -5.0 + k * 2.5, 3.3), win, root, bevel=0.0)
+    box("BusWindshield", (3.3, 0.1, 1.8), (0, -7.02, 3.3), win, root, bevel=0.0)
+    for sy in (-4.6, 4.4):
+        for sx in (-1.7, 1.7):
+            cyl("BusWheel", 0.8, 0.5, (sx, sy, 0.8), fixed("tyre", "#1d2026", 0.8), root, axis="X", segs=14, bevel=0.0)
+
+
+def p_snow_pile(root):
+    """Snowbank Otto lands in: lumpy pile of snow, ~7 wide, 2.5 high."""
+    sculpt("SnowPile", [("ball", (6.5, 4.5, 2.6), (0, 0, 0.6), None), ("ball", (3.5, 3.0, 2.2), (1.6, -0.5, 1.2), None),
+                        ("ball", (3.0, 2.6, 2.0), (-1.8, 0.4, 1.0), None)], fixed("snowball", "#f7fbff", 0.7), root, voxel=0.12, smooth=6)
+
+
+STORY_PROPS = {"snow_pile": p_snow_pile, "jacket": p_jacket, "jacket_green": p_jacket_green, "jacket_blue": p_jacket_blue, "pickle": p_pickle,
+               "pickle_jacket": p_pickle_jacket, "snowman": p_snowman, "snowman_jacket": p_snowman_jacket,
+               "snowman_summer": p_snowman_summer, "cricket": p_cricket, "power_card": p_power_card, "dodgeball": p_dodgeball,
+               "trash_can": p_trash_can, "trash_lid": p_trash_lid, "jungle_gym": p_jungle_gym, "bus_town": p_bus_school}
+
+PROPS = ["mug", "toast", "broccoli", "tissue", "measuring_stick", "stop_paddle", "cupcake"] + list(STORY_PROPS)
 
 
 def backdrop(out_path):

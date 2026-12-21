@@ -1,0 +1,146 @@
+{
+ "name": "mp26b_mia_fog",
+ "duration": 0.9,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "glimmer_bay_snow",
+ "light": "snow_day",
+ "lines": [
+  37
+ ],
+ "line": 37,
+ "t_start": 62.976,
+ "t_end": 63.576,
+ "saturation": 0.34,
+ "actors": [
+  {
+   "id": "mia",
+   "asset": "cast/mia",
+   "wear": {
+    "skin": "#c68b62",
+    "hair": "#1fb5a8",
+    "hairTip": "#7ff0e0",
+    "hairRough": 0.38,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#8b5cf6",
+     "trim": "#7446e0"
+    },
+    "pants": {
+     "style": "track",
+     "color": "#3b6fd1",
+     "trim": "#3b6fd1"
+    },
+    "shoes": {
+     "color": "#ff5fa2",
+     "sole": "#ffffff",
+     "toe": "#ff7fb6",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": true
+    }
+   },
+   "pos": [
+    -6,
+    0,
+    1
+   ],
+   "rotY": 170,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cross_arms"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "sad"
+    }
+   ],
+   "puffs": 0.3,
+   "puffColor": "#ffffff",
+   "eyeGlow": [
+    {
+     "t": 0,
+     "v": 0.8
+    },
+    {
+     "t": 0.15,
+     "v": 0.2
+    },
+    {
+     "t": 0.25,
+     "v": 0.6
+    },
+    {
+     "t": 0.4,
+     "v": 0.0
+    }
+   ],
+   "eyeGlowColor": "#cfe6ff"
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.1,
+   "pos": [
+    -6.1,
+    4.5,
+    1.5999999999999996
+   ],
+   "color": "#eef6ff",
+   "n": 10,
+   "size": 0.4,
+   "spread": 0.5,
+   "life": 0.7
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -4.6,
+     3.8,
+     -7.5
+    ],
+    "target": [
+     -6.2,
+     3.6,
+     1
+    ],
+    "fov": 46,
+    "roll": 0
+   },
+   {
+    "t": 0.9,
+    "pos": [
+     -4.8,
+     3.8,
+     -6.6
+    ],
+    "target": [
+     -6.2,
+     3.6,
+     1
+    ],
+    "fov": 46,
+    "roll": 0
+   }
+  ],
+  "handheld": 0.25,
+  "bokeh": 0,
+  "focus": "mia.Head"
+ }
+}

@@ -37,6 +37,13 @@ export const LOOKS = {
     // background parts of the old daytime fair set that the city replaces (cartoon houses, hills, trees, stadium, hay)
     setStrip: '^(Building|Win|Hill|Crown|Trunk|Stand|Hay|LightPole[4-7]|PoleTop[4-7])',
   },
+  snow_day: { // the Big Freeze (Glimmer Bay snow set): ice-blue sky, cool white sun, pale haze
+    sky: { top: '#6fa8e0', hor: '#e6f2fc', sun: '#ffffff', cloud: '#f4f8fc', shadow: '#c4d2e2' }, sunDisk: [0.5, 0.3, -0.8],
+    fog: ['#e4eef8', 90, 360], exposure: 0.9,
+    sun: { color: '#eef5ff', intensity: 3.4, dir: [-0.5, 0.8, 0.55] },
+    rim: { color: '#cfe6ff', intensity: 2.2, dir: [0.55, 0.45, -0.7] },
+    hemi: { sky: '#dbe9ff', ground: '#c9d6e6', intensity: 0.7 }, env: 0.4, fill: 0.6,
+  },
   golden_hour: {
     sky: { top: '#3a5cb4', hor: '#ffb27a', sun: '#ffd9a0', cloud: '#ffe2c6', shadow: '#c58c8c' }, sunDisk: [0.45, 0.12, -0.88],
     fog: ['#e9a878', 45, 220], exposure: 1.0,

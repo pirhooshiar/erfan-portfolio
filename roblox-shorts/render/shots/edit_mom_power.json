@@ -1,0 +1,517 @@
+{
+ "name": "mom_power",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "lines": [
+  "In this town, your mom picks your superpower.",
+  "Jax's mom picked super speed. He's never late.",
+  "Mia's mom picked laser eyes. For toast.",
+  "Otto's mom picked \"eats his vegetables.\"",
+  "He's super strong. And super sad.",
+  "And me?",
+  "My mom picked... \"always has a jacket.\"",
+  "That's it. That's the whole power.",
+  "Jacket at the beach.",
+  "Jacket in the pool. I float now.",
+  "Jacket in dodgeball. Undefeated. Nothing gets through.",
+  "I unzip my jacket. Another jacket.",
+  "I unzip that one. Jacket.",
+  "I'm basically a jacket onion.",
+  "Want one? Secret code at the end. Free, for your avatar.",
+  "Every morning, Mom says, \"Take a jacket. Trust me.\" It's a heat wave.",
+  "Then came Power Day.",
+  "Kids flew. Kids threw lightning.",
+  "Otto lifted a bus. The driver waved.",
+  "Then me.",
+  "I walked on stage... and did a jacket.",
+  "Silence. One cricket.",
+  "Then the cricket left.",
+  "Jax laughed so hard, he was late. First time ever.",
+  "By lunch, I had a new name. Coat Boy.",
+  "\"Hey Coat Boy, it's ninety degrees!\"",
+  "\"Coat Boy, is that a jacket in your jacket?\"",
+  "...Yes.",
+  "So I quit.",
+  "I threw every jacket in the trash.",
+  "Turned around. Jacket.",
+  "That night I sat on the roof. Alone. Sweating.",
+  "Even the dog wouldn't sit with me. Too hot.",
+  "Next morning, Mom wore a scarf. In summer.",
+  "Then the weather kid sneezed.",
+  "Summer to snowstorm. In one second.",
+  "Every power in town? Useless.",
+  "Otto punched the blizzard. The blizzard won.",
+  "And me?",
+  "Toasty.",
+  "Unzip. Jacket. Unzip. Jacket.",
+  "It's not a closet. It's a factory.",
+  "I zipped up every kid in town.",
+  "Then the teachers. Then the dog.",
+  "Jax slid back in, frozen. I zipped him too.",
+  "\"Thanks... Coat Boy.\"",
+  "And this time, the whole town chanted it.",
+  "\"Coat Boy! Coat Boy!\"",
+  "Last, the snowman. He looked cold.",
+  "Mom walked by with cocoa. \"Told you.\"",
+  "A year later, the snowman's still here.",
+  "He won't take the jacket off.",
+  "So what power would YOUR mom pick for you?",
+  "Secret code: Coat Boy. Free in Blokko Hero HQ."
+ ],
+ "voice": {
+  "segments": [
+   [
+    0.0,
+    92.42
+   ]
+  ]
+ },
+ "shots": [
+  {
+   "file": "mp01_hook.mp4",
+   "dur": 1.8333,
+   "in": "cut"
+  },
+  {
+   "file": "mp02_jax_school.mp4",
+   "dur": 2.4667,
+   "in": "cut"
+  },
+  {
+   "file": "mp03_mia_toast.mp4",
+   "dur": 2.4667,
+   "in": "cut"
+  },
+  {
+   "file": "mp04_otto_gym.mp4",
+   "dur": 4.1666,
+   "in": "cut"
+  },
+  {
+   "file": "mp05_jacket_reveal.mp4",
+   "dur": 2.8667,
+   "in": "cut"
+  },
+  {
+   "file": "mp06_cu_benji.mp4",
+   "dur": 1.4667,
+   "in": "cut"
+  },
+  {
+   "file": "mp07_beach.mp4",
+   "dur": 1.1,
+   "in": "cut"
+  },
+  {
+   "file": "mp08_pool.mp4",
+   "dur": 1.8333,
+   "in": "cut"
+  },
+  {
+   "file": "mp09_dodgeball.mp4",
+   "dur": 2.5667,
+   "in": "cut"
+  },
+  {
+   "file": "mp10_onion.mp4",
+   "dur": 4.6333,
+   "in": "cut"
+  },
+  {
+   "file": "mp11_promo.mp4",
+   "dur": 2.8667,
+   "in": "cut"
+  },
+  {
+   "file": "mp12_trust_me.mp4",
+   "dur": 3.1333,
+   "in": "cut"
+  },
+  {
+   "file": "mp13_power_day.mp4",
+   "dur": 2.7667,
+   "in": "cut"
+  },
+  {
+   "file": "mp14_otto_bus.mp4",
+   "dur": 1.8,
+   "in": "cut"
+  },
+  {
+   "file": "mp15_benji_stage.mp4",
+   "dur": 2.4,
+   "in": "cut"
+  },
+  {
+   "file": "mp16_cricket.mp4",
+   "dur": 2.2333,
+   "in": "cut"
+  },
+  {
+   "file": "mp17_jax_late.mp4",
+   "dur": 2.4,
+   "in": "cut"
+  },
+  {
+   "file": "mp18_lunch.mp4",
+   "dur": 5.6667,
+   "in": "cut"
+  },
+  {
+   "file": "mp19_cu_yes.mp4",
+   "dur": 1.3,
+   "in": "cut"
+  },
+  {
+   "file": "mp20_trash.mp4",
+   "dur": 1.5,
+   "in": "cut"
+  },
+  {
+   "file": "mp21_jacket_again.mp4",
+   "dur": 1.2,
+   "in": "cut"
+  },
+  {
+   "file": "mp22_roof_dusk.mp4",
+   "dur": 4.2666,
+   "in": "cut"
+  },
+  {
+   "file": "mp23_scarf.mp4",
+   "dur": 2.1,
+   "in": "cut"
+  },
+  {
+   "file": "mp24_sneeze.mp4",
+   "dur": 1.4334,
+   "in": "cut"
+  },
+  {
+   "file": "mp25_freeze.mp4",
+   "dur": 1.9,
+   "in": "cut"
+  },
+  {
+   "file": "mp26a_lightning.mp4",
+   "dur": 0.6,
+   "in": "cut"
+  },
+  {
+   "file": "mp26b_mia_fog.mp4",
+   "dur": 0.6,
+   "in": "cut"
+  },
+  {
+   "file": "mp26c_jax_slide.mp4",
+   "dur": 0.6333,
+   "in": "cut"
+  },
+  {
+   "file": "mp26d_otto_punch.mp4",
+   "dur": 2.0333,
+   "in": "cut"
+  },
+  {
+   "file": "mp27_toasty.mp4",
+   "dur": 1.4,
+   "in": "cut"
+  },
+  {
+   "file": "mp28_factory.mp4",
+   "dur": 3.4667,
+   "in": "cut"
+  },
+  {
+   "file": "mp29_zip_line.mp4",
+   "dur": 2.8667,
+   "in": "cut"
+  },
+  {
+   "file": "mp30_jax_thaw.mp4",
+   "dur": 3.6,
+   "in": "cut"
+  },
+  {
+   "file": "mp31_chant.mp4",
+   "dur": 3.0,
+   "in": "cut"
+  },
+  {
+   "file": "mp32_snowman.mp4",
+   "dur": 1.9666,
+   "in": "cut"
+  },
+  {
+   "file": "mp33_cu_told_you.mp4",
+   "dur": 1.7334,
+   "in": "cut"
+  },
+  {
+   "file": "mp34_year_later.mp4",
+   "dur": 2.9,
+   "in": "cut"
+  },
+  {
+   "file": "mp35_end.mp4",
+   "dur": 5.2666,
+   "in": "cut"
+  }
+ ],
+ "tail": 1.2,
+ "sfx": [
+  {
+   "kind": "murmur",
+   "t0": 0.0,
+   "t1": 93.62,
+   "vol": 0.1
+  },
+  {
+   "kind": "chime",
+   "t": 0.75,
+   "vol": 0.4
+  },
+  {
+   "kind": "whoosh",
+   "t": 2.25,
+   "vol": 0.5
+  },
+  {
+   "kind": "click",
+   "t": 6.24,
+   "vol": 0.6
+  },
+  {
+   "kind": "thud",
+   "t": 9.52,
+   "vol": 0.4
+  },
+  {
+   "kind": "chime",
+   "t": 13.33,
+   "vol": 0.45
+  },
+  {
+   "kind": "murmur",
+   "t0": 15.41,
+   "t1": 16.19,
+   "vol": 0.25
+  },
+  {
+   "kind": "whoosh",
+   "t": 18.77,
+   "vol": 0.45
+  },
+  {
+   "kind": "thud",
+   "t": 20.37,
+   "vol": 0.35
+  },
+  {
+   "kind": "puff",
+   "t": 20.98,
+   "vol": 0.7
+  },
+  {
+   "kind": "puff",
+   "t": 22.77,
+   "vol": 0.7
+  },
+  {
+   "kind": "chime",
+   "t": 25.53,
+   "vol": 0.5
+  },
+  {
+   "kind": "murmur",
+   "t0": 31.53,
+   "t1": 35.85,
+   "vol": 0.32
+  },
+  {
+   "kind": "thud",
+   "t": 34.83,
+   "vol": 0.45
+  },
+  {
+   "kind": "whoosh",
+   "t": 36.99,
+   "vol": 0.3
+  },
+  {
+   "kind": "click",
+   "t": 39.59,
+   "vol": 0.45
+  },
+  {
+   "kind": "click",
+   "t": 39.81,
+   "vol": 0.45
+  },
+  {
+   "kind": "click",
+   "t": 40.03,
+   "vol": 0.45
+  },
+  {
+   "kind": "murmur",
+   "t0": 40.76,
+   "t1": 48.45,
+   "vol": 0.28
+  },
+  {
+   "kind": "thud",
+   "t": 51.01,
+   "vol": 0.55
+  },
+  {
+   "kind": "whoosh",
+   "t": 51.6,
+   "vol": 0.35
+  },
+  {
+   "kind": "puff",
+   "t": 59.9,
+   "vol": 0.9
+  },
+  {
+   "kind": "whoosh",
+   "t": 60.97,
+   "vol": 0.6
+  },
+  {
+   "kind": "thud",
+   "t": 64.63,
+   "vol": 0.5
+  },
+  {
+   "kind": "thud",
+   "t": 65.83,
+   "vol": 0.6
+  },
+  {
+   "kind": "puff",
+   "t": 67.77,
+   "vol": 0.7
+  },
+  {
+   "kind": "puff",
+   "t": 68.63,
+   "vol": 0.7
+  },
+  {
+   "kind": "ting",
+   "t": 70.6,
+   "vol": 0.7
+  },
+  {
+   "kind": "whoosh",
+   "t": 71.25,
+   "vol": 0.3
+  },
+  {
+   "kind": "whoosh",
+   "t": 71.7,
+   "vol": 0.3
+  },
+  {
+   "kind": "whoosh",
+   "t": 72.15,
+   "vol": 0.3
+  },
+  {
+   "kind": "whoosh",
+   "t": 72.6,
+   "vol": 0.3
+  },
+  {
+   "kind": "puff",
+   "t": 75.61,
+   "vol": 0.6
+  },
+  {
+   "kind": "murmur",
+   "t0": 77.69,
+   "t1": 80.80000000000001,
+   "vol": 0.45
+  },
+  {
+   "kind": "ting",
+   "t": 83.9,
+   "vol": 0.6
+  },
+  {
+   "kind": "chime",
+   "t": 89.27,
+   "vol": 0.55
+  }
+ ],
+ "music": {
+  "volume": 0.16,
+  "start": 0
+ },
+ "captions": {
+  "y": 0.6,
+  "size": 104
+ },
+ "cards": [
+  {
+   "t0": 4.84,
+   "t1": 8.77,
+   "y": 0.2,
+   "lines": [
+    {
+     "text": "FREE: Coat Boy's Endless Jacket",
+     "size": 46,
+     "color": "#ffcd40"
+    },
+    {
+     "text": "secret code at the end",
+     "size": 36,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 26.13,
+   "t1": 28.31,
+   "y": 0.2,
+   "lines": [
+    {
+     "text": "FREE avatar jacket",
+     "size": 52,
+     "color": "#ffcd40"
+    },
+    {
+     "text": "code at the end",
+     "size": 38,
+     "color": "#ffffff"
+    }
+   ]
+  }
+ ],
+ "card": {
+  "t0": 89.27,
+  "y": 0.3,
+  "lines": [
+   {
+    "text": "SECRET CODE: COATBOY",
+    "size": 70,
+    "color": "#ffcd40"
+   },
+   {
+    "text": "free Coat Boy's Endless Jacket",
+    "size": 50,
+    "color": "#ffffff"
+   },
+   {
+    "text": "Blokko Hero HQ on Roblox",
+    "size": 44,
+    "color": "#ffffff"
+   }
+  ]
+ }
+}

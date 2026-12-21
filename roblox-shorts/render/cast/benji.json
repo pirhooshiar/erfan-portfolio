@@ -78,5 +78,21 @@
   "pose": "shrug",
   "face": "grin"
  },
- "fx": {}
+ "fx": {},
+ "variants": {
+  "tee": {
+   "name": "Benji (no jacket)",
+   "look": "Benji after he throws every jacket away: royal-blue tee, jeans, same sneakers.",
+   "build": {
+    "garments": []
+   },
+   "wear": {
+    "top": {
+     "style": "tee",
+     "color": "#3f6fd8",
+     "trim": "#2f58b8"
+    }
+   }
+  }
+ }
 }

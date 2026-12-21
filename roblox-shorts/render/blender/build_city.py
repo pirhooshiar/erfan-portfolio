@@ -723,6 +723,11 @@ if __name__ == "__main__":
     only = [a for a in args if not a.endswith(".json")]
     CFG.update(json.load(open(cfgp)))
     R.seed(CFG["seed"])
+    if CFG.get("style") == "seaside":  # daytime seaside town (blender/city_seaside.py): set + variants, real-geometry windows
+        import city_seaside
+        for v in [None] + list(CFG.get("variants", {})):
+            city_seaside.build(CFG, OUT, v)
+        sys.exit(0)
     L.update({"lamps": [], "neon": [], "signals": [], "steam": [], "panels": [], "billboard": None, "holes": [], "beacons": [], "trees": [], "shops": []})
     for name, fn in (("car", car), ("bus", bus), ("tram", tram), ("umbrella", umbrella), ("set", lambda: build_set(cfgp))):
         if not only or name in only:

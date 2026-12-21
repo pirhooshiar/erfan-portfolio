@@ -1,0 +1,81 @@
+{
+ "id": "jax_mom",
+ "name": "Jax's Mom",
+ "series": "oneoff",
+ "role": "Picked super speed for Jax. Thumbs-up at the school door, always early.",
+ "look": "Light skin, platinum-blonde high ponytail, silver-blue windbreaker with white stripes, black leggings, white running shoes with blue soles, a stopwatch on a cord.",
+ "appears_in": [
+  "Mom Picks Your Power"
+ ],
+ "build": {
+  "scale": 1.0,
+  "body": {
+   "soft": true,
+   "shoes": "chunky",
+   "legs": "long",
+   "cuffs": true,
+   "head": 1.0,
+   "shoe_colors": {
+    "outsole": "#39b8ff",
+    "tongue": "#ffffff",
+    "heel": "#39b8ff"
+   }
+  },
+  "hair": {
+   "style": "high_pony",
+   "sleek": true,
+   "length": 1.0
+  },
+  "garments": [
+   {
+    "type": "collar",
+    "color": "#7a8496",
+    "zip": "#39b8ff",
+    "h": 0.3
+   }
+  ],
+  "accessories": [
+   {
+    "type": "whistle",
+    "color": "#e8edf3",
+    "cord": "#39b8ff"
+   }
+  ]
+ },
+ "wear": {
+  "skin": "#f1cdb0",
+  "hair": "#f2ead2",
+  "hairTip": "#ffffff",
+  "hairRough": 0.32,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "track",
+   "color": "#a9b8cc",
+   "trim": "#ffffff",
+   "cuff": "#8e98a8"
+  },
+  "pants": {
+   "style": "track",
+   "color": "#1f2128",
+   "trim": "#39b8ff"
+  },
+  "shoes": {
+   "color": "#ffffff",
+   "sole": "#39b8ff",
+   "toe": "#eaf6ff",
+   "stripe": "#39b8ff",
+   "lace": "#39b8ff"
+  },
+  "face": {
+   "freckles": false,
+   "lashes": true
+  }
+ },
+ "faces": {},
+ "signature": {
+  "pose": "cheer_one",
+  "face": "happy"
+ },
+ "fx": {}
+}

@@ -90,5 +90,21 @@
  "fx": {
   "eyeGlow": "one glint at the end (eyeGlowColor #fff2c0)",
   "prop": "cast/props/mug in the right hand"
+ },
+ "variants": {
+  "scarf": {
+   "name": "Mom (summer scarf)",
+   "look": "Mom in a big red-and-cream striped knitted scarf on a sunny day: she knows the freeze is coming.",
+   "build": {
+    "accessories": [
+     {
+      "type": "scarf",
+      "color": "#d8453a",
+      "stripe": "#f4f1ea",
+      "fringe_color": "#f4f1ea"
+     }
+    ]
+   }
+  }
  }
 }
