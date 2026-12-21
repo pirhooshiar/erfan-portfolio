@@ -14,6 +14,7 @@ import * as THREE from 'three';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 import { createStage } from './scene.js';
 import { mergeWear } from './wardrobe.js';
+import { powerRows, powerActors, sampleState, findLandings, isBoo } from './powers.js';
 const q = new URLSearchParams(location.search);
 const shot = await (await fetch('/shots/' + q.get('shot') + '.json')).json();
 q.set('origLook', shot.light || '');
@@ -48,8 +49,10 @@ const nodes = [], meta = {};
 let n = 0;
 const actorOf = new Map();
 for (const id in actors) actors[id].root.traverse((o) => actorOf.set(o, id));
+const fxObjs = []; // sprites + points (sparkles, halo, boo puffs, bursts, aura, embers, glove glow): baked per frame as quads
 scene.traverse((o) => {
   if (o === scene) return;
+  if ((o.isSprite || o.isPoints) && o.material && o.material.map) fxObjs.push(o);
   if (skipOf(o)) { skipped.add(o.type + ':' + (o.name || '?')); o.visible = false; return; }
   const orig = o.name || o.type;
   const name = 'N' + (n++);
@@ -68,7 +71,7 @@ scene.traverse((o) => {
 const B = (o) => o.userData.bakeName;
 const dyn = nodes.filter((o) => ['FaceDecal', 'CounterScreen'].includes(meta[B(o)].orig));
 
-window.bakeInfo = () => ({ name: shot.name, fps: shot.fps, size: shot.size, duration: shot.duration, light: shot.light, castSwapped: swapped,
+window.bakeInfo = () => ({ name: shot.name, powers: POWERS, fps: shot.fps, size: shot.size, duration: shot.duration, light: shot.light, castSwapped: swapped,
   camera: { bokeh: shot.camera.bokeh ?? 4, focusRange: shot.camera.focusRange ?? 1.1 }, skipped: [...skipped].slice(0, 200), nodes: nodes.length });
 
 window.bakeExport = async (t) => {
@@ -99,8 +102,57 @@ function imageOf(o) {
   return imgId.get(url);
 }
 const r5 = (v) => Math.round(v * 1e5) / 1e5;
+const r4 = (v) => Math.round(v * 1e4) / 1e4;
+// FX textures (canvas-drawn sprites: glint, soft glow, puff, streak, ring, dot) -> fxtex ids, written as PNGs
+const fxTexId = new Map(), fxTex = {};
+function fxTexOf(t) {
+  if (!fxTexId.has(t)) {
+    const c = document.createElement('canvas'); c.width = t.image.width; c.height = t.image.height;
+    c.getContext('2d').drawImage(t.image, 0, 0); // as drawn: canvas top = quad top (flipY texture on a sprite)
+    const id = 'fx' + fxTexId.size; fxTexId.set(t, id); fxTex[id] = c.toDataURL('image/png');
+  }
+  return fxTexId.get(t);
+}
+const POWERS = q.get('powers') !== '0'; // cinematic power FX (web/powers.js); off = plain port of the Three.js sprites
+const puffSprites = new Set(); // with powers on, boo puffs are redrawn as dark popping clouds (powers.js)
+if (POWERS) for (const id in actors) if (isBoo(actors[id])) actors[id].fx.puffs.traverse((o) => puffSprites.add(o));
+const shown = (o) => { for (let p = o.parent; p; p = p.parent) if (!p.visible) return false; return true; };
+const _v = new THREE.Vector3();
+// one row per visible quad, Three.js world space: [tex, additive, x, y, z, sizeX, sizeY, r, g, b, opacity] (linear colour)
+function fxRows() {
+  const rows = [], tanH = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
+  for (const o of fxObjs) {
+    const m = o.material; if (puffSprites.has(o) || !shown(o) || !(m.opacity > 0.003)) continue;
+    const tex = fxTexOf(m.map), add = m.blending === THREE.AdditiveBlending ? 1 : 0, c = m.color, e = o.matrixWorld.elements;
+    if (o.isSprite) {
+      const sx = Math.hypot(e[0], e[1], e[2]) , sy = Math.hypot(e[4], e[5], e[6]);
+      if (sx < 1e-4 || sy < 1e-4) continue;
+      _v.setFromMatrixPosition(o.matrixWorld);
+      rows.push([tex, add, r4(_v.x), r4(_v.y), r4(_v.z), r4(sx), r4(sy), r4(c.r), r4(c.g), r4(c.b), r4(m.opacity)]);
+    } else { // THREE.Points: size attenuation -> world size = size * tan(fov/2) (gl_PointSize = size * (h/2) / depth)
+      const P = o.geometry.attributes.position, sz = m.sizeAttenuation ? m.size * tanH : m.size * 0.01;
+      for (let i = 0; i < P.count; i++) {
+        if (P.getY(i) < -500) continue; // parked off-screen = off
+        _v.fromBufferAttribute(P, i).applyMatrix4(o.matrixWorld);
+        rows.push([tex, add, r4(_v.x), r4(_v.y), r4(_v.z), r4(sz), r4(sz), r4(c.r), r4(c.g), r4(c.b), r4(m.opacity)]);
+      }
+    }
+  }
+  return rows;
+}
 window.bakeFrames = (f0, f1, step = 1) => {
   const frames = [], mats = [];
+  // powers pre-pass from frame 0 (so trails/landings/ash are the same whatever range is baked)
+  const hist = {}, pids = POWERS ? powerActors(actors) : [];
+  const total = Math.round(shot.duration * shot.fps);
+  if (pids.length) {
+    for (const id of pids) hist[id] = [];
+    for (let f = 0; f <= Math.min(total - 1, f1 + 3); f++) {
+      animate(f / shot.fps); scene.updateMatrixWorld(true);
+      for (const id of pids) hist[id].push(sampleState(actors[id]));
+    }
+    for (const id of pids) hist[id].landings = findLandings(hist[id], shot.fps);
+  }
   for (let f = f0; f <= f1 + 1e-9; f += step) {
     const t = f / shot.fps;
     animate(t); scene.updateMatrixWorld(true); camera.updateMatrixWorld(true);
@@ -108,14 +160,17 @@ window.bakeFrames = (f0, f1, step = 1) => {
     const fp = stage.focusPoint();
     const fx = {};
     for (const id in actors) { const U = actors[id].U; if (U.gray.value || U.glow.value) fx[id] = [r5(U.gray.value), r5(U.glow.value)]; }
+    const glove = {}; // Max's glove: emissive gold intensity per actor (the glow sprite itself is in sprites)
+    for (const id in actors) { const G = actors[id].fx.glove; if (G && G.mats.length) glove[id] = r4(G.mats[0].emissiveIntensity); }
     frames.push({ f: r5(f), t: r5(t), cam: { pos: camera.position.toArray().map(r5), quat: camera.quaternion.toArray().map(r5), fov: r5(camera.fov),
-      focus: r5(camera.position.distanceTo(fp)) }, dyn: Object.fromEntries(dyn.map((o) => [B(o), imageOf(o)])), fx });
+      focus: r5(camera.position.distanceTo(fp)) }, dyn: Object.fromEntries(dyn.map((o) => [B(o), imageOf(o)])), fx, glove,
+      sprites: fxRows().concat(POWERS ? powerRows({ t, f: Math.round(f), fps: shot.fps, actors, camera, hist, texId: fxTexOf }) : []) });
   }
   // keep only nodes that move inside the range
   const moving = [];
   nodes.forEach((o, i) => { if (mats.some((M) => M[i].some((v, k) => Math.abs(v - mats[0][i][k]) > 1e-5))) moving.push(i); });
   frames.forEach((F, j) => { F.m = moving.map((i) => mats[j][i]); });
-  return { moving: moving.map((i) => B(nodes[i])), frames, images: imgs, meta,
+  return { moving: moving.map((i) => B(nodes[i])), frames, images: imgs, meta, fxTex,
     actorsFx: Object.fromEntries(Object.entries(actors).map(([id, A]) => [id, Object.keys(A.fx)]).filter(([, v]) => v.length)) };
 };
 window.ready = true;

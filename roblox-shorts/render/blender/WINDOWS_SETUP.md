@@ -61,6 +61,7 @@ Then cut as before: `python3 edit.py shots/edit_part1_v2.json --shots out/eevee 
 | `--haze` / `--no-bloom` | distance haze from the mist pass (off by default) / no bloom |
 | `--no-textures` | procedural materials even if textures exist |
 | `--rebake` | re-run the Three.js bake (after editing the shot JSON) |
+| `--no-powers` | plain port of the Three.js sprite FX, without the cinematic power FX (web/powers.js) |
 | `--engine cycles --device HIP --samples 64` | Cycles fallback on the Radeon (HIP), slower but path traced |
 
 ## Notes / troubleshooting
@@ -72,7 +73,15 @@ Then cut as before: `python3 edit.py shots/edit_part1_v2.json --shots out/eevee 
 - Exposure: AgX "Medium High Contrast", sun 4.2 + rim 1.6, toon sky ~1.0. If it looks washed out, the usual cause is
   a different view transform; check the log line `scene built ... f/...` and do not raise sky strength.
 - Edited a shot JSON? Use `--rebake` (the bake is cached in `out/bake/<shot>/` and reused while it covers the range).
-- Not ported yet from Three.js: sprite/point FX (sparkles, halo, boo puffs, bursts, embers, aura, glove glow sprite).
-  The bake prints which actors use them. Gray drain and gold rim glow are ported (material nodes).
-- The city looks (`fair_dusk`, `rain_night`) are replaced by the sunny look (`--look sunny_day`, the default):
+- FX: every Three.js sprite/point (sparkles, halo, boo puffs, candy bursts, embers, aura, glove glow sprite) is baked per
+  frame by `web/bake.html` (positions, sizes, colours, opacity from the same fx.js code) and replayed as camera-facing
+  emissive quads (pooled objects, bloom). On top, `web/powers.js` adds the cinematic powers (default on; `--no-powers`
+  for the plain port): Max gold aura + light rays + rising wisps + swirling glints, flight trail, landing shockwave +
+  dust, crackling glove arcs; Gloom smoke tendrils, shadow aura, violet eyes, ash falling off while he grays, gold chest
+  spark when cheered; boo puffs as dark toon clouds that pop. Gray drain, gold rim glow and glove emission are material
+  nodes. Strength knobs: `FX_GAIN_ADD`, `FX_TINT`, `FX_GAIN_PUFF` at the top of the FX section in `eevee_shot.py`.
+- Edit: `edit.py` concats the shot MP4s as they are, so render the finals at full size (no `--res`) to match parallel.js.
+- Shots lit `snow_day` (Big Freeze, Glimmer Bay snow set) get the Eevee snow look automatically: ice-blue sky, cool
+  white sun, snow-field ground, exposure -0.12. Everything else gets the sunny look.
+- The city looks (`fair_dusk`, `rain_night`) are replaced by the sunny look (`--look sunny_day`):
   the fair set keeps its daytime backdrop (houses, hills, trees). `--look keep` bakes the city too, but lighting stays daytime.

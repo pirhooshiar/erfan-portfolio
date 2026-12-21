@@ -77,18 +77,20 @@ def parse():
     p.add_argument("--device", default="CPU")
     p.add_argument("--bake", default=None)
     p.add_argument("--rebake", action="store_true")
-    p.add_argument("--look", default="sunny_day")
+    p.add_argument("--look", default=None, help="sunny_day (default) | snow_day (default for shots lit snow_day)")
     p.add_argument("--fstop", type=float, default=None)
     p.add_argument("--motion-blur", action="store_true")
     p.add_argument("--hdri", default=None)
     p.add_argument("--sky", default="toon", choices=["toon", "physical"])
     p.add_argument("--no-cast", action="store_true")
+    p.add_argument("--no-powers", action="store_true", help="plain Three.js sprite FX, no cinematic powers (web/powers.js)")
     p.add_argument("--haze", action="store_true")
     p.add_argument("--skip-existing", action="store_true", help="keep frames already rendered (resume after a crash)")
     p.add_argument("--no-bloom", action="store_true")
     p.add_argument("--no-textures", action="store_true")
     p.add_argument("--jpg", action="store_true")
     p.add_argument("--save-blend", default=None)
+    p.add_argument("--no-dress", action="store_true", help="skip blender/set_dress.py (town + extra fair dressing)")
     return p.parse_args(argv)
 
 
@@ -100,11 +102,12 @@ def ensure_bake(a, shot, f0, f1):
     if ok:
         with open(fj, encoding="utf-8") as fh:
             head = json.load(fh)
-        ok = head["f0"] <= f0 and head["f1"] >= f1 and head.get("look") == a.look and head.get("cast", False) == (not a.no_cast)
+        ok = head["f0"] <= f0 and head["f1"] >= f1 and head.get("look") == a.look and head.get("cast", False) == (not a.no_cast) \
+            and "fxTex" in head and head.get("powers", True) == (not a.no_powers)  # older bakes (no FX) get redone
     if not ok:
         node = os.environ.get("NODE", shutil.which("node") or "node")
         cmd = [node, os.path.join(HERE, "bake_shot.js"), os.path.abspath(a.shot), "--frames", f"{f0}-{f1}",
-               "--look", a.look, "--out", bdir] + (["--no-cast"] if a.no_cast else [])
+               "--look", a.look, "--out", bdir] + (["--no-cast"] if a.no_cast else []) + (["--no-powers"] if a.no_powers else [])
         print("baking:", " ".join(cmd))
         subprocess.run(cmd, check=True, cwd=ROOT)
     with open(fj, encoding="utf-8") as fh:
@@ -281,8 +284,21 @@ def style_materials(use_tex):
                 setp(m, shadow_method="NONE")
 
 
-def add_ground(use_tex):
-    """Plaza disc (paving) + grass field, like web/scene.js ground()."""
+def add_ground(use_tex, snow=False):
+    """Plaza disc (paving) + grass field, like web/scene.js ground(); snow: one bright snow field instead."""
+    if snow:
+        bpy.ops.mesh.primitive_plane_add(size=800, location=(0, 0, -0.01))
+        g = bpy.context.object; g.name = "Snow"
+        m = bpy.data.materials.new("snow"); use_nodes(m)
+        b = bsdf_of(m); b.inputs["Base Color"].default_value = hexrgb("#f2f6fb"); b.inputs["Roughness"].default_value = 0.8
+        setp(b.inputs["Specular IOR Level"], default_value=0.3)
+        nt = m.node_tree
+        tc = nt.nodes.new("ShaderNodeTexCoord"); nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 0.6
+        nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+        bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.15
+        nt.links.new(nz.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+        g.data.materials.append(m)
+        return
     bpy.ops.mesh.primitive_circle_add(vertices=96, radius=60, fill_type="NGON", location=(0, 0, 0.0))
     plaza = bpy.context.object; plaza.name = "Plaza"
     mp = bpy.data.materials.new("plaza"); use_nodes(mp)
@@ -301,6 +317,13 @@ LOOKS = {  # mirrors web/scene.js LOOKS.sunny_day (Three.js directions)
                   "rim_dir": [0.55, 0.45, -0.7], "rim_col": "#ffe0b0", "rim_w": 1.6,
                   "fog": "#f1e4cf", "fog_range": [120, 420], "cloud": "#ffffff", "cloud_shadow": "#b9c9de", "cloud_k": 1.6,
                   "sky_top": "#2f7fe0", "sky_hor": "#bfe0fb", "sky_k": 1.0, "amb_neutral": 0.55, "amb_col": "#e8e2d8"},
+    # the Big Freeze (web/scene.js LOOKS.snow_day): ice-blue sky, cool white sun (Three 3.4 vs 3.9 sunny), pale haze;
+    # a touch less exposure so snow stays white (not clipped) and never goes grey: ground is a bright snow field
+    "snow_day": {"sun_dir": [-0.5, 0.8, 0.55], "sun_col": "#eef5ff", "sun_w": 3.7, "sky_w": 0.32,
+                 "rim_dir": [0.55, 0.45, -0.7], "rim_col": "#cfe6ff", "rim_w": 1.5,
+                 "fog": "#e4eef8", "fog_range": [90, 360], "cloud": "#f4f8fc", "cloud_shadow": "#c4d2e2", "cloud_k": 1.5,
+                 "sky_top": "#6fa8e0", "sky_hor": "#e6f2fc", "sky_k": 1.0, "amb_neutral": 0.5, "amb_col": "#e4ecf6",
+                 "exposure": -0.12, "snow": True},
 }
 
 
@@ -570,6 +593,132 @@ def actor_fx_nodes(actor_id):
     return hooks
 
 
+FX_GAIN_ADD = 1.3   # additive sprites (sparkles, halo, aura, glove glow): a bit stronger than Three.js so they read in sun
+FX_TINT = 0.65      # share of a glow sprite that is laid over (not added): keeps its colour saturated in sunlight
+FX_GAIN_PUFF = 1.0  # normal-blend sprites (boo puffs, candy bursts): unlit colour, like SpriteMaterial
+
+
+def fx_material(name, img, additive):
+    """Unlit sprite material driven by the object colour (rgb = tint, alpha = opacity), like a Three.js SpriteMaterial.
+    additive: Transparent + Emission (adds light, order-free); else alpha-over of the unlit colour."""
+    m = bpy.data.materials.new(name)
+    use_nodes(m)
+    nt = m.node_tree
+    nt.nodes.clear()
+    N = nt.nodes.new
+    out = N("ShaderNodeOutputMaterial")
+    tx = N("ShaderNodeTexImage"); tx.image = img; tx.extension = "CLIP"
+    ob = N("ShaderNodeObjectInfo")
+    al = N("ShaderNodeMath"); al.operation = "MULTIPLY"
+    nt.links.new(tx.outputs["Alpha"], al.inputs[0]); nt.links.new(ob.outputs["Alpha"], al.inputs[1])
+    col = N("ShaderNodeVectorMath"); col.operation = "MULTIPLY"
+    nt.links.new(tx.outputs["Color"], col.inputs[0]); nt.links.new(ob.outputs["Color"], col.inputs[1])
+    em = N("ShaderNodeEmission")
+    tr = N("ShaderNodeBsdfTransparent")
+    if additive:  # "glow": additive light + a little alpha-over tint so gold stays gold on a bright daylight background
+        pm = N("ShaderNodeVectorMath"); pm.operation = "SCALE"
+        nt.links.new(col.outputs[0], pm.inputs[0]); nt.links.new(al.outputs[0], pm.inputs["Scale"])
+        nt.links.new(pm.outputs[0], em.inputs["Color"])
+        em.inputs["Strength"].default_value = FX_GAIN_ADD
+        tf = N("ShaderNodeMath"); tf.operation = "MULTIPLY"; tf.inputs[1].default_value = FX_TINT
+        nt.links.new(al.outputs[0], tf.inputs[0])
+        et = N("ShaderNodeEmission"); nt.links.new(col.outputs[0], et.inputs["Color"])
+        tint = N("ShaderNodeMixShader")
+        nt.links.new(tf.outputs[0], tint.inputs["Fac"])
+        nt.links.new(tr.outputs[0], tint.inputs[1]); nt.links.new(et.outputs[0], tint.inputs[2])
+        sh = N("ShaderNodeAddShader")
+        nt.links.new(tint.outputs[0], sh.inputs[0]); nt.links.new(em.outputs[0], sh.inputs[1])
+    else:
+        nt.links.new(col.outputs[0], em.inputs["Color"])
+        em.inputs["Strength"].default_value = FX_GAIN_PUFF
+        sh = N("ShaderNodeMixShader")
+        nt.links.new(al.outputs[0], sh.inputs["Fac"])
+        nt.links.new(tr.outputs[0], sh.inputs[1]); nt.links.new(em.outputs[0], sh.inputs[2])
+    nt.links.new(sh.outputs[0], out.inputs["Surface"])
+    setp(m, surface_render_method="BLENDED", blend_method="BLEND", use_transparent_shadow=True, shadow_method="NONE",
+         use_backface_culling=False, show_transparent_back=True, use_transparency_overlap=True)
+    return m
+
+
+class SpriteFX:
+    """Three.js sprites/points (sparkles, halo, boo puffs, bursts, aura, embers, glove glow) baked per frame by
+    bake.html as rows [tex, additive, x, y, z, sx, sy, r, g, b, opacity]; replayed as camera-facing quads from a
+    pool per (texture, blend), so timing and placement are the Three.js code's own."""
+
+    def __init__(self, bdir, data, frames):
+        self.pools = {}
+        tex = data.get("fxTex") or {}
+        if not tex:
+            return
+        need = {}
+        for F in frames:
+            cnt = {}
+            for r in F.get("sprites", []):
+                k = (r[0], r[1]); cnt[k] = cnt.get(k, 0) + 1
+            for k, v in cnt.items():
+                need[k] = max(need.get(k, 0), v)
+        if not need:
+            return
+        me = bpy.data.meshes.new("fx_quad")
+        me.from_pydata([(-0.5, -0.5, 0), (0.5, -0.5, 0), (0.5, 0.5, 0), (-0.5, 0.5, 0)], [], [(0, 1, 2, 3)])
+        uv = me.uv_layers.new(name="UVMap")
+        for i, c in enumerate([(0, 0), (1, 0), (1, 1), (0, 1)]):
+            uv.data[i].uv = c
+        col = bpy.data.collections.new("FX")
+        bpy.context.scene.collection.children.link(col)
+        for (tid, add), n in need.items():
+            img = bpy.data.images.load(os.path.join(bdir, tex[tid]), check_existing=True)
+            img.alpha_mode = "STRAIGHT"
+            mat = fx_material(f"fx_{tid}_{'add' if add else 'over'}", img, add)
+            if not me.materials:
+                me.materials.append(None)  # one slot, filled per object (shared quad mesh)
+            pool = []
+            for i in range(n):
+                o = bpy.data.objects.new(f"fx_{tid}_{add}_{i}", me)
+                col.objects.link(o)
+                o.material_slots[0].link = "OBJECT"
+                o.material_slots[0].material = mat
+                setp(o, visible_shadow=False)
+                o.rotation_mode = "QUATERNION"
+                o.scale = (0, 0, 0)
+                pool.append(o)
+            self.pools[(tid, add)] = pool
+        print(f"FX: {sum(len(p) for p in self.pools.values())} sprite quads in {len(self.pools)} pools")
+
+    def apply(self, F, cam_q):
+        if not self.pools:
+            return
+        used = {k: 0 for k in self.pools}
+        cam_i = cam_q.inverted()
+        for row in F.get("sprites", []):
+            tid, add, x, y, z, sx, sy, r, g, b, op = row[:11]
+            k = (tid, add)
+            pool = self.pools.get(k)
+            if pool is None or used[k] >= len(pool):
+                continue
+            o = pool[used[k]]; used[k] += 1
+            o.location = (x, -z, y)
+            if len(row) > 11:  # orient: 0 camera-facing rotated, 1 flat with normal d, 2 camera-facing along d
+                mode, dx, dy, dz, rot = row[11:16]
+                d = Vector((dx, -dz, dy))
+                if mode == 1:
+                    o.rotation_quaternion = d.to_track_quat("Z", "Y") @ Quaternion((0, 0, 1), rot)
+                elif mode == 2:
+                    dc = cam_i @ d
+                    o.rotation_quaternion = cam_q @ Quaternion((0, 0, 1), math.atan2(-dc.x, dc.y))
+                else:
+                    o.rotation_quaternion = cam_q @ Quaternion((0, 0, 1), rot)
+            else:
+                o.rotation_quaternion = cam_q
+            o.scale = (sx, sy, 1)
+            o.color = (r, g, b, min(1.0, op))
+        for k, pool in self.pools.items():
+            for o in pool[used[k]:]:
+                if o.scale[0] != 0:
+                    o.scale = (0, 0, 0)
+                    o.color = (0, 0, 0, 0)
+
+
 class Replay:
     def __init__(self, bdir, data, cam, fstop):
         self.d = data
@@ -596,6 +745,19 @@ class Replay:
                 self.dyn[name] = n
         fx_ids = {k for F in data["frames"] for k in F["fx"]}
         self.fx = {aid: actor_fx_nodes(aid) for aid in fx_ids}
+        self.sprites = SpriteFX(bdir, data, data["frames"])
+        # Max's glove: emissive gold that grows with gloveGlow (glove_gold / button_gold materials of that actor)
+        self.glove = {}
+        for aid in {k for F in data["frames"] for k in F.get("glove", {})}:
+            ms = [m for m in bpy.data.materials if m.node_tree and m.name.startswith("act_" + aid + "__")
+                  and m.name.split("__", 1)[1].startswith(("glove_gold", "button_gold"))]
+            bs = [b for b in (bsdf_of(m) for m in ms) if b]
+            for b in bs:
+                for l in list(b.inputs["Emission Strength"].links):
+                    m_nt = l.id_data; m_nt.links.remove(l)
+                b.inputs["Emission Color"].default_value = hexrgb("#ffb52e")
+            self.glove[aid] = bs
+            print(f"glove glow: {aid} {len(bs)} materials")
 
     def apply(self, fr):
         k = self.keys
@@ -627,6 +789,11 @@ class Replay:
                 hsv.inputs["Saturation"].default_value = 1 - gray
                 hsv.inputs["Value"].default_value = 1 - 0.15 * gray
                 gm.inputs[1].default_value = glow * 1.6
+        for aid, bs in self.glove.items():
+            v = F.get("glove", {}).get(aid, 0.2)
+            for b in bs:
+                b.inputs["Emission Strength"].default_value = v
+        self.sprites.apply(F, M.to_quaternion())
 
 
 # ------------------------------------------------------------------ main
@@ -637,6 +804,7 @@ def main():
         shot = json.load(fh)
     total = round(shot["duration"] * shot["fps"])
     f0, f1 = (int(v) for v in (a.frames or f"0-{total - 1}").split("-"))
+    a.look = a.look or ("snow_day" if shot.get("light") == "snow_day" else "sunny_day")  # else the sunny look
     bdir, data = ensure_bake(a, shot, f0, f1)
     W, H = shot.get("size", [1080, 1920])
     if a.res:
@@ -660,7 +828,7 @@ def main():
     if use_tex and not os.path.isdir(TEXDIR):
         print("note: blender/textures/ missing (run blender/fetch_textures.py); using procedural materials")
     style_materials(use_tex)
-    add_ground(use_tex)
+    add_ground(use_tex, snow=look.get("snow", False))
     build_world(look, a.hdri, a.sky)
     add_lights(look)
     bokeh = data.get("camera", {}).get("bokeh", 4)
@@ -668,7 +836,10 @@ def main():
     cam = make_camera(shot, fstop)
     setup_render(scene, a, shot, (W, H))
     compositor(scene, look, bloom=not a.no_bloom, haze=a.haze)
+    scene.view_settings.exposure = look.get("exposure", 0.0)
     rp = Replay(bdir, data, cam, fstop)
+    if not a.no_dress:  # town round the fair + more fair life (blender/set_dress.py), clear of every camera->actor line
+        sys.path.insert(0, HERE); __import__("set_dress").dress(scene, data, a)
     scene.frame_start, scene.frame_end = f0, f1
 
     def on_frame(sc, *_):

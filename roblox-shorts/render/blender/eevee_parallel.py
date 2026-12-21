@@ -46,11 +46,20 @@ def main():
             s = json.load(fh)
         total = round(s["duration"] * s["fps"])
         bake = os.path.join(ROOT, "out", "bake", s["name"])
-        if not os.path.exists(os.path.join(bake, "frames.json")) or "--rebake" in extra:
+        look = extra[extra.index("--look") + 1] if "--look" in extra else ("snow_day" if s.get("light") == "snow_day" else "sunny_day")
+        fj = os.path.join(bake, "frames.json")
+        stale = True
+        if os.path.exists(fj):  # same checks as eevee_shot.py ensure_bake (else every worker would re-bake)
+            with open(fj, encoding="utf-8") as fh:
+                head = json.load(fh)
+            stale = head["f0"] > 0 or head["f1"] < total - 1 or "fxTex" not in head \
+                or head.get("powers", True) == ("--no-powers" in extra) or head.get("cast", False) == ("--no-cast" in extra) \
+                or head.get("look") != look
+        if stale or "--rebake" in extra:
             print("bake", s["name"])  # once per shot, before the workers start
-            look = extra[extra.index("--look") + 1] if "--look" in extra else "sunny_day"
             cmd = [node, os.path.join(HERE, "bake_shot.js"), sp, "--frames", f"0-{total - 1}", "--look", look, "--out", bake]
-            subprocess.run(cmd + (["--no-cast"] if "--no-cast" in extra else []), check=True, cwd=ROOT)
+            cmd += [x for x in ("--no-cast", "--no-powers") if x in extra]
+            subprocess.run(cmd, check=True, cwd=ROOT)
         out = os.path.join(os.path.abspath(a.out), s["name"])
         r0, r1 = (int(v) for v in a.frames.split("-")) if a.frames else (0, total - 1)
         span = r1 - r0 + 1
