@@ -1,0 +1,273 @@
+{
+ "name": "s32_walkie_button",
+ "duration": 3.42,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "p1v4/lair",
+ "light": "lair",
+ "ground": false,
+ "dress": false,
+ "t_start": 73.54,
+ "t_end": 76.66,
+ "saturation": 0.34,
+ "lights": [
+  {
+   "pos": [
+    8.5,
+    5.0,
+    -10.0
+   ],
+   "color": "#ffd25a",
+   "intensity": 70,
+   "dist": 22
+  },
+  {
+   "pos": [
+    -6.0,
+    9.0,
+    -6.0
+   ],
+   "color": "#ffe0a0",
+   "intensity": 40,
+   "dist": 30
+  },
+  {
+   "pos": [
+    0,
+    10,
+    -12
+   ],
+   "color": "#ffe9b0",
+   "intensity": 90,
+   "dist": 40
+  }
+ ],
+ "actors": [
+  {
+   "id": "kai",
+   "asset": "cast/kai",
+   "wear": {
+    "skin": "#e9b48f",
+    "hair": "#dde1e8",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f08a1e",
+    "acc2": "#17181d",
+    "top": {
+     "style": "zip_jacket",
+     "color": "#17181d",
+     "stripe": "#f08a1e",
+     "tee": "#f4f4f2",
+     "cuff": "#1f2026",
+     "collar": "#1d1e24"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#3a3f4a",
+     "hem": "#353a44"
+    },
+    "shoes": {
+     "color": "#f08a1e",
+     "sole": "#f6f2ea",
+     "toe": "#ff9d3a",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    3.4,
+    0,
+    -8.0
+   ],
+   "rotY": -140,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "walkie"
+    },
+    {
+     "t": 0.16,
+     "pose": "tired_hold",
+     "blend": 0.55
+    },
+    {
+     "t": 1.16,
+     "pose": "walkie",
+     "blend": 0.55
+    }
+   ],
+   "props": [
+    {
+     "asset": "cast/props/walkie",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -1.75,
+      0.35
+     ],
+     "rot": [
+      0,
+      0,
+      180
+     ],
+     "show": [
+      [
+       0,
+       99
+      ]
+     ]
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 0
+    },
+    {
+     "t": 0.16,
+     "yaw": 8,
+     "pitch": 16
+    },
+    {
+     "t": 1.3599999999999999,
+     "yaw": 0,
+     "pitch": 0
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "gritted"
+    },
+    {
+     "t": 1.63,
+     "face": "determined_grin"
+    },
+    {
+     "t": 2.41,
+     "face": "smug_grin"
+    }
+   ],
+   "talk": [
+    [
+     0.06,
+     0.14,
+     1
+    ],
+    [
+     0.16,
+     0.34,
+     2
+    ],
+    [
+     0.36,
+     0.44,
+     1
+    ],
+    [
+     0.48,
+     0.66,
+     2
+    ],
+    [
+     0.7,
+     0.78,
+     1
+    ],
+    [
+     0.82,
+     0.94,
+     1
+    ],
+    [
+     0.98,
+     1.24,
+     1
+    ],
+    [
+     1.38,
+     1.62,
+     2
+    ],
+    [
+     1.68,
+     1.96,
+     1
+    ],
+    [
+     2.08,
+     2.16,
+     1
+    ],
+    [
+     2.2,
+     2.42,
+     1
+    ],
+    [
+     2.46,
+     3.06,
+     3
+    ],
+    [
+     3.18,
+     3.28,
+     1
+    ],
+    [
+     3.34,
+     3.42,
+     1
+    ]
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -5.7,
+     4.58,
+     -14.5
+    ],
+    "target": [
+     3.4,
+     3.8,
+     -8.0
+    ],
+    "fov": 46,
+    "roll": 0
+   },
+   {
+    "t": 3.42,
+    "pos": [
+     -4.65,
+     4.49,
+     -13.75
+    ],
+    "target": [
+     3.4,
+     3.8,
+     -8.0
+    ],
+    "fov": 46,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.15,
+  "focus": "kai.Head",
+  "bokeh": 0
+ }
+}

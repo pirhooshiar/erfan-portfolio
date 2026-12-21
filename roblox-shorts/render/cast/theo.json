@@ -83,5 +83,14 @@
  },
  "fx": {
   "string": "WristString glows gold (fixed emissive); pocket glow easter egg = point light (see NEEDS.md)"
+ },
+ "variants": {
+  "p1": {
+   "name": "Theo (no string)",
+   "look": "Theo without the glowing wrist string (Part 1 v4: Kai's best friend).",
+   "build": {
+    "accessories": []
+   }
+  }
  }
 }

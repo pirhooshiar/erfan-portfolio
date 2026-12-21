@@ -90,6 +90,7 @@ def parse():
     p.add_argument("--no-textures", action="store_true")
     p.add_argument("--jpg", action="store_true")
     p.add_argument("--save-blend", default=None)
+    p.add_argument("--fast", action="store_true", help="daily preset: no raytracing/fast GI, smaller shadow maps, no overscan")
     p.add_argument("--no-dress", action="store_true", help="skip blender/set_dress.py (town + extra fair dressing)")
     return p.parse_args(argv)
 
@@ -263,6 +264,9 @@ SET_SURF = {  # set material name -> (kind, texture size in studs)
 }
 
 
+EXTRA_SURF = {}
+
+
 def style_materials(use_tex):
     for m in bpy.data.materials:
         if m.node_tree is None:
@@ -271,8 +275,8 @@ def style_materials(use_tex):
         b = bsdf_of(m)
         if b is None:
             continue
-        if base in SET_SURF:
-            kind, sc = SET_SURF[base]
+        if base in SET_SURF or base in EXTRA_SURF:
+            kind, sc = SET_SURF.get(base) or EXTRA_SURF[base]
             col = tuple(b.inputs["Base Color"].default_value)
             pbr_surface(m, kind, sc, overlay=col, use_tex=use_tex, bump=0.25 if kind != "grass" else 0.4)
         elif base.startswith("act_"):
@@ -324,7 +328,59 @@ LOOKS = {  # mirrors web/scene.js LOOKS.sunny_day (Three.js directions)
                  "fog": "#e4eef8", "fog_range": [90, 360], "cloud": "#f4f8fc", "cloud_shadow": "#c4d2e2", "cloud_k": 1.5,
                  "sky_top": "#6fa8e0", "sky_hor": "#e6f2fc", "sky_k": 1.0, "amb_neutral": 0.5, "amb_col": "#e4ecf6",
                  "exposure": -0.12, "snow": True},
+    # Part 1 v4 "Channel Nine" (web/scene.js LOOKS of the same names): moonlit town square, kid's bedroom at night,
+    # Max's gold lair (indoor: dark sky, warm key), golden hour street. Practical lamps come from shot["lights"].
+    "night_town": {"sun_dir": [-0.45, 0.8, 0.4], "sun_col": "#9fb4ff", "sun_w": 1.2, "sky_w": 0.1,
+                   "rim_dir": [0.6, 0.35, -0.7], "rim_col": "#ffb36a", "rim_w": 0.9,
+                   "fog": "#1c2850", "fog_range": [50, 260], "cloud": "#2a3a66", "cloud_shadow": "#1a2448", "cloud_k": 0.7,
+                   "sky_top": "#0b1636", "sky_hor": "#2c3f78", "sky_k": 1.0, "amb_neutral": 0.35, "amb_col": "#36406a"},
+    "night_room": {"sun_dir": [-0.35, 0.85, -0.4], "sun_col": "#8fa4ff", "sun_w": 0.8, "sky_w": 0.1,
+                   "rim_dir": [0.4, 0.4, -0.8], "rim_col": "#8fb0ff", "rim_w": 0.6,
+                   "fog": "#1c2850", "fog_range": [60, 300], "cloud": "#2a3a66", "cloud_shadow": "#1a2448", "cloud_k": 0.7,
+                   "sky_top": "#0b1636", "sky_hor": "#2c3f78", "sky_k": 1.0, "amb_neutral": 0.4, "amb_col": "#2c3456"},
+    "lair": {"sun_dir": [-0.3, 0.9, 0.3], "sun_col": "#ffe2b8", "sun_w": 1.0, "sky_w": 0.1,
+             "rim_dir": [0.55, 0.45, -0.7], "rim_col": "#ffc46a", "rim_w": 0.8,
+             "fog": "#2a1e0c", "fog_range": [60, 220], "cloud": "#2a1e0c", "cloud_shadow": "#1a1206", "cloud_k": 0.3,
+             "sky_top": "#1a1206", "sky_hor": "#3a2a10", "sky_k": 1.0, "amb_neutral": 0.6, "amb_col": "#8a6a46"},
+    "golden_hour": {"sun_dir": [-0.62, 0.38, 0.68], "sun_col": "#ffb06a", "sun_w": 3.8, "sky_w": 0.3,
+                    "rim_dir": [0.6, 0.35, -0.75], "rim_col": "#ff9447", "rim_w": 2.2,
+                    "fog": "#e9a878", "fog_range": [45, 220], "cloud": "#ffe2c6", "cloud_shadow": "#c58c8c", "cloud_k": 1.4,
+                    "sky_top": "#3a5cb4", "sky_hor": "#ffb27a", "sky_k": 1.0, "amb_neutral": 0.55, "amb_col": "#f0d8c0"},
 }
+P1V4_SURF = {  # p1v4 set material names -> (kind, size); only for shots on assets/p1v4/* sets (other shots unchanged)
+    "paving": ("paving", 5.0), "paving2": ("paving", 5.0), "wood": ("wood", 3.0), "grass": ("grass", 6.0),
+}
+
+
+def light_key_at(keys, t):
+    """web/scene.js lightKeyAt: smoothstep multiplier from [{t, v}] (1 when no keys)."""
+    if not keys:
+        return 1.0
+    if t <= keys[0]["t"]:
+        return keys[0]["v"]
+    for a, b in zip(keys, keys[1:]):
+        if t <= b["t"]:
+            u = (t - a["t"]) / max(1e-6, b["t"] - a["t"])
+            return a["v"] + (b["v"] - a["v"]) * (u * u * (3 - 2 * u))
+    return keys[-1]["v"]
+
+
+def add_practicals(shot):
+    """shot["lights"] (lamps, cage glow, walkie light) as Eevee point lights; Three (x, y, z) -> Blender (x, -z, y).
+    Returns [(light data, base energy, keys)] for per-frame keys."""
+    out = []
+    for i, l in enumerate(shot.get("lights") or []):
+        ld = bpy.data.lights.new(f"Practical{i}", "POINT")
+        ld.color = hexrgb(l.get("color", "#ffc878"))[:3]
+        base = 40.0 * l.get("intensity", 40)  # Three candela-ish intensity -> Eevee watts (eyeballed against the stills)
+        ld.energy = base
+        setp(ld, shadow_soft_size=0.4, use_custom_distance=True, cutoff_distance=float(l.get("dist", 24)) * 1.3)
+        ob = bpy.data.objects.new(f"Practical{i}", ld)
+        bpy.context.scene.collection.objects.link(ob)
+        x, y, z = l["pos"]
+        ob.location = (x, -z, y)
+        out.append((ld, base, l.get("keys")))
+    return out
 
 
 def build_world(look, hdri, mode="toon"):
@@ -553,6 +609,9 @@ def setup_render(scene, a, shot, size):
          use_gtao=True, gtao_distance=2.0, use_bloom=False, use_soft_shadows=True, shadow_cube_size="1024",
          shadow_cascade_size="4096", bokeh_max_size=60.0, motion_blur_steps=2, use_overscan=True, overscan_size=3.0,
          shadow_resolution_scale=1.0)
+    if a.fast:
+        setp(e, use_raytracing=False, use_fast_gi=False, shadow_cube_size="512", shadow_cascade_size="2048",
+             use_overscan=False, shadow_ray_count=1, shadow_step_count=4)
     rto = getattr(e, "ray_tracing_options", None)
     if rto:
         setp(rto, resolution_scale="2", use_denoise=True, screen_trace_quality=0.5)
@@ -799,6 +858,12 @@ class Replay:
 
 
 # ------------------------------------------------------------------ main
+def default_look(shot):
+    """The shot's own light when Blender has it (snow_day, the Part 1 v4 night / lair / golden looks), else sunny_day
+    (the city looks fair_dusk / rain_night have no Blender version: the Eevee path renders those shots in daylight)."""
+    return shot.get("light") if shot.get("light") in LOOKS else "sunny_day"
+
+
 def main():
     a = parse()
     t_start = time.time()
@@ -806,7 +871,7 @@ def main():
         shot = json.load(fh)
     total = round(shot["duration"] * shot["fps"])
     f0, f1 = (int(v) for v in (a.frames or f"0-{total - 1}").split("-"))
-    a.look = a.look or ("snow_day" if shot.get("light") == "snow_day" else "sunny_day")  # else the sunny look
+    a.look = a.look or default_look(shot)
     bdir, data = ensure_bake(a, shot, f0, f1)
     W, H = shot.get("size", [1080, 1920])
     if a.res:
@@ -829,10 +894,17 @@ def main():
     use_tex = not a.no_textures
     if use_tex and not os.path.isdir(TEXDIR):
         print("note: blender/textures/ missing (run blender/fetch_textures.py); using procedural materials")
+    if str(shot.get("set", "")).startswith("p1v4/"):
+        EXTRA_SURF.update(P1V4_SURF)
     style_materials(use_tex)
-    add_ground(use_tex, snow=look.get("snow", False))
+    if shot.get("ground") is not False:  # sets with their own floor (p1v4 rooms, lair, square) skip the plaza + grass
+        add_ground(use_tex, snow=look.get("snow", False))
     build_world(look, a.hdri, a.sky)
     add_lights(look)
+    practicals = add_practicals(shot)
+    sun_ob, rim_ob = bpy.data.objects.get("Sun"), bpy.data.objects.get("Rim")
+    base_w = {"sun": sun_ob.data.energy, "rim": rim_ob.data.energy}
+    bg_node = next((n for n in scene.world.node_tree.nodes if n.type == "BACKGROUND"), None)
     bokeh = data.get("camera", {}).get("bokeh", 4)
     fstop = a.fstop if a.fstop is not None else (0 if bokeh <= 0 else max(0.5, 5.6 / bokeh))
     cam = make_camera(shot, fstop)
@@ -840,12 +912,22 @@ def main():
     compositor(scene, look, bloom=not a.no_bloom, haze=a.haze)
     scene.view_settings.exposure = look.get("exposure", 0.0)
     rp = Replay(bdir, data, cam, fstop)
-    if not a.no_dress:  # town round the fair + more fair life (blender/set_dress.py), clear of every camera->actor line
+    if not a.no_dress and shot.get("dress") is not False:  # town round the fair + more fair life (blender/set_dress.py)
         sys.path.insert(0, HERE); __import__("set_dress").dress(scene, data, a)
     scene.frame_start, scene.frame_end = f0, f1
 
+    fps = shot.get("fps", 30)
+
     def on_frame(sc, *_):
         rp.apply(sc.frame_current + sc.frame_subframe)
+        tt = (sc.frame_current + sc.frame_subframe) / fps
+        for ld, base, keys in practicals:  # practical lamps switching / flickering (shot["lights"][i]["keys"])
+            ld.energy = base * light_key_at(keys, tt)
+        if shot.get("lightScale") is not None or shot.get("lightKeys"):  # whole-look dimmer (the lair's lights coming on)
+            k = shot.get("lightScale", 1.0) * light_key_at(shot.get("lightKeys"), tt)
+            sun_ob.data.energy, rim_ob.data.energy = base_w["sun"] * k, base_w["rim"] * k
+            if bg_node is not None:
+                bg_node.inputs["Strength"].default_value = 0.35 + 0.65 * k
     bpy.app.handlers.frame_change_pre.append(on_frame)
     if a.save_blend:
         scene.frame_set(f0)

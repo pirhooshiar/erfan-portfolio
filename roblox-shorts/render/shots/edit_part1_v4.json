@@ -1,0 +1,500 @@
+{
+ "name": "part1_v4",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "lines": [
+  "In this town, kids keep disappearing. Five this month.",
+  "And every time, our hero Max Shine finds a gray feather and says the same thing: \"Gloom took them.\"",
+  "Stay till the end. There's a free Shadow Bat pet for your Roblox avatar.",
+  "I'm Kai, and Theo has been my best friend since we were five.",
+  "Same walkie-talkies. Same secret handshake. Same pancake order.",
+  "Once, we hacked our walkies into the town loudspeakers. We got grounded for a week.",
+  "Theo noticed it first. Every missing kid had asked Max the same question: \"Where do you go at night?\"",
+  "\"I'm asking him tomorrow,\" Theo said. I told him not to.",
+  "The next morning, Theo's bed was empty. A gray feather was on his pillow.",
+  "Max stood outside Theo's house for the cameras and said, \"Gloom took him.\"",
+  "Theo's mom didn't stop crying. I didn't stop calling his walkie.",
+  "That night, it finally crackled. \"Kai... it's dark... I can hear a fountain...\" Then static.",
+  "Then something tapped on my window. A tiny shadow bat. And behind it, Gloom.",
+  "I almost screamed. He put a finger to his mouth.",
+  "\"I didn't take them,\" Gloom said. \"I've been trying to get them back. Every time I get close, Max blames me.\"",
+  "He handed me the feather. Under the gray paint, it was gold, with a tiny star stamped on it.",
+  "Max's star.",
+  "A fountain and a star. There's one place in town with both: Max's giant statue in the square.",
+  "Under the statue's boot, there was a hatch with his star on it.",
+  "We climbed down into a room full of gold. Trophies, posters of Max, and five kids in a glowing cage. And Theo.",
+  "Theo saw me and did our handshake through the bars.",
+  "Then the lights came on. Max. \"Heroes need villains,\" he said. \"And kids who ask questions are bad for business.\"",
+  "I pressed the button on my walkie. Channel nine. The town loudspeakers.",
+  "\"So you took them?\" I asked. Max laughed. \"Every one. And the whole town blamed Gloom.\"",
+  "Up in the square, every speaker in town played it.",
+  "Max went pale. Above us, we heard the whole town running to the statue.",
+  "Gloom ripped the cage open, and Theo crashed into me so hard we both fell over.",
+  "When we climbed out, nobody was chanting \"Get Gloom\" anymore. They were chanting his name.",
+  "Max was gone. All that was left was his statue, with an empty hole under its boot.",
+  "In this town, kids who asked questions used to disappear.",
+  "Now we ask them on channel nine.",
+  "Secret code, Go Gloom: free Shadow Bat pet in Blokko Hero HQ."
+ ],
+ "voice": {
+  "segments": [
+   [
+    0.0,
+    105.25
+   ]
+  ]
+ },
+ "shots": [
+  {
+   "file": "s01_posters.mp4",
+   "dur": 2.4,
+   "in": "cut"
+  },
+  {
+   "file": "s02_max_feather.mp4",
+   "dur": 2.4,
+   "in": "cut"
+  },
+  {
+   "file": "s03_gloom_took_them.mp4",
+   "dur": 1.8667,
+   "in": "cut"
+  },
+  {
+   "file": "s04_bat_promo.mp4",
+   "dur": 3.3,
+   "in": "cut"
+  },
+  {
+   "file": "s05_best_friends.mp4",
+   "dur": 2.5666,
+   "in": "cut"
+  },
+  {
+   "file": "s06_walkies_handshake.mp4",
+   "dur": 2.1334,
+   "in": "cut"
+  },
+  {
+   "file": "s07_pancakes.mp4",
+   "dur": 1.1,
+   "in": "cut"
+  },
+  {
+   "file": "s08_hack_grounded.mp4",
+   "dur": 3.2333,
+   "in": "cut"
+  },
+  {
+   "file": "s09_theo_noticed.mp4",
+   "dur": 1.9333,
+   "in": "cut"
+  },
+  {
+   "file": "s10_where_at_night.mp4",
+   "dur": 2.1,
+   "in": "cut"
+  },
+  {
+   "file": "s11_asking_tomorrow.mp4",
+   "dur": 2.2334,
+   "in": "cut"
+  },
+  {
+   "file": "s12_empty_bed.mp4",
+   "dur": 1.4666,
+   "in": "cut"
+  },
+  {
+   "file": "s13_cu_feather.mp4",
+   "dur": 1.3334,
+   "in": "cut"
+  },
+  {
+   "file": "s14_max_cameras.mp4",
+   "dur": 2.9,
+   "in": "cut"
+  },
+  {
+   "file": "s15_mom_crying.mp4",
+   "dur": 1.5,
+   "in": "cut"
+  },
+  {
+   "file": "s16_calling_walkie.mp4",
+   "dur": 2.7,
+   "in": "cut"
+  },
+  {
+   "file": "s17_theo_in_dark.mp4",
+   "dur": 2.6,
+   "in": "cut"
+  },
+  {
+   "file": "s18_tap_window.mp4",
+   "dur": 3.7666,
+   "in": "cut"
+  },
+  {
+   "file": "s19_shush.mp4",
+   "dur": 2.3,
+   "in": "cut"
+  },
+  {
+   "file": "s20_gloom_explains.mp4",
+   "dur": 2.6667,
+   "in": "cut"
+  },
+  {
+   "file": "s21_max_blames_me.mp4",
+   "dur": 1.7,
+   "in": "cut"
+  },
+  {
+   "file": "s22_hands_feather.mp4",
+   "dur": 2.2333,
+   "in": "cut"
+  },
+  {
+   "file": "s23_gold_star.mp4",
+   "dur": 2.9,
+   "in": "cut"
+  },
+  {
+   "file": "s24_statue_night.mp4",
+   "dur": 4.4,
+   "in": "cut"
+  },
+  {
+   "file": "s25_hatch.mp4",
+   "dur": 2.5334,
+   "in": "cut"
+  },
+  {
+   "file": "s26_room_of_gold.mp4",
+   "dur": 1.9666,
+   "in": "cut"
+  },
+  {
+   "file": "s27_kids_cage_theo.mp4",
+   "dur": 4.0,
+   "in": "cut"
+  },
+  {
+   "file": "s28_cu_handshake.mp4",
+   "dur": 2.3,
+   "in": "cut"
+  },
+  {
+   "file": "s29_lights_max.mp4",
+   "dur": 1.4334,
+   "in": "cut"
+  },
+  {
+   "file": "s30_heroes_need_villains.mp4",
+   "dur": 1.4666,
+   "in": "cut"
+  },
+  {
+   "file": "s31_cu_bad_for_business.mp4",
+   "dur": 2.1,
+   "in": "cut"
+  },
+  {
+   "file": "s32_walkie_button.mp4",
+   "dur": 3.1334,
+   "in": "cut"
+  },
+  {
+   "file": "s33_so_you_took_them.mp4",
+   "dur": 3.8666,
+   "in": "cut"
+  },
+  {
+   "file": "s34_speakers_play.mp4",
+   "dur": 2.0334,
+   "in": "cut"
+  },
+  {
+   "file": "s35_max_pale.mp4",
+   "dur": 1.4333,
+   "in": "cut"
+  },
+  {
+   "file": "s36_town_running.mp4",
+   "dur": 1.8,
+   "in": "cut"
+  },
+  {
+   "file": "s37_rip_cage.mp4",
+   "dur": 1.3,
+   "in": "cut"
+  },
+  {
+   "file": "s38_crash_hug.mp4",
+   "dur": 2.2333,
+   "in": "cut"
+  },
+  {
+   "file": "s39_chanting_gloom.mp4",
+   "dur": 3.8,
+   "in": "cut"
+  },
+  {
+   "file": "s40_empty_hole.mp4",
+   "dur": 3.5334,
+   "in": "cut"
+  },
+  {
+   "file": "s41_ask_questions.mp4",
+   "dur": 2.6333,
+   "in": "cut"
+  },
+  {
+   "file": "s42_channel_nine.mp4",
+   "dur": 1.8333,
+   "in": "cut"
+  },
+  {
+   "file": "s43_end_code.mp4",
+   "dur": 4.1334,
+   "in": "cut"
+  }
+ ],
+ "tail": 1.2,
+ "sfx": [
+  {
+   "kind": "murmur",
+   "t0": 0.0,
+   "t1": 6.6,
+   "vol": 0.12
+  },
+  {
+   "kind": "click",
+   "t": 4.62,
+   "vol": 0.35
+  },
+  {
+   "kind": "murmur",
+   "t0": 5.78,
+   "t1": 6.7,
+   "vol": 0.3
+  },
+  {
+   "kind": "whoosh",
+   "t": 6.66,
+   "vol": 0.35
+  },
+  {
+   "kind": "chime",
+   "t": 7.88,
+   "vol": 0.4
+  },
+  {
+   "kind": "click",
+   "t": 12.62,
+   "vol": 0.4
+  },
+  {
+   "kind": "ting",
+   "t": 14.26,
+   "vol": 0.5
+  },
+  {
+   "kind": "screech",
+   "t": 17.26,
+   "vol": 0.45
+  },
+  {
+   "kind": "thud",
+   "t": 18.2,
+   "vol": 0.35
+  },
+  {
+   "kind": "murmur",
+   "t0": 19.04,
+   "t1": 22.98,
+   "vol": 0.14
+  },
+  {
+   "kind": "creak",
+   "t": 25.88,
+   "vol": 0.4
+  },
+  {
+   "kind": "murmur",
+   "t0": 28.14,
+   "t1": 30.9,
+   "vol": 0.22
+  },
+  {
+   "kind": "click",
+   "t": 33.02,
+   "vol": 0.3
+  },
+  {
+   "kind": "click",
+   "t": 33.47,
+   "vol": 0.3
+  },
+  {
+   "kind": "click",
+   "t": 33.92,
+   "vol": 0.3
+  },
+  {
+   "kind": "screech",
+   "t": 34.82,
+   "vol": 0.22
+  },
+  {
+   "kind": "murmur",
+   "t0": 35.28,
+   "t1": 38.0,
+   "vol": 0.1
+  },
+  {
+   "kind": "click",
+   "t": 38.28,
+   "vol": 0.55
+  },
+  {
+   "kind": "click",
+   "t": 38.46,
+   "vol": 0.55
+  },
+  {
+   "kind": "click",
+   "t": 38.64,
+   "vol": 0.55
+  },
+  {
+   "kind": "whoosh",
+   "t": 40.52,
+   "vol": 0.3
+  },
+  {
+   "kind": "ting",
+   "t": 50.48,
+   "vol": 0.6
+  },
+  {
+   "kind": "chime",
+   "t": 51.52,
+   "vol": 0.5
+  },
+  {
+   "kind": "creak",
+   "t": 59.18,
+   "vol": 0.6
+  },
+  {
+   "kind": "chime",
+   "t": 61.62,
+   "vol": 0.4
+  },
+  {
+   "kind": "ting",
+   "t": 67.36,
+   "vol": 0.45
+  },
+  {
+   "kind": "thud",
+   "t": 68.82,
+   "vol": 0.6
+  },
+  {
+   "kind": "click",
+   "t": 74.0,
+   "vol": 0.7
+  },
+  {
+   "kind": "murmur",
+   "t0": 80.62,
+   "t1": 85.74,
+   "vol": 0.3
+  },
+  {
+   "kind": "thud",
+   "t": 86.16,
+   "vol": 0.7
+  },
+  {
+   "kind": "creak",
+   "t": 86.26,
+   "vol": 0.5
+  },
+  {
+   "kind": "thud",
+   "t": 87.73,
+   "vol": 0.45
+  },
+  {
+   "kind": "thud",
+   "t": 88.94,
+   "vol": 0.5
+  },
+  {
+   "kind": "murmur",
+   "t0": 89.4,
+   "t1": 93.38,
+   "vol": 0.45
+  },
+  {
+   "kind": "chime",
+   "t": 101.0,
+   "vol": 0.55
+  }
+ ],
+ "music": {
+  "volume": 0.16,
+  "start": 0
+ },
+ "captions": {
+  "y": 0.6,
+  "size": 104
+ },
+ "cards": [
+  {
+   "t0": 7.06,
+   "t1": 9.98,
+   "y": 0.2,
+   "lines": [
+    {
+     "text": "FREE: Shadow Bat pet",
+     "size": 56,
+     "color": "#ffcd40"
+    },
+    {
+     "text": "secret code at the end",
+     "size": 38,
+     "color": "#ffffff"
+    }
+   ]
+  }
+ ],
+ "card": {
+  "t0": 101.0,
+  "y": 0.3,
+  "lines": [
+   {
+    "text": "SECRET CODE: GOGLOOM",
+    "size": 70,
+    "color": "#ffcd40"
+   },
+   {
+    "text": "free Shadow Bat pet",
+    "size": 56,
+    "color": "#ffffff"
+   },
+   {
+    "text": "Blokko Hero HQ on Roblox",
+    "size": 44,
+    "color": "#ffffff"
+   }
+  ]
+ }
+}

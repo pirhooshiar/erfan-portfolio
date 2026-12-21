@@ -1,0 +1,257 @@
+{
+ "name": "s07_pancakes",
+ "duration": 1.4,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "p1v4/diner",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 14.68,
+ "t_end": 15.78,
+ "saturation": 0.34,
+ "actors": [
+  {
+   "id": "kai",
+   "asset": "cast/kai",
+   "wear": {
+    "skin": "#e9b48f",
+    "hair": "#dde1e8",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f08a1e",
+    "acc2": "#17181d",
+    "top": {
+     "style": "zip_jacket",
+     "color": "#17181d",
+     "stripe": "#f08a1e",
+     "tee": "#f4f4f2",
+     "cuff": "#1f2026",
+     "collar": "#1d1e24"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#3a3f4a",
+     "hem": "#353a44"
+    },
+    "shoes": {
+     "color": "#f08a1e",
+     "sole": "#f6f2ea",
+     "toe": "#ff9d3a",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    1.5,
+    0.95,
+    -0.6
+   ],
+   "rotY": -8,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "sit"
+    },
+    {
+     "t": 0.25,
+     "pose": "sit_wave",
+     "blend": 0.55
+    }
+   ],
+   "gait": false,
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "big_laugh"
+    },
+    {
+     "t": 0.31,
+     "face": "yell_happy"
+    }
+   ],
+   "talk": [
+    [
+     0.06,
+     0.28,
+     1
+    ],
+    [
+     0.36,
+     0.74,
+     2
+    ],
+    [
+     0.78,
+     0.96,
+     2
+    ],
+    [
+     1.14,
+     1.3,
+     1
+    ],
+    [
+     1.36,
+     1.4,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "theo",
+   "asset": "cast/theo_p1",
+   "wear": {
+    "skin": "#c68b62",
+    "hair": "#24346e",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#8b9099",
+     "string": "#f3efe6",
+     "cuff": "#7d828b"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3f4a63"
+    },
+    "shoes": {
+     "color": "#f4f4f2",
+     "sole": "#e8e6e0",
+     "toe": "#ffffff",
+     "stripe": "#24346e",
+     "lace": "#24346e"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -1.5,
+    0.95,
+    -0.6
+   ],
+   "rotY": 8,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "sit_wave"
+    },
+    {
+     "t": 0.5,
+     "pose": "sit",
+     "blend": 0.55
+    }
+   ],
+   "gait": false,
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "grin"
+    },
+    {
+     "t": 0.31,
+     "face": "big_laugh",
+     "ant": 1
+    }
+   ]
+  },
+  {
+   "id": "dinerA",
+   "asset": "cast/crowd_10",
+   "pos": [
+    9.5,
+    0,
+    -10.5
+   ],
+   "rotY": -40,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "sit"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "happy"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.99,
+   "move": [
+    {
+     "t": 0,
+     "pos": [
+      9.5,
+      0.4,
+      -10.5
+     ]
+    },
+    {
+     "t": 99,
+     "pos": [
+      9.5,
+      0.4,
+      -10.5
+     ]
+    }
+   ],
+   "gait": false
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     0.3,
+     5.7,
+     9.6
+    ],
+    "target": [
+     0.0,
+     4.9,
+     -0.6
+    ],
+    "fov": 46,
+    "roll": 0
+   },
+   {
+    "t": 1.4,
+    "pos": [
+     0.28,
+     5.65,
+     9.0
+    ],
+    "target": [
+     0.0,
+     4.9,
+     -0.6
+    ],
+    "fov": 46,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.15,
+  "focus": "kai.Head",
+  "bokeh": 0
+ }
+}

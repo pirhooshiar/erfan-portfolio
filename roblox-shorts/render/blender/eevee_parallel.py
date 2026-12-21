@@ -20,6 +20,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
+BLENDER_LOOKS = ("sunny_day", "snow_day", "night_town", "night_room", "lair", "golden_hour")  # = eevee_shot.py LOOKS
 
 
 def main():
@@ -46,7 +47,7 @@ def main():
             s = json.load(fh)
         total = round(s["duration"] * s["fps"])
         bake = os.path.join(ROOT, "out", "bake", s["name"])
-        look = extra[extra.index("--look") + 1] if "--look" in extra else ("snow_day" if s.get("light") == "snow_day" else "sunny_day")
+        look = extra[extra.index("--look") + 1] if "--look" in extra else (s.get("light") if s.get("light") in BLENDER_LOOKS else "sunny_day")
         fj = os.path.join(bake, "frames.json")
         stale = True
         if os.path.exists(fj):  # same checks as eevee_shot.py ensure_bake (else every worker would re-bake)

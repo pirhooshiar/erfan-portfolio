@@ -1,0 +1,370 @@
+{
+ "name": "s02_max_feather",
+ "duration": 2.69,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "p1v4/square",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 2.41,
+ "t_end": 4.8,
+ "saturation": 0.34,
+ "setStrip": "^WinLit",
+ "props": [
+  {
+   "id": "feather0",
+   "asset": "cast/props/feather_gray",
+   "size": 1.5,
+   "pos": [
+    -7.2,
+    0.05,
+    15.4
+   ],
+   "rot": [
+    -90,
+    0,
+    30
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      -7.2,
+      0.05,
+      15.4
+     ],
+     "rot": [
+      -90,
+      0,
+      30
+     ]
+    },
+    {
+     "t": 1.8599999999999999,
+     "pos": [
+      -7.2,
+      0.05,
+      15.4
+     ],
+     "rot": [
+      -90,
+      0,
+      30
+     ]
+    },
+    {
+     "t": 1.88,
+     "pos": [
+      -7.2,
+      -30,
+      15.4
+     ],
+     "rot": [
+      -90,
+      0,
+      30
+     ],
+     "cut": true
+    },
+    {
+     "t": 2.69,
+     "pos": [
+      -7.2,
+      -30,
+      15.4
+     ]
+    }
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "max",
+   "asset": "cast/max",
+   "wear": {
+    "skin": "#f0c39e",
+    "hair": "#dcaa48",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "armor_coat",
+     "color": "#e9ac2a",
+     "trim": "#fff4c8",
+     "cuff": "#fff4c8",
+     "metal": 0.6,
+     "rough": 0.32
+    },
+    "pants": {
+     "style": "hero",
+     "color": "#f3eee2",
+     "trim": "#e9ac2a",
+     "rough": 0.45
+    },
+    "shoes": {
+     "color": "#f7f3ea",
+     "sole": "#e9ac2a",
+     "toe": "#ffffff",
+     "stripe": "#e9ac2a",
+     "lace": "#e9ac2a"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false,
+     "chin": true
+    }
+   },
+   "pos": [
+    -8.0,
+    0,
+    14.8
+   ],
+   "rotY": 20,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "kneel_reach"
+    },
+    {
+     "t": 2.06,
+     "pose": "hold_look",
+     "blend": 0.55
+    }
+   ],
+   "props": [
+    {
+     "asset": "cast/props/feather_gray",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -1.95,
+      0.25
+     ],
+     "rot": [
+      0,
+      0,
+      180
+     ],
+     "size": 0.95,
+     "show": [
+      [
+       1.8599999999999999,
+       99
+      ]
+     ]
+    }
+   ],
+   "glow": 0.25,
+   "halo": 0.6,
+   "gait": false,
+   "move": [
+    {
+     "t": -1,
+     "pos": [
+      -8.0,
+      -0.6,
+      14.8
+     ]
+    },
+    {
+     "t": 1.5099999999999998,
+     "pos": [
+      -8.0,
+      -0.6,
+      14.8
+     ]
+    },
+    {
+     "t": 1.8399999999999999,
+     "pos": [
+      -8.0,
+      -0.15,
+      14.8
+     ]
+    },
+    {
+     "t": 2.06,
+     "pos": [
+      -8.0,
+      0,
+      14.8
+     ]
+    },
+    {
+     "t": 99,
+     "pos": [
+      -8.0,
+      0,
+      14.8
+     ]
+    }
+   ],
+   "powers": false,
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "determined"
+    },
+    {
+     "t": 1.58,
+     "face": "squint_doubt",
+     "ant": 1
+    },
+    {
+     "t": 2.16,
+     "face": "smug"
+    }
+   ]
+  },
+  {
+   "id": "newsA",
+   "asset": "cast/crowd_06",
+   "pos": [
+    -2.5,
+    0,
+    13.0
+   ],
+   "rotY": -70,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "offer"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "awe"
+    },
+    {
+     "t": 2.16,
+     "face": "gasp",
+     "ant": 1
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.55,
+   "props": [
+    {
+     "asset": "news_cam",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -1.3,
+      0.3
+     ],
+     "rot": [
+      0,
+      0,
+      180
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mumB",
+   "asset": "cast/crowd_02",
+   "pos": [
+    -12.0,
+    0,
+    13.2
+   ],
+   "rotY": 60,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cross_arms"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "scared"
+    },
+    {
+     "t": 2.16,
+     "face": "shocked",
+     "ant": 1
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.030000000000000027
+  },
+  {
+   "id": "manB",
+   "asset": "cast/crowd_10",
+   "pos": [
+    -4.4,
+    0,
+    9.4
+   ],
+   "rotY": -20,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "shocked"
+    },
+    {
+     "t": 2.16,
+     "face": "gasp"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.51
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -2.92,
+     3.66,
+     31.55
+    ],
+    "target": [
+     -7.6,
+     3.4,
+     14.0
+    ],
+    "fov": 48,
+    "roll": 0
+   },
+   {
+    "t": 2.69,
+    "pos": [
+     -3.39,
+     3.63,
+     29.79
+    ],
+    "target": [
+     -7.6,
+     3.4,
+     14.0
+    ],
+    "fov": 48,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.2,
+  "focus": "max.Head",
+  "bokeh": 0
+ }
+}

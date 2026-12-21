@@ -1,0 +1,75 @@
+{
+ "id": "theo_mom",
+ "name": "Theo's Mom",
+ "series": "oneoff",
+ "role": "Theo's mom (Part 1 v4 'Channel Nine'). Warm, worried; cries softly on the porch when Theo goes missing.",
+ "look": "Tan skin (matches Theo), dark navy hair in a high ponytail, sage-green knit cardigan over a white shirt, dark jeans, brown flat shoes.",
+ "appears_in": [
+  "superhero series: Part 1 v4"
+ ],
+ "build": {
+  "scale": 1.0,
+  "body": {
+   "soft": true,
+   "shoes": "flat",
+   "legs": "long",
+   "cuffs": true,
+   "head": 1.0
+  },
+  "hair": {
+   "style": "ponytail",
+   "high": 1.0,
+   "length": 1.05
+  },
+  "garments": [],
+  "accessories": []
+ },
+ "wear": {
+  "skin": "#c68b62",
+  "hair": "#1d2440",
+  "hairTip": null,
+  "hairRough": 0.78,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "cardigan",
+   "color": "#9db89a",
+   "pattern": "knit",
+   "shirt": "#ffffff",
+   "button": "#e8dcc0",
+   "cuff": "#8aa687"
+  },
+  "pants": {
+   "style": "jeans",
+   "color": "#3f4a63"
+  },
+  "shoes": {
+   "color": "#6b4630",
+   "sole": "#2b1d14",
+   "toe": "#7a5238",
+   "stripe": "#3a281b",
+   "lace": "#3a281b"
+  },
+  "face": {
+   "freckles": false,
+   "lashes": true,
+   "tired": false
+  }
+ },
+ "faces": {
+  "neutral": "neutral",
+  "happy": "smile_small",
+  "laugh": "happy",
+  "sad": "sad",
+  "shocked": "shocked",
+  "scared": "scared"
+ },
+ "signature": {
+  "pose": "stand",
+  "face": "sad"
+ },
+ "fx": {
+  "eyeGlow": "one glint at the end (eyeGlowColor #fff2c0)",
+  "prop": "cast/props/mug in the right hand"
+ }
+}

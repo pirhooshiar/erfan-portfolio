@@ -1,0 +1,455 @@
+{
+ "name": "s37_rip_cage",
+ "duration": 1.59,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "p1v4/lair",
+ "light": "lair",
+ "ground": false,
+ "dress": false,
+ "t_start": 85.81,
+ "t_end": 87.1,
+ "saturation": 0.34,
+ "lights": [
+  {
+   "pos": [
+    8.5,
+    5.0,
+    -10.0
+   ],
+   "color": "#ffd25a",
+   "intensity": 70,
+   "dist": 22
+  },
+  {
+   "pos": [
+    -6.0,
+    9.0,
+    -6.0
+   ],
+   "color": "#ffe0a0",
+   "intensity": 40,
+   "dist": 30
+  },
+  {
+   "pos": [
+    0,
+    10,
+    -12
+   ],
+   "color": "#ffe9b0",
+   "intensity": 90,
+   "dist": 40
+  }
+ ],
+ "props": [
+  {
+   "id": "door",
+   "asset": "cast/props/cage_door",
+   "pos": [
+    8.5,
+    0.6,
+    -11.0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      8.5,
+      0.6,
+      -11.0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.39999999999999997,
+     "pos": [
+      8.5,
+      0.6,
+      -11.0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.7,
+     "pos": [
+      7.3,
+      2.2,
+      -7.8
+     ],
+     "rot": [
+      0,
+      -22,
+      -8
+     ],
+     "ease": "outCubic"
+    },
+    {
+     "t": 1.15,
+     "pos": [
+      3.0,
+      0.0,
+      -5.5
+     ],
+     "rot": [
+      0,
+      -55,
+      0
+     ],
+     "ease": "inQuad"
+    },
+    {
+     "t": 1.59,
+     "pos": [
+      3.0,
+      0.0,
+      -5.5
+     ],
+     "rot": [
+      0,
+      -55,
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "gloom",
+   "asset": "cast/gloom",
+   "wear": {
+    "skin": "#b07a55",
+    "hair": "#16171d",
+    "hairTip": "#2f8cff",
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "coat",
+     "color": "#6c7079",
+     "cuff": "#5c6068",
+     "collar": "#585c64"
+    },
+    "pants": {
+     "style": "cargo",
+     "color": "#3a3e47"
+    },
+    "shoes": {
+     "color": "#1d1f26",
+     "sole": "#2f8cff",
+     "toe": "#2a2d36",
+     "stripe": "#2f8cff",
+     "lace": "#9aa3b5"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false,
+     "tired": true
+    }
+   },
+   "pos": [
+    13.503483767322912,
+    0,
+    -7.873476341024091
+   ],
+   "rotY": -85,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "reach_down"
+    },
+    {
+     "t": 0.39999999999999997,
+     "pose": "power_up",
+     "blend": 0.55
+    },
+    {
+     "t": 0.85,
+     "pose": "cheer_one",
+     "blend": 0.55
+    }
+   ],
+   "gait": false,
+   "powers": false,
+   "move": [
+    {
+     "t": -1.0,
+     "pos": [
+      13.503483767322912,
+      0.112,
+      -7.873476341024091
+     ]
+    },
+    {
+     "t": -0.15,
+     "pos": [
+      13.503483767322912,
+      0.112,
+      -7.873476341024091
+     ]
+    },
+    {
+     "t": 0.4,
+     "pos": [
+      13.503483767322912,
+      0.065,
+      -7.873476341024091
+     ]
+    },
+    {
+     "t": 0.3,
+     "pos": [
+      13.503483767322912,
+      0.065,
+      -7.873476341024091
+     ]
+    },
+    {
+     "t": 0.85,
+     "pos": [
+      13.503483767322912,
+      0.0,
+      -7.873476341024091
+     ]
+    },
+    {
+     "t": 99,
+     "pos": [
+      13.503483767322912,
+      0.0,
+      -7.873476341024091
+     ]
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "gritted"
+    },
+    {
+     "t": 0.3,
+     "face": "determined_grin",
+     "ant": 1
+    }
+   ]
+  },
+  {
+   "id": "kid0",
+   "asset": "cast/crowd_07",
+   "pos": [
+    5.939451980709112,
+    0.6,
+    -9.638532467920916
+   ],
+   "rotY": 26.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cross_arms"
+    },
+    {
+     "t": 0.7,
+     "pose": "cheer",
+     "blend": 0.55
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "scared"
+    },
+    {
+     "t": 1.315,
+     "face": "starry_eyes",
+     "ant": 1
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.2999999999999998,
+   "scale": 0.82
+  },
+  {
+   "id": "kid1",
+   "asset": "cast/crowd_02",
+   "pos": [
+    7.228723674311675,
+    0.6,
+    -8.393497265732416
+   ],
+   "rotY": 17.7,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cross_arms"
+    },
+    {
+     "t": 0.7,
+     "pose": "cheer",
+     "blend": 0.55
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "scared"
+    },
+    {
+     "t": 1.327,
+     "face": "starry_eyes",
+     "ant": 1
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.6699999999999999,
+   "scale": 0.82
+  },
+  {
+   "id": "kid2",
+   "asset": "cast/crowd_09",
+   "pos": [
+    9.003579715234098,
+    0.6,
+    -8.144057516264597
+   ],
+   "rotY": -7.7,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cross_arms"
+    },
+    {
+     "t": 0.7,
+     "pose": "cheer",
+     "blend": 0.55
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "scared"
+    },
+    {
+     "t": 1.134,
+     "face": "starry_eyes",
+     "ant": 1
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.040000000000000036,
+   "scale": 0.82
+  },
+  {
+   "id": "kid3",
+   "asset": "cast/crowd_04",
+   "pos": [
+    5.628222600649446,
+    0.6,
+    -11.40360199278419
+   ],
+   "rotY": 22.3,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cross_arms"
+    },
+    {
+     "t": 0.7,
+     "pose": "cheer",
+     "blend": 0.55
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "scared"
+    },
+    {
+     "t": 0.901,
+     "face": "starry_eyes",
+     "ant": 1
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.41000000000000014,
+   "scale": 0.82
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.39999999999999997,
+   "pos": [
+    10.9,
+    4.2,
+    -7.0
+   ],
+   "color": "#ffd25a",
+   "n": 24,
+   "size": 0.12,
+   "spread": 2.4,
+   "life": 0.7
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     3.5,
+     4.4,
+     5.1
+    ],
+    "target": [
+     11.3,
+     3.8,
+     -7.6
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 1.59,
+    "pos": [
+     3.92,
+     4.37,
+     4.42
+    ],
+    "target": [
+     11.3,
+     3.8,
+     -7.6
+    ],
+    "fov": 50,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.2,
+  "focus": "gloom.Head",
+  "shake": [
+   {
+    "t": 0.39999999999999997,
+    "amp": 0.12,
+    "dur": 0.5
+   }
+  ],
+  "bokeh": 0
+ }
+}

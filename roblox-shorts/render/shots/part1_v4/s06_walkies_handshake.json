@@ -1,0 +1,364 @@
+{
+ "name": "s06_walkies_handshake",
+ "duration": 2.43,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "p1v4/house",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 12.55,
+ "t_end": 14.68,
+ "saturation": 0.34,
+ "actors": [
+  {
+   "id": "kai",
+   "asset": "cast/kai",
+   "wear": {
+    "skin": "#e9b48f",
+    "hair": "#dde1e8",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f08a1e",
+    "acc2": "#17181d",
+    "top": {
+     "style": "zip_jacket",
+     "color": "#17181d",
+     "stripe": "#f08a1e",
+     "tee": "#f4f4f2",
+     "cuff": "#1f2026",
+     "collar": "#1d1e24"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#3a3f4a",
+     "hem": "#353a44"
+    },
+    "shoes": {
+     "color": "#f08a1e",
+     "sole": "#f6f2ea",
+     "toe": "#ff9d3a",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    2.2,
+    0,
+    0.0
+   ],
+   "rotY": -60,
+   "blink": true,
+   "idle": 1.0,
+   "props": [
+    {
+     "asset": "cast/props/walkie",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -1.75,
+      0.35
+     ],
+     "rot": [
+      0,
+      0,
+      180
+     ],
+     "show": [
+      [
+       0,
+       1.11
+      ]
+     ]
+    }
+   ],
+   "poses": [
+    {
+     "t": 0,
+     "pose": "walkie"
+    },
+    {
+     "t": 1.11,
+     "pose": "shake",
+     "blend": 0.55
+    },
+    {
+     "t": 1.6600000000000001,
+     "pose": "cheer",
+     "blend": 0.55
+    }
+   ],
+   "move": [
+    {
+     "t": -1,
+     "pos": [
+      2.2,
+      0.0,
+      0.0
+     ],
+     "rotY": -60
+    },
+    {
+     "t": 0.81,
+     "pos": [
+      2.2,
+      0.0,
+      0.0
+     ],
+     "rotY": -60
+    },
+    {
+     "t": 1.11,
+     "pos": [
+      1.05,
+      0.0,
+      0.1
+     ],
+     "rotY": -62,
+     "stop": true
+    },
+    {
+     "t": 99,
+     "pos": [
+      1.05,
+      0.0,
+      0.1
+     ],
+     "rotY": -58
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "grin"
+    },
+    {
+     "t": 1.56,
+     "face": "big_laugh",
+     "ant": 1
+    }
+   ],
+   "talk": [
+    [
+     0.07,
+     0.27,
+     1
+    ],
+    [
+     0.31,
+     0.87,
+     4
+    ],
+    [
+     1.05,
+     1.27,
+     1
+    ],
+    [
+     1.35,
+     1.55,
+     2
+    ],
+    [
+     1.61,
+     2.03,
+     2
+    ],
+    [
+     2.19,
+     2.41,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "theo",
+   "asset": "cast/theo_p1",
+   "wear": {
+    "skin": "#c68b62",
+    "hair": "#24346e",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#8b9099",
+     "string": "#f3efe6",
+     "cuff": "#7d828b"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3f4a63"
+    },
+    "shoes": {
+     "color": "#f4f4f2",
+     "sole": "#e8e6e0",
+     "toe": "#ffffff",
+     "stripe": "#24346e",
+     "lace": "#24346e"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -2.2,
+    0,
+    0.0
+   ],
+   "rotY": 60,
+   "blink": true,
+   "idle": 1.0,
+   "props": [
+    {
+     "asset": "cast/props/walkie_blue",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -1.75,
+      0.35
+     ],
+     "rot": [
+      0,
+      0,
+      180
+     ],
+     "show": [
+      [
+       0,
+       1.11
+      ]
+     ]
+    }
+   ],
+   "poses": [
+    {
+     "t": 0,
+     "pose": "walkie"
+    },
+    {
+     "t": 1.11,
+     "pose": "shake",
+     "blend": 0.55
+    },
+    {
+     "t": 1.6600000000000001,
+     "pose": "cheer",
+     "blend": 0.55
+    }
+   ],
+   "move": [
+    {
+     "t": -1,
+     "pos": [
+      -2.2,
+      0.0,
+      0.0
+     ],
+     "rotY": 60
+    },
+    {
+     "t": 0.81,
+     "pos": [
+      -2.2,
+      0.0,
+      0.0
+     ],
+     "rotY": 60
+    },
+    {
+     "t": 1.11,
+     "pos": [
+      -1.05,
+      0.0,
+      -0.1
+     ],
+     "rotY": 62,
+     "stop": true
+    },
+    {
+     "t": 99,
+     "pos": [
+      -1.05,
+      0.0,
+      -0.1
+     ],
+     "rotY": 58
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "happy"
+    },
+    {
+     "t": 1.56,
+     "face": "yell_happy",
+     "ant": 1
+    }
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": 1.56,
+   "pos": [
+    0,
+    3.6,
+    0.6
+   ],
+   "color": "#ffd34d",
+   "n": 18,
+   "size": 0.22,
+   "spread": 1.4,
+   "life": 0.7
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     0.78,
+     3.93,
+     18.2
+    ],
+    "target": [
+     0.0,
+     3.8,
+     0.0
+    ],
+    "fov": 46,
+    "roll": 0
+   },
+   {
+    "t": 2.43,
+    "pos": [
+     0.72,
+     3.92,
+     16.64
+    ],
+    "target": [
+     0.0,
+     3.8,
+     0.0
+    ],
+    "fov": 46,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.2,
+  "focus": "kai.Head",
+  "bokeh": 0
+ }
+}

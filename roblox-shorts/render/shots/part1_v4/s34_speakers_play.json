@@ -1,0 +1,319 @@
+{
+ "name": "s34_speakers_play",
+ "duration": 2.33,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "p1v4/square",
+ "light": "night_town",
+ "ground": false,
+ "dress": false,
+ "t_start": 80.55,
+ "t_end": 82.58,
+ "saturation": 0.34,
+ "lights": [
+  {
+   "pos": [
+    24,
+    7.6,
+    -4
+   ],
+   "color": "#ffc878",
+   "intensity": 34,
+   "dist": 26
+  },
+  {
+   "pos": [
+    8,
+    7.6,
+    6
+   ],
+   "color": "#ffc878",
+   "intensity": 34,
+   "dist": 26
+  },
+  {
+   "pos": [
+    -8,
+    7.6,
+    6
+   ],
+   "color": "#ffc878",
+   "intensity": 34,
+   "dist": 26
+  },
+  {
+   "pos": [
+    19,
+    10.5,
+    -14
+   ],
+   "color": "#bfe6ff",
+   "intensity": 20,
+   "dist": 14
+  }
+ ],
+ "props": [
+  {
+   "id": "hatch",
+   "asset": "cast/props/hatch_lid",
+   "pos": [
+    -1.65,
+    0.74,
+    -10.09
+   ],
+   "rot": [
+    -105,
+    0,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "tw0",
+   "asset": "cast/crowd_05",
+   "pos": [
+    13.0,
+    0,
+    -7.5
+   ],
+   "rotY": 146.3,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "look_up_stop"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "shocked"
+    },
+    {
+     "t": 1.007,
+     "face": "gasp"
+    },
+    {
+     "t": 1.771,
+     "face": "shocked_big",
+     "ant": 1
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.40000000000000036,
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": -22
+    }
+   ]
+  },
+  {
+   "id": "tw1",
+   "asset": "cast/crowd_12",
+   "pos": [
+    15.6,
+    0,
+    -5.0
+   ],
+   "rotY": 151.2,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "look_up_stop"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "shocked"
+    },
+    {
+     "t": 0.917,
+     "face": "gasp"
+    },
+    {
+     "t": 1.877,
+     "face": "shocked_big",
+     "ant": 1
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.7700000000000005,
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": -22
+    }
+   ]
+  },
+  {
+   "id": "tw2",
+   "asset": "cast/crowd_07",
+   "pos": [
+    10.0,
+    0,
+    -3.6
+   ],
+   "rotY": 141.7,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "look_up_stop"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "shocked"
+    },
+    {
+     "t": 1.237,
+     "face": "gasp"
+    },
+    {
+     "t": 1.641,
+     "face": "shocked_big",
+     "ant": 1
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.14000000000000057,
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": -22
+    }
+   ]
+  },
+  {
+   "id": "tw3",
+   "asset": "cast/crowd_02",
+   "pos": [
+    16.4,
+    0,
+    -9.0
+   ],
+   "rotY": 166.6,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "look_up_stop"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "shocked"
+    },
+    {
+     "t": 1.019,
+     "face": "gasp"
+    },
+    {
+     "t": 1.962,
+     "face": "shocked_big",
+     "ant": 1
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.5099999999999998,
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": -22
+    }
+   ]
+  },
+  {
+   "id": "tw4",
+   "asset": "cast/crowd_09",
+   "pos": [
+    11.4,
+    0,
+    -10.6
+   ],
+   "rotY": 135.1,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "look_up_stop"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "shocked"
+    },
+    {
+     "t": 1.141,
+     "face": "gasp"
+    },
+    {
+     "t": 1.704,
+     "face": "shocked_big",
+     "ant": 1
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.8800000000000008,
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": -22
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     22.1,
+     4.78,
+     -15.46
+    ],
+    "target": [
+     13.0,
+     4.0,
+     -7.4
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 2.33,
+    "pos": [
+     21.12,
+     4.7,
+     -14.6
+    ],
+    "target": [
+     13.0,
+     4.0,
+     -7.4
+    ],
+    "fov": 50,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.2,
+  "focus": "tw0.Head",
+  "bokeh": 0
+ }
+}

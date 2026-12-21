@@ -2163,6 +2163,118 @@
   "variant_of": null,
   "scale": 0.8970953612792807
  },
+ "theo_p1": {
+  "name": "Theo (no string)",
+  "series": "oneoff+crew",
+  "asset": "cast/theo_p1",
+  "wear": {
+   "skin": "#c68b62",
+   "hair": "#24346e",
+   "hairTip": null,
+   "hairRough": 0.78,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "hoodie",
+    "color": "#8b9099",
+    "string": "#f3efe6",
+    "cuff": "#7d828b"
+   },
+   "pants": {
+    "style": "jeans",
+    "color": "#3f4a63"
+   },
+   "shoes": {
+    "color": "#f4f4f2",
+    "sole": "#e8e6e0",
+    "toe": "#ffffff",
+    "stripe": "#24346e",
+    "lace": "#24346e"
+   },
+   "face": {
+    "freckles": false,
+    "lashes": false
+   }
+  },
+  "faces": {
+   "neutral": "neutral",
+   "happy": "happy",
+   "laugh": "grin",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "wave",
+   "face": "smile_small"
+  },
+  "fx": {
+   "string": "WristString glows gold (fixed emissive); pocket glow easter egg = point light (see NEEDS.md)"
+  },
+  "variant_of": "theo",
+  "scale": 0.8970953612792807
+ },
+ "theo_mom": {
+  "name": "Theo's Mom",
+  "series": "oneoff",
+  "asset": "cast/theo_mom",
+  "wear": {
+   "skin": "#c68b62",
+   "hair": "#1d2440",
+   "hairTip": null,
+   "hairRough": 0.78,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "cardigan",
+    "color": "#9db89a",
+    "pattern": "knit",
+    "shirt": "#ffffff",
+    "button": "#e8dcc0",
+    "cuff": "#8aa687"
+   },
+   "pants": {
+    "style": "jeans",
+    "color": "#3f4a63"
+   },
+   "shoes": {
+    "color": "#6b4630",
+    "sole": "#2b1d14",
+    "toe": "#7a5238",
+    "stripe": "#3a281b",
+    "lace": "#3a281b"
+   },
+   "face": {
+    "freckles": false,
+    "lashes": true,
+    "tired": false
+   }
+  },
+  "faces": {
+   "neutral": "neutral",
+   "happy": "smile_small",
+   "laugh": "happy",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "stand",
+   "face": "sad"
+  },
+  "fx": {
+   "eyeGlow": "one glint at the end (eyeGlowColor #fff2c0)",
+   "prop": "cast/props/mug in the right hand"
+  },
+  "variant_of": null,
+  "scale": 1.0
+ },
  "tim": {
   "name": "Tim",
   "series": "crew",

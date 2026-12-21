@@ -1,0 +1,388 @@
+{
+ "name": "s14_max_cameras",
+ "duration": 3.2,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "p1v4/house",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 28.06,
+ "t_end": 30.96,
+ "saturation": 0.34,
+ "actors": [
+  {
+   "id": "max",
+   "asset": "cast/max",
+   "wear": {
+    "skin": "#f0c39e",
+    "hair": "#dcaa48",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "armor_coat",
+     "color": "#e9ac2a",
+     "trim": "#fff4c8",
+     "cuff": "#fff4c8",
+     "metal": 0.6,
+     "rough": 0.32
+    },
+    "pants": {
+     "style": "hero",
+     "color": "#f3eee2",
+     "trim": "#e9ac2a",
+     "rough": 0.45
+    },
+    "shoes": {
+     "color": "#f7f3ea",
+     "sole": "#e9ac2a",
+     "toe": "#ffffff",
+     "stripe": "#e9ac2a",
+     "lace": "#e9ac2a"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false,
+     "chin": true
+    }
+   },
+   "pos": [
+    3.0,
+    0,
+    1.8
+   ],
+   "rotY": -8,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "hands_hips"
+    },
+    {
+     "t": 1.9699999999999998,
+     "pose": "point_side",
+     "blend": 0.55
+    }
+   ],
+   "glow": 0.3,
+   "halo": 0.7,
+   "props": [
+    {
+     "asset": "cast/props/feather_gray",
+     "on": "LeftArm",
+     "offset": [
+      0,
+      -1.95,
+      0.25
+     ],
+     "rot": [
+      0,
+      0,
+      180
+     ],
+     "size": 0.95
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 0
+    }
+   ],
+   "powers": false,
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "grin"
+    },
+    {
+     "t": 1.53,
+     "face": "wink",
+     "ant": 1
+    },
+    {
+     "t": 2.27,
+     "face": "determined",
+     "ant": 1
+    },
+    {
+     "t": 2.71,
+     "face": "smug"
+    }
+   ],
+   "talk": [
+    [
+     2.32,
+     2.54,
+     1
+    ],
+    [
+     2.6,
+     2.72,
+     1
+    ],
+    [
+     2.76,
+     2.84,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "mom",
+   "asset": "cast/theo_mom",
+   "wear": {
+    "skin": "#c68b62",
+    "hair": "#1d2440",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "cardigan",
+     "color": "#9db89a",
+     "pattern": "knit",
+     "shirt": "#ffffff",
+     "button": "#e8dcc0",
+     "cuff": "#8aa687"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3f4a63"
+    },
+    "shoes": {
+     "color": "#6b4630",
+     "sole": "#2b1d14",
+     "toe": "#7a5238",
+     "stripe": "#3a281b",
+     "lace": "#3a281b"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": true,
+     "tired": false
+    }
+   },
+   "pos": [
+    -3.2,
+    1.5,
+    -6.4
+   ],
+   "rotY": 20,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "sad"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "crying"
+    },
+    {
+     "t": 1.53,
+     "face": "sad_wobble"
+    }
+   ]
+  },
+  {
+   "id": "newsA",
+   "asset": "cast/crowd_06",
+   "pos": [
+    8.6,
+    0,
+    5.4
+   ],
+   "rotY": -130,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "offer"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "awe"
+    },
+    {
+     "t": 1.53,
+     "face": "starry_eyes"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.55,
+   "props": [
+    {
+     "asset": "news_cam",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -1.3,
+      0.3
+     ],
+     "rot": [
+      0,
+      0,
+      180
+     ]
+    }
+   ]
+  },
+  {
+   "id": "newsB",
+   "asset": "cast/crowd_12",
+   "pos": [
+    -6.4,
+    0,
+    6.2
+   ],
+   "rotY": 140,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "offer"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "happy"
+    },
+    {
+     "t": 2.27,
+     "face": "gasp",
+     "ant": 1
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.1299999999999999,
+   "props": [
+    {
+     "asset": "news_cam",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -1.3,
+      0.3
+     ],
+     "rot": [
+      0,
+      0,
+      180
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nbA",
+   "asset": "cast/crowd_08",
+   "pos": [
+    -9.0,
+    0,
+    2.6
+   ],
+   "rotY": 120,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cross_arms"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "sad"
+    },
+    {
+     "t": 2.27,
+     "face": "angry",
+     "ant": 1
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.6100000000000003
+  },
+  {
+   "id": "nbB",
+   "asset": "cast/crowd_04",
+   "pos": [
+    9.5,
+    0,
+    3.0
+   ],
+   "rotY": -110,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "shocked"
+    },
+    {
+     "t": 2.27,
+     "face": "gasp",
+     "ant": 1
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.08999999999999986
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     1.9,
+     4.58,
+     22.4
+    ],
+    "target": [
+     0.6,
+     3.8,
+     -1.0
+    ],
+    "fov": 48,
+    "roll": 0
+   },
+   {
+    "t": 3.2,
+    "pos": [
+     1.78,
+     4.51,
+     20.32
+    ],
+    "target": [
+     0.6,
+     3.8,
+     -1.0
+    ],
+    "fov": 48,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.2,
+  "focus": "max.Head",
+  "bokeh": 0
+ }
+}

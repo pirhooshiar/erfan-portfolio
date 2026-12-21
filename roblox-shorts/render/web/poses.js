@@ -80,6 +80,15 @@ export const POSES = {
   cool_stand: { LeftArm: [4, 0, 3], RightArm: [-14, 0, -10], LeftLeg: [-3, 0, 5], RightLeg: [4, 0, -4], Torso: [0, -6, 2] },
   power_up:   { LeftArm: [-60, 0, 40], RightArm: [-60, 0, -40], LeftLeg: [-4, 0, 9], RightLeg: [4, 0, -9], Torso: [-4, 0, 0] },
   tired_hold: { LeftArm: [-40, 0, -24], RightArm: [-8, 0, -6], LeftLeg: [0, 0, 2], RightLeg: [0, 0, -2], Torso: [4, 0, -2] }, // mug / bag in one hand
+  // Part 1 v4: hug (arms round a friend), walkie at the mouth (right hand), handshake reach (right hand forward, low)
+  hug:        { LeftArm: [-78, 0, -40], RightArm: [-78, 0, 40], LeftLeg: [0, 0, 3], RightLeg: [0, 0, -3], Torso: [6, 0, 0] },
+  walkie:     { LeftArm: [-6, 0, 6], RightArm: [-128, 0, 26], LeftLeg: [0, 0, 3], RightLeg: [0, 0, -3], Torso: [3, 0, -2], busy: ['RightArm'] },
+  shake:      { LeftArm: [-6, 0, 6], RightArm: [-62, 0, 8], LeftLeg: [0, 0, 3], RightLeg: [0, 0, -3], Torso: [4, 0, 0],
+                osc: [{ joint: 'RightArm', axis: 0, amp: 9, hz: 3.4 }] },
+  sit_walkie: { LeftArm: [-20, 0, 10], RightArm: [-128, 0, 26], LeftLeg: [-90, 0, 4], RightLeg: [-90, 0, -4], Torso: [3, 0, -2] },
+  sit_sad:    { LeftArm: [-30, 0, -14], RightArm: [-30, 0, 14], LeftLeg: [-90, 0, 4], RightLeg: [-90, 0, -4], Torso: [14, 0, 0] },
+  sit_hug:    { LeftArm: [-78, 0, -40], RightArm: [-78, 0, 40], LeftLeg: [-90, 0, 8], RightLeg: [-90, 0, -8], Torso: [-4, 0, 0] },
+  hold_look:  { LeftArm: [-6, 0, 6], RightArm: [-96, 0, 18], LeftLeg: [0, 0, 3], RightLeg: [0, 0, -3], Torso: [6, 0, 0] }, // looking at something held up in the right hand
   dive:       { LeftArm: [-175, 0, 8], RightArm: [-175, 0, -8], LeftLeg: [10, 0, 3], RightLeg: [14, 0, -3], Torso: [70, 0, 0] },
 };
 

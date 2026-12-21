@@ -1,0 +1,223 @@
+{
+ "name": "s31_cu_bad_for_business",
+ "duration": 2.4,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "p1v4/lair",
+ "light": "lair",
+ "ground": false,
+ "dress": false,
+ "t_start": 71.44,
+ "t_end": 73.54,
+ "saturation": 0.34,
+ "lights": [
+  {
+   "pos": [
+    8.5,
+    5.0,
+    -10.0
+   ],
+   "color": "#ffd25a",
+   "intensity": 70,
+   "dist": 22
+  },
+  {
+   "pos": [
+    -6.0,
+    9.0,
+    -6.0
+   ],
+   "color": "#ffe0a0",
+   "intensity": 40,
+   "dist": 30
+  },
+  {
+   "pos": [
+    0,
+    10,
+    -12
+   ],
+   "color": "#ffe9b0",
+   "intensity": 90,
+   "dist": 40
+  }
+ ],
+ "actors": [
+  {
+   "id": "max",
+   "asset": "cast/max",
+   "wear": {
+    "skin": "#f0c39e",
+    "hair": "#dcaa48",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "armor_coat",
+     "color": "#e9ac2a",
+     "trim": "#fff4c8",
+     "cuff": "#fff4c8",
+     "metal": 0.6,
+     "rough": 0.32
+    },
+    "pants": {
+     "style": "hero",
+     "color": "#f3eee2",
+     "trim": "#e9ac2a",
+     "rough": 0.45
+    },
+    "shoes": {
+     "color": "#f7f3ea",
+     "sole": "#e9ac2a",
+     "toe": "#ffffff",
+     "stripe": "#e9ac2a",
+     "lace": "#e9ac2a"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false,
+     "chin": true
+    }
+   },
+   "pos": [
+    -1.4,
+    0,
+    -14.6
+   ],
+   "rotY": 25,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "hands_hips"
+    },
+    {
+     "t": 1.0,
+     "pose": "point",
+     "blend": 0.55
+    }
+   ],
+   "glow": 0.3,
+   "halo": 0.6,
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": -2
+    }
+   ],
+   "powers": false,
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "smug_grin"
+    },
+    {
+     "t": 0.73,
+     "face": "side_eye",
+     "ant": 1
+    },
+    {
+     "t": 1.27,
+     "face": "furious",
+     "ant": 1
+    },
+    {
+     "t": 1.63,
+     "face": "smug"
+    }
+   ],
+   "talk": [
+    [
+     0.06,
+     0.16,
+     1
+    ],
+    [
+     0.24,
+     0.44,
+     1
+    ],
+    [
+     0.46,
+     0.54,
+     1
+    ],
+    [
+     0.6,
+     0.72,
+     1
+    ],
+    [
+     0.78,
+     1.14,
+     2
+    ],
+    [
+     1.16,
+     1.28,
+     1
+    ],
+    [
+     1.32,
+     1.52,
+     1
+    ],
+    [
+     1.56,
+     1.64,
+     1
+    ],
+    [
+     1.68,
+     2.02,
+     3
+    ]
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     1.4,
+     5.0,
+     -6.8
+    ],
+    "target": [
+     -1.5,
+     4.6,
+     -14.6
+    ],
+    "fov": 44,
+    "roll": 0
+   },
+   {
+    "t": 2.4,
+    "pos": [
+     1.23,
+     4.98,
+     -7.27
+    ],
+    "target": [
+     -1.5,
+     4.6,
+     -14.6
+    ],
+    "fov": 44,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.12,
+  "focus": "max.Head",
+  "bokeh": 1.5,
+  "focusRange": 3
+ }
+}

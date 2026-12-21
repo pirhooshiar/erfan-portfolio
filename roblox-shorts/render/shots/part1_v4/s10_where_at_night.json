@@ -1,0 +1,283 @@
+{
+ "name": "s10_where_at_night",
+ "duration": 2.37,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "p1v4/square",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 20.95,
+ "t_end": 23.02,
+ "saturation": 0.34,
+ "setStrip": "^WinLit",
+ "actors": [
+  {
+   "id": "max",
+   "asset": "cast/max",
+   "wear": {
+    "skin": "#f0c39e",
+    "hair": "#dcaa48",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "armor_coat",
+     "color": "#e9ac2a",
+     "trim": "#fff4c8",
+     "cuff": "#fff4c8",
+     "metal": 0.6,
+     "rough": 0.32
+    },
+    "pants": {
+     "style": "hero",
+     "color": "#f3eee2",
+     "trim": "#e9ac2a",
+     "rough": 0.45
+    },
+    "shoes": {
+     "color": "#f7f3ea",
+     "sole": "#e9ac2a",
+     "toe": "#ffffff",
+     "stripe": "#e9ac2a",
+     "lace": "#e9ac2a"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false,
+     "chin": true
+    }
+   },
+   "pos": [
+    9.0,
+    0,
+    -4.0
+   ],
+   "rotY": -10,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "hands_hips"
+    },
+    {
+     "t": 1.71,
+     "pose": "cross_arms",
+     "blend": 0.55
+    }
+   ],
+   "glow": 0.25,
+   "halo": 0.6,
+   "look": [
+    {
+     "t": 0,
+     "yaw": -20,
+     "pitch": 0
+    },
+    {
+     "t": 1.31,
+     "yaw": -30,
+     "pitch": 14
+    }
+   ],
+   "powers": false,
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "grin"
+    },
+    {
+     "t": 0.64,
+     "face": "wink"
+    },
+    {
+     "t": 1.26,
+     "face": "side_eye",
+     "ant": 1
+    },
+    {
+     "t": 1.82,
+     "face": "smug"
+    }
+   ]
+  },
+  {
+   "id": "askKid",
+   "asset": "cast/crowd_02",
+   "pos": [
+    6.4,
+    0,
+    -1.7999999999999998
+   ],
+   "rotY": 80,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "wave"
+    },
+    {
+     "t": 1.01,
+     "pose": "point_up",
+     "blend": 0.55
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "happy"
+    },
+    {
+     "t": 0.84,
+     "face": "awe"
+    },
+    {
+     "t": 1.26,
+     "face": "confused",
+     "ant": 1
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.42999999999999994,
+   "scale": 0.82,
+   "look": [
+    {
+     "t": 0,
+     "yaw": -15,
+     "pitch": -14
+    }
+   ],
+   "talk": [
+    [
+     1.31,
+     1.43,
+     1
+    ],
+    [
+     1.45,
+     1.53,
+     1
+    ],
+    [
+     1.53,
+     1.61,
+     1
+    ],
+    [
+     1.63,
+     1.73,
+     1
+    ],
+    [
+     1.77,
+     1.85,
+     1
+    ],
+    [
+     1.87,
+     2.03,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "fanA",
+   "asset": "cast/crowd_10",
+   "pos": [
+    3.5999999999999996,
+    0,
+    -5.4
+   ],
+   "rotY": 50,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cheer"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "cheering"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.9100000000000001,
+   "scale": 0.82
+  },
+  {
+   "id": "fanB",
+   "asset": "cast/crowd_06",
+   "pos": [
+    12.0,
+    0,
+    -6.8
+   ],
+   "rotY": -15,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "clap"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "happy"
+    },
+    {
+     "t": 1.82,
+     "face": "confused"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.3899999999999997,
+   "scale": 0.82
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     16.93,
+     4.32,
+     10.78
+    ],
+    "target": [
+     7.7,
+     3.8,
+     -3.0
+    ],
+    "fov": 46,
+    "roll": 0
+   },
+   {
+    "t": 2.37,
+    "pos": [
+     16.06,
+     4.27,
+     9.48
+    ],
+    "target": [
+     7.7,
+     3.8,
+     -3.0
+    ],
+    "fov": 46,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.2,
+  "focus": "askKid.Head",
+  "bokeh": 0
+ }
+}

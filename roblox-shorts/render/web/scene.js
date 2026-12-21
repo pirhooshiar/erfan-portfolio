@@ -44,6 +44,28 @@ export const LOOKS = {
     rim: { color: '#cfe6ff', intensity: 2.2, dir: [0.55, 0.45, -0.7] },
     hemi: { sky: '#dbe9ff', ground: '#c9d6e6', intensity: 0.7 }, env: 0.4, fill: 0.6,
   },
+  // Part 1 v4 "Channel Nine": night town square (moonlight + warm lamps), kid's bedroom at night, Max's gold lair
+  night_town: {
+    sky: { top: '#0b1636', hor: '#2c3f78', sun: '#dfe6ff', cloud: '#2a3a66', shadow: '#1a2448' }, sunDisk: [0.25, 0.86, 0.45], // moon high overhead: never behind a subject (its glow washed the sky)
+    fog: ['#1c2850', 50, 260], exposure: 1.0,
+    sun: { color: '#9fb4ff', intensity: 1.25, dir: [-0.45, 0.8, 0.4] },
+    rim: { color: '#ffb36a', intensity: 1.6, dir: [0.6, 0.35, -0.7] },
+    hemi: { sky: '#4a5a9a', ground: '#3a3040', intensity: 0.75 }, env: 0.3, fill: 0.95,
+  },
+  night_room: {
+    sky: { top: '#0b1636', hor: '#2c3f78', sun: '#dfe6ff', cloud: '#2a3a66', shadow: '#1a2448' }, sunDisk: [-0.2, 0.25, -0.95],
+    fog: ['#1c2850', 60, 300], exposure: 1.1,
+    sun: { color: '#8fa4ff', intensity: 0.75, dir: [-0.35, 0.85, -0.4] },
+    rim: { color: '#8fb0ff', intensity: 1.1, dir: [0.4, 0.4, -0.8] },
+    hemi: { sky: '#3a4a88', ground: '#2a2230', intensity: 0.35 }, env: 0.14, fill: 0.5,
+  },
+  lair: {
+    sky: { top: '#1a1206', hor: '#3a2a10', sun: '#ffd27a', cloud: '#2a1e0c', shadow: '#1a1206' }, sunDisk: [0, -1, 0],
+    fog: ['#2a1e0c', 60, 220], exposure: 0.85,
+    sun: { color: '#ffe2b8', intensity: 0.95, dir: [-0.3, 0.9, 0.3] },
+    rim: { color: '#ffc46a', intensity: 1.1, dir: [0.55, 0.45, -0.7] },
+    hemi: { sky: '#7a6a5a', ground: '#3a2a18', intensity: 0.5 }, env: 0.22, fill: 0.8,
+  },
   golden_hour: {
     sky: { top: '#3a5cb4', hor: '#ffb27a', sun: '#ffd9a0', cloud: '#ffe2c6', shadow: '#c58c8c' }, sunDisk: [0.45, 0.12, -0.88],
     fog: ['#e9a878', 45, 220], exposure: 1.0,
@@ -77,9 +99,14 @@ export async function createStage(shot, canvas) {
   if (look.city) { // night city look: its own sky, wet street, rain, lamps, traffic (web/city.js)
     const { buildCity } = await import('./city.js');
     city = await buildCity({ scene, renderer, camera, shot, look, loadGLB, mergeStatic, instance, prep });
-  } else scene.add(skyDome(look), ground());
+  } else { scene.add(skyDome(look)); if (shot.ground !== false) scene.add(ground()); } // ground: false = the set has its own floor
   const lights = addLights(scene, look, camera);
   if (city) city.setLights(lights);
+  // practical lights (lamps, the lair's cage glow): [{pos, color, intensity, dist, keys: [{t, v}] (multiplier, eased)}]
+  const points = (shot.lights || []).map((l) => {
+    const L = new THREE.PointLight(l.color || '#ffd28a', l.intensity ?? 40, l.dist ?? 24, l.decay ?? 1.6);
+    L.position.set(...l.pos); scene.add(L); return { L, l };
+  });
 
   if (shot.set && !city) {
     let set = await loadGLB(shot.set);
@@ -183,6 +210,12 @@ export async function createStage(shot, canvas) {
   function animate(t) {
     for (const b of bursts) b.userData.update(t);
     for (const id in props) animateProp(props[id], t);
+    for (const { L, l } of points) L.intensity = (l.intensity ?? 40) * lightKeyAt(l.keys, t);
+    if (shot.lightKeys || shot.lightScale) { // whole-look dimmer (lights off / on), multiplies sun, rim, fill, hemi
+      const k = (shot.lightScale ?? 1) * lightKeyAt(shot.lightKeys, t);
+      for (const n of ['sun', 'rim', 'fill', 'hemi']) lights[n].intensity = lights.base[n] * k;
+      scene.environmentIntensity = look.env * (0.35 + 0.65 * k); // reflections dim too (gold would still glare)
+    }
     for (const id in actors) animateActor(actors[id], t);
     const target = cameraAt(cam, t, camera, (ref) => smoothWhere(ref, t));
     lights.fill.position.copy(camera.position).add(new THREE.Vector3(-1.5, 2, 0).applyQuaternion(camera.quaternion));
@@ -421,13 +454,15 @@ async function buildActor(a, scene, props) {
   dress(root, wear, U, Math.floor(hash(a.id) * 1000));
   prep(root);
   const decal = addFaceDecal(parts.Head, wear.face);
+  const held = [];
   for (const p of a.props || []) {
     const prop = await instance(p.asset); prep(prop);
     if (p.color) prop.traverse((o) => { if (o.isMesh && baseName(o.material.name) === 'canopy') { o.material = o.material.clone(); o.material.color.set(p.color); } });
     prop.position.set(...(p.offset || [0, -1.05, 0])); prop.rotation.set(...(p.rot || [0, 90, 180]).map(D)); // worn on the hand
-    parts[p.on].add(prop);
+    if (p.size) prop.scale.setScalar(p.size);
+    parts[p.on].add(prop); held.push({ obj: prop, spec: p });
   }
-  const A = { spec: a, root, parts, decal, seed: hash(a.id), U, fx: {} };
+  const A = { spec: a, root, parts, decal, seed: hash(a.id), U, fx: {}, held };
   if (a.sparkle) { A.fx.sparkle = makeSparkles(a.sparkleColor || '#ffd34d'); root.add(A.fx.sparkle); }
   if (a.halo) { A.fx.halo = makeHalo(a.glowColor || '#ffc93a'); root.add(A.fx.halo); }
   if (a.puffs !== undefined && a.puffs !== null) { A.fx.puffs = makePuffs(6, a.puffColor); A.fx.puffs.position.set(0, 5.2, 0.6); root.add(A.fx.puffs); }
@@ -511,6 +546,11 @@ function animateActor(A, t) {
   root.position.set(...S.pos);
   root.rotation.y = D(S.heading);
   if (spec.float) root.position.y += spec.float * Math.sin(2 * Math.PI * t / 2.2 + seed);
+  for (const h of A.held || []) { // held props with "show": [[t0, t1], ...] (hand-offs): parked far below when not shown
+    if (!h.spec.show) continue;
+    const on = h.spec.show.some(([a, b]) => t >= a && t < b);
+    h.obj.position.set(...(on ? (h.spec.offset || [0, -1.05, 0]) : [0, -400, 0]));
+  }
   // 1. keyed pose through per-joint springs (anticipation + follow-through baked in)
   for (const j of JOINTS) {
     const o = parts[j]; if (!o) continue;
@@ -636,6 +676,16 @@ function cameraAt(cam, t, camera, where) {
 }
 
 // ------------------------------------------------------------------ environment
+export function lightKeyAt(keys, t) { // eased multiplier from [{t, v}] (1 when no keys)
+  if (!keys || !keys.length) return 1;
+  if (t <= keys[0].t) return keys[0].v;
+  for (let i = 1; i < keys.length; i++) {
+    const a = keys[i - 1], b = keys[i];
+    if (t <= b.t) { const u = (t - a.t) / Math.max(1e-6, b.t - a.t); return a.v + (b.v - a.v) * (u * u * (3 - 2 * u)); }
+  }
+  return keys[keys.length - 1].v;
+}
+
 function addLights(scene, look, camera) {
   const sun = new THREE.DirectionalLight(look.sun.color, look.sun.intensity);
   sun.position.set(...look.sun.dir).multiplyScalar(40);
@@ -648,8 +698,9 @@ function addLights(scene, look, camera) {
   rim.position.set(...look.rim.dir).multiplyScalar(40);
   // fill rides with the camera (slightly up-left of it) so every face towards camera gets lit
   const fill = new THREE.DirectionalLight('#fff4ea', look.fill ?? 1.0);
-  scene.add(rim, fill, fill.target, new THREE.HemisphereLight(look.hemi.sky, look.hemi.ground, look.hemi.intensity));
-  return { sun, rim, fill };
+  const hemi = new THREE.HemisphereLight(look.hemi.sky, look.hemi.ground, look.hemi.intensity);
+  scene.add(rim, fill, fill.target, hemi);
+  return { sun, rim, fill, hemi, base: { sun: sun.intensity, rim: rim.intensity, fill: fill.intensity, hemi: hemi.intensity } };
 }
 
 function prep(root) {

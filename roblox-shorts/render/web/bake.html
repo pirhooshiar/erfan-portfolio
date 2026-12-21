@@ -143,7 +143,7 @@ function fxRows() {
 window.bakeFrames = (f0, f1, step = 1) => {
   const frames = [], mats = [];
   // powers pre-pass from frame 0 (so trails/landings/ash are the same whatever range is baked)
-  const hist = {}, pids = POWERS ? powerActors(actors) : [];
+  const hist = {}, pids = POWERS ? powerActors(actors).filter((id) => actors[id].spec.powers !== false) : []; // actor "powers": false opts out (Part 1 v4: no Gloom smoke)
   const total = Math.round(shot.duration * shot.fps);
   if (pids.length) {
     for (const id of pids) hist[id] = [];
