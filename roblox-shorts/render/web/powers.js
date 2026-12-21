@@ -58,7 +58,7 @@ export const T = {
 /** Gray boo puffs (numeric start time, default gray colour) are redrawn as dark popping clouds; other puffs (white
  *  breath/steam with a puffColor, keyed lists) stay the plain Three.js sprites. */
 export const isBoo = (A) => !!A.fx.puffs && typeof A.spec.puffs === 'number' && !A.spec.puffColor;
-const GOLD = [0.9, 0.36, 0.02], WARM = [1.0, 0.6, 0.15], VIOLET = [0.55, 0.22, 1.0], SMOKE = [0.07, 0.04, 0.1];
+const GOLD = [0.9, 0.36, 0.02], WARM = [1.0, 0.58, 0.1], VIOLET = [0.55, 0.22, 1.0], SMOKE = [0.07, 0.04, 0.1];
 const mul = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
 const _v = new THREE.Vector3(), _d = new THREE.Vector3();
 
@@ -97,7 +97,7 @@ export function powerRows({ t, f, fps, actors, camera, hist, texId }) {
       const k = clamp(Math.max(halo, A.U.glow.value * 1.5, 0.4), 0, 1), pulse = 0.9 + 0.1 * Math.sin(t * 5.3);
       const cb = back(c, 0.7);
       // aura: saturated gold body glow + hot core, light rays turning slowly behind him
-      R(T.soft, 0, cb, 7.0 * sc, 9.5 * sc, mul(GOLD, 1.0), 0.75 * k * pulse);
+      R(T.soft, 0, cb, 7.0 * sc, 9.5 * sc, mul(GOLD, 1.0), 0.95 * k * pulse);
       R(T.soft, 0, cb, 4.6 * sc, 7.4 * sc, WARM, 0.7 * k * pulse);
       R(T.soft, 1, cb, 3.2 * sc, 6.0 * sc, WARM, 0.6 * k * pulse);
       for (let i = 0; i < 10; i++) {

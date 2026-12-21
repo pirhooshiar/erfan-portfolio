@@ -502,9 +502,9 @@ def compositor(scene, look, bloom=True, haze=False):
         if "Type" in g.inputs:
             g.inputs["Type"].default_value = "Bloom"
             g.inputs["Quality"].default_value = "High"
-            g.inputs["Threshold"].default_value = 1.0
-            g.inputs["Strength"].default_value = 0.35
-            g.inputs["Size"].default_value = 0.6
+            g.inputs["Threshold"].default_value = 0.85
+            g.inputs["Strength"].default_value = 0.75
+            g.inputs["Size"].default_value = 0.7
         else:
             setp(g, glare_type="BLOOM", quality="HIGH", threshold=1.0, mix=-0.65, size=7)
         nt.links.new(last, g.inputs["Image"])
@@ -585,16 +585,18 @@ def actor_fx_nodes(actor_id):
         lw = nt.nodes.new("ShaderNodeLayerWeight")
         pw = nt.nodes.new("ShaderNodeMath"); pw.operation = "POWER"; pw.inputs[1].default_value = 2.0
         nt.links.new(lw.outputs["Facing"], pw.inputs[0])
+        base = nt.nodes.new("ShaderNodeMath"); base.operation = "ADD"; base.inputs[1].default_value = 0.2  # whole-body glow + rim
+        nt.links.new(pw.outputs[0], base.inputs[0])
         gm = nt.nodes.new("ShaderNodeMath"); gm.operation = "MULTIPLY"; gm.inputs[1].default_value = 0.0
-        nt.links.new(pw.outputs[0], gm.inputs[0])
-        b.inputs["Emission Color"].default_value = hexrgb("#ffc23a")
+        nt.links.new(base.outputs[0], gm.inputs[0])
+        b.inputs["Emission Color"].default_value = hexrgb("#ffb000")
         nt.links.new(gm.outputs[0], b.inputs["Emission Strength"])
         hooks.append((hsv, gm))
     return hooks
 
 
-FX_GAIN_ADD = 1.3   # additive sprites (sparkles, halo, aura, glove glow): a bit stronger than Three.js so they read in sun
-FX_TINT = 0.65      # share of a glow sprite that is laid over (not added): keeps its colour saturated in sunlight
+FX_GAIN_ADD = 1.8   # additive sprites (sparkles, halo, aura, glove glow): a bit stronger than Three.js so they read in sun
+FX_TINT = 1.0       # share of a glow sprite that is laid over (not added): keeps its colour saturated in sunlight
 FX_GAIN_PUFF = 1.0  # normal-blend sprites (boo puffs, candy bursts): unlit colour, like SpriteMaterial
 
 
@@ -786,9 +788,9 @@ class Replay:
         for aid, hooks in self.fx.items():
             gray, glow = F["fx"].get(aid, [0, 0])
             for hsv, gm in hooks:
-                hsv.inputs["Saturation"].default_value = 1 - gray
+                hsv.inputs["Saturation"].default_value = (1 - gray) * (1 + 0.45 * glow)
                 hsv.inputs["Value"].default_value = 1 - 0.15 * gray
-                gm.inputs[1].default_value = glow * 1.6
+                gm.inputs[1].default_value = glow * 4.0
         for aid, bs in self.glove.items():
             v = F.get("glove", {}).get(aid, 0.2)
             for b in bs:
