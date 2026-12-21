@@ -18,6 +18,13 @@
 	  * StarlightHill - east of the gym: an observatory, campfire and the
 	                    night lantern show                  (src/server/landmarks/)
 	  * GameGrove     - west of the play park: mini-games   (src/server/minigames/)
+
+	City Life (Dec 21, later; inspired by how big city-roleplay hangouts work,
+	nothing copied):
+	  * HeroStreet    - job buildings you can walk into      (src/server/cityrp/)
+	  * CarLot        - free cars to drive                    (src/server/vehicles/)
+	  * MapleLane     - houses you can move into              (src/server/homes/)
+	  * street life along Main Street (lights, stops, props)  (src/server/streetlife/)
 ]]
 
 local Zones = {}
@@ -65,6 +72,36 @@ Zones.list = {
 		order = 3,
 	},
 	{
+		id = "HeroStreet",
+		name = "Hero Street",
+		blurb = "Fire station, clinic, market and more jobs",
+		rect = { 220, 370, 95, 300 },
+		spot = Vector3.new(232, 0.2, 104),
+		face = Vector3.new(290, 0.2, 180),
+		color = Color3.fromRGB(235, 70, 60),
+		order = 4,
+	},
+	{
+		id = "CarLot",
+		name = "Car Lot",
+		blurb = "Grab a free car and drive around town",
+		rect = { 162, 215, 95, 150 },
+		spot = Vector3.new(188, 0.2, 100),
+		face = Vector3.new(188, 0.2, 130),
+		color = Color3.fromRGB(70, 160, 240),
+		order = 5,
+	},
+	{
+		id = "MapleLane",
+		name = "Maple Lane",
+		blurb = "Move into a house and make it yours",
+		rect = { -370, -170, 95, 300 },
+		spot = Vector3.new(-180, 0.2, 104),
+		face = Vector3.new(-260, 0.2, 180),
+		color = Color3.fromRGB(240, 160, 200),
+		order = 6,
+	},
+	{
 		id = "Gym",
 		name = "School Gym",
 		blurb = "Shoot hoops and climb the rooftop run",
@@ -72,7 +109,7 @@ Zones.list = {
 		spot = Vector3.new(112, 0.2, 0),
 		face = Vector3.new(140, 0.2, 0),
 		color = Color3.fromRGB(45, 110, 220),
-		order = 4,
+		order = 7,
 	},
 	{
 		id = "StarlightHill",
@@ -82,7 +119,7 @@ Zones.list = {
 		spot = Vector3.new(232, 0.2, -45),
 		face = Vector3.new(290, 0.2, -100),
 		color = Color3.fromRGB(150, 120, 255),
-		order = 5,
+		order = 8,
 	},
 	{
 		id = "HeroPark",
@@ -92,7 +129,7 @@ Zones.list = {
 		spot = Vector3.new(0, 0.2, -105),
 		face = Vector3.new(0, 0.2, -160),
 		color = Color3.fromRGB(70, 190, 120),
-		order = 6,
+		order = 9,
 	},
 	{
 		id = "PlayPark",
@@ -102,7 +139,7 @@ Zones.list = {
 		spot = Vector3.new(-105, 0.2, 30),
 		face = Vector3.new(-130, 0.2, 30),
 		color = Color3.fromRGB(90, 200, 240),
-		order = 7,
+		order = 10,
 	},
 } :: { Zone }
 

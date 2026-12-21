@@ -92,6 +92,10 @@ function Build.run(game, opts)
 		{ "Boardwalk", findModule(HeroHQ, "boardwalk.Boardwalk") },
 		{ "Landmarks", findModule(HeroHQ, "landmarks.Landmarks") },
 		{ "MiniGames", findModule(HeroHQ, "minigames.MiniGames") },
+		{ "CityRP", findModule(HeroHQ, "cityrp.CityRP") },
+		{ "Homes", findModule(HeroHQ, "homes.Homes") },
+		{ "Vehicles", findModule(HeroHQ, "vehicles.Vehicles") },
+		{ "StreetLife", findModule(HeroHQ, "streetlife.StreetLife") },
 	}
 	for _, d in districts do
 		if d[2] then

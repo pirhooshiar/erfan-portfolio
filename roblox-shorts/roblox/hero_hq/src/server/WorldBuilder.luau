@@ -439,8 +439,8 @@ local function buildGroundAndSpawn(world: Instance)
 			{ -40, -330, 220 },
 			{ 220, -290, 170 },
 			{ 330, -60, 160 },
-			{ 300, 250, 190 },
-			{ -320, 120, 200 },
+			{ 430, 230, 190 }, -- moved out for Hero Street (Dec 21)
+			{ -430, 170, 200 }, -- moved out for Maple Lane (Dec 21)
 			{ -60, 330, 170 },
 		}
 	do

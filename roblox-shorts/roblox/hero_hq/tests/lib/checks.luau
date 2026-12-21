@@ -23,7 +23,7 @@ local CF = roblox.CFrame
 
 local Checks = {}
 
-Checks.PART_BUDGET = 6000
+Checks.PART_BUDGET = 8000
 Checks.FLOAT_TOL = 0.5 -- studs: gap that still counts as touching
 Checks.GROUND_TOL = 0.5 -- studs: a part whose bottom is at or below this Y stands on the ground
 Checks.FOOTPRINT = 2 -- studs: how far around a part we look for support below
