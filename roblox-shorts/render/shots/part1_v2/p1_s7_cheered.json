@@ -69,8 +69,13 @@
      "face": "happy"
     },
     {
-     "t": 1.150851063829787,
-     "face": "cheering"
+     "t": 0.73,
+     "face": "starry_eyes",
+     "ant": 1
+    },
+    {
+     "t": 1.95,
+     "face": "yell_happy"
     }
    ],
    "look": [
@@ -110,7 +115,24 @@
    "faces": [
     "cheering",
     "happy",
-    "awe"
+    "awe",
+    "yell_happy",
+    "starry_eyes",
+    "grin",
+    "smile_small",
+    "gasp",
+    {
+     "t": 1.95,
+     "pool": [
+      "yell_happy",
+      "starry_eyes",
+      "big_laugh",
+      "cheering"
+     ],
+     "frac": 0.75,
+     "spread": 0.55,
+     "hold": 1.5
+    }
    ],
    "talk": true,
    "palette": "fair",
@@ -151,7 +173,21 @@
     "clap"
    ],
    "faces": [
-    "cheering"
+    "cheering",
+    "yell_happy",
+    "starry_eyes",
+    {
+     "t": 1.95,
+     "pool": [
+      "yell_happy",
+      "starry_eyes",
+      "big_laugh",
+      "cheering"
+     ],
+     "frac": 0.75,
+     "spread": 0.55,
+     "hold": 1.5
+    }
    ],
    "palette": "fair",
    "bodies": [
@@ -191,7 +227,21 @@
     "clap"
    ],
    "faces": [
-    "cheering"
+    "cheering",
+    "yell_happy",
+    "starry_eyes",
+    {
+     "t": 1.95,
+     "pool": [
+      "yell_happy",
+      "starry_eyes",
+      "big_laugh",
+      "cheering"
+     ],
+     "frac": 0.75,
+     "spread": 0.55,
+     "hold": 1.5
+    }
    ],
    "palette": "fair",
    "bodies": [

@@ -43,8 +43,17 @@
    ],
    "faces": [
     {
-     "t": 0,
+     "t": 0.0,
      "face": "happy"
+    },
+    {
+     "t": 0.85,
+     "face": "grin"
+    },
+    {
+     "t": 1.15,
+     "face": "heart_eyes",
+     "ant": 1
     }
    ],
    "blink": true,
@@ -73,8 +82,8 @@
    "wear": {
     "skin": "#a8704c",
     "hair": "#3a2216",
-    "hairTip": "#6b4430",
-    "hairRough": 0.38,
+    "hairTip": null,
+    "hairRough": 0.78,
     "acc": "#f2f2f2",
     "acc2": "#1b1c22",
     "top": {
@@ -126,12 +135,17 @@
    ],
    "faces": [
     {
-     "t": 0,
+     "t": 0.0,
      "face": "happy"
     },
     {
-     "t": 0.85,
+     "t": 0.61,
      "face": "awe"
+    },
+    {
+     "t": 1.15,
+     "face": "starry_eyes",
+     "ant": 1
     }
    ],
    "gait": false,
@@ -221,8 +235,13 @@
    ],
    "faces": [
     {
-     "t": 0,
+     "t": 0.0,
      "face": "happy"
+    },
+    {
+     "t": 1.318,
+     "face": "yell_happy",
+     "ant": 1
     }
    ],
    "blink": true,
@@ -235,8 +254,8 @@
    "wear": {
     "skin": "#f0c39e",
     "hair": "#f2cf6a",
-    "hairTip": "#fff0b8",
-    "hairRough": 0.38,
+    "hairTip": null,
+    "hairRough": 0.78,
     "acc": "#f2f2f2",
     "acc2": "#1b1c22",
     "top": {
@@ -281,8 +300,13 @@
    ],
    "faces": [
     {
-     "t": 0,
-     "face": "cheering"
+     "t": 0.0,
+     "face": "happy"
+    },
+    {
+     "t": 1.526,
+     "face": "yell_happy",
+     "ant": 1
     }
    ],
    "move": [
@@ -325,8 +349,13 @@
    ],
    "faces": [
     {
-     "t": 0,
+     "t": 0.0,
      "face": "happy"
+    },
+    {
+     "t": 1.457,
+     "face": "yell_happy",
+     "ant": 1
     }
    ],
    "blink": true,
@@ -339,8 +368,8 @@
    "wear": {
     "skin": "#f3cfb3",
     "hair": "#121318",
-    "hairTip": "#2a2b33",
-    "hairRough": 0.38,
+    "hairTip": null,
+    "hairRough": 0.78,
     "acc": "#f2f2f2",
     "acc2": "#1b1c22",
     "top": {
@@ -381,8 +410,13 @@
    ],
    "faces": [
     {
-     "t": 0,
-     "face": "grin"
+     "t": 0.0,
+     "face": "happy"
+    },
+    {
+     "t": 1.57,
+     "face": "yell_happy",
+     "ant": 1
     }
    ],
    "sparkle": 1,
@@ -395,9 +429,9 @@
    "asset": "cast/zack",
    "wear": {
     "skin": "#f0c39e",
-    "hair": "#f2cc5a",
-    "hairTip": "#fff0b0",
-    "hairRough": 0.3,
+    "hair": "#e2b350",
+    "hairTip": null,
+    "hairRough": 0.78,
     "acc": "#f2f2f2",
     "acc2": "#1b1c22",
     "top": {
@@ -440,8 +474,13 @@
    ],
    "faces": [
     {
-     "t": 0,
-     "face": "grin"
+     "t": 0.0,
+     "face": "happy"
+    },
+    {
+     "t": 1.449,
+     "face": "yell_happy",
+     "ant": 1
     }
    ],
    "move": [
@@ -473,8 +512,8 @@
    "wear": {
     "skin": "#f0c7a6",
     "hair": "#121318",
-    "hairTip": "#1e2030",
-    "hairRough": 0.38,
+    "hairTip": "#8a4dff",
+    "hairRough": 0.78,
     "acc": "#f2f2f2",
     "acc2": "#1b1c22",
     "top": {
@@ -517,8 +556,13 @@
    ],
    "faces": [
     {
-     "t": 0,
-     "face": "smile_small"
+     "t": 0.0,
+     "face": "happy"
+    },
+    {
+     "t": 1.592,
+     "face": "yell_happy",
+     "ant": 1
     }
    ],
    "move": [
@@ -562,8 +606,13 @@
    ],
    "faces": [
     {
-     "t": 0,
+     "t": 0.0,
      "face": "happy"
+    },
+    {
+     "t": 1.207,
+     "face": "yell_happy",
+     "ant": 1
     }
    ],
    "blink": true,
@@ -645,8 +694,13 @@
    ],
    "faces": [
     {
-     "t": 0,
-     "face": "smile_small"
+     "t": 0.0,
+     "face": "happy"
+    },
+    {
+     "t": 1.236,
+     "face": "yell_happy",
+     "ant": 1
     }
    ],
    "blink": true,
@@ -728,8 +782,13 @@
    ],
    "faces": [
     {
-     "t": 0,
-     "face": "neutral"
+     "t": 0.0,
+     "face": "happy"
+    },
+    {
+     "t": 1.25,
+     "face": "yell_happy",
+     "ant": 1
     }
    ],
    "blink": true,
@@ -811,8 +870,13 @@
    ],
    "faces": [
     {
-     "t": 0,
+     "t": 0.0,
      "face": "happy"
+    },
+    {
+     "t": 1.558,
+     "face": "yell_happy",
+     "ant": 1
     }
    ],
    "blink": true,
@@ -894,8 +958,13 @@
    ],
    "faces": [
     {
-     "t": 0,
-     "face": "smile_small"
+     "t": 0.0,
+     "face": "happy"
+    },
+    {
+     "t": 1.219,
+     "face": "yell_happy",
+     "ant": 1
     }
    ],
    "blink": true,
@@ -977,8 +1046,13 @@
    ],
    "faces": [
     {
-     "t": 0,
+     "t": 0.0,
      "face": "happy"
+    },
+    {
+     "t": 1.236,
+     "face": "yell_happy",
+     "ant": 1
     }
    ],
    "blink": true,
@@ -1060,8 +1134,13 @@
    ],
    "faces": [
     {
-     "t": 0,
-     "face": "smile_small"
+     "t": 0.0,
+     "face": "happy"
+    },
+    {
+     "t": 1.25,
+     "face": "yell_happy",
+     "ant": 1
     }
    ],
    "blink": true,
@@ -1143,8 +1222,13 @@
    ],
    "faces": [
     {
-     "t": 0,
-     "face": "neutral"
+     "t": 0.0,
+     "face": "happy"
+    },
+    {
+     "t": 1.558,
+     "face": "yell_happy",
+     "ant": 1
     }
    ],
    "blink": true,
@@ -1226,8 +1310,13 @@
    ],
    "faces": [
     {
-     "t": 0,
+     "t": 0.0,
      "face": "happy"
+    },
+    {
+     "t": 1.219,
+     "face": "yell_happy",
+     "ant": 1
     }
    ],
    "blink": true,

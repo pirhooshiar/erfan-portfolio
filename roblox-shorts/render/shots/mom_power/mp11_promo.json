@@ -21,9 +21,9 @@
    "asset": "cast/benji",
    "wear": {
     "skin": "#6b4430",
-    "hair": "#1f3a8a",
-    "hairTip": "#cfe3ff",
-    "hairRough": 0.38,
+    "hair": "#17181e",
+    "hairTip": "#2a5bd7",
+    "hairRough": 0.78,
     "acc": "#f2f2f2",
     "acc2": "#1b1c22",
     "top": {
@@ -86,12 +86,21 @@
    ],
    "faces": [
     {
-     "t": 0,
-     "face": "happy"
+     "t": 0.0,
+     "face": "wink"
     },
     {
-     "t": 1.4,
-     "face": "grin"
+     "t": 0.56,
+     "face": "smug_grin"
+    },
+    {
+     "t": 1.66,
+     "face": "starry_eyes",
+     "ant": 1
+    },
+    {
+     "t": 2.28,
+     "face": "big_laugh"
     }
    ],
    "sparkle": 1,
@@ -102,6 +111,68 @@
      "yaw": 0,
      "pitch": -2
     }
+   ],
+   "talk": [
+    [
+     0.13,
+     0.25,
+     1
+    ],
+    [
+     0.31,
+     0.43,
+     1
+    ],
+    [
+     0.61,
+     0.85,
+     2
+    ],
+    [
+     0.89,
+     1.09,
+     1
+    ],
+    [
+     1.13,
+     1.21,
+     1
+    ],
+    [
+     1.23,
+     1.31,
+     1
+    ],
+    [
+     1.37,
+     1.59,
+     1
+    ],
+    [
+     1.71,
+     1.95,
+     1
+    ],
+    [
+     2.07,
+     2.15,
+     1
+    ],
+    [
+     2.19,
+     2.27,
+     1
+    ],
+    [
+     2.33,
+     2.71,
+     3
+    ],
+    [
+     3.0,
+     3.14,
+     3
+    ]
    ]
   },
   {
@@ -121,8 +192,12 @@
    ],
    "faces": [
     {
-     "t": 0,
+     "t": 0.0,
      "face": "happy"
+    },
+    {
+     "t": 2.051,
+     "face": "starry_eyes"
     }
    ],
    "blink": true,
@@ -212,8 +287,12 @@
    ],
    "faces": [
     {
-     "t": 0,
-     "face": "smile_small"
+     "t": 0.0,
+     "face": "happy"
+    },
+    {
+     "t": 1.955,
+     "face": "starry_eyes"
     }
    ],
    "blink": true,
@@ -303,8 +382,12 @@
    ],
    "faces": [
     {
-     "t": 0,
-     "face": "neutral"
+     "t": 0.0,
+     "face": "happy"
+    },
+    {
+     "t": 2.071,
+     "face": "starry_eyes"
     }
    ],
    "blink": true,
@@ -394,8 +477,12 @@
    ],
    "faces": [
     {
-     "t": 0,
+     "t": 0.0,
      "face": "happy"
+    },
+    {
+     "t": 1.86,
+     "face": "starry_eyes"
     }
    ],
    "blink": true,

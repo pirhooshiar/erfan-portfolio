@@ -39,7 +39,16 @@
    "faces": [
     {
      "t": 0.0,
-     "face": "grin"
+     "face": "smug"
+    },
+    {
+     "t": 0.55,
+     "face": "starry_eyes",
+     "ant": 1
+    },
+    {
+     "t": 1.57,
+     "face": "big_laugh"
     }
    ],
    "look": [
@@ -74,7 +83,24 @@
    "faces": [
     "cheering",
     "happy",
-    "awe"
+    "awe",
+    "yell_happy",
+    "starry_eyes",
+    "grin",
+    "smile_small",
+    "gasp",
+    {
+     "t": 1.57,
+     "pool": [
+      "yell_happy",
+      "starry_eyes",
+      "big_laugh",
+      "cheering"
+     ],
+     "frac": 0.75,
+     "spread": 0.55,
+     "hold": 1.5
+    }
    ],
    "pitch": -24,
    "talk": true,

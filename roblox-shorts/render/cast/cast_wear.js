@@ -3,9 +3,9 @@
 export const CAST_WEAR = {
  "cast/benji": {
   "skin": "#6b4430",
-  "hair": "#1f3a8a",
-  "hairTip": "#cfe3ff",
-  "hairRough": 0.38,
+  "hair": "#17181e",
+  "hairTip": "#2a5bd7",
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {
@@ -33,9 +33,9 @@ export const CAST_WEAR = {
  },
  "cast/benji_tee": {
   "skin": "#6b4430",
-  "hair": "#1f3a8a",
-  "hairTip": "#cfe3ff",
-  "hairRough": 0.38,
+  "hair": "#17181e",
+  "hairTip": "#2a5bd7",
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {
@@ -66,7 +66,7 @@ export const CAST_WEAR = {
   "skin": "#e3a982",
   "hair": "#5b3a24",
   "hairTip": null,
-  "hairRough": 0.38,
+  "hairRough": 0.78,
   "acc": "#6b4a2e",
   "acc2": "#1b1c22",
   "top": {
@@ -95,8 +95,8 @@ export const CAST_WEAR = {
  "cast/brock": {
   "skin": "#e3b48f",
   "hair": "#16171d",
-  "hairTip": "#3a3d46",
-  "hairRough": 0.38,
+  "hairTip": null,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {
@@ -126,7 +126,7 @@ export const CAST_WEAR = {
   "skin": "#6b4430",
   "hair": "#141414",
   "hairTip": null,
-  "hairRough": 0.38,
+  "hairRough": 0.78,
   "acc": "#26324d",
   "acc2": "#1b1c22",
   "top": {
@@ -154,8 +154,8 @@ export const CAST_WEAR = {
  "cast/dax": {
   "skin": "#6b4430",
   "hair": "#f07a1e",
-  "hairTip": "#ffb04a",
-  "hairRough": 0.38,
+  "hairTip": null,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {
@@ -186,7 +186,7 @@ export const CAST_WEAR = {
   "skin": "#b07a55",
   "hair": "#16171d",
   "hairTip": "#2f8cff",
-  "hairRough": 0.3,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {
@@ -216,7 +216,7 @@ export const CAST_WEAR = {
   "skin": "#b07a55",
   "hair": "#16171d",
   "hairTip": "#6f8fb6",
-  "hairRough": 0.3,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {
@@ -246,7 +246,7 @@ export const CAST_WEAR = {
   "skin": "#a8907f",
   "hair": "#2a2b2f",
   "hairTip": "#8a8d93",
-  "hairRough": 0.3,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {
@@ -276,7 +276,7 @@ export const CAST_WEAR = {
   "skin": "#c68b62",
   "hair": "#d9dde3",
   "hairTip": null,
-  "hairRough": 0.38,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {
@@ -308,7 +308,7 @@ export const CAST_WEAR = {
   "skin": "#e8b896",
   "hair": "#eeeeee",
   "hairTip": null,
-  "hairRough": 0.38,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {
@@ -341,7 +341,7 @@ export const CAST_WEAR = {
   "skin": "#b58a5c",
   "hair": "#9aa0a8",
   "hairTip": null,
-  "hairRough": 0.38,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {
@@ -371,8 +371,8 @@ export const CAST_WEAR = {
  "cast/headband_girl": {
   "skin": "#8d5a3b",
   "hair": "#d9621f",
-  "hairTip": "#ffb04a",
-  "hairRough": 0.38,
+  "hairTip": null,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {
@@ -399,9 +399,9 @@ export const CAST_WEAR = {
  },
  "cast/jax": {
   "skin": "#f3cfb3",
-  "hair": "#f4f6fa",
-  "hairTip": "#cfe9ff",
-  "hairRough": 0.38,
+  "hair": "#e8ebf0",
+  "hairTip": null,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {
@@ -430,8 +430,8 @@ export const CAST_WEAR = {
  "cast/jax_mom": {
   "skin": "#f1cdb0",
   "hair": "#f2ead2",
-  "hairTip": "#ffffff",
-  "hairRough": 0.32,
+  "hairTip": null,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {
@@ -459,9 +459,9 @@ export const CAST_WEAR = {
  },
  "cast/kai": {
   "skin": "#e9b48f",
-  "hair": "#eef0f4",
-  "hairTip": "#b9c6dc",
-  "hairRough": 0.35,
+  "hair": "#dde1e8",
+  "hairTip": null,
+  "hairRough": 0.78,
   "acc": "#f08a1e",
   "acc2": "#17181d",
   "top": {
@@ -492,8 +492,8 @@ export const CAST_WEAR = {
  "cast/kara": {
   "skin": "#f0c7a6",
   "hair": "#7b3fd1",
-  "hairTip": "#b48cff",
-  "hairRough": 0.38,
+  "hairTip": null,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {
@@ -521,8 +521,8 @@ export const CAST_WEAR = {
  "cast/leo": {
   "skin": "#a8704c",
   "hair": "#3a2216",
-  "hairTip": "#6b4430",
-  "hairRough": 0.38,
+  "hairTip": null,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {
@@ -551,8 +551,8 @@ export const CAST_WEAR = {
  "cast/lulu": {
   "skin": "#6b4430",
   "hair": "#f07a1e",
-  "hairTip": "#ffb04a",
-  "hairRough": 0.38,
+  "hairTip": null,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {
@@ -580,9 +580,9 @@ export const CAST_WEAR = {
  },
  "cast/max": {
   "skin": "#f0c39e",
-  "hair": "#f6f3ea",
-  "hairTip": "#f0b93a",
-  "hairRough": 0.28,
+  "hair": "#dcaa48",
+  "hairTip": null,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {
@@ -615,8 +615,8 @@ export const CAST_WEAR = {
  "cast/mia": {
   "skin": "#c68b62",
   "hair": "#1fb5a8",
-  "hairTip": "#7ff0e0",
-  "hairRough": 0.38,
+  "hairTip": null,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {
@@ -644,8 +644,8 @@ export const CAST_WEAR = {
  "cast/mom": {
   "skin": "#8d5a3b",
   "hair": "#121318",
-  "hairTip": "#2a2b33",
-  "hairRough": 0.3,
+  "hairTip": null,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {
@@ -676,8 +676,8 @@ export const CAST_WEAR = {
  "cast/mom_scarf": {
   "skin": "#8d5a3b",
   "hair": "#121318",
-  "hairTip": "#2a2b33",
-  "hairRough": 0.3,
+  "hairTip": null,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {
@@ -708,8 +708,8 @@ export const CAST_WEAR = {
  "cast/ms_reyes": {
   "skin": "#c98e66",
   "hair": "#c2502a",
-  "hairTip": "#ff8a4a",
-  "hairRough": 0.38,
+  "hairTip": null,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {
@@ -738,8 +738,8 @@ export const CAST_WEAR = {
  "cast/nova": {
   "skin": "#f0c7a6",
   "hair": "#121318",
-  "hairTip": "#1e2030",
-  "hairRough": 0.38,
+  "hairTip": "#8a4dff",
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {
@@ -768,8 +768,8 @@ export const CAST_WEAR = {
  "cast/otto": {
   "skin": "#d9a07a",
   "hair": "#3fae49",
-  "hairTip": "#9be36a",
-  "hairRough": 0.38,
+  "hairTip": null,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {
@@ -797,8 +797,8 @@ export const CAST_WEAR = {
  "cast/pip": {
   "skin": "#8d5a3b",
   "hair": "#e8352c",
-  "hairTip": "#ff8a5a",
-  "hairRough": 0.38,
+  "hairTip": null,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {
@@ -826,8 +826,8 @@ export const CAST_WEAR = {
  "cast/pip_gelled": {
   "skin": "#8d5a3b",
   "hair": "#e8352c",
-  "hairTip": "#ff8a5a",
-  "hairRough": 0.38,
+  "hairTip": null,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {
@@ -855,8 +855,8 @@ export const CAST_WEAR = {
  "cast/rex": {
   "skin": "#f0c39e",
   "hair": "#16171d",
-  "hairTip": "#2c2f38",
-  "hairRough": 0.38,
+  "hairTip": null,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {
@@ -885,8 +885,8 @@ export const CAST_WEAR = {
  "cast/sister": {
   "skin": "#f0c39e",
   "hair": "#f2cf6a",
-  "hairTip": "#fff0b8",
-  "hairRough": 0.38,
+  "hairTip": null,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {
@@ -916,9 +916,9 @@ export const CAST_WEAR = {
  },
  "cast/spoiler_kid": {
   "skin": "#f0c7a6",
-  "hair": "#f4f4f2",
-  "hairTip": "#ff8a2a",
-  "hairRough": 0.38,
+  "hair": "#f1f1ee",
+  "hairTip": null,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {
@@ -946,8 +946,8 @@ export const CAST_WEAR = {
  "cast/theo": {
   "skin": "#c68b62",
   "hair": "#24346e",
-  "hairTip": "#4a6bd0",
-  "hairRough": 0.38,
+  "hairTip": null,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {
@@ -975,8 +975,8 @@ export const CAST_WEAR = {
  "cast/tim": {
   "skin": "#f3cfb3",
   "hair": "#121318",
-  "hairTip": "#2a2b33",
-  "hairRough": 0.38,
+  "hairTip": null,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {
@@ -1005,7 +1005,7 @@ export const CAST_WEAR = {
   "skin": "#b58a5c",
   "hair": "#d3dae6",
   "hairTip": null,
-  "hairRough": 0.6,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {
@@ -1034,9 +1034,9 @@ export const CAST_WEAR = {
  },
  "cast/zack": {
   "skin": "#f0c39e",
-  "hair": "#f2cc5a",
-  "hairTip": "#fff0b0",
-  "hairRough": 0.3,
+  "hair": "#e2b350",
+  "hairTip": null,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {

@@ -22,9 +22,9 @@
    "asset": "cast/zack",
    "wear": {
     "skin": "#f0c39e",
-    "hair": "#f2cc5a",
-    "hairTip": "#fff0b0",
-    "hairRough": 0.3,
+    "hair": "#e2b350",
+    "hairTip": null,
+    "hairRough": 0.78,
     "acc": "#f2f2f2",
     "acc2": "#1b1c22",
     "top": {
@@ -67,8 +67,13 @@
    ],
    "faces": [
     {
-     "t": 0,
+     "t": 0.0,
      "face": "grin"
+    },
+    {
+     "t": 1.45,
+     "face": "yell_happy",
+     "ant": 1
     }
    ],
    "embers": 1,
@@ -108,8 +113,8 @@
    "wear": {
     "skin": "#f0c7a6",
     "hair": "#121318",
-    "hairTip": "#1e2030",
-    "hairRough": 0.38,
+    "hairTip": "#8a4dff",
+    "hairRough": 0.78,
     "acc": "#f2f2f2",
     "acc2": "#1b1c22",
     "top": {
@@ -152,8 +157,13 @@
    ],
    "faces": [
     {
-     "t": 0,
+     "t": 0.0,
      "face": "cheering"
+    },
+    {
+     "t": 1.45,
+     "face": "starry_eyes",
+     "ant": 1
     }
    ],
    "embers": 1,
@@ -193,8 +203,8 @@
    "wear": {
     "skin": "#f0c39e",
     "hair": "#f2cf6a",
-    "hairTip": "#fff0b8",
-    "hairRough": 0.38,
+    "hairTip": null,
+    "hairRough": 0.78,
     "acc": "#f2f2f2",
     "acc2": "#1b1c22",
     "top": {
@@ -243,12 +253,17 @@
    ],
    "faces": [
     {
-     "t": 0,
+     "t": 0.0,
      "face": "determined"
     },
     {
-     "t": 2.315,
-     "face": "cheering"
+     "t": 1.17,
+     "face": "gritted"
+    },
+    {
+     "t": 2.27,
+     "face": "furious",
+     "ant": 1
     }
    ],
    "hum": 1,
@@ -288,7 +303,23 @@
    "faces": [
     "cheering",
     "happy",
-    "awe"
+    "awe",
+    "yell_happy",
+    "starry_eyes",
+    "grin",
+    "smile_small",
+    "gasp",
+    {
+     "t": 2.27,
+     "pool": [
+      "shocked_big",
+      "gasp",
+      "shocked"
+     ],
+     "frac": 0.75,
+     "spread": 0.55,
+     "hold": 1.5
+    }
    ],
    "pitch": -14,
    "palette": "fair",

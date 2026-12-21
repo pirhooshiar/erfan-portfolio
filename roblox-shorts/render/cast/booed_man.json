@@ -16,7 +16,10 @@
    "cuffs": true
   },
   "hair": {
-   "style": "fedora"
+   "style": "short_crop",
+   "t": 0.7,
+   "hat": "fedora",
+   "hat_color": "#4a4f5a"
   },
   "garments": [
    {
@@ -41,7 +44,7 @@
   "skin": "#e3a982",
   "hair": "#5b3a24",
   "hairTip": null,
-  "hairRough": 0.38,
+  "hairRough": 0.78,
   "acc": "#6b4a2e",
   "acc2": "#1b1c22",
   "top": {

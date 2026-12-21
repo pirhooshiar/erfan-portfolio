@@ -53,8 +53,22 @@
      "face": "happy"
     },
     {
-     "t": 1.7388,
-     "face": "cheering"
+     "t": 0.79,
+     "face": "shocked",
+     "ant": 1
+    },
+    {
+     "t": 1.47,
+     "face": "yell_happy",
+     "ant": 1
+    },
+    {
+     "t": 2.05,
+     "face": "starry_eyes"
+    },
+    {
+     "t": 2.69,
+     "face": "big_laugh"
     }
    ],
    "look": [
@@ -94,7 +108,24 @@
    "faces": [
     "cheering",
     "awe",
-    "happy"
+    "happy",
+    "yell_happy",
+    "starry_eyes",
+    "gasp",
+    "grin",
+    "smile_small",
+    {
+     "t": 1.47,
+     "pool": [
+      "yell_happy",
+      "starry_eyes",
+      "big_laugh",
+      "cheering"
+     ],
+     "frac": 0.75,
+     "spread": 0.55,
+     "hold": 1.5
+    }
    ],
    "pitch": -28,
    "talk": true,

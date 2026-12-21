@@ -21,9 +21,9 @@
    "asset": "cast/jax",
    "wear": {
     "skin": "#f3cfb3",
-    "hair": "#f4f6fa",
-    "hairTip": "#cfe9ff",
-    "hairRough": 0.38,
+    "hair": "#e8ebf0",
+    "hairTip": null,
+    "hairRough": 0.78,
     "acc": "#f2f2f2",
     "acc2": "#1b1c22",
     "top": {
@@ -66,7 +66,7 @@
    ],
    "faces": [
     {
-     "t": 0,
+     "t": 0.0,
      "face": "scared"
     }
    ],

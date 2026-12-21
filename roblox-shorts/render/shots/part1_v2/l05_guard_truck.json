@@ -126,8 +126,13 @@
      "face": "determined"
     },
     {
-     "t": 1.701,
-     "face": "smug"
+     "t": 1.55,
+     "face": "determined_grin",
+     "ant": 1
+    },
+    {
+     "t": 2.43,
+     "face": "smug_grin"
     }
    ],
    "look": [
@@ -171,7 +176,16 @@
    "faces": [
     {
      "t": 0.0,
-     "face": "happy"
+     "face": "cheering"
+    },
+    {
+     "t": 2.073,
+     "face": "shocked_big",
+     "ant": 1
+    },
+    {
+     "t": 2.803,
+     "face": "starry_eyes"
     }
    ],
    "phase": 0.0,
@@ -214,7 +228,16 @@
    "faces": [
     {
      "t": 0.0,
-     "face": "happy"
+     "face": "cheering"
+    },
+    {
+     "t": 2.065,
+     "face": "shocked_big",
+     "ant": 1
+    },
+    {
+     "t": 2.487,
+     "face": "starry_eyes"
     }
    ],
    "phase": 0.3,
@@ -257,7 +280,16 @@
    "faces": [
     {
      "t": 0.0,
-     "face": "happy"
+     "face": "cheering"
+    },
+    {
+     "t": 2.006,
+     "face": "shocked_big",
+     "ant": 1
+    },
+    {
+     "t": 2.519,
+     "face": "starry_eyes"
     }
    ],
    "phase": 0.6,
@@ -289,7 +321,10 @@
    ],
    "faces": [
     "cheering",
-    "awe"
+    "awe",
+    "yell_happy",
+    "starry_eyes",
+    "gasp"
    ],
    "pitch": -4,
    "palette": "fair",

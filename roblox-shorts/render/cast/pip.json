@@ -49,8 +49,8 @@
  "wear": {
   "skin": "#8d5a3b",
   "hair": "#e8352c",
-  "hairTip": "#ff8a5a",
-  "hairRough": 0.38,
+  "hairTip": null,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {

@@ -17,10 +17,11 @@
    "head": 1.06
   },
   "hair": {
-   "style": "high_pony",
-   "sleek": false,
+   "style": "ponytail",
+   "high": 0.95,
    "length": 1.0,
-   "bangs": true
+   "bangs": true,
+   "part": -1
   },
   "garments": [
    {
@@ -53,8 +54,8 @@
  "wear": {
   "skin": "#f0c7a6",
   "hair": "#7b3fd1",
-  "hairTip": "#b48cff",
-  "hairRough": 0.38,
+  "hairTip": null,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {

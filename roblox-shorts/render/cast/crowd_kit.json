@@ -44,7 +44,8 @@
    "build": {
     "scale": 0.92,
     "hair": {
-     "style": "spiky_x"
+     "style": "messy_fringe",
+     "seed": 21
     },
     "accessories": [
      {
@@ -60,7 +61,8 @@
    "build": {
     "scale": 0.9,
     "hair": {
-     "style": "ponytail"
+     "style": "ponytail",
+     "high": 0.7
     },
     "accessories": [
      {
@@ -77,7 +79,7 @@
    "build": {
     "scale": 1.0,
     "hair": {
-     "style": "afro"
+     "style": "curly_afro"
     },
     "garments": [
      {
@@ -95,7 +97,8 @@
    "build": {
     "scale": 0.94,
     "hair": {
-     "style": "curly_big"
+     "style": "wavy_medium",
+     "under_hat": true
     },
     "accessories": [
      {
@@ -131,7 +134,8 @@
    "build": {
     "scale": 0.98,
     "hair": {
-     "style": "spiky_up"
+     "style": "messy_fluffy",
+     "seed": 22
     },
     "garments": [
      {
@@ -153,7 +157,8 @@
    "build": {
     "scale": 0.95,
     "hair": {
-     "style": "long"
+     "style": "long_straight",
+     "seed": 5
     },
     "accessories": [
      {
@@ -170,7 +175,8 @@
    "build": {
     "scale": 1.02,
     "hair": {
-     "style": "swept_up"
+     "style": "side_part",
+     "part": -1
     },
     "accessories": [
      {
@@ -191,40 +197,7 @@
     "hair": {
      "style": "pigtails"
     },
-    "accessories": [
-     {
-      "type": "hair_tie",
-      "color": "#888888",
-      "mat": "acc",
-      "at": [
-       0.72,
-       0.25,
-       5.24
-      ],
-      "rot": [
-       0,
-       90,
-       0
-      ],
-      "r": 0.16
-     },
-     {
-      "type": "hair_tie",
-      "color": "#888888",
-      "mat": "acc",
-      "at": [
-       -0.72,
-       0.25,
-       5.24
-      ],
-      "rot": [
-       0,
-       90,
-       0
-      ],
-      "r": 0.16
-     }
-    ]
+    "accessories": []
    }
   },
   {
@@ -233,7 +206,8 @@
    "build": {
     "scale": 1.0,
     "hair": {
-     "style": "short"
+     "style": "short_crop",
+     "under_hat": true
     },
     "accessories": [
      {
@@ -266,7 +240,10 @@
    "build": {
     "scale": 0.95,
     "hair": {
-     "style": "messy"
+     "style": "hero_messy",
+     "sweep": "fringe",
+     "seed": 23,
+     "spike": 0.6
     },
     "garments": [
      {

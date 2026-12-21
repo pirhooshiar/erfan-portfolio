@@ -17,7 +17,7 @@
    "head": 1.02
   },
   "hair": {
-   "style": "bald"
+   "style": "bald_sides"
   },
   "garments": [
    {
@@ -38,7 +38,7 @@
   "skin": "#e8b896",
   "hair": "#eeeeee",
   "hairTip": null,
-  "hairRough": 0.38,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {

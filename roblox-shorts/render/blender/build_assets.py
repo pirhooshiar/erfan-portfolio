@@ -34,19 +34,19 @@ CHARACTERS = {
     "grandpa": dict(hair="bald", scale=1.0, soft=True, cuffs=True),
     "crossing_guard": dict(hair="guard_cap", scale=1.05, soft=True, chunky=True, cuffs=True),
     "spoiler_kid": dict(hair="messy", scale=0.88, soft=True, chunky=True, cuffs=True, extras=["phone"]),
-    "jogger": dict(hair="buzz_band", scale=1.0, soft=True, chunky=True),
+    "jogger": dict(hair="buzz_band", scale=1.0, soft=True, chunky=True, natural=("short_crop", {"t": 0.6, "no_fringe": True})),
     "booed_man": dict(hair="fedora", scale=1.05, soft=True, cuffs=True),
     # crowd bodies: same build, colours/clothes randomised per instance in Three.js
-    "ex_short": dict(hair="short", scale=1.0),
-    "ex_bun": dict(hair="bun", scale=0.95),
-    "ex_afro": dict(hair="afro", scale=1.0),
-    "ex_pony": dict(hair="ponytail", scale=0.92),
-    "ex_cap": dict(hair="ball_cap", scale=0.95),
-    "ex_long": dict(hair="long", scale=0.95),
-    "ex_curly": dict(hair="curly", scale=0.9, hood=True),
+    "ex_short": dict(hair="short", scale=1.0, natural=("messy_fringe", {"seed": 31})),
+    "ex_bun": dict(hair="bun", scale=0.95, natural=("bun", {})),
+    "ex_afro": dict(hair="afro", scale=1.0, natural=("curly_afro", {"size": 1.1})),
+    "ex_pony": dict(hair="ponytail", scale=0.92, natural=("ponytail", {"high": 0.8, "bangs": True})),
+    "ex_cap": dict(hair="ball_cap", scale=0.95, natural=("short_crop", {"t": 0.7, "under_hat": True})),
+    "ex_long": dict(hair="long", scale=0.95, natural=("long_straight", {})),
+    "ex_curly": dict(hair="curly", scale=0.9, hood=True, natural=("curly_afro", {"size": 0.8})),
     # Greywick extras: spiky hair family (fuller locks), same R6 build
-    "ex_spiky": dict(hair="spiky_x", scale=0.95),
-    "ex_spiky2": dict(hair="spiky_up", scale=0.95),
+    "ex_spiky": dict(hair="spiky_x", scale=0.95, natural=("messy_fluffy", {"seed": 32})),
+    "ex_spiky2": dict(hair="spiky_up", scale=0.95, natural=("hero_messy", {"sweep": "up", "seed": 33, "spike": 0.8})),
     # ---- Greywick series leads (Higgsfield-concept style: soft bevels, layered clothes, chunky sneakers, volumetric spiky hair)
     "niko": dict(hair="spiky_white", scale=0.9, soft=True, chunky=True, baggy=True, cuffs=True,
                  extras=["headphones", "zip_collar"]),
@@ -87,7 +87,7 @@ def character(cid, s):
     if s.get("hood"):
         sculpt("Hood", [("ball", (1.9, 0.75, 0.75), (0, 0.5, 4.0), None),
                         ("ball", (1.5, 0.5, 0.6), (0, 0.15, 4.05), None)], top, torso, decimate=0.5)
-    hair(s["hair"], hairm, head)
+    hair(s["hair"], hairm, head, natural=s.get("natural"))
     for e in s.get("extras", []):
         EXTRAS[e](torso, head)
     root.scale = (s["scale"],) * 3
@@ -242,9 +242,15 @@ def locks_for(style):
     return S
 
 
-def hair(style, m, head):
+def hair(style, m, head, natural=None):
     z = HZ
     B = []
+    if natural:  # v2 natural hair (hair_natural.py): matte clumps that hug the head; hats below still apply
+        import hair_natural
+        hair_natural.build(natural[0], natural[1], mat("hair", "#4a2c1d", 0.78), head)
+        style_hat_only = True
+    else:
+        style_hat_only = False
     if style == "swoop":  # Kai: messy forward swoop, chunky clumps
         B = [_cap(), ("ball", (1.34, 0.8, 1.05), (0, 0.32, z + 0.2), None)]
         for i, x in enumerate((-0.42, -0.14, 0.14, 0.42)):
@@ -304,10 +310,11 @@ def hair(style, m, head):
         B = [_cap(), ("ball", (1.32, 0.7, 0.9), (0, 0.36, z + 0.2), None)]
         for x, y, rz in [(-0.4, -0.4, 25), (0.0, -0.45, 0), (0.4, -0.4, -25), (-0.3, 0.1, 40), (0.35, 0.15, -40), (0, 0.4, 0)]:
             B.append(("ball", (0.36, 0.36, 0.62), (x, y, z + 0.88), (-15 if y < 0 else 15, 0, rz)))
-    L = locks_for(style)
+    L = [] if style_hat_only else locks_for(style)
     if L:  # a clean smooth volume under the locks instead of the old lumpy blob
         B = [("ball", tuple(2 * r * 0.97 for r in ER), EC, None), ("ball", (1.34, 0.72, 1.0), (0, 0.32, HZ + 0.12), None)]
-    sculpt("Hair", B, m, head)
+    if not style_hat_only:
+        sculpt("Hair", B, m, head)
     if L:
         strands("HairLocks", L, m, head, center=(0, 0.04, HZ + 0.1))
 

@@ -41,9 +41,9 @@
    "asset": "cast/benji_tee",
    "wear": {
     "skin": "#6b4430",
-    "hair": "#1f3a8a",
-    "hairTip": "#cfe3ff",
-    "hairRough": 0.38,
+    "hair": "#17181e",
+    "hairTip": "#2a5bd7",
+    "hairRough": 0.78,
     "acc": "#f2f2f2",
     "acc2": "#1b1c22",
     "top": {
@@ -136,9 +136,9 @@
    "asset": "cast/benji",
    "wear": {
     "skin": "#6b4430",
-    "hair": "#1f3a8a",
-    "hairTip": "#cfe3ff",
-    "hairRough": 0.38,
+    "hair": "#17181e",
+    "hairTip": "#2a5bd7",
+    "hairRough": 0.78,
     "acc": "#f2f2f2",
     "acc2": "#1b1c22",
     "top": {
@@ -185,12 +185,13 @@
    ],
    "faces": [
     {
-     "t": 0,
-     "face": "shocked"
+     "t": 0.0,
+     "face": "smug_grin"
     },
     {
-     "t": 1.225,
-     "face": "tired"
+     "t": 0.723,
+     "face": "shocked_big",
+     "ant": 1
     }
    ],
    "move": [
@@ -232,7 +233,34 @@
      "rotY": 190
     }
    ],
-   "gait": false
+   "gait": false,
+   "talk": [
+    [
+     0.133,
+     0.293,
+     2
+    ],
+    [
+     0.353,
+     0.653,
+     2
+    ],
+    [
+     0.773,
+     1.073,
+     2
+    ],
+    [
+     1.343,
+     1.443,
+     1
+    ],
+    [
+     1.483,
+     1.51,
+     1
+    ]
+   ]
   }
  ],
  "bursts": [

@@ -56,10 +56,20 @@
    "faces": [
     {
      "t": 0.0,
-     "face": "shocked"
+     "face": "smug_grin"
     },
     {
-     "t": 1.375,
+     "t": 0.73,
+     "face": "nervous_sweat",
+     "ant": 1
+    },
+    {
+     "t": 1.19,
+     "face": "shocked_big",
+     "ant": 1
+    },
+    {
+     "t": 1.49,
      "face": "crying"
     }
    ],
@@ -93,7 +103,21 @@
    ],
    "faces": [
     "boo",
-    "angry"
+    "angry",
+    "furious",
+    "shouting",
+    "squint_doubt",
+    {
+     "t": 1.19,
+     "pool": [
+      "furious",
+      "boo",
+      "shouting"
+     ],
+     "frac": 0.75,
+     "spread": 0.55,
+     "hold": 1.5
+    }
    ],
    "spacing": 2.0,
    "puffs": 0.0,

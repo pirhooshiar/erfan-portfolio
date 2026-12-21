@@ -21,9 +21,9 @@
    "asset": "cast/benji",
    "wear": {
     "skin": "#6b4430",
-    "hair": "#1f3a8a",
-    "hairTip": "#cfe3ff",
-    "hairRough": 0.38,
+    "hair": "#17181e",
+    "hairTip": "#2a5bd7",
+    "hairRough": 0.78,
     "acc": "#f2f2f2",
     "acc2": "#1b1c22",
     "top": {
@@ -65,8 +65,13 @@
    ],
    "faces": [
     {
-     "t": 0,
-     "face": "tired"
+     "t": 0.0,
+     "face": "nervous_sweat"
+    },
+    {
+     "t": 0.613,
+     "face": "cringe",
+     "ant": 1
     }
    ],
    "gait": false,
@@ -76,6 +81,33 @@
      "yaw": -10,
      "pitch": -3
     }
+   ],
+   "talk": [
+    [
+     0.143,
+     0.403,
+     2
+    ],
+    [
+     0.443,
+     0.523,
+     1
+    ],
+    [
+     0.543,
+     0.623,
+     1
+    ],
+    [
+     0.663,
+     0.923,
+     1
+    ],
+    [
+     1.293,
+     1.42,
+     2
+    ]
    ]
   },
   {
@@ -95,8 +127,12 @@
    ],
    "faces": [
     {
-     "t": 0,
+     "t": 0.0,
      "face": "happy"
+    },
+    {
+     "t": 0.866,
+     "face": "big_laugh"
     }
    ],
    "blink": true,
@@ -170,8 +206,12 @@
    ],
    "faces": [
     {
-     "t": 0,
-     "face": "smile_small"
+     "t": 0.0,
+     "face": "happy"
+    },
+    {
+     "t": 0.781,
+     "face": "big_laugh"
     }
    ],
    "blink": true,
@@ -245,8 +285,12 @@
    ],
    "faces": [
     {
-     "t": 0,
-     "face": "neutral"
+     "t": 0.0,
+     "face": "happy"
+    },
+    {
+     "t": 1.045,
+     "face": "big_laugh"
     }
    ],
    "blink": true,
@@ -328,7 +372,10 @@
    "faces": [
     "happy",
     "cheering",
-    "smile_small"
+    "smile_small",
+    "grin",
+    "yell_happy",
+    "starry_eyes"
    ],
    "pitch": -4,
    "palette": "fair",

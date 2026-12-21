@@ -16,7 +16,9 @@
    "cuffs": true
   },
   "hair": {
-   "style": "guard_cap"
+   "style": "short_crop",
+   "t": 0.7,
+   "hat": "guard_cap"
   },
   "garments": [
    {
@@ -34,7 +36,7 @@
   "skin": "#6b4430",
   "hair": "#141414",
   "hairTip": null,
-  "hairRough": 0.38,
+  "hairRough": 0.78,
   "acc": "#26324d",
   "acc2": "#1b1c22",
   "top": {

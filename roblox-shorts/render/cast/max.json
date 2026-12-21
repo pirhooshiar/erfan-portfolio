@@ -22,7 +22,10 @@
    }
   },
   "hair": {
-   "style": "spiky_gold"
+   "style": "hero_messy",
+   "sweep": "fringe",
+   "seed": 13,
+   "spike": 1.1
   },
   "garments": [
    {
@@ -45,9 +48,9 @@
  },
  "wear": {
   "skin": "#f0c39e",
-  "hair": "#f6f3ea",
-  "hairTip": "#f0b93a",
-  "hairRough": 0.28,
+  "hair": "#dcaa48",
+  "hairTip": null,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {

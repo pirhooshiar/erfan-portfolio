@@ -21,9 +21,9 @@
    "asset": "cast/zack",
    "wear": {
     "skin": "#f0c39e",
-    "hair": "#f2cc5a",
-    "hairTip": "#fff0b0",
-    "hairRough": 0.3,
+    "hair": "#e2b350",
+    "hairTip": null,
+    "hairRough": 0.78,
     "acc": "#f2f2f2",
     "acc2": "#1b1c22",
     "top": {

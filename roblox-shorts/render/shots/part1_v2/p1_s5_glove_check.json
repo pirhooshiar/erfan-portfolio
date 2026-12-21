@@ -52,11 +52,16 @@
    "faces": [
     {
      "t": 0.0,
-     "face": "smug"
+     "face": "side_eye"
     },
     {
-     "t": 0.5584615384615385,
-     "face": "determined"
+     "t": 0.607,
+     "face": "squint_doubt",
+     "ant": 1
+    },
+    {
+     "t": 1.007,
+     "face": "smug_grin"
     }
    ],
    "look": [
@@ -105,7 +110,11 @@
     "shocked",
     "scared",
     "awe",
-    "confused"
+    "confused",
+    "shocked_big",
+    "gasp",
+    "nervous_sweat",
+    "starry_eyes"
    ],
    "pitch": -12,
    "palette": "fair",
@@ -140,7 +149,9 @@
     "point"
    ],
    "faces": [
-    "shocked"
+    "shocked",
+    "shocked_big",
+    "gasp"
    ],
    "pitch": -14,
    "palette": "fair",
@@ -175,7 +186,9 @@
     "recoil"
    ],
    "faces": [
-    "scared"
+    "scared",
+    "nervous_sweat",
+    "gasp"
    ],
    "pitch": -14,
    "palette": "fair",

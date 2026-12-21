@@ -19,7 +19,8 @@
    }
   },
   "hair": {
-   "style": "spiky_hero"
+   "style": "hero_messy",
+   "sweep": "fringe"
   },
   "garments": [
    {
@@ -37,9 +38,9 @@
  },
  "wear": {
   "skin": "#e9b48f",
-  "hair": "#eef0f4",
-  "hairTip": "#b9c6dc",
-  "hairRough": 0.35,
+  "hair": "#dde1e8",
+  "hairTip": null,
+  "hairRough": 0.78,
   "acc": "#f08a1e",
   "acc2": "#17181d",
   "top": {

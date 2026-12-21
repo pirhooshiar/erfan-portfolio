@@ -22,8 +22,8 @@
    "wear": {
     "skin": "#8d5a3b",
     "hair": "#121318",
-    "hairTip": "#2a2b33",
-    "hairRough": 0.3,
+    "hairTip": null,
+    "hairRough": 0.78,
     "acc": "#f2f2f2",
     "acc2": "#1b1c22",
     "top": {
@@ -83,8 +83,13 @@
    ],
    "faces": [
     {
-     "t": 0,
+     "t": 0.0,
      "face": "tired"
+    },
+    {
+     "t": 1.127,
+     "face": "smug",
+     "ant": 1
     }
    ],
    "look": [
@@ -119,9 +124,9 @@
    "asset": "cast/benji",
    "wear": {
     "skin": "#6b4430",
-    "hair": "#1f3a8a",
-    "hairTip": "#cfe3ff",
-    "hairRough": 0.38,
+    "hair": "#17181e",
+    "hairTip": "#2a5bd7",
+    "hairRough": 0.78,
     "acc": "#f2f2f2",
     "acc2": "#1b1c22",
     "top": {
@@ -173,12 +178,17 @@
    ],
    "faces": [
     {
-     "t": 0,
-     "face": "neutral"
+     "t": 0.0,
+     "face": "sleepy"
     },
     {
-     "t": 1.165,
-     "face": "shocked"
+     "t": 1.127,
+     "face": "squint_doubt",
+     "ant": 1
+    },
+    {
+     "t": 1.707,
+     "face": "confused"
     }
    ],
    "look": [
@@ -202,6 +212,58 @@
      "yaw": -55,
      "pitch": 2
     }
+   ],
+   "talk": [
+    [
+     0.157,
+     0.337,
+     1
+    ],
+    [
+     0.397,
+     0.597,
+     2
+    ],
+    [
+     0.677,
+     0.857,
+     1
+    ],
+    [
+     0.917,
+     1.037,
+     1
+    ],
+    [
+     1.077,
+     1.157,
+     1
+    ],
+    [
+     1.177,
+     1.517,
+     1
+    ],
+    [
+     1.577,
+     1.697,
+     1
+    ],
+    [
+     1.757,
+     1.977,
+     2
+    ],
+    [
+     2.247,
+     2.347,
+     1
+    ],
+    [
+     2.387,
+     2.4,
+     1
+    ]
    ]
   },
   {
@@ -211,7 +273,7 @@
     "skin": "#b58a5c",
     "hair": "#d3dae6",
     "hairTip": null,
-    "hairRough": 0.6,
+    "hairRough": 0.78,
     "acc": "#f2f2f2",
     "acc2": "#1b1c22",
     "top": {
@@ -270,8 +332,12 @@
    ],
    "faces": [
     {
-     "t": 0,
+     "t": 0.0,
      "face": "tired"
+    },
+    {
+     "t": 1.707,
+     "face": "sleepy"
     }
    ],
    "move": [

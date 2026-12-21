@@ -23,9 +23,9 @@
    "asset": "cast/benji",
    "wear": {
     "skin": "#6b4430",
-    "hair": "#1f3a8a",
-    "hairTip": "#cfe3ff",
-    "hairRough": 0.38,
+    "hair": "#17181e",
+    "hairTip": "#2a5bd7",
+    "hairRough": 0.78,
     "acc": "#f2f2f2",
     "acc2": "#1b1c22",
     "top": {
@@ -72,12 +72,29 @@
    ],
    "faces": [
     {
-     "t": 0,
+     "t": 0.0,
      "face": "neutral"
     },
     {
-     "t": 4.984999999999999,
-     "face": "sad"
+     "t": 1.4,
+     "face": "cringe",
+     "ant": 1
+    },
+    {
+     "t": 2.09,
+     "face": "nervous_sweat"
+    },
+    {
+     "t": 3.11,
+     "face": "sad_wobble"
+    },
+    {
+     "t": 4.1,
+     "face": "crying"
+    },
+    {
+     "t": 5.12,
+     "face": "pout"
     }
    ],
    "move": [
@@ -114,7 +131,59 @@
      ]
     }
    ],
-   "gait": false
+   "gait": false,
+   "talk": [
+    [
+     0.11,
+     0.23,
+     1
+    ],
+    [
+     0.29,
+     0.53,
+     1
+    ],
+    [
+     0.71,
+     0.79,
+     1
+    ],
+    [
+     0.77,
+     0.85,
+     1
+    ],
+    [
+     0.89,
+     0.97,
+     1
+    ],
+    [
+     0.97,
+     1.07,
+     1
+    ],
+    [
+     1.11,
+     1.35,
+     1
+    ],
+    [
+     1.45,
+     1.61,
+     1
+    ],
+    [
+     1.69,
+     1.91,
+     1
+    ],
+    [
+     5.89,
+     5.985,
+     1
+    ]
+   ]
   },
   {
    "id": "brock",
@@ -122,8 +191,8 @@
    "wear": {
     "skin": "#e3b48f",
     "hair": "#16171d",
-    "hairTip": "#3a3d46",
-    "hairRough": 0.38,
+    "hairTip": null,
+    "hairRough": 0.78,
     "acc": "#f2f2f2",
     "acc2": "#1b1c22",
     "top": {
@@ -175,18 +244,102 @@
    ],
    "faces": [
     {
-     "t": 0,
+     "t": 0.0,
      "face": "smug"
+    },
+    {
+     "t": 1.06,
+     "face": "smug_grin"
+    },
+    {
+     "t": 3.11,
+     "face": "big_laugh"
+    },
+    {
+     "t": 3.86,
+     "face": "smug_grin"
+    },
+    {
+     "t": 5.12,
+     "face": "big_laugh",
+     "ant": 1
     }
    ],
    "talk": [
     [
-     2.155,
-     3.675
+     2.14,
+     2.26,
+     1
     ],
     [
-     3.925,
-     5.465
+     2.34,
+     2.5,
+     1
+    ],
+    [
+     2.56,
+     2.72,
+     1
+    ],
+    [
+     2.8,
+     2.9,
+     1
+    ],
+    [
+     2.94,
+     3.12,
+     3
+    ],
+    [
+     3.16,
+     3.66,
+     2
+    ],
+    [
+     3.91,
+     4.07,
+     1
+    ],
+    [
+     4.15,
+     4.33,
+     1
+    ],
+    [
+     4.41,
+     4.49,
+     1
+    ],
+    [
+     4.53,
+     4.61,
+     1
+    ],
+    [
+     4.63,
+     4.71,
+     1
+    ],
+    [
+     4.73,
+     4.95,
+     2
+    ],
+    [
+     4.97,
+     5.05,
+     1
+    ],
+    [
+     5.05,
+     5.13,
+     1
+    ],
+    [
+     5.17,
+     5.45,
+     2
     ]
    ],
    "move": [
@@ -258,8 +411,17 @@
    ],
    "faces": [
     {
-     "t": 0,
-     "face": "cheering"
+     "t": 0.0,
+     "face": "grin"
+    },
+    {
+     "t": 1.64,
+     "face": "happy"
+    },
+    {
+     "t": 3.172,
+     "face": "big_laugh",
+     "ant": 1
     }
    ],
    "blink": true,
@@ -283,8 +445,17 @@
    ],
    "faces": [
     {
-     "t": 0,
-     "face": "smug"
+     "t": 0.0,
+     "face": "grin"
+    },
+    {
+     "t": 1.64,
+     "face": "wink"
+    },
+    {
+     "t": 3.489,
+     "face": "big_laugh",
+     "ant": 1
     }
    ],
    "blink": true,
@@ -308,8 +479,17 @@
    ],
    "faces": [
     {
-     "t": 0,
-     "face": "cheering"
+     "t": 0.0,
+     "face": "grin"
+    },
+    {
+     "t": 1.4,
+     "face": "smug_grin"
+    },
+    {
+     "t": 3.525,
+     "face": "big_laugh",
+     "ant": 1
     }
    ],
    "blink": true,
@@ -333,8 +513,17 @@
    ],
    "faces": [
     {
-     "t": 0,
+     "t": 0.0,
      "face": "grin"
+    },
+    {
+     "t": 1.4,
+     "face": "happy"
+    },
+    {
+     "t": 3.136,
+     "face": "big_laugh",
+     "ant": 1
     }
    ],
    "blink": true,
@@ -358,8 +547,17 @@
    ],
    "faces": [
     {
-     "t": 0,
-     "face": "cheering"
+     "t": 0.0,
+     "face": "grin"
+    },
+    {
+     "t": 1.4,
+     "face": "wink"
+    },
+    {
+     "t": 3.444,
+     "face": "big_laugh",
+     "ant": 1
     }
    ],
    "blink": true,
@@ -407,7 +605,10 @@
    ],
    "faces": [
     "cheering",
-    "smile_small"
+    "smile_small",
+    "yell_happy",
+    "starry_eyes",
+    "happy"
    ],
    "pitch": -4,
    "palette": "fair",

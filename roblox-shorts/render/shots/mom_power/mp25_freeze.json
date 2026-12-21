@@ -33,8 +33,17 @@
    ],
    "faces": [
     {
-     "t": 0,
-     "face": "scared"
+     "t": 0.0,
+     "face": "happy"
+    },
+    {
+     "t": 0.82,
+     "face": "shocked_big",
+     "ant": 1
+    },
+    {
+     "t": 1.651,
+     "face": "nervous_sweat"
     }
    ],
    "blink": true,
@@ -49,8 +58,8 @@
    "wear": {
     "skin": "#a8704c",
     "hair": "#3a2216",
-    "hairTip": "#6b4430",
-    "hairRough": 0.38,
+    "hairTip": null,
+    "hairRough": 0.78,
     "acc": "#f2f2f2",
     "acc2": "#1b1c22",
     "top": {
@@ -92,8 +101,17 @@
    ],
    "faces": [
     {
-     "t": 0,
-     "face": "scared"
+     "t": 0.0,
+     "face": "happy"
+    },
+    {
+     "t": 0.796,
+     "face": "shocked_big",
+     "ant": 1
+    },
+    {
+     "t": 1.89,
+     "face": "nervous_sweat"
     }
    ],
    "puffs": 0.3,
@@ -116,8 +134,17 @@
    ],
    "faces": [
     {
-     "t": 0,
-     "face": "scared"
+     "t": 0.0,
+     "face": "happy"
+    },
+    {
+     "t": 0.89,
+     "face": "shocked_big",
+     "ant": 1
+    },
+    {
+     "t": 1.531,
+     "face": "nervous_sweat"
     }
    ],
    "blink": true,
@@ -132,8 +159,8 @@
    "wear": {
     "skin": "#f0c39e",
     "hair": "#f2cf6a",
-    "hairTip": "#fff0b8",
-    "hairRough": 0.38,
+    "hairTip": null,
+    "hairRough": 0.78,
     "acc": "#f2f2f2",
     "acc2": "#1b1c22",
     "top": {
@@ -177,8 +204,17 @@
    ],
    "faces": [
     {
-     "t": 0,
-     "face": "sad"
+     "t": 0.0,
+     "face": "happy"
+    },
+    {
+     "t": 0.696,
+     "face": "shocked_big",
+     "ant": 1
+    },
+    {
+     "t": 1.656,
+     "face": "nervous_sweat"
     }
    ],
    "puffs": 0.4,
@@ -201,8 +237,17 @@
    ],
    "faces": [
     {
-     "t": 0,
-     "face": "shocked"
+     "t": 0.0,
+     "face": "happy"
+    },
+    {
+     "t": 0.637,
+     "face": "shocked_big",
+     "ant": 1
+    },
+    {
+     "t": 1.478,
+     "face": "nervous_sweat"
     }
    ],
    "blink": true,
@@ -215,8 +260,8 @@
    "wear": {
     "skin": "#f3cfb3",
     "hair": "#121318",
-    "hairTip": "#2a2b33",
-    "hairRough": 0.38,
+    "hairTip": null,
+    "hairRough": 0.78,
     "acc": "#f2f2f2",
     "acc2": "#1b1c22",
     "top": {
@@ -257,8 +302,17 @@
    ],
    "faces": [
     {
-     "t": 0,
-     "face": "scared"
+     "t": 0.0,
+     "face": "happy"
+    },
+    {
+     "t": 0.529,
+     "face": "shocked_big",
+     "ant": 1
+    },
+    {
+     "t": 1.876,
+     "face": "nervous_sweat"
     }
    ]
   }

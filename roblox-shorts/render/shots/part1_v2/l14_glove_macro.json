@@ -31,7 +31,20 @@
    "faces": [
     {
      "t": 0.0,
-     "face": "determined"
+     "face": "smug"
+    },
+    {
+     "t": 1.01,
+     "face": "smug_grin"
+    },
+    {
+     "t": 2.55,
+     "face": "side_eye"
+    },
+    {
+     "t": 3.09,
+     "face": "determined_grin",
+     "ant": 1
     }
    ],
    "look": [
@@ -74,7 +87,11 @@
    "faces": [
     "shocked",
     "scared",
-    "awe"
+    "awe",
+    "shocked_big",
+    "gasp",
+    "nervous_sweat",
+    "starry_eyes"
    ],
    "pitch": -25,
    "palette": "fair",

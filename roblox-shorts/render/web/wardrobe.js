@@ -8,15 +8,15 @@ export const WARDROBE = {
   // Part 1 cast (Higgsfield-concept restyle). Kai = the headphone guy: black zip jacket with orange stripes, white tee,
   // headphones round the neck, baggy dark jeans, orange chunky sneakers. Max = gold suit, white armour plates, gold trim, cape.
   // Gloom = long grey coat, dark scarf, black hair with blue tips, blue soles. Kai and Max never share a dominant colour.
-  kai: { skin: '#e9b48f', hair: '#eef0f4', hairTip: '#b9c6dc', hairRough: 0.35, acc: '#f08a1e', acc2: '#17181d',
+  kai: { skin: '#e9b48f', hair: '#dde1e8', hairRough: 0.78, acc: '#f08a1e', acc2: '#17181d',
     top: { style: 'zip_jacket', color: '#17181d', stripe: '#f08a1e', tee: '#f4f4f2', cuff: '#1f2026', collar: '#1d1e24' },
     pants: { style: 'baggy', color: '#2c313b', hem: '#2a2f38' }, shoes: { color: '#f08a1e', sole: '#f6f2ea', toe: '#ff9d3a', stripe: '#ffffff', lace: '#ffffff' },
     face: { freckles: true } },
-  max: { skin: '#f0c39e', hair: '#f6f3ea', hairTip: '#f0b93a', hairRough: 0.28,
+  max: { skin: '#f0c39e', hair: '#dcaa48', hairRough: 0.78,
     top: { style: 'armor_coat', color: '#e9ac2a', trim: '#fff4c8', cuff: '#fff4c8', metal: 0.6, rough: 0.32 },
     pants: { style: 'hero', color: '#f3eee2', trim: '#e9ac2a', rough: 0.45 },
     shoes: { color: '#f7f3ea', sole: '#e9ac2a', toe: '#ffffff', stripe: '#e9ac2a', lace: '#e9ac2a' }, face: { chin: true } },
-  gloom: { skin: '#b07a55', hair: '#16171d', hairTip: '#2f8cff', hairRough: 0.3,
+  gloom: { skin: '#b07a55', hair: '#16171d', hairTip: '#2f8cff', hairRough: 0.78,
     top: { style: 'coat', color: '#6c7079', cuff: '#5c6068', collar: '#585c64' },
     pants: { style: 'cargo', color: '#3a3e47' }, shoes: { color: '#1d1f26', sole: '#2f8cff', toe: '#2a2d36', stripe: '#2f8cff', lace: '#9aa3b5' },
     face: { tired: true } },
@@ -85,7 +85,7 @@ export function crowdWear(seed, palette) {
   };
   return {
     skin: pick(SKINS), hair: pick(HAIRS), acc: pick(CROWD_TOPS),
-    hairTip: r() < 0.45 ? pick(['#e8352c', '#2f8cff', '#ff8a2a', '#f3e2a0', '#f4f4f2']) : undefined, // some kids dye their tips
+    hairTip: r() < 0.45 ? pick(['#e8352c', '#2f8cff', '#ff8a2a', '#f3e2a0', '#f4f4f2']) : undefined, // some kids dye their ends (a soft gradient on v2 hair)
     top: { style, color: top, trim: shadeHex(top, -0.15), graphic: style === 'tee' ? pick(GRAPHICS) : null, string: '#f4f1ea' },
     pants: { style: r() < 0.7 ? 'jeans' : 'slacks', color: pick(CROWD_PANTS) },
     shoes: { color: pick(['#f2f2f2', '#2a2a30', '#c0392b', '#3b5998', '#e0e0e0']), sole: '#f5f5f5', lace: '#ffffff' },

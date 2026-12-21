@@ -22,10 +22,7 @@
    }
   },
   "hair": {
-   "style": "high_pony",
-   "sleek": false,
-   "length": 1.15,
-   "bangs": true
+   "style": "long_straight"
   },
   "garments": [
    {
@@ -44,8 +41,8 @@
  "wear": {
   "skin": "#f0c39e",
   "hair": "#f2cf6a",
-  "hairTip": "#fff0b8",
-  "hairRough": 0.38,
+  "hairTip": null,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {

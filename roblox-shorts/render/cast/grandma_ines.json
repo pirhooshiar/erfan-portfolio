@@ -16,7 +16,9 @@
    "cuffs": true
   },
   "hair": {
-   "style": "bun"
+   "style": "bun",
+   "bun": 1.15,
+   "wisps": false
   },
   "garments": [
    {
@@ -38,7 +40,7 @@
   "skin": "#c68b62",
   "hair": "#d9dde3",
   "hairTip": null,
-  "hairRough": 0.38,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {

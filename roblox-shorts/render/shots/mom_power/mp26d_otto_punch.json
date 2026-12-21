@@ -38,8 +38,8 @@
    "wear": {
     "skin": "#d9a07a",
     "hair": "#3fae49",
-    "hairTip": "#9be36a",
-    "hairRough": 0.38,
+    "hairTip": null,
+    "hairRough": 0.78,
     "acc": "#f2f2f2",
     "acc2": "#1b1c22",
     "top": {
@@ -91,16 +91,18 @@
    ],
    "faces": [
     {
-     "t": 0,
+     "t": 0.0,
      "face": "determined"
     },
     {
-     "t": 0.7849999999999999,
-     "face": "angry"
+     "t": 0.38,
+     "face": "furious",
+     "ant": 1
     },
     {
-     "t": 1.135,
-     "face": "shocked"
+     "t": 1.58,
+     "face": "shocked_big",
+     "ant": 1
     }
    ],
    "gait": false,

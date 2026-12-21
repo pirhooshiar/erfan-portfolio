@@ -246,6 +246,7 @@ function dress(root, wear, U, seed) {
     let m;
     const std = (opt) => new THREE.MeshStandardMaterial({ roughness: 0.7, ...opt });
     if (mn === 'skin') m = std({ color: wear.skin, roughness: 0.55 });
+    else if (mn === 'hair' && o.name.startsWith('HairN')) m = std({ map: hairTexN(wear.hair, wear.hairTip), roughness: Math.max(wear.hairRough ?? 0.78, 0.7) }); // v2 natural hair: matte
     else if (mn === 'hair' && o.name.startsWith('Hair')) { const lk = o.name.startsWith('HairLocks'); if (!lk) o.geometry = hairUV(o.geometry); m = std({ map: hairTex(wear.hair, lk ? wear.hairTip : null), roughness: wear.hairRough ?? 0.4 }); }
     else if (mn === 'hair') m = std({ color: wear.hair, roughness: wear.hairRough ?? 0.42 });
     else if (mn === 'acc') m = std({ color: wear.acc || o.material.color, roughness: 0.6 });
@@ -315,6 +316,50 @@ function hairTex(col, tip) {
   return (hairTexCache[key] = t);
 }
 
+// v2 natural hair (blender/hair_natural.py): UV v = 1 at the scalp .. 0 at a lock tip. Matte solid colour, a little
+// darker down at the scalp (reads as soft occlusion between clumps), and an optional dyed end as a soft gradient.
+function hairTexN(col, tip) {
+  const key = 'N' + col + (tip || '');
+  if (hairTexCache[key]) return hairTexCache[key];
+  const c = document.createElement('canvas'); c.width = 8; c.height = 256;
+  const g = c.getContext('2d');
+  g.fillStyle = col; g.fillRect(0, 0, 8, 256);
+  const root = g.createLinearGradient(0, 0, 0, 256 * 0.45); // canvas top = v 1 = scalp
+  root.addColorStop(0, 'rgba(0,0,0,0.2)'); root.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = root; g.fillRect(0, 0, 8, 256);
+  if (tip) {
+    const tg = g.createLinearGradient(0, 256 * 0.55, 0, 256 * 0.9);
+    tg.addColorStop(0, tip + '00'); tg.addColorStop(1, tip);
+    g.fillStyle = tg; g.fillRect(0, 256 * 0.55, 8, 256 * 0.45);
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  return (hairTexCache[key] = t);
+}
+
+/** Crowd faces that live: each extra drifts between the pool's faces every ~1.5-3.5 s on its own clock, and
+ *  reaction keys in `faces` ({ t, pool: [...], frac, spread, hold }) make a share of them react (cheer, gasp)
+ *  within `spread` s of t, not all on the same frame. Own rng, so positions and poses are unchanged. */
+function crowdFaces(c, i, face0) {
+  const pool = c.faces.filter((f) => typeof f === 'string'), reacts = c.faces.filter((f) => typeof f === 'object');
+  if (typeof face0 !== 'string') face0 = pool[0] || 'neutral';
+  const fr = rng((c.seed || 1) * 7919 + i * 13 + 5), keys = [{ t: 0, face: face0 }];
+  if (c.faceDrift !== false && pool.length > 1) {
+    let t = 0.6 + fr() * 1.8, cur = face0;
+    while (t < 30) { const nx = pool[Math.floor(fr() * pool.length)]; if (nx !== cur) { keys.push({ t: +t.toFixed(3), face: nx }); cur = nx; } t += 1.5 + fr() * 2.0; }
+  }
+  for (const R of reacts) {
+    if (fr() > (R.frac ?? 0.7)) continue;
+    const t0 = R.t + fr() * (R.spread ?? 0.5), t1 = t0 + (R.hold ?? 1.6) + fr() * 0.8;
+    const f = R.pool[Math.floor(fr() * R.pool.length)];
+    const before = keys.filter((k) => k.t <= t0).pop().face;
+    for (let k = keys.length - 1; k >= 0; k--) if (keys[k].t > t0 && keys[k].t < t1) keys.splice(k, 1);
+    const after = keys.filter((k) => k.t <= t1).pop()?.face || before;
+    keys.push({ t: +t0.toFixed(3), face: f }, { t: +t1.toFixed(3), face: R.back || after });
+    keys.sort((a, b) => a.t - b.t);
+  }
+  return keys;
+}
+
 function crowdSpecs(c, ci) {
   const r = rng((c.seed || 1) * 101 + ci), out = [];
   const bodies = c.bodies || ['ex_short', 'ex_bun', 'ex_afro', 'ex_pony', 'ex_cap', 'ex_long', 'ex_curly'];
@@ -330,9 +375,10 @@ function crowdSpecs(c, ci) {
     const [fx, fz] = c.face || [0, 10];
     const rotY = THREE.MathUtils.radToDeg(Math.atan2(fx - p[0], fz - p[1])) + (r() - 0.5) * 20;
     const pose = c.poses[Math.floor(r() * c.poses.length)], face = c.faces[Math.floor(r() * c.faces.length)];
+    const faceKeys = crowdFaces(c, i, face);
     const sc = c.scale ? c.scale[0] + r() * (c.scale[1] - c.scale[0]) : 0.9 + r() * 0.15;
     out.push({ id: `crowd${ci}_${i}`, asset: bodies[Math.floor(r() * bodies.length)], pos: [p[0], 0, p[1]], rotY, scale: sc,
-      wear: crowdWear((c.seed || 1) * 1000 + i, c.palette), poses: [{ t: 0, pose }], faces: [{ t: 0, face }], phase: r(),
+      wear: crowdWear((c.seed || 1) * 1000 + i, c.palette), poses: [{ t: 0, pose }], faces: faceKeys, phase: r(),
       look: [{ t: 0, yaw: (r() - 0.5) * 20, pitch: c.pitch ?? -6 }], idle: 1, talk: c.talk ? [[0, 99]] : undefined, puffs: c.puffs,
       gray: c.gray, sparkle: c.sparkle, crowd: true });
   }
@@ -512,14 +558,18 @@ function animateActor(A, t) {
   // 5. face: expression keys, auto blink (+ a blink to hide every expression swap), eyes lead the head, saccades
   const faces = spec.faces || [{ t: 0, face: 'neutral' }];
   const fk = keyAt(faces, t)[0];
-  const lift = track(faces.map((k) => ({ t: k.t, v: k.lift || 0 })), t) + (vis ? 0.6 * Math.max(0, Math.sin(t * 4.3 + seed * 3)) : 0);
+  let lift = track(faces.map((k) => ({ t: k.t, v: k.lift || 0 })), t) + (vis ? 0.6 * Math.max(0, Math.sin(t * 4.3 + seed * 3)) : 0);
   let blink = spec.blink === false ? 0 : blinkAt(t, seed);
   for (const k of faces) if (k.t > 0 && Math.abs(t - k.t) < 0.07 && spec.blink !== false) blink = Math.abs(t - k.t) < 0.035 ? 2 : Math.max(blink, 1);
+  // anticipation: a quick squint (half lids, brows dip) just before a big change
+  let ant = 0;
+  for (const k of faces) if (k.ant && t > k.t - 0.24 && t < k.t - 0.07 && spec.blink !== false) { blink = Math.max(blink, 1); ant = 1; }
   let eye = fk.eyeLook || [0, 0];
   if (spec.eyes !== false && !spec.crowd) {
     const d = eyeDart(t, seed), lead = [clamp((L[3] - L[0]) * 0.5, -10, 10), clamp((L[4] - L[1]) * 0.35, -7, 7)];
     eye = [Math.round(eye[0] + d[0] - lead[0]), Math.round(eye[1] + d[1] + lead[1])];
   }
+  if (ant) lift -= 0.8;
   setFace(decal, { expr: fk.face, blink, viseme: vis, lift: Math.round(lift * 5) / 5, look: eye });
   // gray drain / glow / effects
   A.U.gray.value = track(spec.gray, t, 0);

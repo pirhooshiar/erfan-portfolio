@@ -22,8 +22,8 @@
    }
   },
   "hair": {
-   "style": "swept_up",
-   "height": 1.0
+   "style": "hero_messy",
+   "sweep": "up"
   },
   "garments": [
    {
@@ -45,9 +45,9 @@
  },
  "wear": {
   "skin": "#6b4430",
-  "hair": "#1f3a8a",
-  "hairTip": "#cfe3ff",
-  "hairRough": 0.38,
+  "hair": "#17181e",
+  "hairTip": "#2a5bd7",
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {

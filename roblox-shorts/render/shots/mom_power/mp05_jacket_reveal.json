@@ -23,8 +23,8 @@
    "wear": {
     "skin": "#8d5a3b",
     "hair": "#121318",
-    "hairTip": "#2a2b33",
-    "hairRough": 0.3,
+    "hairTip": null,
+    "hairRough": 0.78,
     "acc": "#f2f2f2",
     "acc2": "#1b1c22",
     "top": {
@@ -89,12 +89,17 @@
    ],
    "faces": [
     {
-     "t": 0,
-     "face": "tired"
+     "t": 0.0,
+     "face": "smile_small"
     },
     {
-     "t": 2.385,
-     "face": "smile_small"
+     "t": 1.787,
+     "face": "grin"
+    },
+    {
+     "t": 2.347,
+     "face": "wink",
+     "ant": 1
     }
    ]
   },
@@ -103,9 +108,9 @@
    "asset": "cast/benji",
    "wear": {
     "skin": "#6b4430",
-    "hair": "#1f3a8a",
-    "hairTip": "#cfe3ff",
-    "hairRough": 0.38,
+    "hair": "#17181e",
+    "hairTip": "#2a5bd7",
+    "hairRough": 0.78,
     "acc": "#f2f2f2",
     "acc2": "#1b1c22",
     "top": {
@@ -152,12 +157,17 @@
    ],
    "faces": [
     {
-     "t": 0,
-     "face": "happy"
+     "t": 0.0,
+     "face": "starry_eyes"
     },
     {
-     "t": 2.585,
-     "face": "confused"
+     "t": 1.347,
+     "face": "nervous_sweat"
+    },
+    {
+     "t": 2.347,
+     "face": "shocked_big",
+     "ant": 1
     }
    ],
    "look": [
@@ -171,6 +181,58 @@
      "yaw": -35,
      "pitch": -8
     }
+   ],
+   "talk": [
+    [
+     0.137,
+     0.237,
+     1
+    ],
+    [
+     0.297,
+     0.477,
+     1
+    ],
+    [
+     0.957,
+     1.037,
+     1
+    ],
+    [
+     1.097,
+     1.317,
+     1
+    ],
+    [
+     1.397,
+     1.737,
+     2
+    ],
+    [
+     1.837,
+     2.097,
+     2
+    ],
+    [
+     2.137,
+     2.257,
+     1
+    ],
+    [
+     2.297,
+     2.377,
+     1
+    ],
+    [
+     2.397,
+     2.717,
+     2
+    ],
+    [
+     2.987,
+     3.14,
+     1
+    ]
    ]
   }
  ],

@@ -1128,9 +1128,9 @@
    "asset": "cast/benji",
    "wear": {
     "skin": "#6b4430",
-    "hair": "#1f3a8a",
-    "hairTip": "#cfe3ff",
-    "hairRough": 0.38,
+    "hair": "#17181e",
+    "hairTip": "#2a5bd7",
+    "hairRough": 0.78,
     "acc": "#f2f2f2",
     "acc2": "#1b1c22",
     "top": {
@@ -1187,12 +1187,25 @@
    ],
    "faces": [
     {
-     "t": 0,
+     "t": 0.0,
      "face": "smug"
     },
     {
-     "t": 2.975,
-     "face": "cheering"
+     "t": 0.547,
+     "face": "grin"
+    },
+    {
+     "t": 0.947,
+     "face": "smug_grin"
+    },
+    {
+     "t": 2.257,
+     "face": "side_eye"
+    },
+    {
+     "t": 2.917,
+     "face": "yell_happy",
+     "ant": 1
     }
    ],
    "glow": 0.45,
@@ -1265,7 +1278,74 @@
      ]
     }
    ],
-   "gait": false
+   "gait": false,
+   "talk": [
+    [
+     0.137,
+     0.477,
+     2
+    ],
+    [
+     0.597,
+     0.857,
+     2
+    ],
+    [
+     0.997,
+     1.337,
+     2
+    ],
+    [
+     1.437,
+     1.717,
+     2
+    ],
+    [
+     1.987,
+     2.087,
+     1
+    ],
+    [
+     2.107,
+     2.187,
+     1
+    ],
+    [
+     2.227,
+     2.307,
+     1
+    ],
+    [
+     2.307,
+     2.627,
+     2
+    ],
+    [
+     2.727,
+     2.827,
+     1
+    ],
+    [
+     2.867,
+     2.947,
+     1
+    ],
+    [
+     2.967,
+     3.347,
+     3
+    ],
+    [
+     3.617,
+     3.697,
+     1
+    ],
+    [
+     3.737,
+     3.79,
+     2
+    ]
+   ]
   }
  ],
  "crowd": [
@@ -1290,7 +1370,23 @@
    "faces": [
     "awe",
     "shocked",
-    "scared"
+    "scared",
+    "starry_eyes",
+    "gasp",
+    "shocked_big",
+    "nervous_sweat",
+    {
+     "t": 2.917,
+     "pool": [
+      "yell_happy",
+      "starry_eyes",
+      "big_laugh",
+      "cheering"
+     ],
+     "frac": 0.75,
+     "spread": 0.55,
+     "hold": 1.5
+    }
    ],
    "pitch": -6,
    "palette": "fair",

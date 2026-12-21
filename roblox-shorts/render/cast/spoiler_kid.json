@@ -22,7 +22,9 @@
    }
   },
   "hair": {
-   "style": "messy"
+   "style": "messy_fluffy",
+   "seed": 9,
+   "under_hat": true
   },
   "garments": [],
   "accessories": [
@@ -40,9 +42,9 @@
  },
  "wear": {
   "skin": "#f0c7a6",
-  "hair": "#f4f4f2",
-  "hairTip": "#ff8a2a",
-  "hairRough": 0.38,
+  "hair": "#f1f1ee",
+  "hairTip": null,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {

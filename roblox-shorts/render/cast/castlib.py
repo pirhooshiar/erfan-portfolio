@@ -19,6 +19,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "blender"))
 import r6  # noqa: E402
 from r6 import box, cyl, empty, mat, sculpt, sphere, star, strands, torus, tri  # noqa: E402
 import build_assets as core  # noqa: E402
+import hair_natural  # noqa: E402
 from build_assets import HZ, A, lk  # noqa: E402
 
 CORE_HAIR = {"swoop", "quiff", "fringe", "ponytail", "long", "bald", "short", "buzz_band", "guard_cap", "ball_cap",
@@ -717,8 +718,13 @@ def hair(spec, P):
     h = spec.get("hair", {})
     style = h.get("style", "short")
     color = spec.get("wear", {}).get("hair", "#4a2c1d")
-    m = mat("hair", color, 0.42)
     head = P["head"]
+    if style in hair_natural.STYLES:  # v2: natural avatar-shop hair (matte, hugs the head)
+        hair_natural.build(style, h, mat("hair", color, 0.78), head)
+        if h.get("hat"):
+            hat(h["hat"], head, h)
+        return
+    m = mat("hair", color, 0.42)
     if style in CORE_HAIR:
         core.hair(style, m, head)
     else:
@@ -734,6 +740,26 @@ def hair(spec, P):
         sm = fixed("streak", h["streak"], 0.35)
         strands("HairStreak", [lk([A(-20 + 160, Z + 0.97, 0.0, 0.2), A(-28, Z + 0.74, 0.1), A(-12, Z + 0.42, 0.14), A(-4, Z + 0.15, 0.18)], w=0.36)],
                 sm, head, center=(0, 0.04, HZ + 0.1))
+
+
+def hat(kind, head, h):
+    """Hats over natural hair (same shapes as the core hats in build_assets.hair)."""
+    z = HZ
+    acc = mat("acc", h.get("hat_color", "#f2f2f2"), 0.6)
+    if kind == "sweatband":
+        torus("Sweatband", 0.7, 0.1, (0, 0, z + 0.45), acc, head, rot=(0, 0, 0))
+    elif kind == "guard_cap":
+        cm = mat("acc", "#26324d", 0.6)
+        cyl("CapCrown", 0.74, 0.5, (0, 0.02, z + 0.8), cm, head, bevel=0.15)
+        box("CapBrim", (1.25, 0.8, 0.08), (0, -0.88, z + 0.6), cm, head, bevel=0.03, rot=(-8, 0, 0))
+        box("CapBadge", (0.28, 0.06, 0.24), (0, -0.73, z + 0.82), mat("badge", "#f2c230", 0.3, 0.6), head, bevel=0.02)
+    elif kind == "ball_cap":
+        cyl("CapCrown", 0.74, 0.44, (0, 0.04, z + 0.74), acc, head, bevel=0.18)
+        box("CapBrim", (1.15, 0.75, 0.08), (0, -0.86, z + 0.58), acc, head, bevel=0.03, rot=(-6, 0, 0))
+    elif kind == "fedora":
+        cyl("HatCrown", 0.62, 0.55, (0, 0.02, z + 0.97), acc, head, bevel=0.15, radius2=0.54)
+        cyl("HatBrim", 1.0, 0.08, (0, 0.02, z + 0.72), acc, head, bevel=0.03)
+        cyl("HatBand", 0.64, 0.14, (0, 0.02, z + 0.8), mat("band", "#2a1d14", 0.6), head, bevel=0.02)
 
 
 # ------------------------------------------------------------------ whole character

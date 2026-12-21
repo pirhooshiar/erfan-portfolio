@@ -22,7 +22,9 @@
    }
   },
   "hair": {
-   "style": "curly_big"
+   "style": "curly_afro",
+   "size": 1.15,
+   "seed": 2
   },
   "garments": [
    {
@@ -49,8 +51,8 @@
  "wear": {
   "skin": "#a8704c",
   "hair": "#3a2216",
-  "hairTip": "#6b4430",
-  "hairRough": 0.38,
+  "hairTip": null,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {

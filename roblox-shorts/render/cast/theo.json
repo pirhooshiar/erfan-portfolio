@@ -23,7 +23,9 @@
    }
   },
   "hair": {
-   "style": "swoop_eye"
+   "style": "messy_fringe",
+   "part": -1,
+   "seed": 4
   },
   "garments": [
    {
@@ -46,8 +48,8 @@
  "wear": {
   "skin": "#c68b62",
   "hair": "#24346e",
-  "hairTip": "#4a6bd0",
-  "hairRough": 0.38,
+  "hairTip": null,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {

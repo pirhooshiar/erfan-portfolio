@@ -22,7 +22,8 @@
    }
   },
   "hair": {
-   "style": "fringe"
+   "style": "messy_fringe",
+   "part": -1
   },
   "garments": [
    {
@@ -54,7 +55,7 @@
   "skin": "#b07a55",
   "hair": "#16171d",
   "hairTip": "#2f8cff",
-  "hairRough": 0.3,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {

@@ -22,7 +22,8 @@
    }
   },
   "hair": {
-   "style": "spiky_x"
+   "style": "messy_fluffy",
+   "seed": 3
   },
   "garments": [
    {
@@ -46,8 +47,8 @@
  "wear": {
   "skin": "#f0c39e",
   "hair": "#16171d",
-  "hairTip": "#2c2f38",
-  "hairRough": 0.38,
+  "hairTip": null,
+  "hairRough": 0.78,
   "acc": "#f2f2f2",
   "acc2": "#1b1c22",
   "top": {
