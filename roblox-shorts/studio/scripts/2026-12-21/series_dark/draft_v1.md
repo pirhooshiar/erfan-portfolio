@@ -184,3 +184,7 @@ carry it); the 248-word count needs a fast voice (Adam, about 1.2x) to stay unde
   plus a jolt) so the bump isn't luck, and plant it in Part 1 (rain stops whenever Halo smiles); give each
   part one new rule and one big set piece (P2 chase and the rain cure, P3 dry city and the water tower,
   P4 everyone stops smiling); open Parts 2-4 with a one-line recap so each Short stands alone.
+
+## Owner update (2026-12-21)
+- Niko uses the "headphone guy" concept (roblox-shorts/assets/characters/kai.png): white spiky hair, black zip jacket with orange stripes, headphones, orange sneakers.
+- Ren "Undertow" switches to black spiky hair with blue tips, navy hood, teal glowing eyes.
