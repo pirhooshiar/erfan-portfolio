@@ -1,0 +1,14 @@
+{
+  "name": "gw_wide", "duration": 2.0, "fps": 30, "size": [1080, 1920], "light": "rain_night", "saturation": 0.15,
+  "city": { "lightsAt": [6, 0, 0] },
+  "actors": [
+    { "id": "niko", "asset": "niko", "pos": [15.5, 0, 8], "rotY": -20, "poses": [{ "t": 0, "pose": "stand" }], "faces": [{ "t": 0, "face": "neutral" }] }
+  ],
+  "walkers": [
+    { "seed": 1, "n": 9, "x": 12.6, "z": [-120, 60], "dir": -1, "umbrella": 0.6, "palette": "rain" },
+    { "seed": 2, "n": 8, "x": 20.3, "z": [-120, 60], "dir": 1, "umbrella": 0.0, "palette": "rain" },
+    { "seed": 3, "n": 8, "x": -11.8, "z": [-120, 60], "dir": 1, "umbrella": 0.6, "palette": "rain" },
+    { "seed": 4, "n": 7, "x": -15.4, "z": [-120, 60], "dir": -1, "umbrella": 0.5, "palette": "rain" }
+  ],
+  "camera": { "keys": [{ "t": 0, "pos": [4, 10, 40], "target": [3, 5, -30], "fov": 46 }], "handheld": 0.3, "bokeh": 0 }
+}

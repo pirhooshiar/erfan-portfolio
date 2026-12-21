@@ -12,5 +12,6 @@ window.addEventListener('error', () => { window.failed = true; });
 window.addEventListener('unhandledrejection', () => { window.failed = true; });
 const stage = await createStage(shot, document.getElementById('c'));
 window.renderAt = (t) => stage.renderAt(t);
+window.probe = (t) => stage.probe(t);
 window.ready = true;
 </script></body></html>

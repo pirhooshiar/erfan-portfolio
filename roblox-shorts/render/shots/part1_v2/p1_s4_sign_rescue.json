@@ -1,0 +1,314 @@
+{
+ "name": "p1_s4_sign_rescue",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "fair_corner",
+ "light": "fair_dusk",
+ "duration": 1.667,
+ "props": [
+  {
+   "id": "sign",
+   "asset": "sign_board",
+   "pos": [
+    0.4,
+    0,
+    -6.9
+   ],
+   "rot": [
+    0,
+    0,
+    -52
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "kid",
+   "asset": "ex_short",
+   "pos": [
+    3.0,
+    0,
+    -6.3
+   ],
+   "rotY": -10,
+   "scale": 0.78,
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "cower"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "scared"
+    }
+   ],
+   "look": [
+    {
+     "t": 0.0,
+     "yaw": 0,
+     "pitch": -20
+    }
+   ],
+   "wear": {
+    "top": {
+     "style": "tee",
+     "color": "#ff9f43",
+     "trim": "#e07f22",
+     "graphic": "star"
+    }
+   }
+  },
+  {
+   "id": "max",
+   "asset": "max",
+   "pos": [
+    3.4000000000000004,
+    7.6,
+    -7.8
+   ],
+   "rotY": -15,
+   "float": 0.2,
+   "halo": 1,
+   "glow": 0.35,
+   "sparkle": 0.6,
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "float"
+    },
+    {
+     "t": 0.8505102040816328,
+     "pose": "check_glove",
+     "blend": 0.4
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "smug"
+    }
+   ],
+   "look": [
+    {
+     "t": 0.0,
+     "yaw": -10,
+     "pitch": 18
+    },
+    {
+     "t": 0.9072108843537416,
+     "yaw": 14,
+     "pitch": 30
+    }
+   ],
+   "counter": {
+    "from": 4812,
+    "to": 4813,
+    "t0": 0.0,
+    "t1": 1.134013605442177
+   },
+   "gloveGlow": 0.2
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 21,
+   "n": 14,
+   "area": [
+    -8,
+    -17,
+    12,
+    -10.5
+   ],
+   "face": [
+    2,
+    -7
+   ],
+   "poses": [
+    "point",
+    "recoil",
+    "look_up",
+    "stand",
+    "shout"
+   ],
+   "faces": [
+    "shocked",
+    "scared",
+    "awe",
+    "confused"
+   ],
+   "pitch": -12,
+   "palette": "fair",
+   "bodies": [
+    "ex_short",
+    "ex_bun",
+    "ex_afro",
+    "ex_pony",
+    "ex_cap",
+    "ex_long",
+    "ex_curly",
+    "ex_spiky",
+    "ex_spiky2"
+   ]
+  },
+  {
+   "seed": 22,
+   "n": 3,
+   "area": [
+    -9,
+    -7,
+    -4.5,
+    -2
+   ],
+   "face": [
+    2,
+    -7
+   ],
+   "poses": [
+    "look_up",
+    "point"
+   ],
+   "faces": [
+    "shocked"
+   ],
+   "pitch": -14,
+   "palette": "fair",
+   "bodies": [
+    "ex_short",
+    "ex_bun",
+    "ex_afro",
+    "ex_pony",
+    "ex_cap",
+    "ex_long",
+    "ex_curly",
+    "ex_spiky",
+    "ex_spiky2"
+   ]
+  },
+  {
+   "seed": 23,
+   "n": 3,
+   "area": [
+    7.5,
+    -7,
+    11,
+    -2
+   ],
+   "face": [
+    2,
+    -7
+   ],
+   "poses": [
+    "look_up",
+    "recoil"
+   ],
+   "faces": [
+    "scared"
+   ],
+   "pitch": -14,
+   "palette": "fair",
+   "bodies": [
+    "ex_short",
+    "ex_bun",
+    "ex_afro",
+    "ex_pony",
+    "ex_cap",
+    "ex_long",
+    "ex_curly",
+    "ex_spiky",
+    "ex_spiky2"
+   ]
+  }
+ ],
+ "camera": {
+  "handheld": 0.6,
+  "keys": [
+   {
+    "t": 0.0,
+    "look": "kid.Head",
+    "off": [
+     0,
+     4.0,
+     0
+    ],
+    "orbit": [
+     6,
+     3,
+     14
+    ],
+    "fov": 46
+   },
+   {
+    "t": 1.6670000000000003,
+    "look": "kid.Head",
+    "off": [
+     0,
+     4.4,
+     0
+    ],
+    "orbit": [
+     3,
+     5,
+     14.36
+    ],
+    "fov": 44
+   }
+  ],
+  "shake": [
+   {
+    "t": 0.0,
+    "amp": 0.056,
+    "dur": 0.4
+   }
+  ],
+  "focus": "max.Head",
+  "bokeh": 1.5,
+  "focusRange": 4
+ },
+ "line": 3,
+ "weight": 1.22,
+ "city": {
+  "traffic": {
+   "seed": 5
+  },
+  "fairLights": 6
+ },
+ "walkers": [
+  {
+   "seed": 1,
+   "n": 8,
+   "x": 27.6,
+   "z": [
+    -140,
+    90
+   ],
+   "dir": -1,
+   "umbrella": 0,
+   "palette": "fair",
+   "speed": [
+    3.2,
+    4.2
+   ]
+  },
+  {
+   "seed": 2,
+   "n": 8,
+   "x": -27.8,
+   "z": [
+    -140,
+    90
+   ],
+   "dir": 1,
+   "umbrella": 0,
+   "palette": "fair",
+   "speed": [
+    3.2,
+    4.2
+   ]
+  }
+ ]
+}

@@ -25,15 +25,17 @@ HZ = 4.62  # head centre height (head cylinder r=0.62, h=1.22)
 # ---------------------------------------------------------------- characters
 # hair: sculpted style name; extras: list of accessory builders. Colours here are only previews.
 CHARACTERS = {
-    "kai": dict(hair="swoop", scale=0.92, hood=True),
-    "max": dict(hair="quiff", scale=1.08, extras=["cape", "hero_star", "gold_glove"]),
-    "gloom": dict(hair="fringe", scale=1.06, extras=["scarf"]),
-    "headband_girl": dict(hair="ponytail", scale=0.9, extras=["headband"]),
-    "grandpa": dict(hair="bald", scale=1.0),
-    "crossing_guard": dict(hair="guard_cap", scale=1.05),
-    "spoiler_kid": dict(hair="messy", scale=0.88, extras=["phone"]),
-    "jogger": dict(hair="buzz_band", scale=1.0),
-    "booed_man": dict(hair="fedora", scale=1.05),
+    # Part 1 cast, restyled in the Higgsfield-concept look (soft bevels, layered clothes, chunky sneakers, fuller spiky hair).
+    # Kai = the "headphone guy" concept; Max = gold armour + cape + the gauntlet (button + counter); Gloom = grey coat, blue tips.
+    "kai": dict(hair="spiky_white", scale=0.9, soft=True, chunky=True, baggy=True, cuffs=True, extras=["headphones", "zip_collar"]),
+    "max": dict(hair="spiky_gold", scale=1.1, soft=True, chunky=True, cuffs=True, extras=["armor", "cape", "gold_glove"]),
+    "gloom": dict(hair="fringe", scale=1.06, soft=True, chunky=True, cuffs=True, extras=["scarf", "zip_collar"]),
+    "headband_girl": dict(hair="ponytail", scale=0.9, soft=True, chunky=True, cuffs=True, extras=["headband"]),
+    "grandpa": dict(hair="bald", scale=1.0, soft=True, cuffs=True),
+    "crossing_guard": dict(hair="guard_cap", scale=1.05, soft=True, chunky=True, cuffs=True),
+    "spoiler_kid": dict(hair="messy", scale=0.88, soft=True, chunky=True, cuffs=True, extras=["phone"]),
+    "jogger": dict(hair="buzz_band", scale=1.0, soft=True, chunky=True),
+    "booed_man": dict(hair="fedora", scale=1.05, soft=True, cuffs=True),
     # crowd bodies: same build, colours/clothes randomised per instance in Three.js
     "ex_short": dict(hair="short", scale=1.0),
     "ex_bun": dict(hair="bun", scale=0.95),
@@ -42,6 +44,16 @@ CHARACTERS = {
     "ex_cap": dict(hair="ball_cap", scale=0.95),
     "ex_long": dict(hair="long", scale=0.95),
     "ex_curly": dict(hair="curly", scale=0.9, hood=True),
+    # Greywick extras: spiky hair family (fuller locks), same R6 build
+    "ex_spiky": dict(hair="spiky_x", scale=0.95),
+    "ex_spiky2": dict(hair="spiky_up", scale=0.95),
+    # ---- Greywick series leads (Higgsfield-concept style: soft bevels, layered clothes, chunky sneakers, volumetric spiky hair)
+    "niko": dict(hair="spiky_white", scale=0.9, soft=True, chunky=True, baggy=True, cuffs=True,
+                 extras=["headphones", "zip_collar"]),
+    "ren": dict(hair="spiky_fringe_dark", scale=1.04, soft=True, chunky=True, cuffs=True, extras=["hood_up", "zip_collar"]),
+    "halo": dict(hair="spiky_gold", scale=1.12, soft=True, chunky=True, cuffs=True,
+                 extras=["armor", "coat_tails", "gold_hand"]),
+    "mom": dict(hair="spiky_bob", scale=1.0, soft=True, chunky=False, cuffs=True, extras=["lanyard"]),
 }
 
 
@@ -54,15 +66,24 @@ def character(cid, s):
     hairm = mat("hair", "#4a2c1d", 0.42)
 
     root = empty(cid)
-    torso = box("Torso", (2, 1, 2), (0, 0, 3), top, root, bevel=0.08)
+    bv = 0.16 if s.get("soft") else 0.08  # soft = puffier, toy-like bevels (concept style)
+    torso = box("Torso", (2, 1, 2), (0, 0, 3), top, root, bevel=bv)
     head = empty("Head", (0, 0, 4.0), torso)  # neck joint; posed by Three.js
-    cyl("HeadMesh", 0.62, 1.22, (0, 0, HZ), skin, head, bevel=0.24)
+    cyl("HeadMesh", 0.62, 1.22, (0, 0, HZ), skin, head, bevel=0.26 if s.get("soft") else 0.24)
     for side, x in (("Left", 1.5), ("Right", -1.5)):
-        arm = box(f"{side}Arm", (1, 1, 1.62), (x, 0, 3.19), top, torso, pivot=(x, 0, 3.5), bevel=0.08)
-        box(f"{side}Hand", (0.98, 0.98, 0.42), (x, 0, 2.2), skin, arm, bevel=0.12)
+        arm = box(f"{side}Arm", (1, 1, 1.62), (x, 0, 3.19), top, torso, pivot=(x, 0, 3.5), bevel=bv)
+        box(f"{side}Hand", (0.98, 0.98, 0.42), (x, 0, 2.2), skin, arm, bevel=0.16 if s.get("soft") else 0.12)
+        if s.get("cuffs"):  # sleeve cuff ring: a layered jacket sleeve reads in silhouette
+            box(f"{side}Cuff", (1.07, 1.07, 0.2), (x, 0, 2.47), mat("cuff", "#30343c", 0.8), arm, bevel=0.07)
         lx = x / 3
-        leg = box(f"{side}Leg", (1, 1, 1.66), (lx, 0, 1.17), pants, torso, pivot=(lx, 0, 2), bevel=0.08)
-        box(f"{side}Shoe", (1.04, 1.18, 0.38), (lx, -0.08, 0.19), shoes, leg, bevel=0.12)
+        leg = box(f"{side}Leg", (1, 1, 1.66), (lx, 0, 1.17), pants, torso, pivot=(lx, 0, 2), bevel=bv)
+        if s.get("chunky"):  # chunky sneaker: taller upper + thick coloured sole that sticks out
+            box(f"{side}Shoe", (1.08, 1.26, 0.42), (lx, -0.1, 0.36), shoes, leg, bevel=0.16)
+            box(f"{side}Sole", (1.14, 1.34, 0.2), (lx, -0.1, 0.1), mat("sole", "#f08a1e", 0.6), leg, bevel=0.08)
+        else:
+            box(f"{side}Shoe", (1.04, 1.18, 0.38), (lx, -0.08, 0.19), shoes, leg, bevel=0.12)
+        if s.get("baggy"):  # baggy jeans stacking over the sneaker
+            box(f"{side}Hem", (1.12, 1.12, 0.34), (lx, 0, 0.66), pants, leg, bevel=0.12)
     if s.get("hood"):
         sculpt("Hood", [("ball", (1.9, 0.75, 0.75), (0, 0.5, 4.0), None),
                         ("ball", (1.5, 0.5, 0.6), (0, 0.15, 4.05), None)], top, torso, decimate=0.5)
@@ -163,6 +184,46 @@ def locks_for(style):
             S.append(lk([A(a0, Z + zz, 0.0), A(a0, Z + zz + 0.12, ln * 0.35), A(a0 + 10, Z + zz + 0.22, ln)], w=0.4, n=10))
         for a0 in (-30, 0, 30):
             S.append(lk([A(a0, Z + 0.8, 0.02), A(a0 + 5, Z + 0.45, 0.06), A(a0 + 15, Z + 0.26, 0.14)], w=0.36))
+    elif style == "spiky_white":  # Niko (headphone-guy concept): big soft white spikes, messy fringe, crown kicking up and back
+        for i, a0 in enumerate((-58, -34, -12, 10, 32, 54)):  # fringe: from the crown forward, tips flick out over the brow
+            S.append(lk([A(a0 + 175, Z + 0.9, 0.0, 0.2), A(a0 * 0.8, Z + 0.78, 0.08), A(a0 * 0.9 + 8, Z + 0.5, 0.12),
+                         A(a0 + 22 * (1 if i % 2 else -0.4), Z + 0.26 + 0.05 * (i % 2), 0.24)], w=0.56))
+        for a0 in (-25, 15, 55, -65, 95, -105):  # top spikes, standing up
+            S.append(lk([A(a0, Z + 0.78, 0.0), A(a0, Z + 1.0, 0.25), A(a0 + 6, Z + 1.18, 0.62)], w=0.6, n=12))
+        for a0 in (130, 160, 190, 220, 250):  # crown: up and back
+            S.append(lk([A(a0, Z + 0.72, 0.0, 0.5), A(a0, Z + 0.95, 0.18), A(a0, Z + 1.1, 0.5), A(a0 + 10, Z + 1.2, 0.85)], w=0.56))
+        for a0 in (85, -85, 120, -120, 160, 200, 240):  # sides / nape
+            S.append(lk([A(a0, Z + 0.75, 0.02), A(a0, Z + 0.32, 0.07), A(a0 + (12 if a0 > 0 else -12), Z - 0.05, 0.26)], w=0.5))
+    elif style == "spiky_fringe_dark":  # Ren under his hood: heavy rain-plastered fringe, blue tips
+        for i, a0 in enumerate((-50, -26, -4, 18, 40)):
+            S.append(lk([A(a0 * 0.6, Z + 0.95, 0.04), A(a0, Z + 0.62, 0.1), A(a0 + 6, Z + 0.28, 0.13), A(a0 + 14, Z + 0.02 - 0.06 * (i % 2), 0.2)], w=0.54))
+        for a0 in (-70, 70):
+            S.append(lk([A(a0, Z + 0.7, 0.04), A(a0 + (8 if a0 > 0 else -8), Z + 0.2, 0.1), A(a0 + (14 if a0 > 0 else -14), Z - 0.25, 0.2)], w=0.46))
+    elif style == "spiky_gold":  # Halo: tall swept-back golden flame spikes
+        for x in (-0.44, -0.22, 0.0, 0.22, 0.44):
+            S.append(lk([(x, -0.7, Z + 0.45, 0.02), (x * 1.05, -0.6, Z + 0.95, 0.25), (x * 1.1, -0.05, Z + 1.25, 0.42),
+                         (x * 1.3, 0.6, Z + 1.25, 0.45), (x * 1.5, 1.05, Z + 1.5, 0.8)], w=0.56))
+        for sx in (-1, 1):
+            for k in range(2):
+                S.append(lk([(sx * (0.62 - 0.06 * k), -0.4 + 0.25 * k, Z + 0.45 + 0.3 * k, 0.02), (sx * 0.7, 0.2, Z + 0.75 + 0.2 * k, 0.12),
+                             (sx * 0.68, 0.85, Z + 0.85 + 0.15 * k, 0.32), (sx * 0.72, 1.15, Z + 1.1 + 0.2 * k, 0.6)], w=0.46))
+        for a0 in (150, 180, 210):
+            S.append(lk([A(a0, Z + 0.7, 0.02), A(a0, Z + 0.3, 0.06), A(a0, Z, 0.2)], w=0.5))
+    elif style == "spiky_bob":  # Mom: soft orange spiky bob, side-swept fringe
+        for i, a0 in enumerate((-40, -15, 10, 35)):
+            S.append(lk([A(a0 + 160, Z + 0.9, 0.0, 0.2), A(a0, Z + 0.66, 0.06), A(a0 + 24, Z + 0.4, 0.1), A(a0 + 36, Z + 0.28, 0.16)], w=0.5))
+        for a0 in range(65, 300, 26):
+            S.append(lk([A(a0, Z + 0.82, 0.02), A(a0, Z + 0.3, 0.07), A(a0, Z - 0.22, 0.12), A(a0 + (10 if a0 < 180 else -10), Z - 0.42, 0.28)], w=0.5))
+    elif style == "spiky_x":  # extras: spiky family, everyday
+        for a0 in (-40, -12, 16, 44):
+            S.append(lk([A(a0 + 170, Z + 0.86, 0.0, 0.2), A(a0, Z + 0.66, 0.07), A(a0 + 18, Z + 0.4, 0.2)], w=0.5))
+        for a0 in (70, 110, 150, 180, 210, 250, 290, 0, 40, -40):
+            S.append(lk([A(a0, Z + 0.78, 0.0), A(a0, Z + 0.95, 0.2), A(a0 + 8, Z + 1.05, 0.5)], w=0.52, n=10))
+    elif style == "spiky_up":  # extras: tall up-spikes
+        for a0 in range(0, 360, 36):
+            S.append(lk([A(a0, Z + 0.8, 0.0), A(a0, Z + 1.05, 0.22), A(a0 + 5, Z + 1.3, 0.55)], w=0.52, n=10))
+        for a0 in (-25, 25):
+            S.append(lk([A(a0, Z + 0.75, 0.04), A(a0 + 8, Z + 0.45, 0.1), A(a0 + 18, Z + 0.3, 0.2)], w=0.44))
     elif style == "long":  # crowd: side-parted long hair
         for a0 in (-40, -15, 10, 35):
             S.append(lk([A(a0 + 160, Z + 0.86, 0.0, 0.2), A(a0, Z + 0.62, 0.05), A(a0 + 25, Z + 0.36, 0.08)], w=0.4))
@@ -314,7 +375,80 @@ def _phone(torso, head):
     box("PhoneScreen", (0.46, 0.04, 0.78), (-1.5, -0.69, 2.1), mat("phone_screen", "#9fd8ff", 0.2, emit="#7cc8ff", emit_strength=1.2), arm, bevel=0.01)
 
 
-EXTRAS = {"cape": _cape, "hero_star": _hero_star, "gold_glove": _gold_glove, "scarf": _scarf, "headband": _headband, "phone": _phone}
+def _headphones(torso, head):
+    """Over-ear headphones resting around the neck (concept: black band, orange ring cups)."""
+    band = mat("acc2", "#16171c", 0.45)
+    ring = mat("acc", "#f08a1e", 0.4)
+    torus("PhonesBand", 0.86, 0.09, (0, 0.12, 4.02), band, torso, rot=(-12, 0, 0), segs=(40, 8))
+    for sx in (-1, 1):
+        cyl(f"PhonesCup{sx}", 0.36, 0.26, (sx * 0.78, -0.22, 3.98), band, torso, axis="X", segs=24, bevel=0.08, rot=(0, 0, sx * 28))
+        torus(f"PhonesRing{sx}", 0.3, 0.05, (sx * 0.93, -0.3, 3.98), ring, torso, rot=(0, 90, sx * 28), segs=(24, 6))
+
+
+def _zip_collar(torso, head):
+    """Stand-up jacket collar around the neck (recoloured with the top)."""
+    c = mat("collar", "#202228", 0.8)
+    box("CollarBack", (1.5, 0.2, 0.34), (0, 0.42, 4.12), c, torso, bevel=0.08, rot=(-10, 0, 0))
+    for sx in (-1, 1):
+        box(f"CollarSide{sx}", (0.2, 0.72, 0.32), (sx * 0.74, 0.05, 4.1), c, torso, bevel=0.08, rot=(0, 0, sx * -8))
+
+
+def _hood_up(torso, head):
+    """Ren's rain hood, worn up: a soft shell over the head that leaves the face open, with a thick rim."""
+    hood = mat("acc", "#1c2a4a", 0.7)
+    sculpt("HoodUp", [("ball", (1.55, 1.5, 1.55), (0, 0.32, HZ + 0.18), None),
+                      ("ball", (1.35, 1.1, 0.7), (0, 0.45, HZ - 0.55), None)], hood, head, voxel=0.04, smooth=8, decimate=0.5)
+    torus("HoodRim", 0.72, 0.13, (0, -0.42, HZ + 0.12), hood, head, rot=(90, 0, 0), segs=(40, 8))
+    sculpt("HoodDrape", [("ball", (2.0, 1.4, 0.55), (0, 0.25, 4.05), None)], hood, torso, voxel=0.04, smooth=6, decimate=0.5)
+    for sx in (-1, 1):  # drawstrings
+        box(f"HoodString{sx}", (0.07, 0.07, 0.7), (sx * 0.3, -0.56, 3.6), mat("string", "#d8e4f2", 0.6), torso, bevel=0.02)
+
+
+def _armor(torso, head):
+    """Halo: white-and-gold armoured coat top: shoulder pauldrons, chest plate with a sun emblem, gold trim."""
+    gold = mat("gold", "#e8b443", 0.28, 0.85)
+    white = mat("armorwhite", "#f3efe6", 0.35, 0.1)
+    for side, x in (("Left", 1.5), ("Right", -1.5)):
+        arm = next(o for o in torso.children if o.name.startswith(side + "Arm"))
+        box(f"{side}Pauldron", (1.28, 1.24, 0.5), (x * 1.02, 0, 4.0), white, arm, bevel=0.2, rot=(0, x * 6, 0))
+        box(f"{side}PauldronTrim", (1.32, 1.28, 0.14), (x * 1.02, 0, 3.74), gold, arm, bevel=0.06)
+    box("ChestPlate", (1.6, 0.2, 1.0), (0, -0.52, 3.45), white, torso, bevel=0.12)
+    box("ChestTrim", (1.66, 0.22, 0.12), (0, -0.53, 2.93), gold, torso, bevel=0.05)
+    cyl("SunEmblem", 0.3, 0.1, (0, -0.64, 3.48), mat("emblem", "#ffe28a", 0.25, 0.6, emit="#ffc93a", emit_strength=2.5),
+        torso, axis="Y", segs=32, bevel=0.03)
+    torus("SunEmblemRing", 0.42, 0.05, (0, -0.64, 3.48), gold, torso, rot=(90, 0, 0), segs=(36, 6))
+    box("Belt", (2.08, 1.08, 0.24), (0, 0, 2.12), gold, torso, bevel=0.08)
+
+
+def _coat_tails(torso, head):
+    """Long coat skirt split per leg (moves with the legs, so it never cuts through them)."""
+    white = mat("armorwhite", "#f3efe6", 0.35, 0.1)
+    gold = mat("gold", "#e8b443", 0.28, 0.85)
+    for side, x in (("Left", 0.5), ("Right", -0.5)):
+        leg = next(o for o in torso.children if o.name.startswith(side + "Leg"))
+        box(f"{side}CoatTail", (1.14, 1.14, 1.15), (x, 0.02, 1.45), white, leg, bevel=0.1)
+        box(f"{side}CoatHem", (1.18, 1.18, 0.12), (x, 0.02, 0.88), gold, leg, bevel=0.04)
+
+
+def _gold_hand(torso, head):
+    """Halo's one glowing gold hand (right): a gauntlet that emits light."""
+    arm = next(o for o in torso.children if o.name.startswith("RightArm"))
+    g = mat("gauntlet", "#ffd56a", 0.2, 0.7, emit="#ffb52e", emit_strength=4.0)
+    box("Gauntlet", (1.08, 1.08, 0.52), (-1.5, 0, 2.18), g, arm, bevel=0.18)
+    box("GauntletCuff", (1.14, 1.14, 0.22), (-1.5, 0, 2.52), mat("gold", "#e8b443", 0.28, 0.85), arm, bevel=0.07)
+
+
+def _lanyard(torso, head):
+    """Mom: work lanyard + ID badge (plain card, no text)."""
+    strap = mat("acc", "#2f7a8a", 0.6)
+    for sx in (-1, 1):
+        box(f"Lanyard{sx}", (0.08, 0.06, 0.9), (sx * 0.28, -0.53, 3.55), strap, torso, bevel=0.02, rot=(0, sx * -14, 0))
+    box("Badge", (0.42, 0.05, 0.55), (0, -0.56, 3.0), mat("badge_card", "#f4f4f2", 0.4), torso, bevel=0.04)
+    box("BadgePhoto", (0.18, 0.02, 0.2), (-0.07, -0.59, 3.08), mat("badge_photo", "#8fb3c9", 0.4), torso, bevel=0.01)
+
+
+EXTRAS = {"headphones": _headphones, "zip_collar": _zip_collar, "hood_up": _hood_up, "armor": _armor,
+          "coat_tails": _coat_tails, "gold_hand": _gold_hand, "lanyard": _lanyard, "cape": _cape, "hero_star": _hero_star, "gold_glove": _gold_glove, "scarf": _scarf, "headband": _headband, "phone": _phone}
 
 
 # ------------------------------------------------------------------- props

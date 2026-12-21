@@ -1,0 +1,179 @@
+{
+ "name": "l28_sparkles_to_max",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "fair_corner",
+ "light": "fair_dusk",
+ "actors": [
+  {
+   "id": "max",
+   "asset": "max",
+   "pos": [
+    0,
+    8.5,
+    -7
+   ],
+   "rotY": 0,
+   "float": 0.2,
+   "halo": 1,
+   "glow": [
+    {
+     "t": 0.0,
+     "v": 0.35
+    },
+    {
+     "t": 2.61,
+     "v": 0.8
+    }
+   ],
+   "sparkle": 1,
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "cheer"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "grin"
+    }
+   ],
+   "look": [
+    {
+     "t": 0.0,
+     "yaw": 0,
+     "pitch": -10
+    }
+   ],
+   "gloveGlow": 0.8
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 84,
+   "n": 30,
+   "area": [
+    -13,
+    -4,
+    13,
+    10
+   ],
+   "face": [
+    0,
+    -7
+   ],
+   "poses": [
+    "cheer",
+    "cheer_one",
+    "clap"
+   ],
+   "faces": [
+    "cheering",
+    "happy",
+    "awe"
+   ],
+   "pitch": -24,
+   "talk": true,
+   "sparkle": 0.7,
+   "palette": "fair",
+   "bodies": [
+    "ex_short",
+    "ex_bun",
+    "ex_afro",
+    "ex_pony",
+    "ex_cap",
+    "ex_long",
+    "ex_curly",
+    "ex_spiky",
+    "ex_spiky2"
+   ]
+  }
+ ],
+ "camera": {
+  "handheld": 0.36,
+  "keys": [
+   {
+    "t": 0.0,
+    "pos": [
+     0.0,
+     3.16,
+     27.06
+    ],
+    "target": [
+     0,
+     3.5,
+     0
+    ],
+    "fov": 58
+   },
+   {
+    "t": 2.61,
+    "pos": [
+     0.0,
+     2.59,
+     26.82
+    ],
+    "target": [
+     0,
+     11.5,
+     -7
+    ],
+    "fov": 58
+   }
+  ],
+  "focus": "max.Head",
+  "bokeh": 0
+ },
+ "duration": 2.61,
+ "line": 28,
+ "weight": 1,
+ "city": {
+  "traffic": {
+   "seed": 5
+  },
+  "fairLights": 6,
+  "lightsAt": [
+   0,
+   0,
+   0
+  ]
+ },
+ "walkers": [
+  {
+   "seed": 1,
+   "n": 8,
+   "x": 27.6,
+   "z": [
+    -140,
+    90
+   ],
+   "dir": -1,
+   "umbrella": 0,
+   "palette": "fair",
+   "speed": [
+    3.2,
+    4.2
+   ]
+  },
+  {
+   "seed": 2,
+   "n": 8,
+   "x": -27.8,
+   "z": [
+    -140,
+    90
+   ],
+   "dir": 1,
+   "umbrella": 0,
+   "palette": "fair",
+   "speed": [
+    3.2,
+    4.2
+   ]
+  }
+ ]
+}

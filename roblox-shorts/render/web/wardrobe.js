@@ -5,15 +5,20 @@ import { rng } from './clothes.js';
 export const SKINS = ['#f3cfb3', '#e9b48f', '#d9a07a', '#c68b62', '#a8704c', '#8d5a3b', '#6b4430'];
 
 export const WARDROBE = {
-  kai: { skin: '#f0b896', hair: '#1e1b24', hairTip: '#e8352c', top: { style: 'hoodie', color: '#c92f2a', string: '#f6f1e6', badge: '#ffffff' },
-    pants: { style: 'jeans', color: '#3d5f9e' }, shoes: { color: '#f4f4f4', sole: '#ffffff', toe: '#e9e9e9', stripe: '#d8352f', lace: '#d8352f' },
+  // Part 1 cast (Higgsfield-concept restyle). Kai = the headphone guy: black zip jacket with orange stripes, white tee,
+  // headphones round the neck, baggy dark jeans, orange chunky sneakers. Max = gold suit, white armour plates, gold trim, cape.
+  // Gloom = long grey coat, dark scarf, black hair with blue tips, blue soles. Kai and Max never share a dominant colour.
+  kai: { skin: '#e9b48f', hair: '#eef0f4', hairTip: '#b9c6dc', hairRough: 0.35, acc: '#f08a1e', acc2: '#17181d',
+    top: { style: 'zip_jacket', color: '#17181d', stripe: '#f08a1e', tee: '#f4f4f2', cuff: '#1f2026', collar: '#1d1e24' },
+    pants: { style: 'baggy', color: '#2c313b', hem: '#2a2f38' }, shoes: { color: '#f08a1e', sole: '#f6f2ea', toe: '#ff9d3a', stripe: '#ffffff', lace: '#ffffff' },
     face: { freckles: true } },
-  max: { skin: '#f0c39e', hair: '#f3efe6', hairTip: '#f0b93a', hairRough: 0.3,
-    top: { style: 'hero', color: '#eab12c', sleeve: '#f5ecd8', trim: '#fff4c8', metal: 0.85, rough: 0.3 },
-    pants: { style: 'hero', color: '#dba226', trim: '#fff4c8', metal: 0.85, rough: 0.32 },
-    shoes: { color: '#fff1c2', sole: '#e0a81e', toe: '#ffe27a', stripe: '#e0a81e', lace: '#e0a81e' }, face: { chin: true } },
-  gloom: { skin: '#b07a55', hair: '#1c1c24', hairTip: '#2f8cff', top: { style: 'suit', color: '#7d8189', pattern: 'herringbone', tie: '#2a2d3a', square: '#9aa0ab' },
-    pants: { style: 'slacks', color: '#6f737b', pattern: 'pinstripe' }, shoes: { color: '#25262c', sole: '#16161a', toe: '#34353d', stripe: '#16161a', lace: '#3a3b44' },
+  max: { skin: '#f0c39e', hair: '#f6f3ea', hairTip: '#f0b93a', hairRough: 0.28,
+    top: { style: 'armor_coat', color: '#e9ac2a', trim: '#fff4c8', cuff: '#fff4c8', metal: 0.6, rough: 0.32 },
+    pants: { style: 'hero', color: '#f3eee2', trim: '#e9ac2a', rough: 0.45 },
+    shoes: { color: '#f7f3ea', sole: '#e9ac2a', toe: '#ffffff', stripe: '#e9ac2a', lace: '#e9ac2a' }, face: { chin: true } },
+  gloom: { skin: '#b07a55', hair: '#16171d', hairTip: '#2f8cff', hairRough: 0.3,
+    top: { style: 'coat', color: '#6c7079', cuff: '#5c6068', collar: '#585c64' },
+    pants: { style: 'cargo', color: '#3a3e47' }, shoes: { color: '#1d1f26', sole: '#2f8cff', toe: '#2a2d36', stripe: '#2f8cff', lace: '#9aa3b5' },
     face: { tired: true } },
   headband_girl: { skin: '#8d5a3b', hair: '#d9621f', hairTip: '#ffb04a', top: { style: 'dress', color: '#1fa7a0', trim: '#178a84' },
     pants: { style: 'skirt', color: '#14706b', skirt: '#1fa7a0' }, shoes: { color: '#ffffff', sole: '#f0f0f0', toe: '#f7f7f7', stripe: '#1fa7a0', lace: '#1fa7a0' },
@@ -27,6 +32,23 @@ export const WARDROBE = {
     pants: { style: 'jeans', color: '#4a5468' }, shoes: { color: '#e94b3c', sole: '#fff', toe: '#ff6a5a', stripe: '#fff', lace: '#fff' }, face: { freckles: true } },
   jogger: { skin: '#c68b62', hair: '#1a1410', acc: '#ffffff', top: { style: 'track', color: '#22c3e6', trim: '#ffffff' },
     pants: { style: 'track', color: '#1c9cc0', trim: '#ffffff' }, shoes: { color: '#ffffff', sole: '#f2f2f2', toe: '#eaeaea', stripe: '#22c3e6', lace: '#22c3e6' } },
+  // ---- Greywick leads (Higgsfield concept style)
+  niko: { skin: '#c68b62', hair: '#eef0f4', hairTip: '#b9c6dc', hairRough: 0.35, acc: '#f08a1e', acc2: '#17181d',
+    top: { style: 'zip_jacket', color: '#17181d', stripe: '#f08a1e', tee: '#f4f4f2', cuff: '#1f2026', collar: '#1d1e24' },
+    pants: { style: 'baggy', color: '#2c313b', hem: '#2a2f38' }, shoes: { color: '#f08a1e', sole: '#f6f2ea', toe: '#ff9d3a', stripe: '#ffffff', lace: '#ffffff' },
+    face: {} },
+  ren: { skin: '#b97b52', hair: '#16171d', hairTip: '#2f8cff', hairRough: 0.3, acc: '#1c2a4a',
+    top: { style: 'hoodie_zip', color: '#1c2a4a', string: '#d8e4f2', cuff: '#18233d', collar: '#1a2744', piping: '#2fd6c4' },
+    pants: { style: 'cargo', color: '#2b303b' }, shoes: { color: '#1d1f26', sole: '#2fd6c4', toe: '#2a2d36', stripe: '#2fd6c4', lace: '#9aa3b5' },
+    face: { tired: true } },
+  halo: { skin: '#f0c39e', hair: '#ffd24f', hairTip: '#fff4c4', hairRough: 0.28,
+    top: { style: 'armor_coat', color: '#f3efe6', trim: '#e8b443', cuff: '#e8b443', rough: 0.4 },
+    pants: { style: 'hero', color: '#efeae0', trim: '#e8b443', rough: 0.45 }, shoes: { color: '#f7f3ea', sole: '#e8b443', toe: '#ffffff', stripe: '#e8b443', lace: '#e8b443' },
+    face: { chin: true } },
+  mom: { skin: '#c68b62', hair: '#de6a27', hairTip: '#f2a25a', acc: '#2f7a8a',
+    top: { style: 'cardigan', color: '#8b6f9c', pattern: 'knit', shirt: '#ece4d6', button: '#e8d7a8', cuff: '#7d6390' },
+    pants: { style: 'slacks', color: '#454b58' }, shoes: { color: '#6b4630', sole: '#2b1d14', toe: '#7a5238', stripe: '#3a281b', lace: '#3a281b' },
+    face: { tired: true, lashes: true } },
   booed_man: { skin: '#e3a982', hair: '#5b3a24', acc: '#6b4a2e', top: { style: 'coat', color: '#8a5a35' },
     pants: { style: 'slacks', color: '#4b4038' }, shoes: { color: '#3a2618', sole: '#22160e', toe: '#4a3020', stripe: '#22160e', lace: '#22160e' },
     face: { stubble: true } },
@@ -39,9 +61,24 @@ const HAIRS = ['#1a1410', '#2b1a14', '#4a2c1d', '#6b3e22', '#a4522a', '#c99a55',
 const STYLES = ['tee', 'tee', 'hoodie', 'cardigan', 'track', 'tee'];
 const GRAPHICS = [null, 'star', 'circle', 'stripes', 'heart', null];
 
-export function crowdWear(seed) {
+// Greywick (rainy night): deeper, rain-wear colours, a few bright raincoats; leads stay the brightest things in frame
+const RAIN_TOPS = ['#3b4a63', '#5a3a4a', '#40564a', '#6b5a3a', '#2f3644', '#7a3036', '#c9a23a', '#355f7a', '#55476e', '#8a8f98', '#a8452f', '#2e6a66'];
+const FAIR_TOPS = ['#c45b5b', '#3f6fb0', '#e0a03a', '#5fa8a0', '#8a5ab0', '#d9785a', '#4a8a5a', '#2f3a55', '#b0486e', '#d8c9a8', '#6a7a9a', '#a8452f'];
+const RAIN_STYLES = ['coat', 'hoodie', 'zip_jacket', 'hoodie_zip', 'track', 'tee', 'cardigan'];
+export function crowdWear(seed, palette) {
   const r = rng(seed * 7919 + 13), pick = (a) => a[Math.floor(r() * a.length)];
-  const top = pick(CROWD_TOPS), style = pick(STYLES);
+  const rain = palette === 'rain', fair = palette === 'fair';
+  // fair: an evening crowd, richer than the daytime pastels, jackets over tees (Higgsfield-style layers), still readable
+  const top = pick(rain ? RAIN_TOPS : fair ? FAIR_TOPS : CROWD_TOPS), style = pick(rain || fair ? RAIN_STYLES : STYLES);
+  if (rain || fair) return {
+    skin: pick(SKINS), hair: pick(HAIRS), acc: pick(RAIN_TOPS), acc2: '#1b1c22',
+    hairTip: r() < 0.3 ? pick(['#2f8cff', '#e8352c', '#f3e2a0', '#b06cff']) : undefined,
+    top: { style, color: top, trim: shadeHex(top, -0.2), stripe: shadeHex(top, 0.35), tee: '#d9d6cf', piping: shadeHex(top, 0.3), string: '#d9d6cf',
+      graphic: style === 'tee' ? pick(GRAPHICS) : null, cuff: shadeHex(top, -0.12) },
+    pants: { style: pick(['jeans', 'slacks', 'cargo', 'baggy']), color: pick(CROWD_PANTS) },
+    shoes: { color: pick(['#2a2a30', '#3b2a20', '#e0e0e0', '#7a3036', '#2f3644']), sole: '#e8e6e0', lace: '#d0d0d0' },
+    face: { lashes: r() < 0.4 },
+  };
   return {
     skin: pick(SKINS), hair: pick(HAIRS), acc: pick(CROWD_TOPS),
     hairTip: r() < 0.45 ? pick(['#e8352c', '#2f8cff', '#ff8a2a', '#f3e2a0', '#f4f4f2']) : undefined, // some kids dye their tips

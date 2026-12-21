@@ -1,0 +1,241 @@
+{
+ "name": "l26_girl_returns_finger",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "fair_corner",
+ "light": "fair_dusk",
+ "actors": [
+  {
+   "id": "girl",
+   "asset": "headband_girl",
+   "pos": [
+    -3.6,
+    0,
+    -1.2
+   ],
+   "rotY": -70,
+   "props": [
+    {
+     "asset": "foam_finger",
+     "on": "RightArm"
+    }
+   ],
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "offer"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "smile_small"
+    },
+    {
+     "t": 1.9152000000000002,
+     "face": "whisper"
+    }
+   ],
+   "talk": [
+    [
+     2.1546000000000003,
+     4.5486
+    ]
+   ],
+   "look": [
+    {
+     "t": 0.0,
+     "yaw": 0,
+     "pitch": 2
+    },
+    {
+     "t": 2.6334000000000004,
+     "yaw": -40,
+     "pitch": -4
+    }
+   ]
+  },
+  {
+   "id": "kai",
+   "asset": "kai",
+   "pos": [
+    -7.0,
+    0,
+    -1.8
+   ],
+   "rotY": 75,
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "awe"
+    },
+    {
+     "t": 2.8728000000000002,
+     "face": "shocked"
+    }
+   ],
+   "look": [
+    {
+     "t": 0.0,
+     "yaw": 0,
+     "pitch": 0
+    }
+   ]
+  },
+  {
+   "id": "max",
+   "asset": "max",
+   "pos": [
+    4,
+    0.3,
+    -14
+   ],
+   "rotY": -20,
+   "halo": 1,
+   "glow": 0.45,
+   "sparkle": 0.8,
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "cheer"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "grin"
+    }
+   ],
+   "gloveGlow": 0.7
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 82,
+   "n": 16,
+   "area": [
+    -4,
+    -11,
+    12,
+    -5
+   ],
+   "face": [
+    4,
+    -14
+   ],
+   "poses": [
+    "cheer",
+    "clap"
+   ],
+   "faces": [
+    "cheering"
+   ],
+   "pitch": -4,
+   "palette": "fair",
+   "bodies": [
+    "ex_short",
+    "ex_bun",
+    "ex_afro",
+    "ex_pony",
+    "ex_cap",
+    "ex_long",
+    "ex_curly",
+    "ex_spiky",
+    "ex_spiky2"
+   ]
+  }
+ ],
+ "camera": {
+  "handheld": 0.42,
+  "keys": [
+   {
+    "t": 0.0,
+    "pos": [
+     -3.77,
+     5.1,
+     11.42
+    ],
+    "target": [
+     -5.3,
+     4.4,
+     -1.5
+    ],
+    "fov": 48
+   },
+   {
+    "t": 4.788,
+    "pos": [
+     -3.67,
+     5.06,
+     12.93
+    ],
+    "target": [
+     -4.4,
+     4.7,
+     -1.4
+    ],
+    "fov": 44
+   }
+  ],
+  "focus": "girl.Head",
+  "bokeh": 1.5,
+  "focusRange": 3
+ },
+ "duration": 4.788,
+ "line": 26,
+ "weight": 1,
+ "city": {
+  "traffic": {
+   "seed": 5
+  },
+  "fairLights": 6,
+  "lightsAt": [
+   -5.3,
+   0,
+   -1.5
+  ]
+ },
+ "walkers": [
+  {
+   "seed": 1,
+   "n": 8,
+   "x": 27.6,
+   "z": [
+    -140,
+    90
+   ],
+   "dir": -1,
+   "umbrella": 0,
+   "palette": "fair",
+   "speed": [
+    3.2,
+    4.2
+   ]
+  },
+  {
+   "seed": 2,
+   "n": 8,
+   "x": -27.8,
+   "z": [
+    -140,
+    90
+   ],
+   "dir": 1,
+   "umbrella": 0,
+   "palette": "fair",
+   "speed": [
+    3.2,
+    4.2
+   ]
+  }
+ ]
+}

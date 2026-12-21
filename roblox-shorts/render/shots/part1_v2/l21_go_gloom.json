@@ -1,0 +1,248 @@
+{
+ "name": "l21_go_gloom",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "fair_corner",
+ "light": "fair_dusk",
+ "props": [
+  {
+   "id": "cart",
+   "asset": "gondola",
+   "pos": [
+    2.4,
+    24.2,
+    -19.4
+   ],
+   "size": 1.55,
+   "tilt": [
+    30,
+    0,
+    0
+   ],
+   "swing": {
+    "axis": "z",
+    "amp": 5,
+    "hz": 0.55
+   }
+  }
+ ],
+ "actors": [
+  {
+   "id": "kai",
+   "asset": "kai",
+   "parent": "cart",
+   "pos": [
+    1.38,
+    -10.25,
+    -0.94
+   ],
+   "rotY": 0,
+   "idle": 0.4,
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "hang_two"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "sad"
+    },
+    {
+     "t": 0.9385,
+     "face": "determined"
+    },
+    {
+     "t": 1.6893,
+     "face": "shouting"
+    }
+   ],
+   "look": [
+    {
+     "t": 0.0,
+     "yaw": -10,
+     "pitch": 35
+    },
+    {
+     "t": 1.3138999999999998,
+     "yaw": 30,
+     "pitch": -20
+    }
+   ],
+   "talk": [
+    [
+     1.877,
+     3.5663
+    ]
+   ]
+  },
+  {
+   "id": "gloom",
+   "asset": "gloom",
+   "pos": [
+    2.4,
+    20.4,
+    -19.8
+   ],
+   "rotY": 0,
+   "gray": 0.88,
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "kneel_reach"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "gritted"
+    }
+   ],
+   "look": [
+    {
+     "t": 0.0,
+     "yaw": 0,
+     "pitch": 30
+    }
+   ]
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 61,
+   "n": 26,
+   "area": [
+    -10,
+    -8,
+    16,
+    6
+   ],
+   "face": [
+    5,
+    -19
+   ],
+   "poses": [
+    "boo",
+    "point_up",
+    "boo",
+    "shout"
+   ],
+   "faces": [
+    "boo",
+    "angry",
+    "shouting"
+   ],
+   "pitch": -22,
+   "talk": true,
+   "puffs": 0.0,
+   "palette": "fair",
+   "bodies": [
+    "ex_short",
+    "ex_bun",
+    "ex_afro",
+    "ex_pony",
+    "ex_cap",
+    "ex_long",
+    "ex_curly",
+    "ex_spiky",
+    "ex_spiky2"
+   ]
+  }
+ ],
+ "camera": {
+  "handheld": 0.54,
+  "keys": [
+   {
+    "t": 0.0,
+    "pos": [
+     3.4,
+     25.0,
+     -15.5
+    ],
+    "target": [
+     3.78,
+     18.549999999999997,
+     -20.34
+    ],
+    "fov": 44
+   },
+   {
+    "t": 3.754,
+    "pos": [
+     3.6,
+     23.4,
+     -17.4
+    ],
+    "target": [
+     3.78,
+     18.549999999999997,
+     -20.34
+    ],
+    "fov": 36,
+    "ease": "inCubic"
+   }
+  ],
+  "shake": [
+   {
+    "t": 1.877,
+    "amp": 0.07,
+    "dur": 0.4
+   }
+  ],
+  "focus": "kai.Head",
+  "bokeh": 4,
+  "focusRange": 1.6
+ },
+ "duration": 3.754,
+ "line": 21,
+ "weight": 1,
+ "city": {
+  "traffic": {
+   "seed": 5
+  },
+  "fairLights": 6,
+  "lightsAt": [
+   3.78,
+   0,
+   -20.34
+  ]
+ },
+ "walkers": [
+  {
+   "seed": 1,
+   "n": 8,
+   "x": 27.6,
+   "z": [
+    -140,
+    90
+   ],
+   "dir": -1,
+   "umbrella": 0,
+   "palette": "fair",
+   "speed": [
+    3.2,
+    4.2
+   ]
+  },
+  {
+   "seed": 2,
+   "n": 8,
+   "x": -27.8,
+   "z": [
+    -140,
+    90
+   ],
+   "dir": 1,
+   "umbrella": 0,
+   "palette": "fair",
+   "speed": [
+    3.2,
+    4.2
+   ]
+  }
+ ]
+}

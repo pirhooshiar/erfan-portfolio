@@ -9,17 +9,10 @@ import { POSES, JOINTS } from './poses.js';
 import { addFaceDecal, setFace, blinkAt, visemeAt } from './faces.js';
 import { boxUV, atlas, paintTorso, paintArm, paintLeg, paintShoe, rng } from './clothes.js';
 import { WARDROBE, crowdWear, mergeWear } from './wardrobe.js';
-import { makeSparkles, makeHalo, makePuffs, patchMaterial, makeCounter, makeBurst } from './fx.js';
+import { makeSparkles, makeHalo, makePuffs, patchMaterial, makeCounter, makeBurst, makeAura, makeEmbers, makeRing, makeHum } from './fx.js';
+import { EASE, keyAt, hermite, bakeActor, gaitPose, eyeDart, noise1 } from './motion.js';
 
 const D = THREE.MathUtils.degToRad, clamp = THREE.MathUtils.clamp;
-const EASE = {
-  linear: (x) => x,
-  inOutSine: (x) => -(Math.cos(Math.PI * x) - 1) / 2,
-  outCubic: (x) => 1 - (1 - x) ** 3,
-  inCubic: (x) => x ** 3,
-  inOutCubic: (x) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2),
-  outBack: (x) => 1 + 2.70158 * (x - 1) ** 3 + 1.70158 * (x - 1) ** 2,
-};
 
 // ---------------------------------------------------------------- house style (lighting looks)
 export const LOOKS = {
@@ -29,6 +22,20 @@ export const LOOKS = {
     sun: { color: '#fff5ea', intensity: 3.9, dir: [-0.5, 0.8, 0.55] },
     rim: { color: '#ffe0b0', intensity: 2.4, dir: [0.55, 0.45, -0.7] },
     hemi: { sky: '#cfe3ff', ground: '#c9a27a', intensity: 0.6 }, env: 0.38, fill: 0.55,
+  },
+  rain_night: { // Greywick (city kit): night sky, fog, wet streets, rain come from web/city.js + assets/greywick.layout.json
+    city: 'greywick', sky: null, fog: ['#1a1c2e', 30, 300], exposure: 1.15,
+    sun: { color: '#9fb4ff', intensity: 0.9, dir: [-0.35, 0.8, 0.45] },          // moonlight (casts the shadows)
+    rim: { color: '#2ee6ff', intensity: 1.6, dir: [0.7, 0.35, -0.6] },             // cyan rim; city.js adds a magenta one
+    hemi: { sky: '#3a4a7a', ground: '#2a2030', intensity: 0.55 }, env: 0.35, fill: 0.75,
+  },
+  fair_dusk: { // Part 1 fair: city kit square (cities/fairground_city.json) at dusk + the fair_corner set in the middle
+    city: 'fairground_city', sky: null, fog: ['#39406a', 40, 320], exposure: 1.05,
+    sun: { color: '#aab4ff', intensity: 0.85, dir: [-0.4, 0.75, 0.5] },             // cool skylight key (casts the shadows)
+    rim: { color: '#ffb36a', intensity: 2.0, dir: [0.6, 0.35, -0.7] },              // warm fair-light rim; city.js adds a pink one
+    hemi: { sky: '#6a78b8', ground: '#6a4a3a', intensity: 0.7 }, env: 0.36, fill: 0.85,
+    // background parts of the old daytime fair set that the city replaces (cartoon houses, hills, trees, stadium, hay)
+    setStrip: '^(Building|Win|Hill|Crown|Trunk|Stand|Hay)',
   },
   golden_hour: {
     sky: { top: '#3a5cb4', hor: '#ffb27a', sun: '#ffd9a0', cloud: '#ffe2c6', shadow: '#c58c8c' }, sunDisk: [0.45, 0.12, -0.88],
@@ -58,11 +65,22 @@ export async function createStage(shot, canvas) {
   scene.fog = new THREE.Fog(look.fog[0], look.fog[1], look.fog[2]);
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environmentIntensity = look.env;
-  scene.add(skyDome(look), ground());
-  const camera = new THREE.PerspectiveCamera(36, W / H, 0.1, 500);
+  const camera = new THREE.PerspectiveCamera(36, W / H, 0.1, 900);
+  let city = null;
+  if (look.city) { // night city look: its own sky, wet street, rain, lamps, traffic (web/city.js)
+    const { buildCity } = await import('./city.js');
+    city = await buildCity({ scene, renderer, camera, shot, look, loadGLB, mergeStatic, instance, prep });
+  } else scene.add(skyDome(look), ground());
   const lights = addLights(scene, look, camera);
+  if (city) city.setLights(lights);
 
-  if (shot.set) { const set = await loadGLB(shot.set); scene.add(mergeStatic(set)); }
+  if (shot.set && !city) { const set = await loadGLB(shot.set); scene.add(mergeStatic(set)); }
+  if (shot.set && city) { // an event set (the fair) dropped into the city: strip its daytime backdrop, light its bulbs
+    const set = (await loadGLB(shot.set)).clone(true);
+    if (look.setStrip) { const re = new RegExp(look.setStrip), kill = []; set.traverse((o) => { if (o !== set && re.test(o.name)) kill.push(o); }); kill.forEach((o) => o.removeFromParent()); }
+    city.addSet(set);
+    scene.add(mergeStatic(set));
+  }
 
   // free-standing props (gondola, signs...): can be keyed and swung; actors can be parented to them
   const props = {};
@@ -75,9 +93,14 @@ export async function createStage(shot, canvas) {
     scene.add(g); props[p.id || p.asset] = { spec: p, obj: g };
   }
 
-  const specs = [...(shot.actors || []), ...(shot.crowd || []).flatMap(crowdSpecs)];
+  const specs = [...(shot.actors || []), ...(shot.crowd || []).flatMap(crowdSpecs), ...(shot.walkers || []).flatMap(walkerSpecs),
+    ...(city?.extraActors || [])];
   const actors = {};
-  for (const a of specs) actors[a.id] = await buildActor(a, scene, props);
+  for (const a of specs) {
+    actors[a.id] = await buildActor(a, scene, props);
+    actors[a.id].bake = bakeActor(a, shot.duration, POSES, JOINTS);
+  }
+  if (city) city.attach?.(actors);
 
   // post: DOF -> bloom -> grade -> ACES -> vignette
   const composer = new EffectComposer(renderer, { frameBufferType: THREE.HalfFloatType, multisampling: shot.msaa ?? 0 });
@@ -98,20 +121,74 @@ export async function createStage(shot, canvas) {
     o.updateWorldMatrix(true, false);
     return o.localToWorld(new THREE.Vector3(0, part === 'Head' ? 0.62 : 0, 0)).toArray();
   };
+  // camera framing: the part's REST offset carried along the actor's smooth baked track (no bob, no pose jitter)
+  const restOff = {};
+  const smoothWhere = (ref, t) => {
+    const [id, part = 'Head'] = ref.split('.');
+    const A = actors[id];
+    if (!A) return where(ref);
+    const key = id + '.' + part;
+    if (!restOff[key]) {
+      const o = A.parts[part] || A.root.getObjectByName(part); if (!o) return where(ref);
+      const save = [A.root.position.clone(), A.root.rotation.y, Object.fromEntries(Object.entries(A.parts).map(([j, p]) => [j, p.rotation.clone()])),
+        A.parts.Torso.position.clone()];
+      A.root.position.set(0, 0, 0); A.root.rotation.y = 0;
+      for (const j in A.parts) A.parts[j].rotation.copy(A.parts[j].userData.rest);
+      A.parts.Torso.position.copy(A.parts.Torso.userData.restPos);
+      A.root.updateMatrixWorld(true);
+      restOff[key] = o.localToWorld(new THREE.Vector3(0, part === 'Head' ? 0.62 : 0, 0));
+      A.root.position.copy(save[0]); A.root.rotation.y = save[1];
+      for (const j in A.parts) A.parts[j].rotation.copy(save[2][j]);
+      A.parts.Torso.position.copy(save[3]); A.root.updateMatrixWorld(true);
+    }
+    const S = A.bake.sample(t), v = restOff[key].clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), D(S.heading));
+    return [S.pos[0] + v.x, S.pos[1] + v.y, S.pos[2] + v.z];
+  };
 
   const bursts = (shot.bursts || []).map((b) => { const g = makeBurst(b); scene.add(g); return g; });
-  function renderAt(t) {
+  function animate(t) {
     for (const b of bursts) b.userData.update(t);
     for (const id in props) animateProp(props[id], t);
     for (const id in actors) animateActor(actors[id], t);
-    const target = cameraAt(cam, t, camera, where);
+    const target = cameraAt(cam, t, camera, (ref) => smoothWhere(ref, t));
     lights.fill.position.copy(camera.position).add(new THREE.Vector3(-1.5, 2, 0).applyQuaternion(camera.quaternion));
     lights.fill.target.position.copy(target);
-    const focus = keyAt(cam.focusKeys || [{ t: 0, focus: cam.focus }], t)[0].focus;
-    if (focus) dof.target.set(...(Array.isArray(focus) ? focus : where(focus)));
-    composer.render();
+    if (city) city.update(t, camera);
+    // focus pulls ease between focusKeys (no snapping)
+    const fks = cam.focusKeys || [{ t: 0, focus: cam.focus }];
+    const fpt = (k) => (Array.isArray(k.focus) ? k.focus : k.focus ? smoothWhere(k.focus, t) : [0, 0, 0]);
+    if (fks[0].focus) {
+      const [a, b] = keyAt(fks, t), bl = b.blend ?? 0.4;
+      const x = a === b ? 0 : EASE.inOutSine(clamp((t - (b.t - bl)) / bl, 0, 1));
+      dof.target.set(...lerp3(fpt(a), fpt(b), x));
+    }
+    return target;
   }
-  return { renderAt, scene, camera, renderer };
+  function renderAt(t) { animate(t); composer.render(); }
+  // QA probe: animate without rendering and report world positions of every actor's parts + the camera
+  const box = new THREE.Box3();
+  function probe(t) {
+    animate(t);
+    scene.updateMatrixWorld(true);
+    const out = { t, cam: { pos: camera.position.toArray(), quat: camera.quaternion.toArray(), fov: camera.fov }, actors: {} };
+    for (const id in actors) {
+      const A = actors[id], P = {};
+      for (const j of [...JOINTS, 'Head']) P[j] = A.parts[j].getWorldPosition(new THREE.Vector3()).toArray();
+      const feet = {};
+      for (const sd of ['Left', 'Right']) { // shoe (+ chunky sole) world box
+        box.makeEmpty();
+        for (const nm of [sd + 'Shoe', sd + 'Sole']) { const o = A.root.getObjectByName(nm); if (o) box.expandByObject(o); }
+        if (!box.isEmpty()) feet[sd + 'Shoe'] = [box.min.x, box.min.y, box.min.z, box.max.x, box.max.y, box.max.z];
+      }
+      const tm = A.parts.Torso; if (!tm.geometry.boundingBox) tm.geometry.computeBoundingBox();
+      box.copy(tm.geometry.boundingBox).applyMatrix4(tm.matrixWorld);
+      out.actors[id] = { root: A.root.position.toArray(), parts: P, feet, body: [box.min.toArray(), box.max.toArray()], walker: !!A.spec.path, crowd: !!A.spec.crowd,
+        quat: Object.fromEntries([...JOINTS, 'Head'].map((j) => [j, A.parts[j].getWorldQuaternion(new THREE.Quaternion()).toArray()])) };
+    }
+    out.cuts = (cam.keys || []).filter((k) => k.cut).map((k) => k.t);
+    return out;
+  }
+  return { renderAt, probe, scene, camera, renderer };
 }
 
 // ------------------------------------------------------------------ actors
@@ -136,6 +213,11 @@ function dress(root, wear, U, seed) {
     else if (mn === 'hair' && o.name.startsWith('Hair')) { const lk = o.name.startsWith('HairLocks'); if (!lk) o.geometry = hairUV(o.geometry); m = std({ map: hairTex(wear.hair, lk ? wear.hairTip : null), roughness: wear.hairRough ?? 0.4 }); }
     else if (mn === 'hair') m = std({ color: wear.hair, roughness: wear.hairRough ?? 0.42 });
     else if (mn === 'acc') m = std({ color: wear.acc || o.material.color, roughness: 0.6 });
+    else if (mn === 'acc2') m = std({ color: wear.acc2 || o.material.color, roughness: 0.45 });
+    else if (mn === 'sole') m = std({ color: wear.shoes.sole || '#ffffff', roughness: 0.55 });
+    else if (mn === 'cuff') m = std({ color: wear.top.cuff || wear.top.color, roughness: 0.8 });
+    else if (mn === 'collar') m = std({ color: wear.top.collar || wear.top.color, roughness: 0.8 });
+    else if (mn === 'pants' && !kind) m = std({ color: wear.pants.hem || wear.pants.color, roughness: 0.85 });
     else if ((mn === 'top' || mn === 'pants' || mn === 'shoes') && kind) {
       const side = o.name.startsWith('Left') ? 'L' : 'R';
       let geo = uvCache.get(o.geometry.uuid);
@@ -211,9 +293,32 @@ function crowdSpecs(c, ci) {
     const pose = c.poses[Math.floor(r() * c.poses.length)], face = c.faces[Math.floor(r() * c.faces.length)];
     const sc = c.scale ? c.scale[0] + r() * (c.scale[1] - c.scale[0]) : 0.9 + r() * 0.15;
     out.push({ id: `crowd${ci}_${i}`, asset: bodies[Math.floor(r() * bodies.length)], pos: [p[0], 0, p[1]], rotY, scale: sc,
-      wear: crowdWear((c.seed || 1) * 1000 + i), poses: [{ t: 0, pose }], faces: [{ t: 0, face }], phase: r(),
+      wear: crowdWear((c.seed || 1) * 1000 + i, c.palette), poses: [{ t: 0, pose }], faces: [{ t: 0, face }], phase: r(),
       look: [{ t: 0, yaw: (r() - 0.5) * 20, pitch: c.pitch ?? -6 }], idle: 1, talk: c.talk ? [[0, 99]] : undefined, puffs: c.puffs,
-      gray: c.gray, sparkle: c.sparkle });
+      gray: c.gray, sparkle: c.sparkle, crowd: true });
+  }
+  return out;
+}
+
+/** Townspeople walking a sidewalk lane both ways, forever (deterministic; they wrap far off-screen inside the fog).
+ *  { seed, n, x: laneX, z: [z0, z1], dir: +1|-1, speed: [a, b], umbrella: 0..1, bodies, jitter } */
+function walkerSpecs(w, wi) {
+  const r = rng((w.seed || 1) * 977 + wi), out = [];
+  const bodies = w.bodies || ['ex_short', 'ex_bun', 'ex_afro', 'ex_pony', 'ex_cap', 'ex_long', 'ex_curly', 'ex_spiky', 'ex_spiky2'];
+  const [z0, z1] = w.z, span = Math.abs(z1 - z0), gap = span / w.n;
+  for (let i = 0; i < w.n; i++) {
+    const sp = w.speed ? w.speed[0] + r() * (w.speed[1] - w.speed[0]) : 3.6 + r() * 1.2;
+    const umb = r() < (w.umbrella ?? 0.5);
+    const off = (i * gap + (r() - 0.5) * gap * 0.5 + span) % span;
+    const from = w.dir > 0 ? [w.x + (r() - 0.5) * (w.jitter ?? 0.6), Math.min(z0, z1)] : [w.x + (r() - 0.5) * (w.jitter ?? 0.6), Math.max(z0, z1)];
+    const id = `walk${wi}_${i}`;
+    const wear = crowdWear((w.seed || 1) * 1000 + i + 500 * wi, w.palette);
+    out.push({ id, asset: bodies[Math.floor(r() * bodies.length)], pos: [from[0], 0, from[1]], scale: 0.9 + r() * 0.16,
+      path: { from, dir: [0, w.dir], speed: sp, span, offset: off }, wear, crowd: true, phase0: r(),
+      poses: [{ t: 0, pose: umb ? 'umbrella' : r() < 0.4 ? 'pockets' : 'stand' }],
+      props: umb ? [{ asset: 'umbrella', on: 'RightArm', offset: [0, -1.0, 0.1], rot: [0, 0, 0], color: (w.umbrellaColors || ['#2d6cdf', '#2d6cdf', '#1f2a44', '#b3263a', '#2a8f86', '#5b3fa8'])[Math.floor(r() * 6)] }] : [],
+      faces: [{ t: 0, face: ['neutral', 'tired', 'smile_small', 'neutral'][Math.floor(r() * 4)] }],
+      look: [{ t: 0, yaw: (r() - 0.5) * 16, pitch: umb ? -4 : 2 }], idle: 0.6, eyeGlowCrowd: w.eyeGlint });
   }
   return out;
 }
@@ -233,6 +338,7 @@ async function buildActor(a, scene, props) {
   const decal = addFaceDecal(parts.Head, wear.face);
   for (const p of a.props || []) {
     const prop = await instance(p.asset); prep(prop);
+    if (p.color) prop.traverse((o) => { if (o.isMesh && baseName(o.material.name) === 'canopy') { o.material = o.material.clone(); o.material.color.set(p.color); } });
     prop.position.set(...(p.offset || [0, -1.05, 0])); prop.rotation.set(...(p.rot || [0, 90, 180]).map(D)); // worn on the hand
     parts[p.on].add(prop);
   }
@@ -240,6 +346,24 @@ async function buildActor(a, scene, props) {
   if (a.sparkle) { A.fx.sparkle = makeSparkles(a.sparkleColor || '#ffd34d'); root.add(A.fx.sparkle); }
   if (a.halo) { A.fx.halo = makeHalo(a.glowColor || '#ffc93a'); root.add(A.fx.halo); }
   if (a.puffs !== undefined && a.puffs !== null) { A.fx.puffs = makePuffs(6, a.puffColor); A.fx.puffs.position.set(0, 5.2, 0.6); root.add(A.fx.puffs); }
+  if (a.aura !== undefined) { A.fx.aura = makeAura(root, a.auraColor || '#ffd34d', a.auraScale || 1); root.add(A.fx.aura); }
+  if (a.embers !== undefined) { A.fx.embers = makeEmbers(a.embersColor || '#ffd34d', a.embersMode || 'rise'); root.add(A.fx.embers); }
+  if (a.ring !== undefined) { A.fx.ring = makeRing(a.ringColor || '#ffd56a'); parts.Head.add(A.fx.ring); }
+  if (a.hum !== undefined) { A.fx.hum = makeHum(a.humColor || '#6fb8ff'); root.add(A.fx.hum); }
+  if (a.eyeGlow !== undefined) { // glowing eyes: two additive dots over the face decal
+    const m = new THREE.SpriteMaterial({ color: a.eyeGlowColor || '#3ff5e0', transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, map: dotTex() });
+    const grp = new THREE.Group();
+    for (const x of [-0.24, 0.24]) { const sp = new THREE.Sprite(m); sp.scale.set(0.34, 0.26, 1); sp.position.set(x, 0.66, 0.66); grp.add(sp); }
+    parts.Head.add(grp); A.eyeGlow = { material: m };
+  }
+  if (a.gloveGlow !== undefined) { // Max's glove "drinks" the boos: emissive gold + a halo that grow with gloveGlow (0..1)
+    const mats = [];
+    root.traverse((o) => { if (o.isMesh && /^(glove_gold|button_gold)/.test(baseName(o.material.name))) { o.material = o.material.clone(); o.material.emissive.set('#ffb52e'); mats.push(o.material); } });
+    const hand = root.getObjectByName('GloveHand');
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: dotTex(), color: '#ffc23a', transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
+    if (hand) hand.add(sp);
+    A.fx.glove = { mats, sp };
+  }
   if (a.counter) {
     const scr = root.getObjectByName('GloveScreen');
     if (scr) { A.fx.counter = makeCounter(); A.fx.counter.mesh.position.set(0, 0, 0.035); scr.add(A.fx.counter.mesh); }
@@ -249,25 +373,17 @@ async function buildActor(a, scene, props) {
 }
 
 // ------------------------------------------------------------------ animation
-function keyAt(keys, t) {
-  let i = 0; while (i < keys.length - 1 && keys[i + 1].t <= t) i++;
-  return [keys[i], keys[Math.min(i + 1, keys.length - 1)]];
-}
 const lerp = (a, b, x) => a + (b - a) * x;
 const lerp3 = (a, b, x) => a.map((n, i) => n + (b[i] - n) * x);
-/** Eased value between scalar keys [{t, v, ease?}]. */
+/** Eased value between scalar keys [{t, v, ease?}] (each key eases in over `blend`, default the whole gap). */
 function track(keys, t, def = 0) {
-  if (!keys) return def;
+  if (keys === undefined || keys === null) return def;
   if (typeof keys === 'number') return keys;
   const [a, b] = keyAt(keys, t);
   if (a === b || t <= a.t) return a.v;
   return lerp(a.v, b.v, (EASE[b.ease] || EASE.inOutSine)(clamp((t - a.t) / (b.t - a.t), 0, 1)));
 }
-function trackVec(keys, t, field) {
-  const [a, b] = keyAt(keys, t);
-  if (a === b || t <= a.t || b.cut) return a[field];
-  return lerp3(a[field], b[field] ?? a[field], (EASE[b.ease] || EASE.inOutSine)(clamp((t - a.t) / (b.t - a.t), 0, 1)));
-}
+function trackVec(keys, t, field) { return hermite(keys, t, (k) => k[field] ?? keys[0][field]); }
 
 function animateProp(P, t) {
   const p = P.spec, o = P.obj;
@@ -278,66 +394,109 @@ function animateProp(P, t) {
   if (p.swing) { const s = p.swing; if (!p.keys) o.rotation.set(...(p.rot || [0, 0, 0]).map(D)); o.rotation[s.axis || 'z'] += D(s.amp * Math.sin(2 * Math.PI * s.hz * t + (s.phase || 0)) * Math.exp(-(s.decay || 0) * t)); }
 }
 
-function applyPose(A, t) {
-  const { spec, parts, seed } = A;
+/** Looping osc layers of the pose keys around t (weights follow the same eased cross-fade). */
+function poseOsc(A, t, gait) {
+  const { spec, parts } = A;
   const poses = spec.poses || [{ t: 0, pose: 'stand' }];
-  const [k0] = keyAt(poses, t);
-  const nxt = poses[poses.indexOf(k0) + 1];
-  let p0 = POSES[k0.pose] || POSES.stand, p1 = p0, x = 0;
-  if (nxt) { const bl = nxt.blend ?? 0.35; x = EASE.inOutCubic(clamp((t - (nxt.t - bl)) / bl, 0, 1)); p1 = POSES[nxt.pose] || POSES.stand; }
-  for (const j of JOINTS) {
-    const o = parts[j]; if (!o) continue;
-    const r = o.userData.rest, v = lerp3(p0[j] || [0, 0, 0], p1[j] || [0, 0, 0], x);
-    o.rotation.set(r.x + D(v[0]), r.y + D(v[1]), r.z + D(v[2]));
-  }
+  const [k0, , i] = keyAt(poses, t), nxt = poses[i + 1];
+  const p0 = POSES[k0.pose] || POSES.stand; let p1 = p0, x = 0;
+  if (nxt) { const bl = nxt.blend ?? 0.45; x = EASE.inOutCubic(clamp((t - (nxt.t - bl)) / bl, 0, 1)); p1 = POSES[nxt.pose] || POSES.stand; }
   const ph = (spec.phase || 0) * 2 * Math.PI, sp = spec.oscSpeed || 1;
   const layers = p0 === p1 ? [[p0, 1]] : [[p0, 1 - x], [p1, x]];
+  const busy = new Set([...(p0.busy || []), ...(x > 0.5 ? p1.busy || [] : [])]);
   for (const [pp, w] of layers) for (const osc of pp.osc || []) {
-    parts[osc.joint].rotation[['x', 'y', 'z'][osc.axis]] += w * D(osc.amp) * Math.sin(2 * Math.PI * (osc.hz * sp * t + (osc.phase || 0)) + ph);
+    const limb = /Leg$/.test(osc.joint) || (/Arm$/.test(osc.joint) && !busy.has(osc.joint)); // gait owns free limbs
+    const k = limb ? 1 - gait : 1;
+    parts[osc.joint].rotation[['x', 'y', 'z'][osc.axis]] += k * w * D(osc.amp) * Math.sin(2 * Math.PI * (osc.hz * sp * t + (osc.phase || 0)) + ph);
   }
+  return busy;
 }
 
 function animateActor(A, t) {
   const { spec, parts, decal, seed, root } = A;
   const idle = spec.idle ?? 1;
-  if (spec.move) {
-    root.position.set(...trackVec(spec.move, t, 'pos'));
-    if (spec.move[0].rotY !== undefined) root.rotation.y = D(track(spec.move.map((k) => ({ t: k.t, v: k.rotY, ease: k.ease })), t));
-  }
+  const S = A.bake.sample(t);
+  root.position.set(...S.pos);
+  root.rotation.y = D(S.heading);
   if (spec.float) root.position.y += spec.float * Math.sin(2 * Math.PI * t / 2.2 + seed);
-  applyPose(A, t);
-  // idle: breathing + sway (smooth sines, deterministic per actor)
-  const br = Math.sin(2 * Math.PI * t / 3.1 + seed * 6);
-  parts.Torso.position.y = parts.Torso.userData.restPos.y + 0.025 * idle * br;
-  parts.Torso.rotation.z += D(0.8 * idle * Math.sin(2 * Math.PI * t / 4.3 + seed * 6));
-  parts.LeftArm.rotation.z += D(1.5 * idle * br);
-  parts.RightArm.rotation.z -= D(1.5 * idle * br);
-  // head look (eased between keys) + micro drift; talking adds small nods
-  const look = spec.look || [{ t: 0, yaw: 0, pitch: 0 }];
-  const yaw = track(look.map((k) => ({ t: k.t, v: k.yaw, ease: k.ease })), t), pitch = track(look.map((k) => ({ t: k.t, v: k.pitch, ease: k.ease })), t);
-  const roll = track(look.map((k) => ({ t: k.t, v: k.roll || 0 })), t);
+  // 1. keyed pose through per-joint springs (anticipation + follow-through baked in)
+  for (const j of JOINTS) {
+    const o = parts[j]; if (!o) continue;
+    const r = o.userData.rest, v = S.joints[j];
+    o.rotation.set(r.x + D(v[0]), r.y + D(v[1]), r.z + D(v[2]));
+  }
+  const g = S.gait;
+  const busy = poseOsc(A, t, g);
+  parts.Torso.position.copy(parts.Torso.userData.restPos);
+  parts.LeftLeg.scale.y = parts.RightLeg.scale.y = 1;
+  // 2. walk / run cycle with planted feet
+  const still = 1 - g;
+  if (g > 0.001) {
+    const G = gaitPose(S.phase, S.speed, S.feet.map((f) => f / (spec.scale || 1))); // feet are baked in world units; legs are in the actor's (scaled) space
+    parts.Torso.rotation.x += D(G.lean * g);
+    parts.Torso.rotation.y += D(G.twist * g);
+    parts.Torso.rotation.z += D(G.sway * 0.5 * g);
+    parts.Torso.position.y += G.bob * g;
+    const tx = parts.Torso.rotation.x - parts.Torso.userData.rest.x;
+    for (const [leg, th] of [['LeftLeg', G.L], ['RightLeg', G.R]]) {
+      const o = parts[leg], r = o.userData.rest;
+      o.rotation.x = lerp(o.rotation.x, r.x - th - tx, g);
+      o.rotation.z = lerp(o.rotation.z, r.z, g);
+      o.scale.y = 1 - 0.075 * (leg === 'LeftLeg' ? G.liftL : G.liftR) * g; // swing leg tucks (R6 has no knee)
+    }
+    for (const [arm, th] of [['LeftArm', G.R], ['RightArm', G.L]]) { // arm swings with the opposite leg
+      if (busy.has(arm)) continue;
+      parts[arm].rotation.x += g * (-th * G.armAmp - D(4) * G.run);
+    }
+    parts.Head.userData.counter = [-G.twist * 0.8 * g, -(G.lean * 0.6) * g];
+  } else parts.Head.userData.counter = [0, 0];
+  // 3. idle: breathing + weight shift (fades out while walking)
+  const br = Math.sin(2 * Math.PI * t / 3.1 + seed * 6), ws = Math.sin(2 * Math.PI * t / 5.7 + seed * 4);
+  parts.Torso.position.y += 0.025 * idle * br * still;
+  parts.Torso.rotation.z += D((0.8 * Math.sin(2 * Math.PI * t / 4.3 + seed * 6) + 1.2 * ws) * idle * still);
+  parts.LeftLeg.rotation.z -= D(1.2 * ws * idle * still); parts.RightLeg.rotation.z -= D(1.2 * ws * idle * still); // feet stay put under the shift
+  if (!busy.has('LeftArm')) parts.LeftArm.rotation.z += D(1.5 * idle * br * still);
+  if (!busy.has('RightArm')) parts.RightArm.rotation.z -= D(1.5 * idle * br * still);
+  // 4. head: baked look spring + micro drift + talking nods + gait counter-rotation
   const vis = visemeAt(t, seed, spec.talk);
-  const nod = vis ? 2.2 * Math.sin(t * 11 + seed) : 0;
-  const h = parts.Head, hr = h.userData.rest;
-  h.rotation.set(hr.x + D(pitch + nod + 1.2 * idle * Math.sin(t * 1.7 + seed)), hr.y + D(yaw + 2 * idle * Math.sin(t * 0.9 + seed * 2)), hr.z + D(roll));
-  // face: expression keys, auto blink, lip flap while talking, brow lift (keys + emphasis while talking)
+  const nod = vis ? 2.0 * Math.sin(t * 11 + seed) : 0;
+  const [cy, cp] = parts.Head.userData.counter;
+  const h = parts.Head, hr = h.userData.rest, L = S.look;
+  h.rotation.set(hr.x + D(L[1] + nod + cp + 1.0 * idle * Math.sin(t * 1.7 + seed)), hr.y + D(L[0] + cy + 1.6 * idle * Math.sin(t * 0.9 + seed * 2)), hr.z + D(L[2]));
+  // 5. face: expression keys, auto blink (+ a blink to hide every expression swap), eyes lead the head, saccades
   const faces = spec.faces || [{ t: 0, face: 'neutral' }];
   const fk = keyAt(faces, t)[0];
   const lift = track(faces.map((k) => ({ t: k.t, v: k.lift || 0 })), t) + (vis ? 0.6 * Math.max(0, Math.sin(t * 4.3 + seed * 3)) : 0);
-  setFace(decal, { expr: fk.face, blink: spec.blink === false ? 0 : blinkAt(t, seed), viseme: vis, lift: Math.round(lift * 5) / 5, look: fk.eyeLook || [0, 0] });
+  let blink = spec.blink === false ? 0 : blinkAt(t, seed);
+  for (const k of faces) if (k.t > 0 && Math.abs(t - k.t) < 0.07 && spec.blink !== false) blink = Math.abs(t - k.t) < 0.035 ? 2 : Math.max(blink, 1);
+  let eye = fk.eyeLook || [0, 0];
+  if (spec.eyes !== false && !spec.crowd) {
+    const d = eyeDart(t, seed), lead = [clamp((L[3] - L[0]) * 0.5, -10, 10), clamp((L[4] - L[1]) * 0.35, -7, 7)];
+    eye = [Math.round(eye[0] + d[0] - lead[0]), Math.round(eye[1] + d[1] + lead[1])];
+  }
+  setFace(decal, { expr: fk.face, blink, viseme: vis, lift: Math.round(lift * 5) / 5, look: eye });
   // gray drain / glow / effects
   A.U.gray.value = track(spec.gray, t, 0);
   A.U.glow.value = track(spec.glow, t, 0);
   if (A.fx.sparkle) A.fx.sparkle.userData.update(t, track(spec.sparkle, t, 0));
   if (A.fx.halo) A.fx.halo.material.opacity = 0.55 * track(spec.halo, t, 0);
   if (A.fx.puffs) A.fx.puffs.userData.update(t, typeof spec.puffs === 'number' ? spec.puffs + seed * 0.3 : 0);
+  if (A.fx.aura) A.fx.aura.userData.update(t, track(spec.aura, t, 0));
+  if (A.fx.embers) A.fx.embers.userData.update(t, track(spec.embers, t, 0));
+  if (A.fx.ring) A.fx.ring.userData.update(t, track(spec.ring, t, 0));
+  if (A.fx.hum) A.fx.hum.userData.update(t, track(spec.hum, t, 0));
+  if (A.eyeGlow) A.eyeGlow.material.opacity = track(spec.eyeGlow, t, 0) * (blink ? 0.2 : 1);
+  if (A.fx.glove) {
+    const g = track(spec.gloveGlow, t, 0), pulse = 1 + 0.12 * Math.sin(t * 9) * g;
+    for (const m of A.fx.glove.mats) m.emissiveIntensity = (0.2 + 5.5 * g) * pulse;
+    A.fx.glove.sp.material.opacity = Math.min(1, 1.1 * g) * pulse; const s = (0.6 + 3.4 * g) * pulse; A.fx.glove.sp.scale.set(s, s, 1);
+  }
   if (A.fx.counter) { const c = spec.counter; A.fx.counter.set(lerp(c.from, c.to, (EASE[c.ease] || EASE.linear)(clamp((t - c.t0) / (c.t1 - c.t0), 0, 1)))); }
 }
 
-function noise1(t, s) { return Math.sin(t * 1.31 + s) * 0.5 + Math.sin(t * 2.17 + s * 2.3) * 0.3 + Math.sin(t * 3.73 + s * 4.1) * 0.2; }
-
 /** A camera key is either literal ({pos, target}) or framed on an actor part:
- *  { look: "max.Head", off: [x,y,z], orbit: [yawDeg, pitchDeg, dist] } -> camera sits on that orbit around the point. */
+ *  { look: "max.Head", off: [x,y,z], orbit: [yawDeg, pitchDeg, dist] } -> camera sits on that orbit around the point.
+ *  Framing refs use the actor's SMOOTH track (no walk bob), so a tracking camera glides instead of jittering. */
 function resolveKey(k, where) {
   if (!k.look) return [k.pos, k.target];
   const tg = where(k.look).map((v, i) => v + (k.off?.[i] || 0));
@@ -346,27 +505,37 @@ function resolveKey(k, where) {
 }
 
 function cameraAt(cam, t, camera, where) {
-  const [a, b] = keyAt(cam.keys, t);
-  const x = a === b || b.cut || t <= a.t ? 0 : (EASE[b.ease || cam.ease] || EASE.inOutSine)(clamp((t - a.t) / (b.t - a.t), 0, 1));
-  const [pa, ta] = resolveKey(a, where), [pb, tb] = resolveKey(b, where);
-  const pos = lerp3(pa, pb, x), target = lerp3(ta, tb, x);
-  camera.fov = lerp(a.fov, b.cut ? a.fov : b.fov ?? a.fov, x);
-  const roll = lerp(a.roll || 0, b.cut ? a.roll || 0 : b.roll || 0, x);
-  // handheld drift: slow multi-sine wander of position + aim
+  const keys = cam.keys;
+  // positions/targets/fov through an eased Hermite spline: velocity is continuous through inner keys,
+  // eases from rest at the first key of a run and into rest at its last (no linear snaps, no stop-start).
+  // cam.interp = 'segment' restores the old per-segment eases.
+  let pos, target, fov, roll;
+  if (cam.interp === 'segment') {
+    const [a, b] = keyAt(keys, t);
+    const x = a === b || b.cut || t <= a.t ? 0 : (EASE[b.ease || cam.ease] || EASE.inOutSine)(clamp((t - a.t) / (b.t - a.t), 0, 1));
+    const [pa, ta] = resolveKey(a, where), [pb, tb] = resolveKey(b, where);
+    pos = lerp3(pa, pb, x); target = lerp3(ta, tb, x); fov = lerp(a.fov, b.cut ? a.fov : b.fov ?? a.fov, x); roll = lerp(a.roll || 0, b.cut ? a.roll || 0 : b.roll || 0, x);
+  } else {
+    const R = keys.map((k) => { const [p, tg] = resolveKey(k, where); return { ...k, P: p, T: tg }; });
+    pos = hermite(R, t, (k) => k.P); target = hermite(R, t, (k) => k.T);
+    fov = hermite(R, t, (k) => k.fov ?? keys[0].fov ?? 36); roll = hermite(R, t, (k) => k.roll || 0);
+  }
+  camera.fov = fov;
+  // handheld: slow positional drift + small ANGULAR wander (so close-ups don't swim more than wides)
   const hh = cam.handheld ?? 0.6;
-  const off = [noise1(t * 0.9, 1) * 0.06 * hh, noise1(t * 0.8, 7) * 0.05 * hh, 0];
-  const aim = [noise1(t * 0.7, 3) * 0.08 * hh, noise1(t * 0.75, 5) * 0.06 * hh, 0];
-  // impact shake: decaying high-frequency jolt
-  for (const s of cam.shake || []) {
+  const off = [noise1(t * 0.9, 1) * 0.035 * hh, noise1(t * 0.8, 7) * 0.03 * hh, 0];
+  let ax = noise1(t * 0.55, 3) * 0.32 * hh, ay = noise1(t * 0.6, 5) * 0.24 * hh, ar = noise1(t * 0.4, 9) * 0.25 * hh;
+  for (const s of cam.shake || []) { // impact shake: decaying jolt
     const d = t - s.t; if (d < 0 || d > (s.dur || 0.5)) continue;
     const k = s.amp * Math.exp(-d * 9);
-    off[0] += k * Math.sin(d * 71); off[1] += k * Math.sin(d * 53 + 1); aim[0] += k * 1.5 * Math.sin(d * 61 + 2); aim[1] += k * Math.sin(d * 47);
+    off[0] += k * Math.sin(d * 71) * 0.6; off[1] += k * Math.sin(d * 53 + 1) * 0.6; ax += k * 6 * Math.sin(d * 61 + 2); ay += k * 5 * Math.sin(d * 47);
   }
-  camera.position.set(pos[0] + off[0], pos[1] + off[1], pos[2]);
-  const tgt = new THREE.Vector3(target[0] + aim[0], target[1] + aim[1], target[2]);
-  camera.up.set(Math.sin(D(roll)), Math.cos(D(roll)), 0);
+  camera.position.set(pos[0] + off[0], pos[1] + off[1], pos[2] + off[2]);
+  const tgt = new THREE.Vector3(...target);
+  camera.up.set(0, 1, 0);
   camera.updateProjectionMatrix();
   camera.lookAt(tgt);
+  camera.rotateY(D(ax)); camera.rotateX(D(ay)); camera.rotateZ(D(roll + ar));
   return tgt;
 }
 
@@ -471,4 +640,11 @@ function ground() {
   return grp;
 }
 
+let _dot;
+function dotTex() {
+  if (_dot) return _dot;
+  const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
+  const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, '#fff'); gr.addColorStop(0.25, 'rgba(255,255,255,0.9)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return (_dot = new THREE.CanvasTexture(c));
+}
 function hash(s) { let h = 0; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) | 0; return (Math.abs(h) % 1000) / 159; }

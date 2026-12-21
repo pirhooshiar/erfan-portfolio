@@ -29,6 +29,8 @@ export const POSES = {
   walk:       { LeftArm: [0, 0, 6], RightArm: [0, 0, -6], LeftLeg: [0, 0, 0], RightLeg: [0, 0, 0], Torso: [3, 0, 0],
                 osc: [{ joint: 'LeftArm', axis: 0, amp: 28, hz: 1.7 }, { joint: 'RightArm', axis: 0, amp: 28, hz: 1.7, phase: 0.5 },
                       { joint: 'LeftLeg', axis: 0, amp: 30, hz: 1.7, phase: 0.5 }, { joint: 'RightLeg', axis: 0, amp: 30, hz: 1.7 }] },
+  walk_finger_r:{ LeftArm: [0, 0, 6], RightArm: [-158, 0, -24], LeftLeg: [0, 0, 0], RightLeg: [0, 0, 0], Torso: [2, 0, 0], busy: ['RightArm'] }, // foam finger up in the RIGHT hand, clear of the face
+  finger_up_r:{ LeftArm: [-8, 0, 8], RightArm: [-170, 0, -10], LeftLeg: [0, 0, 3], RightLeg: [0, 0, -3], Torso: [-3, 0, 0], busy: ['RightArm'] },
   walk_finger:{ LeftArm: [-150, 0, -20], RightArm: [0, 0, -6], LeftLeg: [0, 0, 0], RightLeg: [0, 0, 0], Torso: [2, 0, 0], // foam finger on the shoulder
                 osc: [{ joint: 'RightArm', axis: 0, amp: 28, hz: 1.7, phase: 0.5 },
                       { joint: 'LeftLeg', axis: 0, amp: 30, hz: 1.7, phase: 0.5 }, { joint: 'RightLeg', axis: 0, amp: 30, hz: 1.7 }] },
@@ -68,6 +70,16 @@ export const POSES = {
   float:      { LeftArm: [-12, 0, 14], RightArm: [-12, 0, -14], LeftLeg: [10, 0, 4], RightLeg: [-14, 0, -3] },
   float_cross:{ LeftArm: [-72, 0, -52], RightArm: [-80, 0, 54], LeftLeg: [12, 0, 4], RightLeg: [-16, 0, -3], Torso: [-3, 0, 0] },
   check_glove:{ LeftArm: [-98, 0, -30], RightArm: [-14, 0, -10], LeftLeg: [10, 0, 4], RightLeg: [-14, 0, -3], Torso: [5, 0, 0] },
+  // city / walking set: arms marked busy are left alone by the walk cycle's arm swing
+  umbrella:   { LeftArm: [-2, 0, 5], RightArm: [-72, 0, 6], LeftLeg: [0, 0, 1], RightLeg: [0, 0, -1], busy: ['RightArm'] },
+  pockets:    { LeftArm: [7, 0, 2], RightArm: [7, 0, -2], LeftLeg: [0, 0, 1], RightLeg: [0, 0, -1], Torso: [2, 0, 0], busy: ['LeftArm', 'RightArm'] },
+  straps:     { LeftArm: [-38, 0, -12], RightArm: [-38, 0, 12], LeftLeg: [0, 0, 1], RightLeg: [0, 0, -1], busy: ['LeftArm', 'RightArm'] }, // hands on headphones / bag straps
+  look_up_stop:{ LeftArm: [-3, 0, 5], RightArm: [-3, 0, -5], LeftLeg: [2, 0, 3], RightLeg: [-2, 0, -3], Torso: [-5, 0, 0] },
+  hero_hover: { LeftArm: [-10, 0, 16], RightArm: [-100, 0, -10], LeftLeg: [6, 0, 4], RightLeg: [-10, 0, -3], Torso: [-3, 0, 0], busy: ['RightArm'] }, // glowing fist forward
+  fist_up:    { LeftArm: [-4, 0, 8], RightArm: [-158, 0, -18], LeftLeg: [-3, 0, 5], RightLeg: [3, 0, -5], Torso: [-3, 0, 0], busy: ['RightArm'] },
+  cool_stand: { LeftArm: [4, 0, 3], RightArm: [-14, 0, -10], LeftLeg: [-3, 0, 5], RightLeg: [4, 0, -4], Torso: [0, -6, 2] },
+  power_up:   { LeftArm: [-60, 0, 40], RightArm: [-60, 0, -40], LeftLeg: [-4, 0, 9], RightLeg: [4, 0, -9], Torso: [-4, 0, 0] },
+  tired_hold: { LeftArm: [-40, 0, -24], RightArm: [-8, 0, -6], LeftLeg: [0, 0, 2], RightLeg: [0, 0, -2], Torso: [4, 0, -2] }, // mug / bag in one hand
   dive:       { LeftArm: [-175, 0, 8], RightArm: [-175, 0, -8], LeftLeg: [10, 0, 3], RightLeg: [14, 0, -3], Torso: [70, 0, 0] },
 };
 

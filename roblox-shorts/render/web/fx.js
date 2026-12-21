@@ -136,3 +136,91 @@ export function makeBurst({ t = 0, pos = [0, 0, 0], color = '#ff9ccf', n = 18, s
   };
   return grp;
 }
+
+// ---------------------------------------------------------------- lead power looks (all code-drawn, deterministic in t)
+const STREAK = sprite((g, s) => { // soft vertical flame streak
+  const r = g.createLinearGradient(0, s, 0, 0);
+  r.addColorStop(0, 'rgba(255,255,255,0)'); r.addColorStop(0.35, 'rgba(255,255,255,0.9)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = r; g.beginPath(); g.ellipse(s / 2, s / 2, s * 0.16, s * 0.5, 0, 0, Math.PI * 2); g.fill();
+});
+const RINGTEX = sprite((g, s) => { // thin glowing ring (for the hum / ripples), drawn flat
+  for (const [w, a] of [[10, 0.15], [5, 0.4], [2, 1]]) { g.strokeStyle = `rgba(255,255,255,${a})`; g.lineWidth = w; g.beginPath(); g.arc(s / 2, s / 2, s * 0.42, 0, Math.PI * 2); g.stroke(); }
+}, 256);
+const add = (map, color, opacity = 0) => new THREE.SpriteMaterial({ map, color, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending });
+
+/** Aura: pulsing soft glow behind the body + flame streaks licking upward. amount 0..1. */
+export function makeAura(root, color = '#ffd34d', scale = 1) {
+  const grp = new THREE.Group();
+  const glow = new THREE.Sprite(add(SOFT, color)); glow.scale.set(7 * scale, 9 * scale, 1); glow.position.set(0, 3.2, -0.5); grp.add(glow);
+  const core = new THREE.Sprite(add(SOFT, '#ffffff')); core.scale.set(3.2 * scale, 5.5 * scale, 1); core.position.set(0, 3.2, -0.7); grp.add(core);
+  const fl = [];
+  for (let i = 0; i < 14; i++) { const s = new THREE.Sprite(add(STREAK, color)); grp.add(s); fl.push(s); }
+  grp.renderOrder = 1;
+  grp.userData.update = (t, k) => {
+    const pulse = 0.85 + 0.15 * Math.sin(t * 5.3);
+    glow.material.opacity = 0.42 * k * pulse; core.material.opacity = 0.12 * k * pulse;
+    fl.forEach((s, i) => {
+      const life = 0.7 + hash(i, 1) * 0.5, ph = ((t + hash(i, 2) * life) % life) / life;
+      const a = hash(i, 3) * Math.PI * 2, r = (1.3 + hash(i, 4) * 0.6) * scale;
+      s.position.set(Math.cos(a) * r, (0.6 + ph * 5.2) * scale, Math.sin(a) * r * 0.5 - 0.3);
+      s.scale.set(0.5 * scale, (1.4 + hash(i, 5)) * scale * (1 - ph * 0.5), 1);
+      s.material.opacity = k * 0.55 * Math.sin(Math.PI * ph);
+    });
+  };
+  return grp;
+}
+
+/** Particles around a lead. mode: rise (gold motes), water (teal droplets spiralling up), memory (slow drifting motes). */
+export function makeEmbers(color = '#ffd34d', mode = 'rise', n = 46) {
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+  const m = new THREE.PointsMaterial({ map: mode === 'rise' ? GLINT : SOFT, size: mode === 'water' ? 0.32 : 0.42, color, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+  const pts = new THREE.Points(geo, m); pts.frustumCulled = false; pts.renderOrder = 5;
+  pts.userData.update = (t, k) => {
+    const p = geo.attributes.position.array;
+    for (let i = 0; i < n; i++) {
+      const life = (mode === 'memory' ? 3 : 1.6) + hash(i, 1), ph = ((t + hash(i, 2) * life) % life) / life;
+      const on = i < n * Math.min(1, k);
+      let x, y, z;
+      if (mode === 'water') { const a = hash(i, 3) * 6.28 + ph * 5, r = 1.2 + 0.8 * (1 - ph); x = Math.cos(a) * r; z = Math.sin(a) * r * 0.8; y = ph * 6; }
+      else if (mode === 'memory') { const a = hash(i, 3) * 6.28 + t * 0.3; x = Math.cos(a) * (1.6 + hash(i, 4)); z = Math.sin(a) * 1.2; y = 1 + hash(i, 5) * 5 + Math.sin(t + i) * 0.3; }
+      else { const a = hash(i, 3) * 6.28 + t * 0.6, r = 1.3 + hash(i, 4); x = Math.cos(a) * r; z = Math.sin(a) * r * 0.7; y = 0.3 + ph * 6.5; }
+      p[i * 3] = x; p[i * 3 + 1] = on ? y : -999; p[i * 3 + 2] = z;
+    }
+    geo.attributes.position.needsUpdate = true;
+    m.opacity = Math.min(1, k) * (mode === 'memory' ? 0.7 : 1);
+  };
+  return pts;
+}
+
+/** A floating ring of light behind the head (Halo's crown): slow spin, glow. Child of the Head. */
+export function makeRing(color = '#ffd56a') {
+  const grp = new THREE.Group();
+  const mat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0, toneMapped: false, depthWrite: false });
+  mat.color.multiplyScalar(2.2);
+  const tor = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.07, 10, 72), mat); grp.add(tor);
+  const inner = new THREE.Mesh(new THREE.TorusGeometry(0.86, 0.025, 6, 64), mat); grp.add(inner);
+  const glow = new THREE.Sprite(add(RINGTEX, color)); glow.scale.set(3, 3, 1); grp.add(glow);
+  grp.position.set(0, 0.85, -0.85);
+  grp.userData.update = (t, k) => {
+    mat.opacity = k; glow.material.opacity = 0.7 * k;
+    tor.rotation.z = t * 0.6; inner.rotation.z = -t * 0.9;
+    grp.position.y = 0.85 + 0.05 * Math.sin(t * 2.1);
+  };
+  return grp;
+}
+
+/** The hum: thin rings pulsing out from a character (flat on the ground and around the head). */
+export function makeHum(color = '#6fb8ff', n = 4) {
+  const grp = new THREE.Group(), rings = [];
+  for (let i = 0; i < n * 2; i++) {
+    const m = new THREE.MeshBasicMaterial({ map: RINGTEX, color, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false });
+    const r = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), m);
+    r.rotation.x = -Math.PI / 2; r.position.y = i < n ? 0.06 : 5.4; grp.add(r); rings.push(r);
+  }
+  grp.userData.update = (t, k) => rings.forEach((r, i) => {
+    const per = 1.6, ph = ((t + (i % n) / n * per) % per) / per, R = 1 + ph * (i < n ? 14 : 6);
+    r.scale.set(R * 2, R * 2, 1); r.material.opacity = k * 0.8 * (1 - ph) * Math.min(1, ph * 6);
+  });
+  return grp;
+}

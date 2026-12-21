@@ -118,3 +118,49 @@ Shorts safe area: keep captions and cards out of the bottom 300-670 px band and 
 - No words anywhere in frame (signs, screens and props stay plain; the glove counter shows digits only). Captions come in the edit.
 - Sunny Roblox daylight: blue sky with clouds and a sun disk, warm haze, warm key + rim + camera fill, soft shadows, ACES, DOF.
 - Original characters and sets only.
+
+## City kit (`cities/*.json` → `blender/build_city.py` → `web/city.js`)
+
+A city is data. `cities/<name>.json` holds the theme, seed, layout (avenue width, sidewalks, cross street, alley,
+subway, optional car-free `plaza`), grid (window cell / floor height), palette, building mix (cells, floors, facades,
+probabilities for blade signs, fire escapes, AC units, balconies, rooftop tanks/huts/antennas), signage icons (code-drawn,
+no text), furniture (lamp spacing, tree/hydrant/bench cycle, traffic lights, bus shelter, vending, kiosk, scooters,
+power lines, manholes with steam, parked cars), skyline, look (sky colours, fog, weather, wet reflection, window glow,
+rims, birds, point lights), crowd palette/bodies and traffic (cars, bus, tram).
+
+    bpyenv/bin/python blender/build_city.py cities/fairground_city.json          # set + car/bus/tram/umbrella
+    bpyenv/bin/python blender/build_city.py cities/fairground_city.json -- set   # just the set (~7 s)
+
+This writes `assets/<name>.glb` (~4.5 MB, merged per material at load) and `assets/<name>.layout.json` (lamps, neon,
+signals, steam, sign panels, lanes, walk lanes, plaza, traffic range + the config's look/crowd/traffic). A new city = copy
+a config, change palette/mix/look/seed, build, and add a `LOOKS` entry in `web/scene.js` with `city: '<name>'`
+(about an hour including look tuning).
+
+Configs: `greywick.json` (rainy neon night avenue, Greywick series, on hold) and `fairground_city.json` (Part 1: a
+car-free square at dusk, shopfronts all round, traffic beyond the cross street). Look `fair_dusk` drops the
+`fair_corner` event set into the square: `setStrip` removes the set's old daytime backdrop (houses, hills, trees),
+and `city.addSet()` gives every fair bulb a halo plus a few warm point lights.
+
+Per-shot city options (`"city": {...}`): `lightsAt` (where the nearest lamps become real point lights), `pointLights`,
+`fairLights`, `traffic: {seed}` or `false`, `rain: false`, `reflect`, `fog`, `birds`, `tramOffset`.
+Background life per shot: `"walkers": [{seed, n, x, z:[z0,z1], dir, speed, umbrella, palette}]` (walk cycles along a
+lane, wrapping) and `"crowd"` areas (`palette: "fair" | "rain"`).
+
+## Motion system (`web/motion.js`) and QA (`qa_motion.js`)
+
+Every actor is baked at 120 Hz at load (deterministic, so chunks render identically on any worker):
+Hermite move keys (`stop: true` = come to rest, optional `rotY` keys for turns), per-joint springs (follow-through),
+anticipation on pose changes (`antic`), eased look keys (`yaw/pitch` or `at: [x,y,z]`), eye darts, forced blinks on
+face swaps, idle breathing and weight shifts. Walks use planted feet: a stance shoe is pinned to its world point, the
+swing shoe eases in world space (lifts off and lands at rest), hips ride on the stance shoe, the swing leg tucks.
+Cameras use a Hermite spline through keys and frame actors on their smooth track (no walk-bob jitter).
+
+    node qa_motion.js shots/fair/fair_test.json [--json report.json] [--strict] [--dump <actorId>]
+
+flags pops (part jumps / angular spikes), teleports, sinking feet, sliding planted feet, overlaps and camera jerks
+without rendering. `parallel.js` staggers its Chromium launches (4 at once can stall start-up).
+
+New Part 1 cast (Higgsfield-concept style, `blender/build_assets.py` + `web/wardrobe.js`): Kai = headphone guy (white
+spiky hair, black zip jacket with orange stripes, headphones, baggy jeans, orange sneakers, red foam finger in the right
+hand: poses `walk_finger_r`, `finger_up_r`); Max = gold suit, white armour, cape, gauntlet with button + counter, and
+`gloveGlow` (0..1 track) that makes the glove glow brighter; Gloom = grey coat, scarf, black hair with blue tips.

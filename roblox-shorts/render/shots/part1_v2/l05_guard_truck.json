@@ -1,0 +1,399 @@
+{
+ "name": "l05_guard_truck",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "fair_corner",
+ "light": "fair_dusk",
+ "props": [
+  {
+   "id": "road",
+   "asset": "crosswalk",
+   "pos": [
+    0,
+    0.02,
+    16
+   ]
+  },
+  {
+   "id": "truck",
+   "asset": "truck",
+   "pos": [
+    34,
+    0,
+    16
+   ],
+   "keys": [
+    {
+     "t": 0.0,
+     "pos": [
+      34,
+      0,
+      16
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1.34568,
+     "pos": [
+      2.6,
+      0,
+      16
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 1.50588,
+     "pos": [
+      2.4,
+      0,
+      16
+     ],
+     "rot": [
+      0,
+      0,
+      5
+     ],
+     "ease": "outCubic"
+    },
+    {
+     "t": 1.98648,
+     "pos": [
+      2.4,
+      0,
+      16
+     ],
+     "rot": [
+      0,
+      0,
+      -1.5
+     ]
+    },
+    {
+     "t": 2.5632,
+     "pos": [
+      2.4,
+      0,
+      16
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "guard",
+   "asset": "crossing_guard",
+   "pos": [
+    0,
+    0,
+    16
+   ],
+   "rotY": 90,
+   "halo": 1,
+   "glow": 0.3,
+   "sparkle": 0.6,
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "stand"
+    },
+    {
+     "t": 0.801,
+     "pose": "point",
+     "blend": 0.2
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "determined"
+    },
+    {
+     "t": 1.602,
+     "face": "smug"
+    }
+   ],
+   "look": [
+    {
+     "t": 0.0,
+     "yaw": 0,
+     "pitch": 0
+    }
+   ]
+  },
+  {
+   "id": "kid0",
+   "asset": "ex_short",
+   "scale": 0.72,
+   "rotY": 180,
+   "move": [
+    {
+     "t": 0.0,
+     "pos": [
+      -3.0,
+      0,
+      20.5
+     ]
+    },
+    {
+     "t": 3.204,
+     "pos": [
+      -3.0,
+      0,
+      11.5
+     ],
+     "ease": "linear"
+    }
+   ],
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "walk"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "happy"
+    }
+   ],
+   "phase": 0.0,
+   "pos": [
+    -3.0,
+    0,
+    20.5
+   ]
+  },
+  {
+   "id": "kid1",
+   "asset": "ex_pony",
+   "scale": 0.72,
+   "rotY": 180,
+   "move": [
+    {
+     "t": 0.0,
+     "pos": [
+      -5.2,
+      0,
+      20.5
+     ]
+    },
+    {
+     "t": 3.204,
+     "pos": [
+      -5.2,
+      0,
+      11.5
+     ],
+     "ease": "linear"
+    }
+   ],
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "walk"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "happy"
+    }
+   ],
+   "phase": 0.3,
+   "pos": [
+    -5.2,
+    0,
+    20.5
+   ]
+  },
+  {
+   "id": "kid2",
+   "asset": "ex_curly",
+   "scale": 0.72,
+   "rotY": 180,
+   "move": [
+    {
+     "t": 0.0,
+     "pos": [
+      -7.0,
+      0,
+      20.5
+     ]
+    },
+    {
+     "t": 3.204,
+     "pos": [
+      -7.0,
+      0,
+      11.5
+     ],
+     "ease": "linear"
+    }
+   ],
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "walk"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "happy"
+    }
+   ],
+   "phase": 0.6,
+   "pos": [
+    -7.0,
+    0,
+    20.5
+   ]
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 72,
+   "n": 10,
+   "area": [
+    -14,
+    4,
+    12,
+    9
+   ],
+   "face": [
+    0,
+    16
+   ],
+   "poses": [
+    "cheer",
+    "clap",
+    "point"
+   ],
+   "faces": [
+    "cheering",
+    "awe"
+   ],
+   "pitch": -4,
+   "palette": "fair",
+   "bodies": [
+    "ex_short",
+    "ex_bun",
+    "ex_afro",
+    "ex_pony",
+    "ex_cap",
+    "ex_long",
+    "ex_curly",
+    "ex_spiky",
+    "ex_spiky2"
+   ]
+  }
+ ],
+ "camera": {
+  "handheld": 0.42,
+  "keys": [
+   {
+    "t": 0.0,
+    "pos": [
+     6.0,
+     4.5,
+     38.0
+    ],
+    "target": [
+     5.0,
+     3.2,
+     16
+    ],
+    "fov": 50
+   },
+   {
+    "t": 3.204,
+    "pos": [
+     3.5,
+     4.2,
+     35.0
+    ],
+    "target": [
+     2.0,
+     3.2,
+     16
+    ],
+    "fov": 48
+   }
+  ],
+  "shake": [
+   {
+    "t": 1.37772,
+    "amp": 0.154,
+    "dur": 0.35
+   }
+  ],
+  "focus": "guard.Head",
+  "bokeh": 0
+ },
+ "duration": 3.204,
+ "line": 5,
+ "weight": 1,
+ "city": {
+  "traffic": {
+   "seed": 5
+  },
+  "fairLights": 6,
+  "lightsAt": [
+   5.0,
+   0,
+   16
+  ]
+ },
+ "walkers": [
+  {
+   "seed": 1,
+   "n": 8,
+   "x": 27.6,
+   "z": [
+    -140,
+    90
+   ],
+   "dir": -1,
+   "umbrella": 0,
+   "palette": "fair",
+   "speed": [
+    3.2,
+    4.2
+   ]
+  },
+  {
+   "seed": 2,
+   "n": 8,
+   "x": -27.8,
+   "z": [
+    -140,
+    90
+   ],
+   "dir": 1,
+   "umbrella": 0,
+   "palette": "fair",
+   "speed": [
+    3.2,
+    4.2
+   ]
+  }
+ ]
+}

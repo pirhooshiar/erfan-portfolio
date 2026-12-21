@@ -1,0 +1,356 @@
+{
+ "name": "fair_test",
+ "duration": 7.0,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "light": "fair_dusk",
+ "set": "fair_corner",
+ "city": {
+  "lightsAt": [
+   4,
+   0,
+   18
+  ],
+  "traffic": {
+   "seed": 5
+  },
+  "fairLights": 6
+ },
+ "props": [],
+ "actors": [
+  {
+   "id": "kai",
+   "asset": "kai",
+   "pos": [
+    14,
+    0,
+    16
+   ],
+   "props": [
+    {
+     "asset": "foam_finger",
+     "on": "RightArm"
+    }
+   ],
+   "move": [
+    {
+     "t": -1.2,
+     "pos": [
+      17.6,
+      0,
+      16.1
+     ],
+     "rotY": -90
+    },
+    {
+     "t": 0,
+     "pos": [
+      14,
+      0,
+      16
+     ],
+     "rotY": -90
+    },
+    {
+     "t": 4.6,
+     "pos": [
+      0.6,
+      0,
+      15.6
+     ],
+     "rotY": -92
+    },
+    {
+     "t": 5.5,
+     "pos": [
+      -0.5,
+      0,
+      15.5
+     ],
+     "rotY": -100,
+     "stop": true
+    },
+    {
+     "t": 6.5,
+     "pos": [
+      -0.5,
+      0,
+      15.5
+     ],
+     "rotY": -172
+    }
+   ],
+   "poses": [
+    {
+     "t": 0,
+     "pose": "walk_finger_r"
+    },
+    {
+     "t": 6.0,
+     "pose": "finger_up_r",
+     "blend": 0.6
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 4
+    },
+    {
+     "t": 1.6,
+     "yaw": 30,
+     "pitch": -2,
+     "blend": 0.5
+    },
+    {
+     "t": 3.0,
+     "yaw": 0,
+     "pitch": 2,
+     "blend": 0.5
+    },
+    {
+     "t": 5.5,
+     "at": [
+      1,
+      24,
+      -22
+     ],
+     "blend": 0.9
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "grin"
+    },
+    {
+     "t": 1.8,
+     "face": "happy"
+    },
+    {
+     "t": 3.3,
+     "face": "grin"
+    },
+    {
+     "t": 5.9,
+     "face": "awe",
+     "lift": 0.6
+    }
+   ],
+   "idle": 1.0
+  },
+  {
+   "id": "max",
+   "asset": "max",
+   "pos": [
+    -3.5,
+    19,
+    -12
+   ],
+   "rotY": 20,
+   "float": 0.3,
+   "halo": 1,
+   "glow": 0.35,
+   "sparkle": 0.5,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "float_cross"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "smug"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": -12
+    }
+   ]
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 3,
+   "n": 20,
+   "area": [
+    -10,
+    -6,
+    12,
+    12
+   ],
+   "face": [
+    -1,
+    -14
+   ],
+   "palette": "fair",
+   "poses": [
+    "cheer",
+    "point_up",
+    "stand",
+    "look_up",
+    "wave",
+    "clap"
+   ],
+   "faces": [
+    "happy",
+    "awe",
+    "grin"
+   ],
+   "pitch": -18,
+   "bodies": [
+    "ex_short",
+    "ex_bun",
+    "ex_afro",
+    "ex_pony",
+    "ex_cap",
+    "ex_long",
+    "ex_curly",
+    "ex_spiky",
+    "ex_spiky2"
+   ]
+  }
+ ],
+ "walkers": [
+  {
+   "seed": 12,
+   "n": 5,
+   "x": 19,
+   "z": [
+    6,
+    90
+   ],
+   "dir": -1,
+   "umbrella": 0,
+   "palette": "fair",
+   "speed": [
+    3.0,
+    4.0
+   ]
+  },
+  {
+   "seed": 13,
+   "n": 4,
+   "x": 23.5,
+   "z": [
+    6,
+    90
+   ],
+   "dir": 1,
+   "umbrella": 0,
+   "palette": "fair",
+   "speed": [
+    3.2,
+    4.2
+   ]
+  },
+  {
+   "seed": 1,
+   "n": 8,
+   "x": 27.6,
+   "z": [
+    -140,
+    90
+   ],
+   "dir": -1,
+   "umbrella": 0,
+   "palette": "fair",
+   "speed": [
+    3.2,
+    4.2
+   ]
+  },
+  {
+   "seed": 2,
+   "n": 8,
+   "x": -27.8,
+   "z": [
+    -140,
+    90
+   ],
+   "dir": 1,
+   "umbrella": 0,
+   "palette": "fair",
+   "speed": [
+    3.2,
+    4.2
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "kai.Head",
+    "off": [
+     0,
+     -0.9,
+     0
+    ],
+    "orbit": [
+     -28,
+     3,
+     19
+    ],
+    "fov": 40
+   },
+   {
+    "t": 3.2,
+    "look": "kai.Head",
+    "off": [
+     0,
+     -0.9,
+     0
+    ],
+    "orbit": [
+     -20,
+     3,
+     18
+    ],
+    "fov": 40
+   },
+   {
+    "t": 5.5,
+    "look": "kai.Head",
+    "off": [
+     0,
+     -0.4,
+     0
+    ],
+    "orbit": [
+     -10,
+     1,
+     16
+    ],
+    "fov": 42
+   },
+   {
+    "t": 7.0,
+    "look": "kai.Head",
+    "off": [
+     0,
+     1.6,
+     0
+    ],
+    "orbit": [
+     -14,
+     -7,
+     14
+    ],
+    "fov": 46
+   }
+  ],
+  "handheld": 0.5,
+  "focus": "kai.Head",
+  "bokeh": 1.2,
+  "focusRange": 10
+ }
+}

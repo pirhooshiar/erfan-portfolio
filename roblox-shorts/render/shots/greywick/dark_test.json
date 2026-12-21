@@ -1,0 +1,29 @@
+{
+  "name": "dark_test", "duration": 7.0, "fps": 30, "size": [1080, 1920], "light": "rain_night", "saturation": 0.16,
+  "city": { "lightsAt": [12, 0, -8], "traffic": { "seed": 11 }, "pointLights": 7 },
+  "actors": [
+    { "id": "niko", "asset": "niko", "pos": [12.6, 0, -26],
+      "move": [{ "t": -1.2, "pos": [12.6, 0, -31.2] }, { "t": 0, "pos": [12.6, 0, -26.0] }, { "t": 4.4, "pos": [12.75, 0, -7.2] },
+               { "t": 5.6, "pos": [12.8, 0, -2.4], "stop": true }],
+      "poses": [{ "t": 0, "pose": "stand" }, { "t": 5.9, "pose": "look_up_stop", "blend": 0.7 }],
+      "look": [{ "t": 0, "yaw": 0, "pitch": 5 }, { "t": 2.0, "yaw": 28, "pitch": -4, "blend": 0.5 }, { "t": 3.3, "yaw": 0, "pitch": 4, "blend": 0.5 },
+               { "t": 6.0, "at": [0, 26, 80], "blend": 0.8 }],
+      "faces": [{ "t": 0, "face": "neutral" }, { "t": 2.0, "face": "smile_small" }, { "t": 3.4, "face": "neutral" }, { "t": 6.0, "face": "awe", "lift": 0.6 }],
+      "idle": 1.0 }
+  ],
+  "walkers": [
+    { "seed": 1, "n": 11, "x": 16.6, "z": [-120, 60], "dir": -1, "umbrella": 0.7, "palette": "rain", "speed": [3.4, 4.4] },
+    { "seed": 2, "n": 9, "x": 20.3, "z": [-120, 60], "dir": 1, "umbrella": 0.0, "palette": "rain", "speed": [3.2, 4.2] },
+    { "seed": 3, "n": 9, "x": -11.8, "z": [-130, 60], "dir": 1, "umbrella": 0.7, "palette": "rain" },
+    { "seed": 4, "n": 8, "x": -15.4, "z": [-130, 60], "dir": -1, "umbrella": 0.6, "palette": "rain" }
+  ],
+  "camera": {
+    "keys": [
+      { "t": 0, "look": "niko.Head", "off": [0, -1.0, 0], "orbit": [-15, 7, 14.5], "fov": 38 },
+      { "t": 3.0, "look": "niko.Head", "off": [0, -1.0, 0], "orbit": [-14, 7, 14.0], "fov": 38 },
+      { "t": 5.2, "look": "niko.Head", "off": [0, -0.6, 0], "orbit": [-13, 5, 11.5], "fov": 37 },
+      { "t": 7.0, "look": "niko.Head", "off": [0, -0.35, 0], "orbit": [-12, -3, 6.2], "fov": 33 }
+    ],
+    "handheld": 0.6, "focus": "niko.Head", "bokeh": 2.2, "focusRange": 6
+  }
+}

@@ -42,7 +42,8 @@ const worker = async () => { while (next < jobs.length) { const j = jobs[next++]
   console.log(`[${((Date.now() - t0) / 1000).toFixed(0)} s] ${path.basename(j.part)} (${j.frames} f)`); } };
 
 (async () => {
-  await Promise.all(Array.from({ length: workers }, worker));
+  // stagger the Chromium launches: 4 SwiftShader browsers booting in the same instant can stall scene start-up past the timeout
+  await Promise.all(Array.from({ length: workers }, (_, i) => new Promise((r) => setTimeout(r, i * 2500)).then(worker)));
   fs.mkdirSync(path.join(outDir, 'stills'), { recursive: true });
   for (const s of jobs.shots) {
     const list = path.join(outDir, '.parts', `${s.name}.txt`);

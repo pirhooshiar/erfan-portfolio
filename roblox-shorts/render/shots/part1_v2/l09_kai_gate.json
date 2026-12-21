@@ -1,0 +1,186 @@
+{
+ "name": "l09_kai_gate",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "fair_corner",
+ "light": "fair_dusk",
+ "actors": [
+  {
+   "id": "kai",
+   "asset": "kai",
+   "move": [
+    {
+     "t": 0.0,
+     "pos": [
+      -20,
+      0,
+      -8
+     ]
+    },
+    {
+     "t": 3.776,
+     "pos": [
+      -20,
+      0,
+      6
+     ],
+     "ease": "linear"
+    }
+   ],
+   "rotY": 0,
+   "props": [
+    {
+     "asset": "foam_finger",
+     "on": "RightArm"
+    }
+   ],
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "walk_finger_r"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "grin"
+    }
+   ],
+   "look": [
+    {
+     "t": 0.0,
+     "yaw": 0,
+     "pitch": -4
+    }
+   ],
+   "pos": [
+    -20,
+    0,
+    -8
+   ]
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 76,
+   "n": 12,
+   "area": [
+    -30,
+    -22,
+    -10,
+    -12
+   ],
+   "face": [
+    -20,
+    0
+   ],
+   "poses": [
+    "walk",
+    "stand",
+    "point",
+    "wave"
+   ],
+   "faces": [
+    "happy",
+    "smile_small",
+    "awe"
+   ],
+   "palette": "fair",
+   "bodies": [
+    "ex_short",
+    "ex_bun",
+    "ex_afro",
+    "ex_pony",
+    "ex_cap",
+    "ex_long",
+    "ex_curly",
+    "ex_spiky",
+    "ex_spiky2"
+   ]
+  }
+ ],
+ "camera": {
+  "handheld": 0.48,
+  "keys": [
+   {
+    "t": 0.0,
+    "look": "kai.Head",
+    "off": [
+     0,
+     -1.4,
+     0
+    ],
+    "orbit": [
+     -8,
+     4,
+     13.03
+    ],
+    "fov": 48
+   },
+   {
+    "t": 3.776,
+    "look": "kai.Head",
+    "off": [
+     0,
+     -1.2,
+     0
+    ],
+    "orbit": [
+     -4,
+     2,
+     13.66
+    ],
+    "fov": 46
+   }
+  ],
+  "focus": "kai.Head",
+  "bokeh": 1.5,
+  "focusRange": 6
+ },
+ "duration": 3.776,
+ "line": 9,
+ "weight": 1,
+ "city": {
+  "traffic": {
+   "seed": 5
+  },
+  "fairLights": 6
+ },
+ "walkers": [
+  {
+   "seed": 1,
+   "n": 8,
+   "x": 27.6,
+   "z": [
+    -140,
+    90
+   ],
+   "dir": -1,
+   "umbrella": 0,
+   "palette": "fair",
+   "speed": [
+    3.2,
+    4.2
+   ]
+  },
+  {
+   "seed": 2,
+   "n": 8,
+   "x": -27.8,
+   "z": [
+    -140,
+    90
+   ],
+   "dir": 1,
+   "umbrella": 0,
+   "palette": "fair",
+   "speed": [
+    3.2,
+    4.2
+   ]
+  }
+ ]
+}

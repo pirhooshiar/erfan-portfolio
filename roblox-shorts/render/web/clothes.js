@@ -218,6 +218,42 @@ export function paintTorso(wear) {
       }
       if (f === 3 || f === 4) for (const dx of [-0.1, 0.1]) line(g, [[W / 2 + dx, 0], [W / 2 + dx, H]], t.trim || '#fff', 0.07);
       ribs(g, 0, H - 0.18, W, 0.18, shade(t.color, -0.15));
+    } else if (S === 'zip_jacket') { // Niko: black zip jacket, open over a white tee, orange side stripes
+      if (front) {
+        g.fillStyle = t.tee || '#f4f4f2'; g.beginPath(); g.moveTo(W / 2 - 0.42, 0); g.lineTo(W / 2 + 0.42, 0); g.lineTo(W / 2 + 0.2, H); g.lineTo(W / 2 - 0.2, H); g.closePath(); g.fill();
+        for (let k = 0; k < 30; k++) { g.fillStyle = 'rgba(0,0,0,0.03)'; g.fillRect(W / 2 - 0.3 + r() * 0.6, r() * H, 0.03, 0.03); }
+        g.strokeStyle = 'rgba(0,0,0,0.12)'; g.lineWidth = 0.05; g.beginPath(); g.ellipse(W / 2, 0, 0.3, 0.16, 0, 0, Math.PI); g.stroke(); // tee neckline
+        for (const sx of [-1, 1]) { // jacket edges with zipper teeth
+          const x0 = W / 2 + sx * 0.42, x1 = W / 2 + sx * 0.2;
+          line(g, [[x0, 0], [x1, H]], shade(t.color, 0.25), 0.05);
+          for (let y = 0.05; y < H - 0.2; y += 0.07) { const x = x0 + (x1 - x0) * (y / H); line(g, [[x, y], [x - sx * 0.05, y]], '#9a9ca4', 0.02); }
+          rrect(g, W / 2 + sx * 0.74 - 0.2, 1.05, 0.4, 0.06, 0.02, shade(t.color, 0.15)); // slash pocket zip
+        }
+        rrect(g, W / 2 + 0.5, 0.42, 0.06, 0.2, 0.02, '#c8cad0'); // zip pull
+      }
+      if (f === 3 || f === 4) for (const dx of [-0.12, 0.12]) line(g, [[W / 2 + dx, 0], [W / 2 + dx, H]], t.stripe || '#f08a1e', 0.08);
+      ribs(g, 0, H - 0.2, W, 0.2, shade(t.color, 0.08));
+    } else if (S === 'hoodie_zip') { // Ren: navy zip hoodie, teal piping, drawstrings, slash pockets
+      if (front) {
+        line(g, [[W / 2, 0.15], [W / 2, H]], shade(t.color, -0.45), 0.05);
+        for (let y = 0.2; y < H - 0.2; y += 0.07) line(g, [[W / 2 - 0.04, y], [W / 2 + 0.04, y]], '#7f8796', 0.018);
+        line(g, [[W / 2 - 0.08, 0.15], [W / 2 - 0.08, H]], t.piping || '#2fd6c4', 0.025); line(g, [[W / 2 + 0.08, 0.15], [W / 2 + 0.08, H]], t.piping || '#2fd6c4', 0.025);
+        for (const sx of [-1, 1]) { line(g, [[W / 2 + sx * 0.5, 1.0], [W / 2 + sx * 0.78, 1.6]], shade(t.color, -0.4), 0.04); stitch(g, [[W / 2 + sx * 0.46, 1.02], [W / 2 + sx * 0.74, 1.62]], shade(t.color, 0.3)); }
+        rrect(g, W / 2 - 0.05, 0.22, 0.1, 0.2, 0.03, '#c6ccd6');
+      }
+      if (back) line(g, [[W / 2, 0], [W / 2, 0.4]], shade(t.color, -0.35), 0.025);
+      if (f === 3 || f === 4) line(g, [[W / 2, 0], [W / 2, H]], t.piping || '#2fd6c4', 0.03);
+      ribs(g, 0, H - 0.2, W, 0.2, shade(t.color, -0.12));
+    } else if (S === 'armor_coat') { // Halo: white armoured coat, gold piping and panel lines
+      const tr = t.trim || '#e8b443';
+      if (front) {
+        line(g, [[W / 2, 0.95], [W / 2, H]], tr, 0.06);
+        for (const sx of [-1, 1]) { line(g, [[W / 2 + sx * 0.9, 0.25], [W / 2 + sx * 0.25, 1.0], [W / 2 + sx * 0.12, H]], tr, 0.05);
+          line(g, [[W / 2 + sx * 0.92, 1.25], [W / 2 + sx * 0.45, 1.25]], shade(t.color, -0.25), 0.03); }
+      }
+      if (back) { line(g, [[W / 2, 0.2], [W / 2, H]], shade(t.color, -0.2), 0.03); line(g, [[0.15, 0.35], [W - 0.15, 0.35]], tr, 0.05); }
+      if (f === 3 || f === 4) line(g, [[W / 2, 0], [W / 2, H]], tr, 0.05);
+      g.fillStyle = 'rgba(255,255,255,0.18)'; g.beginPath(); g.ellipse(W * 0.3, 0.45, 0.3, 0.1, -0.4, 0, Math.PI * 2); g.fill(); // sheen
     } else if (S === 'coat') {
       if (front) {
         g.fillStyle = shade(t.color, -0.2); g.beginPath(); g.moveTo(W / 2 - 0.5, 0); g.lineTo(W / 2 + 0.5, 0); g.lineTo(W / 2 + 0.2, 0.55); g.lineTo(W / 2 - 0.2, 0.55); g.fill();
@@ -272,8 +308,11 @@ export function paintArm(wear, side) {
     }
     if (outer && S !== 'track') stitch(g, [[W / 2, 0.05], [W / 2, H - 0.25]], shade(col, -0.3));
     if (S === 'track' && outer) for (const dx of [-0.1, 0.1]) line(g, [[W / 2 + dx, 0], [W / 2 + dx, H]], t.trim || '#fff', 0.07);
+    if (S === 'zip_jacket' && outer) for (const dx of [-0.12, 0.12]) line(g, [[W / 2 + dx, 0], [W / 2 + dx, H]], t.stripe || '#f08a1e', 0.09);
+    if (S === 'hoodie_zip' && outer) line(g, [[W / 2, 0], [W / 2, H]], t.piping || '#2fd6c4', 0.03);
+    if (S === 'armor_coat') { g.fillStyle = t.trim || '#e8b443'; g.fillRect(0, H - 0.32, W, 0.08); if (outer) line(g, [[W / 2, 0], [W / 2, H]], t.trim || '#e8b443', 0.04); }
     for (const k of [0.75, 0.86]) line(g, [[0.2, k + (f % 2) * 0.03], [W - 0.25, k - 0.05]], 'rgba(0,0,0,0.08)', 0.03); // elbow creases
-    if (S === 'hoodie' || S === 'cardigan' || S === 'track') ribs(g, 0, H - 0.2, W, 0.2, shade(col, -0.12));
+    if (S === 'hoodie' || S === 'cardigan' || S === 'track' || S === 'zip_jacket' || S === 'hoodie_zip') ribs(g, 0, H - 0.2, W, 0.2, shade(col, -0.12));
     else if (S === 'suit') { g.fillStyle = '#efede7'; g.fillRect(0, H - 0.1, W, 0.1); for (const x of [0.3, 0.5]) if (f === 0 || outer) dot(g, x, H - 0.22, 0.04, shade(col, -0.5)); }
     else if (S === 'hero') { g.fillStyle = t.trim || '#fff4c8'; g.fillRect(0, 0.15, W, 0.1); line(g, [[W / 2, 0], [W / 2, H]], shade(col, -0.45), 0.03); }
     else if (S === 'coat') { g.fillStyle = shade(col, -0.25); g.fillRect(0, H - 0.22, W, 0.22); }
@@ -298,6 +337,14 @@ export function paintLeg(wear, side) {
         g.arc(side === 'L' ? W : 0, 0, 0.42, side === 'L' ? Math.PI / 2 : 0, side === 'L' ? Math.PI : Math.PI / 2); g.stroke(); g.setLineDash([]); }
       if (f === 1) rrect(g, 0.25, 0.2, 0.5, 0.45, 0.06, null, '#d9a055', 0.02);
       g.fillStyle = shade(P.color, -0.15); g.fillRect(0, H - 0.14, W, 0.14);
+    } else if (S === 'baggy' || S === 'cargo') { // loose denim / cargo: stacked folds at the ankle, side pockets on cargo
+      if (S === 'baggy') for (let k = 0; k < 24; k++) line(g, [[r() * W, 0], [r() * W, H]], 'rgba(255,255,255,0.012)', 0.02);
+      if (outer) stitch(g, [[W / 2, 0], [W / 2, H - 0.15]], S === 'baggy' ? '#b98a4a' : shade(P.color, 0.3));
+      for (const y of [H - 0.42, H - 0.3, H - 0.2]) line(g, [[0.05, y + r() * 0.04], [W * 0.5, y + 0.05], [W - 0.05, y - 0.02]], 'rgba(0,0,0,0.18)', 0.035);
+      if (S === 'cargo' && outer) { rrect(g, W / 2 - 0.3, 0.55, 0.6, 0.5, 0.05, shade(P.color, -0.06), shade(P.color, -0.4), 0.025);
+        rrect(g, W / 2 - 0.32, 0.5, 0.64, 0.14, 0.03, shade(P.color, -0.12), shade(P.color, -0.4), 0.02); }
+      if (S === 'baggy' && f === 0) { g.strokeStyle = '#b98a4a'; g.lineWidth = 0.02; g.setLineDash([0.05, 0.04]); g.beginPath();
+        g.arc(side === 'L' ? W : 0, 0, 0.42, side === 'L' ? Math.PI / 2 : 0, side === 'L' ? Math.PI : Math.PI / 2); g.stroke(); g.setLineDash([]); }
     } else if (S === 'slacks') {
       if (f === 0) line(g, [[W / 2, 0.05], [W / 2, H]], shade(P.color, 0.18), 0.03); // crease
       if (outer) line(g, [[W / 2, 0], [W / 2, H]], shade(P.color, -0.3), 0.02);

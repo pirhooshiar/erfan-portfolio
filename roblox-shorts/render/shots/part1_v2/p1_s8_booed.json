@@ -1,0 +1,263 @@
+{
+ "name": "p1_s8_booed",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "fair_corner",
+ "light": "fair_dusk",
+ "duration": 2.486,
+ "actors": [
+  {
+   "id": "booed",
+   "asset": "booed_man",
+   "pos": [
+    3,
+    0,
+    -9.5
+   ],
+   "rotY": -12,
+   "gray": [
+    {
+     "t": 0.0,
+     "v": 0
+    },
+    {
+     "t": 0.47352380952380957,
+     "v": 0.1
+    },
+    {
+     "t": 1.8940952380952383,
+     "v": 1.0
+    }
+   ],
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "recoil"
+    },
+    {
+     "t": 1.0654285714285716,
+     "pose": "sad",
+     "blend": 0.5
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "shocked"
+    },
+    {
+     "t": 0.6510952380952382,
+     "face": "sad"
+    },
+    {
+     "t": 1.4797619047619048,
+     "face": "crying"
+    }
+   ],
+   "look": [
+    {
+     "t": 0.0,
+     "yaw": -20,
+     "pitch": -6
+    },
+    {
+     "t": 1.1838095238095239,
+     "yaw": 0,
+     "pitch": 14
+    }
+   ]
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 41,
+   "n": 14,
+   "area": [
+    -8,
+    -19,
+    13,
+    -13
+   ],
+   "face": [
+    3,
+    -9.5
+   ],
+   "poses": [
+    "boo",
+    "point",
+    "boo",
+    "point"
+   ],
+   "faces": [
+    "boo",
+    "angry",
+    "shouting"
+   ],
+   "puffs": 0.0,
+   "talk": true,
+   "palette": "fair",
+   "bodies": [
+    "ex_short",
+    "ex_bun",
+    "ex_afro",
+    "ex_pony",
+    "ex_cap",
+    "ex_long",
+    "ex_curly",
+    "ex_spiky",
+    "ex_spiky2"
+   ]
+  },
+  {
+   "seed": 42,
+   "n": 3,
+   "area": [
+    -6,
+    -9,
+    -2,
+    -4
+   ],
+   "face": [
+    3,
+    -9.5
+   ],
+   "poses": [
+    "boo",
+    "point"
+   ],
+   "faces": [
+    "boo"
+   ],
+   "puffs": 0.2,
+   "palette": "fair",
+   "bodies": [
+    "ex_short",
+    "ex_bun",
+    "ex_afro",
+    "ex_pony",
+    "ex_cap",
+    "ex_long",
+    "ex_curly",
+    "ex_spiky",
+    "ex_spiky2"
+   ]
+  },
+  {
+   "seed": 43,
+   "n": 3,
+   "area": [
+    7,
+    -9,
+    11,
+    -4
+   ],
+   "face": [
+    3,
+    -9.5
+   ],
+   "poses": [
+    "boo",
+    "point"
+   ],
+   "faces": [
+    "angry"
+   ],
+   "puffs": 0.4,
+   "palette": "fair",
+   "bodies": [
+    "ex_short",
+    "ex_bun",
+    "ex_afro",
+    "ex_pony",
+    "ex_cap",
+    "ex_long",
+    "ex_curly",
+    "ex_spiky",
+    "ex_spiky2"
+   ]
+  }
+ ],
+ "camera": {
+  "handheld": 0.6,
+  "keys": [
+   {
+    "t": 0.0,
+    "look": "booed.Head",
+    "off": [
+     0,
+     -0.6,
+     0
+    ],
+    "orbit": [
+     22,
+     6,
+     15.94
+    ],
+    "fov": 40
+   },
+   {
+    "t": 2.486,
+    "look": "booed.Head",
+    "off": [
+     0,
+     -0.4,
+     0
+    ],
+    "orbit": [
+     14,
+     4,
+     15.94
+    ],
+    "fov": 40
+   }
+  ],
+  "focus": "booed.Head",
+  "bokeh": 1.5,
+  "focusRange": 2.5
+ },
+ "line": 1,
+ "weight": 1.85,
+ "city": {
+  "traffic": {
+   "seed": 5
+  },
+  "fairLights": 6
+ },
+ "walkers": [
+  {
+   "seed": 1,
+   "n": 8,
+   "x": 27.6,
+   "z": [
+    -140,
+    90
+   ],
+   "dir": -1,
+   "umbrella": 0,
+   "palette": "fair",
+   "speed": [
+    3.2,
+    4.2
+   ]
+  },
+  {
+   "seed": 2,
+   "n": 8,
+   "x": -27.8,
+   "z": [
+    -140,
+    90
+   ],
+   "dir": 1,
+   "umbrella": 0,
+   "palette": "fair",
+   "speed": [
+    3.2,
+    4.2
+   ]
+  }
+ ]
+}

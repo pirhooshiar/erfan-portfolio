@@ -1,0 +1,198 @@
+{
+ "name": "l06_spoiler_gray",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "fair_corner",
+ "light": "fair_dusk",
+ "props": [
+  {
+   "id": "screen",
+   "asset": "movie_screen",
+   "pos": [
+    -36,
+    0,
+    -6
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "spoiler",
+   "asset": "spoiler_kid",
+   "pos": [
+    -20,
+    0,
+    -6
+   ],
+   "rotY": -55,
+   "gray": [
+    {
+     "t": 0.0,
+     "v": 0
+    },
+    {
+     "t": 0.6525,
+     "v": 0.15
+    },
+    {
+     "t": 2.4795,
+     "v": 1.0
+    }
+   ],
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "recoil"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "shocked"
+    },
+    {
+     "t": 1.4355,
+     "face": "crying"
+    }
+   ],
+   "look": [
+    {
+     "t": 0.0,
+     "yaw": 0,
+     "pitch": 0
+    }
+   ]
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 73,
+   "n": 16,
+   "area": [
+    -32,
+    -13,
+    -24,
+    1
+   ],
+   "face": [
+    -20,
+    -6
+   ],
+   "poses": [
+    "boo",
+    "point",
+    "boo"
+   ],
+   "faces": [
+    "boo",
+    "angry"
+   ],
+   "spacing": 2.0,
+   "puffs": 0.0,
+   "talk": true,
+   "palette": "fair",
+   "bodies": [
+    "ex_short",
+    "ex_bun",
+    "ex_afro",
+    "ex_pony",
+    "ex_cap",
+    "ex_long",
+    "ex_curly",
+    "ex_spiky",
+    "ex_spiky2"
+   ]
+  }
+ ],
+ "camera": {
+  "handheld": 0.48,
+  "keys": [
+   {
+    "t": 0.0,
+    "pos": [
+     -24.96,
+     6.06,
+     15.87
+    ],
+    "target": [
+     -26,
+     4.5,
+     -6
+    ],
+    "fov": 58
+   },
+   {
+    "t": 2.61,
+    "pos": [
+     -24.0,
+     5.6,
+     12.5
+    ],
+    "target": [
+     -24,
+     4.2,
+     -6
+    ],
+    "fov": 56
+   }
+  ],
+  "focus": "spoiler.Head",
+  "bokeh": 0
+ },
+ "duration": 2.61,
+ "line": 6,
+ "weight": 1,
+ "city": {
+  "traffic": {
+   "seed": 5
+  },
+  "fairLights": 6,
+  "lightsAt": [
+   -26,
+   0,
+   -6
+  ]
+ },
+ "walkers": [
+  {
+   "seed": 1,
+   "n": 8,
+   "x": 27.6,
+   "z": [
+    -140,
+    90
+   ],
+   "dir": -1,
+   "umbrella": 0,
+   "palette": "fair",
+   "speed": [
+    3.2,
+    4.2
+   ]
+  },
+  {
+   "seed": 2,
+   "n": 8,
+   "x": -27.8,
+   "z": [
+    -140,
+    90
+   ],
+   "dir": 1,
+   "umbrella": 0,
+   "palette": "fair",
+   "speed": [
+    3.2,
+    4.2
+   ]
+  }
+ ]
+}

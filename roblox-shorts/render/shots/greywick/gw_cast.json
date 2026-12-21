@@ -1,0 +1,13 @@
+{
+  "name": "gw_cast", "duration": 2.0, "fps": 30, "size": [1080, 1920], "light": "rain_night", "saturation": 0.18,
+  "city": { "lightsAt": [15, 0, 2], "traffic": { "seed": 5 } },
+  "actors": [
+    { "id": "mom", "asset": "mom", "pos": [11.6, 0, 2.6], "rotY": 8, "poses": [{ "t": 0, "pose": "tired_hold" }], "faces": [{ "t": 0, "face": "smile_small" }] },
+    { "id": "niko", "asset": "niko", "pos": [14.2, 0, 4.2], "rotY": 0, "poses": [{ "t": 0, "pose": "straps" }], "faces": [{ "t": 0, "face": "determined" }], "embers": 0.6, "embersColor": "#bfe8ff", "embersMode": "memory" },
+    { "id": "halo", "asset": "halo", "pos": [17.3, 0, 3.4], "rotY": -10, "poses": [{ "t": 0, "pose": "hero_hover" }], "faces": [{ "t": 0, "face": "grin" }],
+      "ring": 1, "aura": 0.8, "auraColor": "#ffcf4a", "glow": 0.25, "glowColor": "#ffc23a", "hum": 0.6, "humColor": "#6fb8ff" },
+    { "id": "ren", "asset": "ren", "pos": [20.2, 0, 2.2], "rotY": -18, "poses": [{ "t": 0, "pose": "cool_stand" }], "faces": [{ "t": 0, "face": "neutral" }],
+      "eyeGlow": 1, "eyeGlowColor": "#3ff5e0", "embers": 1, "embersColor": "#3ff5e0", "embersMode": "water", "glow": 0.25, "glowColor": "#2fd6c4" }
+  ],
+  "camera": { "keys": [{ "t": 0, "pos": [13.0, 4.6, 24], "target": [16.0, 3.4, 2.5], "fov": 36 }], "handheld": 0.2, "focus": "niko.Head", "bokeh": 2, "focusRange": 8 }
+}
