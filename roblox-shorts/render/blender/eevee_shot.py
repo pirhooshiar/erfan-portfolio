@@ -330,14 +330,21 @@ LOOKS = {  # mirrors web/scene.js LOOKS.sunny_day (Three.js directions)
                  "exposure": -0.12, "snow": True},
     # Part 1 v4 "Channel Nine" (web/scene.js LOOKS of the same names): moonlit town square, kid's bedroom at night,
     # Max's gold lair (indoor: dark sky, warm key), golden hour street. Practical lamps come from shot["lights"].
-    "night_town": {"sun_dir": [-0.45, 0.8, 0.4], "sun_col": "#9fb4ff", "sun_w": 1.2, "sky_w": 0.1,
-                   "rim_dir": [0.6, 0.35, -0.7], "rim_col": "#ffb36a", "rim_w": 0.9,
+    # night looks: "fill_w"/"fill_col" = a soft, shadowless key that rides with the camera (up-left of it) and is
+    # light-linked to the characters only (falls back to lighting everything if light linking is missing), so faces
+    # and outfits read while the set keeps its night mood (the same trick as a studio "character light")
+    "night_town": {"sun_dir": [-0.45, 0.8, 0.4], "sun_col": "#9fb4ff", "sun_w": 1.4, "sky_w": 0.1,
+                   "rim_dir": [0.6, 0.35, -0.7], "rim_col": "#ffb36a", "rim_w": 1.1,
                    "fog": "#1c2850", "fog_range": [50, 260], "cloud": "#2a3a66", "cloud_shadow": "#1a2448", "cloud_k": 0.7,
-                   "sky_top": "#0b1636", "sky_hor": "#2c3f78", "sky_k": 1.0, "amb_neutral": 0.35, "amb_col": "#36406a"},
-    "night_room": {"sun_dir": [-0.35, 0.85, -0.4], "sun_col": "#8fa4ff", "sun_w": 0.8, "sky_w": 0.1,
-                   "rim_dir": [0.4, 0.4, -0.8], "rim_col": "#8fb0ff", "rim_w": 0.6,
+                   "sky_top": "#0b1636", "sky_hor": "#2c3f78", "sky_k": 1.0, "amb_neutral": 0.45, "amb_col": "#4a5488",
+                   "fill_w": 1.6, "fill_col": "#c8d4ff"},
+    # moonlight blue key through the window (from behind-left, high), the warm bedside lamp comes from shot["lights"],
+    # cool ambient lifted, a lavender character fill from the camera side and a blue moon rim
+    "night_room": {"sun_dir": [-0.3, 0.75, -0.6], "sun_col": "#9fb2ff", "sun_w": 1.5, "sky_w": 0.1,
+                   "rim_dir": [-0.45, 0.45, -0.75], "rim_col": "#9fc0ff", "rim_w": 1.4,
                    "fog": "#1c2850", "fog_range": [60, 300], "cloud": "#2a3a66", "cloud_shadow": "#1a2448", "cloud_k": 0.7,
-                   "sky_top": "#0b1636", "sky_hor": "#2c3f78", "sky_k": 1.0, "amb_neutral": 0.4, "amb_col": "#2c3456"},
+                   "sky_top": "#0b1636", "sky_hor": "#2c3f78", "sky_k": 1.0, "amb_neutral": 0.5, "amb_col": "#56609a",
+                   "fill_w": 2.2, "fill_col": "#d6dcff"},
     "lair": {"sun_dir": [-0.3, 0.9, 0.3], "sun_col": "#ffe2b8", "sun_w": 1.0, "sky_w": 0.1,
              "rim_dir": [0.55, 0.45, -0.7], "rim_col": "#ffc46a", "rim_w": 0.8,
              "fog": "#2a1e0c", "fog_range": [60, 220], "cloud": "#2a1e0c", "cloud_shadow": "#1a1206", "cloud_k": 0.3,
@@ -501,6 +508,43 @@ def add_lights(look):
         return ob
     sun("Sun", look["sun_dir"], look["sun_col"], look["sun_w"], 2.5)
     sun("Rim", look["rim_dir"], look["rim_col"], look["rim_w"], 6.0, shadow=False)
+
+
+def add_char_fill(look, shot):
+    """Character fill (night / dark looks): shadowless sun aimed along the camera from up-left of it (re-aimed every
+    frame in main()), light-linked to the actors (materials act_<id>__*). shot["fill"] = {"w", "color"} overrides
+    the look (e.g. one dark lair shot). Returns the light object or None."""
+    f = shot.get("fill") or {}
+    w = f.get("w", look.get("fill_w", 0.0))
+    if w <= 0:
+        return None
+    ld = bpy.data.lights.new("CharFill", "SUN")
+    ld.color = hexrgb(f.get("color", look.get("fill_col", "#ffffff")))[:3]
+    ld.energy = w
+    ld.angle = math.radians(20.0)
+    setp(ld, use_shadow=False)
+    ob = bpy.data.objects.new("CharFill", ld)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.rotation_mode = "QUATERNION"
+    actors = [o for o in bpy.data.objects if o.type == "MESH" and any(m and m.name.startswith("act_") for m in o.data.materials)]
+    ll = getattr(ob, "light_linking", None)
+    if ll is not None and actors:
+        col = bpy.data.collections.new("CharFillReceivers")
+        for o in actors:
+            col.objects.link(o)
+        ll.receiver_collection = col
+        print(f"character fill {w} light-linked to {len(actors)} actor meshes")
+    else:
+        print(f"character fill {w} (no light linking: lights everything)")
+    return ob
+
+
+def aim_char_fill(ob, cam):
+    """Point the fill along the camera view from 1.5 left / 2 up of the lens (like web/scene.js lights.fill)."""
+    R = cam.matrix_world.to_3x3()
+    fwd, right, up = R @ Vector((0, 0, -1)), R @ Vector((1, 0, 0)), R @ Vector((0, 1, 0))
+    d = (fwd * 8.0 + right * 1.5 - up * 2.0).normalized()
+    ob.rotation_quaternion = d.to_track_quat("-Z", "Y")
 
 
 def make_camera(shot, fstop):
@@ -901,6 +945,7 @@ def main():
         add_ground(use_tex, snow=look.get("snow", False))
     build_world(look, a.hdri, a.sky)
     add_lights(look)
+    char_fill = add_char_fill(look, shot)
     practicals = add_practicals(shot)
     sun_ob, rim_ob = bpy.data.objects.get("Sun"), bpy.data.objects.get("Rim")
     base_w = {"sun": sun_ob.data.energy, "rim": rim_ob.data.energy}
@@ -920,6 +965,8 @@ def main():
 
     def on_frame(sc, *_):
         rp.apply(sc.frame_current + sc.frame_subframe)
+        if char_fill is not None:
+            aim_char_fill(char_fill, cam)
         tt = (sc.frame_current + sc.frame_subframe) / fps
         for ld, base, keys in practicals:  # practical lamps switching / flickering (shot["lights"][i]["keys"])
             ld.energy = base * light_key_at(keys, tt)

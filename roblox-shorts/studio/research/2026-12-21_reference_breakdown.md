@@ -23,7 +23,7 @@ Clips stay on the owner's PC (C:\Users\epirh\Blokko\refs), never in the repo. Ou
 ## What to change for us
 - **Shot length:** 1-1.5 s average. Split each narration line into 2-3 shots: a reaction face, an action, a prop insert.
 - **Default framing:** medium shots. Close-ups for every emotional line. Wides only to open a new place.
-  This conflicts with the owner's earlier rule ("mostly wide, max 1-2 close-ups per scene"), so ask the owner first.
+  **Owner approved (Dec 21): use this style from the NEXT video on.** It replaces the old "mostly wide, max 1-2 close-ups per scene" rule. Part 1 v4 keeps its current framing.
 - **Permanent kit (from the speed research):**
   - 6-8 reusable rooms.
   - 3-4 abstract emotional backdrops (spiral, colour void, screen wall, spotlight on black).

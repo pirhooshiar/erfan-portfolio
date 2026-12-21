@@ -98,7 +98,7 @@ def building(root, name, x0, x1, z, depth, height, col, trim, seed, face=1, awni
             B(name + "Door", (2.2, 3.6, 0.3), (cx - w * 0.25, 1.8, z + face * 0.1), M("door", "#6b4630", 0.6), root, bevel=0.05)
             B(name + "Shop", (w * 0.45, 3.0, 0.3), (cx + w * 0.15, 2.3, z + face * 0.12), M("glass", "#8fb4d6", 0.15, 0.2), root, bevel=0.0)
             B(name + "ShopF", (w * 0.45 + 0.4, 3.4, 0.25), (cx + w * 0.15, 2.3, z + face * 0.06), tr, root, bevel=0.05)
-            B(f"WinLit{name}Shop", (w * 0.43, 2.8, 0.05), (cx + w * 0.15, 2.3, z + face * 0.22), M("winlit", "#ffd58a", 0.5, emit="#ffc56a", es=1.6), root, bevel=0.0)
+            B(f"WinLit{name}Shop", (w * 0.43, 2.8, 0.05), (cx + w * 0.15, 2.3, z + face * 0.3), M("winlit", "#ffd58a", 0.5, emit="#ffc56a", es=1.6), root, bevel=0.0)
         if awning:
             n = max(3, int(w / 1.6))
             for i in range(n):
@@ -114,7 +114,7 @@ def building(root, name, x0, x1, z, depth, height, col, trim, seed, face=1, awni
         if door:
             B(name + "Door", (0.3, 3.6, 2.2), (z + face * 0.1, 1.8, cx - w * 0.25), M("door", "#6b4630", 0.6), root, bevel=0.05)
             B(name + "Shop", (0.3, 3.0, w * 0.45), (z + face * 0.12, 2.3, cx + w * 0.15), M("glass", "#8fb4d6", 0.15, 0.2), root, bevel=0.0)
-            B(f"WinLit{name}Shop", (0.05, 2.8, w * 0.43), (z + face * 0.22, 2.3, cx + w * 0.15), M("winlit", "#ffd58a", 0.5, emit="#ffc56a", es=1.6), root, bevel=0.0)
+            B(f"WinLit{name}Shop", (0.05, 2.8, w * 0.43), (z + face * 0.3, 2.3, cx + w * 0.15), M("winlit", "#ffd58a", 0.5, emit="#ffc56a", es=1.6), root, bevel=0.0)
         if awning:
             n = max(3, int(w / 1.6))
             for i in range(n):
@@ -206,6 +206,10 @@ def max_statue(root, x, z, scale=3.4, base_y=0.7):
     return lo, hi
 
 
+# square benches (Three x, z, turn): only spots no shot walks through (the one by Max's feather in s02, two far back)
+BENCHES = ((-7, 12, 0), (-28, -12, 90), (28, -12, -90))
+
+
 def square(name="square"):
     r6.reset()
     root = empty("p1v4_square")
@@ -238,7 +242,7 @@ def square(name="square"):
     B("BootRock", (3.4, max(0.3, boot_bottom - 0.7 + 0.2), 2.6), (bx, 0.7 + max(0.3, boot_bottom - 0.7 + 0.2) / 2 - 0.1, boot_front_tz - 1.6),
       M("rock", "#b8b0a2", 0.8), root, bevel=0.4)
     hx, hz = bx, boot_front_tz + 1.9    # the hatch: on the dais, just in front of / under the boot toe
-    B("HatchHole", (2.7, 0.06, 2.7), (hx, 0.72, hz), M("hole", "#0d0e12", 0.9), root, bevel=0.0)
+    B("HatchHole", (2.7, 0.06, 2.7), (hx, 0.76, hz), M("hole", "#0d0e12", 0.9), root, bevel=0.0)
     B("HatchRim", (3.2, 0.12, 3.2), (hx, 0.71, hz), M("stone_dark", "#b9ae98", 0.7), root, bevel=0.03)
     for i, (dx, dz) in enumerate(((0, 1.25), (0, -1.25), (1.25, 0), (-1.25, 0))):  # rim lip (the hole reads as deep)
         B(f"HatchLip{i}", (2.7 if dx == 0 else 0.25, 0.14, 0.25 if dx == 0 else 2.7), (hx + dx, 0.76, hz + dz), M("hole_wall", "#2a2a30", 0.9), root, bevel=0.0)
@@ -283,13 +287,14 @@ def square(name="square"):
     # benches, planters, trees, flower beds
     wood = M("wood", "#a8743e", 0.8)
     iron = M("iron", "#2f3640", 0.5, 0.5)
-    for k, (bx2, bz2, rot) in enumerate(((-7, 12, 0), (7, 12, 0), (-28, -12, 90), (28, -12, -90), (-12, 22, 0), (12, 22, 0))):
-        o = empty(f"Bench{k}", T(bx2, 0, bz2), root)
-        o.rotation_euler = (0, 0, math.radians(rot))
+    for k, (bx2, bz2, rot) in enumerate(BENCHES):
+        o = empty(f"Bench{k}", (0, 0, 0), root)
         box(f"BenchSeat{k}", (3.6, 1.0, 0.25), (0, 0, 1.3), wood, o, bevel=0.06)
         box(f"BenchBack{k}", (3.6, 0.2, 0.9), (0, 0.5, 2.0), wood, o, bevel=0.06)
         for s in (-1, 1):
             box(f"BenchLeg{k}{s}", (0.2, 1.0, 1.3), (s * 1.5, 0.1, 0.65), iron, o, bevel=0.04)
+        o.location = T(bx2, 0, bz2)
+        o.rotation_euler = (0, 0, math.radians(rot))
     for k, (tx, tz) in enumerate(((-32, -26), (32, -26), (-34, 2), (34, 2), (-32, 28), (32, 28), (-20, 30), (20, 30), (-18, -30), (18, -30))):
         B(f"Planter{k}", (3.4, 1.0, 3.4), (tx, 0.5, tz), M("planter", "#b5a892", 0.7), root, bevel=0.15)
         B(f"PlanterSoil{k}", (3.0, 0.1, 3.0), (tx, 1.0, tz), M("soil", "#5a3e2a", 0.9), root, bevel=0.0)
@@ -361,7 +366,7 @@ def room(name, wall, wall2, floorc, bedc, blanket, seed, theo=False):
     # back wall with the window opening
     wx0, wx1, wy0, wy1, wz = -6.5, -1.5, 3.8, 9.4, -9.0
     B("BackL", (12 - 6.5 + 0.0, H, 0.6), ((-12 + wx0) / 2, H / 2, wz - 0.3), wm, root, bevel=0.0)
-    B("BackR", (12 - 1.5, H, 0.6), ((12 + wx1) / 2, H / 2, wz - 0.3), wm, root, bevel=0.0)
+    B("BackR", (12 - wx1, H, 0.6), ((12 + wx1) / 2, H / 2, wz - 0.3), wm, root, bevel=0.0)
     B("BackBot", (wx1 - wx0, wy0, 0.6), ((wx0 + wx1) / 2, wy0 / 2, wz - 0.3), wm, root, bevel=0.0)
     B("BackTop", (wx1 - wx0, H - wy1, 0.6), ((wx0 + wx1) / 2, (H + wy1) / 2, wz - 0.3), wm, root, bevel=0.0)
     B("Wainscot", (24, 3.0, 0.2), (0, 1.5, wz + 0.05), wm2, root, bevel=0.0)
@@ -371,8 +376,8 @@ def room(name, wall, wall2, floorc, bedc, blanket, seed, theo=False):
         B(f"SideWain{sx}", (0.2, 3.0, 22), (sx * 12.0, 1.5, 2.0), wm2, root, bevel=0.0)
     # window frame, sill, mullions, curtains
     wc = (wx0 + wx1) / 2
-    for nm, sz, p in (("WinFrameT", (5.6, 0.4, 0.8), (wc, wy1 + 0.2, wz)), ("WinFrameB", (6.0, 0.4, 1.2), (wc, wy0 - 0.2, wz + 0.2)),
-                      ("WinFrameL", (0.4, 6.0, 0.8), (wx0 - 0.2, (wy0 + wy1) / 2, wz)), ("WinFrameR", (0.4, 6.0, 0.8), (wx1 + 0.2, (wy0 + wy1) / 2, wz)),
+    for nm, sz, p in (("WinFrameT", (5.6, 0.4, 0.8), (wc, wy1 + 0.15, wz)), ("WinFrameB", (6.0, 0.4, 1.2), (wc, wy0 - 0.15, wz + 0.2)),
+                      ("WinFrameL", (0.4, 6.0, 0.8), (wx0 - 0.15, (wy0 + wy1) / 2, wz)), ("WinFrameR", (0.4, 6.0, 0.8), (wx1 + 0.15, (wy0 + wy1) / 2, wz)),
                       ("WinMullV", (0.2, 5.6, 0.3), (wc, (wy0 + wy1) / 2, wz - 0.5)), ("WinMullH", (5.0, 0.2, 0.3), (wc, (wy0 + wy1) / 2 + 0.6, wz - 0.5))):
         B(nm, sz, p, trim, root, bevel=0.04)
     cur = M("curtain_" + bedc.lstrip("#"), bedc, 0.9)
@@ -479,7 +484,7 @@ def lair(name="lair"):
     skin = M("maxskin", "#f0c39e", 0.6)
     hair = M("maxhair", "#fff6dc", 0.5)
     fr = GOLD()
-    for k, (px, pz, ax) in enumerate(((-12.5, -21.9, "z"), (12.5, -21.9, "z"), (-19.9, -12, "x"), (19.9, -12, "x"), (-19.9, 0, "x"))):
+    for k, (px, pz, ax) in enumerate(((-12.5, -21.8, "z"), (12.5, -21.8, "z"), (-19.8, -12, "x"), (19.8, -12, "x"), (-19.8, 0, "x"))):
         sgn = 1 if ax == "z" else (1 if px < 0 else -1)
 
         def P(n, size, dx, dy, d, m, bev=0.0):
@@ -607,16 +612,17 @@ def house(name="house"):
         for k in range(6):
             B(f"PorchBal{sx}{k}", (0.2, 1.4, 0.2), (sx * (2.8 + k * 0.5), 2.2, -4.8), trim, root, bevel=0.03)
         B(f"PorchRail{sx}", (3.2, 0.25, 0.3), (sx * 4.05, 3.0, -4.8), trim, root, bevel=0.04)
-    B("Door", (2.6, 4.8, 0.3), (0, 3.9, -8.95), M("door_red", "#c9483e", 0.6), root, bevel=0.08)
-    B("DoorFrame", (3.2, 5.4, 0.2), (0, 4.0, -8.9), trim, root, bevel=0.05)
+    B("Door", (2.6, 4.8, 0.3), (0, 3.9, -8.87), M("door_red", "#c9483e", 0.6), root, bevel=0.08)
+    B("DoorFrame", (3.2, 5.4, 0.2), (0, 4.0, -8.92), trim, root, bevel=0.05)
     sphere("DoorKnob", 0.15, T(0.9, 3.8, -8.7), GOLD(), root, segs=8)
     B("Mat", (2.6, 0.05, 1.4), (0, 1.53, -7.6), M("mat", "#7a5a3a", 0.9), root, bevel=0.0)
     window_grid(root, "HW1", -8.5, -2.0, 2.4, 6.4, -9.0, 2, 1, "#f4efe6", lit_frac=0.0, seed=3)
     window_grid(root, "HW2", 2.0, 8.5, 2.4, 6.4, -9.0, 2, 1, "#f4efe6", lit_frac=0.0, seed=4)
     window_grid(root, "HW3", -8.5, 8.5, 9.0, 13.0, -9.0, 4, 1, "#f4efe6", lit_frac=0.0, seed=5)
-    for sx in (-1, 1):  # shutters
-        for x in (sx * 3.6, sx * 7.0):
-            B(f"Shutter{sx}{x}", (0.5, 2.6, 0.15), (x + sx * 0.0, 4.4, -8.85), M("shutter", "#3f6b8e", 0.6), root, bevel=0.04)
+    for sx in (-1, 1):  # shutters either side of each ground-floor window (centres +-3.625, +-6.875; frames 2.09 wide)
+        for x in (sx * 3.625, sx * 6.875):
+            for side in (-1, 1):
+                B(f"Shutter{sx}{x}{side}", (0.5, 2.6, 0.15), (x + side * 1.33, 4.4, -8.85), M("shutter", "#3f6b8e", 0.6), root, bevel=0.04)
     # path, fence with a gate gap, mailbox, flower bed, trees
     B("Path", (3.0, 0.08, 9.5), (0, 0.04, 0.6), M("paving", "#d9cbb2", 0.85), root, bevel=0.0)
     pk = M("picket", "#ffffff", 0.6)
@@ -629,10 +635,11 @@ def house(name="house"):
     C("MailPost", 0.15, 3.0, (3.2, 1.5, 5.6), M("wood", "#b8875a", 0.7), root, segs=8)
     B("Mailbox", (0.9, 0.9, 1.6), (3.2, 3.2, 5.6), M("mailbox", "#3f6b8e", 0.5, 0.3), root, bevel=0.25)
     for sx in (-1, 1):
-        B(f"Bed{sx}", (7.0, 0.5, 1.6), (sx * 5.0, 0.25, -3.2), M("soil", "#5a3e2a", 0.9), root, bevel=0.1)
+        # flower beds start clear of the porch steps (they shared the steps' top face at x 1.5..2: flicker)
+        B(f"Bed{sx}", (6.4, 0.5, 1.6), (sx * 5.3, 0.25, -3.2), M("soil", "#5a3e2a", 0.9), root, bevel=0.1)
         for i in range(9):
             c = ["#ff6b8a", "#ffd34d", "#ffffff"][i % 3]
-            sphere(f"HFlower{sx}{i}", 0.25, T(sx * 5.0 - 3.0 + i * 0.75, 0.75, -3.2 + (0.4 if i % 2 else -0.4)), M("flower_" + c.lstrip("#"), c, 0.6), root, segs=8)
+            sphere(f"HFlower{sx}{i}", 0.25, T(sx * 5.3 - 2.8 + i * 0.7, 0.75, -3.2 + (0.4 if i % 2 else -0.4)), M("flower_" + c.lstrip("#"), c, 0.6), root, segs=8)
     tree(root, "YardTree", -13, -2, h=10, r=3.2)
     tree(root, "YardTree2", 14, 1, h=9, r=2.8, col="#4f9e3e")
     for k, x in enumerate((-12, 0, 12, 24, -24)):
