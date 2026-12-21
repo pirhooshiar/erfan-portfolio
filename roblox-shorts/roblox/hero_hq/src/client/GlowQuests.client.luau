@@ -16,11 +16,13 @@
 ]]
 
 local Debris = game:GetService("Debris")
+local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local SoundService = game:GetService("SoundService")
 local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Geometry = require(Shared:WaitForChild("Geometry"))
@@ -39,13 +41,12 @@ local glowRequest = remotesFolder:WaitForChild("GlowRequest") :: RemoteEvent
 local glowEvent = remotesFolder:WaitForChild("GlowEvent") :: RemoteEvent
 local getGlowState = remotesFolder:WaitForChild("GetGlowState") :: RemoteFunction
 
--- Palette (matches the HUD).
+-- Palette (matches the HUD; more UI colours are with the HUD section below).
 local GOLD = Color3.fromRGB(255, 196, 46)
 local GOLD_LIGHT = Color3.fromRGB(255, 232, 140)
 local DARK = Color3.fromRGB(32, 34, 46)
 local WHITE = Color3.fromRGB(255, 255, 255)
 local GREEN = Color3.fromRGB(70, 200, 110)
-local CREAM = Color3.fromRGB(250, 248, 240)
 local MUTED = Color3.fromRGB(90, 90, 110)
 local FONT = Enum.Font.FredokaOne
 local SPARKLE_TEXTURE = "rbxasset://textures/particles/sparkles_main.dds"
@@ -516,7 +517,40 @@ end
 
 ---------------------------------------------------------------------------
 -- HUD: Glow bar, quest tracker, cards, pops, level-up
+--
+-- Same style as the HUD script: royal blue, sunny gold and white, rounded
+-- panels, soft outlines, gentle gradients, FredokaOne. Same mobile scale
+-- (never below 0.75; buttons are 60 units tall, so >= 45 px to tap).
+-- Layout on a 667x375 phone (canvas ~889x423 units):
+--   Glow bar   bottom centre, x 244..644, clear of the thumbstick (left) and
+--              the jump button (canvas x >= ~760, bottom right)
+--   tracker    top right under the city buttons, 220 wide, 1 quest on small
+--              screens so it ends well above the jump button
+--   cards      top centre, 400 wide, between the HUD column and the tracker
 ---------------------------------------------------------------------------
+
+local ROYAL = Color3.fromRGB(45, 110, 220)
+local ROYAL_DARK = Color3.fromRGB(24, 58, 150)
+local NAVY = Color3.fromRGB(22, 32, 72)
+local SKY = Color3.fromRGB(225, 236, 255)
+local CLICK_SOUND = "rbxassetid://15675055424" -- "Roblox_UI_Cute_Pop", creator: Roblox (id 1)
+local BUTTON_H = 60
+
+local function tween(
+	object: Instance,
+	seconds: number,
+	props: { [string]: any },
+	style: Enum.EasingStyle?,
+	dir: Enum.EasingDirection?
+): Tween
+	local t = TweenService:Create(
+		object,
+		TweenInfo.new(seconds, style or Enum.EasingStyle.Quad, dir or Enum.EasingDirection.Out),
+		props
+	)
+	t:Play()
+	return t
+end
 
 local function corner(parent: Instance, radius: number)
 	local c = Instance.new("UICorner")
@@ -524,12 +558,22 @@ local function corner(parent: Instance, radius: number)
 	c.Parent = parent
 end
 
-local function stroke(parent: Instance, color: Color3, thickness: number)
+local function stroke(parent: Instance, color: Color3, thickness: number): UIStroke
 	local s = Instance.new("UIStroke")
 	s.Color = color
 	s.Thickness = thickness
 	s.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	s.LineJoinMode = Enum.LineJoinMode.Round
 	s.Parent = parent
+	return s
+end
+
+local function gradient(parent: Instance, top: Color3, bottom: Color3, rotation: number?): UIGradient
+	local g = Instance.new("UIGradient")
+	g.Color = ColorSequence.new(top, bottom)
+	g.Rotation = rotation or 90
+	g.Parent = parent
+	return g
 end
 
 local function label(parent: Instance, props: { [string]: any }): TextLabel
@@ -545,6 +589,46 @@ local function label(parent: Instance, props: { [string]: any }): TextLabel
 	return l
 end
 
+local function playClick()
+	local sound = Instance.new("Sound")
+	sound.SoundId = CLICK_SOUND
+	sound.Volume = 0.5
+	sound.PlaybackSpeed = 0.95 + math.random() * 0.1
+	sound.Parent = SoundService
+	SoundService:PlayLocalSound(sound)
+	Debris:AddItem(sound, 3)
+end
+
+-- Hover grows, press squishes, release pops back with a soft click.
+local function juice(b: GuiButton)
+	local scale = Instance.new("UIScale")
+	scale.Parent = b
+	local hovering = false
+	b.MouseEnter:Connect(function()
+		if UserInputService:GetLastInputType() ~= Enum.UserInputType.Touch then
+			hovering = true
+			tween(scale, 0.14, { Scale = 1.06 }, Enum.EasingStyle.Back)
+		end
+	end)
+	b.MouseLeave:Connect(function()
+		hovering = false
+		tween(scale, 0.14, { Scale = 1 }, Enum.EasingStyle.Back)
+	end)
+	b.MouseButton1Down:Connect(function()
+		tween(scale, 0.07, { Scale = 0.92 })
+	end)
+	b.MouseButton1Up:Connect(function()
+		tween(scale, 0.2, { Scale = if hovering then 1.06 else 1 }, Enum.EasingStyle.Back)
+	end)
+	b.Activated:Connect(function()
+		playClick()
+		if UserInputService:GetLastInputType() == Enum.UserInputType.Touch then
+			hovering = false
+			tween(scale, 0.2, { Scale = 1 }, Enum.EasingStyle.Back)
+		end
+	end)
+end
+
 local gui = Instance.new("ScreenGui")
 gui.Name = "HeroHQ_Glow"
 gui.ResetOnSpawn = false
@@ -554,128 +638,236 @@ gui.Parent = player:WaitForChild("PlayerGui")
 
 local uiScale = Instance.new("UIScale")
 uiScale.Parent = gui
+local canvas = Vector2.new(1000, 640)
+local compact = false
+local onScaleChanged: (() -> ())? = nil
+
 local function updateScale()
 	local camera = workspace.CurrentCamera
-	if camera then
-		uiScale.Scale = math.clamp(camera.ViewportSize.Y / 760, 0.62, 1.15)
+	if not camera then
+		return
 	end
-end
-updateScale()
-if workspace.CurrentCamera then
-	workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(updateScale)
+	local inset = GuiService:GetGuiInset()
+	local size = camera.ViewportSize - Vector2.new(0, inset.Y)
+	if size.X < 10 or size.Y < 10 then
+		return
+	end
+	local scale = math.clamp(math.min(size.Y / 640, size.X / 1000), 0.75, 1.25)
+	uiScale.Scale = scale
+	canvas = size / scale
+	local wasCompact = compact
+	compact = canvas.Y < 520
+	if wasCompact ~= compact and onScaleChanged then
+		onScaleChanged()
+	end
 end
 
 -- Glow bar (bottom centre, clear of the phone thumbstick and jump button).
+local BAR_W, BAR_H = 400, 70
+local TRACK_X, TRACK_Y, TRACK_H = 58, 32, 32
+
 local bar = Instance.new("Frame")
 bar.Name = "GlowBar"
 bar.AnchorPoint = Vector2.new(0.5, 1)
-bar.Position = UDim2.new(0.5, 0, 1, -16)
-bar.Size = UDim2.fromOffset(360, 62)
+bar.Position = UDim2.new(0.5, 0, 1, -14)
+bar.Size = UDim2.fromOffset(BAR_W, BAR_H)
 bar.BackgroundTransparency = 1
 bar.Visible = false
 bar.Parent = gui
 
+-- Royal plate behind the bar.
+local plate = Instance.new("Frame")
+plate.Name = "Plate"
+plate.Position = UDim2.fromOffset(28, 4)
+plate.Size = UDim2.new(1, -28, 1, -4)
+plate.BackgroundColor3 = ROYAL
+plate.BackgroundTransparency = 0.05
+plate.Parent = bar
+corner(plate, 20)
+stroke(plate, WHITE, 3)
+gradient(plate, WHITE, Color3.fromRGB(150, 170, 220))
+
 local badge = Instance.new("Frame")
 badge.Name = "Level"
-badge.Size = UDim2.fromOffset(62, 62)
+badge.AnchorPoint = Vector2.new(0.5, 0.5)
+badge.Position = UDim2.fromOffset(BAR_H / 2, BAR_H / 2)
+badge.Size = UDim2.fromOffset(BAR_H, BAR_H)
 badge.BackgroundColor3 = GOLD
 badge.ZIndex = 3
 badge.Parent = bar
-corner(badge, 31)
-stroke(badge, DARK, 4)
+corner(badge, BAR_H / 2)
+stroke(badge, WHITE, 4)
+gradient(badge, WHITE, Color3.fromRGB(255, 190, 120))
+local badgeAspect = Instance.new("UIAspectRatioConstraint")
+badgeAspect.AspectRatio = 1
+badgeAspect.Parent = badge
+local badgeScale = Instance.new("UIScale")
+badgeScale.Parent = badge
 label(badge, {
-	Position = UDim2.fromScale(0, 0.12),
-	Size = UDim2.fromScale(1, 0.28),
+	Position = UDim2.fromScale(0, 0.14),
+	Size = UDim2.fromScale(1, 0.26),
 	Text = "LV",
-	TextColor3 = DARK,
+	TextColor3 = NAVY,
 	ZIndex = 4,
 })
 local levelNumber = label(badge, {
 	Position = UDim2.fromScale(0, 0.36),
 	Size = UDim2.fromScale(1, 0.5),
 	Text = "1",
-	TextColor3 = DARK,
+	TextColor3 = NAVY,
 	ZIndex = 4,
 })
 
 local levelName = label(bar, {
-	Position = UDim2.new(0, 70, 0, 0),
-	Size = UDim2.new(1, -150, 0, 22),
+	Position = UDim2.fromOffset(TRACK_X + 18, 8),
+	Size = UDim2.new(1, -TRACK_X - 120, 0, 20),
 	Text = "PET GLOW",
 	TextColor3 = WHITE,
-	TextStrokeColor3 = DARK,
-	TextStrokeTransparency = 0,
+	TextStrokeColor3 = NAVY,
+	TextStrokeTransparency = 0.3,
 	TextXAlignment = Enum.TextXAlignment.Left,
+	ZIndex = 2,
 })
 
 local track = Instance.new("Frame")
 track.Name = "Track"
-track.Position = UDim2.new(0, 52, 0, 26)
-track.Size = UDim2.new(1, -52, 0, 30)
-track.BackgroundColor3 = DARK
+track.Position = UDim2.fromOffset(TRACK_X, TRACK_Y)
+track.Size = UDim2.new(1, -TRACK_X - 10, 0, TRACK_H)
+track.BackgroundColor3 = NAVY
 track.ClipsDescendants = true
+track.ZIndex = 2
 track.Parent = bar
-corner(track, 15)
-stroke(track, DARK, 3)
+corner(track, TRACK_H / 2)
 
 local fill = Instance.new("Frame")
 fill.Name = "Fill"
 fill.Size = UDim2.fromScale(0, 1)
 fill.BackgroundColor3 = WHITE
 fill.BorderSizePixel = 0
+fill.ZIndex = 2
 fill.Parent = track
-corner(fill, 15)
-local fillGradient = Instance.new("UIGradient")
-fillGradient.Color = ColorSequence.new(GOLD, GOLD_LIGHT)
-fillGradient.Parent = fill
+corner(fill, TRACK_H / 2)
+gradient(fill, GOLD_LIGHT, GOLD)
+
+-- A white shine that sweeps along the fill whenever Glow goes up.
+local shine = Instance.new("Frame")
+shine.Name = "Shine"
+shine.Size = UDim2.fromScale(1, 1)
+shine.BackgroundColor3 = WHITE
+shine.BorderSizePixel = 0
+shine.ZIndex = 2
+shine.Parent = fill
+corner(shine, TRACK_H / 2)
+local shineGradient = Instance.new("UIGradient")
+shineGradient.Transparency = NumberSequence.new({
+	NumberSequenceKeypoint.new(0, 1),
+	NumberSequenceKeypoint.new(0.45, 1),
+	NumberSequenceKeypoint.new(0.5, 0.25),
+	NumberSequenceKeypoint.new(0.55, 1),
+	NumberSequenceKeypoint.new(1, 1),
+})
+shineGradient.Rotation = 20
+shineGradient.Offset = Vector2.new(-1, 0)
+shineGradient.Parent = shine
 
 local barText = label(track, {
-	Position = UDim2.new(0, 18, 0.12, 0),
-	Size = UDim2.new(1, -24, 0.76, 0),
+	Position = UDim2.new(0, 14, 0.14, 0),
+	Size = UDim2.new(1, -28, 0.72, 0),
 	Text = "0 / 50 GLOW",
 	TextColor3 = WHITE,
-	TextStrokeColor3 = DARK,
+	TextStrokeColor3 = NAVY,
 	TextStrokeTransparency = 0,
-	ZIndex = 2,
+	ZIndex = 3,
 })
 
 local streakChip = label(bar, {
 	AnchorPoint = Vector2.new(1, 0),
-	Position = UDim2.new(1, 0, 0, 0),
-	Size = UDim2.fromOffset(78, 22),
+	Position = UDim2.new(1, -10, 0, 7),
+	Size = UDim2.fromOffset(80, 22),
 	BackgroundTransparency = 0,
-	BackgroundColor3 = Color3.fromRGB(255, 120, 90),
+	BackgroundColor3 = GOLD,
 	Text = "DAY 1",
-	TextColor3 = WHITE,
+	TextColor3 = NAVY,
 	Visible = false,
+	ZIndex = 3,
 })
 corner(streakChip, 11)
+stroke(streakChip, WHITE, 2)
 
--- Quest tracker (right side).
+-- Quest tracker (top right, under the city buttons). The header folds it.
+local TRACKER_W = 220
 local tracker = Instance.new("Frame")
 tracker.Name = "QuestTracker"
 tracker.AnchorPoint = Vector2.new(1, 0)
-tracker.Position = UDim2.new(1, -14, 0.3, 0)
-tracker.Size = UDim2.fromOffset(250, 0)
+tracker.Position = UDim2.new(1, -14, 0, 74)
+tracker.Size = UDim2.fromOffset(TRACKER_W, 0)
 tracker.AutomaticSize = Enum.AutomaticSize.Y
-tracker.BackgroundColor3 = DARK
-tracker.BackgroundTransparency = 0.25
+tracker.BackgroundColor3 = ROYAL_DARK
+tracker.BackgroundTransparency = 0.12
 tracker.Visible = false
 tracker.Parent = gui
-corner(tracker, 14)
-local trackerPad = Instance.new("UIPadding")
-trackerPad.PaddingTop = UDim.new(0, 10)
-trackerPad.PaddingBottom = UDim.new(0, 10)
-trackerPad.PaddingLeft = UDim.new(0, 12)
-trackerPad.PaddingRight = UDim.new(0, 12)
-trackerPad.Parent = tracker
+corner(tracker, 18)
+stroke(tracker, WHITE, 3)
+gradient(tracker, WHITE, Color3.fromRGB(170, 185, 225))
 local trackerList = Instance.new("UIListLayout")
-trackerList.Padding = UDim.new(0, 6)
 trackerList.SortOrder = Enum.SortOrder.LayoutOrder
 trackerList.Parent = tracker
 
+local trackerHeader = Instance.new("TextButton")
+trackerHeader.Name = "Header"
+trackerHeader.LayoutOrder = 1
+trackerHeader.Size = UDim2.new(1, 0, 0, BUTTON_H)
+trackerHeader.BackgroundTransparency = 1
+trackerHeader.Text = ""
+trackerHeader.AutoButtonColor = false
+trackerHeader.Parent = tracker
+local trackerTitle = label(trackerHeader, {
+	Position = UDim2.fromOffset(16, 16),
+	Size = UDim2.new(1, -70, 0, 28),
+	Text = "QUESTS",
+	TextColor3 = GOLD,
+	TextStrokeColor3 = NAVY,
+	TextStrokeTransparency = 0.4,
+	TextXAlignment = Enum.TextXAlignment.Left,
+})
+local trackerFold = label(trackerHeader, {
+	AnchorPoint = Vector2.new(1, 0.5),
+	Position = UDim2.new(1, -12, 0.5, 0),
+	Size = UDim2.fromOffset(36, 36),
+	BackgroundTransparency = 0,
+	BackgroundColor3 = WHITE,
+	Text = "-",
+	TextColor3 = ROYAL_DARK,
+})
+corner(trackerFold, 18)
+juice(trackerHeader)
+
+local trackerBody = Instance.new("Frame")
+trackerBody.Name = "Body"
+trackerBody.LayoutOrder = 2
+trackerBody.Size = UDim2.fromScale(1, 0)
+trackerBody.AutomaticSize = Enum.AutomaticSize.Y
+trackerBody.BackgroundTransparency = 1
+trackerBody.Parent = tracker
+local bodyPad = Instance.new("UIPadding")
+bodyPad.PaddingBottom = UDim.new(0, 12)
+bodyPad.PaddingLeft = UDim.new(0, 16)
+bodyPad.PaddingRight = UDim.new(0, 12)
+bodyPad.Parent = trackerBody
+local bodyList = Instance.new("UIListLayout")
+bodyList.Padding = UDim.new(0, 4)
+bodyList.SortOrder = Enum.SortOrder.LayoutOrder
+bodyList.Parent = trackerBody
+
+local trackerFolded = false
+trackerHeader.Activated:Connect(function()
+	trackerFolded = not trackerFolded
+	trackerBody.Visible = not trackerFolded
+	trackerFold.Text = if trackerFolded then "+" else "-"
+end)
+
 local function clearTracker()
-	for _, child in tracker:GetChildren() do
+	for _, child in trackerBody:GetChildren() do
 		if child:IsA("GuiObject") then
 			child:Destroy()
 		end
@@ -683,11 +875,13 @@ local function clearTracker()
 end
 
 local function trackerLine(order: number, text: string, color: Color3, height: number)
-	label(tracker, {
+	label(trackerBody, {
 		LayoutOrder = order,
 		Size = UDim2.new(1, 0, 0, height),
 		Text = text,
 		TextColor3 = color,
+		TextStrokeColor3 = NAVY,
+		TextStrokeTransparency = 0.6,
 		TextXAlignment = Enum.TextXAlignment.Left,
 		TextWrapped = true,
 	})
@@ -700,16 +894,20 @@ local function refreshTracker()
 		order += 1
 		return order
 	end
-	trackerLine(nextOrder(), "QUESTS", GOLD, 22)
-	local any = false
+	local shown, hidden = 0, 0
+	local maxShown = if compact then 1 else 3
 	for _, quest in Quests.list do
 		local q = state.quests[quest.id]
 		if q and q.unlocked and not q.done and q.step >= 1 then
-			any = true
+			if shown >= maxShown then
+				hidden += 1
+				continue
+			end
+			shown += 1
 			local found = math.min(q.step - 1, quest.count)
 			trackerLine(nextOrder(), quest.title, WHITE, 20)
 			if found >= quest.count then
-				trackerLine(nextOrder(), "Go back to " .. quest.npcName .. "!", GREEN, 18)
+				trackerLine(nextOrder(), "Go back to " .. quest.npcName .. "!", Color3.fromRGB(140, 240, 160), 18)
 			elseif quest.visit then
 				trackerLine(nextOrder(), "Go to the gold ring by the giant screen", GOLD_LIGHT, 18)
 			else
@@ -722,7 +920,10 @@ local function refreshTracker()
 			end
 		end
 	end
-	if not any then
+	if hidden > 0 then
+		trackerLine(nextOrder(), string.format("+%d more", hidden), SKY, 16)
+	end
+	if shown == 0 then
 		trackerLine(nextOrder(), "Talk to a hero with a gold ! over their head.", GOLD_LIGHT, 34)
 	end
 	local foundSecrets = 0
@@ -731,13 +932,38 @@ local function refreshTracker()
 			foundSecrets += 1
 		end
 	end
-	trackerLine(
-		nextOrder(),
-		string.format("Secrets found: %d / %d", foundSecrets, #QuestSpots.SECRET_ORDER),
-		Color3.fromRGB(200, 200, 215),
-		16
-	)
+	trackerLine(nextOrder(), string.format("Secrets found: %d / %d", foundSecrets, #QuestSpots.SECRET_ORDER), SKY, 16)
+	trackerTitle.Text = if shown + hidden > 0 then string.format("QUESTS (%d)", shown + hidden) else "QUESTS"
 	tracker.Visible = state.ready
+end
+onScaleChanged = function()
+	if state.ready then
+		refreshTracker()
+	end
+end
+
+-- Little gold sparks that fly off the tip of the bar when Glow goes up.
+local function sparkleAt(x: number, y: number)
+	for i = 1, 10 do
+		local spark = Instance.new("Frame")
+		spark.AnchorPoint = Vector2.new(0.5, 0.5)
+		spark.Position = UDim2.fromOffset(x, y)
+		spark.Size = UDim2.fromOffset(10, 10)
+		spark.Rotation = 45
+		spark.BackgroundColor3 = if i % 3 == 0 then WHITE else GOLD_LIGHT
+		spark.BorderSizePixel = 0
+		spark.ZIndex = 6
+		spark.Parent = bar
+		local angle = (i / 10) * math.pi * 2 + math.random() * 0.4
+		local distance = 26 + math.random() * 22
+		tween(spark, 0.55 + math.random() * 0.2, {
+			Position = UDim2.fromOffset(x + math.cos(angle) * distance, y + math.sin(angle) * distance - 10),
+			Size = UDim2.fromOffset(2, 2),
+			BackgroundTransparency = 1,
+			Rotation = 225,
+		})
+		Debris:AddItem(spark, 0.9)
+	end
 end
 
 local shownGlow = 0
@@ -754,20 +980,21 @@ local function refreshBar(animate: boolean)
 		ratio = 1
 		barText.Text = string.format("FULLY CHEERED! %d GLOW", glow)
 	end
-	local target = UDim2.fromScale(math.clamp(ratio, 0, 1), 1)
+	ratio = math.clamp(ratio, 0, 1)
+	local target = UDim2.fromScale(ratio, 1)
 	if animate then
-		TweenService:Create(fill, TweenInfo.new(0.35, Enum.EasingStyle.Quad), { Size = target }):Play()
+		tween(fill, 0.7, { Size = target }, Enum.EasingStyle.Quint)
 	else
 		fill.Size = target
 	end
 	if glow > shownGlow and animate then
-		-- A little bounce on the badge whenever Glow goes up.
-		badge.Size = UDim2.fromOffset(70, 70)
-		badge.Position = UDim2.fromOffset(-4, -4)
-		TweenService:Create(badge, TweenInfo.new(0.3, Enum.EasingStyle.Back), {
-			Size = UDim2.fromOffset(62, 62),
-			Position = UDim2.fromOffset(0, 0),
-		}):Play()
+		-- Bounce the badge, sweep a shine and throw sparks off the tip.
+		badgeScale.Scale = 1.18
+		tween(badgeScale, 0.35, { Scale = 1 }, Enum.EasingStyle.Back)
+		shineGradient.Offset = Vector2.new(-1, 0)
+		tween(shineGradient, 0.7, { Offset = Vector2.new(1, 0) }, Enum.EasingStyle.Sine)
+		local trackWidth = BAR_W - TRACK_X - 10
+		sparkleAt(TRACK_X + math.max(ratio * trackWidth, 12), TRACK_Y + TRACK_H / 2)
 	end
 	shownGlow = glow
 	streakChip.Visible = state.daily.streak > 0
@@ -775,71 +1002,163 @@ local function refreshBar(animate: boolean)
 	bar.Visible = state.ready
 end
 
--- Quest cards (one at a time, queued).
+-- Screen confetti (Frames, simulated every frame for a smooth fall).
+local CONFETTI_COLORS = { GOLD, GOLD_LIGHT, ROYAL, WHITE, Color3.fromRGB(120, 180, 255), Color3.fromRGB(255, 150, 60) }
+type Bit = { frame: Frame, x: number, y: number, vx: number, vy: number, spin: number, age: number, life: number }
+local bits: { Bit } = {}
+
+local function confetti(count: number, origin: Vector2)
+	for _ = 1, count do
+		local frame = Instance.new("Frame")
+		frame.AnchorPoint = Vector2.new(0.5, 0.5)
+		frame.BorderSizePixel = 0
+		frame.BackgroundColor3 = CONFETTI_COLORS[math.random(1, #CONFETTI_COLORS)]
+		frame.Size = UDim2.fromOffset(math.random(8, 12), math.random(14, 22))
+		frame.Rotation = math.random(0, 360)
+		frame.ZIndex = 40
+		frame.Parent = gui
+		corner(frame, 3)
+		local angle = math.random() * math.pi * 2
+		local speed = 240 + math.random() * 380
+		table.insert(bits, {
+			frame = frame,
+			x = origin.X,
+			y = origin.Y,
+			vx = math.cos(angle) * speed,
+			vy = math.sin(angle) * speed - 340,
+			spin = (math.random() - 0.5) * 720,
+			age = 0,
+			life = 2 + math.random(),
+		})
+	end
+end
+
+RunService.RenderStepped:Connect(function(dt)
+	for i = #bits, 1, -1 do
+		local b = bits[i]
+		b.age += dt
+		b.vy = math.min(b.vy + 700 * dt, 420)
+		b.vx *= 1 - math.min(dt * 1.5, 0.5)
+		b.x += (b.vx + math.sin(b.age * 6 + i) * 40) * dt
+		b.y += b.vy * dt
+		b.frame.Position = UDim2.fromOffset(b.x, b.y)
+		b.frame.Rotation += b.spin * dt
+		if b.age > b.life - 0.4 then
+			b.frame.BackgroundTransparency = math.clamp((b.age - (b.life - 0.4)) / 0.4, 0, 1)
+		end
+		if b.age >= b.life or b.y > canvas.Y + 40 then
+			b.frame:Destroy()
+			table.remove(bits, i)
+		end
+	end
+end)
+
+-- Quest cards (one at a time, queued). Slide down from the top.
+local CARD_W, CARD_H = 400, 196
+local CARD_SHOWN = UDim2.new(0.5, 0, 0, 12)
+local CARD_HIDDEN = UDim2.new(0.5, 0, 0, -CARD_H - 40)
+
 local card = Instance.new("Frame")
 card.Name = "QuestCard"
 card.AnchorPoint = Vector2.new(0.5, 0)
-card.Position = UDim2.new(0.5, 0, 0, -200)
-card.Size = UDim2.fromOffset(440, 170)
-card.BackgroundColor3 = CREAM
+card.Position = CARD_HIDDEN
+card.Size = UDim2.fromOffset(CARD_W, CARD_H)
+card.BackgroundColor3 = WHITE
 card.Visible = false
+card.ZIndex = 10
 card.Parent = gui
-corner(card, 18)
-stroke(card, DARK, 4)
+corner(card, 22)
+stroke(card, ROYAL_DARK, 4)
+gradient(card, WHITE, SKY)
+
 local cardNpc = label(card, {
-	Position = UDim2.new(0, 18, 0, 10),
-	Size = UDim2.new(0.5, 0, 0, 22),
+	Position = UDim2.fromOffset(18, -14),
+	Size = UDim2.fromOffset(150, 30),
+	BackgroundTransparency = 0,
+	BackgroundColor3 = ROYAL,
 	Text = "",
-	TextColor3 = Color3.fromRGB(45, 110, 220),
-	TextXAlignment = Enum.TextXAlignment.Left,
+	TextColor3 = WHITE,
+	ZIndex = 12,
 })
+corner(cardNpc, 15)
+stroke(cardNpc, WHITE, 3)
+local npcPad = Instance.new("UIPadding")
+npcPad.PaddingTop = UDim.new(0, 5)
+npcPad.PaddingBottom = UDim.new(0, 5)
+npcPad.Parent = cardNpc
+
 local cardTitle = label(card, {
-	Position = UDim2.new(0, 18, 0, 32),
-	Size = UDim2.new(1, -36, 0, 34),
+	Position = UDim2.fromOffset(20, 22),
+	Size = UDim2.new(1, -40, 0, 34),
 	Text = "",
-	TextColor3 = DARK,
+	TextColor3 = NAVY,
 	TextXAlignment = Enum.TextXAlignment.Left,
+	ZIndex = 11,
 })
 local cardText = label(card, {
-	Position = UDim2.new(0, 18, 0, 70),
-	Size = UDim2.new(1, -36, 0, 50),
+	Position = UDim2.fromOffset(20, 60),
+	Size = UDim2.new(1, -40, 0, 50),
 	Text = "",
 	TextColor3 = MUTED,
 	TextWrapped = true,
 	TextXAlignment = Enum.TextXAlignment.Left,
 	TextYAlignment = Enum.TextYAlignment.Top,
+	ZIndex = 11,
 })
 local cardReward = label(card, {
-	Position = UDim2.new(0, 18, 1, -42),
-	Size = UDim2.fromOffset(150, 30),
+	AnchorPoint = Vector2.new(0, 0.5),
+	Position = UDim2.new(0, 20, 1, -44),
+	Size = UDim2.fromOffset(150, 40),
 	BackgroundTransparency = 0,
 	BackgroundColor3 = GOLD,
 	Text = "+30 GLOW",
-	TextColor3 = DARK,
+	TextColor3 = NAVY,
+	ZIndex = 11,
 })
-corner(cardReward, 15)
+corner(cardReward, 20)
+stroke(cardReward, WHITE, 3)
+gradient(cardReward, WHITE, Color3.fromRGB(255, 200, 140))
+local rewardPad = Instance.new("UIPadding")
+rewardPad.PaddingTop = UDim.new(0, 6)
+rewardPad.PaddingBottom = UDim.new(0, 6)
+rewardPad.Parent = cardReward
+
 local cardOk = Instance.new("TextButton")
-cardOk.AnchorPoint = Vector2.new(1, 1)
-cardOk.Position = UDim2.new(1, -14, 1, -12)
-cardOk.Size = UDim2.fromOffset(96, 36)
-cardOk.BackgroundColor3 = GREEN
+cardOk.AnchorPoint = Vector2.new(0.5, 0.5)
+cardOk.Position = UDim2.new(1, -82, 1, -44)
+cardOk.Size = UDim2.fromOffset(130, BUTTON_H)
+cardOk.BackgroundColor3 = GOLD
+cardOk.AutoButtonColor = false
 cardOk.Font = FONT
 cardOk.TextScaled = true
-cardOk.TextColor3 = WHITE
+cardOk.TextColor3 = NAVY
 cardOk.Text = "OK!"
+cardOk.ZIndex = 11
 cardOk.Parent = card
-corner(cardOk, 12)
-stroke(cardOk, DARK, 3)
+corner(cardOk, 16)
+stroke(cardOk, WHITE, 3)
+gradient(cardOk, WHITE, Color3.fromRGB(205, 205, 215))
+local okPad = Instance.new("UIPadding")
+okPad.PaddingTop = UDim.new(0.2, 0)
+okPad.PaddingBottom = UDim.new(0.2, 0)
+okPad.Parent = cardOk
+juice(cardOk)
 
-type Card = { npc: string?, title: string, text: string, reward: number?, rewardText: string? }
+type Card = {
+	npc: string?,
+	title: string,
+	text: string,
+	reward: number?,
+	rewardText: string?,
+	celebrate: boolean?,
+}
 local cardQueue: { Card } = {}
 local cardShowing = false
 local cardToken = 0
 
 local function hideCard()
 	cardToken += 1
-	local out = TweenService:Create(card, TweenInfo.new(0.25), { Position = UDim2.new(0.5, 0, 0, -200) })
-	out:Play()
+	local out = tween(card, 0.25, { Position = CARD_HIDDEN }, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
 	out.Completed:Wait()
 	card.Visible = false
 	cardShowing = false
@@ -855,6 +1174,7 @@ showNextCard = function()
 	cardToken += 1
 	local myToken = cardToken
 	cardNpc.Text = string.upper(info.npc or "")
+	cardNpc.Visible = cardNpc.Text ~= ""
 	cardTitle.Text = info.title
 	cardText.Text = info.text
 	if info.rewardText then
@@ -867,9 +1187,13 @@ showNextCard = function()
 		cardReward.Visible = false
 	end
 	card.Visible = true
-	card.Position = UDim2.new(0.5, 0, 0, -200)
-	TweenService:Create(card, TweenInfo.new(0.4, Enum.EasingStyle.Back), { Position = UDim2.new(0.5, 0, 0, 100) })
-		:Play()
+	card.Position = CARD_HIDDEN
+	tween(card, 0.45, { Position = CARD_SHOWN }, Enum.EasingStyle.Back)
+	if info.celebrate then
+		task.delay(0.3, function()
+			confetti(45, Vector2.new(canvas.X / 2, 12 + CARD_H / 2))
+		end)
+	end
 	task.delay(7, function()
 		if cardToken == myToken and cardShowing then
 			hideCard()
@@ -894,21 +1218,26 @@ end)
 
 -- "+N GLOW" pops just above the bar.
 local function popAboveBar(text: string)
-	local pop = label(gui, {
-		AnchorPoint = Vector2.new(0.5, 1),
-		Position = UDim2.new(0.5, 30, 1, -84),
-		Size = UDim2.fromOffset(200, 30),
-		Text = text,
-		TextColor3 = GOLD,
-		TextStrokeColor3 = DARK,
-		TextStrokeTransparency = 0,
-	})
-	TweenService:Create(pop, TweenInfo.new(0.9, Enum.EasingStyle.Quad), {
-		Position = UDim2.new(0.5, 30, 1, -124),
-		TextTransparency = 1,
-		TextStrokeTransparency = 1,
-	}):Play()
-	Debris:AddItem(pop, 1)
+	task.spawn(function()
+		local pop = label(gui, {
+			AnchorPoint = Vector2.new(0.5, 1),
+			Position = UDim2.new(0.5, 30, 1, -BAR_H - 18),
+			Size = UDim2.fromOffset(220, 34),
+			Text = text,
+			TextColor3 = GOLD,
+			TextStrokeColor3 = NAVY,
+			TextStrokeTransparency = 0,
+			ZIndex = 8,
+		})
+		local popScale = Instance.new("UIScale")
+		popScale.Scale = 0.4
+		popScale.Parent = pop
+		tween(popScale, 0.25, { Scale = 1 }, Enum.EasingStyle.Back)
+		tween(pop, 1.1, { Position = UDim2.new(0.5, 30, 1, -BAR_H - 64) }, Enum.EasingStyle.Quad)
+		task.wait(0.6)
+		tween(pop, 0.45, { TextTransparency = 1, TextStrokeTransparency = 1 })
+		Debris:AddItem(pop, 0.6)
+	end)
 end
 
 local lastCappedNote = -math.huge
@@ -926,45 +1255,97 @@ local function cappedNote()
 end
 
 local function levelUpBanner(level: number, name: string)
-	local banner = label(gui, {
-		AnchorPoint = Vector2.new(0.5, 0.5),
-		Position = UDim2.fromScale(0.5, 0.4),
-		Size = UDim2.fromOffset(520, 110),
-		Text = string.format("LEVEL %d!\n%s", level, string.upper(name)),
-		TextColor3 = GOLD,
-		TextStrokeColor3 = DARK,
-		TextStrokeTransparency = 0,
-	})
+	local holder = Instance.new("Frame")
+	holder.Name = "LevelUp"
+	holder.AnchorPoint = Vector2.new(0.5, 0.5)
+	holder.Position = UDim2.fromScale(0.5, 0.4)
+	holder.Size = UDim2.fromOffset(440, 150)
+	holder.BackgroundColor3 = GOLD
+	holder.ZIndex = 30
+	holder.Parent = gui
+	corner(holder, 28)
+	stroke(holder, WHITE, 5)
+	gradient(holder, GOLD_LIGHT, Color3.fromRGB(255, 170, 30))
 	local scale = Instance.new("UIScale")
 	scale.Scale = 0.2
-	scale.Parent = banner
-	TweenService:Create(scale, TweenInfo.new(0.5, Enum.EasingStyle.Back), { Scale = 1 }):Play()
-	task.delay(2.4, function()
-		TweenService:Create(banner, TweenInfo.new(0.5), { TextTransparency = 1, TextStrokeTransparency = 1 }):Play()
-		Debris:AddItem(banner, 0.6)
+	scale.Parent = holder
+
+	local ribbon = label(holder, {
+		AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.new(0.5, 0, 0, -26),
+		Size = UDim2.fromOffset(220, 44),
+		BackgroundTransparency = 0,
+		BackgroundColor3 = ROYAL,
+		Text = "LEVEL UP!",
+		TextColor3 = WHITE,
+		TextStrokeColor3 = NAVY,
+		TextStrokeTransparency = 0.4,
+		ZIndex = 32,
+	})
+	corner(ribbon, 22)
+	stroke(ribbon, WHITE, 4)
+	local ribbonPad = Instance.new("UIPadding")
+	ribbonPad.PaddingTop = UDim.new(0, 6)
+	ribbonPad.PaddingBottom = UDim.new(0, 6)
+	ribbonPad.Parent = ribbon
+	label(holder, {
+		Position = UDim2.fromOffset(20, 28),
+		Size = UDim2.new(1, -40, 0, 64),
+		Text = string.format("LEVEL %d", level),
+		TextColor3 = WHITE,
+		TextStrokeColor3 = NAVY,
+		TextStrokeTransparency = 0,
+		ZIndex = 31,
+	})
+	label(holder, {
+		Position = UDim2.fromOffset(20, 94),
+		Size = UDim2.new(1, -40, 0, 38),
+		Text = string.upper(name),
+		TextColor3 = NAVY,
+		ZIndex = 31,
+	})
+
+	tween(scale, 0.55, { Scale = 1 }, Enum.EasingStyle.Back)
+	task.delay(2.6, function()
+		local out = tween(scale, 0.3, { Scale = 0 }, Enum.EasingStyle.Back, Enum.EasingDirection.In)
+		out.Completed:Wait()
+		holder:Destroy()
 	end)
-	-- A ring of gold sparks on screen.
+	-- A ring of gold sparks, then confetti.
 	for i = 1, 24 do
 		local spark = Instance.new("Frame")
 		spark.AnchorPoint = Vector2.new(0.5, 0.5)
 		spark.Position = UDim2.fromScale(0.5, 0.4)
-		spark.Size = UDim2.fromOffset(12, 12)
+		spark.Size = UDim2.fromOffset(14, 14)
 		spark.Rotation = 45
-		spark.BackgroundColor3 = if i % 2 == 0 then GOLD else GOLD_LIGHT
+		spark.BackgroundColor3 = if i % 2 == 0 then GOLD else WHITE
 		spark.BorderSizePixel = 0
+		spark.ZIndex = 29
 		spark.Parent = gui
 		local angle = (i / 24) * math.pi * 2
-		TweenService:Create(spark, TweenInfo.new(0.9, Enum.EasingStyle.Quad), {
-			Position = UDim2.new(0.5, math.cos(angle) * 260, 0.4, math.sin(angle) * 160),
+		tween(spark, 0.9, {
+			Position = UDim2.new(0.5, math.cos(angle) * 300, 0.4, math.sin(angle) * 180),
 			BackgroundTransparency = 1,
 			Rotation = 225,
-		}):Play()
+		}, Enum.EasingStyle.Quad)
 		Debris:AddItem(spark, 1)
 	end
+	confetti(70, Vector2.new(canvas.X / 2, canvas.Y * 0.4))
 	playPing(1.0, 0.6)
 	task.delay(0.15, playPing, 1.25, 0.6)
 	task.delay(0.3, playPing, 1.5, 0.6)
 end
+
+updateScale()
+local function watchCamera()
+	local camera = workspace.CurrentCamera
+	if camera then
+		camera:GetPropertyChangedSignal("ViewportSize"):Connect(updateScale)
+	end
+	updateScale()
+end
+watchCamera()
+workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(watchCamera)
 
 ---------------------------------------------------------------------------
 -- NPC "!" markers
@@ -1112,6 +1493,7 @@ glowEvent.OnClientEvent:Connect(function(name: any, payload: any)
 			title = tostring(payload.title or ""),
 			text = tostring(payload.text or ""),
 			reward = tonumber(payload.reward),
+			celebrate = payload.finished == true,
 		})
 		if payload.finished then
 			playPing(1.2, 0.6)
