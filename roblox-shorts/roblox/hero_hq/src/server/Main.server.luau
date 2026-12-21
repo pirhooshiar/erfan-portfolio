@@ -26,6 +26,19 @@ end)
 step("NPCs", NPCs.init)
 step("Decor", require(script.Parent.world.Decor).init)
 step("CityBuild", require(script.Parent.city.City).build)
+-- New districts (Dec 21): each module builds only inside its own Zones rect.
+local function district(folder: string, moduleName: string, fnName: string): () -> ()
+	return function()
+		local f = script.Parent:FindFirstChild(folder)
+		local m = f and f:FindFirstChild(moduleName)
+		if m then
+			(require(m) :: any)[fnName]()
+		end
+	end
+end
+step("BoardwalkBuild", district("boardwalk", "Boardwalk", "build"))
+step("LandmarksBuild", district("landmarks", "Landmarks", "build"))
+step("MiniGamesBuild", district("minigames", "MiniGames", "build"))
 step("Life", require(script.Parent.world.Life).init)
 step("DataService", DataService.init)
 step("PetMeshes", require(game:GetService("ReplicatedStorage").Shared.PetModels).loadMeshes)
@@ -39,6 +52,10 @@ step("StarService", StarService.init)
 step("QuestService", QuestService.init)
 step("HeroPark", require(script.Parent.world.HeroPark).init)
 step("City", require(script.Parent.city.City).init)
+step("Boardwalk", district("boardwalk", "Boardwalk", "init"))
+step("Landmarks", district("landmarks", "Landmarks", "init"))
+step("MiniGames", district("minigames", "MiniGames", "init"))
+step("TravelService", district("travel", "TravelService", "init"))
 step("FilmService", require(script.Parent.FilmService).init)
 
 print("[HeroHQ] Brightville is ready.")

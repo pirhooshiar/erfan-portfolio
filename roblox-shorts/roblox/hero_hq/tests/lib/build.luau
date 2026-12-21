@@ -66,7 +66,8 @@ function Build.run(game, opts)
 			return if ok2 then tb else tostring(e)
 		end)
 		Engine.invalidate()
-		local r = { name = name, ran = true, ok = ok, err = (not ok) and tostring(err) or nil, seconds = os.clock() - t0 }
+		local r =
+			{ name = name, ran = true, ok = ok, err = (not ok) and tostring(err) or nil, seconds = os.clock() - t0 }
 		if not ok then
 			Engine.record("error", name .. " failed: " .. tostring(err))
 		end
@@ -86,6 +87,17 @@ function Build.run(game, opts)
 	step("Decor", findModule(HeroHQ, "world.Decor"), "init")
 	local city = findModule(HeroHQ, "city.City")
 	step("City.build", city, "build")
+	-- New districts (Dec 21): build() is static parts, init() is runtime.
+	local districts = {
+		{ "Boardwalk", findModule(HeroHQ, "boardwalk.Boardwalk") },
+		{ "Landmarks", findModule(HeroHQ, "landmarks.Landmarks") },
+		{ "MiniGames", findModule(HeroHQ, "minigames.MiniGames") },
+	}
+	for _, d in districts do
+		if d[2] then
+			step(d[1] .. ".build", d[2], "build")
+		end
+	end
 	local heroPark = findByName(HeroHQ, "HeroPark")
 	if heroPark then
 		local mod = nil
@@ -108,6 +120,14 @@ function Build.run(game, opts)
 		if mod and mod.build and mod.init then
 			-- Main.server.luau calls HeroPark.init (build is skipped: already built), which starts it.
 			step("HeroPark.init", heroPark, "init")
+		end
+	end
+
+	if opts.runtime ~= false then
+		for _, d in districts do
+			if d[2] then
+				step(d[1] .. ".init", d[2], "init")
+			end
 		end
 	end
 
