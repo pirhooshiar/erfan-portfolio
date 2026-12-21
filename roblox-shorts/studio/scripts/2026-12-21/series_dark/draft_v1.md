@@ -51,6 +51,7 @@ The fall starts at about 65% of the words; the flashback truth lands in the last
 ```
 In this town, it never stops raining, unless our hero Halo smiles.
 He lifts buses with one glowing hand, and he's never lost a fight.
+Stay till the end. There's a free hood for your Roblox avatar.
 When he lands, the whole street hums, and everybody smiles at once.
 I'm Niko. His poster hangs across from my brother Ren's empty bed.
 Two years ago, Ren flooded the Low Market. Everybody saw it.
@@ -188,3 +189,4 @@ carry it); the 248-word count needs a fast voice (Adam, about 1.2x) to stay unde
 ## Owner update (2026-12-21)
 - Niko uses the "headphone guy" concept (roblox-shorts/assets/characters/kai.png): white spiky hair, black zip jacket with orange stripes, headphones, orange sneakers.
 - Ren "Undertow" switches to black spiky hair with blue tips, navy hood, teal glowing eyes.
+- Free-item tease added as line 3 ("Stay till the end. There's a free hood for your Roblox avatar."). Show the Undertow Hood for ~1 s on screen there. The item must be live in the game before posting.
