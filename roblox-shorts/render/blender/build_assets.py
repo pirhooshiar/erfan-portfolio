@@ -463,7 +463,8 @@ def foam_finger():
 
 
 def shadow_bat():
-    """Shadow Bat pet, matching the in-game Blokko Hero HQ pet: charcoal-black chubby body (big head on a
+    """RETIRED: assets/shadow_bat.glb is now the in-game mesh (blender/import_game_bat.py). Kept for reference.
+    Shadow Bat pet, matching the in-game Blokko Hero HQ pet: charcoal-black chubby body (big head on a
     small round body), tall pointed ears, big pale-yellow eyes, little pink tongue, a gold star on the belly,
     dark scalloped wings. WingL / WingR have their origin at the shoulder so Three.js can flap them
     (prop spec `flap`). Faces -Y (= +Z in Three.js)."""
@@ -866,7 +867,7 @@ if __name__ == "__main__":
     for cid, spec in CHARACTERS.items():
         if not only or cid in only:
             character(cid, spec)
-    for name, fn in (("foam_finger", foam_finger), ("shadow_bat", shadow_bat), ("gondola", gondola), ("sign_board", sign_board), ("truck", truck),
+    for name, fn in (("foam_finger", foam_finger), ("gondola", gondola), ("sign_board", sign_board), ("truck", truck),
                      ("movie_screen", movie_screen), ("crosswalk", crosswalk), ("hand_props", hand_props), ("fair_corner", fair_set)):
         if not only or name in only:
             fn()
