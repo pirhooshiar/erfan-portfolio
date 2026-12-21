@@ -74,7 +74,14 @@ export async function createStage(shot, canvas) {
   const lights = addLights(scene, look, camera);
   if (city) city.setLights(lights);
 
-  if (shot.set && !city) { const set = await loadGLB(shot.set); scene.add(mergeStatic(set)); }
+  if (shot.set && !city) {
+    let set = await loadGLB(shot.set);
+    if (shot.setStrip) { // optional: leave out set parts by name (regex), e.g. poles in the camera's way
+      set = set.clone(true); const re = new RegExp(shot.setStrip), kill = [];
+      set.traverse((o) => { if (o !== set && re.test(o.name)) kill.push(o); }); kill.forEach((o) => o.removeFromParent());
+    }
+    scene.add(mergeStatic(set));
+  }
   if (shot.set && city) { // an event set (the fair) dropped into the city: strip its daytime backdrop, light its bulbs
     const set = (await loadGLB(shot.set)).clone(true);
     if (look.setStrip) { const re = new RegExp(look.setStrip), kill = []; set.traverse((o) => { if (o !== set && re.test(o.name)) kill.push(o); }); kill.forEach((o) => o.removeFromParent()); }
@@ -208,7 +215,9 @@ export async function createStage(shot, canvas) {
     out.cuts = (cam.keys || []).filter((k) => k.cut).map((k) => k.t);
     return out;
   }
-  return { renderAt, probe, scene, camera, renderer };
+  // bake hook (blender/bake_shot.js): animate without rendering, plus what the Blender replay needs
+  const focusPoint = () => dof.target.clone();
+  return { renderAt, probe, scene, camera, renderer, animate, actors, props, look, focusPoint };
 }
 
 // ------------------------------------------------------------------ actors
@@ -389,7 +398,7 @@ async function buildActor(a, scene, props) {
   }
   if (a.counter) {
     const scr = root.getObjectByName('GloveScreen');
-    if (scr) { A.fx.counter = makeCounter(); A.fx.counter.mesh.position.set(0, 0, 0.035); scr.add(A.fx.counter.mesh); }
+    if (scr) { A.fx.counter = makeCounter(); A.fx.counter.mesh.name = 'CounterScreen'; A.fx.counter.mesh.position.set(0, 0, 0.035); scr.add(A.fx.counter.mesh); }
   }
   (a.parent ? props[a.parent].obj : scene).add(root);
   return A;
@@ -645,7 +654,8 @@ function skyDome(look) {
         c = mix(c, sunCol * 2.4, smoothstep(0.9985, 0.9992, sd)); // sun disk
         gl_FragColor = vec4(c, 1.); }`,
   });
-  return new THREE.Mesh(new THREE.SphereGeometry(400, 48, 24), m);
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(400, 48, 24), m); dome.name = 'SkyDome';
+  return dome;
 }
 
 function ground() {
@@ -660,7 +670,7 @@ function ground() {
   }
   const tex = new THREE.CanvasTexture(c);
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(30, 30); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
-  const grp = new THREE.Group();
+  const grp = new THREE.Group(); grp.name = 'Ground';
   const plaza = new THREE.Mesh(new THREE.CircleGeometry(60, 64), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85 }));
   plaza.rotation.x = -Math.PI / 2; plaza.receiveShadow = true;
   tex.repeat.set(22, 22);

@@ -1,0 +1,103 @@
+"""Batch-render shots with Blender Eevee: bake each shot once, render frame chunks in N Blender processes, encode MP4.
+
+    python blender/eevee_parallel.py --blender "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe" ^
+        --workers 2 --out out/eevee shots/part1_v2/l04p_bat_promo.json shots/part1_v2/l07_kai_cheers_max.json
+
+Plain Python 3 (no bpy). One GPU: 2 workers usually beats 1 (one process builds/compiles while the other renders);
+more than 3 just fights over VRAM (8 GB). Extra args after `--` go to eevee_shot.py (e.g. -- --samples 48 --res 0.5).
+Writes out/eevee/<shot>/<shot>_NNNN.png and out/eevee/<shot>.mp4 (needs ffmpeg on PATH for the MP4).
+"""
+import argparse
+import glob
+import json
+import math
+import os
+import shutil
+import subprocess
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.normpath(os.path.join(HERE, ".."))
+
+
+def main():
+    argv = sys.argv[1:]
+    extra = []
+    if "--" in argv:
+        i = argv.index("--")
+        argv, extra = argv[:i], argv[i + 1:]
+    ap = argparse.ArgumentParser()
+    ap.add_argument("shots", nargs="+")
+    ap.add_argument("--blender", default=os.environ.get("BLENDER", "blender"))
+    ap.add_argument("--workers", type=int, default=2)
+    ap.add_argument("--chunk", type=int, default=0, help="frames per job (default: split each shot over the workers)")
+    ap.add_argument("--out", default=os.path.join(ROOT, "out", "eevee"))
+    ap.add_argument("--no-mp4", action="store_true")
+    ap.add_argument("--retries", type=int, default=5)
+    ap.add_argument("--frames", default=None, help="a-b: only this range of every shot")
+    a = ap.parse_args(argv)
+    node = os.environ.get("NODE", shutil.which("node") or "node")
+    jobs, shots = [], []
+    for sp in a.shots:
+        sp = os.path.abspath(sp)
+        with open(sp, encoding="utf-8") as fh:
+            s = json.load(fh)
+        total = round(s["duration"] * s["fps"])
+        bake = os.path.join(ROOT, "out", "bake", s["name"])
+        if not os.path.exists(os.path.join(bake, "frames.json")) or "--rebake" in extra:
+            print("bake", s["name"])  # once per shot, before the workers start
+            look = extra[extra.index("--look") + 1] if "--look" in extra else "sunny_day"
+            cmd = [node, os.path.join(HERE, "bake_shot.js"), sp, "--frames", f"0-{total - 1}", "--look", look, "--out", bake]
+            subprocess.run(cmd + (["--no-cast"] if "--no-cast" in extra else []), check=True, cwd=ROOT)
+        out = os.path.join(os.path.abspath(a.out), s["name"])
+        r0, r1 = (int(v) for v in a.frames.split("-")) if a.frames else (0, total - 1)
+        span = r1 - r0 + 1
+        n = min(span, math.ceil(span / a.chunk) if a.chunk else max(1, a.workers))
+        for k in range(n):
+            f0, f1 = r0 + k * span // n, r0 + (k + 1) * span // n - 1
+            if f1 >= f0:
+                jobs.append((s["name"], sp, f0, f1, bake, out))
+        shots.append((s, out))
+    t0 = time.time()
+
+    def run(j):
+        name, sp, f0, f1, bake, out = j
+        cmd = [a.blender, "-b", "--factory-startup", "-P", os.path.join(HERE, "eevee_shot.py"), "--",
+               "--shot", sp, "--frames", f"{f0}-{f1}", "--bake", bake, "--out", out, "--skip-existing"] \
+            + [x for x in extra if x != "--rebake"]
+        log = os.path.join(out, f"log_{f0:04d}.txt")
+        os.makedirs(out, exist_ok=True)
+        for attempt in range(a.retries + 1):  # a crashed Blender resumes at the first missing frame
+            with open(log, "a", encoding="utf-8") as fh:
+                r = subprocess.run(cmd, stdout=fh, stderr=subprocess.STDOUT, cwd=ROOT)
+            if r.returncode == 0:
+                break
+            print(f"{name} {f0}-{f1}: Blender exited {r.returncode}, resuming (attempt {attempt + 2})")
+        print(f"{name} {f0}-{f1}: {'ok' if r.returncode == 0 else 'FAILED, see ' + log} ({time.time() - t0:.0f} s)")
+        return r.returncode
+
+    with ThreadPoolExecutor(a.workers) as ex:
+        codes = list(ex.map(run, jobs))
+    frames = sum(j[3] - j[2] + 1 for j in jobs)
+    print(f"{frames} frames in {time.time() - t0:.0f} s = {(time.time() - t0) / max(1, frames):.2f} s/frame overall")
+    if any(codes):
+        sys.exit(1)
+    if a.no_mp4 or not shutil.which("ffmpeg"):
+        return
+    for s, out in shots:
+        ext = ".jpg" if "--jpg" in extra else ".png"
+        first = sorted(glob.glob(os.path.join(out, f"{s['name']}_*{ext}")))
+        if not first:
+            continue
+        start = int(os.path.basename(first[0])[len(s["name"]) + 1:-len(ext)])
+        mp4 = out + ".mp4"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(s["fps"]), "-start_number", str(start),
+                        "-i", os.path.join(out, f"{s['name']}_%04d{ext}"), "-c:v", "libx264", "-preset", "slow", "-crf", "16",
+                        "-pix_fmt", "yuv420p", "-movflags", "+faststart", mp4], check=True)
+        print("mp4:", mp4)
+
+
+if __name__ == "__main__":
+    main()

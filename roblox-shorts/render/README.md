@@ -51,6 +51,7 @@ python3 edit.py shots/part1/edit_piece.json --shots out/part1 --voice narration.
 {
   "name": "p1_s1_kai_hang", "duration": 1.4, "fps": 30, "size": [1080, 1920],
   "set": "fair_corner",                 // assets/<set>.glb (merged per material at load for speed)
+  "setStrip": "^(LightPole4)",          // optional regex: set parts left out (daytime looks; city looks have their own)
   "light": "sunny_day",                 // look preset in web/scene.js LOOKS (sunny_day | golden_hour); camera-riding face fill included
   "props": [{ "id": "cart", "asset": "gondola", "pos": [x,y,z], "rot": [x,y,z], "tilt": [30,0,0],   // tilt: the prop only, not its children
               "size": 1.55,                                                                     // scales the prop mesh only (children keep scale)
@@ -173,3 +174,14 @@ hand: poses `walk_finger_r`, `finger_up_r`); Max = gold suit, white armour, cape
   parent through a ±0.9 s moving average. That cancels the swing but follows big moves, and it is the same in every
   render chunk (this used to cause a camera jump at chunk boundaries).
 - Crowd `avoid: [[x, z, r], ...]` keeps extras off the leads; an extra with no free spot is left out instead of overlapping.
+
+## Blender Eevee path (GPU, higher quality look)
+
+    node blender/bake_shot.js shots/part1_v2/l04p_bat_promo.json            # optional: eevee_shot.py bakes by itself
+    blender -b --factory-startup -P blender/eevee_shot.py -- --shot shots/part1_v2/l04p_bat_promo.json --frames 0-115
+    python blender/eevee_parallel.py --blender <blender.exe> --workers 2 --out out/eevee shots/part1_v2/*.json
+
+Three.js stays the source of motion: `bake_shot.js` exports the dressed stage (GLB) + per-frame node matrices, camera,
+face images and gray/glow to `out/bake/<shot>/`; `eevee_shot.py` replays it in Eevee with a sunny look (toon sky +
+clouds, soft sun shadows, screen-space GI/AO, bloom, DOF, CC0 PBR detail from `blender/fetch_textures.py`).
+Setup and options: `blender/WINDOWS_SETUP.md`; texture sources: `blender/CREDITS.md`. Sprite FX are not ported yet.

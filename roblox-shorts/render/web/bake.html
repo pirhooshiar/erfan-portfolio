@@ -1,0 +1,122 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{
+  "three":"/node_modules/three/build/three.module.js",
+  "three/addons/":"/node_modules/three/examples/jsm/",
+  "postprocessing":"/node_modules/postprocessing/build/index.js"}}</script></head>
+<body><canvas id="c"></canvas>
+<script type="module">
+// Bake page for the Blender (Eevee) render path: blender/bake_shot.js drives it.
+// The Three.js stage is built exactly as for a normal render (same motion, wardrobe, painted clothes and faces), then
+//   window.bakeExport()      -> the dressed scene as a GLB (base64), sky/ground/FX/lights left out (Blender makes its own)
+//   window.bakeFrames(a, b)  -> per frame: local matrices of every node that moves, camera, face/counter images, gray/glow
+import * as THREE from 'three';
+import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+import { createStage } from './scene.js';
+import { mergeWear } from './wardrobe.js';
+const q = new URLSearchParams(location.search);
+const shot = await (await fetch('/shots/' + q.get('shot') + '.json')).json();
+q.set('origLook', shot.light || '');
+if (q.get('look')) shot.light = q.get('look');
+if (q.get('look') && q.get('look') !== 'fair_dusk' && q.get('look') !== 'rain_night') {
+  // daytime instead of the city: the fair set keeps its own backdrop, but the light poles the city look strips
+  // (they were placed for the old set and stand in the camera's way) still go, as in the Three.js render
+  if (q.get('origLook') === 'fair_dusk') shot.setStrip = '^(LightPole[4-7]|PoleTop[4-7])';
+  delete shot.city;
+}
+// cast library swap (default on): an actor on a core asset that also exists in assets/cast/ (e.g. "kai") uses the
+// cast version + its wear, so the Blender path gets the current looks (Kai without the neck headphones)
+const swapped = [];
+if (q.get('cast') !== '0') {
+  const idx = await (await fetch('/assets/cast/index.json')).json();
+  for (const a of shot.actors || []) {
+    const c = idx[a.asset];
+    if (c && !a.asset.includes('/')) { swapped.push(a.asset); a.asset = c.asset; a.wear = mergeWear(c.wear, a.wear || {}); }
+  }
+}
+window.addEventListener('error', () => { window.failed = true; });
+window.addEventListener('unhandledrejection', () => { window.failed = true; });
+const stage = await createStage(shot, document.getElementById('c'));
+const { scene, camera, actors, animate } = stage;
+
+// ---- what goes into the GLB: meshes and groups; no sky dome, ground, lights, sprites, points, lines, shader materials
+const skipped = new Set();
+const skipOf = (o) => o.isLight || o.isSprite || o.isPoints || o.isLine || o.name === 'SkyDome' || o.name === 'Ground'
+  || (o.isMesh && (Array.isArray(o.material) ? o.material : [o.material]).some((m) => m.isShaderMaterial || m.isRawShaderMaterial || m.isPointsMaterial));
+// name every node uniquely (Blender object names = glTF node names); remember who it belongs to
+const nodes = [], meta = {};
+let n = 0;
+const actorOf = new Map();
+for (const id in actors) actors[id].root.traverse((o) => actorOf.set(o, id));
+scene.traverse((o) => {
+  if (o === scene) return;
+  if (skipOf(o)) { skipped.add(o.type + ':' + (o.name || '?')); o.visible = false; return; }
+  const orig = o.name || o.type;
+  const name = 'N' + (n++);
+  meta[name] = { orig, actor: actorOf.get(o) || null };
+  o.userData.bakeName = name; nodes.push(o);
+  if (o.isMesh) {
+    const mats = Array.isArray(o.material) ? o.material : [o.material];
+    mats.forEach((m, i) => {
+      if (m.userData.baked) return; m.userData.baked = true;
+      const a = actorOf.get(o);
+      if (orig === 'FaceDecal' || orig === 'CounterScreen') { o.material = m.clone(); o.material.name = 'dyn_' + name; return; }
+      m.name = (a ? 'act_' + a + '__' : '') + (m.name || orig);
+    });
+  }
+});
+const B = (o) => o.userData.bakeName;
+const dyn = nodes.filter((o) => ['FaceDecal', 'CounterScreen'].includes(meta[B(o)].orig));
+
+window.bakeInfo = () => ({ name: shot.name, fps: shot.fps, size: shot.size, duration: shot.duration, light: shot.light, castSwapped: swapped,
+  camera: { bokeh: shot.camera.bokeh ?? 4, focusRange: shot.camera.focusRange ?? 1.1 }, skipped: [...skipped].slice(0, 200), nodes: nodes.length });
+
+window.bakeExport = async (t) => {
+  animate(t); scene.updateMatrixWorld(true);
+  const ex = new GLTFExporter();
+  // the scene code finds parts by name, so the unique bake names are only on during the export
+  const keep = nodes.map((o) => o.name); nodes.forEach((o) => { o.name = B(o); });
+  let buf;
+  try { buf = await ex.parseAsync(scene, { binary: true, onlyVisible: true, maxTextureSize: 2048 }); }
+  finally { nodes.forEach((o, i) => { o.name = keep[i]; }); }
+  const bytes = new Uint8Array(buf); let s = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(s);
+};
+
+const imgId = new Map(), imgs = {}; // dataURL -> id
+const texUrl = new WeakMap();
+function imageOf(o) {
+  const m = o.material.map; if (!m) return null;
+  let url = meta[B(o)].orig === 'FaceDecal' ? texUrl.get(m) : null; // face textures are immutable (cached per state)
+  if (!url) {
+    // same orientation as the GLB: GLTFExporter flips flipY textures when it writes them
+    const c = document.createElement('canvas'); c.width = m.image.width; c.height = m.image.height;
+    const g = c.getContext('2d'); if (m.flipY) { g.translate(0, c.height); g.scale(1, -1); } g.drawImage(m.image, 0, 0);
+    url = c.toDataURL('image/png'); if (meta[B(o)].orig === 'FaceDecal') texUrl.set(m, url);
+  }
+  if (!imgId.has(url)) { const id = 'img' + imgId.size; imgId.set(url, id); imgs[id] = url; }
+  return imgId.get(url);
+}
+const r5 = (v) => Math.round(v * 1e5) / 1e5;
+window.bakeFrames = (f0, f1, step = 1) => {
+  const frames = [], mats = [];
+  for (let f = f0; f <= f1 + 1e-9; f += step) {
+    const t = f / shot.fps;
+    animate(t); scene.updateMatrixWorld(true); camera.updateMatrixWorld(true);
+    mats.push(nodes.map((o) => { const e = o.matrix.elements; return [e[0], e[1], e[2], e[4], e[5], e[6], e[8], e[9], e[10], e[12], e[13], e[14]].map(r5); }));
+    const fp = stage.focusPoint();
+    const fx = {};
+    for (const id in actors) { const U = actors[id].U; if (U.gray.value || U.glow.value) fx[id] = [r5(U.gray.value), r5(U.glow.value)]; }
+    frames.push({ f: r5(f), t: r5(t), cam: { pos: camera.position.toArray().map(r5), quat: camera.quaternion.toArray().map(r5), fov: r5(camera.fov),
+      focus: r5(camera.position.distanceTo(fp)) }, dyn: Object.fromEntries(dyn.map((o) => [B(o), imageOf(o)])), fx });
+  }
+  // keep only nodes that move inside the range
+  const moving = [];
+  nodes.forEach((o, i) => { if (mats.some((M) => M[i].some((v, k) => Math.abs(v - mats[0][i][k]) > 1e-5))) moving.push(i); });
+  frames.forEach((F, j) => { F.m = moving.map((i) => mats[j][i]); });
+  return { moving: moving.map((i) => B(nodes[i])), frames, images: imgs, meta,
+    actorsFx: Object.fromEntries(Object.entries(actors).map(([id, A]) => [id, Object.keys(A.fx)]).filter(([, v]) => v.length)) };
+};
+window.ready = true;
+</script></body></html>

@@ -4,3 +4,7 @@ out/
 *.png
 *.jpg
 # .glb files are small (<2 MB) and committed; regenerate with `npm run assets`
+# Eevee path: downloaded CC0 textures (blender/fetch_textures.py), bakes and renders live outside git
+blender/textures/
+*.blend
+*.blend1

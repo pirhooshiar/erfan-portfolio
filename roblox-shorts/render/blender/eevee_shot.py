@@ -1,0 +1,702 @@
+"""Render a Blokko shot JSON in Blender Eevee (GPU) with a sunny daytime look.
+
+Route: the Three.js stage stays the single source of motion. blender/bake_shot.js runs it headless and bakes
+  out/bake/<shot>/scene.glb + frames.json + images/   (dressed cast, set, props, crowd; per-frame node matrices,
+                                                       camera, face swaps, gray/glow)
+and this script replays that bake in Blender with its own sky, sun, ground, PBR materials, AO, bloom and DOF.
+So poses, walks, face swaps, blinks, lip flap and camera moves match the Three.js render frame for frame.
+
+  blender -b -P blender/eevee_shot.py -- --shot shots/part1_v2/l04p_bat_promo.json --frames 0-115 --out out/eevee/l04p
+  python blender/eevee_shot.py --shot ... (pip bpy works too)
+
+Options: --frames a-b | --out DIR | --samples N (Eevee TAA samples, default 64) | --res 540x960 or 0.5
+         --engine eevee|cycles (cycles = fallback, e.g. no GPU) --device CPU|CUDA|OPTIX|HIP (cycles only)
+         --bake DIR (default out/bake/<name>) --rebake | --look sunny_day | --fstop F (default from shot bokeh)
+         --motion-blur | --hdri FILE.hdr/.exr (instead of the procedural sky) | --no-textures (procedural materials)
+         --jpg (write JPG instead of PNG) | --save-blend FILE (save the built scene for a look in the Blender UI)
+Textures: blender/textures/ (git-ignored), filled by `python blender/fetch_textures.py` (Poly Haven, CC0).
+Without them every surface falls back to procedural Blender materials (same layout, less detail).
+"""
+import argparse
+import json
+import math
+import os
+import shutil
+import subprocess
+import sys
+import time
+
+import bpy
+from mathutils import Matrix, Quaternion, Vector
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.normpath(os.path.join(HERE, ".."))
+TEXDIR = os.path.join(HERE, "textures")
+C = Matrix.Rotation(math.pi / 2, 4, "X")  # Three.js (Y up) -> Blender (Z up): (x, y, z) -> (x, -z, y)
+CI = C.inverted()
+
+
+def hexrgb(h, a=None):
+    h = h.lstrip("#")
+    c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    c = [v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in c]  # sRGB -> linear
+    return (*c, 1.0) if a is None else (*c, a)
+
+
+def three_dir(v):
+    """Three.js direction -> Blender direction."""
+    return Vector((v[0], -v[2], v[1])).normalized()
+
+
+def use_nodes(idb):
+    """Node trees exist by default in Blender 5.x (use_nodes is deprecated there); 4.x needs the switch."""
+    if getattr(idb, "node_tree", None) is None or (bpy.app.version < (5, 0, 0) and hasattr(idb, "use_nodes")):
+        idb.use_nodes = True
+
+
+def setp(obj, **kw):
+    """Set attributes that exist in this Blender version, ignore the rest (4.2 LTS .. 5.x)."""
+    for k, v in kw.items():
+        if hasattr(obj, k):
+            try:
+                setattr(obj, k, v)
+            except Exception as e:  # noqa: BLE001
+                print(f"  (skip {k}: {e})")
+
+
+# ------------------------------------------------------------------ args
+def parse():
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
+    p = argparse.ArgumentParser()
+    p.add_argument("--shot", required=True)
+    p.add_argument("--frames", default=None)
+    p.add_argument("--out", default=None)
+    p.add_argument("--samples", type=int, default=64)
+    p.add_argument("--res", default=None)
+    p.add_argument("--engine", default="eevee", choices=["eevee", "cycles"])
+    p.add_argument("--device", default="CPU")
+    p.add_argument("--bake", default=None)
+    p.add_argument("--rebake", action="store_true")
+    p.add_argument("--look", default="sunny_day")
+    p.add_argument("--fstop", type=float, default=None)
+    p.add_argument("--motion-blur", action="store_true")
+    p.add_argument("--hdri", default=None)
+    p.add_argument("--sky", default="toon", choices=["toon", "physical"])
+    p.add_argument("--no-cast", action="store_true")
+    p.add_argument("--haze", action="store_true")
+    p.add_argument("--skip-existing", action="store_true", help="keep frames already rendered (resume after a crash)")
+    p.add_argument("--no-bloom", action="store_true")
+    p.add_argument("--no-textures", action="store_true")
+    p.add_argument("--jpg", action="store_true")
+    p.add_argument("--save-blend", default=None)
+    return p.parse_args(argv)
+
+
+# ------------------------------------------------------------------ bake (Three.js -> glb + frames.json)
+def ensure_bake(a, shot, f0, f1):
+    bdir = os.path.abspath(a.bake or os.path.join(ROOT, "out", "bake", shot["name"]))
+    fj = os.path.join(bdir, "frames.json")
+    ok = os.path.exists(fj) and not a.rebake
+    if ok:
+        with open(fj, encoding="utf-8") as fh:
+            head = json.load(fh)
+        ok = head["f0"] <= f0 and head["f1"] >= f1 and head.get("look") == a.look and head.get("cast", False) == (not a.no_cast)
+    if not ok:
+        node = os.environ.get("NODE", shutil.which("node") or "node")
+        cmd = [node, os.path.join(HERE, "bake_shot.js"), os.path.abspath(a.shot), "--frames", f"{f0}-{f1}",
+               "--look", a.look, "--out", bdir] + (["--no-cast"] if a.no_cast else [])
+        print("baking:", " ".join(cmd))
+        subprocess.run(cmd, check=True, cwd=ROOT)
+    with open(fj, encoding="utf-8") as fh:
+        return bdir, json.load(fh)
+
+
+# ------------------------------------------------------------------ materials
+def tex_set(name):
+    """Downloaded PBR set blender/textures/<name>/{diff,rough,disp}.(jpg|png) or None."""
+    d = os.path.join(TEXDIR, name)
+    if not os.path.isdir(d):
+        return None
+    out = {}
+    for k in ("diff", "rough", "disp", "nor_gl"):
+        for ext in (".jpg", ".png"):
+            f = os.path.join(d, k + ext)
+            if os.path.exists(f):
+                out[k] = f
+    return out if "diff" in out else None
+
+
+def img_node(nt, path, non_color=False, box=True):
+    n = nt.nodes.new("ShaderNodeTexImage")
+    n.image = bpy.data.images.load(path, check_existing=True)
+    if non_color:
+        n.image.colorspace_settings.name = "Non-Color"
+    if box:
+        n.projection = "BOX"
+        n.projection_blend = 0.25
+    return n
+
+
+def bsdf_of(m):
+    return next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+
+
+def pbr_surface(m, kind, scale, tint=None, overlay=None, use_tex=True, bump=0.35, rough=None):
+    """Give material m a textured surface in world/object space (box projection: the merged set has no UVs).
+    kind: grass | paving | brick | wood. tint: flat colour multiplied in. overlay: keep this flat colour and only
+    overlay the texture's light/dark detail (keeps the Roblox palette)."""
+    use_nodes(m)
+    nt = m.node_tree
+    b = bsdf_of(m)
+    if b is None:
+        return
+    for l in list(b.inputs["Base Color"].links) + list(b.inputs["Roughness"].links) + list(b.inputs["Normal"].links):
+        nt.links.remove(l)
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (1 / scale, 1 / scale, 1 / scale)
+    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+    T = tex_set(kind) if use_tex else None
+    if T:
+        col = img_node(nt, T["diff"])
+        nt.links.new(mp.outputs["Vector"], col.inputs["Vector"])
+        col_out = col.outputs["Color"]
+        height = None
+        if "disp" in T:
+            hd = img_node(nt, T["disp"], True)
+            nt.links.new(mp.outputs["Vector"], hd.inputs["Vector"])
+            height = hd.outputs["Color"]
+        if "rough" in T:
+            rn = img_node(nt, T["rough"], True)
+            nt.links.new(mp.outputs["Vector"], rn.inputs["Vector"])
+            nt.links.new(rn.outputs["Color"], b.inputs["Roughness"])
+        if height is None:
+            bw = nt.nodes.new("ShaderNodeRGBToBW")
+            nt.links.new(col_out, bw.inputs[0])
+            height = bw.outputs[0]
+    else:
+        col_out, height = procedural(nt, mp.outputs["Vector"], kind)
+    if overlay is not None:  # flat palette colour + texture detail
+        bw = nt.nodes.new("ShaderNodeRGBToBW")
+        nt.links.new(col_out, bw.inputs[0])
+        lv = nt.nodes.new("ShaderNodeMapRange")  # normalise detail around mid grey
+        lv.inputs["From Min"].default_value, lv.inputs["From Max"].default_value = (0.05, 0.6) if T else (0.0, 1.0)
+        lv.inputs["To Min"].default_value, lv.inputs["To Max"].default_value = 0.2, 0.8
+        nt.links.new(bw.outputs[0], lv.inputs["Value"])
+        mix = nt.nodes.new("ShaderNodeMix")
+        mix.data_type, mix.blend_type = "RGBA", "OVERLAY"
+        mix.inputs["Factor"].default_value = 0.55
+        mix.inputs[6].default_value = overlay
+        nt.links.new(lv.outputs["Result"], mix.inputs[7])
+        col_out = mix.outputs[2]
+    elif tint is not None:
+        mix = nt.nodes.new("ShaderNodeMix")
+        mix.data_type, mix.blend_type = "RGBA", "MULTIPLY"
+        mix.inputs["Factor"].default_value = 1.0
+        nt.links.new(col_out, mix.inputs[6])
+        mix.inputs[7].default_value = tint
+        col_out = mix.outputs[2]
+    nt.links.new(col_out, b.inputs["Base Color"])
+    if rough is not None and not b.inputs["Roughness"].links:
+        b.inputs["Roughness"].default_value = rough
+    bp = nt.nodes.new("ShaderNodeBump")
+    bp.inputs["Strength"].default_value = bump
+    bp.inputs["Distance"].default_value = 0.05
+    nt.links.new(height, bp.inputs["Height"])
+    nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+    setp(b.inputs["Specular IOR Level"], default_value=0.35)
+
+
+def procedural(nt, vec, kind):
+    """No downloaded textures: Blender procedural stand-ins. Returns (colour socket, height socket)."""
+    N = nt.nodes.new
+    ramp_col = N("ShaderNodeValToRGB")
+    cr = ramp_col.color_ramp
+    if kind == "grass":
+        nz = N("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 3.0; nz.inputs["Detail"].default_value = 8
+        fine = N("ShaderNodeTexNoise"); fine.inputs["Scale"].default_value = 60.0; fine.inputs["Detail"].default_value = 4
+        nt.links.new(vec, nz.inputs["Vector"]); nt.links.new(vec, fine.inputs["Vector"])
+        mx = N("ShaderNodeMath"); mx.operation = "MULTIPLY_ADD"
+        nt.links.new(nz.outputs["Fac"], mx.inputs[0]); mx.inputs[1].default_value = 0.6
+        add = N("ShaderNodeMath"); add.operation = "MULTIPLY"; add.inputs[1].default_value = 0.4
+        nt.links.new(fine.outputs["Fac"], add.inputs[0]); nt.links.new(add.outputs[0], mx.inputs[2])
+        cr.elements[0].color, cr.elements[1].color = hexrgb("#4f9a35"), hexrgb("#a3d46a")
+        cr.elements[0].position, cr.elements[1].position = 0.3, 0.75
+        nt.links.new(mx.outputs[0], ramp_col.inputs["Fac"])
+        return ramp_col.outputs["Color"], fine.outputs["Fac"]
+    if kind == "paving":
+        vo = N("ShaderNodeTexVoronoi"); vo.feature = "DISTANCE_TO_EDGE"; vo.inputs["Scale"].default_value = 1.6
+        vc = N("ShaderNodeTexVoronoi"); vc.inputs["Scale"].default_value = 1.6
+        nt.links.new(vec, vo.inputs["Vector"]); nt.links.new(vec, vc.inputs["Vector"])
+        gap = N("ShaderNodeMapRange"); gap.inputs["From Min"].default_value = 0.0; gap.inputs["From Max"].default_value = 0.08
+        nt.links.new(vo.outputs["Distance"], gap.inputs["Value"])
+        stone = N("ShaderNodeValToRGB"); stone.color_ramp.elements[0].color = hexrgb("#a89a86"); stone.color_ramp.elements[1].color = hexrgb("#d9ccb6")
+        nt.links.new(vc.outputs["Color"], stone.inputs["Fac"])
+        mix = N("ShaderNodeMix"); mix.data_type = "RGBA"
+        nt.links.new(gap.outputs["Result"], mix.inputs["Factor"])
+        mix.inputs[6].default_value = hexrgb("#6e6458")
+        nt.links.new(stone.outputs["Color"], mix.inputs[7])
+        return mix.outputs[2], gap.outputs["Result"]
+    if kind == "brick":
+        br = N("ShaderNodeTexBrick"); br.inputs["Scale"].default_value = 1.0
+        br.inputs["Mortar Size"].default_value = 0.025; br.inputs["Brick Width"].default_value = 0.5; br.inputs["Row Height"].default_value = 0.2
+        br.inputs["Color1"].default_value = hexrgb("#b5b5b5"); br.inputs["Color2"].default_value = hexrgb("#8e8e8e")
+        br.inputs["Mortar"].default_value = hexrgb("#e6e6e6")
+        nt.links.new(vec, br.inputs["Vector"])
+        return br.outputs["Color"], br.outputs["Fac"]
+    # wood
+    wv = N("ShaderNodeTexWave"); wv.wave_type = "BANDS"; wv.inputs["Scale"].default_value = 2.0
+    wv.inputs["Distortion"].default_value = 6.0; wv.inputs["Detail"].default_value = 4
+    nt.links.new(vec, wv.inputs["Vector"])
+    cr.elements[0].color, cr.elements[1].color = hexrgb("#5a5a5a"), hexrgb("#a0a0a0")
+    nt.links.new(wv.outputs["Fac"], ramp_col.inputs["Fac"])
+    return ramp_col.outputs["Color"], wv.outputs["Fac"]
+
+
+SET_SURF = {  # set material name -> (kind, texture size in studs)
+    "benchwood": ("wood", 3.0), "planter": ("wood", 3.0), "hay": ("wood", 4.0),
+    "bld0": ("brick", 3.0), "bld1": ("brick", 3.0), "bld2": ("brick", 3.0), "bld3": ("brick", 3.0), "bld4": ("brick", 3.0),
+    "hill": ("grass", 10.0),
+}
+
+
+def style_materials(use_tex):
+    for m in bpy.data.materials:
+        if m.node_tree is None:
+            continue
+        base = m.name.split(".")[0]
+        b = bsdf_of(m)
+        if b is None:
+            continue
+        if base in SET_SURF:
+            kind, sc = SET_SURF[base]
+            col = tuple(b.inputs["Base Color"].default_value)
+            pbr_surface(m, kind, sc, overlay=col, use_tex=use_tex, bump=0.25 if kind != "grass" else 0.4)
+        elif base.startswith("act_"):
+            # Roblox plastic: a touch more specular sheen; skin stays matte-ish (never yellow: colours come from the bake)
+            setp(b.inputs["Specular IOR Level"], default_value=0.45)
+        if m.blend_method == "BLEND" or base.startswith("dyn_"):
+            setp(m, surface_render_method="DITHERED", use_transparent_shadow=True)
+            if base.startswith("dyn_"):  # face decals / screens: no shadow of their own
+                setp(m, shadow_method="NONE")
+
+
+def add_ground(use_tex):
+    """Plaza disc (paving) + grass field, like web/scene.js ground()."""
+    bpy.ops.mesh.primitive_circle_add(vertices=96, radius=60, fill_type="NGON", location=(0, 0, 0.0))
+    plaza = bpy.context.object; plaza.name = "Plaza"
+    mp = bpy.data.materials.new("plaza"); use_nodes(mp)
+    pbr_surface(mp, "paving", 5.0, tint=hexrgb("#f0e2cc"), use_tex=use_tex, bump=0.5, rough=0.85)
+    plaza.data.materials.append(mp)
+    bpy.ops.mesh.primitive_plane_add(size=800, location=(0, 0, -0.02))
+    grass = bpy.context.object; grass.name = "Grass"
+    mg = bpy.data.materials.new("grass"); use_nodes(mg)
+    pbr_surface(mg, "grass", 6.0, tint=hexrgb("#c8f0a0"), use_tex=use_tex, bump=0.5, rough=0.95)
+    grass.data.materials.append(mg)
+
+
+# ------------------------------------------------------------------ world / light / camera
+LOOKS = {  # mirrors web/scene.js LOOKS.sunny_day (Three.js directions)
+    "sunny_day": {"sun_dir": [-0.5, 0.8, 0.55], "sun_col": "#fff2e0", "sun_w": 4.2, "sky_w": 0.32,
+                  "rim_dir": [0.55, 0.45, -0.7], "rim_col": "#ffe0b0", "rim_w": 1.6,
+                  "fog": "#f1e4cf", "fog_range": [120, 420], "cloud": "#ffffff", "cloud_shadow": "#b9c9de", "cloud_k": 1.6,
+                  "sky_top": "#2f7fe0", "sky_hor": "#bfe0fb", "sky_k": 1.0, "amb_neutral": 0.55, "amb_col": "#e8e2d8"},
+}
+
+
+def build_world(look, hdri, mode="toon"):
+    w = bpy.data.worlds.new("Sky")
+    bpy.context.scene.world = w
+    use_nodes(w)
+    nt = w.node_tree
+    nt.nodes.clear()
+    N = nt.nodes.new
+    out = N("ShaderNodeOutputWorld")
+    bg = N("ShaderNodeBackground")
+    nt.links.new(bg.outputs[0], out.inputs[0])
+    if hdri:
+        tc = N("ShaderNodeTexCoord")
+        env = N("ShaderNodeTexEnvironment")
+        env.image = bpy.data.images.load(os.path.abspath(hdri))
+        nt.links.new(tc.outputs["Generated"], env.inputs["Vector"])
+        nt.links.new(env.outputs["Color"], bg.inputs["Color"])
+        bg.inputs["Strength"].default_value = 1.0
+        return
+    d = three_dir(look["sun_dir"])
+    tc = N("ShaderNodeTexCoord")
+    sep = N("ShaderNodeSeparateXYZ")
+    nt.links.new(tc.outputs["Generated"], sep.inputs[0])
+    if mode == "physical":  # Blender's physical sky (5.x multiple scattering / Nishita), dimmed to sit under the sun lamp
+        sky = N("ShaderNodeTexSky")
+        for t in ("MULTIPLE_SCATTERING", "NISHITA", "HOSEK_WILKIE"):
+            try:
+                sky.sky_type = t
+                break
+            except TypeError:
+                continue
+        setp(sky, sun_disc=False, sun_elevation=math.asin(d.z), sun_rotation=math.atan2(d.x, d.y) % (2 * math.pi),
+             altitude=200.0, air_density=1.0, aerosol_density=0.6, ozone_density=1.0, sun_direction=d)
+        skyk = N("ShaderNodeMixRGB"); skyk.blend_type = "MULTIPLY"; skyk.inputs[0].default_value = 1.0
+        nt.links.new(sky.outputs["Color"], skyk.inputs[1]); skyk.inputs[2].default_value = (look["sky_w"],) * 3 + (1,)
+        sky_col = skyk.outputs[0]
+    else:  # toon sky like the Three.js dome: saturated horizon -> zenith gradient + a warm glow round the sun
+        up = N("ShaderNodeMath"); up.operation = "MAXIMUM"; up.inputs[1].default_value = 0.0
+        nt.links.new(sep.outputs["Z"], up.inputs[0])
+        pw = N("ShaderNodeMath"); pw.operation = "POWER"; pw.inputs[1].default_value = 0.6
+        nt.links.new(up.outputs[0], pw.inputs[0])
+        grad = N("ShaderNodeValToRGB")
+        k = look["sky_k"]
+        grad.color_ramp.elements[0].color = (*[v * k for v in hexrgb(look["sky_hor"])[:3]], 1)
+        grad.color_ramp.elements[1].color = (*[v * k for v in hexrgb(look["sky_top"])[:3]], 1)
+        nt.links.new(pw.outputs[0], grad.inputs["Fac"])
+        dot = N("ShaderNodeVectorMath"); dot.operation = "DOT_PRODUCT"; dot.inputs[1].default_value = d
+        nt.links.new(tc.outputs["Generated"], dot.inputs[0])
+        sd = N("ShaderNodeMath"); sd.operation = "MAXIMUM"; sd.inputs[1].default_value = 0.0
+        nt.links.new(dot.outputs["Value"], sd.inputs[0])
+        sp = N("ShaderNodeMath"); sp.operation = "POWER"; sp.inputs[1].default_value = 6.0
+        nt.links.new(sd.outputs[0], sp.inputs[0])
+        glow = N("ShaderNodeMixRGB"); glow.blend_type = "ADD"
+        nt.links.new(sp.outputs[0], glow.inputs[0]); nt.links.new(grad.outputs["Color"], glow.inputs[1])
+        glow.inputs[2].default_value = (*[v * 0.35 * k for v in hexrgb(look["sun_col"])[:3]], 1)
+        sky_col = glow.outputs[0]
+    # puffy Roblox clouds: noise on the dome, like the Three.js sky shader (direction -> planar uv over the horizon)
+    hz = N("ShaderNodeMath"); hz.operation = "ADD"; hz.inputs[1].default_value = 0.12
+    nt.links.new(sep.outputs["Z"], hz.inputs[0])
+    comb = N("ShaderNodeCombineXYZ")
+    for i, ax in enumerate("XY"):
+        dv = N("ShaderNodeMath"); dv.operation = "DIVIDE"
+        nt.links.new(sep.outputs[ax], dv.inputs[0]); nt.links.new(hz.outputs[0], dv.inputs[1])
+        nt.links.new(dv.outputs[0], comb.inputs[i])
+    nz = N("ShaderNodeTexNoise"); nz.noise_dimensions = "2D"
+    nz.inputs["Scale"].default_value = 1.1; nz.inputs["Detail"].default_value = 6; nz.inputs["Roughness"].default_value = 0.55
+    nt.links.new(comb.outputs[0], nz.inputs["Vector"])
+    puff = N("ShaderNodeMapRange"); puff.interpolation_type = "SMOOTHSTEP"
+    puff.inputs["From Min"].default_value, puff.inputs["From Max"].default_value = 0.53, 0.66
+    nt.links.new(nz.outputs["Fac"], puff.inputs["Value"])
+    lo = N("ShaderNodeMapRange"); lo.interpolation_type = "SMOOTHSTEP"  # fade in above the horizon
+    lo.inputs["From Min"].default_value, lo.inputs["From Max"].default_value = 0.0, 0.12
+    nt.links.new(sep.outputs["Z"], lo.inputs["Value"])
+    hi = N("ShaderNodeMapRange"); hi.interpolation_type = "SMOOTHSTEP"  # and out towards the zenith
+    hi.inputs["From Min"].default_value, hi.inputs["From Max"].default_value = 0.9, 0.55
+    nt.links.new(sep.outputs["Z"], hi.inputs["Value"])
+    m1 = N("ShaderNodeMath"); m1.operation = "MULTIPLY"
+    nt.links.new(puff.outputs[0], m1.inputs[0]); nt.links.new(lo.outputs[0], m1.inputs[1])
+    m2 = N("ShaderNodeMath"); m2.operation = "MULTIPLY"
+    nt.links.new(m1.outputs[0], m2.inputs[0]); nt.links.new(hi.outputs[0], m2.inputs[1])
+    # cloud colour: lit white with a blue-grey underside (second noise sample shifted towards the sun)
+    nz2 = N("ShaderNodeTexNoise"); nz2.noise_dimensions = "2D"
+    nz2.inputs["Scale"].default_value = 1.1; nz2.inputs["Detail"].default_value = 6; nz2.inputs["Roughness"].default_value = 0.55
+    off = N("ShaderNodeVectorMath"); off.operation = "ADD"; off.inputs[1].default_value = (d.x * 0.12, d.y * 0.12, 0)
+    nt.links.new(comb.outputs[0], off.inputs[0]); nt.links.new(off.outputs[0], nz2.inputs["Vector"])
+    shade = N("ShaderNodeValToRGB")
+    shade.color_ramp.elements[0].position, shade.color_ramp.elements[1].position = 0.5, 0.7
+    shade.color_ramp.elements[0].color = (*[v * look["cloud_k"] for v in hexrgb(look["cloud"])[:3]], 1)
+    shade.color_ramp.elements[1].color = (*[v * look["cloud_k"] * 0.8 for v in hexrgb(look["cloud_shadow"])[:3]], 1)
+    nt.links.new(nz2.outputs["Fac"], shade.inputs["Fac"])
+    mix = N("ShaderNodeMixRGB")
+    nt.links.new(m2.outputs[0], mix.inputs[0]); nt.links.new(sky_col, mix.inputs[1]); nt.links.new(shade.outputs[0], mix.inputs[2])
+    # the camera sees the saturated sky; the light it throws on the scene is half neutral warm white, so white hair
+    # and shirts stay white instead of going blue (Three.js uses a pale hemisphere light for the same job)
+    amb = N("ShaderNodeMixRGB"); amb.inputs[0].default_value = look["amb_neutral"]
+    nt.links.new(mix.outputs[0], amb.inputs[1]); amb.inputs[2].default_value = hexrgb(look["amb_col"])
+    lp = N("ShaderNodeLightPath")
+    cam = N("ShaderNodeMixRGB")
+    nt.links.new(lp.outputs["Is Camera Ray"], cam.inputs[0])
+    nt.links.new(amb.outputs[0], cam.inputs[1]); nt.links.new(mix.outputs[0], cam.inputs[2])
+    nt.links.new(cam.outputs[0], bg.inputs["Color"])
+    bg.inputs["Strength"].default_value = 1.0
+
+
+def add_lights(look):
+    def sun(name, d3, col, w, angle, shadow=True):
+        ld = bpy.data.lights.new(name, "SUN")
+        ld.color = hexrgb(col)[:3]
+        ld.energy = w
+        ld.angle = math.radians(angle)
+        setp(ld, use_shadow=shadow, shadow_cascade_max_distance=120.0, shadow_maximum_resolution=0.01,
+             use_shadow_jitter=True, shadow_jitter_overblur=10.0, shadow_filter_radius=1.5)
+        ob = bpy.data.objects.new(name, ld)
+        bpy.context.scene.collection.objects.link(ob)
+        ob.rotation_mode = "QUATERNION"
+        ob.rotation_quaternion = (-three_dir(d3)).to_track_quat("-Z", "Y")
+        return ob
+    sun("Sun", look["sun_dir"], look["sun_col"], look["sun_w"], 2.5)
+    sun("Rim", look["rim_dir"], look["rim_col"], look["rim_w"], 6.0, shadow=False)
+
+
+def make_camera(shot, fstop):
+    cd = bpy.data.cameras.new("Cam")
+    cd.sensor_fit = "VERTICAL"
+    cd.sensor_height = 24.0
+    cd.clip_start, cd.clip_end = 0.1, 1200
+    cd.dof.use_dof = fstop > 0
+    cd.dof.aperture_fstop = max(fstop, 0.1)
+    cd.dof.aperture_blades = 0
+    cam = bpy.data.objects.new("Cam", cd)
+    bpy.context.scene.collection.objects.link(cam)
+    bpy.context.scene.camera = cam
+    return cam
+
+
+def compositor(scene, look, bloom=True, haze=False):
+    """Bloom on bright bits (bulbs, glints) + optional distance haze from the mist pass (--haze; off by default: the
+    sets sit well inside the haze range, and the mist maths + glare crashed bpy 5.3 on CPU on the 2nd frame here).
+    Blender 5.x compositor node group, with a 4.x fallback (scene.node_tree)."""
+    if hasattr(scene, "compositing_node_group"):
+        nt = bpy.data.node_groups.new("Post", "CompositorNodeTree")
+        nt.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+        scene.compositing_node_group = nt
+        out_in = nt.nodes.new("NodeGroupOutput").inputs[0]
+        math_id, mix_id = "ShaderNodeMath", "ShaderNodeMix"
+    else:
+        scene.use_nodes = True
+        nt = scene.node_tree
+        nt.nodes.clear()
+        out_in = nt.nodes.new("CompositorNodeComposite").inputs["Image"]
+        math_id, mix_id = "CompositorNodeMath", "CompositorNodeMixRGB"
+    rl = nt.nodes.new("CompositorNodeRLayers")
+    last = rl.outputs["Image"]
+    if haze:
+        scene.view_layers[0].use_pass_mist = True
+        ms = scene.world.mist_settings
+        ms.start, ms.depth, ms.falloff = look["fog_range"][0], look["fog_range"][1] - look["fog_range"][0], "LINEAR"
+        fog = nt.nodes.new(mix_id)
+        if mix_id == "ShaderNodeMix":
+            fog.data_type = "RGBA"
+            a_in, b_in, f_in, f_out = fog.inputs[6], fog.inputs[7], fog.inputs["Factor"], fog.outputs[2]
+        else:
+            a_in, b_in, f_in, f_out = fog.inputs[1], fog.inputs[2], fog.inputs[0], fog.outputs[0]
+        fm = nt.nodes.new(math_id); fm.operation = "MULTIPLY"; fm.inputs[1].default_value = 0.55
+        sk = nt.nodes.new(math_id); sk.operation = "LESS_THAN"; sk.inputs[1].default_value = 0.999  # no haze on the sky
+        fk = nt.nodes.new(math_id); fk.operation = "MULTIPLY"
+        nt.links.new(rl.outputs["Mist"], fm.inputs[0]); nt.links.new(rl.outputs["Mist"], sk.inputs[0])
+        nt.links.new(fm.outputs[0], fk.inputs[0]); nt.links.new(sk.outputs[0], fk.inputs[1]); nt.links.new(fk.outputs[0], f_in)
+        nt.links.new(last, a_in)
+        b_in.default_value = (*[v * 1.6 for v in hexrgb(look["fog"])[:3]], 1)
+        last = f_out
+    if bloom:
+        g = nt.nodes.new("CompositorNodeGlare")
+        if "Type" in g.inputs:
+            g.inputs["Type"].default_value = "Bloom"
+            g.inputs["Quality"].default_value = "High"
+            g.inputs["Threshold"].default_value = 1.0
+            g.inputs["Strength"].default_value = 0.35
+            g.inputs["Size"].default_value = 0.6
+        else:
+            setp(g, glare_type="BLOOM", quality="HIGH", threshold=1.0, mix=-0.65, size=7)
+        nt.links.new(last, g.inputs["Image"])
+        last = g.outputs["Image"]
+    nt.links.new(last, out_in)
+
+
+def setup_render(scene, a, shot, size):
+    r = scene.render
+    r.resolution_x, r.resolution_y = size
+    r.resolution_percentage = 100
+    r.fps = shot.get("fps", 30)
+    r.image_settings.file_format = "JPEG" if a.jpg else "PNG"
+    if a.jpg:
+        r.image_settings.quality = 95
+    r.film_transparent = False
+    setp(r, use_motion_blur=a.motion_blur, motion_blur_shutter=0.5)
+    vs = scene.view_settings
+    for vt, lk in (("AgX", "AgX - Punchy"), ("AgX", "AgX - Medium High Contrast"), ("Filmic", "Medium High Contrast")):
+        try:
+            vs.view_transform = vt
+            vs.look = lk
+            break
+        except TypeError:
+            continue
+    vs.exposure = 0.0
+    if a.engine == "cycles":
+        r.engine = "CYCLES"
+        cy = scene.cycles
+        cy.samples = a.samples
+        cy.use_denoising = True
+        cy.device = "GPU" if a.device.upper() != "CPU" else "CPU"
+        if cy.device == "GPU":
+            prefs = bpy.context.preferences.addons["cycles"].preferences
+            prefs.compute_device_type = a.device.upper()
+            prefs.get_devices()
+            for d in prefs.devices:
+                d.use = d.type != "CPU"
+        cy.max_bounces = 4
+        return
+    r.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in [e.identifier for e in r.bl_rna.properties["engine"].enum_items] else "BLENDER_EEVEE"
+    e = scene.eevee
+    setp(e, taa_render_samples=a.samples, use_shadows=True, shadow_ray_count=2, shadow_step_count=8,
+         use_raytracing=True, ray_tracing_method="SCREEN", fast_gi_method="GLOBAL_ILLUMINATION", use_fast_gi=True,
+         fast_gi_distance=4.0, fast_gi_quality=0.5, fast_gi_resolution="2", gi_diffuse_bounces=2,
+         use_gtao=True, gtao_distance=2.0, use_bloom=False, use_soft_shadows=True, shadow_cube_size="1024",
+         shadow_cascade_size="4096", bokeh_max_size=60.0, motion_blur_steps=2, use_overscan=True, overscan_size=3.0,
+         shadow_resolution_scale=1.0)
+    rto = getattr(e, "ray_tracing_options", None)
+    if rto:
+        setp(rto, resolution_scale="2", use_denoise=True, screen_trace_quality=0.5)
+
+
+# ------------------------------------------------------------------ replay
+def mat3(e):
+    """12 numbers (Three.js column-major affine) -> Blender local matrix."""
+    M = Matrix(((e[0], e[3], e[6], e[9]), (e[1], e[4], e[7], e[10]), (e[2], e[5], e[8], e[11]), (0, 0, 0, 1)))
+    return C @ M @ CI
+
+
+def actor_fx_nodes(actor_id):
+    """Gray drain + gold rim glow on every material of one actor (like fx.js patchMaterial)."""
+    hooks = []
+    for m in bpy.data.materials:
+        if not m.name.startswith("act_" + actor_id + "__") or m.node_tree is None:
+            continue
+        nt = m.node_tree
+        b = bsdf_of(m)
+        if not b:
+            continue
+        src = b.inputs["Base Color"].links[0].from_socket if b.inputs["Base Color"].links else None
+        hsv = nt.nodes.new("ShaderNodeHueSaturation")
+        if src:
+            nt.links.new(src, hsv.inputs["Color"])
+        else:
+            hsv.inputs["Color"].default_value = b.inputs["Base Color"].default_value
+        nt.links.new(hsv.outputs[0], b.inputs["Base Color"])
+        lw = nt.nodes.new("ShaderNodeLayerWeight")
+        pw = nt.nodes.new("ShaderNodeMath"); pw.operation = "POWER"; pw.inputs[1].default_value = 2.0
+        nt.links.new(lw.outputs["Facing"], pw.inputs[0])
+        gm = nt.nodes.new("ShaderNodeMath"); gm.operation = "MULTIPLY"; gm.inputs[1].default_value = 0.0
+        nt.links.new(pw.outputs[0], gm.inputs[0])
+        b.inputs["Emission Color"].default_value = hexrgb("#ffc23a")
+        nt.links.new(gm.outputs[0], b.inputs["Emission Strength"])
+        hooks.append((hsv, gm))
+    return hooks
+
+
+class Replay:
+    def __init__(self, bdir, data, cam, fstop):
+        self.d = data
+        self.cam = cam
+        self.fstop = fstop
+        self.frames = {round(F["f"]): F for F in data["frames"]}
+        self.keys = sorted(self.frames)
+        objs = {o.name: o for o in bpy.data.objects}
+        self.moving = [objs.get(n) for n in data["moving"]]
+        miss = sum(o is None for o in self.moving)
+        if miss:
+            print(f"warning: {miss} moving nodes not found in the imported scene")
+        for o in self.moving:
+            if o is not None:
+                o.matrix_parent_inverse = Matrix.Identity(4)
+        for F in data["frames"]:  # decompose once
+            F["_m"] = [mat3(e).decompose() for e in F["m"]]
+        self.images = {k: bpy.data.images.load(os.path.join(bdir, v), check_existing=True) for k, v in data["images"].items()}
+        self.dyn = {}
+        for name in (data["frames"][0]["dyn"] if data["frames"] else {}):
+            m = bpy.data.materials.get("dyn_" + name)
+            n = m and next((x for x in m.node_tree.nodes if x.type == "TEX_IMAGE"), None)
+            if n:
+                self.dyn[name] = n
+        fx_ids = {k for F in data["frames"] for k in F["fx"]}
+        self.fx = {aid: actor_fx_nodes(aid) for aid in fx_ids}
+
+    def apply(self, fr):
+        k = self.keys
+        f = min(max(fr, k[0]), k[-1])
+        i0 = max(x for x in k if x <= f)
+        i1 = min(x for x in k if x >= f)
+        A, B = self.frames[i0], self.frames[i1]
+        x = 0.0 if i1 == i0 else (f - i0) / (i1 - i0)
+        for o, (la, qa, sa), (lb, qb, sb) in zip(self.moving, A["_m"], B["_m"]):
+            if o is None:
+                continue
+            o.matrix_basis = Matrix.LocRotScale(la.lerp(lb, x), qa.slerp(qb, x), sa.lerp(sb, x))
+        ca, cb = A["cam"], B["cam"]
+        pos = Vector(ca["pos"]).lerp(Vector(cb["pos"]), x)
+        q = Quaternion((ca["quat"][3], *ca["quat"][:3])).slerp(Quaternion((cb["quat"][3], *cb["quat"][:3])), x)
+        M = C @ Matrix.LocRotScale(pos, q, Vector((1, 1, 1)))
+        self.cam.matrix_world = M
+        fov = math.radians(ca["fov"] + (cb["fov"] - ca["fov"]) * x)
+        self.cam.data.lens = 12.0 / math.tan(fov / 2)
+        self.cam.data.dof.focus_distance = ca["focus"] + (cb["focus"] - ca["focus"]) * x
+        F = A if x < 0.5 else B
+        for name, node in self.dyn.items():
+            img = self.images.get(F["dyn"].get(name))
+            if img is not None and node.image != img:
+                node.image = img
+        for aid, hooks in self.fx.items():
+            gray, glow = F["fx"].get(aid, [0, 0])
+            for hsv, gm in hooks:
+                hsv.inputs["Saturation"].default_value = 1 - gray
+                hsv.inputs["Value"].default_value = 1 - 0.15 * gray
+                gm.inputs[1].default_value = glow * 1.6
+
+
+# ------------------------------------------------------------------ main
+def main():
+    a = parse()
+    t_start = time.time()
+    with open(a.shot, encoding="utf-8") as fh:
+        shot = json.load(fh)
+    total = round(shot["duration"] * shot["fps"])
+    f0, f1 = (int(v) for v in (a.frames or f"0-{total - 1}").split("-"))
+    bdir, data = ensure_bake(a, shot, f0, f1)
+    W, H = shot.get("size", [1080, 1920])
+    if a.res:
+        if "x" in a.res:
+            W, H = (int(v) for v in a.res.split("x"))
+        else:
+            W, H = round(W * float(a.res)), round(H * float(a.res))
+    out = os.path.abspath(a.out or os.path.join(ROOT, "out", "eevee", shot["name"]))
+    os.makedirs(out, exist_ok=True)
+
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    scene = bpy.context.scene
+    t = time.time()
+    bpy.ops.import_scene.gltf(filepath=os.path.join(bdir, "scene.glb"))
+    print(f"imported bake in {time.time() - t:.1f} s ({len(bpy.data.objects)} objects)")
+    for o in list(bpy.data.objects):  # importer may add a camera / lights from the bake: drop them
+        if o.type in ("CAMERA", "LIGHT"):
+            bpy.data.objects.remove(o)
+    look = LOOKS.get(a.look, LOOKS["sunny_day"])
+    use_tex = not a.no_textures
+    if use_tex and not os.path.isdir(TEXDIR):
+        print("note: blender/textures/ missing (run blender/fetch_textures.py); using procedural materials")
+    style_materials(use_tex)
+    add_ground(use_tex)
+    build_world(look, a.hdri, a.sky)
+    add_lights(look)
+    bokeh = data.get("camera", {}).get("bokeh", 4)
+    fstop = a.fstop if a.fstop is not None else (0 if bokeh <= 0 else max(0.5, 5.6 / bokeh))
+    cam = make_camera(shot, fstop)
+    setup_render(scene, a, shot, (W, H))
+    compositor(scene, look, bloom=not a.no_bloom, haze=a.haze)
+    rp = Replay(bdir, data, cam, fstop)
+    scene.frame_start, scene.frame_end = f0, f1
+
+    def on_frame(sc, *_):
+        rp.apply(sc.frame_current + sc.frame_subframe)
+    bpy.app.handlers.frame_change_pre.append(on_frame)
+    if a.save_blend:
+        scene.frame_set(f0)
+        bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(a.save_blend))
+    print(f"scene built in {time.time() - t_start:.1f} s; rendering {f0}-{f1} at {W}x{H}, {a.engine}, {a.samples} samples, f/{fstop:.2f}")
+    times = []
+    ext = ".jpg" if a.jpg else ".png"
+    for f in range(f0, f1 + 1):
+        t = time.time()
+        path = os.path.join(out, f"{shot['name']}_{f:04d}{ext}")
+        if a.skip_existing and os.path.exists(path):
+            continue
+        scene.frame_set(f)
+        scene.render.filepath = path
+        bpy.ops.render.render(write_still=True)
+        times.append(time.time() - t)
+        print(f"frame {f}: {times[-1]:.1f} s")
+    if not times:
+        print("done: nothing to render (all frames exist)")
+        return
+    steady = times[1:] or times
+    print(f"done: {len(times)} frames, first {times[0]:.1f} s (includes shader compile), "
+          f"then {sum(steady) / len(steady):.1f} s/frame -> {out}")
+
+
+if __name__ == "__main__":
+    main()
