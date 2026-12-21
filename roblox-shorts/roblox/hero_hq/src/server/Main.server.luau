@@ -37,6 +37,7 @@ local QuestService = require(script.Parent.games.QuestService)
 step("GlowService", GlowService.init)
 step("StarService", StarService.init)
 step("QuestService", QuestService.init)
+step("HeroPark", require(script.Parent.world.HeroPark).init)
 step("City", require(script.Parent.city.City).init)
 step("FilmService", require(script.Parent.FilmService).init)
 
