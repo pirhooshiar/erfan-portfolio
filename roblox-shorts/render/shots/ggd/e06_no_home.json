@@ -1,0 +1,121 @@
+{
+ "name": "e06_no_home",
+ "duration": 1.62,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "ggd/sky_city",
+ "light": "sky_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 57.46,
+ "t_end": 58.78,
+ "saturation": 0.1,
+ "actors": [
+  {
+   "id": "x75_2",
+   "asset": "cast/crowd_06",
+   "pos": [
+    -2.0,
+    0,
+    6.0
+   ],
+   "rotY": 20,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "neutral"
+    },
+    {
+     "t": 0.99,
+     "face": "confused"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.9900000000000002,
+   "scale": 0.82,
+   "wear": {
+    "skin": "#a8704c",
+    "hair": "#a4522a",
+    "acc": "#dcdde4",
+    "acc2": "#6a6e78",
+    "top": {
+     "style": "hoodie",
+     "color": "#e6e4e0",
+     "trim": "#b8bcc4",
+     "graphic": null,
+     "string": "#ffffff",
+     "cuff": "#c8ccd2",
+     "shirt": "#ffffff",
+     "tee": "#ffffff"
+    },
+    "pants": {
+     "style": "slacks",
+     "color": "#c8cad0"
+    },
+    "shoes": {
+     "color": "#f2f2f2",
+     "sole": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "lashes": false
+    }
+   },
+   "look": [
+    {
+     "t": 0,
+     "yaw": -10,
+     "pitch": -6
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "x75_2.Head",
+    "off": [
+     0.0,
+     -0.55,
+     0
+    ],
+    "orbit": [
+     30,
+     5.0,
+     5.6
+    ],
+    "fov": 40
+   },
+   {
+    "t": 1.62,
+    "look": "x75_2.Head",
+    "off": [
+     0.0,
+     -0.55,
+     0
+    ],
+    "orbit": [
+     30,
+     5.0,
+     4.8
+    ],
+    "fov": 40,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.1,
+  "focus": "x75_2.Head",
+  "bokeh": 0
+ }
+}

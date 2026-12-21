@@ -20,7 +20,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
-BLENDER_LOOKS = ("sunny_day", "snow_day", "night_town", "night_room", "lair", "golden_hour")  # = eevee_shot.py LOOKS
+BLENDER_LOOKS = ("sunny_day", "snow_day", "night_town", "night_room", "lair", "golden_hour", "sky_day", "sky_storm", "sky_rain", "sky_dusk")  # = eevee_shot.py LOOKS
 
 
 def main():

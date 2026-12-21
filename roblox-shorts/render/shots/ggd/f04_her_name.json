@@ -1,0 +1,152 @@
+{
+ "name": "f04_her_name",
+ "duration": 1.08,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "ggd/sky_city",
+ "light": "sky_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 66.0,
+ "t_end": 66.78,
+ "saturation": 0.1,
+ "actors": [
+  {
+   "id": "blokko",
+   "asset": "cast/blokko",
+   "wear": {
+    "skin": "#e9b98e",
+    "hair": "#6b3e22",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#d23a2e",
+     "string": "#b82a20",
+     "cuff": "#b83026"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3e5f9a"
+    },
+    "shoes": {
+     "color": "#f4f4f2",
+     "sole": "#e8e6e0",
+     "toe": "#ffffff",
+     "stripe": "#e8352c",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -3.0,
+    0,
+    9.0
+   ],
+   "rotY": 130,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "take_hand"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 0
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "relieved"
+    },
+    {
+     "t": 0.39,
+     "face": "happy"
+    }
+   ],
+   "talk": [
+    [
+     0.08,
+     0.16,
+     1
+    ],
+    [
+     0.18,
+     0.3,
+     1
+    ],
+    [
+     0.32,
+     0.4,
+     1
+    ],
+    [
+     0.44,
+     0.72,
+     1
+    ],
+    [
+     0.86,
+     0.96,
+     1
+    ],
+    [
+     1.0,
+     1.08,
+     2
+    ]
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "blokko.Head",
+    "off": [
+     0.0,
+     -0.55,
+     0
+    ],
+    "orbit": [
+     150,
+     5.0,
+     5.4
+    ],
+    "fov": 40
+   },
+   {
+    "t": 1.08,
+    "look": "blokko.Head",
+    "off": [
+     0.0,
+     -0.55,
+     0
+    ],
+    "orbit": [
+     150,
+     5.0,
+     4.9
+    ],
+    "fov": 40,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.1,
+  "focus": "blokko.Head",
+  "bokeh": 0
+ }
+}

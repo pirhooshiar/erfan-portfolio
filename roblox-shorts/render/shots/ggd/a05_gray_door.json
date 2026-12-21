@@ -1,0 +1,119 @@
+{
+ "name": "a05_gray_door",
+ "duration": 1.04,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "ggd/square",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 4.44,
+ "t_end": 5.18,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -6.0,
+    9.4,
+    -10.2
+   ],
+   "color": "#ffc24a",
+   "intensity": 16.0,
+   "dist": 16
+  },
+  {
+   "pos": [
+    6.0,
+    9.4,
+    -10.2
+   ],
+   "color": "#8fb0ff",
+   "intensity": 54.0,
+   "dist": 16
+  }
+ ],
+ "props": [
+  {
+   "id": "gold_l",
+   "asset": "ggd/gold_l",
+   "pos": [
+    -8.5,
+    0.6,
+    -12.0
+   ],
+   "rot": [
+    0,
+    -0.0,
+    0
+   ]
+  },
+  {
+   "id": "gold_r",
+   "asset": "ggd/gold_r",
+   "pos": [
+    -8.5,
+    0.6,
+    -12.0
+   ],
+   "rot": [
+    0,
+    -0.0,
+    0
+   ]
+  },
+  {
+   "id": "gray",
+   "asset": "ggd/gray_leaf",
+   "pos": [
+    8.5,
+    0.6,
+    -12.0
+   ],
+   "rot": [
+    0,
+    0.0,
+    0
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     8.2,
+     4.8,
+     4.0
+    ],
+    "target": [
+     6.0,
+     5.6,
+     -12.0
+    ],
+    "fov": 44,
+    "roll": 0
+   },
+   {
+    "t": 1.04,
+    "pos": [
+     8.01,
+     4.87,
+     2.61
+    ],
+    "target": [
+     6.0,
+     5.6,
+     -12.0
+    ],
+    "fov": 44,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.15,
+  "bokeh": 0
+ }
+}

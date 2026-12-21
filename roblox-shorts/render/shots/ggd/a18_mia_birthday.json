@@ -1,0 +1,122 @@
+{
+ "name": "a18_mia_birthday",
+ "duration": 1.02,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "ggd/room",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 16.6,
+ "t_end": 17.32,
+ "saturation": 0.1,
+ "setStrip": "^WinLit",
+ "actors": [
+  {
+   "id": "mia",
+   "asset": "cast/mia_ggd",
+   "wear": {
+    "skin": "#c68b62",
+    "hair": "#1fb5a8",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#8b5cf6",
+     "trim": "#7446e0"
+    },
+    "pants": {
+     "style": "track",
+     "color": "#3b6fd1",
+     "trim": "#3b6fd1"
+    },
+    "shoes": {
+     "color": "#ff5fa2",
+     "sole": "#ffffff",
+     "toe": "#ff7fb6",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": true
+    }
+   },
+   "pos": [
+    3.0,
+    0.1,
+    -4.5
+   ],
+   "rotY": -10,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "sit"
+    }
+   ],
+   "gait": false,
+   "look": [
+    {
+     "t": 0,
+     "yaw": 10,
+     "pitch": 0
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "starry_eyes"
+    },
+    {
+     "t": 0.75,
+     "face": "yell_happy"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "mia.Head",
+    "off": [
+     0.0,
+     -0.55,
+     0
+    ],
+    "orbit": [
+     -20,
+     5.0,
+     5.4
+    ],
+    "fov": 40
+   },
+   {
+    "t": 1.02,
+    "look": "mia.Head",
+    "off": [
+     0.0,
+     -0.55,
+     0
+    ],
+    "orbit": [
+     -20,
+     5.0,
+     4.9
+    ],
+    "fov": 40,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.12,
+  "focus": "mia.Head",
+  "bokeh": 0
+ }
+}

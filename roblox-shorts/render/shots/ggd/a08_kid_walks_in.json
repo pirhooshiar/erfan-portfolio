@@ -1,0 +1,191 @@
+{
+ "name": "a08_kid_walks_in",
+ "duration": 1.14,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "ggd/square",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 6.52,
+ "t_end": 7.36,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -6.0,
+    9.4,
+    -10.2
+   ],
+   "color": "#ffc24a",
+   "intensity": 12.0,
+   "dist": 16
+  },
+  {
+   "pos": [
+    6.0,
+    9.4,
+    -10.2
+   ],
+   "color": "#8fb0ff",
+   "intensity": 57.6,
+   "dist": 16
+  }
+ ],
+ "props": [
+  {
+   "id": "gold_l",
+   "asset": "ggd/gold_l",
+   "pos": [
+    -8.5,
+    0.6,
+    -12.0
+   ],
+   "rot": [
+    0,
+    -0.0,
+    0
+   ]
+  },
+  {
+   "id": "gold_r",
+   "asset": "ggd/gold_r",
+   "pos": [
+    -8.5,
+    0.6,
+    -12.0
+   ],
+   "rot": [
+    0,
+    -0.0,
+    0
+   ]
+  },
+  {
+   "id": "gray",
+   "asset": "ggd/gray_leaf",
+   "pos": [
+    8.5,
+    0.6,
+    -12.0
+   ],
+   "rot": [
+    0,
+    96,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "xlost",
+   "asset": "cast/crowd_10",
+   "pos": [
+    6.0,
+    0.6,
+    -9.6
+   ],
+   "rotY": -180,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "happy"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.31000000000000005,
+   "scale": 0.82,
+   "move": [
+    {
+     "t": -1,
+     "pos": [
+      5.8,
+      0.6,
+      -6.0
+     ],
+     "rotY": 180
+    },
+    {
+     "t": 0.9689999999999999,
+     "pos": [
+      6.0,
+      0.6,
+      -12.6
+     ],
+     "rotY": 180
+    },
+    {
+     "t": 1.019,
+     "pos": [
+      6.0,
+      -30,
+      -30
+     ],
+     "rotY": 180,
+     "cut": true
+    },
+    {
+     "t": 99,
+     "pos": [
+      6.0,
+      -30,
+      -30
+     ],
+     "rotY": 180
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     2.6,
+     4.4,
+     2.0
+    ],
+    "target": [
+     6.0,
+     4.2,
+     -12.0
+    ],
+    "fov": 44,
+    "roll": 0
+   },
+   {
+    "t": 1.14,
+    "pos": [
+     2.79,
+     4.39,
+     1.22
+    ],
+    "target": [
+     6.0,
+     4.2,
+     -12.0
+    ],
+    "fov": 44,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.15,
+  "focus": [
+   6.0,
+   4.0,
+   -10.0
+  ],
+  "bokeh": 0
+ }
+}

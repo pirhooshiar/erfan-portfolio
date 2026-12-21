@@ -1,0 +1,700 @@
+{
+ "name": "l01_ring",
+ "duration": 1.36,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": null,
+ "light": "sky_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 118.06,
+ "t_end": 119.12,
+ "saturation": 0.1,
+ "props": [
+  {
+   "id": "rush",
+   "asset": "ggd/cloud_rush",
+   "pos": [
+    0.0,
+    -40,
+    0.0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0.0,
+      -40,
+      0.0
+     ]
+    },
+    {
+     "t": 1.36,
+     "pos": [
+      0.0,
+      14.400000000000006,
+      0.0
+     ],
+     "ease": "linear"
+    }
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "blokko",
+   "asset": "cast/blokko",
+   "wear": {
+    "skin": "#e9b98e",
+    "hair": "#6b3e22",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#d23a2e",
+     "string": "#b82a20",
+     "cuff": "#b83026"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3e5f9a"
+    },
+    "shoes": {
+     "color": "#f4f4f2",
+     "sole": "#e8e6e0",
+     "toe": "#ffffff",
+     "stripe": "#e8352c",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    0.0,
+    0,
+    5.2
+   ],
+   "rotY": 0.0,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "fall_ring"
+    }
+   ],
+   "gait": false,
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "big_laugh"
+    },
+    {
+     "t": 0.876,
+     "face": "yell_happy"
+    }
+   ],
+   "talk": [
+    [
+     0.08,
+     0.32,
+     1
+    ],
+    [
+     0.4,
+     0.6,
+     1
+    ],
+    [
+     0.64,
+     0.72,
+     1
+    ],
+    [
+     0.76,
+     1.04,
+     1
+    ],
+    [
+     1.14,
+     1.36,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "mia",
+   "asset": "cast/mia_ggd",
+   "wear": {
+    "skin": "#c68b62",
+    "hair": "#1fb5a8",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#8b5cf6",
+     "trim": "#7446e0"
+    },
+    "pants": {
+     "style": "track",
+     "color": "#3b6fd1",
+     "trim": "#3b6fd1"
+    },
+    "shoes": {
+     "color": "#ff5fa2",
+     "sole": "#ffffff",
+     "toe": "#ff7fb6",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": true
+    }
+   },
+   "pos": [
+    3.0564833119208603,
+    0,
+    4.206888370749727
+   ],
+   "rotY": 36.0,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "fall_ring"
+    }
+   ],
+   "gait": false,
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "big_laugh"
+    },
+    {
+     "t": 1.148,
+     "face": "yell_happy"
+    }
+   ]
+  },
+  {
+   "id": "x90_2",
+   "asset": "cast/crowd_09",
+   "pos": [
+    4.945493884734798,
+    0,
+    1.6068883707497268
+   ],
+   "rotY": 72.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "fall_ring"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "big_laugh"
+    },
+    {
+     "t": 0.92,
+     "face": "yell_happy"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.6400000000000006,
+   "scale": 0.82,
+   "wear": {
+    "skin": "#c68b62",
+    "hair": "#a4522a",
+    "acc": "#f0eee8",
+    "acc2": "#6a6e78",
+    "top": {
+     "style": "tee",
+     "color": "#dcdde4",
+     "trim": "#b8bcc4",
+     "graphic": null,
+     "string": "#ffffff",
+     "cuff": "#c8ccd2",
+     "shirt": "#ffffff",
+     "tee": "#ffffff"
+    },
+    "pants": {
+     "style": "slacks",
+     "color": "#8c8f96"
+    },
+    "shoes": {
+     "color": "#d8d8dc",
+     "sole": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "lashes": false
+    }
+   },
+   "gait": false
+  },
+  {
+   "id": "x90_3",
+   "asset": "cast/crowd_04",
+   "pos": [
+    4.945493884734799,
+    0,
+    -1.6068883707497261
+   ],
+   "rotY": 108.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "fall_ring"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "big_laugh"
+    },
+    {
+     "t": 1.056,
+     "face": "yell_happy"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.009999999999999787,
+   "scale": 0.82,
+   "wear": {
+    "skin": "#a8704c",
+    "hair": "#c99a55",
+    "acc": "#f4f2ee",
+    "acc2": "#6a6e78",
+    "top": {
+     "style": "tee",
+     "color": "#e6e4e0",
+     "trim": "#b8bcc4",
+     "graphic": null,
+     "string": "#ffffff",
+     "cuff": "#c8ccd2",
+     "shirt": "#ffffff",
+     "tee": "#ffffff"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#8c8f96"
+    },
+    "shoes": {
+     "color": "#f2f2f2",
+     "sole": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "lashes": true
+    }
+   },
+   "gait": false
+  },
+  {
+   "id": "x90_4",
+   "asset": "cast/crowd_11",
+   "pos": [
+    3.056483311920861,
+    0,
+    -4.206888370749726
+   ],
+   "rotY": 144.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "fall_ring"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "big_laugh"
+    },
+    {
+     "t": 1.061,
+     "face": "yell_happy"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.3800000000000008,
+   "scale": 0.82,
+   "wear": {
+    "skin": "#8d5a3b",
+    "hair": "#1a1410",
+    "acc": "#d4d6da",
+    "acc2": "#6a6e78",
+    "top": {
+     "style": "tee",
+     "color": "#f4f2ee",
+     "trim": "#b8bcc4",
+     "graphic": null,
+     "string": "#ffffff",
+     "cuff": "#c8ccd2",
+     "shirt": "#ffffff",
+     "tee": "#ffffff"
+    },
+    "pants": {
+     "style": "slacks",
+     "color": "#b4b8c0"
+    },
+    "shoes": {
+     "color": "#d8d8dc",
+     "sole": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "lashes": false
+    }
+   },
+   "gait": false
+  },
+  {
+   "id": "x90_5",
+   "asset": "cast/crowd_06",
+   "pos": [
+    6.368163355566237e-16,
+    0,
+    -5.2
+   ],
+   "rotY": -180.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "fall_ring"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "big_laugh"
+    },
+    {
+     "t": 1.048,
+     "face": "yell_happy"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.75,
+   "scale": 0.82,
+   "wear": {
+    "skin": "#6b4430",
+    "hair": "#c99a55",
+    "acc": "#c2c6cc",
+    "acc2": "#6a6e78",
+    "top": {
+     "style": "track",
+     "color": "#d4d6da",
+     "trim": "#b8bcc4",
+     "graphic": null,
+     "string": "#ffffff",
+     "cuff": "#c8ccd2",
+     "shirt": "#ffffff",
+     "tee": "#ffffff"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#c8cad0"
+    },
+    "shoes": {
+     "color": "#d8d8dc",
+     "sole": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "lashes": false
+    }
+   },
+   "gait": false
+  },
+  {
+   "id": "x90_6",
+   "asset": "cast/crowd_01",
+   "pos": [
+    -3.05648331192086,
+    0,
+    -4.206888370749727
+   ],
+   "rotY": -144.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "fall_ring"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "big_laugh"
+    },
+    {
+     "t": 0.758,
+     "face": "yell_happy"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.120000000000001,
+   "scale": 0.82,
+   "wear": {
+    "skin": "#f3cfb3",
+    "hair": "#3a3a3a",
+    "acc": "#dcdde4",
+    "acc2": "#6a6e78",
+    "top": {
+     "style": "cardigan",
+     "color": "#eceaf2",
+     "trim": "#b8bcc4",
+     "graphic": null,
+     "string": "#ffffff",
+     "cuff": "#c8ccd2",
+     "shirt": "#ffffff",
+     "tee": "#ffffff"
+    },
+    "pants": {
+     "style": "track",
+     "color": "#8c8f96"
+    },
+    "shoes": {
+     "color": "#b0b4bc",
+     "sole": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "lashes": true
+    }
+   },
+   "gait": false
+  },
+  {
+   "id": "x90_7",
+   "asset": "cast/crowd_08",
+   "pos": [
+    -4.945493884734798,
+    0,
+    -1.6068883707497275
+   ],
+   "rotY": -108.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "fall_ring"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "big_laugh"
+    },
+    {
+     "t": 0.854,
+     "face": "yell_happy"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.4900000000000002,
+   "scale": 0.82,
+   "wear": {
+    "skin": "#e9b48f",
+    "hair": "#2b1a14",
+    "acc": "#d4d6da",
+    "acc2": "#6a6e78",
+    "top": {
+     "style": "tee",
+     "color": "#d4d6da",
+     "trim": "#b8bcc4",
+     "graphic": null,
+     "string": "#ffffff",
+     "cuff": "#c8ccd2",
+     "shirt": "#ffffff",
+     "tee": "#ffffff"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#9aa0aa"
+    },
+    "shoes": {
+     "color": "#d8d8dc",
+     "sole": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "lashes": false
+    }
+   },
+   "gait": false
+  },
+  {
+   "id": "x90_8",
+   "asset": "cast/crowd_03",
+   "pos": [
+    -4.945493884734799,
+    0,
+    1.6068883707497257
+   ],
+   "rotY": -72.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "fall_ring"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "big_laugh"
+    },
+    {
+     "t": 1.043,
+     "face": "yell_happy"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.8599999999999994,
+   "scale": 0.82,
+   "wear": {
+    "skin": "#d9a07a",
+    "hair": "#6b3e22",
+    "acc": "#f0eee8",
+    "acc2": "#6a6e78",
+    "top": {
+     "style": "tee",
+     "color": "#c2c6cc",
+     "trim": "#b8bcc4",
+     "graphic": null,
+     "string": "#ffffff",
+     "cuff": "#c8ccd2",
+     "shirt": "#ffffff",
+     "tee": "#ffffff"
+    },
+    "pants": {
+     "style": "track",
+     "color": "#b4b8c0"
+    },
+    "shoes": {
+     "color": "#b0b4bc",
+     "sole": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "lashes": false
+    }
+   },
+   "gait": false
+  },
+  {
+   "id": "x90_9",
+   "asset": "cast/crowd_10",
+   "pos": [
+    -3.0564833119208616,
+    0,
+    4.206888370749726
+   ],
+   "rotY": -36.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "fall_ring"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "big_laugh"
+    },
+    {
+     "t": 0.739,
+     "face": "yell_happy"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.23000000000000043,
+   "scale": 0.82,
+   "wear": {
+    "skin": "#c68b62",
+    "hair": "#2b1a14",
+    "acc": "#eceaf2",
+    "acc2": "#6a6e78",
+    "top": {
+     "style": "cardigan",
+     "color": "#f0eee8",
+     "trim": "#b8bcc4",
+     "graphic": null,
+     "string": "#ffffff",
+     "cuff": "#c8ccd2",
+     "shirt": "#ffffff",
+     "tee": "#ffffff"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#8c8f96"
+    },
+    "shoes": {
+     "color": "#d8d8dc",
+     "sole": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "lashes": true
+    }
+   },
+   "gait": false
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     0.0,
+     17.0,
+     9.0
+    ],
+    "target": [
+     0.0,
+     2.0,
+     0.0
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 1.36,
+    "pos": [
+     0.0,
+     15.6,
+     8.2
+    ],
+    "target": [
+     0.0,
+     2.0,
+     0.0
+    ],
+    "fov": 50,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.25,
+  "bokeh": 0
+ }
+}

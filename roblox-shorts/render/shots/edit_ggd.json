@@ -1,0 +1,1022 @@
+{
+ "name": "gold_gray_door",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "lines": [
+  "In this town, when you turn twelve, you pick a door. The Gold Door gives you everything you ever wanted. The Gray Door? Nobody knows.",
+  "Because nobody who walks through the Gray Door has ever come back.",
+  "Stay to the end for the code to get our friendship bracelet.",
+  "Mia has been my best friend since we were four.",
+  "We made these bracelets in first grade, and we never took them off. Not even in the bath.",
+  "We had a plan. Same birthday week. Gold Door. Together. Then we'd share everything.",
+  "Mia went first. The whole town came to watch.",
+  "She walked up to the Gold Door. Then she stopped.",
+  "She looked back at me and whispered, \"I have to know.\"",
+  "And she walked through the Gray Door.",
+  "It slammed shut. Her mom screamed. And Mia was gone.",
+  "The grown-ups said what they always say. \"Forget her. Pick gold.\"",
+  "Every night that week, I stared at my bracelet.",
+  "On the seventh night, it moved. Like something was pulling it. Up.",
+  "Toward the sky.",
+  "Then it was my turn. The Gold Door opened, and I saw everything. A mansion. A race car. My whole school cheering my name.",
+  "Everyone was yelling, \"Pick gold! Pick gold!\"",
+  "I let go of the handle. And I ran through the gray one.",
+  "I didn't fall. I fell up.",
+  "Through the rain. Through the clouds. Until I landed on a street made of clouds.",
+  "A whole city, floating above the sky. Fifty years of gray kids live up here.",
+  "They have everything they need. Except one thing.",
+  "Nobody up here remembers home.",
+  "Because this city floats on memories. Every gray kid's memories turned into the clouds holding it up.",
+  "And I found Mia. She was building a cloud tower with a big smile.",
+  "I said her name. She looked at me like I was a stranger.",
+  "So the next day, I knocked on her cloud door. She said, \"Who are you?\" I said, \"Your best friend.\" She closed the door.",
+  "So I came back the next day. And the next. And the next.",
+  "I told her about our first sleepover, when she laughed so hard milk came out of her nose.",
+  "The time she ate a whole onion for a dare. The time I cried, and she gave me her last cookie.",
+  "She never remembered. But she started opening the door a little faster.",
+  "Day fifty, I almost didn't go. It was storming, and she had never once said my name.",
+  "But when I got there, she was already waiting at the door.",
+  "Day ninety-nine. She asked, \"Why do you keep coming back?\"",
+  "I said, \"Because you would've done it for me.\"",
+  "Day one hundred. She looked down at her wrist.",
+  "The bracelet was still there. She had never taken it off.",
+  "She said my name.",
+  "And the whole city shook.",
+  "Because when one memory comes back, it stops holding up the clouds.",
+  "The street under us cracked. Then the next one. Then the next.",
+  "Mia grabbed my hand. \"If we remember, we fall.\"",
+  "So we did the scariest thing we could. We told everyone.",
+  "Every gray kid in the city, their mom's voice, their dog's name, their old bedroom.",
+  "One by one, they remembered. And the city started falling.",
+  "Fifty years of kids. Holding hands. Falling through the clouds.",
+  "We landed in the town square. Right in front of the doors.",
+  "And for the first time ever, the Gray Door opened from the other side.",
+  "Moms were running. Dads were crying. Kids who left fifty years ago were hugging their grandkids.",
+  "Mia ran straight to her mom.",
+  "And the Gold Door? It cracked in half. Because nobody wanted it anymore.",
+  "But Mia counted every kid in the square. Then she counted again.",
+  "One kid didn't jump. The very first one. The kid who built the city in the clouds.",
+  "And last night, my bracelet started pulling again.",
+  "Code GRAYDOOR for the friendship bracelet. Would you pick gold, or gray?"
+ ],
+ "voice": {
+  "segments": [
+   [
+    0.0,
+    147.3
+   ]
+  ]
+ },
+ "shots": [
+  {
+   "file": "a01_town_doors.mp4",
+   "dur": 1.6,
+   "in": "cut"
+  },
+  {
+   "file": "a02_you_pick.mp4",
+   "dur": 0.7333,
+   "in": "cut"
+  },
+  {
+   "file": "a03_gold_door.mp4",
+   "dur": 0.9,
+   "in": "cut"
+  },
+  {
+   "file": "a04_gold_glow.mp4",
+   "dur": 1.2,
+   "in": "cut"
+  },
+  {
+   "file": "a05_gray_door.mp4",
+   "dur": 0.7334,
+   "in": "cut"
+  },
+  {
+   "file": "a06_gray_cu.mp4",
+   "dur": 0.7,
+   "in": "cut"
+  },
+  {
+   "file": "a07_townsfolk.mp4",
+   "dur": 0.6666,
+   "in": "cut"
+  },
+  {
+   "file": "a08_kid_walks_in.mp4",
+   "dur": 0.8334,
+   "in": "cut"
+  },
+  {
+   "file": "a09_grandma.mp4",
+   "dur": 0.8666,
+   "in": "cut"
+  },
+  {
+   "file": "a10_bracelet_up.mp4",
+   "dur": 0.9334,
+   "in": "cut"
+  },
+  {
+   "file": "a11_both_bracelets.mp4",
+   "dur": 1.4666,
+   "in": "cut"
+  },
+  {
+   "file": "a12_mia_wave.mp4",
+   "dur": 0.5667,
+   "in": "cut"
+  },
+  {
+   "file": "a13_best_friends.mp4",
+   "dur": 1.1667,
+   "in": "cut"
+  },
+  {
+   "file": "a14_wrists.mp4",
+   "dur": 0.9666,
+   "in": "cut"
+  },
+  {
+   "file": "a15_first_grade.mp4",
+   "dur": 1.4334,
+   "in": "cut"
+  },
+  {
+   "file": "a16_bath.mp4",
+   "dur": 0.8333,
+   "in": "cut"
+  },
+  {
+   "file": "a17_plan_bed.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "a18_mia_birthday.mp4",
+   "dur": 0.7333,
+   "in": "cut"
+  },
+  {
+   "file": "a19_gold_together.mp4",
+   "dur": 1.0334,
+   "in": "cut"
+  },
+  {
+   "file": "a20_share.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "a21_mia_steps_up.mp4",
+   "dur": 0.7666,
+   "in": "cut"
+  },
+  {
+   "file": "a22_town_watches.mp4",
+   "dur": 1.3667,
+   "in": "cut"
+  },
+  {
+   "file": "a23_walk_to_gold.mp4",
+   "dur": 1.0333,
+   "in": "cut"
+  },
+  {
+   "file": "a24_she_stops.mp4",
+   "dur": 0.7334,
+   "in": "cut"
+  },
+  {
+   "file": "a25_looks_back.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  },
+  {
+   "file": "a26_whisper.mp4",
+   "dur": 1.0666,
+   "in": "cut"
+  },
+  {
+   "file": "a27_into_gray.mp4",
+   "dur": 1.4667,
+   "in": "cut"
+  },
+  {
+   "file": "a28_slam.mp4",
+   "dur": 0.6667,
+   "in": "cut"
+  },
+  {
+   "file": "a29_mom_screams.mp4",
+   "dur": 1.0666,
+   "in": "cut"
+  },
+  {
+   "file": "a30_gone.mp4",
+   "dur": 0.9,
+   "in": "cut"
+  },
+  {
+   "file": "a31_grownups.mp4",
+   "dur": 1.4334,
+   "in": "cut"
+  },
+  {
+   "file": "a32_pick_gold.mp4",
+   "dur": 1.2,
+   "in": "cut"
+  },
+  {
+   "file": "b01_room_night.mp4",
+   "dur": 0.8333,
+   "in": "cut"
+  },
+  {
+   "file": "b02_stares.mp4",
+   "dur": 0.9667,
+   "in": "cut"
+  },
+  {
+   "file": "b03_twitch.mp4",
+   "dur": 0.7666,
+   "in": "cut"
+  },
+  {
+   "file": "b04_pulled.mp4",
+   "dur": 1.2667,
+   "in": "cut"
+  },
+  {
+   "file": "b05_up.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  },
+  {
+   "file": "b06_to_sky.mp4",
+   "dur": 0.7333,
+   "in": "cut"
+  },
+  {
+   "file": "c01_my_turn.mp4",
+   "dur": 0.9,
+   "in": "cut"
+  },
+  {
+   "file": "c02_gold_opens.mp4",
+   "dur": 0.9334,
+   "in": "cut"
+  },
+  {
+   "file": "c03_gold_face.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "c04_mansion.mp4",
+   "dur": 0.5666,
+   "in": "cut"
+  },
+  {
+   "file": "c05_race_car.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  },
+  {
+   "file": "c06_school.mp4",
+   "dur": 1.5,
+   "in": "cut"
+  },
+  {
+   "file": "c07_yelling.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  },
+  {
+   "file": "c08_pick_gold_man.mp4",
+   "dur": 0.5667,
+   "in": "cut"
+  },
+  {
+   "file": "c09_handle.mp4",
+   "dur": 0.6667,
+   "in": "cut"
+  },
+  {
+   "file": "c10_let_go.mp4",
+   "dur": 0.9,
+   "in": "cut"
+  },
+  {
+   "file": "c11_runs_gray.mp4",
+   "dur": 1.2666,
+   "in": "cut"
+  },
+  {
+   "file": "d01_white.mp4",
+   "dur": 0.7,
+   "in": "cut"
+  },
+  {
+   "file": "d02_fell_up.mp4",
+   "dur": 0.6,
+   "in": "cut"
+  },
+  {
+   "file": "d03_rain.mp4",
+   "dur": 0.6667,
+   "in": "cut"
+  },
+  {
+   "file": "d04_clouds.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  },
+  {
+   "file": "d05_burst_out.mp4",
+   "dur": 0.9333,
+   "in": "cut"
+  },
+  {
+   "file": "d06_lands.mp4",
+   "dur": 1.0334,
+   "in": "cut"
+  },
+  {
+   "file": "e01_city_reveal.mp4",
+   "dur": 1.7666,
+   "in": "cut"
+  },
+  {
+   "file": "e02_gray_kids.mp4",
+   "dur": 1.2,
+   "in": "cut"
+  },
+  {
+   "file": "e03_kids_play.mp4",
+   "dur": 0.5334,
+   "in": "cut"
+  },
+  {
+   "file": "e04_everything.mp4",
+   "dur": 1.2,
+   "in": "cut"
+  },
+  {
+   "file": "e05_except.mp4",
+   "dur": 0.9,
+   "in": "cut"
+  },
+  {
+   "file": "e06_no_home.mp4",
+   "dur": 1.3,
+   "in": "cut"
+  },
+  {
+   "file": "e07_floats.mp4",
+   "dur": 1.7,
+   "in": "cut"
+  },
+  {
+   "file": "e08_memories.mp4",
+   "dur": 1.4333,
+   "in": "cut"
+  },
+  {
+   "file": "e09_holding_up.mp4",
+   "dur": 1.0333,
+   "in": "cut"
+  },
+  {
+   "file": "f01_found.mp4",
+   "dur": 0.9,
+   "in": "cut"
+  },
+  {
+   "file": "f02_tower.mp4",
+   "dur": 1.2,
+   "in": "cut"
+  },
+  {
+   "file": "f03_big_smile.mp4",
+   "dur": 0.9667,
+   "in": "cut"
+  },
+  {
+   "file": "f04_her_name.mp4",
+   "dur": 0.7667,
+   "in": "cut"
+  },
+  {
+   "file": "f05_she_looks.mp4",
+   "dur": 0.5666,
+   "in": "cut"
+  },
+  {
+   "file": "f06_stranger.mp4",
+   "dur": 0.9667,
+   "in": "cut"
+  },
+  {
+   "file": "g01_house.mp4",
+   "dur": 0.9,
+   "in": "cut"
+  },
+  {
+   "file": "g02_knock.mp4",
+   "dur": 1.0667,
+   "in": "cut"
+  },
+  {
+   "file": "g03_who_are_you.mp4",
+   "dur": 1.0666,
+   "in": "cut"
+  },
+  {
+   "file": "g04_best_friend.mp4",
+   "dur": 1.1,
+   "in": "cut"
+  },
+  {
+   "file": "g05_door_closes.mp4",
+   "dur": 0.8334,
+   "in": "cut"
+  },
+  {
+   "file": "g06_next_day.mp4",
+   "dur": 1.2,
+   "in": "cut"
+  },
+  {
+   "file": "g07_and_next.mp4",
+   "dur": 0.6666,
+   "in": "cut"
+  },
+  {
+   "file": "g08_and_next2.mp4",
+   "dur": 0.7,
+   "in": "cut"
+  },
+  {
+   "file": "g09_sleepover.mp4",
+   "dur": 1.4334,
+   "in": "cut"
+  },
+  {
+   "file": "g10_laughed.mp4",
+   "dur": 1.0333,
+   "in": "cut"
+  },
+  {
+   "file": "g11_mia_listens.mp4",
+   "dur": 1.0667,
+   "in": "cut"
+  },
+  {
+   "file": "g12_onion.mp4",
+   "dur": 1.8666,
+   "in": "cut"
+  },
+  {
+   "file": "g13_cried.mp4",
+   "dur": 0.9667,
+   "in": "cut"
+  },
+  {
+   "file": "g14_cookie.mp4",
+   "dur": 1.2,
+   "in": "cut"
+  },
+  {
+   "file": "g15_never.mp4",
+   "dur": 0.8333,
+   "in": "cut"
+  },
+  {
+   "file": "g16_faster.mp4",
+   "dur": 0.9667,
+   "in": "cut"
+  },
+  {
+   "file": "g17_mia_opens.mp4",
+   "dur": 0.9667,
+   "in": "cut"
+  },
+  {
+   "file": "h01_day50.mp4",
+   "dur": 1.5666,
+   "in": "cut"
+  },
+  {
+   "file": "h02_storm.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  },
+  {
+   "file": "h03_never_once.mp4",
+   "dur": 1.3667,
+   "in": "cut"
+  },
+  {
+   "file": "h04_but.mp4",
+   "dur": 0.9,
+   "in": "cut"
+  },
+  {
+   "file": "h05_waiting.mp4",
+   "dur": 1.5,
+   "in": "cut"
+  },
+  {
+   "file": "i01_day99.mp4",
+   "dur": 0.8333,
+   "in": "cut"
+  },
+  {
+   "file": "i02_why.mp4",
+   "dur": 1.6,
+   "in": "cut"
+  },
+  {
+   "file": "i03_because.mp4",
+   "dur": 1.6334,
+   "in": "cut"
+  },
+  {
+   "file": "i04_day100.mp4",
+   "dur": 0.7,
+   "in": "cut"
+  },
+  {
+   "file": "i05_wrist.mp4",
+   "dur": 1.1,
+   "in": "cut"
+  },
+  {
+   "file": "i06_bracelet.mp4",
+   "dur": 1.1,
+   "in": "cut"
+  },
+  {
+   "file": "i07_two_bracelets.mp4",
+   "dur": 1.0666,
+   "in": "cut"
+  },
+  {
+   "file": "i08_my_name.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  },
+  {
+   "file": "j01_shook.mp4",
+   "dur": 0.9334,
+   "in": "cut"
+  },
+  {
+   "file": "j02_kids_stumble.mp4",
+   "dur": 1.4666,
+   "in": "cut"
+  },
+  {
+   "file": "j03_clouds_go.mp4",
+   "dur": 1.3667,
+   "in": "cut"
+  },
+  {
+   "file": "j04_crack.mp4",
+   "dur": 1.1667,
+   "in": "cut"
+  },
+  {
+   "file": "j05_crack2.mp4",
+   "dur": 0.7,
+   "in": "cut"
+  },
+  {
+   "file": "j06_crack3.mp4",
+   "dur": 0.6666,
+   "in": "cut"
+  },
+  {
+   "file": "j07_grab_hand.mp4",
+   "dur": 0.9334,
+   "in": "cut"
+  },
+  {
+   "file": "j08_if_we_remember.mp4",
+   "dur": 1.1333,
+   "in": "cut"
+  },
+  {
+   "file": "k01_scariest.mp4",
+   "dur": 1.0333,
+   "in": "cut"
+  },
+  {
+   "file": "k02_told_everyone.mp4",
+   "dur": 1.3,
+   "in": "cut"
+  },
+  {
+   "file": "k03_tell_kid.mp4",
+   "dur": 1.1667,
+   "in": "cut"
+  },
+  {
+   "file": "k04_moms_voice.mp4",
+   "dur": 0.8333,
+   "in": "cut"
+  },
+  {
+   "file": "k05_dogs_name.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  },
+  {
+   "file": "k06_bedroom.mp4",
+   "dur": 0.9667,
+   "in": "cut"
+  },
+  {
+   "file": "k07_one_by_one.mp4",
+   "dur": 1.2333,
+   "in": "cut"
+  },
+  {
+   "file": "k08_city_falls.mp4",
+   "dur": 1.2334,
+   "in": "cut"
+  },
+  {
+   "file": "l01_ring.mp4",
+   "dur": 1.0666,
+   "in": "cut"
+  },
+  {
+   "file": "l02_hands.mp4",
+   "dur": 0.8334,
+   "in": "cut"
+  },
+  {
+   "file": "l03_through_clouds.mp4",
+   "dur": 1.0666,
+   "in": "cut"
+  },
+  {
+   "file": "m01_landing.mp4",
+   "dur": 1.4,
+   "in": "cut"
+  },
+  {
+   "file": "m02_front_of_doors.mp4",
+   "dur": 1.0334,
+   "in": "cut"
+  },
+  {
+   "file": "m03_gray_still.mp4",
+   "dur": 1.2666,
+   "in": "cut"
+  },
+  {
+   "file": "m04_gray_opens.mp4",
+   "dur": 1.6334,
+   "in": "cut"
+  },
+  {
+   "file": "m05_moms_run.mp4",
+   "dur": 0.8333,
+   "in": "cut"
+  },
+  {
+   "file": "m06_dad_cries.mp4",
+   "dur": 0.8667,
+   "in": "cut"
+  },
+  {
+   "file": "m07_hug_grandkid.mp4",
+   "dur": 1.3,
+   "in": "cut"
+  },
+  {
+   "file": "m08_hug2.mp4",
+   "dur": 1.1,
+   "in": "cut"
+  },
+  {
+   "file": "m09_mia_runs.mp4",
+   "dur": 0.5,
+   "in": "cut"
+  },
+  {
+   "file": "m10_mia_mom_hug.mp4",
+   "dur": 1.0666,
+   "in": "cut"
+  },
+  {
+   "file": "n01_gold_dims.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  },
+  {
+   "file": "n02_gold_cracks.mp4",
+   "dur": 0.8667,
+   "in": "cut"
+  },
+  {
+   "file": "n03_nobody_wants.mp4",
+   "dur": 1.4333,
+   "in": "cut"
+  },
+  {
+   "file": "n04_counting.mp4",
+   "dur": 1.8,
+   "in": "cut"
+  },
+  {
+   "file": "n05_counts_again.mp4",
+   "dur": 1.0334,
+   "in": "cut"
+  },
+  {
+   "file": "o01_lonely_city.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "o02_first_kid.mp4",
+   "dur": 0.9,
+   "in": "cut"
+  },
+  {
+   "file": "o03_built_city.mp4",
+   "dur": 1.7666,
+   "in": "cut"
+  },
+  {
+   "file": "p01_last_night.mp4",
+   "dur": 0.9334,
+   "in": "cut"
+  },
+  {
+   "file": "p02_pulling_again.mp4",
+   "dur": 1.4,
+   "in": "cut"
+  },
+  {
+   "file": "p03_code.mp4",
+   "dur": 1.7666,
+   "in": "cut"
+  },
+  {
+   "file": "p04_gold_or_gray.mp4",
+   "dur": 1.5667,
+   "in": "cut"
+  }
+ ],
+ "tail": 1.4,
+ "sfx": [
+  {
+   "kind": "chime",
+   "t": 3.32,
+   "vol": 0.35
+  },
+  {
+   "kind": "chime",
+   "t": 9.26,
+   "vol": 0.4
+  },
+  {
+   "kind": "ting",
+   "t": 12.97,
+   "vol": 0.45
+  },
+  {
+   "kind": "click",
+   "t": 26.78,
+   "vol": 0.8
+  },
+  {
+   "kind": "ting",
+   "t": 34.68,
+   "vol": 0.35
+  },
+  {
+   "kind": "chime",
+   "t": 38.84,
+   "vol": 0.55
+  },
+  {
+   "kind": "click",
+   "t": 45.4,
+   "vol": 0.4
+  },
+  {
+   "kind": "chime",
+   "t": 52.3,
+   "vol": 0.5
+  },
+  {
+   "kind": "ting",
+   "t": 63.54,
+   "vol": 0.45
+  },
+  {
+   "kind": "click",
+   "t": 69.28,
+   "vol": 0.6
+  },
+  {
+   "kind": "click",
+   "t": 69.48,
+   "vol": 0.6
+  },
+  {
+   "kind": "click",
+   "t": 69.68,
+   "vol": 0.6
+  },
+  {
+   "kind": "click",
+   "t": 74.04,
+   "vol": 0.45
+  },
+  {
+   "kind": "click",
+   "t": 74.22,
+   "vol": 0.45
+  },
+  {
+   "kind": "click",
+   "t": 74.78,
+   "vol": 0.4
+  },
+  {
+   "kind": "click",
+   "t": 74.96,
+   "vol": 0.4
+  },
+  {
+   "kind": "ting",
+   "t": 86.26,
+   "vol": 0.35
+  },
+  {
+   "kind": "ting",
+   "t": 92.38,
+   "vol": 0.35
+  },
+  {
+   "kind": "ting",
+   "t": 96.46,
+   "vol": 0.35
+  },
+  {
+   "kind": "chime",
+   "t": 98.44,
+   "vol": 0.5
+  },
+  {
+   "kind": "chime",
+   "t": 101.02,
+   "vol": 0.55
+  },
+  {
+   "kind": "click",
+   "t": 105.7,
+   "vol": 0.7
+  },
+  {
+   "kind": "click",
+   "t": 106.36,
+   "vol": 0.7
+  },
+  {
+   "kind": "click",
+   "t": 107.1,
+   "vol": 0.7
+  },
+  {
+   "kind": "ting",
+   "t": 113.6,
+   "vol": 0.4
+  },
+  {
+   "kind": "ting",
+   "t": 114.44,
+   "vol": 0.4
+  },
+  {
+   "kind": "ting",
+   "t": 115.14,
+   "vol": 0.4
+  },
+  {
+   "kind": "chime",
+   "t": 125.36,
+   "vol": 0.55
+  },
+  {
+   "kind": "click",
+   "t": 132.92,
+   "vol": 0.75
+  },
+  {
+   "kind": "ting",
+   "t": 143.36,
+   "vol": 0.45
+  },
+  {
+   "kind": "chime",
+   "t": 143.94,
+   "vol": 0.55
+  }
+ ],
+ "music": {
+  "volume": 0.16,
+  "start": 0
+ },
+ "captions": {
+  "y": 0.6,
+  "size": 104
+ },
+ "cards": [
+  {
+   "t0": 8.5,
+   "t1": 10.68,
+   "y": 0.2,
+   "lines": [
+    {
+     "text": "FREE: Friendship Bracelet",
+     "size": 56,
+     "color": "#ffcd40"
+    },
+    {
+     "text": "secret code at the end",
+     "size": 38,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 86.21,
+   "t1": 88.52,
+   "y": 0.18,
+   "lines": [
+    {
+     "text": "DAY 50",
+     "size": 96,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 92.33,
+   "t1": 94.72,
+   "y": 0.18,
+   "lines": [
+    {
+     "text": "DAY 99",
+     "size": 96,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 96.41,
+   "t1": 98.16,
+   "y": 0.18,
+   "lines": [
+    {
+     "text": "DAY 100",
+     "size": 96,
+     "color": "#ffffff"
+    }
+   ]
+  }
+ ],
+ "card": {
+  "t0": 143.94,
+  "y": 0.3,
+  "lines": [
+   {
+    "text": "SECRET CODE: GRAYDOOR",
+    "size": 70,
+    "color": "#ffcd40"
+   },
+   {
+    "text": "free Friendship Bracelet",
+    "size": 56,
+    "color": "#ffffff"
+   },
+   {
+    "text": "Blokko Hero HQ on Roblox",
+    "size": 44,
+    "color": "#ffffff"
+   }
+  ]
+ }
+}

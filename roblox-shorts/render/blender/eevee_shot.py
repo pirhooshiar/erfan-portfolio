@@ -353,6 +353,25 @@ LOOKS = {  # mirrors web/scene.js LOOKS.sunny_day (Three.js directions)
                     "rim_dir": [0.6, 0.35, -0.75], "rim_col": "#ff9447", "rim_w": 2.2,
                     "fog": "#e9a878", "fog_range": [45, 220], "cloud": "#ffe2c6", "cloud_shadow": "#c58c8c", "cloud_k": 1.4,
                     "sky_top": "#3a5cb4", "sky_hor": "#ffb27a", "sky_k": 1.0, "amb_neutral": 0.55, "amb_col": "#f0d8c0"},
+    # Gold Door, Gray Door (web/scene.js LOOKS of the same names): pastel sky city, day-50 storm, falling-up rain, cracking dusk
+    "sky_day": {"sun_dir": [-0.5, 0.8, 0.55], "sun_col": "#fff1e2", "sun_w": 3.9, "sky_w": 0.32,
+                "rim_dir": [0.55, 0.45, -0.7], "rim_col": "#ffd6f0", "rim_w": 1.6,
+                "fog": "#f6e6f2", "fog_range": [110, 460], "cloud": "#ffffff", "cloud_shadow": "#e2cdf2", "cloud_k": 1.5,
+                "sky_top": "#6fa0ee", "sky_hor": "#ffd9ea", "sky_k": 1.0, "amb_neutral": 0.55, "amb_col": "#f2e6f0"},
+    "sky_storm": {"sun_dir": [-0.45, 0.8, 0.4], "sun_col": "#9f90ff", "sun_w": 1.5, "sky_w": 0.1,
+                  "rim_dir": [0.6, 0.35, -0.7], "rim_col": "#c7a6ff", "rim_w": 1.4,
+                  "fog": "#2c2660", "fog_range": [40, 240], "cloud": "#3c3678", "cloud_shadow": "#1e1a46", "cloud_k": 0.8,
+                  "sky_top": "#15123a", "sky_hor": "#4b3f8c", "sky_k": 1.0, "amb_neutral": 0.45, "amb_col": "#5a50a0",
+                  "fill_w": 1.8, "fill_col": "#d8d0ff"},
+    "sky_rain": {"sun_dir": [-0.45, 0.8, 0.4], "sun_col": "#dfe6f4", "sun_w": 2.4, "sky_w": 0.2,
+                 "rim_dir": [0.6, 0.35, -0.7], "rim_col": "#b8c8e8", "rim_w": 1.2,
+                 "fog": "#8f9ab0", "fog_range": [40, 260], "cloud": "#c9d0dc", "cloud_shadow": "#7d889c", "cloud_k": 1.1,
+                 "sky_top": "#4a5878", "sky_hor": "#a3b0c6", "sky_k": 1.0, "amb_neutral": 0.5, "amb_col": "#b4bccc",
+                 "fill_w": 1.0, "fill_col": "#eef2ff"},
+    "sky_dusk": {"sun_dir": [-0.6, 0.42, 0.66], "sun_col": "#ffc49a", "sun_w": 3.6, "sky_w": 0.3,
+                 "rim_dir": [0.6, 0.35, -0.75], "rim_col": "#ff9fc0", "rim_w": 2.0,
+                 "fog": "#e8a8a8", "fog_range": [70, 320], "cloud": "#ffe2d4", "cloud_shadow": "#a984b0", "cloud_k": 1.4,
+                 "sky_top": "#3a46a0", "sky_hor": "#ffb49e", "sky_k": 1.0, "amb_neutral": 0.55, "amb_col": "#f0d4d0"},
 }
 P1V4_SURF = {  # p1v4 set material names -> (kind, size); only for shots on assets/p1v4/* sets (other shots unchanged)
     "paving": ("paving", 5.0), "paving2": ("paving", 5.0), "wood": ("wood", 3.0), "grass": ("grass", 6.0),
@@ -938,7 +957,7 @@ def main():
     use_tex = not a.no_textures
     if use_tex and not os.path.isdir(TEXDIR):
         print("note: blender/textures/ missing (run blender/fetch_textures.py); using procedural materials")
-    if str(shot.get("set", "")).startswith("p1v4/"):
+    if str(shot.get("set", "")).startswith(("p1v4/", "ggd/")):
         EXTRA_SURF.update(P1V4_SURF)
     style_materials(use_tex)
     if shot.get("ground") is not False:  # sets with their own floor (p1v4 rooms, lair, square) skip the plaza + grass

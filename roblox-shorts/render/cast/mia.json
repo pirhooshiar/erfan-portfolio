@@ -96,5 +96,30 @@
  },
  "fx": {
   "eyeGlow": "amber laser eyes (eyeGlowColor #ffb02e)"
+ },
+ "variants": {
+  "ggd": {
+   "name": "Mia (Gold Door, Gray Door)",
+   "look": "Mia with the same woven friendship bracelet as Blokko on her left wrist. No powers, no glowing eyes.",
+   "build": {
+    "accessories": [
+     {
+      "type": "scarf",
+      "color": "#ffc928",
+      "stripe": "#f0a818",
+      "fringe_color": "#f0a818"
+     },
+     {
+      "type": "bracelet",
+      "side": "Left"
+     }
+    ]
+   },
+   "signature": {
+    "pose": "wave",
+    "face": "happy"
+   },
+   "fx": {}
+  }
  }
 }

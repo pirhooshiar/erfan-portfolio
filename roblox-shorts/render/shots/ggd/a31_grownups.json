@@ -1,0 +1,274 @@
+{
+ "name": "a31_grownups",
+ "duration": 1.74,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "ggd/square",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 29.22,
+ "t_end": 30.66,
+ "saturation": 0.1,
+ "props": [
+  {
+   "id": "gold_l",
+   "asset": "ggd/gold_l",
+   "pos": [
+    -8.5,
+    0.6,
+    -12.0
+   ],
+   "rot": [
+    0,
+    -0.0,
+    0
+   ]
+  },
+  {
+   "id": "gold_r",
+   "asset": "ggd/gold_r",
+   "pos": [
+    -8.5,
+    0.6,
+    -12.0
+   ],
+   "rot": [
+    0,
+    -0.0,
+    0
+   ]
+  },
+  {
+   "id": "gray",
+   "asset": "ggd/gray_leaf",
+   "pos": [
+    8.5,
+    0.6,
+    -12.0
+   ],
+   "rot": [
+    0,
+    0.0,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "blokko",
+   "asset": "cast/blokko",
+   "wear": {
+    "skin": "#e9b98e",
+    "hair": "#6b3e22",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#d23a2e",
+     "string": "#b82a20",
+     "cuff": "#b83026"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3e5f9a"
+    },
+    "shoes": {
+     "color": "#f4f4f2",
+     "sole": "#e8e6e0",
+     "toe": "#ffffff",
+     "stripe": "#e8352c",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    1.6,
+    0,
+    -2.6
+   ],
+   "rotY": 120,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "sad"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": -5,
+     "pitch": -10
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "sad"
+    }
+   ],
+   "talk": [
+    [
+     0.08,
+     0.16,
+     1
+    ],
+    [
+     0.18,
+     0.52,
+     2
+    ],
+    [
+     0.56,
+     0.7,
+     1
+    ],
+    [
+     0.72,
+     0.8,
+     1
+    ],
+    [
+     0.82,
+     0.9,
+     1
+    ],
+    [
+     0.98,
+     1.2,
+     2
+    ],
+    [
+     1.26,
+     1.42,
+     1
+    ],
+    [
+     1.52,
+     1.74,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "xdad",
+   "asset": "cast/crowd_09",
+   "pos": [
+    4.4,
+    0,
+    -0.8
+   ],
+   "rotY": -110,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "hands_hips"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "side_eye"
+    },
+    {
+     "t": 1.21,
+     "face": "squint_doubt"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.8399999999999999,
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 12
+    }
+   ]
+  },
+  {
+   "id": "xmum",
+   "asset": "cast/crowd_02",
+   "pos": [
+    5.0,
+    0,
+    -3.8
+   ],
+   "rotY": -70,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cross_arms"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "tired"
+    },
+    {
+     "t": 1.21,
+     "face": "side_eye"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.9900000000000002,
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 12
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -2.85,
+     4.5,
+     7.94
+    ],
+    "target": [
+     3.15,
+     3.6,
+     -2.45
+    ],
+    "fov": 42,
+    "roll": 0
+   },
+   {
+    "t": 1.74,
+    "pos": [
+     -2.35,
+     4.43,
+     7.08
+    ],
+    "target": [
+     3.15,
+     3.6,
+     -2.45
+    ],
+    "fov": 42,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.15,
+  "focus": "xdad.Head",
+  "bokeh": 0
+ }
+}

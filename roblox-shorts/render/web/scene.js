@@ -66,6 +66,36 @@ export const LOOKS = {
     rim: { color: '#ffc46a', intensity: 1.1, dir: [0.55, 0.45, -0.7] },
     hemi: { sky: '#7a6a5a', ground: '#3a2a18', intensity: 0.5 }, env: 0.22, fill: 0.8,
   },
+  // Gold Door, Gray Door: the city above the clouds (dreamy pastel day), the day-50 storm (blue-purple), the rain the
+  // narrator falls UP through (grey-blue), and the cracking city (warm pink dusk, dramatic)
+  sky_day: {
+    sky: { top: '#6fa0ee', hor: '#ffd9ea', sun: '#fff4e0', cloud: '#ffffff', shadow: '#e2cdf2' }, sunDisk: [0.45, 0.3, -0.84],
+    fog: ['#f6e6f2', 110, 460], exposure: 0.9,
+    sun: { color: '#fff1e2', intensity: 3.0, dir: [-0.5, 0.8, 0.55] },
+    rim: { color: '#ffc8ec', intensity: 2.2, dir: [0.55, 0.45, -0.7] },
+    hemi: { sky: '#d6c8ff', ground: '#ffd6e4', intensity: 0.55 }, env: 0.36, fill: 0.6,
+  },
+  sky_storm: {
+    sky: { top: '#15123a', hor: '#4b3f8c', sun: '#c8b8ff', cloud: '#3c3678', shadow: '#1e1a46' }, sunDisk: [0.2, 0.9, 0.4],
+    fog: ['#2c2660', 40, 240], exposure: 1.05,
+    sun: { color: '#9f90ff', intensity: 1.5, dir: [-0.45, 0.8, 0.4] },
+    rim: { color: '#c7a6ff', intensity: 2.0, dir: [0.6, 0.35, -0.7] },
+    hemi: { sky: '#5a4fa8', ground: '#2e2850', intensity: 0.85 }, env: 0.3, fill: 1.0,
+  },
+  sky_rain: {
+    sky: { top: '#4a5878', hor: '#a3b0c6', sun: '#e6ecf6', cloud: '#c9d0dc', shadow: '#7d889c' }, sunDisk: [0.3, 0.85, 0.4],
+    fog: ['#8f9ab0', 40, 260], exposure: 1.0,
+    sun: { color: '#dfe6f4', intensity: 2.2, dir: [-0.45, 0.8, 0.4] },
+    rim: { color: '#b8c8e8', intensity: 1.6, dir: [0.6, 0.35, -0.7] },
+    hemi: { sky: '#b4c0d8', ground: '#6a7080', intensity: 0.8 }, env: 0.32, fill: 0.85,
+  },
+  sky_dusk: {
+    sky: { top: '#3a46a0', hor: '#ffb49e', sun: '#ffe0c0', cloud: '#ffe2d4', shadow: '#a984b0' }, sunDisk: [0.4, 0.14, -0.9],
+    fog: ['#e8a8a8', 70, 320], exposure: 1.0,
+    sun: { color: '#ffc49a', intensity: 3.8, dir: [-0.6, 0.42, 0.66] },
+    rim: { color: '#ff9fc0', intensity: 3.0, dir: [0.6, 0.35, -0.75] },
+    hemi: { sky: '#b0a8f0', ground: '#c08a8a', intensity: 0.7 }, env: 0.36, fill: 0.8,
+  },
   golden_hour: {
     sky: { top: '#3a5cb4', hor: '#ffb27a', sun: '#ffd9a0', cloud: '#ffe2c6', shadow: '#c58c8c' }, sunDisk: [0.45, 0.12, -0.88],
     fog: ['#e9a878', 45, 220], exposure: 1.0,

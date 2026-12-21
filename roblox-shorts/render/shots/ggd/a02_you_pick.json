@@ -1,0 +1,164 @@
+{
+ "name": "a02_you_pick",
+ "duration": 1.04,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "ggd/square",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 1.6,
+ "t_end": 2.34,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -6.0,
+    9.4,
+    -10.2
+   ],
+   "color": "#ffc24a",
+   "intensity": 40.0,
+   "dist": 16
+  },
+  {
+   "pos": [
+    6.0,
+    9.4,
+    -10.2
+   ],
+   "color": "#8fb0ff",
+   "intensity": 36.0,
+   "dist": 16
+  }
+ ],
+ "props": [
+  {
+   "id": "gold_l",
+   "asset": "ggd/gold_l",
+   "pos": [
+    -8.5,
+    0.6,
+    -12.0
+   ],
+   "rot": [
+    0,
+    -0.0,
+    0
+   ]
+  },
+  {
+   "id": "gold_r",
+   "asset": "ggd/gold_r",
+   "pos": [
+    -8.5,
+    0.6,
+    -12.0
+   ],
+   "rot": [
+    0,
+    -0.0,
+    0
+   ]
+  },
+  {
+   "id": "gray",
+   "asset": "ggd/gray_leaf",
+   "pos": [
+    8.5,
+    0.6,
+    -12.0
+   ],
+   "rot": [
+    0,
+    0.0,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "xkid",
+   "asset": "cast/crowd_04",
+   "pos": [
+    0.4,
+    0.6,
+    -8.2
+   ],
+   "rotY": 0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "awe"
+    },
+    {
+     "t": 0.39,
+     "face": "nervous_sweat"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.33,
+   "scale": 0.82,
+   "look": [
+    {
+     "t": 0,
+     "yaw": -40,
+     "pitch": 0
+    },
+    {
+     "t": 0.4,
+     "yaw": 40,
+     "pitch": 0
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     0.6,
+     4.4,
+     4.0
+    ],
+    "target": [
+     0.2,
+     4.2,
+     -9.0
+    ],
+    "fov": 44,
+    "roll": 0
+   },
+   {
+    "t": 1.04,
+    "pos": [
+     0.57,
+     4.38,
+     3.0
+    ],
+    "target": [
+     0.2,
+     4.2,
+     -9.0
+    ],
+    "fov": 44,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.2,
+  "focus": "xkid.Head",
+  "bokeh": 0
+ }
+}

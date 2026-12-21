@@ -1,0 +1,185 @@
+{
+ "name": "a32_pick_gold",
+ "duration": 1.5,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "ggd/square",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 30.66,
+ "t_end": 31.86,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -6.0,
+    9.4,
+    -10.2
+   ],
+   "color": "#ffc24a",
+   "intensity": 48.0,
+   "dist": 16
+  },
+  {
+   "pos": [
+    6.0,
+    9.4,
+    -10.2
+   ],
+   "color": "#8fb0ff",
+   "intensity": 36.0,
+   "dist": 16
+  }
+ ],
+ "props": [
+  {
+   "id": "gold_l",
+   "asset": "ggd/gold_l",
+   "pos": [
+    -8.5,
+    0.6,
+    -12.0
+   ],
+   "rot": [
+    0,
+    -0.0,
+    0
+   ]
+  },
+  {
+   "id": "gold_r",
+   "asset": "ggd/gold_r",
+   "pos": [
+    -8.5,
+    0.6,
+    -12.0
+   ],
+   "rot": [
+    0,
+    -0.0,
+    0
+   ]
+  },
+  {
+   "id": "gray",
+   "asset": "ggd/gray_leaf",
+   "pos": [
+    8.5,
+    0.6,
+    -12.0
+   ],
+   "rot": [
+    0,
+    0.0,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "xdad",
+   "asset": "cast/crowd_09",
+   "pos": [
+    4.4,
+    0,
+    -0.8
+   ],
+   "rotY": -110,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "hands_hips"
+    },
+    {
+     "t": 0.36000000000000004,
+     "pose": "point_side",
+     "blend": 0.55
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "side_eye"
+    },
+    {
+     "t": 0.51,
+     "face": "smug"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.8399999999999999,
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 10
+    }
+   ],
+   "talk": [
+    [
+     0.08,
+     0.34,
+     2
+    ],
+    [
+     0.36,
+     0.44,
+     1
+    ],
+    [
+     0.56,
+     0.7,
+     1
+    ],
+    [
+     0.78,
+     1.12,
+     1
+    ]
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "xdad.Head",
+    "off": [
+     0.0,
+     -0.55,
+     0
+    ],
+    "orbit": [
+     -80,
+     5.0,
+     6.0
+    ],
+    "fov": 40
+   },
+   {
+    "t": 1.5,
+    "look": "xdad.Head",
+    "off": [
+     0.0,
+     -0.55,
+     0
+    ],
+    "orbit": [
+     -80,
+     5.0,
+     5.5
+    ],
+    "fov": 40,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.12,
+  "focus": "xdad.Head",
+  "bokeh": 0
+ }
+}

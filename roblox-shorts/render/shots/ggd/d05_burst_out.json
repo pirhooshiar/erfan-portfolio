@@ -1,0 +1,252 @@
+{
+ "name": "d05_burst_out",
+ "duration": 1.22,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "ggd/sky_city",
+ "light": "sky_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 49.9,
+ "t_end": 50.82,
+ "saturation": 0.1,
+ "actors": [
+  {
+   "id": "blokko",
+   "asset": "cast/blokko",
+   "wear": {
+    "skin": "#e9b98e",
+    "hair": "#6b3e22",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#d23a2e",
+     "string": "#b82a20",
+     "cuff": "#b83026"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3e5f9a"
+    },
+    "shoes": {
+     "color": "#f4f4f2",
+     "sole": "#e8e6e0",
+     "toe": "#ffffff",
+     "stripe": "#e8352c",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    0.0,
+    0,
+    12.0
+   ],
+   "rotY": -180,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "jump"
+    },
+    {
+     "t": 0.56,
+     "pose": "recoil",
+     "blend": 0.55
+    }
+   ],
+   "gait": false,
+   "move": [
+    {
+     "t": -1,
+     "pos": [
+      0.0,
+      -24,
+      12.0
+     ],
+     "rotY": 180
+    },
+    {
+     "t": 0.05,
+     "pos": [
+      0.0,
+      -12,
+      12.0
+     ],
+     "rotY": 180
+    },
+    {
+     "t": 0.42,
+     "pos": [
+      0.0,
+      6.0,
+      12.0
+     ],
+     "rotY": 180,
+     "ease": "outCubic"
+    },
+    {
+     "t": 0.56,
+     "pos": [
+      0.0,
+      0.03,
+      12.0
+     ],
+     "rotY": 180,
+     "ease": "inQuad"
+    },
+    {
+     "t": 99,
+     "pos": [
+      0.0,
+      0.03,
+      12.0
+     ],
+     "rotY": 180
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": -20
+    },
+    {
+     "t": 0.5,
+     "yaw": 0,
+     "pitch": 10
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "shocked_big"
+    },
+    {
+     "t": 0.41,
+     "face": "shocked",
+     "ant": 1
+    }
+   ],
+   "talk": [
+    [
+     0.08,
+     0.26,
+     2
+    ],
+    [
+     0.34,
+     0.42,
+     1
+    ],
+    [
+     0.46,
+     0.74,
+     2
+    ],
+    [
+     0.78,
+     0.86,
+     1
+    ],
+    [
+     0.9,
+     0.98,
+     1
+    ],
+    [
+     1.0,
+     1.2,
+     1
+    ]
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.2,
+   "pos": [
+    0.0,
+    0.6,
+    12.0
+   ],
+   "color": "#ffffff",
+   "n": 40,
+   "size": 0.4,
+   "spread": 4.0,
+   "life": 1.2
+  },
+  {
+   "t": 0.56,
+   "pos": [
+    0.0,
+    0.4,
+    12.0
+   ],
+   "color": "#ffffff",
+   "n": 30,
+   "size": 0.35,
+   "spread": 2.6,
+   "life": 0.9
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     4.0,
+     4.0,
+     -6.0
+    ],
+    "target": [
+     0.0,
+     4.2,
+     12.0
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 1.22,
+    "pos": [
+     3.91,
+     4.0,
+     -5.61
+    ],
+    "target": [
+     0.0,
+     4.2,
+     12.0
+    ],
+    "fov": 50,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.15,
+  "focus": [
+   0,
+   3,
+   12
+  ],
+  "shake": [
+   {
+    "t": 0.56,
+    "amp": 0.12,
+    "dur": 0.4
+   }
+  ],
+  "bokeh": 0
+ }
+}

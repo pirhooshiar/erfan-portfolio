@@ -1,0 +1,136 @@
+{
+ "name": "m06_dad_cries",
+ "duration": 1.159,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "ggd/square",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 127.2,
+ "t_end": 128.059,
+ "saturation": 0.1,
+ "props": [
+  {
+   "id": "gold_l",
+   "asset": "ggd/gold_l",
+   "pos": [
+    -8.5,
+    0.6,
+    -12.0
+   ],
+   "rot": [
+    0,
+    -0.0,
+    0
+   ]
+  },
+  {
+   "id": "gold_r",
+   "asset": "ggd/gold_r",
+   "pos": [
+    -8.5,
+    0.6,
+    -12.0
+   ],
+   "rot": [
+    0,
+    -0.0,
+    0
+   ]
+  },
+  {
+   "id": "gray",
+   "asset": "ggd/gray_leaf",
+   "pos": [
+    8.5,
+    0.6,
+    -12.0
+   ],
+   "rot": [
+    0,
+    100,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "xcry",
+   "asset": "cast/crowd_11",
+   "pos": [
+    2.0,
+    0,
+    2.0
+   ],
+   "rotY": 170,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "hug"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "crying"
+    },
+    {
+     "t": 0.43,
+     "face": "relieved"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.33999999999999986,
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": -6
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "xcry.Head",
+    "off": [
+     0.0,
+     -0.55,
+     0
+    ],
+    "orbit": [
+     150,
+     5.0,
+     5.8
+    ],
+    "fov": 40
+   },
+   {
+    "t": 1.159,
+    "look": "xcry.Head",
+    "off": [
+     0.0,
+     -0.55,
+     0
+    ],
+    "orbit": [
+     150,
+     5.0,
+     5.3
+    ],
+    "fov": 40,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.12,
+  "focus": "xcry.Head",
+  "bokeh": 0
+ }
+}

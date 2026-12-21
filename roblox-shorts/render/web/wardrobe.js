@@ -74,6 +74,17 @@ export function crowdWear(seed, palette) {
     const base = crowdWear(seed, 'fair');
     return { ...base, top: { ...base.top, style: 'zip_jacket', color: '#ff8a1e', stripe: '#ffb04a', tee: pick(['#2fa36b', '#3f6fd8', '#ffcf4a']), cuff: '#e07614', trim: '#e07614' } };
   }
+  if (palette === 'cloud') { // Gold Door, Gray Door: the gray kids of the sky city, soft whites and greys, mixed skin tones
+    const tops = ['#f4f2ee', '#e6e4e0', '#d4d6da', '#c2c6cc', '#eceaf2', '#dcdde4', '#b8bcc4', '#f0eee8'];
+    const top = pick(tops), st = pick(STYLES);
+    return {
+      skin: pick(SKINS), hair: pick(HAIRS), acc: pick(tops), acc2: '#6a6e78',
+      top: { style: st, color: top, trim: shadeHex(top, -0.12), graphic: null, string: '#ffffff', cuff: shadeHex(top, -0.1), shirt: '#ffffff', tee: '#ffffff' },
+      pants: { style: pick(['jeans', 'slacks', 'track']), color: pick(['#9aa0aa', '#b4b8c0', '#7d838e', '#c8cad0', '#8c8f96']) },
+      shoes: { color: pick(['#f2f2f2', '#d8d8dc', '#b0b4bc']), sole: '#ffffff', lace: '#ffffff' },
+      face: { lashes: r() < 0.4 },
+    };
+  }
   if (rain || fair) return {
     skin: pick(SKINS), hair: pick(HAIRS), acc: pick(RAIN_TOPS), acc2: '#1b1c22',
     hairTip: r() < 0.3 ? pick(['#2f8cff', '#e8352c', '#f3e2a0', '#b06cff']) : undefined,

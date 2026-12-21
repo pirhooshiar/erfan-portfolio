@@ -89,6 +89,27 @@ export const POSES = {
   sit_sad:    { LeftArm: [-30, 0, -14], RightArm: [-30, 0, 14], LeftLeg: [-90, 0, 4], RightLeg: [-90, 0, -4], Torso: [14, 0, 0] },
   sit_hug:    { LeftArm: [-78, 0, -40], RightArm: [-78, 0, 40], LeftLeg: [-90, 0, 8], RightLeg: [-90, 0, -8], Torso: [-4, 0, 0] },
   hold_look:  { LeftArm: [-6, 0, 6], RightArm: [-96, 0, 18], LeftLeg: [0, 0, 3], RightLeg: [0, 0, -3], Torso: [6, 0, 0] }, // looking at something held up in the right hand
+  // Gold Door, Gray Door: the friendship bracelet (LEFT wrist), knocking, holding hands in a falling ring
+  show_wrist: { LeftArm: [-112, 0, -18], RightArm: [-6, 0, -6], LeftLeg: [0, 0, 3], RightLeg: [0, 0, -3], Torso: [-2, 0, 0], busy: ['LeftArm'] },   // bracelet held up to camera
+  look_wrist: { LeftArm: [-78, 0, -34], RightArm: [-8, 0, -6], LeftLeg: [0, 0, 3], RightLeg: [0, 0, -3], Torso: [8, 0, 0], busy: ['LeftArm'] },     // looking down at it
+  sit_wrist:  { LeftArm: [-70, 0, -30], RightArm: [-20, 0, -10], LeftLeg: [-90, 0, 4], RightLeg: [-90, 0, -4], Torso: [10, 0, 0], busy: ['LeftArm'] },
+  wrist_tug:  { LeftArm: [-64, 0, -24], RightArm: [-20, 0, -10], LeftLeg: [-90, 0, 4], RightLeg: [-90, 0, -4], Torso: [6, 0, 0], busy: ['LeftArm'],
+                osc: [{ joint: 'LeftArm', axis: 0, amp: 7, hz: 5.5 }, { joint: 'LeftArm', axis: 2, amp: 4, hz: 7.3 }] },  // the bracelet twitches
+  pulled_up:  { LeftArm: [-172, 0, 6], RightArm: [-30, 0, -24], LeftLeg: [-6, 0, 4], RightLeg: [8, 0, -4], Torso: [-8, 0, 0], busy: ['LeftArm'],
+                osc: [{ joint: 'LeftArm', axis: 0, amp: 4, hz: 6 }, { joint: 'Torso', axis: 0, amp: 1.5, hz: 6 }] },  // yanked up by the wrist
+  sit_pulled: { LeftArm: [-165, 0, 6], RightArm: [-40, 0, -20], LeftLeg: [-90, 0, 4], RightLeg: [-90, 0, -4], Torso: [-6, 0, 0], busy: ['LeftArm'],
+                osc: [{ joint: 'LeftArm', axis: 0, amp: 4, hz: 6 }] },
+  knock:      { LeftArm: [-6, 0, 6], RightArm: [-96, 0, 10], LeftLeg: [0, 0, 3], RightLeg: [0, 0, -3], Torso: [4, 0, 0], busy: ['RightArm'],
+                osc: [{ joint: 'RightArm', axis: 0, amp: 10, hz: 3.4 }] },
+  hold_hands: { LeftArm: [-14, 0, 40], RightArm: [-14, 0, -40], LeftLeg: [0, 0, 3], RightLeg: [0, 0, -3] },       // hands linked with the kids either side
+  fall_ring:  { LeftArm: [-30, 0, 78], RightArm: [-30, 0, -78], LeftLeg: [-22, 0, 10], RightLeg: [14, 0, -10], Torso: [-4, 0, 0],
+                osc: [{ joint: 'LeftLeg', axis: 0, amp: 16, hz: 2.2 }, { joint: 'RightLeg', axis: 0, amp: 16, hz: 2.2, phase: 0.5 },
+                      { joint: 'LeftArm', axis: 2, amp: 5, hz: 1.4 }, { joint: 'RightArm', axis: 2, amp: -5, hz: 1.4 }] },
+  take_hand:  { LeftArm: [-48, 0, -14], RightArm: [-6, 0, -6], LeftLeg: [0, 0, 3], RightLeg: [0, 0, -3], Torso: [4, 0, 0], busy: ['LeftArm'] },     // left hand out to grab a friend's
+  give_hand:  { LeftArm: [-6, 0, 6], RightArm: [-48, 0, 14], LeftLeg: [0, 0, 3], RightLeg: [0, 0, -3], Torso: [4, 0, 0], busy: ['RightArm'] },
+  build_up:   { LeftArm: [-150, 0, -8], RightArm: [-150, 0, 8], LeftLeg: [0, 0, 3], RightLeg: [0, 0, -3], Torso: [-4, 0, 0],
+                osc: [{ joint: 'LeftArm', axis: 0, amp: 5, hz: 1.2 }, { joint: 'RightArm', axis: 0, amp: 5, hz: 1.2, phase: 0.5 }] },  // placing a puff on top
+  sit_step:   { LeftArm: [-36, 0, -10], RightArm: [-36, 0, 10], LeftLeg: [-80, 0, 6], RightLeg: [-80, 0, -6], Torso: [12, 0, 0] },           // elbows on knees, waiting
   dive:       { LeftArm: [-175, 0, 8], RightArm: [-175, 0, -8], LeftLeg: [10, 0, 3], RightLeg: [14, 0, -3], Torso: [70, 0, 0] },
 };
 

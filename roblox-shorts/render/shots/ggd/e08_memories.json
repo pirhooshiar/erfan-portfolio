@@ -1,0 +1,149 @@
+{
+ "name": "e08_memories",
+ "duration": 1.74,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "ggd/sky_city",
+ "light": "sky_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 60.46,
+ "t_end": 61.9,
+ "saturation": 0.1,
+ "actors": [
+  {
+   "id": "x76_3",
+   "asset": "cast/crowd_02",
+   "pos": [
+    1.0,
+    0,
+    4.0
+   ],
+   "rotY": -15,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "neutral"
+    },
+    {
+     "t": 0.71,
+     "face": "tired"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.46999999999999886,
+   "scale": 0.82,
+   "wear": {
+    "skin": "#a8704c",
+    "hair": "#1a1410",
+    "acc": "#b8bcc4",
+    "acc2": "#6a6e78",
+    "top": {
+     "style": "tee",
+     "color": "#dcdde4",
+     "trim": "#b8bcc4",
+     "graphic": null,
+     "string": "#ffffff",
+     "cuff": "#c8ccd2",
+     "shirt": "#ffffff",
+     "tee": "#ffffff"
+    },
+    "pants": {
+     "style": "track",
+     "color": "#9aa0aa"
+    },
+    "shoes": {
+     "color": "#d8d8dc",
+     "sole": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "lashes": false
+    }
+   },
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": -8
+    }
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.15,
+   "pos": [
+    1.0,
+    4.8,
+    4.0
+   ],
+   "color": "#ffffff",
+   "n": 16,
+   "size": 0.14,
+   "spread": 0.8,
+   "life": 1.2
+  },
+  {
+   "t": 0.7,
+   "pos": [
+    1.0,
+    3.6,
+    4.0
+   ],
+   "color": "#f4e8ff",
+   "n": 14,
+   "size": 0.12,
+   "spread": 1.0,
+   "life": 1.0
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "x76_3.Head",
+    "off": [
+     0.0,
+     -0.55,
+     0
+    ],
+    "orbit": [
+     -15,
+     5.0,
+     5.6
+    ],
+    "fov": 40
+   },
+   {
+    "t": 1.74,
+    "look": "x76_3.Head",
+    "off": [
+     0.0,
+     -0.55,
+     0
+    ],
+    "orbit": [
+     -15,
+     5.0,
+     5.1
+    ],
+    "fov": 40,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.1,
+  "focus": "x76_3.Head",
+  "bokeh": 0
+ }
+}

@@ -1,0 +1,144 @@
+{
+ "name": "c08_pick_gold_man",
+ "duration": 0.88,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "ggd/square",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 43.72,
+ "t_end": 44.3,
+ "saturation": 0.1,
+ "props": [
+  {
+   "id": "gold_l",
+   "asset": "ggd/gold_l",
+   "pos": [
+    -8.5,
+    0.6,
+    -12.0
+   ],
+   "rot": [
+    0,
+    -100,
+    0
+   ]
+  },
+  {
+   "id": "gold_r",
+   "asset": "ggd/gold_r",
+   "pos": [
+    -8.5,
+    0.6,
+    -12.0
+   ],
+   "rot": [
+    0,
+    -100,
+    0
+   ]
+  },
+  {
+   "id": "gray",
+   "asset": "ggd/gray_leaf",
+   "pos": [
+    8.5,
+    0.6,
+    -12.0
+   ],
+   "rot": [
+    0,
+    0.0,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "xyell",
+   "asset": "cast/crowd_02",
+   "pos": [
+    3.0,
+    0,
+    0.8
+   ],
+   "rotY": -175,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cheer_one"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "shouting"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.71,
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": -6
+    }
+   ],
+   "talk": [
+    [
+     0.08,
+     0.24,
+     1
+    ],
+    [
+     0.32,
+     0.56,
+     1
+    ]
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "xyell.Head",
+    "off": [
+     0.0,
+     -0.55,
+     0
+    ],
+    "orbit": [
+     165,
+     5.0,
+     6.0
+    ],
+    "fov": 40
+   },
+   {
+    "t": 0.88,
+    "look": "xyell.Head",
+    "off": [
+     0.0,
+     -0.55,
+     0
+    ],
+    "orbit": [
+     165,
+     5.0,
+     5.5
+    ],
+    "fov": 40,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.15,
+  "focus": "xyell.Head",
+  "bokeh": 0
+ }
+}

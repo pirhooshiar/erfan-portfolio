@@ -1,0 +1,133 @@
+{
+ "name": "o03_built_city",
+ "duration": 2.06,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "ggd/sky_city",
+ "light": "sky_dusk",
+ "ground": false,
+ "dress": false,
+ "t_start": 139.88,
+ "t_end": 141.64,
+ "saturation": 0.1,
+ "props": [
+  {
+   "id": "ct",
+   "asset": "ggd/cloud_tower",
+   "pos": [
+    -33.1,
+    0,
+    -23.6
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "xfirst",
+   "asset": "cast/crowd_08",
+   "pos": [
+    -30.5,
+    -0.6,
+    -23.0
+   ],
+   "rotY": 120,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "sit_step"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "sad"
+    },
+    {
+     "t": 0.45,
+     "face": "smile_small"
+    },
+    {
+     "t": 1.19,
+     "face": "neutral"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.77,
+   "scale": 0.82,
+   "gait": false,
+   "wear": {
+    "skin": "#e9b48f",
+    "hair": "#6b3e22",
+    "acc": "#f0eee8",
+    "acc2": "#6a6e78",
+    "top": {
+     "style": "hoodie",
+     "color": "#d8dadf",
+     "string": "#ffffff",
+     "cuff": "#c2c6cc"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#b4b8c0"
+    },
+    "shoes": {
+     "color": "#d8d8dc",
+     "sole": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "lashes": false
+    }
+   },
+   "look": [
+    {
+     "t": 0,
+     "yaw": -40,
+     "pitch": -6
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -23.5,
+     3.6,
+     -17.0
+    ],
+    "target": [
+     -31.5,
+     2.8,
+     -23.4
+    ],
+    "fov": 44,
+    "roll": 0
+   },
+   {
+    "t": 2.06,
+    "pos": [
+     -24.28,
+     3.52,
+     -17.62
+    ],
+    "target": [
+     -31.5,
+     2.8,
+     -23.4
+    ],
+    "fov": 44,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.1,
+  "focus": "xfirst.Head",
+  "bokeh": 0
+ }
+}

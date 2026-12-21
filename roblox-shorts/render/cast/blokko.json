@@ -1,0 +1,87 @@
+{
+ "id": "blokko",
+ "name": "Blokko",
+ "series": "channel",
+ "role": "The channel mascot and narrator of 'Gold Door, Gray Door'. Picks the gray door to find his best friend.",
+ "look": "Tan skin, messy brown hair, red hoodie (hood down, red drawstrings, kangaroo pocket), blue jeans, white chunky sneakers, a woven friendship bracelet with coloured beads on his left wrist.",
+ "appears_in": [
+  "Gold Door, Gray Door"
+ ],
+ "build": {
+  "scale": 0.88,
+  "body": {
+   "soft": true,
+   "shoes": "chunky",
+   "legs": "long",
+   "cuffs": true,
+   "head": 1.08,
+   "shoe_colors": {
+    "outsole": "#d9d6cf",
+    "tongue": "#ffffff",
+    "heel": "#e8352c"
+   }
+  },
+  "hair": {
+   "style": "messy_fluffy",
+   "seed": 7
+  },
+  "garments": [
+   {
+    "type": "hood_down",
+    "color": "#d23a2e",
+    "string": "#b82a20"
+   },
+   {
+    "type": "pocket",
+    "color": "#c4342a"
+   },
+   {
+    "type": "hem",
+    "color": "#b83026"
+   }
+  ],
+  "accessories": [
+   {
+    "type": "bracelet",
+    "side": "Left"
+   }
+  ]
+ },
+ "wear": {
+  "skin": "#e9b98e",
+  "hair": "#6b3e22",
+  "hairTip": null,
+  "hairRough": 0.78,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "hoodie",
+   "color": "#d23a2e",
+   "string": "#b82a20",
+   "cuff": "#b83026"
+  },
+  "pants": {
+   "style": "jeans",
+   "color": "#3e5f9a"
+  },
+  "shoes": {
+   "color": "#f4f4f2",
+   "sole": "#e8e6e0",
+   "toe": "#ffffff",
+   "stripe": "#e8352c",
+   "lace": "#ffffff"
+  },
+  "face": {
+   "freckles": false,
+   "lashes": false
+  }
+ },
+ "faces": {
+  "laugh": "grin"
+ },
+ "signature": {
+  "pose": "wave",
+  "face": "grin"
+ },
+ "fx": {}
+}

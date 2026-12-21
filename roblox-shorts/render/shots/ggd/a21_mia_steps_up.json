@@ -1,0 +1,353 @@
+{
+ "name": "a21_mia_steps_up",
+ "duration": 1.08,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "ggd/square",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 19.36,
+ "t_end": 20.14,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -6.0,
+    9.4,
+    -10.2
+   ],
+   "color": "#ffc24a",
+   "intensity": 40.0,
+   "dist": 16
+  },
+  {
+   "pos": [
+    6.0,
+    9.4,
+    -10.2
+   ],
+   "color": "#8fb0ff",
+   "intensity": 36.0,
+   "dist": 16
+  }
+ ],
+ "props": [
+  {
+   "id": "gold_l",
+   "asset": "ggd/gold_l",
+   "pos": [
+    -8.5,
+    0.6,
+    -12.0
+   ],
+   "rot": [
+    0,
+    -0.0,
+    0
+   ]
+  },
+  {
+   "id": "gold_r",
+   "asset": "ggd/gold_r",
+   "pos": [
+    -8.5,
+    0.6,
+    -12.0
+   ],
+   "rot": [
+    0,
+    -0.0,
+    0
+   ]
+  },
+  {
+   "id": "gray",
+   "asset": "ggd/gray_leaf",
+   "pos": [
+    8.5,
+    0.6,
+    -12.0
+   ],
+   "rot": [
+    0,
+    0.0,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "mia",
+   "asset": "cast/mia_ggd",
+   "wear": {
+    "skin": "#c68b62",
+    "hair": "#1fb5a8",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#8b5cf6",
+     "trim": "#7446e0"
+    },
+    "pants": {
+     "style": "track",
+     "color": "#3b6fd1",
+     "trim": "#3b6fd1"
+    },
+    "shoes": {
+     "color": "#ff5fa2",
+     "sole": "#ffffff",
+     "toe": "#ff7fb6",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": true
+    }
+   },
+   "pos": [
+    0.2,
+    0,
+    -4.4
+   ],
+   "rotY": -180,
+   "blink": true,
+   "idle": 1.0,
+   "move": [
+    {
+     "t": -1.0,
+     "pos": [
+      0.4,
+      0.0,
+      -2.4
+     ]
+    },
+    {
+     "t": 0.35,
+     "pos": [
+      0.3,
+      0.0,
+      -4.9
+     ]
+    },
+    {
+     "t": 0.7,
+     "pos": [
+      0.2,
+      0.3,
+      -5.7
+     ]
+    },
+    {
+     "t": 1.05,
+     "pos": [
+      0.0,
+      0.6,
+      -7.4
+     ]
+    },
+    {
+     "t": 1.8800000000000001,
+     "pos": [
+      -1.8,
+      0.6,
+      -9.0
+     ]
+    }
+   ],
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "determined"
+    }
+   ]
+  },
+  {
+   "id": "blokko",
+   "asset": "cast/blokko",
+   "wear": {
+    "skin": "#e9b98e",
+    "hair": "#6b3e22",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#d23a2e",
+     "string": "#b82a20",
+     "cuff": "#b83026"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3e5f9a"
+    },
+    "shoes": {
+     "color": "#f4f4f2",
+     "sole": "#e8e6e0",
+     "toe": "#ffffff",
+     "stripe": "#e8352c",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    1.6,
+    0,
+    -2.6
+   ],
+   "rotY": -180,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "neutral"
+    }
+   ],
+   "talk": [
+    [
+     0.08,
+     0.26,
+     1
+    ],
+    [
+     0.3,
+     0.46,
+     1
+    ],
+    [
+     0.5,
+     0.78,
+     1
+    ],
+    [
+     0.86,
+     0.94,
+     1
+    ],
+    [
+     0.96,
+     1.08,
+     2
+    ]
+   ]
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 2,
+   "n": 16,
+   "area": [
+    -14,
+    1,
+    14,
+    14
+   ],
+   "face": [
+    0,
+    -12
+   ],
+   "poses": [
+    "stand",
+    "cross_arms",
+    "look_up_stop"
+   ],
+   "faces": [
+    "neutral",
+    "smile_small",
+    "awe",
+    "starry_eyes",
+    "gasp"
+   ],
+   "pitch": -4,
+   "bodies": [
+    "cast/crowd_01",
+    "cast/crowd_02",
+    "cast/crowd_03",
+    "cast/crowd_04",
+    "cast/crowd_05",
+    "cast/crowd_06",
+    "cast/crowd_07",
+    "cast/crowd_08",
+    "cast/crowd_09",
+    "cast/crowd_10",
+    "cast/crowd_11",
+    "cast/crowd_12"
+   ],
+   "spacing": 2.4,
+   "avoid": [
+    [
+     1.6,
+     -2.6,
+     2.4
+    ],
+    [
+     -2.4,
+     -2.2,
+     2.4
+    ]
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -6.0,
+     4.2,
+     4.0
+    ],
+    "target": [
+     0.0,
+     3.8,
+     -6.0
+    ],
+    "fov": 44,
+    "roll": 0
+   },
+   {
+    "t": 1.08,
+    "pos": [
+     -5.49,
+     4.17,
+     3.14
+    ],
+    "target": [
+     0.0,
+     3.8,
+     -6.0
+    ],
+    "fov": 44,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.2,
+  "focus": "mia.Head",
+  "bokeh": 0
+ }
+}

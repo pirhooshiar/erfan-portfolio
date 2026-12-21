@@ -1,0 +1,332 @@
+{
+ "name": "c11_runs_gray",
+ "duration": 1.54,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "ggd/square",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 45.88,
+ "t_end": 47.12,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -6.0,
+    9.4,
+    -10.2
+   ],
+   "color": "#ffc24a",
+   "intensity": 64.0,
+   "dist": 16
+  },
+  {
+   "pos": [
+    6.0,
+    9.4,
+    -10.2
+   ],
+   "color": "#8fb0ff",
+   "intensity": 79.2,
+   "dist": 16
+  }
+ ],
+ "props": [
+  {
+   "id": "gold_l",
+   "asset": "ggd/gold_l",
+   "pos": [
+    -8.5,
+    0.6,
+    -12.0
+   ],
+   "rot": [
+    0,
+    -100,
+    0
+   ]
+  },
+  {
+   "id": "gold_r",
+   "asset": "ggd/gold_r",
+   "pos": [
+    -8.5,
+    0.6,
+    -12.0
+   ],
+   "rot": [
+    0,
+    -100,
+    0
+   ]
+  },
+  {
+   "id": "gray",
+   "asset": "ggd/gray_leaf",
+   "pos": [
+    8.5,
+    0.6,
+    -12.0
+   ],
+   "rot": [
+    0,
+    0.0,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.08,
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.63,
+     "rot": [
+      0,
+      96,
+      0
+     ]
+    },
+    {
+     "t": 1.54,
+     "rot": [
+      0,
+      98,
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "blokko",
+   "asset": "cast/blokko",
+   "wear": {
+    "skin": "#e9b98e",
+    "hair": "#6b3e22",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#d23a2e",
+     "string": "#b82a20",
+     "cuff": "#b83026"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3e5f9a"
+    },
+    "shoes": {
+     "color": "#f4f4f2",
+     "sole": "#e8e6e0",
+     "toe": "#ffffff",
+     "stripe": "#e8352c",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    0,
+    0.6,
+    -9.6
+   ],
+   "rotY": 90,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "run"
+    }
+   ],
+   "move": [
+    {
+     "t": -1.0,
+     "pos": [
+      -5.0,
+      0.6,
+      -8.2
+     ],
+     "rotY": 90
+    },
+    {
+     "t": 0.48,
+     "pos": [
+      5.4,
+      0.6,
+      -9.4
+     ],
+     "rotY": 120
+    },
+    {
+     "t": 0.88,
+     "pos": [
+      6.0,
+      0.6,
+      -12.2
+     ],
+     "rotY": 180
+    },
+    {
+     "t": 1.28,
+     "pos": [
+      6.0,
+      0.6,
+      -14.4
+     ],
+     "rotY": 180
+    },
+    {
+     "t": 1.33,
+     "pos": [
+      6.0,
+      -30,
+      -30
+     ],
+     "rotY": 180,
+     "cut": true
+    },
+    {
+     "t": 99,
+     "pos": [
+      6.0,
+      -30,
+      -30
+     ],
+     "rotY": 180
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "determined"
+    },
+    {
+     "t": 0.73,
+     "face": "gritted"
+    }
+   ],
+   "talk": [
+    [
+     0.08,
+     0.16,
+     1
+    ],
+    [
+     0.22,
+     0.3,
+     1
+    ],
+    [
+     0.34,
+     0.52,
+     1
+    ],
+    [
+     0.56,
+     0.66,
+     1
+    ],
+    [
+     0.7,
+     0.78,
+     1
+    ],
+    [
+     0.78,
+     0.96,
+     1
+    ],
+    [
+     1.06,
+     1.2,
+     1
+    ],
+    [
+     1.32,
+     1.4,
+     1
+    ],
+    [
+     1.38,
+     1.54,
+     1
+    ]
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.98,
+   "pos": [
+    6.0,
+    4.0,
+    -12.0
+   ],
+   "color": "#dfe8ff",
+   "n": 30,
+   "size": 0.16,
+   "spread": 2.6,
+   "life": 1.2
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -3.4,
+     4.8,
+     4.0
+    ],
+    "target": [
+     2.8,
+     4.2,
+     -10.4
+    ],
+    "fov": 46,
+    "roll": 0
+   },
+   {
+    "t": 1.54,
+    "pos": [
+     -2.09,
+     4.76,
+     3.48
+    ],
+    "target": [
+     3.72,
+     4.2,
+     -10.0
+    ],
+    "fov": 46,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.2,
+  "focus": "blokko.Head",
+  "bokeh": 0
+ }
+}

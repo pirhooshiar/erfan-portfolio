@@ -106,6 +106,58 @@
   "variant_of": "benji",
   "scale": 0.9174838922174462
  },
+ "blokko": {
+  "name": "Blokko",
+  "series": "channel",
+  "asset": "cast/blokko",
+  "wear": {
+   "skin": "#e9b98e",
+   "hair": "#6b3e22",
+   "hairTip": null,
+   "hairRough": 0.78,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "hoodie",
+    "color": "#d23a2e",
+    "string": "#b82a20",
+    "cuff": "#b83026"
+   },
+   "pants": {
+    "style": "jeans",
+    "color": "#3e5f9a"
+   },
+   "shoes": {
+    "color": "#f4f4f2",
+    "sole": "#e8e6e0",
+    "toe": "#ffffff",
+    "stripe": "#e8352c",
+    "lace": "#ffffff"
+   },
+   "face": {
+    "freckles": false,
+    "lashes": false
+   }
+  },
+  "faces": {
+   "neutral": "neutral",
+   "happy": "happy",
+   "laugh": "grin",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "wave",
+   "face": "grin"
+  },
+  "fx": {},
+  "variant_of": null,
+  "scale": 0.8970953612792807
+ },
  "booed_man": {
   "name": "Booed Man",
   "series": "superhero",
@@ -1514,6 +1566,135 @@
   },
   "variant_of": null,
   "scale": 0.8807377726126228
+ },
+ "mia_ggd": {
+  "name": "Mia (Gold Door, Gray Door)",
+  "series": "oneoff+crew",
+  "asset": "cast/mia_ggd",
+  "wear": {
+   "skin": "#c68b62",
+   "hair": "#1fb5a8",
+   "hairTip": null,
+   "hairRough": 0.78,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "tee",
+    "color": "#8b5cf6",
+    "trim": "#7446e0"
+   },
+   "pants": {
+    "style": "track",
+    "color": "#3b6fd1",
+    "trim": "#3b6fd1"
+   },
+   "shoes": {
+    "color": "#ff5fa2",
+    "sole": "#ffffff",
+    "toe": "#ff7fb6",
+    "stripe": "#ffffff",
+    "lace": "#ffffff"
+   },
+   "face": {
+    "freckles": false,
+    "lashes": true
+   }
+  },
+  "faces": {
+   "neutral": "neutral",
+   "happy": "happy",
+   "laugh": "cheering",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "wave",
+   "face": "happy",
+   "props": [
+    {
+     "asset": "cast/props/toast",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -1.3,
+      0.1
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "actor": {
+    "eyeGlow": 1,
+    "eyeGlowColor": "#ffb02e"
+   }
+  },
+  "fx": {
+   "eyeGlow": "amber laser eyes (eyeGlowColor #ffb02e)"
+  },
+  "variant_of": "mia",
+  "scale": 0.8807377726126228
+ },
+ "mia_mom": {
+  "name": "Mia's Mom",
+  "series": "oneoff",
+  "asset": "cast/mia_mom",
+  "wear": {
+   "skin": "#c68b62",
+   "hair": "#3a2418",
+   "hairTip": null,
+   "hairRough": 0.78,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "cardigan",
+    "color": "#c8704a",
+    "pattern": "knit",
+    "shirt": "#f4ead8",
+    "button": "#f0d8a8",
+    "cuff": "#b0603e"
+   },
+   "pants": {
+    "style": "jeans",
+    "color": "#3f4a63"
+   },
+   "shoes": {
+    "color": "#6b4630",
+    "sole": "#2b1d14",
+    "toe": "#7a5238",
+    "stripe": "#3a281b",
+    "lace": "#3a281b"
+   },
+   "face": {
+    "freckles": false,
+    "lashes": true,
+    "tired": false
+   }
+  },
+  "faces": {
+   "neutral": "neutral",
+   "happy": "smile_small",
+   "laugh": "happy",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "stand",
+   "face": "smile_small"
+  },
+  "fx": {},
+  "variant_of": null,
+  "scale": 1.0
  },
  "mom": {
   "name": "Mom (deadpan)",

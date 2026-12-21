@@ -1,0 +1,207 @@
+{
+ "name": "a01_town_doors",
+ "duration": 1.9,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "ggd/square",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 0.0,
+ "t_end": 1.6,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -6.0,
+    9.4,
+    -10.2
+   ],
+   "color": "#ffc24a",
+   "intensity": 40.0,
+   "dist": 16
+  },
+  {
+   "pos": [
+    6.0,
+    9.4,
+    -10.2
+   ],
+   "color": "#8fb0ff",
+   "intensity": 36.0,
+   "dist": 16
+  }
+ ],
+ "props": [
+  {
+   "id": "gold_l",
+   "asset": "ggd/gold_l",
+   "pos": [
+    -8.5,
+    0.6,
+    -12.0
+   ],
+   "rot": [
+    0,
+    -0.0,
+    0
+   ]
+  },
+  {
+   "id": "gold_r",
+   "asset": "ggd/gold_r",
+   "pos": [
+    -8.5,
+    0.6,
+    -12.0
+   ],
+   "rot": [
+    0,
+    -0.0,
+    0
+   ]
+  },
+  {
+   "id": "gray",
+   "asset": "ggd/gray_leaf",
+   "pos": [
+    8.5,
+    0.6,
+    -12.0
+   ],
+   "rot": [
+    0,
+    0.0,
+    0
+   ]
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 1,
+   "n": 11,
+   "area": [
+    -18,
+    -2,
+    -4.5,
+    14
+   ],
+   "face": [
+    0,
+    -12
+   ],
+   "poses": [
+    "stand",
+    "cross_arms",
+    "look_up_stop"
+   ],
+   "faces": [
+    "neutral",
+    "smile_small",
+    "awe",
+    "starry_eyes",
+    "gasp"
+   ],
+   "pitch": -8,
+   "bodies": [
+    "cast/crowd_01",
+    "cast/crowd_02",
+    "cast/crowd_03",
+    "cast/crowd_04",
+    "cast/crowd_05",
+    "cast/crowd_06",
+    "cast/crowd_07",
+    "cast/crowd_08",
+    "cast/crowd_09",
+    "cast/crowd_10",
+    "cast/crowd_11",
+    "cast/crowd_12"
+   ],
+   "spacing": 2.4,
+   "avoid": []
+  },
+  {
+   "seed": 11,
+   "n": 11,
+   "area": [
+    4.5,
+    -2,
+    18,
+    14
+   ],
+   "face": [
+    0,
+    -12
+   ],
+   "poses": [
+    "stand",
+    "cross_arms",
+    "look_up_stop"
+   ],
+   "faces": [
+    "neutral",
+    "smile_small",
+    "awe",
+    "starry_eyes",
+    "gasp"
+   ],
+   "pitch": -8,
+   "bodies": [
+    "cast/crowd_01",
+    "cast/crowd_02",
+    "cast/crowd_03",
+    "cast/crowd_04",
+    "cast/crowd_05",
+    "cast/crowd_06",
+    "cast/crowd_07",
+    "cast/crowd_08",
+    "cast/crowd_09",
+    "cast/crowd_10",
+    "cast/crowd_11",
+    "cast/crowd_12"
+   ],
+   "spacing": 2.4,
+   "avoid": []
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     0.0,
+     6.6,
+     26.0
+    ],
+    "target": [
+     0.0,
+     5.6,
+     -10.0
+    ],
+    "fov": 46,
+    "roll": 0
+   },
+   {
+    "t": 1.9,
+    "pos": [
+     0.0,
+     6.49,
+     22.0
+    ],
+    "target": [
+     0.0,
+     5.6,
+     -10.0
+    ],
+    "fov": 46,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.2,
+  "bokeh": 0
+ }
+}

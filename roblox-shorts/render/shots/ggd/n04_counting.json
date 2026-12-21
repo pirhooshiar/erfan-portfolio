@@ -1,0 +1,224 @@
+{
+ "name": "n04_counting",
+ "duration": 2.12,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "ggd/square",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 135.12,
+ "t_end": 136.94,
+ "saturation": 0.1,
+ "setStrip": "^GoldPortal",
+ "props": [
+  {
+   "id": "gold_l",
+   "asset": "ggd/gold_l",
+   "pos": [
+    -9.0,
+    0.6,
+    -12.0
+   ],
+   "rot": [
+    0,
+    0,
+    5
+   ]
+  },
+  {
+   "id": "gold_r",
+   "asset": "ggd/gold_r",
+   "pos": [
+    -7.4,
+    1.25,
+    -12.0
+   ],
+   "rot": [
+    0,
+    0,
+    -9
+   ]
+  },
+  {
+   "id": "gray",
+   "asset": "ggd/gray_leaf",
+   "pos": [
+    8.5,
+    0.6,
+    -12.0
+   ],
+   "rot": [
+    0,
+    100,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "mia",
+   "asset": "cast/mia_ggd",
+   "wear": {
+    "skin": "#c68b62",
+    "hair": "#1fb5a8",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#8b5cf6",
+     "trim": "#7446e0"
+    },
+    "pants": {
+     "style": "track",
+     "color": "#3b6fd1",
+     "trim": "#3b6fd1"
+    },
+    "shoes": {
+     "color": "#ff5fa2",
+     "sole": "#ffffff",
+     "toe": "#ff7fb6",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": true
+    }
+   },
+   "pos": [
+    0.0,
+    0,
+    6.0
+   ],
+   "rotY": -180,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "point"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": -30,
+     "pitch": 0
+    },
+    {
+     "t": 1.06,
+     "yaw": 0,
+     "pitch": 0
+    },
+    {
+     "t": 2.12,
+     "yaw": 30,
+     "pitch": 0
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "happy"
+    },
+    {
+     "t": 1.03,
+     "face": "squint_doubt"
+    }
+   ]
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 11,
+   "n": 16,
+   "area": [
+    -12,
+    -6,
+    12,
+    2
+   ],
+   "face": [
+    0,
+    6
+   ],
+   "poses": [
+    "stand",
+    "cheer",
+    "clap"
+   ],
+   "faces": [
+    "happy",
+    "big_laugh",
+    "grin",
+    "smile_small"
+   ],
+   "pitch": -4,
+   "bodies": [
+    "cast/crowd_01",
+    "cast/crowd_02",
+    "cast/crowd_03",
+    "cast/crowd_04",
+    "cast/crowd_05",
+    "cast/crowd_06",
+    "cast/crowd_07",
+    "cast/crowd_08",
+    "cast/crowd_09",
+    "cast/crowd_10",
+    "cast/crowd_11",
+    "cast/crowd_12"
+   ],
+   "spacing": 2.4,
+   "avoid": [],
+   "palette": "cloud",
+   "scale": [
+    0.78,
+    0.86
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "mia.Head",
+    "off": [
+     0.0,
+     -1.3,
+     0
+    ],
+    "orbit": [
+     200,
+     5.0,
+     10.0
+    ],
+    "fov": 42
+   },
+   {
+    "t": 2.12,
+    "look": "mia.Head",
+    "off": [
+     0.0,
+     -1.3,
+     0
+    ],
+    "orbit": [
+     200,
+     5.0,
+     9.1
+    ],
+    "fov": 42,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.15,
+  "focus": "mia.Head",
+  "bokeh": 0
+ }
+}

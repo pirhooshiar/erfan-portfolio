@@ -1,0 +1,894 @@
+{
+ "name": "c06_school",
+ "duration": 1.8,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "ggd/vision",
+ "light": "golden_hour",
+ "ground": false,
+ "dress": false,
+ "t_start": 41.42,
+ "t_end": 42.92,
+ "saturation": 0.1,
+ "actors": [
+  {
+   "id": "xfan00",
+   "asset": "cast/crowd_03",
+   "pos": [
+    -21.5,
+    1.0,
+    -9.0
+   ],
+   "rotY": 10,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cheer"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "yell_happy"
+    },
+    {
+     "t": 0.73,
+     "face": "cheering",
+     "ant": 1
+    },
+    {
+     "t": 1.15,
+     "face": "big_laugh"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.5,
+   "scale": 0.82,
+   "gait": false,
+   "move": [
+    {
+     "t": 0,
+     "pos": [
+      -21.5,
+      1.0,
+      -9.0
+     ]
+    },
+    {
+     "t": 99,
+     "pos": [
+      -21.5,
+      1.0,
+      -9.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xfan01",
+   "asset": "cast/crowd_10",
+   "pos": [
+    -18.4,
+    1.0,
+    -9.0
+   ],
+   "rotY": 10,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cheer_one"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "yell_happy"
+    },
+    {
+     "t": 0.73,
+     "face": "cheering",
+     "ant": 1
+    },
+    {
+     "t": 1.15,
+     "face": "big_laugh"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.8700000000000001,
+   "scale": 0.82,
+   "gait": false,
+   "move": [
+    {
+     "t": 0,
+     "pos": [
+      -18.4,
+      1.0,
+      -9.0
+     ]
+    },
+    {
+     "t": 99,
+     "pos": [
+      -18.4,
+      1.0,
+      -9.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xfan02",
+   "asset": "cast/crowd_05",
+   "pos": [
+    -15.3,
+    1.0,
+    -9.0
+   ],
+   "rotY": 10,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "clap"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "yell_happy"
+    },
+    {
+     "t": 0.73,
+     "face": "cheering",
+     "ant": 1
+    },
+    {
+     "t": 1.15,
+     "face": "big_laugh"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.2400000000000002,
+   "scale": 0.82,
+   "gait": false,
+   "move": [
+    {
+     "t": 0,
+     "pos": [
+      -15.3,
+      1.0,
+      -9.0
+     ]
+    },
+    {
+     "t": 99,
+     "pos": [
+      -15.3,
+      1.0,
+      -9.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xfan03",
+   "asset": "cast/crowd_12",
+   "pos": [
+    -12.2,
+    1.0,
+    -9.0
+   ],
+   "rotY": 10,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cheer"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "yell_happy"
+    },
+    {
+     "t": 0.73,
+     "face": "cheering",
+     "ant": 1
+    },
+    {
+     "t": 1.15,
+     "face": "big_laugh"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.6099999999999994,
+   "scale": 0.82,
+   "gait": false,
+   "move": [
+    {
+     "t": 0,
+     "pos": [
+      -12.2,
+      1.0,
+      -9.0
+     ]
+    },
+    {
+     "t": 99,
+     "pos": [
+      -12.2,
+      1.0,
+      -9.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xfan04",
+   "asset": "cast/crowd_07",
+   "pos": [
+    -9.1,
+    1.0,
+    -9.0
+   ],
+   "rotY": 10,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "shout"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "yell_happy"
+    },
+    {
+     "t": 0.73,
+     "face": "cheering",
+     "ant": 1
+    },
+    {
+     "t": 1.15,
+     "face": "big_laugh"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.9800000000000004,
+   "scale": 0.82,
+   "gait": false,
+   "move": [
+    {
+     "t": 0,
+     "pos": [
+      -9.1,
+      1.0,
+      -9.0
+     ]
+    },
+    {
+     "t": 99,
+     "pos": [
+      -9.1,
+      1.0,
+      -9.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xfan10",
+   "asset": "cast/crowd_03",
+   "pos": [
+    -20.1,
+    2.0,
+    -11.0
+   ],
+   "rotY": 10,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cheer_one"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "yell_happy"
+    },
+    {
+     "t": 0.73,
+     "face": "cheering",
+     "ant": 1
+    },
+    {
+     "t": 1.15,
+     "face": "big_laugh"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.46000000000000085,
+   "scale": 0.82,
+   "gait": false,
+   "move": [
+    {
+     "t": 0,
+     "pos": [
+      -20.1,
+      2.0,
+      -11.0
+     ]
+    },
+    {
+     "t": 99,
+     "pos": [
+      -20.1,
+      2.0,
+      -11.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xfan11",
+   "asset": "cast/crowd_10",
+   "pos": [
+    -17.0,
+    2.0,
+    -11.0
+   ],
+   "rotY": 10,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "clap"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "yell_happy"
+    },
+    {
+     "t": 0.73,
+     "face": "cheering",
+     "ant": 1
+    },
+    {
+     "t": 1.15,
+     "face": "big_laugh"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.8300000000000001,
+   "scale": 0.82,
+   "gait": false,
+   "move": [
+    {
+     "t": 0,
+     "pos": [
+      -17.0,
+      2.0,
+      -11.0
+     ]
+    },
+    {
+     "t": 99,
+     "pos": [
+      -17.0,
+      2.0,
+      -11.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xfan12",
+   "asset": "cast/crowd_05",
+   "pos": [
+    -13.9,
+    2.0,
+    -11.0
+   ],
+   "rotY": 10,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cheer"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "yell_happy"
+    },
+    {
+     "t": 0.73,
+     "face": "cheering",
+     "ant": 1
+    },
+    {
+     "t": 1.15,
+     "face": "big_laugh"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.1999999999999993,
+   "scale": 0.82,
+   "gait": false,
+   "move": [
+    {
+     "t": 0,
+     "pos": [
+      -13.9,
+      2.0,
+      -11.0
+     ]
+    },
+    {
+     "t": 99,
+     "pos": [
+      -13.9,
+      2.0,
+      -11.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xfan13",
+   "asset": "cast/crowd_12",
+   "pos": [
+    -10.799999999999999,
+    2.0,
+    -11.0
+   ],
+   "rotY": 10,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "shout"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "yell_happy"
+    },
+    {
+     "t": 0.73,
+     "face": "cheering",
+     "ant": 1
+    },
+    {
+     "t": 1.15,
+     "face": "big_laugh"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.5700000000000003,
+   "scale": 0.82,
+   "gait": false,
+   "move": [
+    {
+     "t": 0,
+     "pos": [
+      -10.799999999999999,
+      2.0,
+      -11.0
+     ]
+    },
+    {
+     "t": 99,
+     "pos": [
+      -10.799999999999999,
+      2.0,
+      -11.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xfan14",
+   "asset": "cast/crowd_07",
+   "pos": [
+    -7.699999999999999,
+    2.0,
+    -11.0
+   ],
+   "rotY": 10,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cheer"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "yell_happy"
+    },
+    {
+     "t": 0.73,
+     "face": "cheering",
+     "ant": 1
+    },
+    {
+     "t": 1.15,
+     "face": "big_laugh"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.9400000000000013,
+   "scale": 0.82,
+   "gait": false,
+   "move": [
+    {
+     "t": 0,
+     "pos": [
+      -7.699999999999999,
+      2.0,
+      -11.0
+     ]
+    },
+    {
+     "t": 99,
+     "pos": [
+      -7.699999999999999,
+      2.0,
+      -11.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xfan20",
+   "asset": "cast/crowd_03",
+   "pos": [
+    -21.5,
+    3.0,
+    -13.0
+   ],
+   "rotY": 10,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "clap"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "yell_happy"
+    },
+    {
+     "t": 0.73,
+     "face": "cheering",
+     "ant": 1
+    },
+    {
+     "t": 1.15,
+     "face": "big_laugh"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.41999999999999993,
+   "scale": 0.82,
+   "gait": false,
+   "move": [
+    {
+     "t": 0,
+     "pos": [
+      -21.5,
+      3.0,
+      -13.0
+     ]
+    },
+    {
+     "t": 99,
+     "pos": [
+      -21.5,
+      3.0,
+      -13.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xfan21",
+   "asset": "cast/crowd_10",
+   "pos": [
+    -18.4,
+    3.0,
+    -13.0
+   ],
+   "rotY": 10,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cheer"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "yell_happy"
+    },
+    {
+     "t": 0.73,
+     "face": "cheering",
+     "ant": 1
+    },
+    {
+     "t": 1.15,
+     "face": "big_laugh"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.7899999999999991,
+   "scale": 0.82,
+   "gait": false,
+   "move": [
+    {
+     "t": 0,
+     "pos": [
+      -18.4,
+      3.0,
+      -13.0
+     ]
+    },
+    {
+     "t": 99,
+     "pos": [
+      -18.4,
+      3.0,
+      -13.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xfan22",
+   "asset": "cast/crowd_05",
+   "pos": [
+    -15.3,
+    3.0,
+    -13.0
+   ],
+   "rotY": 10,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "shout"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "yell_happy"
+    },
+    {
+     "t": 0.73,
+     "face": "cheering",
+     "ant": 1
+    },
+    {
+     "t": 1.15,
+     "face": "big_laugh"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.16000000000000014,
+   "scale": 0.82,
+   "gait": false,
+   "move": [
+    {
+     "t": 0,
+     "pos": [
+      -15.3,
+      3.0,
+      -13.0
+     ]
+    },
+    {
+     "t": 99,
+     "pos": [
+      -15.3,
+      3.0,
+      -13.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xfan23",
+   "asset": "cast/crowd_12",
+   "pos": [
+    -12.2,
+    3.0,
+    -13.0
+   ],
+   "rotY": 10,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cheer"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "yell_happy"
+    },
+    {
+     "t": 0.73,
+     "face": "cheering",
+     "ant": 1
+    },
+    {
+     "t": 1.15,
+     "face": "big_laugh"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.5299999999999994,
+   "scale": 0.82,
+   "gait": false,
+   "move": [
+    {
+     "t": 0,
+     "pos": [
+      -12.2,
+      3.0,
+      -13.0
+     ]
+    },
+    {
+     "t": 99,
+     "pos": [
+      -12.2,
+      3.0,
+      -13.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xfan24",
+   "asset": "cast/crowd_07",
+   "pos": [
+    -9.1,
+    3.0,
+    -13.0
+   ],
+   "rotY": 10,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cheer_one"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "yell_happy"
+    },
+    {
+     "t": 0.73,
+     "face": "cheering",
+     "ant": 1
+    },
+    {
+     "t": 1.15,
+     "face": "big_laugh"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.8999999999999986,
+   "scale": 0.82,
+   "gait": false,
+   "move": [
+    {
+     "t": 0,
+     "pos": [
+      -9.1,
+      3.0,
+      -13.0
+     ]
+    },
+    {
+     "t": 99,
+     "pos": [
+      -9.1,
+      3.0,
+      -13.0
+     ]
+    }
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.2,
+   "pos": [
+    -15,
+    8,
+    -12
+   ],
+   "color": "#ffd34d",
+   "n": 30,
+   "size": 0.16,
+   "spread": 5,
+   "life": 1.2
+  },
+  {
+   "t": 0.8,
+   "pos": [
+    -13,
+    9,
+    -11
+   ],
+   "color": "#ffffff",
+   "n": 24,
+   "size": 0.14,
+   "spread": 5,
+   "life": 1.0
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -9.0,
+     4.6,
+     6.0
+    ],
+    "target": [
+     -15.0,
+     4.4,
+     -11.0
+    ],
+    "fov": 46,
+    "roll": 0
+   },
+   {
+    "t": 1.8,
+    "pos": [
+     -9.47,
+     4.58,
+     4.68
+    ],
+    "target": [
+     -15.0,
+     4.4,
+     -11.0
+    ],
+    "fov": 46,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.15,
+  "focus": "xfan11.Head",
+  "bokeh": 0
+ }
+}

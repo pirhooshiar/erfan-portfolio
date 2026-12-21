@@ -1,0 +1,150 @@
+{
+ "name": "j08_if_we_remember",
+ "duration": 1.44,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "ggd/sky_city",
+ "light": "sky_dusk",
+ "ground": false,
+ "dress": false,
+ "t_start": 108.36,
+ "t_end": 109.5,
+ "saturation": 0.1,
+ "actors": [
+  {
+   "id": "mia",
+   "asset": "cast/mia_ggd",
+   "wear": {
+    "skin": "#c68b62",
+    "hair": "#1fb5a8",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#8b5cf6",
+     "trim": "#7446e0"
+    },
+    "pants": {
+     "style": "track",
+     "color": "#3b6fd1",
+     "trim": "#3b6fd1"
+    },
+    "shoes": {
+     "color": "#ff5fa2",
+     "sole": "#ffffff",
+     "toe": "#ff7fb6",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": true
+    }
+   },
+   "pos": [
+    -1.0,
+    0,
+    6.4
+   ],
+   "rotY": 40,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "take_hand"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 10,
+     "pitch": 0
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "determined"
+    }
+   ],
+   "talk": [
+    [
+     0.08,
+     0.18,
+     1
+    ],
+    [
+     0.22,
+     0.3,
+     1
+    ],
+    [
+     0.32,
+     0.62,
+     3
+    ],
+    [
+     0.7,
+     0.8,
+     1
+    ],
+    [
+     0.84,
+     1.08,
+     1
+    ]
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "mia.Head",
+    "off": [
+     0.0,
+     -0.55,
+     0
+    ],
+    "orbit": [
+     25,
+     5.0,
+     5.4
+    ],
+    "fov": 40
+   },
+   {
+    "t": 1.44,
+    "look": "mia.Head",
+    "off": [
+     0.0,
+     -0.55,
+     0
+    ],
+    "orbit": [
+     25,
+     5.0,
+     4.6000000000000005
+    ],
+    "fov": 40,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.12,
+  "focus": "mia.Head",
+  "shake": [
+   {
+    "t": 0.6,
+    "amp": 0.05,
+    "dur": 0.5
+   }
+  ],
+  "bokeh": 0
+ }
+}

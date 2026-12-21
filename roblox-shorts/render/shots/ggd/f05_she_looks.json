@@ -1,0 +1,170 @@
+{
+ "name": "f05_she_looks",
+ "duration": 0.86,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "ggd/sky_city",
+ "light": "sky_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 66.78,
+ "t_end": 67.34,
+ "saturation": 0.1,
+ "props": [
+  {
+   "id": "ct",
+   "asset": "ggd/cloud_tower",
+   "pos": [
+    6.4,
+    0,
+    3.0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "mia",
+   "asset": "cast/mia_ggd",
+   "wear": {
+    "skin": "#c68b62",
+    "hair": "#1fb5a8",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#8b5cf6",
+     "trim": "#7446e0"
+    },
+    "pants": {
+     "style": "track",
+     "color": "#3b6fd1",
+     "trim": "#3b6fd1"
+    },
+    "shoes": {
+     "color": "#ff5fa2",
+     "sole": "#ffffff",
+     "toe": "#ff7fb6",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": true
+    }
+   },
+   "pos": [
+    4.0,
+    0,
+    3.0
+   ],
+   "rotY": 60,
+   "blink": true,
+   "idle": 1.0,
+   "move": [
+    {
+     "t": -1,
+     "pos": [
+      4.0,
+      0.0,
+      3.0
+     ],
+     "rotY": 60
+    },
+    {
+     "t": 0.1,
+     "pos": [
+      4.0,
+      0.0,
+      3.0
+     ],
+     "rotY": 60
+    },
+    {
+     "t": 0.6,
+     "pos": [
+      4.0,
+      0.0,
+      3.0
+     ],
+     "rotY": -40
+    },
+    {
+     "t": 99,
+     "pos": [
+      4.0,
+      0.0,
+      3.0
+     ],
+     "rotY": -40
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 0
+    }
+   ],
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "happy"
+    },
+    {
+     "t": 0.45,
+     "face": "neutral",
+     "ant": 1
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "mia.Head",
+    "off": [
+     0.0,
+     -0.55,
+     0
+    ],
+    "orbit": [
+     -30,
+     5.0,
+     5.4
+    ],
+    "fov": 40
+   },
+   {
+    "t": 0.86,
+    "look": "mia.Head",
+    "off": [
+     0.0,
+     -0.55,
+     0
+    ],
+    "orbit": [
+     -30,
+     5.0,
+     4.9
+    ],
+    "fov": 40,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.1,
+  "focus": "mia.Head",
+  "bokeh": 0
+ }
+}

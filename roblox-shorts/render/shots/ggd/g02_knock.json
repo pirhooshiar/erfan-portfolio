@@ -1,0 +1,199 @@
+{
+ "name": "g02_knock",
+ "duration": 1.38,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "ggd/cloud_house",
+ "light": "sky_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 69.2,
+ "t_end": 70.28,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    3.0,
+    -8.4
+   ],
+   "color": "#ffd8a0",
+   "intensity": 26,
+   "dist": 10
+  }
+ ],
+ "props": [
+  {
+   "id": "door",
+   "asset": "ggd/cloud_door",
+   "pos": [
+    -1.5,
+    0.0,
+    -6.05
+   ],
+   "rot": [
+    0,
+    -0.0,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "blokko",
+   "asset": "cast/blokko",
+   "wear": {
+    "skin": "#e9b98e",
+    "hair": "#6b3e22",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#d23a2e",
+     "string": "#b82a20",
+     "cuff": "#b83026"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3e5f9a"
+    },
+    "shoes": {
+     "color": "#f4f4f2",
+     "sole": "#e8e6e0",
+     "toe": "#ffffff",
+     "stripe": "#e8352c",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    0.3,
+    0.0,
+    -3.7
+   ],
+   "rotY": -180,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    },
+    {
+     "t": -0.06999999999999999,
+     "pose": "knock",
+     "blend": 0.55
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 0
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "nervous_sweat"
+    },
+    {
+     "t": 0.75,
+     "face": "determined"
+    }
+   ],
+   "talk": [
+    [
+     0,
+     0.08,
+     1
+    ],
+    [
+     0.08,
+     0.28,
+     2
+    ],
+    [
+     0.32,
+     0.4,
+     1
+    ],
+    [
+     0.4,
+     0.48,
+     1
+    ],
+    [
+     0.52,
+     0.74,
+     1
+    ],
+    [
+     0.8,
+     1.06,
+     1
+    ],
+    [
+     1.16,
+     1.28,
+     1
+    ],
+    [
+     1.32,
+     1.38,
+     1
+    ]
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     8.4,
+     3.5,
+     -4.6
+    ],
+    "target": [
+     0.0,
+     3.2,
+     -4.6
+    ],
+    "fov": 42,
+    "roll": 0
+   },
+   {
+    "t": 1.38,
+    "pos": [
+     7.8,
+     3.48,
+     -4.6
+    ],
+    "target": [
+     0.0,
+     3.2,
+     -4.6
+    ],
+    "fov": 42,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.1,
+  "focus": [
+   0.4,
+   3.2,
+   -5.2
+  ],
+  "bokeh": 0
+ }
+}

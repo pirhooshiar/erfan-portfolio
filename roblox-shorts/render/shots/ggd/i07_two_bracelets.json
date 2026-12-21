@@ -1,0 +1,260 @@
+{
+ "name": "i07_two_bracelets",
+ "duration": 1.36,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "ggd/cloud_house",
+ "light": "sky_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 99.28,
+ "t_end": 100.34,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    3.0,
+    -8.4
+   ],
+   "color": "#ffd8a0",
+   "intensity": 26,
+   "dist": 10
+  }
+ ],
+ "props": [
+  {
+   "id": "door",
+   "asset": "ggd/cloud_door",
+   "pos": [
+    -1.5,
+    0.0,
+    -6.05
+   ],
+   "rot": [
+    0,
+    -85,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "blokko",
+   "asset": "cast/blokko",
+   "wear": {
+    "skin": "#e9b98e",
+    "hair": "#6b3e22",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#d23a2e",
+     "string": "#b82a20",
+     "cuff": "#b83026"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3e5f9a"
+    },
+    "shoes": {
+     "color": "#f4f4f2",
+     "sole": "#e8e6e0",
+     "toe": "#ffffff",
+     "stripe": "#e8352c",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    2.9,
+    0.0,
+    -4.9
+   ],
+   "rotY": -62,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    },
+    {
+     "t": 0.2,
+     "pose": "show_wrist",
+     "blend": 0.55
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": -28,
+     "pitch": 0
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "smile_small"
+    },
+    {
+     "t": 0.83,
+     "face": "relieved"
+    }
+   ],
+   "talk": [
+    [
+     0.08,
+     0.16,
+     1
+    ],
+    [
+     0.18,
+     0.28,
+     1
+    ],
+    [
+     0.32,
+     0.48,
+     2
+    ],
+    [
+     0.52,
+     0.7,
+     2
+    ],
+    [
+     0.74,
+     0.82,
+     1
+    ],
+    [
+     0.88,
+     1.06,
+     1
+    ],
+    [
+     1.14,
+     1.24,
+     1
+    ],
+    [
+     1.28,
+     1.36,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "mia",
+   "asset": "cast/mia_ggd",
+   "wear": {
+    "skin": "#c68b62",
+    "hair": "#1fb5a8",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#8b5cf6",
+     "trim": "#7446e0"
+    },
+    "pants": {
+     "style": "track",
+     "color": "#3b6fd1",
+     "trim": "#3b6fd1"
+    },
+    "shoes": {
+     "color": "#ff5fa2",
+     "sole": "#ffffff",
+     "toe": "#ff7fb6",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": true
+    }
+   },
+   "pos": [
+    0.3,
+    0.0,
+    -6.7
+   ],
+   "rotY": 30,
+   "blink": true,
+   "idle": 1.0,
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 10
+    }
+   ],
+   "poses": [
+    {
+     "t": 0,
+     "pose": "look_wrist"
+    },
+    {
+     "t": 0.4,
+     "pose": "show_wrist",
+     "blend": 0.55
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "awe"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     1.6,
+     3.8,
+     4.7
+    ],
+    "target": [
+     1.6,
+     2.9,
+     -5.8
+    ],
+    "fov": 42,
+    "roll": 0
+   },
+   {
+    "t": 1.36,
+    "pos": [
+     1.6,
+     3.71,
+     3.7
+    ],
+    "target": [
+     1.6,
+     2.9,
+     -5.8
+    ],
+    "fov": 42,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.1,
+  "focus": "mia.Head",
+  "bokeh": 0
+ }
+}

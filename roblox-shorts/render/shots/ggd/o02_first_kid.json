@@ -1,0 +1,114 @@
+{
+ "name": "o02_first_kid",
+ "duration": 1.2,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "ggd/sky_city",
+ "light": "sky_dusk",
+ "ground": false,
+ "dress": false,
+ "t_start": 138.98,
+ "t_end": 139.88,
+ "saturation": 0.1,
+ "actors": [
+  {
+   "id": "xfirst",
+   "asset": "cast/crowd_08",
+   "pos": [
+    -30.5,
+    -0.6,
+    -23.0
+   ],
+   "rotY": 0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "sit_step"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "sad"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.77,
+   "scale": 0.82,
+   "gait": false,
+   "wear": {
+    "skin": "#e9b48f",
+    "hair": "#6b3e22",
+    "acc": "#f0eee8",
+    "acc2": "#6a6e78",
+    "top": {
+     "style": "hoodie",
+     "color": "#d8dadf",
+     "string": "#ffffff",
+     "cuff": "#c2c6cc"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#b4b8c0"
+    },
+    "shoes": {
+     "color": "#d8d8dc",
+     "sole": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "lashes": false
+    }
+   },
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 10
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -30.0,
+     3.1,
+     -14.0
+    ],
+    "target": [
+     -30.5,
+     2.4,
+     -23.0
+    ],
+    "fov": 42,
+    "roll": 0
+   },
+   {
+    "t": 1.2,
+    "pos": [
+     -30.04,
+     3.04,
+     -14.8
+    ],
+    "target": [
+     -30.5,
+     2.4,
+     -23.0
+    ],
+    "fov": 42,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.1,
+  "focus": "xfirst.Head",
+  "bokeh": 0
+ }
+}

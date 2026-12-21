@@ -1,0 +1,184 @@
+{
+ "name": "b06_to_sky",
+ "duration": 1.02,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "ggd/room",
+ "light": "night_room",
+ "ground": false,
+ "dress": false,
+ "t_start": 36.5,
+ "t_end": 37.22,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    9.4,
+    4.6,
+    -6.8
+   ],
+   "color": "#ffc87a",
+   "intensity": 30,
+   "dist": 18
+  },
+  {
+   "pos": [
+    -4.0,
+    7.0,
+    -6.5
+   ],
+   "color": "#8fa8ff",
+   "intensity": 16,
+   "dist": 16
+  }
+ ],
+ "actors": [
+  {
+   "id": "blokko",
+   "asset": "cast/blokko",
+   "wear": {
+    "skin": "#e9b98e",
+    "hair": "#6b3e22",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#d23a2e",
+     "string": "#b82a20",
+     "cuff": "#b83026"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3e5f9a"
+    },
+    "shoes": {
+     "color": "#f4f4f2",
+     "sole": "#e8e6e0",
+     "toe": "#ffffff",
+     "stripe": "#e8352c",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -2.0,
+    0,
+    -5.6
+   ],
+   "rotY": -160,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "pulled_up"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": -20
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "neutral"
+    }
+   ],
+   "talk": [
+    [
+     0.08,
+     0.26,
+     2
+    ],
+    [
+     0.28,
+     0.36,
+     1
+    ],
+    [
+     0.42,
+     0.72,
+     1
+    ],
+    [
+     0.8,
+     0.9,
+     1
+    ],
+    [
+     0.94,
+     1.02,
+     1
+    ]
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.1,
+   "pos": [
+    -3.2,
+    7.6,
+    -8.0
+   ],
+   "color": "#cfe0ff",
+   "n": 22,
+   "size": 0.1,
+   "spread": 1.2,
+   "life": 1.2
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     0.6,
+     5.9,
+     4.6
+    ],
+    "target": [
+     -4.0,
+     7.0,
+     -9.0
+    ],
+    "fov": 44,
+    "roll": 0
+   },
+   {
+    "t": 1.02,
+    "pos": [
+     0.28,
+     5.98,
+     3.66
+    ],
+    "target": [
+     -4.0,
+     7.0,
+     -9.0
+    ],
+    "fov": 44,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.12,
+  "focus": [
+   -4.0,
+   7.0,
+   -9.0
+  ],
+  "bokeh": 0
+ }
+}

@@ -477,6 +477,27 @@ def a_wrist_string(P, a):
     box("StringEnd", (0.03, 0.03, 0.45), (x + 0.3, -0.45, 2.32), g, arm, bevel=0.0, rot=(30, 0, 20))
 
 
+def a_bracelet(P, a):
+    """Woven friendship bracelet (Gold Door, Gray Door): a thick coloured cord round the wrist with chunky beads and a
+    little knot with two short tails. Plain colours, no glow (it is not a power)."""
+    side = a.get("side", "Left")
+    x = 1.5 if side == "Left" else -1.5
+    arm = P[side + "Arm"]
+    z = a.get("z", 2.45)
+    cord = fixed("braidcord", a.get("cord", "#e8352c"), 0.7)
+    torus("Bracelet", 0.585, 0.075, (x, 0, z), cord, arm, segs=(36, 8))
+    cols = a.get("beads", ["#2fb3e8", "#ffd34d", "#8b5cf6", "#ffffff", "#2fa36b", "#ff8a1e"])
+    n = a.get("n", 12)
+    for i in range(n):
+        t = 2 * math.pi * i / n
+        sphere(f"BraceletBead{i}", 0.105, (x + math.cos(t) * 0.6, math.sin(t) * 0.6, z), fixed("bead_" + cols[i % len(cols)].lstrip("#"), cols[i % len(cols)], 0.35),
+               arm, segs=10)
+    k = fixed("braidknot", a.get("knot", "#ffd34d"), 0.7)
+    sphere("BraceletKnot", 0.13, (x + (0.62 if side == "Left" else -0.62), 0.0, z), k, arm, segs=10)
+    for j, dz in enumerate((-0.18, -0.32)):
+        box(f"BraceletTail{j}", (0.05, 0.05, 0.26), (x + (0.68 if side == "Left" else -0.68), -0.05 + j * 0.1, z + dz), k, arm, bevel=0.0, rot=(0, 18 if side == "Left" else -18, 0))
+
+
 def a_whistle(P, a):
     t = P["torso"]
     for sx in (-1, 1):
@@ -554,7 +575,7 @@ ACCESSORIES = {"core": a_core, "headphones_neck": a_headphones_neck, "headphones
                "bonnet": a_bonnet, "pacifier": a_pacifier, "rain_cloud": a_rain_cloud, "pencil": a_pencil, "moths": a_moths,
                "wrist_string": a_wrist_string, "whistle": a_whistle, "beanie": a_beanie, "bucket_hat": a_bucket_hat, "cap": a_cap,
                "hair_tie": a_hair_tie, "gold_glove": a_gold_glove, "hero_emblem": a_hero_emblem, "lanyard": a_lanyard,
-               "tall_hat": a_tall_hat, "red_nose": a_red_nose}
+               "tall_hat": a_tall_hat, "red_nose": a_red_nose, "bracelet": a_bracelet}
 
 
 # ------------------------------------------------------------------ hair
