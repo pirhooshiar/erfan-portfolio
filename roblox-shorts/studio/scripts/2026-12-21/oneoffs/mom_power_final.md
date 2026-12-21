@@ -12,7 +12,7 @@ Final version after the three-judge review (`judge_kid.md`, `judge_editor.md`, `
 Timestamps are estimates.
 
 ```
-01  0:00  In this town, your mom picks your superpower.
+01  0:00  In this town, when you turn 13, your mom picks your power.
 02  0:02  Jax's mom picked super speed. He's never late.
 03  0:05  Mia's mom picked laser eyes. For toast.
 04  0:07  Otto's mom picked "eats his vegetables."
