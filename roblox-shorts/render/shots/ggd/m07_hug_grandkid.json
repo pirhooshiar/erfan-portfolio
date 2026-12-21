@@ -60,7 +60,7 @@
  "actors": [
   {
    "id": "xold",
-   "asset": "cast/crowd_12",
+   "asset": "cast/crowd_07",
    "pos": [
     0.0,
     0,
@@ -118,7 +118,7 @@
   },
   {
    "id": "xgk",
-   "asset": "cast/crowd_08",
+   "asset": "cast/crowd_05",
    "pos": [
     1.7,
     0,

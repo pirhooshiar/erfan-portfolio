@@ -82,7 +82,7 @@
  "actors": [
   {
    "id": "x91_0",
-   "asset": "cast/crowd_08",
+   "asset": "cast/crowd_03",
    "pos": [
     -6,
     0,
@@ -178,7 +178,7 @@
   },
   {
    "id": "x91_1",
-   "asset": "cast/crowd_03",
+   "asset": "cast/crowd_10",
    "pos": [
     -2,
     0,
@@ -274,7 +274,7 @@
   },
   {
    "id": "x91_2",
-   "asset": "cast/crowd_10",
+   "asset": "cast/crowd_07",
    "pos": [
     3,
     0,
@@ -370,7 +370,7 @@
   },
   {
    "id": "x91_3",
-   "asset": "cast/crowd_05",
+   "asset": "cast/crowd_04",
    "pos": [
     6,
     0,
@@ -562,7 +562,7 @@
   },
   {
    "id": "x91_5",
-   "asset": "cast/crowd_07",
+   "asset": "cast/crowd_08",
    "pos": [
     9,
     0,
@@ -658,7 +658,7 @@
   },
   {
    "id": "x91_6",
-   "asset": "cast/crowd_02",
+   "asset": "cast/crowd_05",
    "pos": [
     0,
     0,

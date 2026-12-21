@@ -60,7 +60,7 @@
  "actors": [
   {
    "id": "xh1",
-   "asset": "cast/crowd_02",
+   "asset": "cast/crowd_09",
    "pos": [
     -4.0,
     0,
@@ -114,7 +114,7 @@
   },
   {
    "id": "xh2",
-   "asset": "cast/crowd_10",
+   "asset": "cast/crowd_07",
    "pos": [
     -2.3,
     0,
@@ -140,7 +140,7 @@
   },
   {
    "id": "xh3",
-   "asset": "cast/crowd_06",
+   "asset": "cast/crowd_05",
    "pos": [
     0.6,
     0,
@@ -194,7 +194,6 @@
    ],
    "pitch": -4,
    "bodies": [
-    "cast/crowd_01",
     "cast/crowd_02",
     "cast/crowd_03",
     "cast/crowd_04",
@@ -204,7 +203,6 @@
     "cast/crowd_08",
     "cast/crowd_09",
     "cast/crowd_10",
-    "cast/crowd_11",
     "cast/crowd_12"
    ],
    "spacing": 2.4,

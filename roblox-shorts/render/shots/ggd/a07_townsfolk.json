@@ -82,7 +82,7 @@
  "actors": [
   {
    "id": "xman",
-   "asset": "cast/crowd_12",
+   "asset": "cast/crowd_03",
    "pos": [
     3.6,
     0,
@@ -118,7 +118,7 @@
   },
   {
    "id": "xlady",
-   "asset": "cast/crowd_08",
+   "asset": "cast/crowd_12",
    "pos": [
     6.4,
     0,
@@ -154,7 +154,7 @@
   },
   {
    "id": "xboy",
-   "asset": "cast/crowd_04",
+   "asset": "cast/crowd_09",
    "pos": [
     5.0,
     0,

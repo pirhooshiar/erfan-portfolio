@@ -107,7 +107,6 @@
    ],
    "pitch": -8,
    "bodies": [
-    "cast/crowd_01",
     "cast/crowd_02",
     "cast/crowd_03",
     "cast/crowd_04",
@@ -117,7 +116,6 @@
     "cast/crowd_08",
     "cast/crowd_09",
     "cast/crowd_10",
-    "cast/crowd_11",
     "cast/crowd_12"
    ],
    "spacing": 2.4,
@@ -150,7 +148,6 @@
    ],
    "pitch": -8,
    "bodies": [
-    "cast/crowd_01",
     "cast/crowd_02",
     "cast/crowd_03",
     "cast/crowd_04",
@@ -160,7 +157,6 @@
     "cast/crowd_08",
     "cast/crowd_09",
     "cast/crowd_10",
-    "cast/crowd_11",
     "cast/crowd_12"
    ],
    "spacing": 2.4,

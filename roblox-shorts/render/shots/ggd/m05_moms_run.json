@@ -82,7 +82,7 @@
  "actors": [
   {
    "id": "x93_0",
-   "asset": "cast/crowd_10",
+   "asset": "cast/crowd_05",
    "pos": [
     -3.0,
     0,
@@ -129,7 +129,7 @@
   },
   {
    "id": "x93_1",
-   "asset": "cast/crowd_05",
+   "asset": "cast/crowd_02",
    "pos": [
     0.6,
     0,
@@ -176,7 +176,7 @@
   },
   {
    "id": "x93_2",
-   "asset": "cast/crowd_12",
+   "asset": "cast/crowd_09",
    "pos": [
     3.8,
     0,
@@ -223,7 +223,7 @@
   },
   {
    "id": "x93_3",
-   "asset": "cast/crowd_07",
+   "asset": "cast/crowd_06",
    "pos": [
     -6.0,
     0,

@@ -16,7 +16,7 @@
  "actors": [
   {
    "id": "x86_0",
-   "asset": "cast/crowd_03",
+   "asset": "cast/crowd_08",
    "pos": [
     -4.5,
     0,
@@ -82,7 +82,7 @@
   },
   {
    "id": "x86_1",
-   "asset": "cast/crowd_10",
+   "asset": "cast/crowd_05",
    "pos": [
     -2.25,
     0,
@@ -153,7 +153,7 @@
   },
   {
    "id": "x86_2",
-   "asset": "cast/crowd_05",
+   "asset": "cast/crowd_02",
    "pos": [
     0.0,
     0,
@@ -224,7 +224,7 @@
   },
   {
    "id": "x86_3",
-   "asset": "cast/crowd_12",
+   "asset": "cast/crowd_09",
    "pos": [
     2.25,
     0,
@@ -295,7 +295,7 @@
   },
   {
    "id": "x86_4",
-   "asset": "cast/crowd_07",
+   "asset": "cast/crowd_06",
    "pos": [
     4.5,
     0,

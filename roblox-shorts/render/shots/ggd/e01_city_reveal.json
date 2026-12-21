@@ -122,7 +122,7 @@
   },
   {
    "id": "x70_0",
-   "asset": "cast/crowd_11",
+   "asset": "cast/crowd_02",
    "pos": [
     -4.5,
     0,
@@ -194,7 +194,7 @@
   },
   {
    "id": "x70_1",
-   "asset": "cast/crowd_06",
+   "asset": "cast/crowd_09",
    "pos": [
     4.0,
     0,
@@ -266,7 +266,7 @@
   },
   {
    "id": "x70_2",
-   "asset": "cast/crowd_01",
+   "asset": "cast/crowd_06",
    "pos": [
     -3.0,
     0,
@@ -364,7 +364,6 @@
    ],
    "pitch": -4,
    "bodies": [
-    "cast/crowd_01",
     "cast/crowd_02",
     "cast/crowd_03",
     "cast/crowd_04",
@@ -374,7 +373,6 @@
     "cast/crowd_08",
     "cast/crowd_09",
     "cast/crowd_10",
-    "cast/crowd_11",
     "cast/crowd_12"
    ],
    "spacing": 2.4,
