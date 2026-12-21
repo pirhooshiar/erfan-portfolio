@@ -41,6 +41,10 @@
   }
  ],
  "lightScale": 0.1,
+ "fill": {
+  "w": 1.4,
+  "color": "#b8ccff"
+ },
  "actors": [
   {
    "id": "theo",

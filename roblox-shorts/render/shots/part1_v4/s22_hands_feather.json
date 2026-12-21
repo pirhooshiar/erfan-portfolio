@@ -21,8 +21,8 @@
     -6.8
    ],
    "color": "#ffc87a",
-   "intensity": 22,
-   "dist": 16
+   "intensity": 30,
+   "dist": 18
   },
   {
    "pos": [
@@ -31,8 +31,8 @@
     -6.5
    ],
    "color": "#8fa8ff",
-   "intensity": 8,
-   "dist": 14
+   "intensity": 14,
+   "dist": 16
   }
  ],
  "actors": [
