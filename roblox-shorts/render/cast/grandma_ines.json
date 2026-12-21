@@ -1,0 +1,86 @@
+{
+ "id": "grandma_ines",
+ "name": "Grandma Ines",
+ "series": "oneoff",
+ "role": "Has so many friendship strings she glows like a lamp. Moths follow her.",
+ "look": "Tan skin, silver hair bun with a pencil stuck in it, round glasses, plum knitted shawl with a cream fringe over a sage cardigan, brown slacks, flat shoes, two moths circling.",
+ "appears_in": [
+  "The Loose String"
+ ],
+ "build": {
+  "scale": 0.98,
+  "body": {
+   "soft": true,
+   "shoes": "flat",
+   "legs": "long",
+   "cuffs": true
+  },
+  "hair": {
+   "style": "bun"
+  },
+  "garments": [
+   {
+    "type": "shawl",
+    "color": "#7a4a86",
+    "trim": "#efe3c8"
+   }
+  ],
+  "accessories": [
+   {
+    "type": "pencil"
+   },
+   {
+    "type": "moths"
+   }
+  ]
+ },
+ "wear": {
+  "skin": "#c68b62",
+  "hair": "#d9dde3",
+  "hairTip": null,
+  "hairRough": 0.38,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "cardigan",
+   "color": "#7f9a7a",
+   "pattern": "knit",
+   "shirt": "#efe3c8",
+   "button": "#e8d7a8",
+   "cuff": "#6f8a6a"
+  },
+  "pants": {
+   "style": "slacks",
+   "color": "#6a5a4a"
+  },
+  "shoes": {
+   "color": "#5a3a26",
+   "sole": "#2b1d14",
+   "toe": "#6b4630",
+   "stripe": "#3a281b",
+   "lace": "#3a281b"
+  },
+  "face": {
+   "freckles": false,
+   "lashes": true,
+   "glasses": true
+  }
+ },
+ "faces": {
+  "laugh": "grin"
+ },
+ "signature": {
+  "pose": "wave",
+  "face": "happy",
+  "actor": {
+   "glow": 0.4,
+   "aura": 1,
+   "auraColor": "#ffd34d",
+   "glowColor": "#ffc23a"
+  }
+ },
+ "fx": {
+  "glow": "she glows like a porch lamp: glow 0.4 + aura #ffd34d",
+  "moths": "two moths baked in"
+ }
+}

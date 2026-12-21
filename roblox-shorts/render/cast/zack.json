@@ -1,0 +1,85 @@
+{
+ "id": "zack",
+ "name": "Zack",
+ "series": "crew",
+ "role": "Blokko crew: the show-off athlete. Concept zack.",
+ "look": "Light skin, blond spiky hair, red track jacket with gold stripes and a high collar, black track pants with gold stripes, red chunky sneakers with white soles. Cocky grin.",
+ "appears_in": [
+  "Blokko crew"
+ ],
+ "build": {
+  "scale": 0.96,
+  "body": {
+   "soft": true,
+   "shoes": "chunky",
+   "legs": "long",
+   "cuffs": true,
+   "head": 1.04,
+   "shoe_colors": {
+    "outsole": "#2b2d33",
+    "tongue": "#ffffff",
+    "heel": "#f2c230"
+   }
+  },
+  "hair": {
+   "style": "spiky_hero",
+   "w": 0.9
+  },
+  "garments": [
+   {
+    "type": "collar",
+    "color": "#d42a2a",
+    "zip": "#f2c230",
+    "h": 0.4
+   },
+   {
+    "type": "zip",
+    "color": "#f2c230",
+    "pull_z": 3.7
+   },
+   {
+    "type": "hem",
+    "color": "#b82222"
+   }
+  ],
+  "accessories": []
+ },
+ "wear": {
+  "skin": "#f0c39e",
+  "hair": "#f2cc5a",
+  "hairTip": "#fff0b0",
+  "hairRough": 0.3,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "track",
+   "color": "#d42a2a",
+   "trim": "#f2c230",
+   "cuff": "#b82222"
+  },
+  "pants": {
+   "style": "track",
+   "color": "#17181d",
+   "trim": "#f2c230"
+  },
+  "shoes": {
+   "color": "#d42a2a",
+   "sole": "#ffffff",
+   "toe": "#e84a4a",
+   "stripe": "#ffffff",
+   "lace": "#ffffff"
+  },
+  "face": {
+   "freckles": false,
+   "lashes": false
+  }
+ },
+ "faces": {
+  "happy": "grin"
+ },
+ "signature": {
+  "pose": "cross_arms",
+  "face": "smug"
+ },
+ "fx": {}
+}

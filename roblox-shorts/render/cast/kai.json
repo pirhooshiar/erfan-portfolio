@@ -1,0 +1,24 @@
+{
+ "id": "kai", "name": "Kai", "series": "superhero",
+ "role": "Narrator of the superhero series. Every kid's hype man: the guy with the giant foam finger.",
+ "look": "White spiky hair, black zip jacket with orange sleeve stripes open over a white tee, headphones round the neck, baggy dark jeans, orange chunky sneakers.",
+ "build": {
+  "scale": 0.9,
+  "body": {"soft": true, "shoes": "chunky", "legs": "baggy", "cuffs": true, "head": 1.06,
+           "shoe_colors": {"outsole": "#2b2d33", "tongue": "#ff9d3a", "heel": "#17181d"}},
+  "hair": {"style": "spiky_hero"},
+  "garments": [
+   {"type": "collar", "color": "#1d1e24", "zip": "#c9ccd2", "zip_x": 0.2},
+   {"type": "hem", "color": "#202228"}
+  ],
+  "accessories": [{"type": "headphones_neck", "band": "#16171c", "ring": "#f08a1e"}]
+ },
+ "wear": {"skin": "#e9b48f", "hair": "#eef0f4", "hairTip": "#b9c6dc", "hairRough": 0.35, "acc": "#f08a1e", "acc2": "#17181d",
+  "top": {"style": "zip_jacket", "color": "#17181d", "stripe": "#f08a1e", "tee": "#f4f4f2", "cuff": "#1f2026", "collar": "#1d1e24"},
+  "pants": {"style": "baggy", "color": "#3a3f4a", "hem": "#353a44"},
+  "shoes": {"color": "#f08a1e", "sole": "#f6f2ea", "toe": "#ff9d3a", "stripe": "#ffffff", "lace": "#ffffff"},
+  "face": {"freckles": false, "lashes": false}},
+ "faces": {},
+ "signature": {"pose": "finger_up_r", "face": "cheering", "props": [{"asset": "foam_finger", "on": "RightArm"}]},
+ "fx": {"notes": "No powers. Foam finger in the RIGHT hand (poses walk_finger_r, finger_up_r)."}
+}

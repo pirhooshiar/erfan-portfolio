@@ -1,0 +1,81 @@
+{
+ "id": "jax",
+ "name": "Jax",
+ "series": "oneoff",
+ "role": "Super speed (mom's pick). Never late, until he laughs at Benji.",
+ "look": "Light skin, white windswept hair blown straight back, silver track suit with electric-blue motion streaks, white chunky sneakers with blue soles.",
+ "appears_in": [
+  "Mom Picks Your Power"
+ ],
+ "build": {
+  "scale": 0.92,
+  "body": {
+   "soft": true,
+   "shoes": "chunky",
+   "legs": "long",
+   "cuffs": true,
+   "head": 1.06,
+   "shoe_colors": {
+    "outsole": "#1f6fd8",
+    "tongue": "#ffffff",
+    "heel": "#39b8ff"
+   }
+  },
+  "hair": {
+   "style": "windswept"
+  },
+  "garments": [
+   {
+    "type": "speed_streaks",
+    "color": "#39b8ff",
+    "emit": "#39b8ff"
+   },
+   {
+    "type": "collar",
+    "color": "#7a8496",
+    "zip": "#39b8ff",
+    "h": 0.32
+   }
+  ],
+  "accessories": []
+ },
+ "wear": {
+  "skin": "#f3cfb3",
+  "hair": "#f4f6fa",
+  "hairTip": "#cfe9ff",
+  "hairRough": 0.38,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "track",
+   "color": "#8e98a8",
+   "trim": "#39b8ff",
+   "cuff": "#7a8496"
+  },
+  "pants": {
+   "style": "track",
+   "color": "#7f899a",
+   "trim": "#39b8ff"
+  },
+  "shoes": {
+   "color": "#ffffff",
+   "sole": "#39b8ff",
+   "toe": "#eaf6ff",
+   "stripe": "#39b8ff",
+   "lace": "#39b8ff"
+  },
+  "face": {
+   "freckles": false,
+   "lashes": false
+  }
+ },
+ "faces": {},
+ "signature": {
+  "pose": "run",
+  "face": "determined"
+ },
+ "fx": {
+  "speed": "blur trails when he runs (see NEEDS.md: speed trail FX)",
+  "embers": "embersColor #39b8ff as a stand-in"
+ }
+}

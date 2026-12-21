@@ -1,0 +1,85 @@
+{
+ "id": "rex",
+ "name": "Rex",
+ "series": "crew",
+ "role": "Blokko crew: the worrier. Concept rex.",
+ "look": "Light skin, messy black spikes, olive zip hoodie jacket open over a grey tee, hood down, grey cargo pants, black chunky sneakers with white soles.",
+ "appears_in": [
+  "Blokko crew"
+ ],
+ "build": {
+  "scale": 0.92,
+  "body": {
+   "soft": true,
+   "shoes": "chunky",
+   "legs": "long",
+   "cuffs": true,
+   "head": 1.06,
+   "shoe_colors": {
+    "outsole": "#c9ccd2",
+    "tongue": "#1d1f26",
+    "heel": "#ffffff"
+   }
+  },
+  "hair": {
+   "style": "spiky_x"
+  },
+  "garments": [
+   {
+    "type": "open_jacket",
+    "color": "#6b7a4a",
+    "gap": 0.42,
+    "teeth": "#5a6840"
+   },
+   {
+    "type": "hood_down",
+    "color": "#6b7a4a",
+    "string": "#d8d4c4"
+   },
+   {
+    "type": "hem",
+    "color": "#5f6d41"
+   }
+  ],
+  "accessories": []
+ },
+ "wear": {
+  "skin": "#f0c39e",
+  "hair": "#16171d",
+  "hairTip": "#2c2f38",
+  "hairRough": 0.38,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "zip_jacket",
+   "color": "#6b7a4a",
+   "stripe": "#6b7a4a",
+   "tee": "#8a8d93",
+   "cuff": "#5f6d41"
+  },
+  "pants": {
+   "style": "cargo",
+   "color": "#5a5d63"
+  },
+  "shoes": {
+   "color": "#1d1f26",
+   "sole": "#f2f2f2",
+   "toe": "#2a2d36",
+   "stripe": "#ffffff",
+   "lace": "#ffffff"
+  },
+  "face": {
+   "freckles": false,
+   "lashes": false
+  }
+ },
+ "faces": {
+  "neutral": "sad",
+  "happy": "relieved"
+ },
+ "signature": {
+  "pose": "shrug_sad",
+  "face": "sad"
+ },
+ "fx": {}
+}

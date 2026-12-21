@@ -1,0 +1,83 @@
+{
+ "id": "tim",
+ "name": "Tim",
+ "series": "crew",
+ "role": "Blokko crew: the eager helper. Concept tim.",
+ "look": "Light skin, neat black side-parted hair, white short-sleeve shirt with a blue collar, brown suspenders with a little clip badge, brown shorts, white socks, brown boots. Big grin.",
+ "appears_in": [
+  "Blokko crew"
+ ],
+ "build": {
+  "scale": 0.9,
+  "body": {
+   "soft": true,
+   "shoes": "boots",
+   "legs": "shorts",
+   "cuffs": false,
+   "head": 1.06,
+   "socks": "#f4f4f2"
+  },
+  "hair": {
+   "style": "side_part"
+  },
+  "garments": [
+   {
+    "type": "collar",
+    "color": "#4f8fd8",
+    "h": 0.26,
+    "tag": "blue"
+   },
+   {
+    "type": "suspenders",
+    "color": "#6b3a1e"
+   }
+  ],
+  "accessories": [
+   {
+    "type": "badge",
+    "shape": "round",
+    "color": "#f4f4f2",
+    "dot": "#4f8fd8",
+    "x": -0.52,
+    "z": 3.3
+   }
+  ]
+ },
+ "wear": {
+  "skin": "#f3cfb3",
+  "hair": "#121318",
+  "hairTip": "#2a2b33",
+  "hairRough": 0.38,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "tee",
+   "color": "#f4f4f2",
+   "trim": "#e6e6e2"
+  },
+  "pants": {
+   "style": "track",
+   "color": "#6b4426",
+   "trim": "#6b4426"
+  },
+  "shoes": {
+   "color": "#6b4426",
+   "sole": "#3a2414",
+   "toe": "#7a5232",
+   "stripe": "#3a2414",
+   "lace": "#3a2414"
+  },
+  "face": {
+   "freckles": false,
+   "lashes": false
+  }
+ },
+ "faces": {
+  "happy": "grin"
+ },
+ "signature": {
+  "pose": "hands_hips",
+  "face": "grin"
+ },
+ "fx": {}
+}

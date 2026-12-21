@@ -1,0 +1,91 @@
+{
+ "id": "kara",
+ "name": "Kara",
+ "series": "oneoff",
+ "role": "Blunt classmate (12). 'He forgot you. Just let it go.' Not cruel, just a shrug.",
+ "look": "Light skin, purple hair in a high ponytail, long yellow raincoat with the hood down and navy toggles, dark jeans, navy rain boots, hands in her pockets.",
+ "appears_in": [
+  "The Loose String"
+ ],
+ "build": {
+  "scale": 0.94,
+  "body": {
+   "soft": true,
+   "shoes": "boots",
+   "legs": "long",
+   "cuffs": true,
+   "head": 1.06
+  },
+  "hair": {
+   "style": "high_pony",
+   "sleek": false,
+   "length": 1.0,
+   "bangs": true
+  },
+  "garments": [
+   {
+    "type": "coat_tails",
+    "color": "#ffc928",
+    "length": 0.7,
+    "hem": "#e0a810"
+   },
+   {
+    "type": "hood_down",
+    "color": "#f0b818",
+    "strings": false
+   },
+   {
+    "type": "toggles",
+    "color": "#1f2d5a"
+   }
+  ],
+  "accessories": [
+   {
+    "type": "badge",
+    "shape": "round",
+    "color": "#1f2d5a",
+    "dot": "#ffc928",
+    "x": 0.55,
+    "z": 3.55
+   }
+  ]
+ },
+ "wear": {
+  "skin": "#f0c7a6",
+  "hair": "#7b3fd1",
+  "hairTip": "#b48cff",
+  "hairRough": 0.38,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "coat",
+   "color": "#ffc928",
+   "cuff": "#e0a810",
+   "collar": "#e0a810"
+  },
+  "pants": {
+   "style": "jeans",
+   "color": "#3b4a75"
+  },
+  "shoes": {
+   "color": "#1f2d5a",
+   "sole": "#141c38",
+   "toe": "#26346a",
+   "stripe": "#141c38",
+   "lace": "#141c38"
+  },
+  "face": {
+   "freckles": false,
+   "lashes": true
+  }
+ },
+ "faces": {
+  "happy": "smile_small",
+  "laugh": "grin"
+ },
+ "signature": {
+  "pose": "pockets",
+  "face": "neutral"
+ },
+ "fx": {}
+}

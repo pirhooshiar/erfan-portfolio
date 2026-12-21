@@ -1,0 +1,83 @@
+{
+ "id": "dax",
+ "name": "Dax",
+ "series": "oneoff",
+ "role": "Theo's best friend. Orange hair, zero sense of direction. (Wears concept theo's look: orange curls + round glasses.)",
+ "look": "Deep brown skin, big orange curls, round glasses, lopsided grin, sky-blue striped tee, khaki shorts, white chunky sneakers, green backpack with too many keychains.",
+ "appears_in": [
+  "The Loose String"
+ ],
+ "build": {
+  "scale": 0.88,
+  "body": {
+   "soft": true,
+   "shoes": "chunky",
+   "legs": "shorts",
+   "cuffs": false,
+   "head": 1.08,
+   "socks": "#ffffff",
+   "shoe_colors": {
+    "outsole": "#3fa34d",
+    "tongue": "#ffffff",
+    "heel": "#3fa34d"
+   }
+  },
+  "hair": {
+   "style": "curly_big"
+  },
+  "garments": [],
+  "accessories": [
+   {
+    "type": "backpack",
+    "color": "#3fa34d",
+    "trim": "#2c7a38",
+    "charms": [
+     "#ffd21f",
+     "#e8352c",
+     "#2f8cff",
+     "#ff8a2a"
+    ]
+   }
+  ]
+ },
+ "wear": {
+  "skin": "#6b4430",
+  "hair": "#f07a1e",
+  "hairTip": "#ffb04a",
+  "hairRough": 0.38,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "tee",
+   "color": "#8fc1ea",
+   "trim": "#6fa6d8",
+   "graphic": "stripes"
+  },
+  "pants": {
+   "style": "track",
+   "color": "#b08a5a",
+   "trim": "#b08a5a"
+  },
+  "shoes": {
+   "color": "#f4f4f2",
+   "sole": "#ffffff",
+   "toe": "#ffffff",
+   "stripe": "#3fa34d",
+   "lace": "#3fa34d"
+  },
+  "face": {
+   "freckles": false,
+   "lashes": false,
+   "glasses": true
+  }
+ },
+ "faces": {
+  "happy": "grin",
+  "neutral": "smile_small"
+ },
+ "signature": {
+  "pose": "wave",
+  "face": "grin"
+ },
+ "fx": {}
+}

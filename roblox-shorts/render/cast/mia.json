@@ -1,0 +1,111 @@
+{
+ "id": "mia",
+ "name": "Mia",
+ "series": "oneoff+crew",
+ "role": "Laser eyes (for toast). Also a Blokko crew regular (concept mia).",
+ "look": "Tan skin, teal hair shaved on one side with a high bun and hair tie, purple tee, chunky yellow scarf, blue shorts, pink chunky sneakers. Amber glowing eyes when powered; holds toast.",
+ "appears_in": [
+  "Mom Picks Your Power",
+  "Blokko crew"
+ ],
+ "build": {
+  "scale": 0.86,
+  "body": {
+   "soft": true,
+   "shoes": "chunky",
+   "legs": "shorts",
+   "cuffs": false,
+   "head": 1.1,
+   "socks": "#ffffff",
+   "shoe_colors": {
+    "outsole": "#e04b8a",
+    "tongue": "#ffffff",
+    "heel": "#ffffff"
+   }
+  },
+  "hair": {
+   "style": "side_bun"
+  },
+  "garments": [],
+  "accessories": [
+   {
+    "type": "scarf",
+    "color": "#ffc928",
+    "stripe": "#f0a818",
+    "fringe_color": "#f0a818"
+   },
+   {
+    "type": "hair_tie",
+    "color": "#ffc928",
+    "at": [
+     0.05,
+     0.25,
+     5.42
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "r": 0.3
+   }
+  ]
+ },
+ "wear": {
+  "skin": "#c68b62",
+  "hair": "#1fb5a8",
+  "hairTip": "#7ff0e0",
+  "hairRough": 0.38,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "tee",
+   "color": "#8b5cf6",
+   "trim": "#7446e0"
+  },
+  "pants": {
+   "style": "track",
+   "color": "#3b6fd1",
+   "trim": "#3b6fd1"
+  },
+  "shoes": {
+   "color": "#ff5fa2",
+   "sole": "#ffffff",
+   "toe": "#ff7fb6",
+   "stripe": "#ffffff",
+   "lace": "#ffffff"
+  },
+  "face": {
+   "freckles": false,
+   "lashes": true
+  }
+ },
+ "faces": {},
+ "signature": {
+  "pose": "offer",
+  "face": "determined",
+  "props": [
+   {
+    "asset": "cast/props/toast",
+    "on": "RightArm",
+    "offset": [
+     0,
+     -1.3,
+     0.1
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "actor": {
+   "eyeGlow": 1,
+   "eyeGlowColor": "#ffb02e"
+  }
+ },
+ "fx": {
+  "eyeGlow": "amber laser eyes (eyeGlowColor #ffb02e)"
+ }
+}

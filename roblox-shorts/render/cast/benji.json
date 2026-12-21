@@ -1,0 +1,82 @@
+{
+ "id": "benji",
+ "name": "Benji",
+ "series": "oneoff",
+ "role": "'Mom Picks Your Power' narrator (10). His power: always has a jacket. Coat Boy.",
+ "look": "Deep brown skin, swept-up dark-blue hair with frosted tips, oversized puffy orange zip jacket with a green jacket collar under it and a blue one under that (the jacket onion), jeans, white-and-orange chunky sneakers.",
+ "appears_in": [
+  "Mom Picks Your Power"
+ ],
+ "build": {
+  "scale": 0.9,
+  "body": {
+   "soft": true,
+   "shoes": "chunky",
+   "legs": "long",
+   "cuffs": true,
+   "head": 1.08,
+   "shoe_colors": {
+    "outsole": "#ff8a1e",
+    "tongue": "#ffffff",
+    "heel": "#ff8a1e"
+   }
+  },
+  "hair": {
+   "style": "swept_up",
+   "height": 1.0
+  },
+  "garments": [
+   {
+    "type": "puffer",
+    "color": "#ff8a1e",
+    "collars": [
+     [
+      "#2fa36b",
+      0.3
+     ],
+     [
+      "#3f6fd8",
+      0.3
+     ]
+    ]
+   }
+  ],
+  "accessories": []
+ },
+ "wear": {
+  "skin": "#6b4430",
+  "hair": "#1f3a8a",
+  "hairTip": "#cfe3ff",
+  "hairRough": 0.38,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "zip_jacket",
+   "color": "#ff8a1e",
+   "stripe": "#ffb04a",
+   "tee": "#3f6fd8",
+   "cuff": "#e07614"
+  },
+  "pants": {
+   "style": "jeans",
+   "color": "#3b4660"
+  },
+  "shoes": {
+   "color": "#ffffff",
+   "sole": "#f6f2ea",
+   "toe": "#ff9d3a",
+   "stripe": "#ff8a1e",
+   "lace": "#ff8a1e"
+  },
+  "face": {
+   "freckles": false,
+   "lashes": false
+  }
+ },
+ "faces": {},
+ "signature": {
+  "pose": "shrug",
+  "face": "grin"
+ },
+ "fx": {}
+}

@@ -1,0 +1,82 @@
+{
+ "id": "lulu",
+ "name": "Lulu",
+ "series": "oneoff",
+ "role": "Pip's baby sister: one year old and six feet tall. Tips over like a tree.",
+ "look": "Deep brown skin, orange curly top-knot, huge cream bonnet with a yellow ribbon, blue pacifier, sunshine-yellow onesie with snaps, white booties. Baby proportions (big head) at full adult height.",
+ "appears_in": [
+  "Short King"
+ ],
+ "build": {
+  "scale": 1.02,
+  "body": {
+   "soft": true,
+   "shoes": "booties",
+   "legs": "long",
+   "cuffs": false,
+   "head": 1.28,
+   "bootie": "#f4f4f2"
+  },
+  "hair": {
+   "style": "topknot"
+  },
+  "garments": [
+   {
+    "type": "onesie",
+    "collar": "#ffffff"
+   }
+  ],
+  "accessories": [
+   {
+    "type": "bonnet",
+    "color": "#fff3d6",
+    "ruffle": "#ffffff",
+    "ribbon": "#ffd24a"
+   },
+   {
+    "type": "pacifier"
+   }
+  ]
+ },
+ "wear": {
+  "skin": "#6b4430",
+  "hair": "#f07a1e",
+  "hairTip": "#ffb04a",
+  "hairRough": 0.38,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "tee",
+   "color": "#ffd75a",
+   "trim": "#f2c230"
+  },
+  "pants": {
+   "style": "track",
+   "color": "#ffd75a",
+   "trim": "#ffd75a"
+  },
+  "shoes": {
+   "color": "#f4f4f2",
+   "sole": "#f6f2ea",
+   "toe": "#f4f4f2",
+   "stripe": "#ffffff",
+   "lace": "#ffffff"
+  },
+  "face": {
+   "freckles": false,
+   "lashes": false,
+   "blushAlways": true
+  }
+ },
+ "faces": {
+  "angry": "crying",
+  "sad": "crying",
+  "smug": "happy",
+  "determined": "awe"
+ },
+ "signature": {
+  "pose": "cheer",
+  "face": "happy"
+ },
+ "fx": {}
+}

@@ -1,0 +1,86 @@
+{
+ "id": "gus",
+ "name": "Gus the ride guy",
+ "series": "oneoff",
+ "role": "Runs the Sky Swing. Bored. Measures everyone.",
+ "look": "Olive skin, grey buzz cut with a little ponytail, red-and-white striped fair vest over a white shirt, khaki slacks, black shoes, measuring stick in hand. Bored face.",
+ "appears_in": [
+  "Short King"
+ ],
+ "build": {
+  "scale": 1.04,
+  "body": {
+   "soft": true,
+   "shoes": "flat",
+   "legs": "long",
+   "cuffs": true
+  },
+  "hair": {
+   "style": "buzz_pony"
+  },
+  "garments": [
+   {
+    "type": "vest_stripes",
+    "color": "#f4f4f0"
+   }
+  ],
+  "accessories": []
+ },
+ "wear": {
+  "skin": "#b58a5c",
+  "hair": "#9aa0a8",
+  "hairTip": null,
+  "hairRough": 0.38,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "vest",
+   "color": "#d9302a",
+   "shirt": "#f4f4f0",
+   "cuff": "#e9e9e4"
+  },
+  "pants": {
+   "style": "slacks",
+   "color": "#8a7a5a"
+  },
+  "shoes": {
+   "color": "#1e1e22",
+   "sole": "#111111",
+   "toe": "#2a2a30",
+   "stripe": "#111111",
+   "lace": "#333333"
+  },
+  "face": {
+   "freckles": false,
+   "lashes": false,
+   "stubble": true,
+   "tired": true
+  }
+ },
+ "faces": {
+  "neutral": "tired",
+  "happy": "smile_small",
+  "laugh": "smile_small"
+ },
+ "signature": {
+  "pose": "stand",
+  "face": "tired",
+  "props": [
+   {
+    "asset": "cast/props/measuring_stick",
+    "on": "RightArm",
+    "offset": [
+     0,
+     -1.3,
+     0.1
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "fx": {}
+}

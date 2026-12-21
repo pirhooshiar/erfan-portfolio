@@ -1,0 +1,105 @@
+{
+ "id": "max",
+ "name": "Max Shine",
+ "series": "superhero",
+ "role": "The gold hero. Cheers make him glow; his gauntlet counts every cheer.",
+ "look": "White hair with gold tips swept up, gold suit with white armour plates and gold trim, cream cape, gold gauntlet (button + counter screen) on the LEFT hand, glowing sun emblem.",
+ "appears_in": [
+  "superhero series (all parts)"
+ ],
+ "build": {
+  "scale": 1.1,
+  "body": {
+   "soft": true,
+   "shoes": "chunky",
+   "legs": "long",
+   "cuffs": true,
+   "head": 1.04,
+   "shoe_colors": {
+    "outsole": "#b8861c",
+    "tongue": "#ffffff",
+    "heel": "#e9ac2a"
+   }
+  },
+  "hair": {
+   "style": "spiky_gold"
+  },
+  "garments": [
+   {
+    "type": "armor"
+   },
+   {
+    "type": "cape"
+   },
+   {
+    "type": "collar",
+    "color": "#fff4c8",
+    "h": 0.3
+   }
+  ],
+  "accessories": [
+   {
+    "type": "gold_glove"
+   }
+  ]
+ },
+ "wear": {
+  "skin": "#f0c39e",
+  "hair": "#f6f3ea",
+  "hairTip": "#f0b93a",
+  "hairRough": 0.28,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "armor_coat",
+   "color": "#e9ac2a",
+   "trim": "#fff4c8",
+   "cuff": "#fff4c8",
+   "metal": 0.6,
+   "rough": 0.32
+  },
+  "pants": {
+   "style": "hero",
+   "color": "#f3eee2",
+   "trim": "#e9ac2a",
+   "rough": 0.45
+  },
+  "shoes": {
+   "color": "#f7f3ea",
+   "sole": "#e9ac2a",
+   "toe": "#ffffff",
+   "stripe": "#e9ac2a",
+   "lace": "#e9ac2a"
+  },
+  "face": {
+   "freckles": false,
+   "lashes": false,
+   "chin": true
+  }
+ },
+ "faces": {},
+ "signature": {
+  "pose": "check_glove",
+  "face": "smug",
+  "actor": {
+   "glow": 0.35,
+   "halo": 1,
+   "sparkle": 1,
+   "gloveGlow": 0.8,
+   "counter": {
+    "from": 4812,
+    "to": 4830,
+    "t0": 0,
+    "t1": 0.05
+   }
+  }
+ },
+ "fx": {
+  "glow": "0..1 gold rim glow (cheer power)",
+  "halo": 1,
+  "sparkle": "0..1",
+  "gloveGlow": "0..1, glove drinks the boos",
+  "counter": "GloveScreen digits (7-segment)",
+  "glowColor": "#ffc23a"
+ }
+}

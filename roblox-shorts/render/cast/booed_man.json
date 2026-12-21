@@ -1,0 +1,76 @@
+{
+ "id": "booed_man",
+ "name": "Booed Man",
+ "series": "superhero",
+ "role": "The grown-up who gets booed at the fair (and takes it badly).",
+ "look": "Brown fedora with a dark band, long brown coat with lapels and a belt, stubble, slacks, brown shoes.",
+ "appears_in": [
+  "superhero series: the boo scene"
+ ],
+ "build": {
+  "scale": 1.05,
+  "body": {
+   "soft": true,
+   "shoes": "flat",
+   "legs": "long",
+   "cuffs": true
+  },
+  "hair": {
+   "style": "fedora"
+  },
+  "garments": [
+   {
+    "type": "coat_tails",
+    "color": "#8a5a35",
+    "length": 1.0,
+    "hem": "#6e4627"
+   },
+   {
+    "type": "lapels",
+    "color": "#6e4627"
+   },
+   {
+    "type": "collar",
+    "color": "#6e4627",
+    "h": 0.36
+   }
+  ],
+  "accessories": []
+ },
+ "wear": {
+  "skin": "#e3a982",
+  "hair": "#5b3a24",
+  "hairTip": null,
+  "hairRough": 0.38,
+  "acc": "#6b4a2e",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "coat",
+   "color": "#8a5a35",
+   "cuff": "#6e4627",
+   "collar": "#6e4627"
+  },
+  "pants": {
+   "style": "slacks",
+   "color": "#4b4038"
+  },
+  "shoes": {
+   "color": "#3a2618",
+   "sole": "#22160e",
+   "toe": "#4a3020",
+   "stripe": "#22160e",
+   "lace": "#22160e"
+  },
+  "face": {
+   "freckles": false,
+   "lashes": false,
+   "stubble": true
+  }
+ },
+ "faces": {},
+ "signature": {
+  "pose": "shrug_sad",
+  "face": "sad"
+ },
+ "fx": {}
+}

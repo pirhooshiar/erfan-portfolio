@@ -1,0 +1,82 @@
+{
+ "id": "sister",
+ "name": "Sister",
+ "series": "crew",
+ "role": "Blokko crew: the confident big sister. Concept sister.",
+ "look": "Light skin, blonde high ponytail, purple zip jacket with yellow lightning bolts down the sleeves, black leggings, yellow chunky sneakers.",
+ "appears_in": [
+  "Blokko crew"
+ ],
+ "build": {
+  "scale": 0.94,
+  "body": {
+   "soft": true,
+   "shoes": "chunky",
+   "legs": "long",
+   "cuffs": true,
+   "head": 1.04,
+   "shoe_colors": {
+    "outsole": "#e0b010",
+    "tongue": "#ffffff",
+    "heel": "#8b5cf6"
+   }
+  },
+  "hair": {
+   "style": "high_pony",
+   "sleek": false,
+   "length": 1.15,
+   "bangs": true
+  },
+  "garments": [
+   {
+    "type": "arm_bolts",
+    "color": "#ffd21f"
+   },
+   {
+    "type": "collar",
+    "color": "#7a4be0",
+    "zip": "#ffffff",
+    "h": 0.3
+   }
+  ],
+  "accessories": []
+ },
+ "wear": {
+  "skin": "#f0c39e",
+  "hair": "#f2cf6a",
+  "hairTip": "#fff0b8",
+  "hairRough": 0.38,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "hoodie_zip",
+   "color": "#8b5cf6",
+   "string": "#ffffff",
+   "piping": "#ffffff",
+   "cuff": "#7a4be0",
+   "collar": "#7a4be0"
+  },
+  "pants": {
+   "style": "track",
+   "color": "#17181d",
+   "trim": "#17181d"
+  },
+  "shoes": {
+   "color": "#ffd21f",
+   "sole": "#ffffff",
+   "toe": "#ffdc4a",
+   "stripe": "#8b5cf6",
+   "lace": "#8b5cf6"
+  },
+  "face": {
+   "freckles": false,
+   "lashes": true
+  }
+ },
+ "faces": {},
+ "signature": {
+  "pose": "hands_hips",
+  "face": "smug"
+ },
+ "fx": {}
+}

@@ -1,0 +1,85 @@
+{
+ "id": "leo",
+ "name": "Leo",
+ "series": "crew",
+ "role": "Blokko crew: the upbeat one. Concept leo.",
+ "look": "Brown skin, curly brown hair, lime-green hoodie with a round power-button badge (no text), hood down, grey joggers, white chunky sneakers.",
+ "appears_in": [
+  "Blokko crew"
+ ],
+ "build": {
+  "scale": 0.9,
+  "body": {
+   "soft": true,
+   "shoes": "chunky",
+   "legs": "long",
+   "cuffs": true,
+   "head": 1.08,
+   "shoe_colors": {
+    "outsole": "#c9ccd2",
+    "tongue": "#ffffff",
+    "heel": "#8ad13a"
+   }
+  },
+  "hair": {
+   "style": "curly_big"
+  },
+  "garments": [
+   {
+    "type": "hood_down",
+    "color": "#8ad13a",
+    "string": "#f3efe6"
+   },
+   {
+    "type": "hem",
+    "color": "#79bd2f"
+   }
+  ],
+  "accessories": [
+   {
+    "type": "badge",
+    "shape": "round",
+    "color": "#f4f4f2",
+    "dot": "#79bd2f",
+    "x": 0.0,
+    "z": 3.5
+   }
+  ]
+ },
+ "wear": {
+  "skin": "#a8704c",
+  "hair": "#3a2216",
+  "hairTip": "#6b4430",
+  "hairRough": 0.38,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "hoodie",
+   "color": "#8ad13a",
+   "string": "#f3efe6",
+   "cuff": "#79bd2f"
+  },
+  "pants": {
+   "style": "track",
+   "color": "#9a9fa8",
+   "trim": "#9a9fa8"
+  },
+  "shoes": {
+   "color": "#ffffff",
+   "sole": "#f2f2f2",
+   "toe": "#ffffff",
+   "stripe": "#ffffff",
+   "lace": "#ffffff"
+  },
+  "face": {
+   "freckles": false,
+   "lashes": false
+  }
+ },
+ "faces": {},
+ "signature": {
+  "pose": "wave",
+  "face": "happy"
+ },
+ "fx": {}
+}

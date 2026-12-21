@@ -1,0 +1,85 @@
+{
+ "id": "theo",
+ "name": "Theo",
+ "series": "oneoff+crew",
+ "role": "'The Loose String' narrator (11). Also the Blokko crew's Theo.",
+ "look": "Light-brown skin, tousled dark-blue hair with a long swoop over one eye, oversized grey hoodie (hood down, big pocket, drawstrings), jeans, white chunky sneakers, a frayed glowing gold string on his left wrist.",
+ "appears_in": [
+  "The Loose String",
+  "Blokko crew"
+ ],
+ "build": {
+  "scale": 0.88,
+  "body": {
+   "soft": true,
+   "shoes": "chunky",
+   "legs": "long",
+   "cuffs": true,
+   "head": 1.08,
+   "shoe_colors": {
+    "outsole": "#9aa0aa",
+    "tongue": "#ffffff",
+    "heel": "#24346e"
+   }
+  },
+  "hair": {
+   "style": "swoop_eye"
+  },
+  "garments": [
+   {
+    "type": "hood_down",
+    "color": "#8b9099",
+    "string": "#f3efe6"
+   },
+   {
+    "type": "hem",
+    "color": "#7d828b"
+   }
+  ],
+  "accessories": [
+   {
+    "type": "wrist_string",
+    "side": "Left"
+   }
+  ]
+ },
+ "wear": {
+  "skin": "#c68b62",
+  "hair": "#24346e",
+  "hairTip": "#4a6bd0",
+  "hairRough": 0.38,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "hoodie",
+   "color": "#8b9099",
+   "string": "#f3efe6",
+   "cuff": "#7d828b"
+  },
+  "pants": {
+   "style": "jeans",
+   "color": "#3f4a63"
+  },
+  "shoes": {
+   "color": "#f4f4f2",
+   "sole": "#e8e6e0",
+   "toe": "#ffffff",
+   "stripe": "#24346e",
+   "lace": "#24346e"
+  },
+  "face": {
+   "freckles": false,
+   "lashes": false
+  }
+ },
+ "faces": {
+  "laugh": "grin"
+ },
+ "signature": {
+  "pose": "wave",
+  "face": "smile_small"
+ },
+ "fx": {
+  "string": "WristString glows gold (fixed emissive); pocket glow easter egg = point light (see NEEDS.md)"
+ }
+}

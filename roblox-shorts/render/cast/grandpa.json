@@ -1,0 +1,78 @@
+{
+ "id": "grandpa",
+ "name": "Grandpa",
+ "series": "superhero",
+ "role": "Sweet old fair regular who has seen every hero come and go.",
+ "look": "Bald with white side tufts, round glasses, big white mustache, purple knit cardigan over a cream shirt, brown belt, grey slacks, brown shoes, flat cap.",
+ "appears_in": [
+  "superhero series: fair crowd"
+ ],
+ "build": {
+  "scale": 1.0,
+  "body": {
+   "soft": true,
+   "shoes": "flat",
+   "legs": "long",
+   "cuffs": true,
+   "head": 1.02
+  },
+  "hair": {
+   "style": "bald"
+  },
+  "garments": [
+   {
+    "type": "belt",
+    "color": "#5a3a26",
+    "buckle": "#d8c27a"
+   }
+  ],
+  "accessories": [
+   {
+    "type": "cap",
+    "color": "#6b5a48",
+    "brim": "#5e4f3f"
+   }
+  ]
+ },
+ "wear": {
+  "skin": "#e8b896",
+  "hair": "#eeeeee",
+  "hairTip": null,
+  "hairRough": 0.38,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "cardigan",
+   "color": "#7a4fb8",
+   "pattern": "knit",
+   "shirt": "#efe8da",
+   "button": "#e8d7a8",
+   "cuff": "#6a43a0"
+  },
+  "pants": {
+   "style": "slacks",
+   "color": "#7a6f62"
+  },
+  "shoes": {
+   "color": "#5a3a26",
+   "sole": "#2b1d14",
+   "toe": "#6b4630",
+   "stripe": "#3a281b",
+   "lace": "#3a281b"
+  },
+  "face": {
+   "freckles": false,
+   "lashes": false,
+   "glasses": true,
+   "mustache": "#f1f1f1"
+  }
+ },
+ "faces": {
+  "laugh": "grin"
+ },
+ "signature": {
+  "pose": "wave",
+  "face": "happy"
+ },
+ "fx": {}
+}

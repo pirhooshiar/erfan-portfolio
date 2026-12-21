@@ -1,0 +1,2105 @@
+{
+ "benji": {
+  "name": "Benji",
+  "series": "oneoff",
+  "asset": "cast/benji",
+  "wear": {
+   "skin": "#6b4430",
+   "hair": "#1f3a8a",
+   "hairTip": "#cfe3ff",
+   "hairRough": 0.38,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "zip_jacket",
+    "color": "#ff8a1e",
+    "stripe": "#ffb04a",
+    "tee": "#3f6fd8",
+    "cuff": "#e07614"
+   },
+   "pants": {
+    "style": "jeans",
+    "color": "#3b4660"
+   },
+   "shoes": {
+    "color": "#ffffff",
+    "sole": "#f6f2ea",
+    "toe": "#ff9d3a",
+    "stripe": "#ff8a1e",
+    "lace": "#ff8a1e"
+   },
+   "face": {
+    "freckles": false,
+    "lashes": false
+   }
+  },
+  "faces": {
+   "neutral": "neutral",
+   "happy": "happy",
+   "laugh": "cheering",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "shrug",
+   "face": "grin"
+  },
+  "fx": {},
+  "variant_of": null,
+  "scale": 0.9174838922174462
+ },
+ "booed_man": {
+  "name": "Booed Man",
+  "series": "superhero",
+  "asset": "cast/booed_man",
+  "wear": {
+   "skin": "#e3a982",
+   "hair": "#5b3a24",
+   "hairTip": null,
+   "hairRough": 0.38,
+   "acc": "#6b4a2e",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "coat",
+    "color": "#8a5a35",
+    "cuff": "#6e4627",
+    "collar": "#6e4627"
+   },
+   "pants": {
+    "style": "slacks",
+    "color": "#4b4038"
+   },
+   "shoes": {
+    "color": "#3a2618",
+    "sole": "#22160e",
+    "toe": "#4a3020",
+    "stripe": "#22160e",
+    "lace": "#22160e"
+   },
+   "face": {
+    "freckles": false,
+    "lashes": false,
+    "stubble": true
+   }
+  },
+  "faces": {
+   "neutral": "neutral",
+   "happy": "happy",
+   "laugh": "cheering",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "shrug_sad",
+   "face": "sad"
+  },
+  "fx": {},
+  "variant_of": null,
+  "scale": 1.05
+ },
+ "brock": {
+  "name": "Brock",
+  "series": "oneoff",
+  "asset": "cast/brock",
+  "wear": {
+   "skin": "#e3b48f",
+   "hair": "#16171d",
+   "hairTip": "#3a3d46",
+   "hairRough": 0.38,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "track",
+    "color": "#1f2d5a",
+    "sleeve": "#efe8da",
+    "trim": "#1f2d5a",
+    "cuff": "#1f2d5a"
+   },
+   "pants": {
+    "style": "jeans",
+    "color": "#4a5468"
+   },
+   "shoes": {
+    "color": "#ffffff",
+    "sole": "#f2f2f2",
+    "toe": "#ffffff",
+    "stripe": "#1f2d5a",
+    "lace": "#1f2d5a"
+   },
+   "face": {
+    "freckles": false,
+    "lashes": false
+   }
+  },
+  "faces": {
+   "neutral": "smug",
+   "happy": "smug",
+   "laugh": "cheering",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "cross_arms",
+   "face": "smug"
+  },
+  "fx": {},
+  "variant_of": null,
+  "scale": 1.045161448836132
+ },
+ "crossing_guard": {
+  "name": "Crossing Guard",
+  "series": "superhero",
+  "asset": "cast/crossing_guard",
+  "wear": {
+   "skin": "#6b4430",
+   "hair": "#141414",
+   "hairTip": null,
+   "hairRough": 0.38,
+   "acc": "#26324d",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "vest",
+    "color": "#ff7a1a",
+    "shirt": "#f4f4f0",
+    "cuff": "#e9e9e4"
+   },
+   "pants": {
+    "style": "slacks",
+    "color": "#26324d"
+   },
+   "shoes": {
+    "color": "#1e1e22",
+    "sole": "#111111",
+    "toe": "#2a2a30",
+    "stripe": "#111111",
+    "lace": "#333333"
+   },
+   "face": {
+    "freckles": false,
+    "lashes": false
+   }
+  },
+  "faces": {
+   "neutral": "neutral",
+   "happy": "happy",
+   "laugh": "grin",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "finger_up_r",
+   "face": "determined",
+   "props": [
+    {
+     "asset": "cast/props/stop_paddle",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -1.35,
+      0.0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "fx": {},
+  "variant_of": null,
+  "scale": 1.05
+ },
+ "crowd_01": {
+  "name": "Crowd 01 (spiky + headphones)",
+  "series": "crowd",
+  "asset": "cast/crowd_01",
+  "wear": null,
+  "faces": {
+   "neutral": "neutral",
+   "happy": "happy",
+   "laugh": "cheering",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "cheer",
+   "face": "cheering"
+  },
+  "fx": null,
+  "variant_of": null,
+  "scale": 0.92
+ },
+ "crowd_02": {
+  "name": "Crowd 02 (ponytail + backpack)",
+  "series": "crowd",
+  "asset": "cast/crowd_02",
+  "wear": null,
+  "faces": {
+   "neutral": "neutral",
+   "happy": "happy",
+   "laugh": "cheering",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "cheer",
+   "face": "cheering"
+  },
+  "fx": null,
+  "variant_of": null,
+  "scale": 0.9
+ },
+ "crowd_03": {
+  "name": "Crowd 03 (afro + hood)",
+  "series": "crowd",
+  "asset": "cast/crowd_03",
+  "wear": null,
+  "faces": {
+   "neutral": "neutral",
+   "happy": "happy",
+   "laugh": "cheering",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "cheer",
+   "face": "cheering"
+  },
+  "fx": null,
+  "variant_of": null,
+  "scale": 1.0
+ },
+ "crowd_04": {
+  "name": "Crowd 04 (curls + backwards cap)",
+  "series": "crowd",
+  "asset": "cast/crowd_04",
+  "wear": null,
+  "faces": {
+   "neutral": "neutral",
+   "happy": "happy",
+   "laugh": "cheering",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "cheer",
+   "face": "cheering"
+  },
+  "fx": null,
+  "variant_of": null,
+  "scale": 0.94
+ },
+ "crowd_05": {
+  "name": "Crowd 05 (bun + scarf)",
+  "series": "crowd",
+  "asset": "cast/crowd_05",
+  "wear": null,
+  "faces": {
+   "neutral": "neutral",
+   "happy": "happy",
+   "laugh": "cheering",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "cheer",
+   "face": "cheering"
+  },
+  "fx": null,
+  "variant_of": null,
+  "scale": 0.96
+ },
+ "crowd_06": {
+  "name": "Crowd 06 (tall spikes + collar)",
+  "series": "crowd",
+  "asset": "cast/crowd_06",
+  "wear": null,
+  "faces": {
+   "neutral": "neutral",
+   "happy": "happy",
+   "laugh": "cheering",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "cheer",
+   "face": "cheering"
+  },
+  "fx": null,
+  "variant_of": null,
+  "scale": 0.98
+ },
+ "crowd_07": {
+  "name": "Crowd 07 (long hair + beanie)",
+  "series": "crowd",
+  "asset": "cast/crowd_07",
+  "wear": null,
+  "faces": {
+   "neutral": "neutral",
+   "happy": "happy",
+   "laugh": "cheering",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "cheer",
+   "face": "cheering"
+  },
+  "fx": null,
+  "variant_of": null,
+  "scale": 0.95
+ },
+ "crowd_08": {
+  "name": "Crowd 08 (swept up + shades)",
+  "series": "crowd",
+  "asset": "cast/crowd_08",
+  "wear": null,
+  "faces": {
+   "neutral": "neutral",
+   "happy": "happy",
+   "laugh": "cheering",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "cheer",
+   "face": "cheering"
+  },
+  "fx": null,
+  "variant_of": null,
+  "scale": 1.02
+ },
+ "crowd_09": {
+  "name": "Crowd 09 (pigtails)",
+  "series": "crowd",
+  "asset": "cast/crowd_09",
+  "wear": null,
+  "faces": {
+   "neutral": "neutral",
+   "happy": "happy",
+   "laugh": "cheering",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "cheer",
+   "face": "cheering"
+  },
+  "fx": null,
+  "variant_of": null,
+  "scale": 0.8767068303411152
+ },
+ "crowd_10": {
+  "name": "Crowd 10 (bucket hat)",
+  "series": "crowd",
+  "asset": "cast/crowd_10",
+  "wear": null,
+  "faces": {
+   "neutral": "neutral",
+   "happy": "happy",
+   "laugh": "cheering",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "cheer",
+   "face": "cheering"
+  },
+  "fx": null,
+  "variant_of": null,
+  "scale": 1.0
+ },
+ "crowd_11": {
+  "name": "Crowd 11 (braids + headphones)",
+  "series": "crowd",
+  "asset": "cast/crowd_11",
+  "wear": null,
+  "faces": {
+   "neutral": "neutral",
+   "happy": "happy",
+   "laugh": "cheering",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "cheer",
+   "face": "cheering"
+  },
+  "fx": null,
+  "variant_of": null,
+  "scale": 0.92
+ },
+ "crowd_12": {
+  "name": "Crowd 12 (messy + puffer)",
+  "series": "crowd",
+  "asset": "cast/crowd_12",
+  "wear": null,
+  "faces": {
+   "neutral": "neutral",
+   "happy": "happy",
+   "laugh": "cheering",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "cheer",
+   "face": "cheering"
+  },
+  "fx": null,
+  "variant_of": null,
+  "scale": 0.95
+ },
+ "dax": {
+  "name": "Dax",
+  "series": "oneoff",
+  "asset": "cast/dax",
+  "wear": {
+   "skin": "#6b4430",
+   "hair": "#f07a1e",
+   "hairTip": "#ffb04a",
+   "hairRough": 0.38,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "tee",
+    "color": "#8fc1ea",
+    "trim": "#6fa6d8",
+    "graphic": "stripes"
+   },
+   "pants": {
+    "style": "track",
+    "color": "#b08a5a",
+    "trim": "#b08a5a"
+   },
+   "shoes": {
+    "color": "#f4f4f2",
+    "sole": "#ffffff",
+    "toe": "#ffffff",
+    "stripe": "#3fa34d",
+    "lace": "#3fa34d"
+   },
+   "face": {
+    "freckles": false,
+    "lashes": false,
+    "glasses": true
+   }
+  },
+  "faces": {
+   "neutral": "smile_small",
+   "happy": "grin",
+   "laugh": "cheering",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "wave",
+   "face": "grin"
+  },
+  "fx": {},
+  "variant_of": null,
+  "scale": 0.8970953612792807
+ },
+ "gloom": {
+  "name": "Gloom",
+  "series": "superhero",
+  "asset": "cast/gloom",
+  "wear": {
+   "skin": "#b07a55",
+   "hair": "#16171d",
+   "hairTip": "#2f8cff",
+   "hairRough": 0.3,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "coat",
+    "color": "#6c7079",
+    "cuff": "#5c6068",
+    "collar": "#585c64"
+   },
+   "pants": {
+    "style": "cargo",
+    "color": "#3a3e47"
+   },
+   "shoes": {
+    "color": "#1d1f26",
+    "sole": "#2f8cff",
+    "toe": "#2a2d36",
+    "stripe": "#2f8cff",
+    "lace": "#9aa3b5"
+   },
+   "face": {
+    "freckles": false,
+    "lashes": false,
+    "tired": true
+   }
+  },
+  "faces": {
+   "neutral": "neutral",
+   "happy": "smile_small",
+   "laugh": "grin",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "cross_arms",
+   "face": "smug"
+  },
+  "fx": {
+   "gray": "0..1 boo drain shader; or use variants gloom_grayer / gloom_gray",
+   "puffs": "boo puffs over the head",
+   "puffColor": "#8d8f96"
+  },
+  "variant_of": null,
+  "scale": 1.070444610941907
+ },
+ "gloom_grayer": {
+  "name": "Gloom (grayer)",
+  "series": "superhero",
+  "asset": "cast/gloom_grayer",
+  "wear": {
+   "skin": "#b07a55",
+   "hair": "#16171d",
+   "hairTip": "#6f8fb6",
+   "hairRough": 0.3,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "coat",
+    "color": "#7d7f84",
+    "cuff": "#717378",
+    "collar": "#6d6f74"
+   },
+   "pants": {
+    "style": "cargo",
+    "color": "#4a4c51"
+   },
+   "shoes": {
+    "color": "#2c2e33",
+    "sole": "#7a8ea8",
+    "toe": "#2a2d36",
+    "stripe": "#7a8ea8",
+    "lace": "#9aa3b5"
+   },
+   "face": {
+    "freckles": false,
+    "lashes": false,
+    "tired": true
+   }
+  },
+  "faces": {
+   "neutral": "neutral",
+   "happy": "smile_small",
+   "laugh": "grin",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "cross_arms",
+   "face": "smug"
+  },
+  "fx": {
+   "gray": "0..1 boo drain shader; or use variants gloom_grayer / gloom_gray",
+   "puffs": "boo puffs over the head",
+   "puffColor": "#8d8f96"
+  },
+  "variant_of": "gloom",
+  "scale": 1.070444610941907
+ },
+ "gloom_gray": {
+  "name": "Gloom (gray)",
+  "series": "superhero",
+  "asset": "cast/gloom_gray",
+  "wear": {
+   "skin": "#a8907f",
+   "hair": "#2a2b2f",
+   "hairTip": "#8a8d93",
+   "hairRough": 0.3,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "coat",
+    "color": "#8e8f92",
+    "cuff": "#838487",
+    "collar": "#7e7f82"
+   },
+   "pants": {
+    "style": "cargo",
+    "color": "#5a5b5e"
+   },
+   "shoes": {
+    "color": "#3a3b3e",
+    "sole": "#9a9b9e",
+    "toe": "#44454a",
+    "stripe": "#9a9b9e",
+    "lace": "#9aa3b5"
+   },
+   "face": {
+    "freckles": false,
+    "lashes": false,
+    "tired": true
+   }
+  },
+  "faces": {
+   "neutral": "neutral",
+   "happy": "smile_small",
+   "laugh": "grin",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "cross_arms",
+   "face": "smug"
+  },
+  "fx": {
+   "gray": "0..1 boo drain shader; or use variants gloom_grayer / gloom_gray",
+   "puffs": "boo puffs over the head",
+   "puffColor": "#8d8f96"
+  },
+  "variant_of": "gloom",
+  "scale": 1.070444610941907
+ },
+ "grandma_ines": {
+  "name": "Grandma Ines",
+  "series": "oneoff",
+  "asset": "cast/grandma_ines",
+  "wear": {
+   "skin": "#c68b62",
+   "hair": "#d9dde3",
+   "hairTip": null,
+   "hairRough": 0.38,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "cardigan",
+    "color": "#7f9a7a",
+    "pattern": "knit",
+    "shirt": "#efe3c8",
+    "button": "#e8d7a8",
+    "cuff": "#6f8a6a"
+   },
+   "pants": {
+    "style": "slacks",
+    "color": "#6a5a4a"
+   },
+   "shoes": {
+    "color": "#5a3a26",
+    "sole": "#2b1d14",
+    "toe": "#6b4630",
+    "stripe": "#3a281b",
+    "lace": "#3a281b"
+   },
+   "face": {
+    "freckles": false,
+    "lashes": true,
+    "glasses": true
+   }
+  },
+  "faces": {
+   "neutral": "neutral",
+   "happy": "happy",
+   "laugh": "grin",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "wave",
+   "face": "happy",
+   "actor": {
+    "glow": 0.4,
+    "aura": 1,
+    "auraColor": "#ffd34d",
+    "glowColor": "#ffc23a"
+   }
+  },
+  "fx": {
+   "glow": "she glows like a porch lamp: glow 0.4 + aura #ffd34d",
+   "moths": "two moths baked in"
+  },
+  "variant_of": null,
+  "scale": 0.98
+ },
+ "grandpa": {
+  "name": "Grandpa",
+  "series": "superhero",
+  "asset": "cast/grandpa",
+  "wear": {
+   "skin": "#e8b896",
+   "hair": "#eeeeee",
+   "hairTip": null,
+   "hairRough": 0.38,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "cardigan",
+    "color": "#7a4fb8",
+    "pattern": "knit",
+    "shirt": "#efe8da",
+    "button": "#e8d7a8",
+    "cuff": "#6a43a0"
+   },
+   "pants": {
+    "style": "slacks",
+    "color": "#7a6f62"
+   },
+   "shoes": {
+    "color": "#5a3a26",
+    "sole": "#2b1d14",
+    "toe": "#6b4630",
+    "stripe": "#3a281b",
+    "lace": "#3a281b"
+   },
+   "face": {
+    "freckles": false,
+    "lashes": false,
+    "glasses": true,
+    "mustache": "#f1f1f1"
+   }
+  },
+  "faces": {
+   "neutral": "neutral",
+   "happy": "happy",
+   "laugh": "grin",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "wave",
+   "face": "happy"
+  },
+  "fx": {},
+  "variant_of": null,
+  "scale": 1.0049629315732038
+ },
+ "gus": {
+  "name": "Gus the ride guy",
+  "series": "oneoff",
+  "asset": "cast/gus",
+  "wear": {
+   "skin": "#b58a5c",
+   "hair": "#9aa0a8",
+   "hairTip": null,
+   "hairRough": 0.38,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "vest",
+    "color": "#d9302a",
+    "shirt": "#f4f4f0",
+    "cuff": "#e9e9e4"
+   },
+   "pants": {
+    "style": "slacks",
+    "color": "#8a7a5a"
+   },
+   "shoes": {
+    "color": "#1e1e22",
+    "sole": "#111111",
+    "toe": "#2a2a30",
+    "stripe": "#111111",
+    "lace": "#333333"
+   },
+   "face": {
+    "freckles": false,
+    "lashes": false,
+    "stubble": true,
+    "tired": true
+   }
+  },
+  "faces": {
+   "neutral": "tired",
+   "happy": "smile_small",
+   "laugh": "smile_small",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "stand",
+   "face": "tired",
+   "props": [
+    {
+     "asset": "cast/props/measuring_stick",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -1.3,
+      0.1
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "fx": {},
+  "variant_of": null,
+  "scale": 1.04
+ },
+ "headband_girl": {
+  "name": "Headband Girl",
+  "series": "superhero",
+  "asset": "cast/headband_girl",
+  "wear": {
+   "skin": "#8d5a3b",
+   "hair": "#d9621f",
+   "hairTip": "#ffb04a",
+   "hairRough": 0.38,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "dress",
+    "color": "#1fa7a0",
+    "trim": "#178a84"
+   },
+   "pants": {
+    "style": "skirt",
+    "color": "#14706b",
+    "skirt": "#1fa7a0"
+   },
+   "shoes": {
+    "color": "#ffffff",
+    "sole": "#f0f0f0",
+    "toe": "#f7f7f7",
+    "stripe": "#1fa7a0",
+    "lace": "#1fa7a0"
+   },
+   "face": {
+    "freckles": false,
+    "lashes": true
+   }
+  },
+  "faces": {
+   "neutral": "neutral",
+   "happy": "happy",
+   "laugh": "cheering",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "cheer",
+   "face": "cheering"
+  },
+  "fx": {},
+  "variant_of": null,
+  "scale": 0.9174838922174462
+ },
+ "jax": {
+  "name": "Jax",
+  "series": "oneoff",
+  "asset": "cast/jax",
+  "wear": {
+   "skin": "#f3cfb3",
+   "hair": "#f4f6fa",
+   "hairTip": "#cfe9ff",
+   "hairRough": 0.38,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "track",
+    "color": "#8e98a8",
+    "trim": "#39b8ff",
+    "cuff": "#7a8496"
+   },
+   "pants": {
+    "style": "track",
+    "color": "#7f899a",
+    "trim": "#39b8ff"
+   },
+   "shoes": {
+    "color": "#ffffff",
+    "sole": "#39b8ff",
+    "toe": "#eaf6ff",
+    "stripe": "#39b8ff",
+    "lace": "#39b8ff"
+   },
+   "face": {
+    "freckles": false,
+    "lashes": false
+   }
+  },
+  "faces": {
+   "neutral": "neutral",
+   "happy": "happy",
+   "laugh": "cheering",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "run",
+   "face": "determined"
+  },
+  "fx": {
+   "speed": "blur trails when he runs (see NEEDS.md: speed trail FX)",
+   "embers": "embersColor #39b8ff as a stand-in"
+  },
+  "variant_of": null,
+  "scale": 0.9334999384751665
+ },
+ "kai": {
+  "name": "Kai",
+  "series": "superhero",
+  "asset": "cast/kai",
+  "wear": {
+   "skin": "#e9b48f",
+   "hair": "#eef0f4",
+   "hairTip": "#b9c6dc",
+   "hairRough": 0.35,
+   "acc": "#f08a1e",
+   "acc2": "#17181d",
+   "top": {
+    "style": "zip_jacket",
+    "color": "#17181d",
+    "stripe": "#f08a1e",
+    "tee": "#f4f4f2",
+    "cuff": "#1f2026",
+    "collar": "#1d1e24"
+   },
+   "pants": {
+    "style": "baggy",
+    "color": "#3a3f4a",
+    "hem": "#353a44"
+   },
+   "shoes": {
+    "color": "#f08a1e",
+    "sole": "#f6f2ea",
+    "toe": "#ff9d3a",
+    "stripe": "#ffffff",
+    "lace": "#ffffff"
+   },
+   "face": {
+    "freckles": false,
+    "lashes": false
+   }
+  },
+  "faces": {
+   "neutral": "neutral",
+   "happy": "happy",
+   "laugh": "cheering",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "finger_up_r",
+   "face": "cheering",
+   "props": [
+    {
+     "asset": "foam_finger",
+     "on": "RightArm"
+    }
+   ]
+  },
+  "fx": {
+   "notes": "No powers. Foam finger in the RIGHT hand (poses walk_finger_r, finger_up_r)."
+  },
+  "variant_of": null,
+  "scale": 0.9132064615517934
+ },
+ "kara": {
+  "name": "Kara",
+  "series": "oneoff",
+  "asset": "cast/kara",
+  "wear": {
+   "skin": "#f0c7a6",
+   "hair": "#7b3fd1",
+   "hairTip": "#b48cff",
+   "hairRough": 0.38,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "coat",
+    "color": "#ffc928",
+    "cuff": "#e0a810",
+    "collar": "#e0a810"
+   },
+   "pants": {
+    "style": "jeans",
+    "color": "#3b4a75"
+   },
+   "shoes": {
+    "color": "#1f2d5a",
+    "sole": "#141c38",
+    "toe": "#26346a",
+    "stripe": "#141c38",
+    "lace": "#141c38"
+   },
+   "face": {
+    "freckles": false,
+    "lashes": true
+   }
+  },
+  "faces": {
+   "neutral": "neutral",
+   "happy": "smile_small",
+   "laugh": "grin",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "pockets",
+   "face": "neutral"
+  },
+  "fx": {},
+  "variant_of": null,
+  "scale": 0.9537934153985397
+ },
+ "leo": {
+  "name": "Leo",
+  "series": "crew",
+  "asset": "cast/leo",
+  "wear": {
+   "skin": "#a8704c",
+   "hair": "#3a2216",
+   "hairTip": "#6b4430",
+   "hairRough": 0.38,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "hoodie",
+    "color": "#8ad13a",
+    "string": "#f3efe6",
+    "cuff": "#79bd2f"
+   },
+   "pants": {
+    "style": "track",
+    "color": "#9a9fa8",
+    "trim": "#9a9fa8"
+   },
+   "shoes": {
+    "color": "#ffffff",
+    "sole": "#f2f2f2",
+    "toe": "#ffffff",
+    "stripe": "#ffffff",
+    "lace": "#ffffff"
+   },
+   "face": {
+    "freckles": false,
+    "lashes": false
+   }
+  },
+  "faces": {
+   "neutral": "neutral",
+   "happy": "happy",
+   "laugh": "cheering",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "wave",
+   "face": "happy"
+  },
+  "fx": {},
+  "variant_of": null,
+  "scale": 0.9174838922174462
+ },
+ "lulu": {
+  "name": "Lulu",
+  "series": "oneoff",
+  "asset": "cast/lulu",
+  "wear": {
+   "skin": "#6b4430",
+   "hair": "#f07a1e",
+   "hairTip": "#ffb04a",
+   "hairRough": 0.38,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "tee",
+    "color": "#ffd75a",
+    "trim": "#f2c230"
+   },
+   "pants": {
+    "style": "track",
+    "color": "#ffd75a",
+    "trim": "#ffd75a"
+   },
+   "shoes": {
+    "color": "#f4f4f2",
+    "sole": "#f6f2ea",
+    "toe": "#f4f4f2",
+    "stripe": "#ffffff",
+    "lace": "#ffffff"
+   },
+   "face": {
+    "freckles": false,
+    "lashes": false,
+    "blushAlways": true
+   }
+  },
+  "faces": {
+   "neutral": "neutral",
+   "happy": "happy",
+   "laugh": "cheering",
+   "shocked": "shocked",
+   "sad": "crying",
+   "angry": "crying",
+   "smug": "happy",
+   "scared": "scared",
+   "determined": "awe"
+  },
+  "signature": {
+   "pose": "cheer",
+   "face": "happy"
+  },
+  "fx": {},
+  "variant_of": null,
+  "scale": 1.0849323629767778
+ },
+ "max": {
+  "name": "Max Shine",
+  "series": "superhero",
+  "asset": "cast/max",
+  "wear": {
+   "skin": "#f0c39e",
+   "hair": "#f6f3ea",
+   "hairTip": "#f0b93a",
+   "hairRough": 0.28,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "armor_coat",
+    "color": "#e9ac2a",
+    "trim": "#fff4c8",
+    "cuff": "#fff4c8",
+    "metal": 0.6,
+    "rough": 0.32
+   },
+   "pants": {
+    "style": "hero",
+    "color": "#f3eee2",
+    "trim": "#e9ac2a",
+    "rough": 0.45
+   },
+   "shoes": {
+    "color": "#f7f3ea",
+    "sole": "#e9ac2a",
+    "toe": "#ffffff",
+    "stripe": "#e9ac2a",
+    "lace": "#e9ac2a"
+   },
+   "face": {
+    "freckles": false,
+    "lashes": false,
+    "chin": true
+   }
+  },
+  "faces": {
+   "neutral": "neutral",
+   "happy": "happy",
+   "laugh": "cheering",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "check_glove",
+   "face": "smug",
+   "actor": {
+    "glow": 0.35,
+    "halo": 1,
+    "sparkle": 1,
+    "gloveGlow": 0.8,
+    "counter": {
+     "from": 4812,
+     "to": 4830,
+     "t0": 0,
+     "t1": 0.05
+    }
+   }
+  },
+  "fx": {
+   "glow": "0..1 gold rim glow (cheer power)",
+   "halo": 1,
+   "sparkle": "0..1",
+   "gloveGlow": "0..1, glove drinks the boos",
+   "counter": "GloveScreen digits (7-segment)",
+   "glowColor": "#ffc23a"
+  },
+  "variant_of": null,
+  "scale": 1.1108387472038659
+ },
+ "mia": {
+  "name": "Mia",
+  "series": "oneoff+crew",
+  "asset": "cast/mia",
+  "wear": {
+   "skin": "#c68b62",
+   "hair": "#1fb5a8",
+   "hairTip": "#7ff0e0",
+   "hairRough": 0.38,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "tee",
+    "color": "#8b5cf6",
+    "trim": "#7446e0"
+   },
+   "pants": {
+    "style": "track",
+    "color": "#3b6fd1",
+    "trim": "#3b6fd1"
+   },
+   "shoes": {
+    "color": "#ff5fa2",
+    "sole": "#ffffff",
+    "toe": "#ff7fb6",
+    "stripe": "#ffffff",
+    "lace": "#ffffff"
+   },
+   "face": {
+    "freckles": false,
+    "lashes": true
+   }
+  },
+  "faces": {
+   "neutral": "neutral",
+   "happy": "happy",
+   "laugh": "cheering",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "offer",
+   "face": "determined",
+   "props": [
+    {
+     "asset": "cast/props/toast",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -1.3,
+      0.1
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "actor": {
+    "eyeGlow": 1,
+    "eyeGlowColor": "#ffb02e"
+   }
+  },
+  "fx": {
+   "eyeGlow": "amber laser eyes (eyeGlowColor #ffb02e)"
+  },
+  "variant_of": null,
+  "scale": 0.8807377726126228
+ },
+ "mom": {
+  "name": "Mom (deadpan)",
+  "series": "oneoff",
+  "asset": "cast/mom",
+  "wear": {
+   "skin": "#8d5a3b",
+   "hair": "#121318",
+   "hairTip": "#2a2b33",
+   "hairRough": 0.3,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "cardigan",
+    "color": "#efe3c8",
+    "pattern": "knit",
+    "shirt": "#ffffff",
+    "button": "#c9a46a",
+    "cuff": "#e3d6b8"
+   },
+   "pants": {
+    "style": "slacks",
+    "color": "#4a4f5c"
+   },
+   "shoes": {
+    "color": "#6b4630",
+    "sole": "#2b1d14",
+    "toe": "#7a5238",
+    "stripe": "#3a281b",
+    "lace": "#3a281b"
+   },
+   "face": {
+    "freckles": false,
+    "lashes": true,
+    "tired": true
+   }
+  },
+  "faces": {
+   "neutral": "tired",
+   "happy": "smile_small",
+   "laugh": "smile_small",
+   "shocked": "tired",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "neutral",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "offer",
+   "face": "smug",
+   "props": [
+    {
+     "asset": "cast/props/mug",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -1.3,
+      0.1
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "actor": {
+    "eyeGlow": 1,
+    "eyeGlowColor": "#fff2c0"
+   }
+  },
+  "fx": {
+   "eyeGlow": "one glint at the end (eyeGlowColor #fff2c0)",
+   "prop": "cast/props/mug in the right hand"
+  },
+  "variant_of": null,
+  "scale": 1.0
+ },
+ "nova": {
+  "name": "Nova",
+  "series": "crew",
+  "asset": "cast/nova",
+  "wear": {
+   "skin": "#f0c7a6",
+   "hair": "#121318",
+   "hairTip": "#1e2030",
+   "hairRough": 0.38,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "zip_jacket",
+    "color": "#2f6b45",
+    "stripe": "#2f6b45",
+    "tee": "#f4f4f2",
+    "cuff": "#285c3b"
+   },
+   "pants": {
+    "style": "jeans",
+    "color": "#22252c"
+   },
+   "shoes": {
+    "color": "#ffd21f",
+    "sole": "#e0b010",
+    "toe": "#ffdc4a",
+    "stripe": "#e0b010",
+    "lace": "#e0b010"
+   },
+   "face": {
+    "freckles": false,
+    "lashes": true
+   }
+  },
+  "faces": {
+   "neutral": "neutral",
+   "happy": "smile_small",
+   "laugh": "cheering",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "cool_stand",
+   "face": "smug"
+  },
+  "fx": {},
+  "variant_of": null,
+  "scale": 0.9334999384751665
+ },
+ "otto": {
+  "name": "Otto",
+  "series": "oneoff",
+  "asset": "cast/otto",
+  "wear": {
+   "skin": "#d9a07a",
+   "hair": "#3fae49",
+   "hairTip": "#9be36a",
+   "hairRough": 0.38,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "hoodie",
+    "color": "#7b8494",
+    "string": "#e6e8ec",
+    "cuff": "#6e7686"
+   },
+   "pants": {
+    "style": "cargo",
+    "color": "#4f5a3a"
+   },
+   "shoes": {
+    "color": "#2a2d34",
+    "sole": "#e8e6e0",
+    "toe": "#363a42",
+    "stripe": "#3fae49",
+    "lace": "#d0d0d0"
+   },
+   "face": {
+    "freckles": false,
+    "lashes": false
+   }
+  },
+  "faces": {
+   "neutral": "sad",
+   "happy": "smile_small",
+   "laugh": "cheering",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "carry",
+   "face": "sad",
+   "props": [
+    {
+     "asset": "cast/props/broccoli",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -1.3,
+      0.1
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "fx": {},
+  "variant_of": null,
+  "scale": 1.0049629315732038
+ },
+ "pip": {
+  "name": "Pip",
+  "series": "oneoff",
+  "asset": "cast/pip",
+  "wear": {
+   "skin": "#8d5a3b",
+   "hair": "#e8352c",
+   "hairTip": "#ff8a5a",
+   "hairRough": 0.38,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "hoodie",
+    "color": "#3fae49",
+    "string": "#f3efe6",
+    "cuff": "#36963f"
+   },
+   "pants": {
+    "style": "jeans",
+    "color": "#3f4a63"
+   },
+   "shoes": {
+    "color": "#e8352c",
+    "sole": "#ffffff",
+    "toe": "#ff5a4a",
+    "stripe": "#ffffff",
+    "lace": "#ffffff"
+   },
+   "face": {
+    "freckles": false,
+    "lashes": false
+   }
+  },
+  "faces": {
+   "neutral": "neutral",
+   "happy": "happy",
+   "laugh": "cheering",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "hands_hips",
+   "face": "determined"
+  },
+  "fx": {},
+  "variant_of": null,
+  "scale": 0.6995413944110146
+ },
+ "pip_gelled": {
+  "name": "Pip (gelled)",
+  "series": "oneoff",
+  "asset": "cast/pip_gelled",
+  "wear": {
+   "skin": "#8d5a3b",
+   "hair": "#e8352c",
+   "hairTip": "#ff8a5a",
+   "hairRough": 0.38,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "hoodie",
+    "color": "#3fae49",
+    "string": "#f3efe6",
+    "cuff": "#36963f"
+   },
+   "pants": {
+    "style": "jeans",
+    "color": "#3f4a63"
+   },
+   "shoes": {
+    "color": "#e8352c",
+    "sole": "#ffffff",
+    "toe": "#ff5a4a",
+    "stripe": "#ffffff",
+    "lace": "#ffffff"
+   },
+   "face": {
+    "freckles": false,
+    "lashes": false
+   }
+  },
+  "faces": {
+   "neutral": "neutral",
+   "happy": "happy",
+   "laugh": "cheering",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "hands_hips",
+   "face": "determined"
+  },
+  "fx": {},
+  "variant_of": "pip",
+  "scale": 0.6995413944110146
+ },
+ "rex": {
+  "name": "Rex",
+  "series": "crew",
+  "asset": "cast/rex",
+  "wear": {
+   "skin": "#f0c39e",
+   "hair": "#16171d",
+   "hairTip": "#2c2f38",
+   "hairRough": 0.38,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "zip_jacket",
+    "color": "#6b7a4a",
+    "stripe": "#6b7a4a",
+    "tee": "#8a8d93",
+    "cuff": "#5f6d41"
+   },
+   "pants": {
+    "style": "cargo",
+    "color": "#5a5d63"
+   },
+   "shoes": {
+    "color": "#1d1f26",
+    "sole": "#f2f2f2",
+    "toe": "#2a2d36",
+    "stripe": "#ffffff",
+    "lace": "#ffffff"
+   },
+   "face": {
+    "freckles": false,
+    "lashes": false
+   }
+  },
+  "faces": {
+   "neutral": "sad",
+   "happy": "relieved",
+   "laugh": "cheering",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "shrug_sad",
+   "face": "sad"
+  },
+  "fx": {},
+  "variant_of": null,
+  "scale": 0.9334999384751665
+ },
+ "sister": {
+  "name": "Sister",
+  "series": "crew",
+  "asset": "cast/sister",
+  "wear": {
+   "skin": "#f0c39e",
+   "hair": "#f2cf6a",
+   "hairTip": "#fff0b8",
+   "hairRough": 0.38,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "hoodie_zip",
+    "color": "#8b5cf6",
+    "string": "#ffffff",
+    "piping": "#ffffff",
+    "cuff": "#7a4be0",
+    "collar": "#7a4be0"
+   },
+   "pants": {
+    "style": "track",
+    "color": "#17181d",
+    "trim": "#17181d"
+   },
+   "shoes": {
+    "color": "#ffd21f",
+    "sole": "#ffffff",
+    "toe": "#ffdc4a",
+    "stripe": "#8b5cf6",
+    "lace": "#8b5cf6"
+   },
+   "face": {
+    "freckles": false,
+    "lashes": true
+   }
+  },
+  "faces": {
+   "neutral": "neutral",
+   "happy": "happy",
+   "laugh": "cheering",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "hands_hips",
+   "face": "smug"
+  },
+  "fx": {},
+  "variant_of": null,
+  "scale": 0.9492622021560306
+ },
+ "spoiler_kid": {
+  "name": "Spoiler Kid",
+  "series": "superhero",
+  "asset": "cast/spoiler_kid",
+  "wear": {
+   "skin": "#f0c7a6",
+   "hair": "#f4f4f2",
+   "hairTip": "#ff8a2a",
+   "hairRough": 0.38,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "tee",
+    "color": "#9be22d",
+    "trim": "#79b81c",
+    "graphic": "bolt"
+   },
+   "pants": {
+    "style": "jeans",
+    "color": "#4a5468"
+   },
+   "shoes": {
+    "color": "#e94b3c",
+    "sole": "#ffffff",
+    "toe": "#ff6a5a",
+    "stripe": "#ffffff",
+    "lace": "#ffffff"
+   },
+   "face": {
+    "freckles": true,
+    "lashes": false
+   }
+  },
+  "faces": {
+   "neutral": "neutral",
+   "happy": "happy",
+   "laugh": "cheering",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "point",
+   "face": "smug"
+  },
+  "fx": {},
+  "variant_of": null,
+  "scale": 0.8970953612792807
+ },
+ "theo": {
+  "name": "Theo",
+  "series": "oneoff+crew",
+  "asset": "cast/theo",
+  "wear": {
+   "skin": "#c68b62",
+   "hair": "#24346e",
+   "hairTip": "#4a6bd0",
+   "hairRough": 0.38,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "hoodie",
+    "color": "#8b9099",
+    "string": "#f3efe6",
+    "cuff": "#7d828b"
+   },
+   "pants": {
+    "style": "jeans",
+    "color": "#3f4a63"
+   },
+   "shoes": {
+    "color": "#f4f4f2",
+    "sole": "#e8e6e0",
+    "toe": "#ffffff",
+    "stripe": "#24346e",
+    "lace": "#24346e"
+   },
+   "face": {
+    "freckles": false,
+    "lashes": false
+   }
+  },
+  "faces": {
+   "neutral": "neutral",
+   "happy": "happy",
+   "laugh": "grin",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "wave",
+   "face": "smile_small"
+  },
+  "fx": {
+   "string": "WristString glows gold (fixed emissive); pocket glow easter egg = point light (see NEEDS.md)"
+  },
+  "variant_of": null,
+  "scale": 0.8970953612792807
+ },
+ "tim": {
+  "name": "Tim",
+  "series": "crew",
+  "asset": "cast/tim",
+  "wear": {
+   "skin": "#f3cfb3",
+   "hair": "#121318",
+   "hairTip": "#2a2b33",
+   "hairRough": 0.38,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "tee",
+    "color": "#f4f4f2",
+    "trim": "#e6e6e2"
+   },
+   "pants": {
+    "style": "track",
+    "color": "#6b4426",
+    "trim": "#6b4426"
+   },
+   "shoes": {
+    "color": "#6b4426",
+    "sole": "#3a2414",
+    "toe": "#7a5232",
+    "stripe": "#3a2414",
+    "lace": "#3a2414"
+   },
+   "face": {
+    "freckles": false,
+    "lashes": false
+   }
+  },
+  "faces": {
+   "neutral": "neutral",
+   "happy": "grin",
+   "laugh": "cheering",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "hands_hips",
+   "face": "grin"
+  },
+  "fx": {},
+  "variant_of": null,
+  "scale": 0.9132064615517934
+ },
+ "wren": {
+  "name": "Wren",
+  "series": "oneoff",
+  "asset": "cast/wren",
+  "wear": {
+   "skin": "#b58a5c",
+   "hair": "#d3dae6",
+   "hairTip": null,
+   "hairRough": 0.6,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "hoodie_zip",
+    "color": "#2d4f8a",
+    "string": "#ffd24a",
+    "piping": "#ffd24a",
+    "cuff": "#24426f",
+    "collar": "#24426f"
+   },
+   "pants": {
+    "style": "cargo",
+    "color": "#5a6170"
+   },
+   "shoes": {
+    "color": "#ffc928",
+    "sole": "#e0a810",
+    "toe": "#ffd84a",
+    "stripe": "#e0a810",
+    "lace": "#e0a810"
+   },
+   "face": {
+    "freckles": false,
+    "lashes": false
+   }
+  },
+  "faces": {
+   "neutral": "neutral",
+   "happy": "happy",
+   "laugh": "cheering",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "recoil",
+   "face": "shocked",
+   "props": [
+    {
+     "asset": "cast/props/tissue",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -1.3,
+      0.1
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "fx": {
+   "weather": "sneeze = snow burst (bursts color #ffffff), drizzle from the cloud"
+  },
+  "variant_of": null,
+  "scale": 0.9012200463943117
+ },
+ "zack": {
+  "name": "Zack",
+  "series": "crew",
+  "asset": "cast/zack",
+  "wear": {
+   "skin": "#f0c39e",
+   "hair": "#f2cc5a",
+   "hairTip": "#fff0b0",
+   "hairRough": 0.3,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "track",
+    "color": "#d42a2a",
+    "trim": "#f2c230",
+    "cuff": "#b82222"
+   },
+   "pants": {
+    "style": "track",
+    "color": "#17181d",
+    "trim": "#f2c230"
+   },
+   "shoes": {
+    "color": "#d42a2a",
+    "sole": "#ffffff",
+    "toe": "#e84a4a",
+    "stripe": "#ffffff",
+    "lace": "#ffffff"
+   },
+   "face": {
+    "freckles": false,
+    "lashes": false
+   }
+  },
+  "faces": {
+   "neutral": "neutral",
+   "happy": "grin",
+   "laugh": "cheering",
+   "shocked": "shocked",
+   "sad": "sad",
+   "angry": "angry",
+   "smug": "smug",
+   "scared": "scared",
+   "determined": "determined"
+  },
+  "signature": {
+   "pose": "cross_arms",
+   "face": "smug"
+  },
+  "fx": {},
+  "variant_of": null,
+  "scale": 0.9694592702870101
+ }
+}

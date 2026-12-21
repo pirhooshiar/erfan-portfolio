@@ -1,0 +1,100 @@
+{
+ "id": "wren",
+ "name": "Wren",
+ "series": "oneoff",
+ "role": "The weather kid. One sneeze: summer to snowstorm.",
+ "look": "Olive skin, fluffy silver-grey cloud hair with a tiny rain cloud floating above, teal-and-cream striped scarf, red nose tip, navy rain jacket with yellow piping, grey cargo pants, yellow rain boots; holds a tissue.",
+ "appears_in": [
+  "Mom Picks Your Power"
+ ],
+ "build": {
+  "scale": 0.88,
+  "body": {
+   "soft": true,
+   "shoes": "boots",
+   "legs": "long",
+   "cuffs": true,
+   "head": 1.1
+  },
+  "hair": {
+   "style": "cloud"
+  },
+  "garments": [
+   {
+    "type": "collar",
+    "color": "#24426f",
+    "zip": "#ffd24a",
+    "h": 0.36
+   }
+  ],
+  "accessories": [
+   {
+    "type": "scarf",
+    "color": "#3fb6a8",
+    "stripe": "#f4f1ea",
+    "fringe_color": "#f4f1ea"
+   },
+   {
+    "type": "rain_cloud"
+   },
+   {
+    "type": "red_nose"
+   }
+  ]
+ },
+ "wear": {
+  "skin": "#b58a5c",
+  "hair": "#d3dae6",
+  "hairTip": null,
+  "hairRough": 0.6,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "hoodie_zip",
+   "color": "#2d4f8a",
+   "string": "#ffd24a",
+   "piping": "#ffd24a",
+   "cuff": "#24426f",
+   "collar": "#24426f"
+  },
+  "pants": {
+   "style": "cargo",
+   "color": "#5a6170"
+  },
+  "shoes": {
+   "color": "#ffc928",
+   "sole": "#e0a810",
+   "toe": "#ffd84a",
+   "stripe": "#e0a810",
+   "lace": "#e0a810"
+  },
+  "face": {
+   "freckles": false,
+   "lashes": false
+  }
+ },
+ "faces": {},
+ "signature": {
+  "pose": "recoil",
+  "face": "shocked",
+  "props": [
+   {
+    "asset": "cast/props/tissue",
+    "on": "RightArm",
+    "offset": [
+     0,
+     -1.3,
+     0.1
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "fx": {
+  "weather": "sneeze = snow burst (bursts color #ffffff), drizzle from the cloud"
+ }
+}

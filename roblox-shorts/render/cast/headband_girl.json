@@ -1,0 +1,80 @@
+{
+ "id": "headband_girl",
+ "name": "Headband Girl",
+ "series": "superhero",
+ "role": "Fair-goer and loudest cheerer; first to boo, first to cheer.",
+ "look": "Orange hair in a high ponytail with side bangs, big yellow headband with a bow, teal dress over a skirt, white chunky sneakers with teal stripes, little teal backpack.",
+ "appears_in": [
+  "superhero series: fair crowd"
+ ],
+ "build": {
+  "scale": 0.9,
+  "body": {
+   "soft": true,
+   "shoes": "chunky",
+   "legs": "long",
+   "cuffs": false,
+   "head": 1.08,
+   "shoe_colors": {
+    "outsole": "#1fa7a0",
+    "tongue": "#ffffff",
+    "heel": "#1fa7a0"
+   }
+  },
+  "hair": {
+   "style": "high_pony",
+   "bangs": true,
+   "length": 0.9
+  },
+  "garments": [],
+  "accessories": [
+   {
+    "type": "core",
+    "name": "headband"
+   },
+   {
+    "type": "backpack",
+    "color": "#178a84",
+    "trim": "#ffd21f",
+    "charms": [
+     "#ffd21f"
+    ]
+   }
+  ]
+ },
+ "wear": {
+  "skin": "#8d5a3b",
+  "hair": "#d9621f",
+  "hairTip": "#ffb04a",
+  "hairRough": 0.38,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "dress",
+   "color": "#1fa7a0",
+   "trim": "#178a84"
+  },
+  "pants": {
+   "style": "skirt",
+   "color": "#14706b",
+   "skirt": "#1fa7a0"
+  },
+  "shoes": {
+   "color": "#ffffff",
+   "sole": "#f0f0f0",
+   "toe": "#f7f7f7",
+   "stripe": "#1fa7a0",
+   "lace": "#1fa7a0"
+  },
+  "face": {
+   "freckles": false,
+   "lashes": true
+  }
+ },
+ "faces": {},
+ "signature": {
+  "pose": "cheer",
+  "face": "cheering"
+ },
+ "fx": {}
+}

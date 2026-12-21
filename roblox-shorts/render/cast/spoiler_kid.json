@@ -1,0 +1,76 @@
+{
+ "id": "spoiler_kid",
+ "name": "Spoiler Kid",
+ "series": "superhero",
+ "role": "Knows every ending and can't keep it in. Always on his phone.",
+ "look": "Messy spiky white hair with orange tips, lime tee with a lightning-bolt print, ripped-look jeans, red chunky sneakers, backwards red cap, phone in hand.",
+ "appears_in": [
+  "superhero series"
+ ],
+ "build": {
+  "scale": 0.88,
+  "body": {
+   "soft": true,
+   "shoes": "chunky",
+   "legs": "long",
+   "cuffs": false,
+   "head": 1.08,
+   "shoe_colors": {
+    "outsole": "#2b2d33",
+    "tongue": "#ffffff",
+    "heel": "#ffffff"
+   }
+  },
+  "hair": {
+   "style": "messy"
+  },
+  "garments": [],
+  "accessories": [
+   {
+    "type": "core",
+    "name": "phone"
+   },
+   {
+    "type": "cap",
+    "color": "#e94b3c",
+    "brim": "#c23a2d",
+    "backwards": true
+   }
+  ]
+ },
+ "wear": {
+  "skin": "#f0c7a6",
+  "hair": "#f4f4f2",
+  "hairTip": "#ff8a2a",
+  "hairRough": 0.38,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "tee",
+   "color": "#9be22d",
+   "trim": "#79b81c",
+   "graphic": "bolt"
+  },
+  "pants": {
+   "style": "jeans",
+   "color": "#4a5468"
+  },
+  "shoes": {
+   "color": "#e94b3c",
+   "sole": "#ffffff",
+   "toe": "#ff6a5a",
+   "stripe": "#ffffff",
+   "lace": "#ffffff"
+  },
+  "face": {
+   "freckles": true,
+   "lashes": false
+  }
+ },
+ "faces": {},
+ "signature": {
+  "pose": "point",
+  "face": "smug"
+ },
+ "fx": {}
+}

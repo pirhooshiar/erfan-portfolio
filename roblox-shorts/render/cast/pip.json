@@ -1,0 +1,97 @@
+{
+ "id": "pip",
+ "name": "Pip",
+ "series": "oneoff",
+ "role": "'Short King' narrator (11, four feet tall in a six-foot town). Cereal-box crown.",
+ "look": "Brown skin, one tall red spiky tuft, green hoodie with an oversized hood (down), cardboard crown with one bent point, jeans, red chunky sneakers. Variant pip_gelled: tuft gelled twice as tall.",
+ "appears_in": [
+  "Short King"
+ ],
+ "build": {
+  "scale": 0.68,
+  "body": {
+   "soft": true,
+   "shoes": "chunky",
+   "legs": "long",
+   "cuffs": true,
+   "head": 1.12,
+   "shoe_colors": {
+    "outsole": "#2b2d33",
+    "tongue": "#ffffff",
+    "heel": "#e8352c"
+   }
+  },
+  "hair": {
+   "style": "tuft",
+   "height": 1.0
+  },
+  "garments": [
+   {
+    "type": "hood_down",
+    "color": "#3fae49",
+    "string": "#f3efe6"
+   },
+   {
+    "type": "hem",
+    "color": "#36963f"
+   }
+  ],
+  "accessories": [
+   {
+    "type": "crown_cardboard",
+    "color": "#f1dcae",
+    "print": "#3f7fd8",
+    "r": 0.74,
+    "z": 0.92
+   }
+  ]
+ },
+ "wear": {
+  "skin": "#8d5a3b",
+  "hair": "#e8352c",
+  "hairTip": "#ff8a5a",
+  "hairRough": 0.38,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "hoodie",
+   "color": "#3fae49",
+   "string": "#f3efe6",
+   "cuff": "#36963f"
+  },
+  "pants": {
+   "style": "jeans",
+   "color": "#3f4a63"
+  },
+  "shoes": {
+   "color": "#e8352c",
+   "sole": "#ffffff",
+   "toe": "#ff5a4a",
+   "stripe": "#ffffff",
+   "lace": "#ffffff"
+  },
+  "face": {
+   "freckles": false,
+   "lashes": false
+  }
+ },
+ "faces": {
+  "laugh": "cheering"
+ },
+ "signature": {
+  "pose": "hands_hips",
+  "face": "determined"
+ },
+ "fx": {},
+ "variants": {
+  "gelled": {
+   "name": "Pip (gelled)",
+   "build": {
+    "hair": {
+     "style": "tuft",
+     "height": 1.7
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "id": "brock",
+ "name": "Brock",
+ "series": "oneoff",
+ "role": "Pip's tall teaser (12). 'How's the weather down there?' Ends up in the duck pond.",
+ "look": "Light tan skin, black swept-up spikes, navy letter-style jacket with cream sleeves and striped rib trim (no letters, no logos), jeans, white chunky sneakers. Smirk.",
+ "appears_in": [
+  "Short King"
+ ],
+ "build": {
+  "scale": 1.04,
+  "body": {
+   "soft": true,
+   "shoes": "chunky",
+   "legs": "long",
+   "cuffs": true,
+   "head": 1.02,
+   "shoe_colors": {
+    "outsole": "#1f2d5a",
+    "tongue": "#ffffff",
+    "heel": "#1f2d5a"
+   }
+  },
+  "hair": {
+   "style": "swept_up",
+   "height": 1.2
+  },
+  "garments": [
+   {
+    "type": "collar",
+    "color": "#1f2d5a",
+    "h": 0.3
+   },
+   {
+    "type": "hem",
+    "color": "#1f2d5a"
+   }
+  ],
+  "accessories": []
+ },
+ "wear": {
+  "skin": "#e3b48f",
+  "hair": "#16171d",
+  "hairTip": "#3a3d46",
+  "hairRough": 0.38,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "track",
+   "color": "#1f2d5a",
+   "sleeve": "#efe8da",
+   "trim": "#1f2d5a",
+   "cuff": "#1f2d5a"
+  },
+  "pants": {
+   "style": "jeans",
+   "color": "#4a5468"
+  },
+  "shoes": {
+   "color": "#ffffff",
+   "sole": "#f2f2f2",
+   "toe": "#ffffff",
+   "stripe": "#1f2d5a",
+   "lace": "#1f2d5a"
+  },
+  "face": {
+   "freckles": false,
+   "lashes": false
+  }
+ },
+ "faces": {
+  "happy": "smug",
+  "neutral": "smug"
+ },
+ "signature": {
+  "pose": "cross_arms",
+  "face": "smug"
+ },
+ "fx": {}
+}

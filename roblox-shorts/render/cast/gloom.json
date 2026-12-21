@@ -1,0 +1,207 @@
+{
+ "id": "gloom",
+ "name": "Gloom",
+ "series": "superhero",
+ "role": "The moody 'villain' of the superhero series. Boos drain the colour out of him (variants grayer, gray).",
+ "look": "Black hair with a heavy fringe and electric-blue tips, long grey coat with lapels, dark striped scarf, cargo pants, dark sneakers with blue soles. Tired eyes.",
+ "appears_in": [
+  "superhero series"
+ ],
+ "build": {
+  "scale": 1.06,
+  "body": {
+   "soft": true,
+   "shoes": "chunky",
+   "legs": "long",
+   "cuffs": true,
+   "head": 1.04,
+   "shoe_colors": {
+    "outsole": "#14161b",
+    "tongue": "#2a2d36",
+    "heel": "#2f8cff"
+   }
+  },
+  "hair": {
+   "style": "fringe"
+  },
+  "garments": [
+   {
+    "type": "coat_tails",
+    "color": "#6c7079",
+    "length": 1.2,
+    "hem": "#5c6068"
+   },
+   {
+    "type": "lapels",
+    "color": "#5c6068"
+   },
+   {
+    "type": "collar",
+    "color": "#585c64",
+    "h": 0.42
+   }
+  ],
+  "accessories": [
+   {
+    "type": "scarf",
+    "color": "#2a2d3a",
+    "stripe": "#3d4152",
+    "fringe_color": "#3d4152"
+   }
+  ]
+ },
+ "wear": {
+  "skin": "#b07a55",
+  "hair": "#16171d",
+  "hairTip": "#2f8cff",
+  "hairRough": 0.3,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "coat",
+   "color": "#6c7079",
+   "cuff": "#5c6068",
+   "collar": "#585c64"
+  },
+  "pants": {
+   "style": "cargo",
+   "color": "#3a3e47"
+  },
+  "shoes": {
+   "color": "#1d1f26",
+   "sole": "#2f8cff",
+   "toe": "#2a2d36",
+   "stripe": "#2f8cff",
+   "lace": "#9aa3b5"
+  },
+  "face": {
+   "freckles": false,
+   "lashes": false,
+   "tired": true
+  }
+ },
+ "faces": {
+  "happy": "smile_small",
+  "laugh": "grin"
+ },
+ "signature": {
+  "pose": "cross_arms",
+  "face": "smug"
+ },
+ "fx": {
+  "gray": "0..1 boo drain shader; or use variants gloom_grayer / gloom_gray",
+  "puffs": "boo puffs over the head",
+  "puffColor": "#8d8f96"
+ },
+ "variants": {
+  "grayer": {
+   "name": "Gloom (grayer)",
+   "wear": {
+    "hairTip": "#6f8fb6",
+    "top": {
+     "color": "#7d7f84",
+     "cuff": "#717378",
+     "collar": "#6d6f74"
+    },
+    "pants": {
+     "color": "#4a4c51"
+    },
+    "shoes": {
+     "sole": "#7a8ea8",
+     "stripe": "#7a8ea8",
+     "color": "#2c2e33"
+    }
+   },
+   "build": {
+    "garments": [
+     {
+      "type": "coat_tails",
+      "color": "#7d7f84",
+      "length": 1.2,
+      "hem": "#717378"
+     },
+     {
+      "type": "lapels",
+      "color": "#717378"
+     },
+     {
+      "type": "collar",
+      "color": "#6d6f74",
+      "h": 0.42
+     }
+    ],
+    "accessories": [
+     {
+      "type": "scarf",
+      "color": "#3a3b40",
+      "stripe": "#4a4b50",
+      "fringe_color": "#4a4b50"
+     }
+    ],
+    "body": {
+     "shoe_colors": {
+      "outsole": "#1c1d21",
+      "tongue": "#36383d",
+      "heel": "#7a8ea8"
+     }
+    }
+   }
+  },
+  "gray": {
+   "name": "Gloom (gray)",
+   "wear": {
+    "skin": "#a8907f",
+    "hair": "#2a2b2f",
+    "hairTip": "#8a8d93",
+    "top": {
+     "color": "#8e8f92",
+     "cuff": "#838487",
+     "collar": "#7e7f82"
+    },
+    "pants": {
+     "color": "#5a5b5e"
+    },
+    "shoes": {
+     "color": "#3a3b3e",
+     "sole": "#9a9b9e",
+     "stripe": "#9a9b9e",
+     "toe": "#44454a"
+    }
+   },
+   "build": {
+    "garments": [
+     {
+      "type": "coat_tails",
+      "color": "#8e8f92",
+      "length": 1.2,
+      "hem": "#838487"
+     },
+     {
+      "type": "lapels",
+      "color": "#838487"
+     },
+     {
+      "type": "collar",
+      "color": "#7e7f82",
+      "h": 0.42
+     }
+    ],
+    "accessories": [
+     {
+      "type": "scarf",
+      "color": "#4a4b4e",
+      "stripe": "#5a5b5e",
+      "fringe_color": "#5a5b5e"
+     }
+    ],
+    "body": {
+     "shoe_colors": {
+      "outsole": "#2a2b2e",
+      "tongue": "#44454a",
+      "heel": "#9a9b9e"
+     }
+    }
+   }
+  }
+ }
+}

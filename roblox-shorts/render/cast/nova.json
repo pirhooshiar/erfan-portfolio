@@ -1,0 +1,91 @@
+{
+ "id": "nova",
+ "name": "Nova",
+ "series": "crew",
+ "role": "Blokko crew: the cool quiet one. Concept nova.",
+ "look": "Light skin, black bob with a heavy side fringe and one purple streak, dark-green hooded jacket open over a white tee, silver star pin, black jeans, yellow rain boots.",
+ "appears_in": [
+  "Blokko crew"
+ ],
+ "build": {
+  "scale": 0.92,
+  "body": {
+   "soft": true,
+   "shoes": "boots",
+   "legs": "long",
+   "cuffs": true,
+   "head": 1.06
+  },
+  "hair": {
+   "style": "bob_streak",
+   "streak": "#8a4dff"
+  },
+  "garments": [
+   {
+    "type": "open_jacket",
+    "color": "#2f6b45",
+    "gap": 0.5,
+    "teeth": "#c9ccd2"
+   },
+   {
+    "type": "hood_down",
+    "color": "#2f6b45",
+    "strings": false
+   },
+   {
+    "type": "collar",
+    "color": "#285c3b",
+    "h": 0.3
+   }
+  ],
+  "accessories": [
+   {
+    "type": "badge",
+    "shape": "star",
+    "color": "#d9dde3",
+    "x": 0.62,
+    "z": 3.55,
+    "on_jacket": true
+   }
+  ]
+ },
+ "wear": {
+  "skin": "#f0c7a6",
+  "hair": "#121318",
+  "hairTip": "#1e2030",
+  "hairRough": 0.38,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "zip_jacket",
+   "color": "#2f6b45",
+   "stripe": "#2f6b45",
+   "tee": "#f4f4f2",
+   "cuff": "#285c3b"
+  },
+  "pants": {
+   "style": "jeans",
+   "color": "#22252c"
+  },
+  "shoes": {
+   "color": "#ffd21f",
+   "sole": "#e0b010",
+   "toe": "#ffdc4a",
+   "stripe": "#e0b010",
+   "lace": "#e0b010"
+  },
+  "face": {
+   "freckles": false,
+   "lashes": true
+  }
+ },
+ "faces": {
+  "happy": "smile_small",
+  "neutral": "neutral"
+ },
+ "signature": {
+  "pose": "cool_stand",
+  "face": "smug"
+ },
+ "fx": {}
+}

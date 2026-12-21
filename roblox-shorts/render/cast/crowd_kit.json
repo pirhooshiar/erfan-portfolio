@@ -1,0 +1,281 @@
+{
+ "id": "crowd_kit",
+ "name": "Crowd kit",
+ "series": "crowd",
+ "role": "12 background bodies. Colours, skin, tops, bottoms and shoes are randomised per instance by web/wardrobe.js crowdWear() (every layer here uses the recolourable materials top/acc/acc2), so any crowd mixes hair x layer x palette.",
+ "usage": {
+  "crowd": {
+   "bodies": [
+    "cast/crowd_01",
+    "cast/crowd_02",
+    "cast/crowd_03",
+    "cast/crowd_04",
+    "cast/crowd_05",
+    "cast/crowd_06",
+    "cast/crowd_07",
+    "cast/crowd_08",
+    "cast/crowd_09",
+    "cast/crowd_10",
+    "cast/crowd_11",
+    "cast/crowd_12"
+   ],
+   "palette": "fair | rain | (default pastel)"
+  }
+ },
+ "build": {
+  "scale": 1.0,
+  "body": {
+   "soft": true,
+   "shoes": "chunky",
+   "legs": "long",
+   "cuffs": true
+  }
+ },
+ "wear": null,
+ "faces": {},
+ "signature": {
+  "pose": "cheer",
+  "face": "cheering"
+ },
+ "bodies": [
+  {
+   "id": "crowd_01",
+   "name": "Crowd 01 (spiky + headphones)",
+   "build": {
+    "scale": 0.92,
+    "hair": {
+     "style": "spiky_x"
+    },
+    "accessories": [
+     {
+      "type": "headphones_neck",
+      "mat": "acc"
+     }
+    ]
+   }
+  },
+  {
+   "id": "crowd_02",
+   "name": "Crowd 02 (ponytail + backpack)",
+   "build": {
+    "scale": 0.9,
+    "hair": {
+     "style": "ponytail"
+    },
+    "accessories": [
+     {
+      "type": "backpack",
+      "color": "#888888",
+      "mat": "acc"
+     }
+    ]
+   }
+  },
+  {
+   "id": "crowd_03",
+   "name": "Crowd 03 (afro + hood)",
+   "build": {
+    "scale": 1.0,
+    "hair": {
+     "style": "afro"
+    },
+    "garments": [
+     {
+      "type": "hood_down",
+      "color": "#888888",
+      "mat": "top",
+      "strings": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "crowd_04",
+   "name": "Crowd 04 (curls + backwards cap)",
+   "build": {
+    "scale": 0.94,
+    "hair": {
+     "style": "curly_big"
+    },
+    "accessories": [
+     {
+      "type": "cap",
+      "color": "#888888",
+      "mat": "acc",
+      "backwards": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "crowd_05",
+   "name": "Crowd 05 (bun + scarf)",
+   "build": {
+    "scale": 0.96,
+    "hair": {
+     "style": "bun"
+    },
+    "accessories": [
+     {
+      "type": "scarf",
+      "color": "#888888",
+      "mat": "acc",
+      "fringe": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "crowd_06",
+   "name": "Crowd 06 (tall spikes + collar)",
+   "build": {
+    "scale": 0.98,
+    "hair": {
+     "style": "spiky_up"
+    },
+    "garments": [
+     {
+      "type": "collar",
+      "color": "#888888",
+      "mat": "top"
+     },
+     {
+      "type": "hem",
+      "color": "#888888",
+      "mat": "acc2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "crowd_07",
+   "name": "Crowd 07 (long hair + beanie)",
+   "build": {
+    "scale": 0.95,
+    "hair": {
+     "style": "long"
+    },
+    "accessories": [
+     {
+      "type": "beanie",
+      "color": "#888888",
+      "mat": "acc"
+     }
+    ]
+   }
+  },
+  {
+   "id": "crowd_08",
+   "name": "Crowd 08 (swept up + shades)",
+   "build": {
+    "scale": 1.02,
+    "hair": {
+     "style": "swept_up"
+    },
+    "accessories": [
+     {
+      "type": "shades_up",
+      "mat": "acc2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "crowd_09",
+   "name": "Crowd 09 (pigtails)",
+   "build": {
+    "scale": 0.86,
+    "body": {
+     "head": 1.08
+    },
+    "hair": {
+     "style": "pigtails"
+    },
+    "accessories": [
+     {
+      "type": "hair_tie",
+      "color": "#888888",
+      "mat": "acc",
+      "at": [
+       0.72,
+       0.25,
+       5.24
+      ],
+      "rot": [
+       0,
+       90,
+       0
+      ],
+      "r": 0.16
+     },
+     {
+      "type": "hair_tie",
+      "color": "#888888",
+      "mat": "acc",
+      "at": [
+       -0.72,
+       0.25,
+       5.24
+      ],
+      "rot": [
+       0,
+       90,
+       0
+      ],
+      "r": 0.16
+     }
+    ]
+   }
+  },
+  {
+   "id": "crowd_10",
+   "name": "Crowd 10 (bucket hat)",
+   "build": {
+    "scale": 1.0,
+    "hair": {
+     "style": "short"
+    },
+    "accessories": [
+     {
+      "type": "bucket_hat",
+      "color": "#888888",
+      "mat": "acc"
+     }
+    ]
+   }
+  },
+  {
+   "id": "crowd_11",
+   "name": "Crowd 11 (braids + headphones)",
+   "build": {
+    "scale": 0.92,
+    "hair": {
+     "style": "braids"
+    },
+    "accessories": [
+     {
+      "type": "headphones_head",
+      "mat": "acc"
+     }
+    ]
+   }
+  },
+  {
+   "id": "crowd_12",
+   "name": "Crowd 12 (messy + puffer)",
+   "build": {
+    "scale": 0.95,
+    "hair": {
+     "style": "messy"
+    },
+    "garments": [
+     {
+      "type": "puffer",
+      "color": "#888888",
+      "mat": "top"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "id": "crossing_guard",
+ "name": "Crossing Guard",
+ "series": "superhero",
+ "role": "Keeps everyone safe at the crossing, even heroes.",
+ "look": "Navy peaked cap with a gold badge, hi-vis orange vest with silver reflective stripes over a white shirt, whistle on a red cord, navy slacks, black shoes; carries a red stop paddle (plain, no text).",
+ "appears_in": [
+  "superhero series"
+ ],
+ "build": {
+  "scale": 1.05,
+  "body": {
+   "soft": true,
+   "shoes": "flat",
+   "legs": "long",
+   "cuffs": true
+  },
+  "hair": {
+   "style": "guard_cap"
+  },
+  "garments": [
+   {
+    "type": "vest_stripes",
+    "color": "#d9dde3"
+   }
+  ],
+  "accessories": [
+   {
+    "type": "whistle"
+   }
+  ]
+ },
+ "wear": {
+  "skin": "#6b4430",
+  "hair": "#141414",
+  "hairTip": null,
+  "hairRough": 0.38,
+  "acc": "#26324d",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "vest",
+   "color": "#ff7a1a",
+   "shirt": "#f4f4f0",
+   "cuff": "#e9e9e4"
+  },
+  "pants": {
+   "style": "slacks",
+   "color": "#26324d"
+  },
+  "shoes": {
+   "color": "#1e1e22",
+   "sole": "#111111",
+   "toe": "#2a2a30",
+   "stripe": "#111111",
+   "lace": "#333333"
+  },
+  "face": {
+   "freckles": false,
+   "lashes": false
+  }
+ },
+ "faces": {
+  "laugh": "grin"
+ },
+ "signature": {
+  "pose": "finger_up_r",
+  "face": "determined",
+  "props": [
+   {
+    "asset": "cast/props/stop_paddle",
+    "on": "RightArm",
+    "offset": [
+     0,
+     -1.35,
+     0.0
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "fx": {}
+}
