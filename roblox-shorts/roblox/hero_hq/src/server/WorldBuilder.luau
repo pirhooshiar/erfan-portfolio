@@ -648,7 +648,7 @@ local function buildPlaza(world: Instance)
 		fountain,
 		"Star",
 		Vector3.new(0.6, 4, 4),
-		CFrame.new(0, FLOOR + 9, 0) * CFrame.Angles(0, 0, math.rad(90)),
+		CFrame.new(0, FLOOR + 9, 0) * CFrame.Angles(0, math.rad(90), 0), -- upright, rests on the column
 		C.Gold,
 		{
 			shape = Enum.PartType.Cylinder,
@@ -1024,7 +1024,7 @@ local function buildFerrisWheel(world: Instance)
 		block(cart, "Roof", Vector3.new(3.4, 0.4, 2.8), CFrame.new(hang + Vector3.new(0, -1.2, 0)), color, {
 			castShadow = false,
 		})
-		block(cart, "Cup", Vector3.new(3, 2.2, 2.6), CFrame.new(hang + Vector3.new(0, -3.6, 0)), color, {
+		block(cart, "Cup", Vector3.new(3, 2.2, 2.6), CFrame.new(hang + Vector3.new(0, -2.5, 0)), color, {
 			castShadow = false,
 		})
 		cart.WorldPivot = CFrame.new(hang)

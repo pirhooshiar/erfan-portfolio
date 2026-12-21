@@ -2604,13 +2604,32 @@ local function stepEvents(root: Model, dt: number)
 		return
 	end
 	if #eventOrder == 0 then
-		eventOrder = { "fireworks", "parade", "balloons" }
+		-- With the city's day/night cycle on, fireworks are its night show only.
+		if workspace:GetAttribute("CityDayNight") == true then
+			eventOrder = { "parade", "balloons" }
+		else
+			eventOrder = { "fireworks", "parade", "balloons" }
+		end
 		for i = #eventOrder, 2, -1 do
 			local j = rng:NextInteger(1, i)
 			eventOrder[i], eventOrder[j] = eventOrder[j], eventOrder[i]
 		end
 	end
 	startEvent(root, table.remove(eventOrder, 1) :: string)
+end
+
+-- Starts one event now (used by the city's night fireworks show). Returns
+-- false if Life isn't running, is paused for filming, or an event is on.
+function Life.triggerEvent(kind: string): boolean
+	local root = lifeRoot
+	if not root or paused or eventRunning or root.Parent ~= workspace then
+		return false
+	end
+	if kind ~= "fireworks" and kind ~= "parade" and kind ~= "balloons" then
+		return false
+	end
+	startEvent(root, kind)
+	return true
 end
 
 local function cancelEvent(root: Model)

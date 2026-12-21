@@ -88,11 +88,13 @@ Layout.Road = {
 	crosswalkWidth = 10,
 }
 
--- Reserved for a small dance stage in the plaza (nothing is built here yet).
--- `center` is on the floor; `size` is the footprint (X, height, Z).
+-- The dance stage in the plaza (built by src/server/city/DanceStage.luau; its
+-- front faces south). `center` is on the floor; `size` is the footprint
+-- (X, height, Z). It covers X 34..46, Z 3..13: clear of the R2-GP3 walker line
+-- (z ~1-2) and the PE1-PE2 promenade (x = 48), with Life's two dancers on it.
 Layout.DanceStage = {
-	center = Vector3.new(40, 0, 4),
-	size = Vector3.new(14, 1.2, 10),
+	center = Vector3.new(40, 0, 8),
+	size = Vector3.new(12, 1.2, 10),
 }
 
 -- Open ground left free for the Decor layer (trees, lamps, benches, props).
