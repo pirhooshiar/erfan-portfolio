@@ -1003,8 +1003,12 @@ local function refreshCollection()
 			slot.frameGradient.Color = ColorSequence.new(WHITE, Color3.fromRGB(255, 236, 170))
 			slot.frameStroke.Color = GOLD
 			slot.frameStroke.Thickness = 4
-			slot.equipButton.Visible = item.kind == "Pet"
-			if profile.equipped == item.id then
+			slot.equipButton.Visible = item.kind == "Pet" or item.kind == "Wear"
+			if item.kind == "Wear" then
+				local wearing = player:GetAttribute("Wearing_" .. item.id) ~= false
+				slot.equipButton.Text = if wearing then "TAKE OFF" else "WEAR"
+				setButtonStyle(slot.equipButton, if wearing then "white" else "green")
+			elseif profile.equipped == item.id then
 				slot.equipButton.Text = "UNEQUIP"
 				setButtonStyle(slot.equipButton, "white")
 			else
@@ -1035,6 +1039,14 @@ for index, slot in slots do
 		if not item then
 			return
 		end
+		if item.kind == "Wear" then
+			local setWearing = remotes:FindFirstChild("SetWearing") :: RemoteEvent?
+			if setWearing then
+				local wearing = player:GetAttribute("Wearing_" .. item.id) ~= false
+				setWearing:FireServer(item.id, not wearing)
+			end
+			return
+		end
 		if profile.equipped == item.id then
 			setPetEquipped:FireServer(false)
 		else
@@ -1042,6 +1054,13 @@ for index, slot in slots do
 		end
 	end)
 end
+
+-- Worn items: the server flips "Wearing_<id>"; update the WEAR / TAKE OFF label.
+player.AttributeChanged:Connect(function(name: string)
+	if string.sub(name, 1, 8) == "Wearing_" then
+		refreshCollection()
+	end
+end)
 
 -- Spin the previews while the collection is open.
 RunService.RenderStepped:Connect(function(dt)

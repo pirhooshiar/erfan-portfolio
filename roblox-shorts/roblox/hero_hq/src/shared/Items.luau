@@ -15,7 +15,7 @@
 export type Item = {
 	id: string,
 	name: string,
-	kind: "Pet" | "Held",
+	kind: "Pet" | "Held" | "Wear",
 	slot: number,
 	blurb: string,
 }
@@ -32,7 +32,14 @@ Items.list = {
 		slot = 1,
 		blurb = "A tiny bat that glows gold when you jump.",
 	},
-	-- On hold (Part 1 is being rewritten): Kai's Foam Finger, kind "Held",
+	{
+		id = "PuffyJacket",
+		name = "Benji's Puffy Jacket",
+		kind = "Wear",
+		slot = 3,
+		blurb = "A big cosy puffy jacket. Benji always has one!",
+	},
+	-- Planned for Part 2, no code yet: Kai's Foam Finger, kind "Held",
 	-- model in HeldModels.FoamFinger. Re-add it here with its new code later.
 } :: { Item }
 

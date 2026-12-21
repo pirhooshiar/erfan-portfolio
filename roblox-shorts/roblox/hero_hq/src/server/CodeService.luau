@@ -211,6 +211,11 @@ function CodeService.redeem(player: Player, rawCode: any): RedeemResult
 			pcall(function()
 				require(script.Parent.HeldService).give(player, item.id)
 			end)
+		elseif item.kind == "Wear" then
+			-- Worn items go on right away.
+			pcall(function()
+				require(script.Parent.HeldService).wear(player, item.id, true)
+			end)
 		end
 
 		if alreadyOwned then
