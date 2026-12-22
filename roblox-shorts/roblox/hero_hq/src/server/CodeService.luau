@@ -197,6 +197,9 @@ function CodeService.redeem(player: Player, rawCode: any): RedeemResult
 	end
 
 	DataService.markRedeemed(player, code)
+	pcall(function()
+		require(script.Parent.CodeBadges).onRedeemed(player, code)
+	end)
 	local parts = {}
 
 	if item then
