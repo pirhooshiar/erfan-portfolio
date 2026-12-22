@@ -1,0 +1,235 @@
+{
+ "name": "yc02_blue",
+ "duration": 1.02,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "colors/square",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 7.9,
+ "t_end": 8.62,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    9.0,
+    -5.0
+   ],
+   "color": "#ffd890",
+   "intensity": 14,
+   "dist": 18
+  },
+  {
+   "pos": [
+    -12,
+    6,
+    8
+   ],
+   "color": "#ff6a3a",
+   "intensity": 10,
+   "dist": 22
+  },
+  {
+   "pos": [
+    12,
+    6,
+    8
+   ],
+   "color": "#3aa8ff",
+   "intensity": 10,
+   "dist": 22
+  },
+  {
+   "pos": [
+    0.6,
+    4.0,
+    3.6
+   ],
+   "color": "#3aa8ff",
+   "intensity": 14,
+   "dist": 7,
+   "accent": true
+  }
+ ],
+ "props": [
+  {
+   "id": "c",
+   "asset": "colors/circle_blue_glow",
+   "pos": [
+    0.0,
+    0.04,
+    2.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "nova",
+   "asset": "cast/v2/nova",
+   "wear": {
+    "skin": "#f0c7a6",
+    "hair": "#121318",
+    "hairTip": "#8a4dff",
+    "hairRough": 0.7,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#f4f4f2",
+     "trim": "#e6e6e2"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#22252c"
+    },
+    "shoes": {
+     "color": "#ffd21f",
+     "sole": "#e0b010",
+     "toe": "#ffdc4a",
+     "stripe": "#e0b010",
+     "lace": "#e0b010"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#2f8fe8",
+     "freckles": false,
+     "lashes": true
+    }
+   },
+   "pos": [
+    0.0,
+    0.0,
+    2.0
+   ],
+   "rotY": -12,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    },
+    {
+     "t": 0.1,
+     "pose": "offer",
+     "blend": 0.55
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "smirk_cool"
+    }
+   ],
+   "props": [
+    {
+     "asset": "colors/water_glow",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -1.75,
+      0.35
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "size": 1.1
+    }
+   ],
+   "eyeGlow": [
+    {
+     "t": 0,
+     "v": 0.0
+    },
+    {
+     "t": 0.05,
+     "v": 0.0
+    },
+    {
+     "t": 0.35,
+     "v": 1.0
+    }
+   ],
+   "eyeGlowColor": "#3aa8ff",
+   "aura": [
+    {
+     "t": 0,
+     "v": 0
+    },
+    {
+     "t": 0.05,
+     "v": 0
+    },
+    {
+     "t": 0.4,
+     "v": 1.0
+    }
+   ],
+   "auraColor": "#3aa8ff"
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.15,
+   "pos": [
+    0.35,
+    3.6,
+    3.6
+   ],
+   "color": "#3aa8ff",
+   "n": 22,
+   "size": 0.1,
+   "spread": 0.8,
+   "life": 1.0
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -2.0,
+     4.0,
+     13.0
+    ],
+    "target": [
+     -0.6,
+     3.4,
+     2.0
+    ],
+    "fov": 44,
+    "roll": 0
+   },
+   {
+    "t": 1.02,
+    "pos": [
+     -1.8,
+     3.91,
+     11.42
+    ],
+    "target": [
+     -0.6,
+     3.4,
+     2.0
+    ],
+    "fov": 44,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.05,
+  "bokeh": 0
+ }
+}

@@ -1,0 +1,225 @@
+{
+ "name": "yt03_see",
+ "duration": 2.54,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "biscuit/street",
+ "light": "xmas_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 90.9,
+ "t_end": 93.14,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    9.5,
+    1.5
+   ],
+   "color": "#ffd8a0",
+   "intensity": 28,
+   "dist": 14
+  },
+  {
+   "pos": [
+    -6,
+    5,
+    8
+   ],
+   "color": "#ff4ac8",
+   "intensity": 18,
+   "dist": 18
+  },
+  {
+   "pos": [
+    6,
+    5,
+    8
+   ],
+   "color": "#3ae0ff",
+   "intensity": 18,
+   "dist": 18
+  },
+  {
+   "pos": [
+    0,
+    5.5,
+    -2.6
+   ],
+   "color": "#ffaa40",
+   "intensity": 16,
+   "dist": 10
+  }
+ ],
+ "actors": [
+  {
+   "id": "mom",
+   "asset": "cast/mia_mom",
+   "wear": {
+    "skin": "#d9a07a",
+    "hair": "#3a2418",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "cardigan",
+     "color": "#22305a",
+     "pattern": "knit",
+     "shirt": "#f4ead8",
+     "button": "#f0d8a8",
+     "cuff": "#b0603e",
+     "trim": "#22305a"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3f4a63"
+    },
+    "shoes": {
+     "color": "#6b4630",
+     "sole": "#2b1d14",
+     "toe": "#7a5238",
+     "stripe": "#3a281b",
+     "lace": "#3a281b"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": true,
+     "tired": false
+    }
+   },
+   "pos": [
+    0.6,
+    0.6,
+    -2.2
+   ],
+   "rotY": -80,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "tired_hold"
+    }
+   ],
+   "props": [
+    {
+     "asset": "colors/band",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -1.8,
+      0.1
+     ],
+     "rot": [
+      0,
+      90,
+      180
+     ]
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "teary"
+    },
+    {
+     "t": 1.54,
+     "face": "smile_small"
+    }
+   ],
+   "talk": [
+    [
+     0.08,
+     0.38,
+     3
+    ],
+    [
+     0.44,
+     0.62,
+     1
+    ],
+    [
+     0.68,
+     0.76,
+     1
+    ],
+    [
+     0.78,
+     0.96,
+     3
+    ],
+    [
+     1.0,
+     1.1,
+     1
+    ],
+    [
+     1.14,
+     1.42,
+     1
+    ],
+    [
+     1.54,
+     1.64,
+     1
+    ],
+    [
+     1.68,
+     1.78,
+     1
+    ],
+    [
+     1.88,
+     2.0,
+     1
+    ],
+    [
+     2.06,
+     2.16,
+     1
+    ]
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "mom.Head",
+    "off": [
+     0.0,
+     -0.95,
+     0
+    ],
+    "orbit": [
+     -50,
+     5.0,
+     8.0
+    ],
+    "fov": 40
+   },
+   {
+    "t": 2.54,
+    "look": "mom.Head",
+    "off": [
+     0.0,
+     -0.95,
+     0
+    ],
+    "orbit": [
+     -50,
+     5.0,
+     6.8
+    ],
+    "fov": 40,
+    "ease": "inOutSine"
+   }
+  ],
+  "bokeh": 0
+ }
+}

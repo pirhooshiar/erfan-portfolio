@@ -1,0 +1,199 @@
+{
+ "name": "ym04_scared",
+ "duration": 1.92,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "colors/square",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 55.38,
+ "t_end": 57.0,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    9.0,
+    -5.0
+   ],
+   "color": "#ffd890",
+   "intensity": 14,
+   "dist": 18
+  },
+  {
+   "pos": [
+    -12,
+    6,
+    8
+   ],
+   "color": "#ff6a3a",
+   "intensity": 10,
+   "dist": 22
+  },
+  {
+   "pos": [
+    12,
+    6,
+    8
+   ],
+   "color": "#3aa8ff",
+   "intensity": 10,
+   "dist": 22
+  }
+ ],
+ "actors": [
+  {
+   "id": "milo",
+   "asset": "cast/v2/milo",
+   "wear": {
+    "skin": "#d9a07a",
+    "hair": "#f2f4f8",
+    "hairTip": "#cfe3ff",
+    "hairRough": 0.6,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#1b1d27",
+     "trim": "#1b1d27"
+    },
+    "pants": {
+     "style": "slacks",
+     "color": "#1d1f28"
+    },
+    "shoes": {
+     "color": "#15161b",
+     "sole": "#2a2d36",
+     "toe": "#1d1f26",
+     "stripe": "#2a2d36",
+     "lace": "#2a2d36"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#3fb8ff",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -18.6,
+    0.0,
+    11.0
+   ],
+   "rotY": 60,
+   "blink": true,
+   "idle": 1.0,
+   "faces": [
+    {
+     "t": 0,
+     "face": "sweat_nervous"
+    }
+   ],
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ]
+  },
+  {
+   "id": "me",
+   "asset": "cast/v2/tim",
+   "wear": {
+    "skin": "#f3cfb3",
+    "hair": "#121318",
+    "hairTip": null,
+    "hairRough": 0.7,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "coat",
+     "color": "#f4f4f0",
+     "cuff": "#e6e6e2",
+     "collar": "#ffffff"
+    },
+    "pants": {
+     "style": "slacks",
+     "color": "#7a5234"
+    },
+    "shoes": {
+     "color": "#6b4630",
+     "sole": "#2b1d14",
+     "toe": "#7a5238",
+     "stripe": "#3a281b",
+     "lace": "#3a281b"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#2fae4a",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -14.000000000000002,
+    0.0,
+    11.4
+   ],
+   "rotY": -70,
+   "blink": true,
+   "idle": 1.0,
+   "faces": [
+    {
+     "t": 0,
+     "face": "smile_small"
+    },
+    {
+     "t": 0.85,
+     "face": "grin"
+    }
+   ],
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "milo.Head",
+    "off": [
+     0.0,
+     -0.95,
+     0
+    ],
+    "orbit": [
+     45,
+     5.0,
+     8.2
+    ],
+    "fov": 40
+   },
+   {
+    "t": 1.92,
+    "look": "milo.Head",
+    "off": [
+     0.0,
+     -0.95,
+     0
+    ],
+    "orbit": [
+     45,
+     5.0,
+     7.299999999999999
+    ],
+    "fov": 40,
+    "ease": "inOutSine"
+   }
+  ],
+  "bokeh": 0
+ }
+}

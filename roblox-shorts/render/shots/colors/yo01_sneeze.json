@@ -1,0 +1,168 @@
+{
+ "name": "yo01_sneeze",
+ "duration": 1.52,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "ggd/room",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 61.04,
+ "t_end": 62.26,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    8.0,
+    0.0
+   ],
+   "color": "#ffe2b0",
+   "intensity": 12,
+   "dist": 20
+  }
+ ],
+ "actors": [
+  {
+   "id": "mom",
+   "asset": "cast/mia_mom",
+   "wear": {
+    "skin": "#d9a07a",
+    "hair": "#3a2418",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "cardigan",
+     "color": "#22305a",
+     "pattern": "knit",
+     "shirt": "#f4ead8",
+     "button": "#f0d8a8",
+     "cuff": "#b0603e",
+     "trim": "#22305a"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3f4a63"
+    },
+    "shoes": {
+     "color": "#6b4630",
+     "sole": "#2b1d14",
+     "toe": "#7a5238",
+     "stripe": "#3a281b",
+     "lace": "#3a281b"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": true,
+     "tired": false
+    }
+   },
+   "pos": [
+    -3.0,
+    0.1,
+    -5.6
+   ],
+   "rotY": 35,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    },
+    {
+     "t": 0.8,
+     "pose": "recoil",
+     "blend": 0.55
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "smile_small"
+    },
+    {
+     "t": 0.8,
+     "face": "huge_shock"
+    }
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.8,
+   "pos": [
+    0.0,
+    3.0,
+    -0.5
+   ],
+   "color": "#ffffff",
+   "n": 30,
+   "size": 0.12,
+   "spread": 1.6,
+   "life": 0.8
+  },
+  {
+   "t": 0.85,
+   "pos": [
+    0.0,
+    3.0,
+    -0.5
+   ],
+   "color": "#ffd34d",
+   "n": 20,
+   "size": 0.1,
+   "spread": 1.4,
+   "life": 0.8
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     3.0,
+     4.4,
+     9.0
+    ],
+    "target": [
+     -1.4,
+     3.2,
+     -2.6
+    ],
+    "fov": 52,
+    "roll": 0
+   },
+   {
+    "t": 1.52,
+    "pos": [
+     2.65,
+     4.3,
+     8.07
+    ],
+    "target": [
+     -1.4,
+     3.2,
+     -2.6
+    ],
+    "fov": 52,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.08,
+  "shake": [
+   {
+    "t": 0.8,
+    "amp": 0.4,
+    "dur": 0.5
+   }
+  ],
+  "bokeh": 0
+ }
+}

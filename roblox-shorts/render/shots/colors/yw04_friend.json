@@ -1,0 +1,167 @@
+{
+ "name": "yw04_friend",
+ "duration": 1.66,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "biscuit/street",
+ "light": "xmas_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 109.0,
+ "t_end": 110.36,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    9.5,
+    1.5
+   ],
+   "color": "#ffd8a0",
+   "intensity": 28,
+   "dist": 14
+  },
+  {
+   "pos": [
+    -6,
+    5,
+    8
+   ],
+   "color": "#ff4ac8",
+   "intensity": 18,
+   "dist": 18
+  },
+  {
+   "pos": [
+    6,
+    5,
+    8
+   ],
+   "color": "#3ae0ff",
+   "intensity": 18,
+   "dist": 18
+  },
+  {
+   "pos": [
+    0,
+    5.5,
+    -2.6
+   ],
+   "color": "#ffaa40",
+   "intensity": 16,
+   "dist": 10
+  },
+  {
+   "pos": [
+    -3.0,
+    4.8,
+    0.6
+   ],
+   "color": "#3aa8ff",
+   "intensity": 30,
+   "dist": 14
+  }
+ ],
+ "actors": [
+  {
+   "id": "mom",
+   "asset": "cast/mia_mom",
+   "wear": {
+    "skin": "#d9a07a",
+    "hair": "#3a2418",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "cardigan",
+     "color": "#22305a",
+     "pattern": "knit",
+     "shirt": "#f4ead8",
+     "button": "#f0d8a8",
+     "cuff": "#b0603e",
+     "trim": "#22305a"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3f4a63"
+    },
+    "shoes": {
+     "color": "#6b4630",
+     "sole": "#2b1d14",
+     "toe": "#7a5238",
+     "stripe": "#3a281b",
+     "lace": "#3a281b"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": true,
+     "tired": false
+    }
+   },
+   "pos": [
+    0.4,
+    0.6,
+    1.0
+   ],
+   "rotY": 20,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "hold_hands"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "smile_small"
+    },
+    {
+     "t": 1.14,
+     "face": "teary"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "mom.Head",
+    "off": [
+     0.0,
+     -0.85,
+     0
+    ],
+    "orbit": [
+     20,
+     5.0,
+     7.800000000000001
+    ],
+    "fov": 40
+   },
+   {
+    "t": 1.66,
+    "look": "mom.Head",
+    "off": [
+     0.0,
+     -0.85,
+     0
+    ],
+    "orbit": [
+     20,
+     5.0,
+     6.6000000000000005
+    ],
+    "fov": 40,
+    "ease": "inOutSine"
+   }
+  ],
+  "bokeh": 0
+ }
+}

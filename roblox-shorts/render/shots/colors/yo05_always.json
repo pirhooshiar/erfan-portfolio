@@ -1,0 +1,153 @@
+{
+ "name": "yo05_always",
+ "duration": 1.66,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "ggd/room",
+ "light": "night_room",
+ "ground": false,
+ "dress": false,
+ "t_start": 65.64,
+ "t_end": 67.0,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    2,
+    6.0,
+    -3.0
+   ],
+   "color": "#ffb060",
+   "intensity": 14,
+   "dist": 12
+  },
+  {
+   "pos": [
+    -6,
+    7,
+    4
+   ],
+   "color": "#6a7aff",
+   "intensity": 10,
+   "dist": 18
+  }
+ ],
+ "actors": [
+  {
+   "id": "mom",
+   "asset": "cast/mia_mom",
+   "wear": {
+    "skin": "#d9a07a",
+    "hair": "#3a2418",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "cardigan",
+     "color": "#22305a",
+     "pattern": "knit",
+     "shirt": "#f4ead8",
+     "button": "#f0d8a8",
+     "cuff": "#b0603e",
+     "trim": "#22305a"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3f4a63"
+    },
+    "shoes": {
+     "color": "#6b4630",
+     "sole": "#2b1d14",
+     "toe": "#7a5238",
+     "stripe": "#3a281b",
+     "lace": "#3a281b"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": true,
+     "tired": false
+    }
+   },
+   "pos": [
+    -2.6,
+    0.1,
+    -4.6
+   ],
+   "rotY": 20,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "tired_hold"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "teary"
+    },
+    {
+     "t": 0.88,
+     "face": "sob"
+    }
+   ],
+   "props": [
+    {
+     "asset": "colors/band",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -1.8,
+      0.1
+     ],
+     "rot": [
+      0,
+      90,
+      180
+     ]
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "mom.Head",
+    "off": [
+     0.0,
+     -0.85,
+     0
+    ],
+    "orbit": [
+     10,
+     5.0,
+     7.4
+    ],
+    "fov": 40
+   },
+   {
+    "t": 1.66,
+    "look": "mom.Head",
+    "off": [
+     0.0,
+     -0.85,
+     0
+    ],
+    "orbit": [
+     10,
+     5.0,
+     6.5
+    ],
+    "fov": 40,
+    "ease": "inOutSine"
+   }
+  ],
+  "bokeh": 0
+ }
+}

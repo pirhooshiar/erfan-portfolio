@@ -1,0 +1,163 @@
+{
+ "name": "yl02_founder",
+ "duration": 1.92,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "colors/square",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 44.5,
+ "t_end": 46.12,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    9.0,
+    -5.0
+   ],
+   "color": "#ffd890",
+   "intensity": 14,
+   "dist": 18
+  },
+  {
+   "pos": [
+    -12,
+    6,
+    8
+   ],
+   "color": "#ff6a3a",
+   "intensity": 10,
+   "dist": 22
+  },
+  {
+   "pos": [
+    12,
+    6,
+    8
+   ],
+   "color": "#3aa8ff",
+   "intensity": 10,
+   "dist": 22
+  },
+  {
+   "pos": [
+    0.0,
+    13.0,
+    -6.0
+   ],
+   "color": "#5ab8ff",
+   "intensity": 20,
+   "dist": 12
+  }
+ ],
+ "props": [
+  {
+   "id": "se",
+   "asset": "colors/statue_eyes_off",
+   "pos": [
+    0.0,
+    13.75,
+    -10.7
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 11,
+   "n": 8,
+   "area": [
+    -14,
+    2,
+    14,
+    10
+   ],
+   "face": [
+    0,
+    -12
+   ],
+   "poses": [
+    "stand",
+    "cross_arms",
+    "pockets"
+   ],
+   "faces": [
+    "awe",
+    "skeptical",
+    "starry_eyes",
+    "gasp"
+   ],
+   "pitch": -4,
+   "bodies": [
+    "cast/crowd_02",
+    "cast/crowd_03",
+    "cast/crowd_04",
+    "cast/crowd_05",
+    "cast/crowd_06",
+    "cast/crowd_07",
+    "cast/crowd_08",
+    "cast/crowd_09",
+    "cast/crowd_10",
+    "cast/crowd_12"
+   ],
+   "spacing": 3.4,
+   "avoid": [
+    [
+     0.0,
+     6.0,
+     6.0
+    ]
+   ],
+   "scale": [
+    0.8,
+    0.98
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     0.0,
+     4.0,
+     22.0
+    ],
+    "target": [
+     0.0,
+     9.0,
+     -12.0
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 1.92,
+    "pos": [
+     0.0,
+     4.29,
+     20.02
+    ],
+    "target": [
+     0.0,
+     9.0,
+     -12.0
+    ],
+    "fov": 50,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.04,
+  "bokeh": 0
+ }
+}

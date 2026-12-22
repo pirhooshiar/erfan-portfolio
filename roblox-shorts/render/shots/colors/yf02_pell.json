@@ -1,0 +1,231 @@
+{
+ "name": "yf02_pell",
+ "duration": 2.56,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "colors/classroom",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 18.64,
+ "t_end": 20.9,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    10.0,
+    0.0
+   ],
+   "color": "#fff0d0",
+   "intensity": 12,
+   "dist": 26
+  },
+  {
+   "pos": [
+    14,
+    6,
+    -8
+   ],
+   "color": "#3ad0ff",
+   "intensity": 8,
+   "dist": 14
+  }
+ ],
+ "props": [
+  {
+   "id": "tank",
+   "asset": "colors/fish_tank",
+   "pos": [
+    14.6,
+    2.4,
+    -9.0
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "id": "w0",
+   "asset": "colors/win_pane",
+   "pos": [
+    17.6,
+    8.0,
+    -9.0
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "id": "w1",
+   "asset": "colors/win_pane",
+   "pos": [
+    17.6,
+    8.0,
+    -2.0
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "id": "w2",
+   "asset": "colors/win_pane",
+   "pos": [
+    17.6,
+    8.0,
+    5.0
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "pell",
+   "asset": "cast/ms_reyes",
+   "wear": {
+    "skin": "#c98e66",
+    "hair": "#c2502a",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "track",
+     "color": "#2a9d92",
+     "trim": "#f4f1ea",
+     "cuff": "#1f7a72"
+    },
+    "pants": {
+     "style": "track",
+     "color": "#26324d",
+     "trim": "#2a9d92"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#f4f1ea",
+     "toe": "#eaf6f4",
+     "stripe": "#2a9d92",
+     "lace": "#2a9d92"
+    },
+    "face": {
+     "freckles": true,
+     "lashes": true
+    }
+   },
+   "pos": [
+    0.2,
+    0.0,
+    -11.0
+   ],
+   "rotY": 20,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "hands_hips"
+    },
+    {
+     "t": 2.0,
+     "pose": "point",
+     "blend": 0.55
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "skeptical"
+    },
+    {
+     "t": 2.0,
+     "face": "rage"
+    }
+   ],
+   "talk": [
+    [
+     0.86,
+     0.98,
+     1
+    ],
+    [
+     1.02,
+     1.4,
+     2
+    ],
+    [
+     1.44,
+     1.52,
+     1
+    ],
+    [
+     1.56,
+     1.86,
+     1
+    ],
+    [
+     2.0,
+     2.2,
+     1
+    ]
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "pell.Head",
+    "off": [
+     0.0,
+     -1.0499999999999998,
+     0
+    ],
+    "orbit": [
+     20,
+     5.0,
+     8.4
+    ],
+    "fov": 40
+   },
+   {
+    "t": 2.56,
+    "look": "pell.Head",
+    "off": [
+     0.0,
+     -1.0499999999999998,
+     0
+    ],
+    "orbit": [
+     20,
+     5.0,
+     7.1000000000000005
+    ],
+    "fov": 40,
+    "ease": "inOutSine"
+   }
+  ],
+  "shake": [
+   {
+    "t": 2.0,
+    "amp": 0.2,
+    "dur": 0.5
+   }
+  ],
+  "bokeh": 0
+ }
+}

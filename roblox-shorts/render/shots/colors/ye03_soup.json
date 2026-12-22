@@ -1,0 +1,173 @@
+{
+ "name": "ye03_soup",
+ "duration": 1.18,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "colors/square",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 17.02,
+ "t_end": 17.9,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    9.0,
+    -5.0
+   ],
+   "color": "#ffd890",
+   "intensity": 14,
+   "dist": 18
+  },
+  {
+   "pos": [
+    -12,
+    6,
+    8
+   ],
+   "color": "#ff6a3a",
+   "intensity": 10,
+   "dist": 22
+  },
+  {
+   "pos": [
+    12,
+    6,
+    8
+   ],
+   "color": "#3aa8ff",
+   "intensity": 10,
+   "dist": 22
+  },
+  {
+   "pos": [
+    -16.599999999999998,
+    4.0,
+    16.5
+   ],
+   "color": "#ff8a3a",
+   "intensity": 6,
+   "dist": 4,
+   "accent": true
+  }
+ ],
+ "actors": [
+  {
+   "id": "gp",
+   "asset": "cast/grandpa",
+   "wear": {
+    "skin": "#e8b896",
+    "hair": "#eeeeee",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "cardigan",
+     "color": "#7a4fb8",
+     "pattern": "knit",
+     "shirt": "#efe8da",
+     "button": "#e8d7a8",
+     "cuff": "#6a43a0"
+    },
+    "pants": {
+     "style": "slacks",
+     "color": "#7a6f62"
+    },
+    "shoes": {
+     "color": "#5a3a26",
+     "sole": "#2b1d14",
+     "toe": "#6b4630",
+     "stripe": "#3a281b",
+     "lace": "#3a281b"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false,
+     "glasses": true,
+     "mustache": "#f1f1f1"
+    }
+   },
+   "pos": [
+    -17.4,
+    0.0,
+    15.0
+   ],
+   "rotY": 60,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "offer"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "tired"
+    }
+   ],
+   "props": [
+    {
+     "asset": "colors/flame_glow",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -1.75,
+      0.35
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "size": 0.35
+    }
+   ],
+   "eyeGlow": 0.3,
+   "eyeGlowColor": "#ff4a2a"
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "gp.Head",
+    "off": [
+     0.0,
+     -1.35,
+     0
+    ],
+    "orbit": [
+     60,
+     5.0,
+     8.8
+    ],
+    "fov": 40
+   },
+   {
+    "t": 1.18,
+    "look": "gp.Head",
+    "off": [
+     0.0,
+     -1.35,
+     0
+    ],
+    "orbit": [
+     60,
+     5.0,
+     7.9
+    ],
+    "fov": 40,
+    "ease": "inOutSine"
+   }
+  ],
+  "bokeh": 0
+ }
+}

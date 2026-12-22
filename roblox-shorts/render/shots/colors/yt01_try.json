@@ -1,0 +1,173 @@
+{
+ "name": "yt01_try",
+ "duration": 2.3,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "biscuit/street",
+ "light": "xmas_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 87.58,
+ "t_end": 89.58,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    9.5,
+    1.5
+   ],
+   "color": "#ffd8a0",
+   "intensity": 28,
+   "dist": 14
+  },
+  {
+   "pos": [
+    -6,
+    5,
+    8
+   ],
+   "color": "#ff4ac8",
+   "intensity": 18,
+   "dist": 18
+  },
+  {
+   "pos": [
+    6,
+    5,
+    8
+   ],
+   "color": "#3ae0ff",
+   "intensity": 18,
+   "dist": 18
+  },
+  {
+   "pos": [
+    0,
+    5.5,
+    -2.6
+   ],
+   "color": "#ffaa40",
+   "intensity": 16,
+   "dist": 10
+  }
+ ],
+ "actors": [
+  {
+   "id": "milo",
+   "asset": "cast/v2/milo",
+   "wear": {
+    "skin": "#d9a07a",
+    "hair": "#f2f4f8",
+    "hairTip": "#cfe3ff",
+    "hairRough": 0.6,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#1b1d27",
+     "trim": "#1b1d27"
+    },
+    "pants": {
+     "style": "slacks",
+     "color": "#1d1f28"
+    },
+    "shoes": {
+     "color": "#15161b",
+     "sole": "#2a2d36",
+     "toe": "#1d1f26",
+     "stripe": "#2a2d36",
+     "lace": "#2a2d36"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#3fb8ff",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -4.2,
+    0.6,
+    -1.4
+   ],
+   "rotY": 20,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "whisper"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "teary"
+    },
+    {
+     "t": 1.36,
+     "face": "chill_smirk"
+    }
+   ],
+   "move": [
+    {
+     "t": -1.0,
+     "pos": [
+      -4.2,
+      0.652,
+      -1.4
+     ]
+    },
+    {
+     "t": 99,
+     "pos": [
+      -4.2,
+      0.652,
+      -1.4
+     ]
+    }
+   ],
+   "gait": false
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "milo.Head",
+    "off": [
+     0.0,
+     -0.75,
+     0
+    ],
+    "orbit": [
+     20,
+     5.0,
+     7.199999999999999
+    ],
+    "fov": 40
+   },
+   {
+    "t": 2.3,
+    "look": "milo.Head",
+    "off": [
+     0.0,
+     -0.75,
+     0
+    ],
+    "orbit": [
+     20,
+     5.0,
+     6.299999999999999
+    ],
+    "fov": 40,
+    "ease": "inOutSine"
+   }
+  ],
+  "bokeh": 0
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "name": "yg03_window",
+ "duration": 1.22,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "colors/classroom",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 24.58,
+ "t_end": 25.5,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    10.0,
+    0.0
+   ],
+   "color": "#fff0d0",
+   "intensity": 12,
+   "dist": 26
+  },
+  {
+   "pos": [
+    14,
+    6,
+    -8
+   ],
+   "color": "#3ad0ff",
+   "intensity": 8,
+   "dist": 14
+  }
+ ],
+ "props": [
+  {
+   "id": "tank",
+   "asset": "colors/fish_tank_boil",
+   "pos": [
+    14.6,
+    2.4,
+    -9.0
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "swing": {
+    "axis": "z",
+    "amp": 1.2,
+    "hz": 9.0
+   }
+  },
+  {
+   "id": "w0",
+   "asset": "colors/win_pane",
+   "pos": [
+    17.6,
+    8.0,
+    -9.0
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "swing": {
+    "axis": "x",
+    "amp": 2.5,
+    "hz": 11.0,
+    "phase": 0
+   }
+  },
+  {
+   "id": "w1",
+   "asset": "colors/win_pane",
+   "pos": [
+    17.6,
+    8.0,
+    -2.0
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "swing": {
+    "axis": "x",
+    "amp": 2.5,
+    "hz": 12.0,
+    "phase": 1
+   }
+  },
+  {
+   "id": "w2",
+   "asset": "colors/win_pane",
+   "pos": [
+    17.6,
+    8.0,
+    5.0
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "swing": {
+    "axis": "x",
+    "amp": 2.5,
+    "hz": 13.0,
+    "phase": 2
+   }
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     6.0,
+     6.6,
+     6.0
+    ],
+    "target": [
+     17.6,
+     7.6,
+     -2.0
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 1.22,
+    "pos": [
+     6.99,
+     6.68,
+     5.32
+    ],
+    "target": [
+     17.6,
+     7.6,
+     -2.0
+    ],
+    "fov": 50,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.14,
+  "shake": [
+   {
+    "t": 0.1,
+    "amp": 0.4,
+    "dur": 0.8
+   }
+  ],
+  "bokeh": 0
+ }
+}

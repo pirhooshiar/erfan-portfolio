@@ -1,0 +1,141 @@
+{
+ "name": "yf03_knot",
+ "duration": 1.24,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "colors/classroom",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 20.9,
+ "t_end": 21.84,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    10.0,
+    0.0
+   ],
+   "color": "#fff0d0",
+   "intensity": 12,
+   "dist": 26
+  },
+  {
+   "pos": [
+    14,
+    6,
+    -8
+   ],
+   "color": "#3ad0ff",
+   "intensity": 8,
+   "dist": 14
+  }
+ ],
+ "actors": [
+  {
+   "id": "milo",
+   "asset": "cast/v2/milo",
+   "wear": {
+    "skin": "#d9a07a",
+    "hair": "#f2f4f8",
+    "hairTip": "#cfe3ff",
+    "hairRough": 0.6,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#1b1d27",
+     "trim": "#1b1d27"
+    },
+    "pants": {
+     "style": "slacks",
+     "color": "#1d1f28"
+    },
+    "shoes": {
+     "color": "#15161b",
+     "sole": "#2a2d36",
+     "toe": "#1d1f26",
+     "stripe": "#2a2d36",
+     "lace": "#2a2d36"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#3fb8ff",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    1.0,
+    0.0,
+    4.1
+   ],
+   "rotY": -180,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "sit"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "chill_smirk"
+    },
+    {
+     "t": 0.4,
+     "face": "smirk_cool"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": -15,
+     "pitch": -2
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "milo.Head",
+    "off": [
+     0.0,
+     -0.6499999999999999,
+     0
+    ],
+    "orbit": [
+     180,
+     5.0,
+     7.199999999999999
+    ],
+    "fov": 40
+   },
+   {
+    "t": 1.24,
+    "look": "milo.Head",
+    "off": [
+     0.0,
+     -0.6499999999999999,
+     0
+    ],
+    "orbit": [
+     180,
+     5.0,
+     6.1
+    ],
+    "fov": 40,
+    "ease": "inOutSine"
+   }
+  ],
+  "bokeh": 0
+ }
+}
