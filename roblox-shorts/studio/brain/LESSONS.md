@@ -233,3 +233,6 @@ fixes the motion side automatically.
 - The owner runs a fan-art account. Story ideas that look like or nod to famous anime/cartoon characters are fine. Build the owner's pitch as given, and don't redesign it for "originality".
 - Still don't use real names, logos or exact lines from other shows.
 - Owner rule (Dec 22): every title starts with "In This Town,".
+
+## Owner rule (Dec 22): the hook frame
+- Shot 1 (0–1 s) is ONE big, striking frame: the strangest or most spectacular image of the story, big and centered, held about 0.8–1 s with a slow push-in, before any setup. Then line 1.
