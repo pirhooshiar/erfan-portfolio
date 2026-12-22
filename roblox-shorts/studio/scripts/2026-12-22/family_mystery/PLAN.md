@@ -9,6 +9,7 @@
 - The last frame = the first frame (loop).
 - No burned-in music: the owner adds Numbers from YouTube's sound picker.
 - Blender pipeline (like Gray Door).
+- **The 4-step loop** (research/2026-12-22_four_step_story_loop.md): a deadline in the first 10 s; the big question in one line early; a head fake (they expect A, it's B); a re-hook every time a question is answered.
 
 **Pitches** (the critics pick and polish; same shape, a new twist each time):
 1. **In This Town, My Sister Went Through the Gray Door… Now Mom Says I Never Had a Sister #roblox.** Everyone forgets her except me; I find her drawings hidden in the house; the door only opens for someone who remembers.
