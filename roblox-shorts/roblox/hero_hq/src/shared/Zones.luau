@@ -25,6 +25,7 @@
 	  * CarLot        - free cars to drive                    (src/server/vehicles/)
 	  * MapleLane     - houses you can move into              (src/server/homes/)
 	  * street life along Main Street (lights, stops, props)  (src/server/streetlife/)
+	  * SplashIslands - islands, bridges, a ship, treasure    (src/server/islands/)
 ]]
 
 local Zones = {}
@@ -102,6 +103,16 @@ Zones.list = {
 		order = 6,
 	},
 	{
+		id = "SplashIslands",
+		name = "Splash Islands",
+		blurb = "Hop between islands, climb the ship, find treasure",
+		rect = { -370, -200, -380, -185 },
+		spot = Vector3.new(-215, 0.2, -195),
+		face = Vector3.new(-280, 0.2, -280),
+		color = Color3.fromRGB(40, 200, 200),
+		order = 7,
+	},
+	{
 		id = "Gym",
 		name = "School Gym",
 		blurb = "Shoot hoops and climb the rooftop run",
@@ -109,7 +120,7 @@ Zones.list = {
 		spot = Vector3.new(112, 0.2, 0),
 		face = Vector3.new(140, 0.2, 0),
 		color = Color3.fromRGB(45, 110, 220),
-		order = 7,
+		order = 8,
 	},
 	{
 		id = "StarlightHill",
@@ -119,7 +130,7 @@ Zones.list = {
 		spot = Vector3.new(232, 0.2, -45),
 		face = Vector3.new(290, 0.2, -100),
 		color = Color3.fromRGB(150, 120, 255),
-		order = 8,
+		order = 9,
 	},
 	{
 		id = "HeroPark",
@@ -129,7 +140,7 @@ Zones.list = {
 		spot = Vector3.new(0, 0.2, -105),
 		face = Vector3.new(0, 0.2, -160),
 		color = Color3.fromRGB(70, 190, 120),
-		order = 9,
+		order = 10,
 	},
 	{
 		id = "PlayPark",
@@ -139,7 +150,7 @@ Zones.list = {
 		spot = Vector3.new(-105, 0.2, 30),
 		face = Vector3.new(-130, 0.2, 30),
 		color = Color3.fromRGB(90, 200, 240),
-		order = 10,
+		order = 11,
 	},
 } :: { Zone }
 

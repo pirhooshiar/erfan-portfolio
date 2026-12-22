@@ -96,6 +96,7 @@ function Build.run(game, opts)
 		{ "Homes", findModule(HeroHQ, "homes.Homes") },
 		{ "Vehicles", findModule(HeroHQ, "vehicles.Vehicles") },
 		{ "StreetLife", findModule(HeroHQ, "streetlife.StreetLife") },
+		{ "Islands", findModule(HeroHQ, "islands.Islands") },
 	}
 	for _, d in districts do
 		if d[2] then

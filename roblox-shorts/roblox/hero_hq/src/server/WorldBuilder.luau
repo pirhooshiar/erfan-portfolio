@@ -435,7 +435,7 @@ local function buildGroundAndSpawn(world: Instance)
 	local hills = folder(world, "Hills")
 	for i, spec in
 		{
-			{ -260, -300, 180 },
+			{ -430, -320, 180 }, -- moved out for Splash Islands (Dec 22)
 			{ -40, -330, 220 },
 			{ 220, -290, 170 },
 			{ 330, -60, 160 },
