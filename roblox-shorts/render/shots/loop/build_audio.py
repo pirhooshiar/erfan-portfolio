@@ -1,31 +1,25 @@
-# Re-time narration3 into 6 even cycles (52 frames each), synth city ambience, mix music. Writes mix.wav + words.json
+# Re-time narration4 into 6 even cycles (52 frames each), synth city ambience, mix music. Writes mix.wav + words.json
 import json, subprocess, numpy as np, wave
 D='/tmp/claude-0/s/300375406314/scratchpad/loop/'
 SR=44100; P=52/30; N=6; L=P*N; n=int(round(L*SR))
 def load(path, sr=SR):
     raw=subprocess.run(['ffmpeg','-v','error','-i',path,'-ac','1','-ar',str(sr),'-f','f32le','-'],capture_output=True).stdout
     return np.frombuffer(raw,np.float32).copy()
-v=load(D+'narration3.mp3')
-W=[w for w in json.load(open(D+'stt3.json'))['words'] if w.get('type','word')=='word']
-ands=[w['start'] for w in W if w['text'].lower().startswith('and')]
+v=load(D+'narration4.mp3')
+W=[w for w in json.load(open(D+'stt4.json'))['words'] if w.get('type','word')=='word']
+# 6 cycles: "In this town, there's a town." then 5x "And in that town, there's a town." -> loops back to "In this town"
+ands=[W[0]['start']]+[w['start'] for w in W if w['text'].lower().startswith('and')]
 assert len(ands)==6, ands
-there_last=W[-1]; assert there_last['text'].lower().startswith('there')
 out=np.zeros(n,np.float32); words=[]
 def put(seg_a,seg_b,dst,fade_out=0.01):
     a,b=int(seg_a*SR),int(seg_b*SR); s=v[a:b].copy(); f=int(0.006*SR)
     s[:f]*=np.linspace(0,1,f); fo=int(fade_out*SR); s[-fo:]*=np.linspace(1,0,fo)
     d=int(dst*SR); m=min(len(s),n-d); out[d:d+m]+=s[:m]; return dst-seg_a
 LEAD=0.06
-for i in range(5):
-    a=ands[i]-0.03; b=ands[i+1]-0.05; sh=put(a,b,i*P+LEAD-0.03)
+ends=ands[1:]+[W[-1]['end']+0.12]
+for i in range(6):
+    a=max(0,ands[i]-0.03); b=ends[i]-0.05; sh=put(a,b,i*P+LEAD-0.03,0.03)
     words+=[dict(text=w['text'],start=w['start']+sh,end=w['end']+sh) for w in W if a<=w['start']<b]
-# last cycle: "And in this town," then a held beat, then "there-" cut off by the loop seam
-a=ands[5]-0.03; b=there_last['start']-0.06; sh=put(a,b,5*P+LEAD-0.03,0.03)
-words+=[dict(text=w['text'],start=w['start']+sh,end=w['end']+sh) for w in W if a<=w['start']<b]
-th0=there_last['start']-0.02; cut=0.13
-d=L-cut; s=v[int(th0*SR):int((th0+cut)*SR)].copy(); f=int(0.005*SR); s[:f]*=np.linspace(0,1,f); s[-int(0.004*SR):]*=np.linspace(1,0,int(0.004*SR))
-out[int(d*SR):int(d*SR)+len(s)]+=s[:n-int(d*SR)]
-words.append(dict(text='there',start=d+0.02,end=L))
 voice=out
 # ---- city ambience (synth, loop-safe): traffic rumble, tyre swooshes, murmur, distant horns
 rng=np.random.default_rng(4); M=n+int(1.0*SR); t=np.arange(M)/SR
