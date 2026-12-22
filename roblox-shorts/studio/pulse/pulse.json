@@ -1,18 +1,62 @@
 {
- "updated": "2026-12-22T15:41:59Z",
- "total_views": 10349,
- "median_like_rate": 3.4,
+ "updated": "2026-12-22T19:47:17Z",
+ "total_views": 12263,
+ "median_like_rate": 3.3,
  "source": "YouTube public RSS feed (views, likes). Watch time and swipe rate come from YouTube Studio.",
  "videos": [
+  {
+   "id": "4yZ_Dy7n3LQ",
+   "title": "In This Town, There's a .... Town \ud83c\udfd8\ufe0f",
+   "published": "2026-12-22T19:19:04Z",
+   "age_h": 0.5,
+   "views": 641,
+   "likes": 3,
+   "like_rate": 0.5,
+   "views_per_h": 1363.0,
+   "prev_views_per_h": null,
+   "spark": [
+    [
+     "2026-12-22T19:47:17Z",
+     641
+    ]
+   ],
+   "baseline_views": 16,
+   "vs_baseline": 40.06,
+   "signal": "breakout",
+   "signal_text": "Breakout: 40.06\u00d7 our usual views at this age",
+   "engagement": "below"
+  },
+  {
+   "id": "xkl3PmlUCS0",
+   "title": "In This Town, Nobody Picks the SMALL Box \ud83c\udf81",
+   "published": "2026-12-22T16:44:30Z",
+   "age_h": 3.0,
+   "views": 935,
+   "likes": 20,
+   "like_rate": 2.1,
+   "views_per_h": 306.9,
+   "prev_views_per_h": null,
+   "spark": [
+    [
+     "2026-12-22T19:47:17Z",
+     935
+    ]
+   ],
+   "baseline_views": null,
+   "vs_baseline": null,
+   "signal": "steady",
+   "signal_text": "Steady",
+   "engagement": "below"
+  },
   {
    "id": "FJCKAAkZ_zg",
    "title": "In This Town, Nobody Comes Back From the Gray Door\u2026 \ud83d\udeaa",
    "published": "2026-12-22T14:04:53Z",
-   "age_h": 1.6,
-   "views": 891,
-   "likes": 20,
-   "like_rate": 2.2,
-   "views_per_h": 550.6,
+   "age_h": 5.7,
+   "views": 1224,
+   "likes": 21,
+   "like_rate": 1.7,
+   "views_per_h": 81.5,
    "prev_views_per_h": null,
    "spark": [
     [
@@ -26,24 +70,28 @@
     [
      "2026-12-22T15:41:59Z",
      891
+    ],
+    [
+     "2026-12-22T19:47:17Z",
+     1224
     ]
    ],
-   "baseline_views": 156,
-   "vs_baseline": 5.71,
+   "baseline_views": 434,
+   "vs_baseline": 2.82,
    "signal": "breakout",
-   "signal_text": "Breakout: 5.71\u00d7 our usual views at this age",
+   "signal_text": "Breakout: 2.82\u00d7 our usual views at this age",
    "engagement": "below"
   },
   {
    "id": "UoRrPdkU1Xs",
    "title": "In This Town, Kids Keep Disappearing\u2026 And Our Hero Is Why \ud83d\ude33",
    "published": "2026-12-21T21:22:46Z",
-   "age_h": 18.3,
-   "views": 1324,
-   "likes": 39,
-   "like_rate": 2.9,
-   "views_per_h": 27.9,
-   "prev_views_per_h": null,
+   "age_h": 22.4,
+   "views": 1325,
+   "likes": 40,
+   "like_rate": 3.0,
+   "views_per_h": 0.2,
+   "prev_views_per_h": 27.9,
    "spark": [
     [
      "2026-12-21T23:56:51Z",
@@ -60,24 +108,28 @@
     [
      "2026-12-22T15:41:59Z",
      1324
+    ],
+    [
+     "2026-12-22T19:47:17Z",
+     1325
     ]
    ],
-   "baseline_views": 455,
-   "vs_baseline": 2.91,
-   "signal": "breakout",
-   "signal_text": "Breakout: 2.91\u00d7 our usual views at this age",
+   "baseline_views": 464,
+   "vs_baseline": 2.86,
+   "signal": "stalled",
+   "signal_text": "Stalled: under 1 view an hour. YouTube stopped pushing it",
    "engagement": "normal"
   },
   {
    "id": "CjwdDt2UDgM",
    "title": "TOP 10 Funniest ROBLOX Moments of 2026 \ud83d\ude02 (#1 is CRAZY)",
    "published": "2026-12-20T20:31:56Z",
-   "age_h": 43.2,
-   "views": 59,
+   "age_h": 47.3,
+   "views": 61,
    "likes": 2,
-   "like_rate": 3.4,
+   "like_rate": 3.3,
    "views_per_h": 0.5,
-   "prev_views_per_h": null,
+   "prev_views_per_h": 0.5,
    "spark": [
     [
      "2026-12-21T23:56:51Z",
@@ -94,10 +146,14 @@
     [
      "2026-12-22T15:41:59Z",
      59
+    ],
+    [
+     "2026-12-22T19:47:17Z",
+     61
     ]
    ],
-   "baseline_views": 694,
-   "vs_baseline": 0.09,
+   "baseline_views": 1006,
+   "vs_baseline": 0.06,
    "signal": "stalled",
    "signal_text": "Stalled: under 1 view an hour. YouTube stopped pushing it",
    "engagement": "normal"
@@ -106,12 +162,12 @@
    "id": "D6sNKW3Dj64",
    "title": "In This World, Trying to Impress Your Crush Comes Out 10x Bigger\u2026 \ud83d\ude33\ud83d\udc98",
    "published": "2026-12-20T13:52:46Z",
-   "age_h": 49.8,
+   "age_h": 53.9,
    "views": 1012,
    "likes": 65,
    "like_rate": 6.4,
-   "views_per_h": 0.2,
-   "prev_views_per_h": null,
+   "views_per_h": 0.0,
+   "prev_views_per_h": 0.2,
    "spark": [
     [
      "2026-12-20T14:07:18Z",
@@ -132,10 +188,14 @@
     [
      "2026-12-22T15:41:59Z",
      1012
+    ],
+    [
+     "2026-12-22T19:47:17Z",
+     1012
     ]
    ],
-   "baseline_views": 710,
-   "vs_baseline": 1.43,
+   "baseline_views": 721,
+   "vs_baseline": 1.4,
    "signal": "stalled",
    "signal_text": "Stalled: under 1 view an hour. YouTube stopped pushing it",
    "engagement": "above"
@@ -144,12 +204,12 @@
    "id": "FZTqTrb4nas",
    "title": "In This World, Every Sneeze Teleports You\u2026 I Sneeze 40 Times a Day \ud83e\udd27\ud83d\udca8",
    "published": "2026-12-19T21:50:10Z",
-   "age_h": 65.9,
-   "views": 1247,
+   "age_h": 70.0,
+   "views": 1249,
    "likes": 51,
    "like_rate": 4.1,
-   "views_per_h": 0.1,
-   "prev_views_per_h": null,
+   "views_per_h": 0.5,
+   "prev_views_per_h": 0.1,
    "spark": [
     [
      "2026-12-20T03:24:00Z",
@@ -174,10 +234,14 @@
     [
      "2026-12-22T15:41:59Z",
      1247
+    ],
+    [
+     "2026-12-22T19:47:17Z",
+     1249
     ]
    ],
-   "baseline_views": 432,
-   "vs_baseline": 2.89,
+   "baseline_views": 431,
+   "vs_baseline": 2.9,
    "signal": "stalled",
    "signal_text": "Stalled: under 1 view an hour. YouTube stopped pushing it",
    "engagement": "above"
@@ -186,7 +250,7 @@
    "id": "cbqKle8aSp4",
    "title": "In This World, VAR Checks Everything\u2026 Except Itself \ud83d\udc80",
    "published": "2026-12-19T19:13:49Z",
-   "age_h": 68.5,
+   "age_h": 72.6,
    "views": 3,
    "likes": 1,
    "like_rate": null,
@@ -198,7 +262,7 @@
      3
     ]
    ],
-   "baseline_views": 431,
+   "baseline_views": 430,
    "vs_baseline": 0.01,
    "signal": "stalled",
    "signal_text": "Stalled: under 1 view an hour. YouTube stopped pushing it",
@@ -208,12 +272,12 @@
    "id": "sWMoAkorOTg",
    "title": "Don't Turn Around\u2026 8 Roblox Stories Where One Rule Changes Everything \ud83d\ude31",
    "published": "2026-12-19T15:40:44Z",
-   "age_h": 72.0,
+   "age_h": 76.1,
    "views": 20,
    "likes": 1,
    "like_rate": null,
-   "views_per_h": 0.1,
-   "prev_views_per_h": null,
+   "views_per_h": 0.0,
+   "prev_views_per_h": 0.1,
    "spark": [
     [
      "2026-12-19T17:04:25Z",
@@ -246,6 +310,10 @@
     [
      "2026-12-22T15:41:59Z",
      20
+    ],
+    [
+     "2026-12-22T19:47:17Z",
+     20
     ]
    ],
    "baseline_views": 738,
@@ -258,12 +326,12 @@
    "id": "I9fDf4LHwMY",
    "title": "In This Town, Every Team Gets a Parade\u2026 Except Man United \ud83c\udf89",
    "published": "2026-12-19T13:40:46Z",
-   "age_h": 74.0,
+   "age_h": 78.1,
    "views": 1046,
    "likes": 28,
    "like_rate": 2.7,
-   "views_per_h": 0.1,
-   "prev_views_per_h": null,
+   "views_per_h": 0.0,
+   "prev_views_per_h": 0.1,
    "spark": [
     [
      "2026-12-19T14:05:15Z",
@@ -300,10 +368,14 @@
     [
      "2026-12-22T15:41:59Z",
      1046
+    ],
+    [
+     "2026-12-22T19:47:17Z",
+     1046
     ]
    ],
-   "baseline_views": 430,
-   "vs_baseline": 2.43,
+   "baseline_views": 429,
+   "vs_baseline": 2.44,
    "signal": "stalled",
    "signal_text": "Stalled: under 1 view an hour. YouTube stopped pushing it",
    "engagement": "below"
@@ -312,12 +384,12 @@
    "id": "k5Ti-fS09bo",
    "title": "In This World, Your Worst Nightmare Becomes Your Superpower\u2026 \ud83d\ude31",
    "published": "2026-12-18T14:26:33Z",
-   "age_h": 97.3,
+   "age_h": 101.3,
    "views": 1310,
    "likes": 63,
    "like_rate": 4.8,
    "views_per_h": 0.0,
-   "prev_views_per_h": null,
+   "prev_views_per_h": 0.0,
    "spark": [
     [
      "2026-12-18T15:56:36Z",
@@ -366,6 +438,10 @@
     [
      "2026-12-22T15:41:59Z",
      1310
+    ],
+    [
+     "2026-12-22T19:47:17Z",
+     1310
     ]
    ],
    "baseline_views": 404,
@@ -378,12 +454,12 @@
    "id": "Qr-8pY9hwiE",
    "title": "In This World, Last Names = Power\u2026 I\u2019m an A \ud83d\ude2d\u26a1",
    "published": "2026-12-17T16:51:53Z",
-   "age_h": 118.8,
+   "age_h": 122.9,
    "views": 121,
    "likes": 4,
    "like_rate": 3.3,
    "views_per_h": 0.0,
-   "prev_views_per_h": null,
+   "prev_views_per_h": 0.0,
    "spark": [
     [
      "2026-12-17T19:00:00Z",
@@ -440,6 +516,10 @@
     [
      "2026-12-22T15:41:59Z",
      121
+    ],
+    [
+     "2026-12-22T19:47:17Z",
+     121
     ]
    ],
    "baseline_views": 429,
@@ -452,12 +532,12 @@
    "id": "vFxw6F5inGQ",
    "title": "Every Lie Shrinks You\u2026 I Had to Lie \ud83d\ude31\ud83e\udd0f",
    "published": "2026-12-17T13:37:56Z",
-   "age_h": 122.1,
+   "age_h": 126.2,
    "views": 379,
    "likes": 11,
    "like_rate": 2.9,
    "views_per_h": 0.0,
-   "prev_views_per_h": null,
+   "prev_views_per_h": 0.0,
    "spark": [
     [
      "2026-12-17T19:00:00Z",
@@ -514,6 +594,10 @@
     [
      "2026-12-22T15:41:59Z",
      379
+    ],
+    [
+     "2026-12-22T19:47:17Z",
+     379
     ]
    ],
    "baseline_views": 799,
@@ -526,12 +610,12 @@
    "id": "VLSCHJ8xUOU",
    "title": "My Mirror Shows Nothing. Tomorrow Everyone Sees.",
    "published": "2026-12-16T23:43:52Z",
-   "age_h": 136.0,
+   "age_h": 140.1,
    "views": 41,
    "likes": 7,
    "like_rate": 17.1,
    "views_per_h": 0.0,
-   "prev_views_per_h": null,
+   "prev_views_per_h": 0.0,
    "spark": [
     [
      "2026-12-17T19:00:00Z",
@@ -587,6 +671,10 @@
     ],
     [
      "2026-12-22T15:41:59Z",
+     41
+    ],
+    [
+     "2026-12-22T19:47:17Z",
      41
     ]
    ],
@@ -600,12 +688,12 @@
    "id": "IRJMfPnf3B8",
    "title": "In This World, Your Shadow Does What You Secretly Want\u2026 Mine Never Moved \ud83d\udc64",
    "published": "2026-12-16T13:42:05Z",
-   "age_h": 146.0,
+   "age_h": 150.1,
    "views": 1296,
    "likes": 81,
    "like_rate": 6.2,
    "views_per_h": 0.0,
-   "prev_views_per_h": null,
+   "prev_views_per_h": 0.0,
    "spark": [
     [
      "2026-12-17T19:00:00Z",
@@ -661,6 +749,10 @@
     ],
     [
      "2026-12-22T15:41:59Z",
+     1296
+    ],
+    [
+     "2026-12-22T19:47:17Z",
      1296
     ]
    ],
@@ -674,12 +766,12 @@
    "id": "0wTgj_KQaKo",
    "title": "In This World, Your Pet Matches You\u2026 I Got a Snail \ud83d\udc0c",
    "published": "2026-12-16T03:08:21Z",
-   "age_h": 156.6,
+   "age_h": 160.6,
    "views": 1169,
    "likes": 49,
    "like_rate": 4.2,
    "views_per_h": 0.0,
-   "prev_views_per_h": null,
+   "prev_views_per_h": 0.0,
    "spark": [
     [
      "2026-12-17T19:00:00Z",
@@ -736,6 +828,10 @@
     [
      "2026-12-22T15:41:59Z",
      1169
+    ],
+    [
+     "2026-12-22T19:47:17Z",
+     1169
     ]
    ],
    "baseline_views": null,
@@ -748,12 +844,12 @@
    "id": "6B-jCzH9QHE",
    "title": "In This World, Everyone Gets a Power at 10\u2026 Except Me",
    "published": "2026-12-16T00:03:10Z",
-   "age_h": 159.6,
+   "age_h": 163.7,
    "views": 431,
    "likes": 13,
    "like_rate": 3.0,
-   "views_per_h": 0.0,
-   "prev_views_per_h": null,
+   "views_per_h": 2.6,
+   "prev_views_per_h": 0.0,
    "spark": [
     [
      "2026-12-17T19:00:00Z",
@@ -814,8 +910,8 @@
    ],
    "baseline_views": null,
    "vs_baseline": null,
-   "signal": "stalled",
-   "signal_text": "Stalled: under 1 view an hour. YouTube stopped pushing it",
+   "signal": "steady",
+   "signal_text": "Steady",
    "engagement": "normal"
   }
  ]
