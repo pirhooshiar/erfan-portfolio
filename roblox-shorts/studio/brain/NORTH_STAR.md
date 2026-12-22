@@ -42,3 +42,6 @@ These get channels demonetized or terminated, which ends the goal:
   - Fill 1–2 weekday slots with zero-credit posts (compilations, re-cuts).
   - Tell the owner a week ahead if the money runs short, with the exact top-up or plan upgrade needed. Never discover it on the day.
 - **No idle days:** if a slot is empty 48 hours out, the Ideas Strategist and Trend Spotter fill it that day.
+
+## First second (owner, Dec 22)
+Every episode opens on its craziest moment, with a sound-off test before posting. See `FIRST_SECOND_RULE.md`.
