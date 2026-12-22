@@ -11,7 +11,8 @@ const shot = await (await fetch('/shots/' + new URLSearchParams(location.search)
 window.addEventListener('error', () => { window.failed = true; });
 window.addEventListener('unhandledrejection', () => { window.failed = true; });
 const stage = await createStage(shot, document.getElementById('c'));
-window.renderAt = (t) => stage.renderAt(t);
+if (shot.droste) { const { droste } = await import('./droste.js'); window.renderAt = await droste(stage, shot); } // recursive zoom loop (shots/loop)
+else window.renderAt = (t) => stage.renderAt(t);
 window.probe = (t) => stage.probe(t);
 window.ready = true;
 </script></body></html>

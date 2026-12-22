@@ -167,7 +167,7 @@ export async function createStage(shot, canvas) {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(look.fog[0], look.fog[1], look.fog[2]);
+  scene.fog = shot.fog === false ? null : new THREE.Fog(look.fog[0], look.fog[1], look.fog[2]); // fog: false = no haze (scale-free shots, e.g. the droste loop)
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environmentIntensity = look.env;
   const camera = new THREE.PerspectiveCamera(36, W / H, 0.1, 900);
@@ -362,7 +362,7 @@ export async function createStage(shot, canvas) {
   }
   // bake hook (blender/bake_shot.js): animate without rendering, plus what the Blender replay needs
   const focusPoint = () => dof.target.clone();
-  return { renderAt, probe, scene, camera, renderer, animate, actors, props, look, focusPoint };
+  return { renderAt, probe, scene, camera, renderer, animate, actors, props, look, focusPoint, composer, lights };
 }
 
 // ------------------------------------------------------------------ actors

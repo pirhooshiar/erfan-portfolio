@@ -1,0 +1,253 @@
+{
+ "name": "city_loop",
+ "duration": 1.7333333333333334,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "light": "sunny_day",
+ "fog": false,
+ "ground": false,
+ "saturation": 0.3,
+ "hairMotion": false,
+ "droste": {
+  "k": 140,
+  "period": 1.7333333333333334,
+  "pitch": 47,
+  "yaw": 0,
+  "dist": 185,
+  "foe": [
+   0,
+   -0.1
+  ],
+  "tAnim": 0.8,
+  "wave": 2,
+  "seed": 7,
+  "liftCrowd": 0.3
+ },
+ "actors": [
+  {
+   "id": "blokko",
+   "asset": "cast/v2/blokko",
+   "wear": {
+    "skin": "#e9b98e",
+    "hair": "#4a2a16",
+    "hairTip": null,
+    "hairRough": 0.7,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#d23a2e",
+     "string": "#b82a20",
+     "cuff": "#b83026"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3e5f9a"
+    },
+    "shoes": {
+     "color": "#f4f4f2",
+     "sole": "#e8e6e0",
+     "toe": "#ffffff",
+     "stripe": "#e8352c",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#7a4a26",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    3.75,
+    0.3,
+    -0.2
+   ],
+   "rotY": -18,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "wave"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": -4,
+     "pitch": -22
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "happy"
+    }
+   ],
+   "blink": false,
+   "idle": 0
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     0,
+     100,
+     100
+    ],
+    "target": [
+     0,
+     0,
+     0
+    ],
+    "fov": 44
+   }
+  ],
+  "handheld": 0,
+  "bokeh": 0
+ },
+ "crowd": [
+  {
+   "seed": 3,
+   "n": 5,
+   "area": [
+    -18,
+    -60,
+    -15,
+    -20
+   ],
+   "face": [
+    0,
+    40
+   ],
+   "spacing": 3,
+   "poses": [
+    "stand",
+    "walk",
+    "wave",
+    "cross_arms"
+   ],
+   "faces": [
+    "happy"
+   ]
+  },
+  {
+   "seed": 5,
+   "n": 6,
+   "area": [
+    -50,
+    12.5,
+    -20,
+    16
+   ],
+   "face": [
+    0,
+    60
+   ],
+   "spacing": 3,
+   "poses": [
+    "stand",
+    "walk",
+    "point",
+    "cheer_one"
+   ],
+   "faces": [
+    "happy"
+   ]
+  },
+  {
+   "seed": 8,
+   "n": 5,
+   "area": [
+    5,
+    28,
+    40,
+    31.5
+   ],
+   "face": [
+    0,
+    60
+   ],
+   "spacing": 3,
+   "poses": [
+    "stand",
+    "walk",
+    "wave"
+   ],
+   "faces": [
+    "happy"
+   ]
+  },
+  {
+   "seed": 11,
+   "n": 6,
+   "area": [
+    -45,
+    -37.5,
+    30,
+    -34
+   ],
+   "face": [
+    0,
+    60
+   ],
+   "spacing": 3,
+   "poses": [
+    "stand",
+    "walk",
+    "hands_hips"
+   ],
+   "faces": [
+    "happy"
+   ]
+  },
+  {
+   "seed": 13,
+   "n": 4,
+   "area": [
+    1.5,
+    -70,
+    5,
+    -40
+   ],
+   "face": [
+    0,
+    60
+   ],
+   "spacing": 3,
+   "poses": [
+    "walk",
+    "stand"
+   ],
+   "faces": [
+    "happy"
+   ]
+  },
+  {
+   "seed": 17,
+   "n": 5,
+   "area": [
+    -45,
+    -87.5,
+    30,
+    -84
+   ],
+   "face": [
+    0,
+    60
+   ],
+   "spacing": 3,
+   "poses": [
+    "stand",
+    "walk"
+   ],
+   "faces": [
+    "happy"
+   ]
+  }
+ ]
+}
