@@ -1,0 +1,148 @@
+{
+ "name": "hk05_me",
+ "duration": 1.04,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "honey/woods",
+ "light": "night_town",
+ "ground": false,
+ "dress": false,
+ "t_start": 49.44,
+ "t_end": 50.18,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -4.5,
+    4.9,
+    8.2
+   ],
+   "color": "#ffb040",
+   "intensity": 34,
+   "dist": 16
+  },
+  {
+   "pos": [
+    4.5,
+    4.9,
+    8.2
+   ],
+   "color": "#ffb040",
+   "intensity": 34,
+   "dist": 16
+  },
+  {
+   "pos": [
+    0,
+    7,
+    -4
+   ],
+   "color": "#a07aff",
+   "intensity": 26,
+   "dist": 26
+  }
+ ],
+ "actors": [
+  {
+   "id": "blokko",
+   "asset": "cast/blokko",
+   "wear": {
+    "skin": "#e9b98e",
+    "hair": "#6b3e22",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#d23a2e",
+     "string": "#b82a20",
+     "cuff": "#b83026"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3e5f9a"
+    },
+    "shoes": {
+     "color": "#f4f4f2",
+     "sole": "#e8e6e0",
+     "toe": "#ffffff",
+     "stripe": "#e8352c",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    1.6,
+    0,
+    10.6
+   ],
+   "rotY": -92.3,
+   "blink": true,
+   "idle": 1.0,
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 0
+    }
+   ],
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "shocked_big"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "blokko.Head",
+    "off": [
+     0.0,
+     -0.55,
+     0
+    ],
+    "orbit": [
+     -92.3,
+     5.0,
+     6.0
+    ],
+    "fov": 40
+   },
+   {
+    "t": 1.04,
+    "look": "blokko.Head",
+    "off": [
+     0.0,
+     -0.55,
+     0
+    ],
+    "orbit": [
+     -92.3,
+     5.0,
+     4.0
+    ],
+    "fov": 40,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.15,
+  "focus": "blokko.Head",
+  "bokeh": 0
+ }
+}

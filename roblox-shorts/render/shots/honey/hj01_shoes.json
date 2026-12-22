@@ -1,0 +1,116 @@
+{
+ "name": "hj01_shoes",
+ "duration": 1.42,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "honey/woods",
+ "light": "night_town",
+ "ground": false,
+ "dress": false,
+ "t_start": 39.22,
+ "t_end": 40.34,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -4.5,
+    4.9,
+    8.2
+   ],
+   "color": "#ffb040",
+   "intensity": 34,
+   "dist": 16
+  },
+  {
+   "pos": [
+    4.5,
+    4.9,
+    8.2
+   ],
+   "color": "#ffb040",
+   "intensity": 34,
+   "dist": 16
+  },
+  {
+   "pos": [
+    0,
+    7,
+    -4
+   ],
+   "color": "#a07aff",
+   "intensity": 26,
+   "dist": 26
+  },
+  {
+   "pos": [
+    1.2,
+    2.0,
+    6.2
+   ],
+   "color": "#ffc060",
+   "intensity": 16,
+   "dist": 6
+  }
+ ],
+ "props": [
+  {
+   "id": "shoes",
+   "asset": "honey/shoes",
+   "pos": [
+    0.8,
+    0.0,
+    5.0
+   ],
+   "rot": [
+    0,
+    160,
+    0
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     1.8,
+     2.2,
+     9.6
+    ],
+    "target": [
+     0.8,
+     0.6,
+     4.6
+    ],
+    "fov": 42,
+    "roll": 0
+   },
+   {
+    "t": 1.42,
+    "pos": [
+     1.54,
+     1.78,
+     8.29
+    ],
+    "target": [
+     0.8,
+     0.6,
+     4.6
+    ],
+    "fov": 42,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.1,
+  "focus": [
+   0.8,
+   0.4,
+   5.0
+  ],
+  "bokeh": 0
+ }
+}

@@ -1,0 +1,166 @@
+{
+ "name": "hr06_goat",
+ "duration": 1.62,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "honey/woods",
+ "light": "night_town",
+ "ground": false,
+ "dress": false,
+ "t_start": 94.58,
+ "t_end": 95.9,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -4.5,
+    4.9,
+    8.2
+   ],
+   "color": "#ffb040",
+   "intensity": 34,
+   "dist": 16
+  },
+  {
+   "pos": [
+    4.5,
+    4.9,
+    8.2
+   ],
+   "color": "#ffb040",
+   "intensity": 34,
+   "dist": 16
+  },
+  {
+   "pos": [
+    0,
+    7,
+    -4
+   ],
+   "color": "#a07aff",
+   "intensity": 26,
+   "dist": 26
+  },
+  {
+   "pos": [
+    5.0,
+    4.5,
+    8.0
+   ],
+   "color": "#ffc070",
+   "intensity": 14,
+   "dist": 8
+  }
+ ],
+ "props": [
+  {
+   "id": "goat",
+   "asset": "honey/goat_calm",
+   "pos": [
+    9.5,
+    0,
+    12.5
+   ],
+   "rot": [
+    0,
+    -164.7,
+    0
+   ],
+   "swing": {
+    "axis": "y",
+    "amp": 3,
+    "hz": 0.6
+   }
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 86,
+   "n": 6,
+   "area": [
+    -6,
+    14,
+    16,
+    19
+   ],
+   "face": [
+    9.5,
+    12.5
+   ],
+   "poses": [
+    "stand",
+    "clap"
+   ],
+   "faces": [
+    "big_laugh",
+    "happy",
+    "grin",
+    "smile_small"
+   ],
+   "pitch": -4,
+   "bodies": [
+    "cast/crowd_02",
+    "cast/crowd_03",
+    "cast/crowd_04",
+    "cast/crowd_05",
+    "cast/crowd_06",
+    "cast/crowd_07",
+    "cast/crowd_08",
+    "cast/crowd_09",
+    "cast/crowd_10",
+    "cast/crowd_12"
+   ],
+   "spacing": 3.4,
+   "avoid": [],
+   "scale": [
+    0.8,
+    0.98
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     7.6,
+     3.9,
+     4.6
+    ],
+    "target": [
+     9.4,
+     3.2,
+     12.2
+    ],
+    "fov": 42,
+    "roll": 0
+   },
+   {
+    "t": 1.62,
+    "pos": [
+     7.88,
+     3.79,
+     5.76
+    ],
+    "target": [
+     9.4,
+     3.2,
+     12.2
+    ],
+    "fov": 42,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.1,
+  "focus": [
+   9.3,
+   3.5,
+   11.8
+  ],
+  "bokeh": 0
+ }
+}

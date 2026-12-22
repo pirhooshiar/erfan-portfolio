@@ -1,0 +1,300 @@
+{
+ "name": "hm03_lantern",
+ "duration": 1.26,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "honey/woods",
+ "light": "frost_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 64.26,
+ "t_end": 65.22,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    4,
+    -44
+   ],
+   "color": "#7ae8ff",
+   "intensity": 26,
+   "dist": 16
+  },
+  {
+   "pos": [
+    -1.6,
+    -3.4,
+    -42.2
+   ],
+   "color": "#ffb040",
+   "intensity": 7,
+   "dist": 7,
+   "keys": [
+    {
+     "t": 0,
+     "v": 1.0
+    },
+    {
+     "t": 0.609,
+     "v": 1.0
+    },
+    {
+     "t": 0.759,
+     "v": 0.05
+    }
+   ]
+  }
+ ],
+ "props": [
+  {
+   "id": "lan",
+   "asset": "honey/lantern",
+   "pos": [
+    -1.6,
+    -4.6,
+    -42.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      -1.6,
+      -4.6,
+      -42.6
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.659,
+     "pos": [
+      -1.6,
+      -4.6,
+      -42.6
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.679,
+     "pos": [
+      0,
+      -40,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1.26,
+     "pos": [
+      0,
+      -40,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lanoff",
+   "asset": "honey/lantern_off",
+   "pos": [
+    0,
+    -40,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      -40,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.659,
+     "pos": [
+      0,
+      -40,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.679,
+     "pos": [
+      -1.6,
+      -4.6,
+      -42.6
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1.26,
+     "pos": [
+      -1.6,
+      -4.6,
+      -42.6
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "blokko",
+   "asset": "cast/blokko",
+   "wear": {
+    "skin": "#e9b98e",
+    "hair": "#6b3e22",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#d23a2e",
+     "string": "#b82a20",
+     "cuff": "#b83026"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3e5f9a"
+    },
+    "shoes": {
+     "color": "#f4f4f2",
+     "sole": "#e8e6e0",
+     "toe": "#ffffff",
+     "stripe": "#e8352c",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    0.0,
+    -6.43,
+    -44.0
+   ],
+   "rotY": 10,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "sit"
+    }
+   ],
+   "gait": false,
+   "look": [
+    {
+     "t": 0,
+     "yaw": 20,
+     "pitch": 0
+    },
+    {
+     "t": 0.659,
+     "yaw": 30,
+     "pitch": -10
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "nervous_sweat"
+    },
+    {
+     "t": 0.709,
+     "face": "scared"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "blokko.Head",
+    "off": [
+     0.0,
+     -0.55,
+     0
+    ],
+    "orbit": [
+     20,
+     8,
+     4.4
+    ],
+    "fov": 46
+   },
+   {
+    "t": 1.26,
+    "look": "blokko.Head",
+    "off": [
+     0.0,
+     -0.55,
+     0
+    ],
+    "orbit": [
+     20,
+     8,
+     3.9000000000000004
+    ],
+    "fov": 46,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.12,
+  "focus": "blokko.Head",
+  "bokeh": 0
+ }
+}

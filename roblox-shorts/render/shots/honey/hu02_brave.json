@@ -1,0 +1,144 @@
+{
+ "name": "hu02_brave",
+ "duration": 1.42,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "honey/square",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 107.14,
+ "t_end": 108.26,
+ "saturation": 0.1,
+ "props": [
+  {
+   "id": "hcup",
+   "asset": "honey/honey_cup",
+   "pos": [
+    -0.9,
+    2.42,
+    -11.5
+   ],
+   "rot": [
+    0,
+    20,
+    0
+   ]
+  },
+  {
+   "id": "pcup",
+   "asset": "honey/plain_cup",
+   "pos": [
+    0.9,
+    2.42,
+    -11.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "rex",
+   "asset": "cast/rex",
+   "wear": {
+    "skin": "#f0c39e",
+    "hair": "#16171d",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "zip_jacket",
+     "color": "#6b7a4a",
+     "stripe": "#6b7a4a",
+     "tee": "#8a8d93",
+     "cuff": "#5f6d41"
+    },
+    "pants": {
+     "style": "cargo",
+     "color": "#5a5d63"
+    },
+    "shoes": {
+     "color": "#1d1f26",
+     "sole": "#f2f2f2",
+     "toe": "#2a2d36",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -1.4,
+    0,
+    -8.4
+   ],
+   "rotY": -180,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "hands_hips"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "determined_grin"
+    },
+    {
+     "t": 0.85,
+     "face": "gritted"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "rex.Head",
+    "off": [
+     0.0,
+     -0.55,
+     0
+    ],
+    "orbit": [
+     160,
+     5.0,
+     5.6
+    ],
+    "fov": 40
+   },
+   {
+    "t": 1.42,
+    "look": "rex.Head",
+    "off": [
+     0.0,
+     -0.55,
+     0
+    ],
+    "orbit": [
+     160,
+     5.0,
+     4.8
+    ],
+    "fov": 40,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.1,
+  "focus": "rex.Head",
+  "bokeh": 0
+ }
+}

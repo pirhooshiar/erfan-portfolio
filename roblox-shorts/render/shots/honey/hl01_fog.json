@@ -1,0 +1,201 @@
+{
+ "name": "hl01_fog",
+ "duration": 1.16,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "honey/woods",
+ "light": "sky_storm",
+ "ground": false,
+ "dress": false,
+ "t_start": 53.46,
+ "t_end": 54.32,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    6,
+    -10
+   ],
+   "color": "#b49aff",
+   "intensity": 24,
+   "dist": 26
+  },
+  {
+   "pos": [
+    0,
+    5,
+    -30
+   ],
+   "color": "#5ae0e0",
+   "intensity": 20,
+   "dist": 26
+  }
+ ],
+ "actors": [
+  {
+   "id": "blokko",
+   "asset": "cast/blokko",
+   "wear": {
+    "skin": "#e9b98e",
+    "hair": "#6b3e22",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#d23a2e",
+     "string": "#b82a20",
+     "cuff": "#b83026"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3e5f9a"
+    },
+    "shoes": {
+     "color": "#f4f4f2",
+     "sole": "#e8e6e0",
+     "toe": "#ffffff",
+     "stripe": "#e8352c",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    0.0,
+    0,
+    -12.0
+   ],
+   "rotY": -180,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "walk"
+    }
+   ],
+   "props": [
+    {
+     "asset": "honey/lantern",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -1.9,
+      0.0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "move": [
+    {
+     "t": -1,
+     "pos": [
+      0.0,
+      0,
+      -12.0
+     ],
+     "rotY": 180
+    },
+    {
+     "t": 0,
+     "pos": [
+      0.0,
+      0,
+      -12.0
+     ],
+     "rotY": 180
+    },
+    {
+     "t": 1.16,
+     "pos": [
+      0.0,
+      0,
+      -15.0
+     ],
+     "rotY": 180
+    },
+    {
+     "t": 99,
+     "pos": [
+      0.0,
+      0,
+      -15.0
+     ],
+     "rotY": 180
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": -20,
+     "pitch": 0
+    },
+    {
+     "t": 1.0,
+     "yaw": 20,
+     "pitch": 0
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "scared"
+    },
+    {
+     "t": 0.69,
+     "face": "nervous_sweat"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "blokko.Head",
+    "off": [
+     0.0,
+     -1.3,
+     0
+    ],
+    "orbit": [
+     186,
+     5.0,
+     10.0
+    ],
+    "fov": 42
+   },
+   {
+    "t": 1.16,
+    "look": "blokko.Head",
+    "off": [
+     0.0,
+     -1.3,
+     0
+    ],
+    "orbit": [
+     186,
+     5.0,
+     9.0
+    ],
+    "fov": 42,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.15,
+  "focus": "blokko.Head",
+  "bokeh": 0
+ }
+}

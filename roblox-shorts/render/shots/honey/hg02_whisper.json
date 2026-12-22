@@ -1,0 +1,176 @@
+{
+ "name": "hg02_whisper",
+ "duration": 1.12,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "honey/square",
+ "light": "golden_hour",
+ "ground": false,
+ "dress": false,
+ "t_start": 25.3,
+ "t_end": 26.12,
+ "saturation": 0.1,
+ "props": [
+  {
+   "id": "pcup",
+   "asset": "honey/plain_cup",
+   "pos": [
+    0.9,
+    2.42,
+    -11.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "keeper",
+   "asset": "cast/grandpa",
+   "wear": {
+    "skin": "#e8b896",
+    "hair": "#eeeeee",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "cardigan",
+     "color": "#7a4fb8",
+     "pattern": "knit",
+     "shirt": "#efe8da",
+     "button": "#e8d7a8",
+     "cuff": "#6a43a0"
+    },
+    "pants": {
+     "style": "slacks",
+     "color": "#7a6f62"
+    },
+    "shoes": {
+     "color": "#5a3a26",
+     "sole": "#2b1d14",
+     "toe": "#6b4630",
+     "stripe": "#3a281b",
+     "lace": "#3a281b"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false,
+     "glasses": true,
+     "mustache": "#f1f1f1"
+    }
+   },
+   "pos": [
+    0.0,
+    0.0,
+    -14.6
+   ],
+   "rotY": 0,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    },
+    {
+     "t": 0.2,
+     "pose": "whisper",
+     "blend": 0.55
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": -8
+    }
+   ],
+   "move": [
+    {
+     "t": -1.0,
+     "pos": [
+      0.0,
+      0.0,
+      -14.6
+     ]
+    },
+    {
+     "t": -0.35,
+     "pos": [
+      0.0,
+      0.0,
+      -14.6
+     ]
+    },
+    {
+     "t": 0.2,
+     "pos": [
+      0.0,
+      0.052,
+      -14.6
+     ]
+    },
+    {
+     "t": 99,
+     "pos": [
+      0.0,
+      0.052,
+      -14.6
+     ]
+    }
+   ],
+   "gait": false,
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "side_eye"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "keeper.Head",
+    "off": [
+     0.0,
+     -0.55,
+     0
+    ],
+    "orbit": [
+     18,
+     5.0,
+     6.0
+    ],
+    "fov": 40
+   },
+   {
+    "t": 1.12,
+    "look": "keeper.Head",
+    "off": [
+     0.0,
+     -0.55,
+     0
+    ],
+    "orbit": [
+     18,
+     5.0,
+     5.3
+    ],
+    "fov": 40,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.1,
+  "focus": "keeper.Head",
+  "bokeh": 0
+ }
+}

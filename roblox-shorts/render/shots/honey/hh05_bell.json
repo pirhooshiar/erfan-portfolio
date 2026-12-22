@@ -1,0 +1,121 @@
+{
+ "name": "hh05_bell",
+ "duration": 1.42,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "honey/square",
+ "light": "night_town",
+ "ground": false,
+ "dress": false,
+ "t_start": 34.46,
+ "t_end": 35.58,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -14,
+    8.4,
+    -2
+   ],
+   "color": "#ffc070",
+   "intensity": 40,
+   "dist": 24
+  },
+  {
+   "pos": [
+    14,
+    8.4,
+    -2
+   ],
+   "color": "#ffc070",
+   "intensity": 40,
+   "dist": 24
+  },
+  {
+   "pos": [
+    0,
+    6,
+    6
+   ],
+   "color": "#5ad8e8",
+   "intensity": 18,
+   "dist": 26
+  },
+  {
+   "pos": [
+    -24,
+    11,
+    -21.5
+   ],
+   "color": "#ffd080",
+   "intensity": 30,
+   "dist": 16
+  }
+ ],
+ "props": [
+  {
+   "id": "bell",
+   "asset": "honey/bell",
+   "pos": [
+    -24.0,
+    16.6,
+    -24.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "swing": {
+    "axis": "x",
+    "amp": 22,
+    "hz": 1.1
+   }
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -16.0,
+     15.2,
+     -12.0
+    ],
+    "target": [
+     -24.0,
+     14.8,
+     -24.0
+    ],
+    "fov": 44,
+    "roll": 0
+   },
+   {
+    "t": 1.42,
+    "pos": [
+     -16.78,
+     15.16,
+     -13.16
+    ],
+    "target": [
+     -24.0,
+     14.8,
+     -24.0
+    ],
+    "fov": 44,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.15,
+  "focus": [
+   -24.0,
+   15.0,
+   -24.0
+  ],
+  "bokeh": 0
+ }
+}

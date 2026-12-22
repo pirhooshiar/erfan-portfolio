@@ -1,0 +1,96 @@
+{
+ "name": "hl06_eyes",
+ "duration": 1.54,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "honey/woods",
+ "light": "sky_storm",
+ "ground": false,
+ "dress": false,
+ "t_start": 58.16,
+ "t_end": 59.4,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    6,
+    -10
+   ],
+   "color": "#b49aff",
+   "intensity": 24,
+   "dist": 26
+  },
+  {
+   "pos": [
+    0,
+    5,
+    -30
+   ],
+   "color": "#5ae0e0",
+   "intensity": 20,
+   "dist": 26
+  }
+ ],
+ "props": [
+  {
+   "id": "eyes",
+   "asset": "honey/eyes",
+   "pos": [
+    -5.0,
+    0,
+    -26.2
+   ],
+   "rot": [
+    0,
+    40,
+    0
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     0.4,
+     2.9,
+     -20.6
+    ],
+    "target": [
+     -5.0,
+     1.6,
+     -26.6
+    ],
+    "fov": 44,
+    "roll": 0
+   },
+   {
+    "t": 1.54,
+    "pos": [
+     -0.39,
+     2.71,
+     -21.48
+    ],
+    "target": [
+     -5.0,
+     1.6,
+     -26.6
+    ],
+    "fov": 44,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.12,
+  "focus": [
+   -5.0,
+   1.6,
+   -26.6
+  ],
+  "bokeh": 0
+ }
+}
