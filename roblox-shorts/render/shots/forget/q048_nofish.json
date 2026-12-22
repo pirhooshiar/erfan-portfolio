@@ -1,0 +1,117 @@
+{
+ "name": "q048_nofish",
+ "duration": 1.26,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "ggd/room",
+ "light": "night_room",
+ "ground": false,
+ "dress": false,
+ "t_start": 52.56,
+ "t_end": 53.52,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    9.4,
+    4.6,
+    -6.8
+   ],
+   "color": "#ffc87a",
+   "intensity": 30,
+   "dist": 18
+  },
+  {
+   "pos": [
+    -4.0,
+    7.0,
+    -6.5
+   ],
+   "color": "#8fa8ff",
+   "intensity": 16,
+   "dist": 16
+  },
+  {
+   "pos": [
+    -6,
+    6,
+    6
+   ],
+   "color": "#b06aff",
+   "intensity": 12,
+   "dist": 18
+  },
+  {
+   "pos": [
+    -7.0,
+    6.0,
+    0.0
+   ],
+   "color": "#5ab8ff",
+   "intensity": 16,
+   "dist": 8
+  }
+ ],
+ "props": [
+  {
+   "id": "bowl",
+   "asset": "forget/fishbowl",
+   "pos": [
+    -9.0,
+    3.2,
+    -1.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1.1
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -5.6,
+     4.35,
+     2.2
+    ],
+    "target": [
+     -9.0,
+     4.0,
+     -1.6
+    ],
+    "fov": 40,
+    "roll": 0
+   },
+   {
+    "t": 1.26,
+    "pos": [
+     -6.2,
+     4.29,
+     1.53
+    ],
+    "target": [
+     -9.0,
+     4.0,
+     -1.6
+    ],
+    "fov": 40,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.06,
+  "focus": [
+   -9.0,
+   4.0,
+   -1.6
+  ],
+  "bokeh": 0
+ }
+}

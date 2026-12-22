@@ -1,0 +1,221 @@
+{
+ "name": "q013_floats",
+ "duration": 1.18,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "forget/woods",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 12.66,
+ "t_end": 13.54,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -8,
+    12,
+    -8
+   ],
+   "color": "#ffe9b0",
+   "intensity": 18,
+   "dist": 26
+  }
+ ],
+ "props": [
+  {
+   "id": "ring",
+   "asset": "forget/swim_ring",
+   "pos": [
+    17.0,
+    0.35,
+    -16.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "bob": {
+    "amp": 0.12,
+    "hz": 0.7,
+    "phase": 0
+   }
+  }
+ ],
+ "actors": [
+  {
+   "id": "rex",
+   "asset": "cast/v2/rex",
+   "wear": {
+    "skin": "#f0c39e",
+    "hair": "#16171d",
+    "hairTip": "#d42a3a",
+    "hairRough": 0.6,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#3a3d45",
+     "trim": "#33363d"
+    },
+    "pants": {
+     "style": "cargo",
+     "color": "#1f2128"
+    },
+    "shoes": {
+     "color": "#1d1e24",
+     "sole": "#d42a3a",
+     "toe": "#2a2b31",
+     "stripe": "#d42a3a",
+     "lace": "#d42a3a"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#b81f30",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    17.0,
+    -2.2,
+    -16.0
+   ],
+   "rotY": -90,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "float"
+    }
+   ],
+   "move": [
+    {
+     "t": -1,
+     "pos": [
+      17.0,
+      -2.2,
+      -16.0
+     ]
+    },
+    {
+     "t": 0.0,
+     "pos": [
+      17.0,
+      -2.2,
+      -16.0
+     ]
+    },
+    {
+     "t": 0.2,
+     "pos": [
+      17.0,
+      -2.108,
+      -16.0
+     ]
+    },
+    {
+     "t": 0.4,
+     "pos": [
+      17.0,
+      -2.082,
+      -16.0
+     ]
+    },
+    {
+     "t": 0.6,
+     "pos": [
+      17.0,
+      -2.142,
+      -16.0
+     ]
+    },
+    {
+     "t": 0.8,
+     "pos": [
+      17.0,
+      -2.244,
+      -16.0
+     ]
+    },
+    {
+     "t": 1.0,
+     "pos": [
+      17.0,
+      -2.314,
+      -16.0
+     ]
+    },
+    {
+     "t": 1.2,
+     "pos": [
+      17.0,
+      -2.301,
+      -16.0
+     ]
+    },
+    {
+     "t": 99,
+     "pos": [
+      17.0,
+      -2.301,
+      -16.0
+     ]
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "chill_smirk"
+    },
+    {
+     "t": 0.45,
+     "face": "sleepy"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "rex.Head",
+    "off": [
+     0.0,
+     -1.1,
+     0
+    ],
+    "orbit": [
+     -70,
+     5.0,
+     6.4
+    ],
+    "fov": 40
+   },
+   {
+    "t": 1.18,
+    "look": "rex.Head",
+    "off": [
+     0.0,
+     -1.1,
+     0
+    ],
+    "orbit": [
+     -70,
+     5.0,
+     5.6000000000000005
+    ],
+    "fov": 40,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.08,
+  "focus": "rex.Head",
+  "bokeh": 0
+ }
+}

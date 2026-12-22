@@ -1,0 +1,220 @@
+{
+ "name": "q011_bro",
+ "duration": 1.22,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "honey/porch",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 10.46,
+ "t_end": 11.38,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    7,
+    6
+   ],
+   "color": "#ffe0b0",
+   "intensity": 12,
+   "dist": 20
+  }
+ ],
+ "props": [
+  {
+   "id": "dog",
+   "asset": "forget/dog",
+   "pos": [
+    -1.0,
+    0.0,
+    9.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      -1.0,
+      0.0,
+      9.0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.3,
+     "pos": [
+      -1.0,
+      0.0,
+      9.0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.6,
+     "pos": [
+      -1.0,
+      0.0,
+      9.0
+     ],
+     "rot": [
+      0,
+      0,
+      14
+     ]
+    },
+    {
+     "t": 1.22,
+     "pos": [
+      -1.0,
+      0.0,
+      9.0
+     ],
+     "rot": [
+      0,
+      0,
+      14
+     ]
+    }
+   ],
+   "size": 1.25
+  }
+ ],
+ "actors": [
+  {
+   "id": "kai",
+   "asset": "cast/v2/kai",
+   "wear": {
+    "skin": "#e9b48f",
+    "hair": "#eef0f4",
+    "hairTip": "#c9d4e6",
+    "hairRough": 0.7,
+    "acc": "#f08a1e",
+    "acc2": "#17181d",
+    "top": {
+     "style": "tee",
+     "color": "#f4f4f2",
+     "trim": "#e6e6e2"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#2c313b",
+     "hem": "#2a2f38"
+    },
+    "shoes": {
+     "color": "#f08a1e",
+     "sole": "#f6f2ea",
+     "toe": "#ff9d3a",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#3a4a6a",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    5.4,
+    0,
+    3.0
+   ],
+   "rotY": -30,
+   "blink": true,
+   "idle": 1.0,
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": -10
+    }
+   ],
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "skeptical"
+    }
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.55,
+   "pos": [
+    -1.0,
+    3.4,
+    10.8
+   ],
+   "color": "#ff8ad0",
+   "n": 10,
+   "size": 0.12,
+   "spread": 0.6,
+   "life": 0.8
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -1.0,
+     3.2,
+     15.4
+    ],
+    "target": [
+     -1.0,
+     2.6,
+     10.0
+    ],
+    "fov": 40,
+    "roll": 0
+   },
+   {
+    "t": 1.22,
+    "pos": [
+     -1.0,
+     3.11,
+     14.6
+    ],
+    "target": [
+     -1.0,
+     2.6,
+     10.0
+    ],
+    "fov": 40,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.08,
+  "focus": [
+   -1.0,
+   2.6,
+   10.6
+  ],
+  "bokeh": 0
+ }
+}

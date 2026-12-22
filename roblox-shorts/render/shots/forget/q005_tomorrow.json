@@ -1,0 +1,165 @@
+{
+ "name": "q005_tomorrow",
+ "duration": 1.3,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "forget/square",
+ "light": "sky_dusk",
+ "ground": false,
+ "dress": false,
+ "t_start": 3.84,
+ "t_end": 4.84,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    8,
+    10
+   ],
+   "color": "#ffe0b0",
+   "intensity": 10,
+   "dist": 30
+  }
+ ],
+ "props": [
+  {
+   "id": "tower",
+   "asset": "forget/clock_tower",
+   "pos": [
+    0.0,
+    0.0,
+    -14.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bell",
+   "asset": "honey/bell",
+   "pos": [
+    0.0,
+    34.4,
+    -14.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1.8
+  }
+ ],
+ "actors": [
+  {
+   "id": "blokko",
+   "asset": "cast/v2/blokko",
+   "wear": {
+    "skin": "#e9b98e",
+    "hair": "#4a2a16",
+    "hairTip": null,
+    "hairRough": 0.7,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#d23a2e",
+     "string": "#b82a20",
+     "cuff": "#b83026"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3e5f9a"
+    },
+    "shoes": {
+     "color": "#f4f4f2",
+     "sole": "#e8e6e0",
+     "toe": "#ffffff",
+     "stripe": "#e8352c",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#7a4a26",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    0.0,
+    0.0,
+    10.0
+   ],
+   "rotY": -180,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "look_up"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 30
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "sweat_nervous"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     3.0,
+     3.2,
+     19.0
+    ],
+    "target": [
+     0.0,
+     14.0,
+     -10.0
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 1.3,
+    "pos": [
+     2.85,
+     3.76,
+     17.51
+    ],
+    "target": [
+     0.0,
+     14.0,
+     -10.0
+    ],
+    "fov": 50,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.08,
+  "focus": [
+   0,
+   5,
+   10
+  ],
+  "bokeh": 0
+ }
+}

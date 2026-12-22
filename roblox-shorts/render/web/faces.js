@@ -69,7 +69,7 @@ export const EXPRESSIONS = {
   glow_red:       { eyes: 'glow', glow: '#ff3b3b', brows: [10, -0.4], mouth: 'tight' },
   glow_green:     { eyes: 'glow', glow: '#3dff7a', brows: [10, -0.4], mouth: 'tight' },
   glow_blue:      { eyes: 'glow', glow: '#3fb8ff', brows: [8, -0.3], mouth: 'tight' },
-  glow_gray:      { eyes: 'glow', glow: '#b8bfcc', brows: [8, -0.3], mouth: 'tight' },
+  glow_gray:      { eyes: 'glow', glow: '#d6dce8', rim: '#16181f', brows: [8, -0.3], mouth: 'tight' }, // Dec 22: pale glow needs a dark rim to read on skin
   glow_blue_calm: { eyes: 'glow', glow: '#3fb8ff', brows: [-4, 0.05], mouth: 'smirk' },
 };
 export const FACE_NAMES = Object.keys(EXPRESSIONS);
@@ -206,6 +206,10 @@ function drawEye(g, type, i, blink, look, opts) {
       const gc = opts.glow || '#3fb8ff';
       g.save(); g.shadowColor = gc; g.shadowBlur = 36; oval(g, x, y, 42, 52, gc); g.restore();
       oval(g, x, y + 4, 28, 36, shadeHex(gc, 0.2)); oval(g, x - 6, y - 4, 9, 13, '#ffffff');
+      if (opts.rim) { // pale glows (gray): a thick dark outer rim + a dark ring round the core so the eye reads on skin
+        g.strokeStyle = opts.rim; g.lineWidth = 12; g.beginPath(); g.ellipse(x, y, 46, 56, 0, 0, Math.PI * 2); g.stroke();
+        g.strokeStyle = shadeHex(gc, -0.45); g.lineWidth = 5; g.beginPath(); g.ellipse(x, y + 4, 28, 36, 0, 0, Math.PI * 2); g.stroke(); break;
+      }
       g.strokeStyle = shadeHex(gc, -0.55); g.lineWidth = 7; g.beginPath(); g.ellipse(x, y, 42, 52, 0, 0, Math.PI * 2); g.stroke(); break;
     }
     default: eyeBall(g, x, y, 25, 36, look, opts);
@@ -338,7 +342,7 @@ function extras(g, ex, opts) {
 function paint(g, st) {
   const ex = EXPRESSIONS[st.expr] || EXPRESSIONS.neutral;
   let o = st.opts || {};
-  if (ex.glow || ex.browTilt2 !== undefined) o = { ...o, glow: ex.glow || o.glow, _tilt2: ex.browTilt2 };
+  if (ex.glow || ex.browTilt2 !== undefined) o = { ...o, glow: ex.glow || o.glow, rim: ex.rim, _tilt2: ex.browTilt2 };
   EXPRESSIONS_PUPIL.k = ex.pupil || 1;
   for (const i of [0, 1]) drawEye(g, ex.eyes, i, st.blink, st.look || [0, 0], o);
   drawBrows(g, ex.brows || [0, 0], st.lift || 0, o);

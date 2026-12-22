@@ -1,0 +1,306 @@
+{
+ "name": "q012_rex",
+ "duration": 1.58,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "forget/woods",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 11.38,
+ "t_end": 12.66,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -8,
+    12,
+    -8
+   ],
+   "color": "#ffe9b0",
+   "intensity": 18,
+   "dist": 26
+  }
+ ],
+ "props": [
+  {
+   "id": "ring",
+   "asset": "forget/swim_ring",
+   "pos": [
+    17.0,
+    0.35,
+    -16.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "bob": {
+    "amp": 0.12,
+    "hz": 0.7,
+    "phase": 0
+   }
+  }
+ ],
+ "actors": [
+  {
+   "id": "rex",
+   "asset": "cast/v2/rex",
+   "wear": {
+    "skin": "#f0c39e",
+    "hair": "#16171d",
+    "hairTip": "#d42a3a",
+    "hairRough": 0.6,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#3a3d45",
+     "trim": "#33363d"
+    },
+    "pants": {
+     "style": "cargo",
+     "color": "#1f2128"
+    },
+    "shoes": {
+     "color": "#1d1e24",
+     "sole": "#d42a3a",
+     "toe": "#2a2b31",
+     "stripe": "#d42a3a",
+     "lace": "#d42a3a"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#b81f30",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    17.0,
+    -2.2,
+    -16.0
+   ],
+   "rotY": -90,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "float"
+    }
+   ],
+   "move": [
+    {
+     "t": -1,
+     "pos": [
+      17.0,
+      -2.2,
+      -16.0
+     ]
+    },
+    {
+     "t": 0.0,
+     "pos": [
+      17.0,
+      -2.2,
+      -16.0
+     ]
+    },
+    {
+     "t": 0.2,
+     "pos": [
+      17.0,
+      -2.108,
+      -16.0
+     ]
+    },
+    {
+     "t": 0.4,
+     "pos": [
+      17.0,
+      -2.082,
+      -16.0
+     ]
+    },
+    {
+     "t": 0.6,
+     "pos": [
+      17.0,
+      -2.142,
+      -16.0
+     ]
+    },
+    {
+     "t": 0.8,
+     "pos": [
+      17.0,
+      -2.244,
+      -16.0
+     ]
+    },
+    {
+     "t": 1.0,
+     "pos": [
+      17.0,
+      -2.314,
+      -16.0
+     ]
+    },
+    {
+     "t": 1.2,
+     "pos": [
+      17.0,
+      -2.301,
+      -16.0
+     ]
+    },
+    {
+     "t": 1.4,
+     "pos": [
+      17.0,
+      -2.215,
+      -16.0
+     ]
+    },
+    {
+     "t": 1.6,
+     "pos": [
+      17.0,
+      -2.118,
+      -16.0
+     ]
+    },
+    {
+     "t": 99,
+     "pos": [
+      17.0,
+      -2.118,
+      -16.0
+     ]
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "coach",
+   "asset": "cast/booed_man",
+   "wear": {
+    "skin": "#e3a982",
+    "hair": "#5b3a24",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#6b4a2e",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "coat",
+     "color": "#8a5a35",
+     "cuff": "#6e4627",
+     "collar": "#6e4627"
+    },
+    "pants": {
+     "style": "slacks",
+     "color": "#4b4038"
+    },
+    "shoes": {
+     "color": "#3a2618",
+     "sole": "#22160e",
+     "toe": "#4a3020",
+     "stripe": "#22160e",
+     "lace": "#22160e"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false,
+     "stubble": true
+    }
+   },
+   "pos": [
+    10.6,
+    0.6,
+    -16.0
+   ],
+   "rotY": 90,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "shrug"
+    }
+   ],
+   "props": [
+    {
+     "asset": "forget/clipboard",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ]
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "confused"
+    },
+    {
+     "t": 0.91,
+     "face": "squint_doubt"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     10.0,
+     3.2,
+     -1.0
+    ],
+    "target": [
+     14.5,
+     2.0,
+     -16.0
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 1.58,
+    "pos": [
+     10.29,
+     3.12,
+     -1.96
+    ],
+    "target": [
+     14.5,
+     2.0,
+     -16.0
+    ],
+    "fov": 50,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.1,
+  "bokeh": 0
+ }
+}

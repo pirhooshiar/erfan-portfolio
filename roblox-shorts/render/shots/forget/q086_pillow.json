@@ -1,0 +1,112 @@
+{
+ "name": "q086_pillow",
+ "duration": 1.62,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "ggd/room",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 91.02,
+ "t_end": 92.34,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -4.0,
+    7.5,
+    -6.0
+   ],
+   "color": "#fff0c8",
+   "intensity": 24,
+   "dist": 20
+  },
+  {
+   "pos": [
+    6.4,
+    4.4,
+    -6.0
+   ],
+   "color": "#ffe08a",
+   "intensity": 10,
+   "dist": 5
+  }
+ ],
+ "props": [
+  {
+   "id": "nbp",
+   "asset": "forget/notebook_red",
+   "pos": [
+    6.4,
+    2.62,
+    -7.5
+   ],
+   "rot": [
+    0,
+    30,
+    0
+   ],
+   "size": 1.2
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.3,
+   "pos": [
+    6.4,
+    3.0,
+    -7.5
+   ],
+   "color": "#ffe08a",
+   "n": 12,
+   "size": 0.08,
+   "spread": 0.8,
+   "life": 1.0
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     7.6,
+     5.0,
+     -4.4
+    ],
+    "target": [
+     6.4,
+     2.7,
+     -7.5
+    ],
+    "fov": 40,
+    "roll": 0
+   },
+   {
+    "t": 1.62,
+    "pos": [
+     7.42,
+     4.66,
+     -4.86
+    ],
+    "target": [
+     6.4,
+     2.7,
+     -7.5
+    ],
+    "fov": 40,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.06,
+  "focus": [
+   6.4,
+   2.62,
+   -7.5
+  ],
+  "bokeh": 0
+ }
+}

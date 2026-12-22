@@ -1,0 +1,181 @@
+{
+ "name": "q004_blokko",
+ "duration": 0.94,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "forget/square",
+ "light": "sky_dusk",
+ "ground": false,
+ "dress": false,
+ "t_start": 3.2,
+ "t_end": 3.84,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    8,
+    10
+   ],
+   "color": "#ffe0b0",
+   "intensity": 10,
+   "dist": 30
+  }
+ ],
+ "props": [
+  {
+   "id": "tower",
+   "asset": "forget/clock_tower",
+   "pos": [
+    0.0,
+    0.0,
+    -14.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bell",
+   "asset": "honey/bell",
+   "pos": [
+    0.0,
+    34.4,
+    -14.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1.8
+  }
+ ],
+ "actors": [
+  {
+   "id": "blokko",
+   "asset": "cast/v2/blokko",
+   "wear": {
+    "skin": "#e9b98e",
+    "hair": "#4a2a16",
+    "hairTip": null,
+    "hairRough": 0.7,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#d23a2e",
+     "string": "#b82a20",
+     "cuff": "#b83026"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3e5f9a"
+    },
+    "shoes": {
+     "color": "#f4f4f2",
+     "sole": "#e8e6e0",
+     "toe": "#ffffff",
+     "stripe": "#e8352c",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#7a4a26",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    0.0,
+    0.0,
+    10.0
+   ],
+   "rotY": 0,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    },
+    {
+     "t": 0.15,
+     "pose": "wave",
+     "blend": 0.55
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "happy"
+    }
+   ],
+   "talk": [
+    [
+     0.08,
+     0.18,
+     1
+    ],
+    [
+     0.22,
+     0.6,
+     2
+    ],
+    [
+     0.72,
+     0.8,
+     1
+    ],
+    [
+     0.819,
+     0.94,
+     1
+    ]
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "blokko.Head",
+    "off": [
+     0.0,
+     -0.9,
+     0
+    ],
+    "orbit": [
+     8,
+     5.0,
+     6.4
+    ],
+    "fov": 40
+   },
+   {
+    "t": 0.94,
+    "look": "blokko.Head",
+    "off": [
+     0.0,
+     -0.9,
+     0
+    ],
+    "orbit": [
+     8,
+     5.0,
+     5.6000000000000005
+    ],
+    "fov": 40,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.1,
+  "focus": "blokko.Head",
+  "bokeh": 0
+ }
+}

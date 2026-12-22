@@ -1,0 +1,101 @@
+{
+ "name": "q029_pizza",
+ "duration": 1.4,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "honey/cafeteria",
+ "light": "golden_hour",
+ "ground": false,
+ "dress": false,
+ "t_start": 30.66,
+ "t_end": 31.76,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    11,
+    7,
+    -3.5
+   ],
+   "color": "#ffb060",
+   "intensity": 24,
+   "dist": 18
+  }
+ ],
+ "props": [
+  {
+   "id": "pizza",
+   "asset": "forget/pizza",
+   "pos": [
+    11.0,
+    2.75,
+    -3.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.2,
+   "pos": [
+    11.0,
+    3.4,
+    -3.5
+   ],
+   "color": "#ffd34d",
+   "n": 16,
+   "size": 0.1,
+   "spread": 1.0,
+   "life": 0.9
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     11.8,
+     6.4,
+     0.4
+    ],
+    "target": [
+     11.0,
+     2.9,
+     -3.5
+    ],
+    "fov": 40,
+    "roll": 0
+   },
+   {
+    "t": 1.4,
+    "pos": [
+     11.68,
+     5.87,
+     -0.19
+    ],
+    "target": [
+     11.0,
+     2.9,
+     -3.5
+    ],
+    "fov": 40,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.08,
+  "focus": [
+   11.0,
+   2.75,
+   -3.5
+  ],
+  "bokeh": 0
+ }
+}

@@ -1,0 +1,128 @@
+{
+ "name": "q014_mom",
+ "duration": 1.3,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "honey/porch",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 13.54,
+ "t_end": 14.54,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    7,
+    6
+   ],
+   "color": "#ffe0b0",
+   "intensity": 12,
+   "dist": 20
+  }
+ ],
+ "actors": [
+  {
+   "id": "mom",
+   "asset": "cast/mom",
+   "wear": {
+    "skin": "#8d5a3b",
+    "hair": "#121318",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "cardigan",
+     "color": "#efe3c8",
+     "pattern": "knit",
+     "shirt": "#ffffff",
+     "button": "#c9a46a",
+     "cuff": "#e3d6b8"
+    },
+    "pants": {
+     "style": "slacks",
+     "color": "#4a4f5c"
+    },
+    "shoes": {
+     "color": "#6b4630",
+     "sole": "#2b1d14",
+     "toe": "#7a5238",
+     "stripe": "#3a281b",
+     "lace": "#3a281b"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": true,
+     "tired": true
+    }
+   },
+   "pos": [
+    1.8,
+    0.6,
+    0.4
+   ],
+   "rotY": 10,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "hands_hips"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "smile_small"
+    },
+    {
+     "t": 0.73,
+     "face": "sad_wobble"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "mom.Head",
+    "off": [
+     0.0,
+     -1.3,
+     0
+    ],
+    "orbit": [
+     14,
+     5.0,
+     9.5
+    ],
+    "fov": 42
+   },
+   {
+    "t": 1.3,
+    "look": "mom.Head",
+    "off": [
+     0.0,
+     -1.3,
+     0
+    ],
+    "orbit": [
+     14,
+     5.0,
+     8.5
+    ],
+    "fov": 42,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.1,
+  "focus": "mom.Head",
+  "bokeh": 0
+ }
+}

@@ -1,0 +1,940 @@
+{
+ "name": "forget",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "lines": [
+  "In this town, on your tenth birthday, you forget the person you love most. I'm Blokko. I turn ten tomorrow.",
+  "At midnight, the clock tower rings ten times. And they're just gone.",
+  "Kai forgot his dog. Now the dog follows him around like, \"Bro. It's me.\"",
+  "Rex forgot his swim coach. Now he just floats.",
+  "Mom thinks it'll be her. She'll introduce herself with pancakes.",
+  "But I know who it'll be. Theo. My best friend since we were five.",
+  "Theo turned ten last month. He said he forgot his goldfish. He cried for a whole day.",
+  "So we made a plan. One last day. Every best moment. Again.",
+  "3 PM. The treehouse. Theo did our secret knock. But first he checked a little green notebook. He never lets me see it.",
+  "5 PM. Pizza. He ordered mine with no pickles. Checked the notebook.",
+  "7 PM. The pond. \"Remember when you pushed me in, on my sixth birthday?\"",
+  "He laughed. A second too late. Theo laughs like a goose. This was a polite laugh.",
+  "9 PM. Sleepover. He fell asleep first. The notebook slid out of his hoodie.",
+  "I shouldn't have opened it. I opened it.",
+  "Page one. Theo's handwriting. \"Your best friend is Blokko. You won't remember him.\"",
+  "\"Don't tell him. His birthday is next month. He's already scared.\"",
+  "There was no goldfish. There never was.",
+  "Every page was me. \"Hates pickles. Laughs at his own jokes too early. Secret knock: two fast, one slow.\"",
+  "\"You pushed him in the pond. Say sorry. It still counts.\"",
+  "The last page was from this morning. \"Day thirty-one. Still don't remember him.\"",
+  "\"But I like him again. Every day, I like him more.\"",
+  "Theo woke up. Saw the notebook. Didn't grab it.",
+  "\"You forgot me,\" I said.",
+  "He nodded. \"So I learned you again. One page at a time. Best month of my life.\"",
+  "11:58. The clock tower lit up. Two minutes.",
+  "I grabbed a notebook. I wrote as fast as I could.",
+  "Page one. \"You forgot the person you love most. His name is Theo. Go find him.\"",
+  "\"He laughs like a goose. He forgot you first. He never stopped being your friend.\"",
+  "Midnight. The bell rang. One. Two. Three. I kept writing.",
+  "Eight. Nine. Ten.",
+  "This morning, a boy was asleep on my floor. I'd never seen him before.",
+  "And there was a notebook on my pillow. In my handwriting.",
+  "Page one. \"You forgot the person you love most. His name is Theo. Go find him.\"",
+  "Page two. \"Knock two fast, one slow.\"",
+  "So I knocked on the floor next to him. Two fast. One slow.",
+  "He opened his eyes. And knocked back.",
+  "By lunch, we were best friends again. It took him a month. It took me a morning.",
+  "I kept page one. \"You forgot the person you love most. His name is Theo. Go find him.\"",
+  "Mom says that's the saddest thing she's ever heard. Theo says meeting me twice was the best part.",
+  "I'm with Theo."
+ ],
+ "voice": {
+  "segments": [
+   [
+    0.0,
+    114.73
+   ]
+  ]
+ },
+ "shots": [
+  {
+   "file": "q001_tower.mp4",
+   "dur": 0.9333,
+   "in": "cut"
+  },
+  {
+   "file": "q001b_birthday.mp4",
+   "dur": 0.7334,
+   "in": "cut"
+  },
+  {
+   "file": "q002_forget.mp4",
+   "dur": 0.8333,
+   "in": "cut"
+  },
+  {
+   "file": "q003_most.mp4",
+   "dur": 0.7,
+   "in": "cut"
+  },
+  {
+   "file": "q004_blokko.mp4",
+   "dur": 0.6333,
+   "in": "cut"
+  },
+  {
+   "file": "q005_tomorrow.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "q006_bell.mp4",
+   "dur": 1.2334,
+   "in": "cut"
+  },
+  {
+   "file": "q007_wave.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "q008_gone.mp4",
+   "dur": 0.8333,
+   "in": "cut"
+  },
+  {
+   "file": "q009_kai.mp4",
+   "dur": 1.1333,
+   "in": "cut"
+  },
+  {
+   "file": "q010_dog.mp4",
+   "dur": 1.4334,
+   "in": "cut"
+  },
+  {
+   "file": "q011_bro.mp4",
+   "dur": 0.9,
+   "in": "cut"
+  },
+  {
+   "file": "q012_rex.mp4",
+   "dur": 1.3,
+   "in": "cut"
+  },
+  {
+   "file": "q013_floats.mp4",
+   "dur": 0.8666,
+   "in": "cut"
+  },
+  {
+   "file": "q014_mom.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "q015_pancakes.mp4",
+   "dur": 1.5,
+   "in": "cut"
+  },
+  {
+   "file": "q016_know.mp4",
+   "dur": 0.9,
+   "in": "cut"
+  },
+  {
+   "file": "q017_theo.mp4",
+   "dur": 0.7,
+   "in": "cut"
+  },
+  {
+   "file": "q018_five.mp4",
+   "dur": 1.0334,
+   "in": "cut"
+  },
+  {
+   "file": "q019_month.mp4",
+   "dur": 1.2333,
+   "in": "cut"
+  },
+  {
+   "file": "q020_goldfish.mp4",
+   "dur": 1.3333,
+   "in": "cut"
+  },
+  {
+   "file": "q021_cried.mp4",
+   "dur": 1.2667,
+   "in": "cut"
+  },
+  {
+   "file": "q022_plan.mp4",
+   "dur": 0.8667,
+   "in": "cut"
+  },
+  {
+   "file": "q023_lastday.mp4",
+   "dur": 0.8666,
+   "in": "cut"
+  },
+  {
+   "file": "q024_every.mp4",
+   "dur": 1.3,
+   "in": "cut"
+  },
+  {
+   "file": "q025_tree.mp4",
+   "dur": 1.3334,
+   "in": "cut"
+  },
+  {
+   "file": "q026_knock.mp4",
+   "dur": 1.3,
+   "in": "cut"
+  },
+  {
+   "file": "q027_first.mp4",
+   "dur": 1.6,
+   "in": "cut"
+  },
+  {
+   "file": "q028_never.mp4",
+   "dur": 0.9,
+   "in": "cut"
+  },
+  {
+   "file": "q029_pizza.mp4",
+   "dur": 1.1,
+   "in": "cut"
+  },
+  {
+   "file": "q030_pickles.mp4",
+   "dur": 1.4,
+   "in": "cut"
+  },
+  {
+   "file": "q031_checked.mp4",
+   "dur": 0.7666,
+   "in": "cut"
+  },
+  {
+   "file": "q032_pond.mp4",
+   "dur": 1.4334,
+   "in": "cut"
+  },
+  {
+   "file": "q033_remember.mp4",
+   "dur": 1.3,
+   "in": "cut"
+  },
+  {
+   "file": "q034_sixth.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "q035_laughed.mp4",
+   "dur": 1.5,
+   "in": "cut"
+  },
+  {
+   "file": "q036_goose.mp4",
+   "dur": 1.3666,
+   "in": "cut"
+  },
+  {
+   "file": "q037_polite.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "q038_sleep.mp4",
+   "dur": 1.3334,
+   "in": "cut"
+  },
+  {
+   "file": "q039_asleep.mp4",
+   "dur": 0.9,
+   "in": "cut"
+  },
+  {
+   "file": "q040_slid.mp4",
+   "dur": 1.3,
+   "in": "cut"
+  },
+  {
+   "file": "q041_shouldnt.mp4",
+   "dur": 0.8666,
+   "in": "cut"
+  },
+  {
+   "file": "q042_opened.mp4",
+   "dur": 0.5,
+   "in": "cut"
+  },
+  {
+   "file": "q043_page.mp4",
+   "dur": 1.4667,
+   "in": "cut"
+  },
+  {
+   "file": "q044_your.mp4",
+   "dur": 1.2333,
+   "in": "cut"
+  },
+  {
+   "file": "q045_wont.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  },
+  {
+   "file": "q046_donttell.mp4",
+   "dur": 1.7,
+   "in": "cut"
+  },
+  {
+   "file": "q047_scared.mp4",
+   "dur": 0.9334,
+   "in": "cut"
+  },
+  {
+   "file": "q048_nofish.mp4",
+   "dur": 0.9666,
+   "in": "cut"
+  },
+  {
+   "file": "q049_never.mp4",
+   "dur": 0.7334,
+   "in": "cut"
+  },
+  {
+   "file": "q050_every.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "q051_pickles.mp4",
+   "dur": 0.8666,
+   "in": "cut"
+  },
+  {
+   "file": "q052_jokes.mp4",
+   "dur": 1.5667,
+   "in": "cut"
+  },
+  {
+   "file": "q053_knock.mp4",
+   "dur": 1.9667,
+   "in": "cut"
+  },
+  {
+   "file": "q054_pushed.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "q055_sorry.mp4",
+   "dur": 1.3,
+   "in": "cut"
+  },
+  {
+   "file": "q056_last.mp4",
+   "dur": 1.5666,
+   "in": "cut"
+  },
+  {
+   "file": "q057_day31.mp4",
+   "dur": 1.6334,
+   "in": "cut"
+  },
+  {
+   "file": "q058_like.mp4",
+   "dur": 0.9,
+   "in": "cut"
+  },
+  {
+   "file": "q059_more.mp4",
+   "dur": 1.0666,
+   "in": "cut"
+  },
+  {
+   "file": "q060_woke.mp4",
+   "dur": 1.4,
+   "in": "cut"
+  },
+  {
+   "file": "q061_grab.mp4",
+   "dur": 0.5334,
+   "in": "cut"
+  },
+  {
+   "file": "q062_forgot.mp4",
+   "dur": 1.1333,
+   "in": "cut"
+  },
+  {
+   "file": "q063_learned.mp4",
+   "dur": 1.6333,
+   "in": "cut"
+  },
+  {
+   "file": "q064_onepage.mp4",
+   "dur": 0.9,
+   "in": "cut"
+  },
+  {
+   "file": "q065_best.mp4",
+   "dur": 0.9334,
+   "in": "cut"
+  },
+  {
+   "file": "q066_1158.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  },
+  {
+   "file": "q067_lit.mp4",
+   "dur": 0.9,
+   "in": "cut"
+  },
+  {
+   "file": "q068_two.mp4",
+   "dur": 0.5666,
+   "in": "cut"
+  },
+  {
+   "file": "q069_grabbed.mp4",
+   "dur": 0.9,
+   "in": "cut"
+  },
+  {
+   "file": "q070_wrote.mp4",
+   "dur": 1.1,
+   "in": "cut"
+  },
+  {
+   "file": "q071_page1.mp4",
+   "dur": 0.6,
+   "in": "cut"
+  },
+  {
+   "file": "q072_youforgot.mp4",
+   "dur": 1.3334,
+   "in": "cut"
+  },
+  {
+   "file": "q073_name.mp4",
+   "dur": 1.3,
+   "in": "cut"
+  },
+  {
+   "file": "q074_goose.mp4",
+   "dur": 1.7,
+   "in": "cut"
+  },
+  {
+   "file": "q075_friend.mp4",
+   "dur": 1.1666,
+   "in": "cut"
+  },
+  {
+   "file": "q076_midnight.mp4",
+   "dur": 0.5,
+   "in": "cut"
+  },
+  {
+   "file": "q077_bell.mp4",
+   "dur": 0.6667,
+   "in": "cut"
+  },
+  {
+   "file": "q078_one.mp4",
+   "dur": 0.7,
+   "in": "cut"
+  },
+  {
+   "file": "q080_three.mp4",
+   "dur": 1.0333,
+   "in": "cut"
+  },
+  {
+   "file": "q081_eight.mp4",
+   "dur": 0.7667,
+   "in": "cut"
+  },
+  {
+   "file": "q083_ten.mp4",
+   "dur": 0.5333,
+   "in": "cut"
+  },
+  {
+   "file": "q084_morning.mp4",
+   "dur": 1.8,
+   "in": "cut"
+  },
+  {
+   "file": "q085_never.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "q086_pillow.mp4",
+   "dur": 1.3,
+   "in": "cut"
+  },
+  {
+   "file": "q087_hand.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  },
+  {
+   "file": "q088_page1.mp4",
+   "dur": 2.0667,
+   "in": "cut"
+  },
+  {
+   "file": "q089_name.mp4",
+   "dur": 1.4333,
+   "in": "cut"
+  },
+  {
+   "file": "q090_page2.mp4",
+   "dur": 0.6334,
+   "in": "cut"
+  },
+  {
+   "file": "q091_knockline.mp4",
+   "dur": 1.5,
+   "in": "cut"
+  },
+  {
+   "file": "q092_knocked.mp4",
+   "dur": 1.3,
+   "in": "cut"
+  },
+  {
+   "file": "q093_twofast.mp4",
+   "dur": 1.1,
+   "in": "cut"
+  },
+  {
+   "file": "q094_eyes.mp4",
+   "dur": 0.8666,
+   "in": "cut"
+  },
+  {
+   "file": "q095_back.mp4",
+   "dur": 0.7,
+   "in": "cut"
+  },
+  {
+   "file": "q096_lunch.mp4",
+   "dur": 1.6334,
+   "in": "cut"
+  },
+  {
+   "file": "q097_month.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  },
+  {
+   "file": "q098_morning.mp4",
+   "dur": 0.8666,
+   "in": "cut"
+  },
+  {
+   "file": "q099_kept.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  },
+  {
+   "file": "q100_youforgot.mp4",
+   "dur": 1.4667,
+   "in": "cut"
+  },
+  {
+   "file": "q101_findhim.mp4",
+   "dur": 1.5,
+   "in": "cut"
+  },
+  {
+   "file": "q102_mom.mp4",
+   "dur": 1.9667,
+   "in": "cut"
+  },
+  {
+   "file": "q103_theo.mp4",
+   "dur": 2.1666,
+   "in": "cut"
+  },
+  {
+   "file": "q104_with.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  }
+ ],
+ "tail": 0.2,
+ "sfx": [
+  {
+   "kind": "chime",
+   "t": 5.82,
+   "vol": 0.45
+  },
+  {
+   "kind": "ting",
+   "t": 7.56,
+   "vol": 0.4
+  },
+  {
+   "kind": "ting",
+   "t": 11.12,
+   "vol": 0.35
+  },
+  {
+   "kind": "ting",
+   "t": 13.16,
+   "vol": 0.3
+  },
+  {
+   "kind": "ting",
+   "t": 15.52,
+   "vol": 0.35
+  },
+  {
+   "kind": "chime",
+   "t": 17.02,
+   "vol": 0.4
+  },
+  {
+   "kind": "ting",
+   "t": 20.72,
+   "vol": 0.3
+  },
+  {
+   "kind": "click",
+   "t": 27.88,
+   "vol": 0.6
+  },
+  {
+   "kind": "click",
+   "t": 28.06,
+   "vol": 0.6
+  },
+  {
+   "kind": "click",
+   "t": 28.5,
+   "vol": 0.6
+  },
+  {
+   "kind": "ting",
+   "t": 29.42,
+   "vol": 0.35
+  },
+  {
+   "kind": "ting",
+   "t": 32.78,
+   "vol": 0.3
+  },
+  {
+   "kind": "ting",
+   "t": 40.22,
+   "vol": 0.35
+  },
+  {
+   "kind": "click",
+   "t": 44.34,
+   "vol": 0.45
+  },
+  {
+   "kind": "chime",
+   "t": 46.12,
+   "vol": 0.45
+  },
+  {
+   "kind": "ting",
+   "t": 53.02,
+   "vol": 0.35
+  },
+  {
+   "kind": "chime",
+   "t": 55.06,
+   "vol": 0.4
+  },
+  {
+   "kind": "click",
+   "t": 58.44,
+   "vol": 0.55
+  },
+  {
+   "kind": "click",
+   "t": 58.64,
+   "vol": 0.55
+  },
+  {
+   "kind": "click",
+   "t": 59.16,
+   "vol": 0.55
+  },
+  {
+   "kind": "ting",
+   "t": 66.9,
+   "vol": 0.35
+  },
+  {
+   "kind": "chime",
+   "t": 73.44,
+   "vol": 0.4
+  },
+  {
+   "kind": "chime",
+   "t": 75.14,
+   "vol": 0.5
+  },
+  {
+   "kind": "ting",
+   "t": 76.98,
+   "vol": 0.3
+  },
+  {
+   "kind": "chime",
+   "t": 84.86,
+   "vol": 0.55
+  },
+  {
+   "kind": "chime",
+   "t": 85.28,
+   "vol": 0.45
+  },
+  {
+   "kind": "chime",
+   "t": 85.6,
+   "vol": 0.45
+  },
+  {
+   "kind": "chime",
+   "t": 85.98,
+   "vol": 0.45
+  },
+  {
+   "kind": "chime",
+   "t": 87.02,
+   "vol": 0.5
+  },
+  {
+   "kind": "chime",
+   "t": 87.3,
+   "vol": 0.5
+  },
+  {
+   "kind": "chime",
+   "t": 87.78,
+   "vol": 0.6
+  },
+  {
+   "kind": "ting",
+   "t": 92.04,
+   "vol": 0.35
+  },
+  {
+   "kind": "click",
+   "t": 100.16,
+   "vol": 0.6
+  },
+  {
+   "kind": "click",
+   "t": 100.36,
+   "vol": 0.6
+  },
+  {
+   "kind": "click",
+   "t": 100.94,
+   "vol": 0.6
+  },
+  {
+   "kind": "click",
+   "t": 102.24,
+   "vol": 0.6
+  },
+  {
+   "kind": "click",
+   "t": 102.44,
+   "vol": 0.6
+  },
+  {
+   "kind": "chime",
+   "t": 102.52,
+   "vol": 0.5
+  },
+  {
+   "kind": "click",
+   "t": 102.79,
+   "vol": 0.6
+  },
+  {
+   "kind": "ting",
+   "t": 105.7,
+   "vol": 0.35
+  },
+  {
+   "kind": "chime",
+   "t": 109.66,
+   "vol": 0.35
+  }
+ ],
+ "music": {
+  "volume": 0.16,
+  "start": 0
+ },
+ "captions": {
+  "y": 0.6,
+  "size": 104,
+  "colors": {
+   "THEO": "#8fd8ff",
+   "THEO'S": "#8fd8ff",
+   "BLOKKO": "#ff6a5a",
+   "BLOKKO.": "#ff6a5a",
+   "TEN": "#ffcd40",
+   "TENTH": "#ffcd40",
+   "FORGET": "#ff8ae0",
+   "FORGOT": "#ff8ae0",
+   "MIDNIGHT": "#c8b8ff",
+   "MIDNIGHT,": "#c8b8ff",
+   "BELL": "#ffcd40",
+   "CLOCK": "#ffcd40",
+   "TOWER": "#ffcd40",
+   "NOTEBOOK": "#7aff6a",
+   "NOTEBOOK.": "#7aff6a",
+   "PAGE": "#ffe2a0",
+   "KNOCK": "#5affd8",
+   "KNOCK.": "#5affd8",
+   "KNOCKED": "#5affd8",
+   "GOLDFISH": "#ff9a3a",
+   "GOLDFISH.": "#ff9a3a",
+   "GOOSE": "#ffffff",
+   "PIZZA": "#ff9a3a",
+   "PICKLES": "#7aff6a",
+   "DOG": "#ffb070",
+   "POND": "#5ac8ff",
+   "PANCAKES": "#ffcd40",
+   "TREEHOUSE": "#7aff6a",
+   "TREE": "#7aff6a",
+   "HOUSE": "#7aff6a",
+   "SECRET": "#5affd8",
+   "FRIEND": "#7affc8",
+   "MORNING": "#ffe2a0",
+   "LOVE": "#ff8ae0",
+   "GONE": "#c8b8ff",
+   "FIND": "#7affc8",
+   "SCARED": "#ff6a5a"
+  }
+ },
+ "cards": [
+  {
+   "t0": 18.71,
+   "t1": 20.06,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "LAST MONTH",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 25.55,
+   "t1": 26.86,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "3 PM",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 30.69,
+   "t1": 31.74,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "5 PM",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 33.95,
+   "t1": 35.28,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "7 PM",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 41.57,
+   "t1": 42.72,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "9 PM",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 73.69,
+   "t1": 75.6,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "11:58 PM",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 84.05,
+   "t1": 85.16,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "MIDNIGHT",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 88.09,
+   "t1": 90.02,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "THE NEXT MORNING",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 102.75,
+   "t1": 104.4,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "LUNCH",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  }
+ ]
+}
