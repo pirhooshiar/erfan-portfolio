@@ -119,6 +119,21 @@ export const POSES = {
   look_around:{ LeftArm: [-4, 0, 5], RightArm: [-4, 0, -5], LeftLeg: [0, 0, 3], RightLeg: [0, 0, -3] },                       // head sweeps left/right
   talk_hands: { LeftArm: [-30, 0, 10], RightArm: [-34, 0, -12], LeftLeg: [0, 0, 3], RightLeg: [0, 0, -3],
                 osc: [{ joint: 'RightArm', axis: 0, amp: 9, hz: 1.4 }, { joint: 'LeftArm', axis: 0, amp: 7, hz: 1.1, phase: 0.3 }] },
+  // meme dub "pledge" (shots/meme_pledge): mic held out to someone's mouth, fist on heart (chest out), plane arms,
+  // fists down shouting, a bat held up on the shoulder
+  mic_out:    { LeftArm: [-6, 0, 6], RightArm: [-88, 0, -4], LeftLeg: [0, 0, 3], RightLeg: [0, 0, -3], Torso: [5, 0, 0], busy: ['RightArm'] },
+  mic_clap:   { LeftArm: [-62, 0, -16], RightArm: [-70, 0, 8], LeftLeg: [0, 0, 3], RightLeg: [0, 0, -3], busy: ['RightArm'],
+                osc: [{ joint: 'LeftArm', axis: 2, amp: 12, hz: 3.2 }] },
+  mic_self:   { LeftArm: [-6, 0, 6], RightArm: [-122, 0, 28], LeftLeg: [0, 0, 3], RightLeg: [0, 0, -3], Torso: [2, 0, 0], busy: ['RightArm'] },
+  clap_in:    { LeftArm: [-74, 0, -26], RightArm: [-74, 0, 26], LeftLeg: [0, 0, 3], RightLeg: [0, 0, -3],
+                osc: [{ joint: 'LeftArm', axis: 2, amp: 6, hz: 3.0 }, { joint: 'RightArm', axis: 2, amp: -6, hz: 3.0 }] },
+  fist_heart: { LeftArm: [-8, 0, 10], RightArm: [-58, 0, 44], LeftLeg: [-3, 0, 5], RightLeg: [3, 0, -5], Torso: [-10, 0, 0] },
+  shout_fists:{ LeftArm: [-18, 0, 22], RightArm: [-18, 0, -22], LeftLeg: [-3, 0, 6], RightLeg: [3, 0, -6], Torso: [-9, 0, 0],
+                osc: [{ joint: 'Torso', axis: 0, amp: 2, hz: 3.0 }] },
+  plane:      { LeftArm: [-6, 0, 84], RightArm: [-6, 0, -84], LeftLeg: [0, 0, 3], RightLeg: [0, 0, -3], Torso: [0, 0, 0],
+                osc: [{ joint: 'Torso', axis: 2, amp: 7, hz: 0.9 }] },
+  bat_up:     { LeftArm: [-150, 0, 14], RightArm: [-6, 0, -6], LeftLeg: [0, 0, 4], RightLeg: [0, 0, -4], Torso: [-3, 0, 0], busy: ['LeftArm'] },  // bat in the LEFT hand
+  bat_rest:   { LeftArm: [-24, 0, 6], RightArm: [-6, 0, -6], LeftLeg: [0, 0, 3], RightLeg: [0, 0, -3], busy: ['LeftArm'] },
 };
 
 export const JOINTS = ['Torso', 'LeftArm', 'RightArm', 'LeftLeg', 'RightLeg'];

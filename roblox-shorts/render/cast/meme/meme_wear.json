@@ -1,0 +1,261 @@
+{
+ "pledge_cricket": {
+  "asset": "cast/meme/pledge_cricket",
+  "wear": {
+   "skin": "#c08a5e",
+   "hair": "#1c1410",
+   "hairTip": null,
+   "hairRough": 0.7,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "tee",
+    "color": "#f4f4f0",
+    "trim": "#1f8a4c",
+    "cuff": "#f4f4f0",
+    "graphic": null
+   },
+   "pants": {
+    "style": "slacks",
+    "color": "#4a4d57",
+    "hem": "#4a4d57"
+   },
+   "shoes": {
+    "color": "#18191d",
+    "sole": "#2a2b30",
+    "toe": "#18191d",
+    "stripe": "#18191d",
+    "lace": "#18191d"
+   },
+   "face": {
+    "anime": true,
+    "iris": "#3a2416",
+    "freckles": false,
+    "lashes": false
+   }
+  },
+  "scale": 0.8
+ },
+ "pledge_pilot": {
+  "asset": "cast/meme/pledge_pilot",
+  "wear": {
+   "skin": "#b47a50",
+   "hair": "#1c1410",
+   "hairTip": null,
+   "hairRough": 0.7,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "tee",
+    "color": "#f4f4f0",
+    "trim": "#1f8a4c",
+    "cuff": "#f4f4f0",
+    "graphic": null
+   },
+   "pants": {
+    "style": "slacks",
+    "color": "#2a3350",
+    "hem": "#2a3350"
+   },
+   "shoes": {
+    "color": "#18191d",
+    "sole": "#2a2b30",
+    "toe": "#18191d",
+    "stripe": "#18191d",
+    "lace": "#18191d"
+   },
+   "face": {
+    "anime": true,
+    "iris": "#3a2416",
+    "freckles": false,
+    "lashes": false
+   }
+  },
+  "scale": 0.8
+ },
+ "pledge_shout": {
+  "asset": "cast/meme/pledge_shout",
+  "wear": {
+   "skin": "#93603d",
+   "hair": "#1c1410",
+   "hairTip": null,
+   "hairRough": 0.7,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "tee",
+    "color": "#1f8a4c",
+    "trim": "#f4f4f0",
+    "cuff": "#1f8a4c",
+    "graphic": null
+   },
+   "pants": {
+    "style": "slacks",
+    "color": "#4a4d57",
+    "hem": "#4a4d57"
+   },
+   "shoes": {
+    "color": "#18191d",
+    "sole": "#2a2b30",
+    "toe": "#18191d",
+    "stripe": "#18191d",
+    "lace": "#18191d"
+   },
+   "face": {
+    "anime": true,
+    "iris": "#3a2416",
+    "freckles": false,
+    "lashes": false
+   }
+  },
+  "scale": 0.8
+ },
+ "pledge_student_a": {
+  "asset": "cast/meme/pledge_student_a",
+  "wear": {
+   "skin": "#a86f48",
+   "hair": "#1c1410",
+   "hairTip": null,
+   "hairRough": 0.7,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "tee",
+    "color": "#1f8a4c",
+    "trim": "#f4f4f0",
+    "cuff": "#1f8a4c",
+    "graphic": null
+   },
+   "pants": {
+    "style": "slacks",
+    "color": "#4a4d57",
+    "hem": "#4a4d57"
+   },
+   "shoes": {
+    "color": "#18191d",
+    "sole": "#2a2b30",
+    "toe": "#18191d",
+    "stripe": "#18191d",
+    "lace": "#18191d"
+   },
+   "face": {
+    "anime": true,
+    "iris": "#3a2416",
+    "freckles": false,
+    "lashes": false
+   }
+  },
+  "scale": 0.8
+ },
+ "pledge_student_b": {
+  "asset": "cast/meme/pledge_student_b",
+  "wear": {
+   "skin": "#9c6844",
+   "hair": "#1c1410",
+   "hairTip": null,
+   "hairRough": 0.7,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "tee",
+    "color": "#f4f4f0",
+    "trim": "#1f8a4c",
+    "cuff": "#f4f4f0",
+    "graphic": null
+   },
+   "pants": {
+    "style": "slacks",
+    "color": "#4a4d57",
+    "hem": "#4a4d57"
+   },
+   "shoes": {
+    "color": "#18191d",
+    "sole": "#2a2b30",
+    "toe": "#18191d",
+    "stripe": "#18191d",
+    "lace": "#18191d"
+   },
+   "face": {
+    "anime": true,
+    "iris": "#3a2416",
+    "freckles": false,
+    "lashes": false
+   }
+  },
+  "scale": 0.8
+ },
+ "pledge_student_c": {
+  "asset": "cast/meme/pledge_student_c",
+  "wear": {
+   "skin": "#b07850",
+   "hair": "#1c1410",
+   "hairTip": null,
+   "hairRough": 0.7,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "tee",
+    "color": "#1f8a4c",
+    "trim": "#f4f4f0",
+    "cuff": "#1f8a4c",
+    "graphic": null
+   },
+   "pants": {
+    "style": "slacks",
+    "color": "#2f6e46",
+    "hem": "#2f6e46"
+   },
+   "shoes": {
+    "color": "#18191d",
+    "sole": "#2a2b30",
+    "toe": "#18191d",
+    "stripe": "#18191d",
+    "lace": "#18191d"
+   },
+   "face": {
+    "anime": true,
+    "iris": "#3a2416",
+    "freckles": false,
+    "lashes": true
+   }
+  },
+  "scale": 0.8
+ },
+ "pledge_teacher": {
+  "asset": "cast/meme/pledge_teacher",
+  "wear": {
+   "skin": "#b17752",
+   "hair": "#141418",
+   "hairTip": null,
+   "hairRough": 0.8,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "coat",
+    "color": "#1c1c22",
+    "cuff": "#24242c",
+    "collar": "#1c1c22",
+    "graphic": null
+   },
+   "pants": {
+    "style": "slacks",
+    "color": "#1c1c22",
+    "hem": "#1c1c22"
+   },
+   "shoes": {
+    "color": "#141418",
+    "sole": "#222228",
+    "toe": "#141418",
+    "stripe": "#141418",
+    "lace": "#141418"
+   },
+   "face": {
+    "anime": true,
+    "iris": "#4a2a18",
+    "freckles": false,
+    "lashes": true
+   }
+  },
+  "scale": 1.0
+ }
+}

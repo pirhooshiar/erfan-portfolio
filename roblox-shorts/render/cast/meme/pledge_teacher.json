@@ -1,0 +1,75 @@
+{
+ "id": "pledge_teacher",
+ "name": "Teacher",
+ "series": "meme_pledge",
+ "look": "Medium-brown skin, black hijab framing the face and draped over the shoulders, long black abaya, black flat shoes, warm brown eyes with lashes. Holds a handheld microphone.",
+ "build": {
+  "scale": 1.0,
+  "body": {
+   "soft": true,
+   "shoes": "flat",
+   "legs": "long",
+   "cuffs": true,
+   "head": 1.04
+  },
+  "hair": {
+   "style": "bald"
+  },
+  "garments": [
+   {
+    "type": "abaya",
+    "color": "#1c1c22"
+   },
+   {
+    "type": "hijab",
+    "color": "#141418",
+    "rough": 0.8
+   }
+  ],
+  "accessories": []
+ },
+ "wear": {
+  "skin": "#b17752",
+  "hair": "#141418",
+  "hairTip": null,
+  "hairRough": 0.8,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "coat",
+   "color": "#1c1c22",
+   "cuff": "#24242c",
+   "collar": "#1c1c22",
+   "graphic": null
+  },
+  "pants": {
+   "style": "slacks",
+   "color": "#1c1c22",
+   "hem": "#1c1c22"
+  },
+  "shoes": {
+   "color": "#141418",
+   "sole": "#222228",
+   "toe": "#141418",
+   "stripe": "#141418",
+   "lace": "#141418"
+  },
+  "face": {
+   "anime": true,
+   "iris": "#4a2a18",
+   "freckles": false,
+   "lashes": true
+  }
+ },
+ "faces": {
+  "neutral": "neutral",
+  "happy": "happy",
+  "laugh": "squint_laugh",
+  "shocked": "huge_shock",
+  "sad": "teary",
+  "angry": "rage",
+  "smug": "chill_smirk",
+  "scared": "sweat_nervous",
+  "determined": "fired_up"
+ }
+}
