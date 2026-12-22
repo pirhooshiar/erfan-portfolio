@@ -52,7 +52,8 @@
    ],
    "color": "#ff7a30",
    "intensity": 10,
-   "dist": 8
+   "dist": 8,
+   "accent": true
   }
  ],
  "props": [

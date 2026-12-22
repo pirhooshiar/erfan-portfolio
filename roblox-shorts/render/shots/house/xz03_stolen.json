@@ -92,7 +92,8 @@
    ],
    "color": "#ffb040",
    "intensity": 70,
-   "dist": 40
+   "dist": 40,
+   "accent": true
   }
  ],
  "props": [

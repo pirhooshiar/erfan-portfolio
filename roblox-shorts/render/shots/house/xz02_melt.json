@@ -52,6 +52,47 @@
    ],
    "color": "#ffb040",
    "intensity": 60,
+   "dist": 30,
+   "accent": true
+  },
+  {
+   "pos": [
+    0,
+    6.44,
+    30
+   ],
+   "color": "#ffc060",
+   "intensity": 40.0,
+   "dist": 30
+  },
+  {
+   "pos": [
+    0,
+    3.24,
+    50
+   ],
+   "color": "#ffc060",
+   "intensity": 40.0,
+   "dist": 30
+  },
+  {
+   "pos": [
+    0,
+    0.04,
+    70
+   ],
+   "color": "#ffc060",
+   "intensity": 40.0,
+   "dist": 30
+  },
+  {
+   "pos": [
+    0,
+    -3.16,
+    90
+   ],
+   "color": "#ffc060",
+   "intensity": 40.0,
    "dist": 30
   }
  ],
@@ -244,5 +285,6 @@
   ],
   "handheld": 0.15,
   "bokeh": 0
- }
+ },
+ "polish": false
 }

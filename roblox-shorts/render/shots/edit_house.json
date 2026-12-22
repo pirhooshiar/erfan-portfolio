@@ -7,7 +7,7 @@
  ],
  "lines": [
   "In this town, if your family forgets you on Christmas Eve, your house defends you.",
-  "I'm Blokko. And this Christmas Eve, my family forgot me.",
+  "And this Christmas Eve, my family forgot me.",
   "Mom counted the presents. Dad counted the cookies.",
   "Nobody counted me.",
   "I woke up in my attic fort. The car was gone. The whole street was dark.",
@@ -50,7 +50,7 @@
   "I said, \"It's okay. The house didn't.\"",
   "In this town, your family might forget you. Your house won't.",
   "That night I said it like always. \"Goodnight, house.\"",
-  "And for the first time, it said it back. \"Goodnight, Blokko.\""
+  "And for the first time, it said it back. \"Goodnight, buddy.\""
  ],
  "voice": {
   "segments": [
@@ -62,13 +62,13 @@
  },
  "shots": [
   {
-   "file": "xa01_house.mp4",
-   "dur": 0.9333,
+   "file": "xa00_hook.mp4",
+   "dur": 0.8,
    "in": "cut"
   },
   {
    "file": "xa02_forgets.mp4",
-   "dur": 1.5,
+   "dur": 1.6333,
    "in": "cut"
   },
   {
@@ -781,7 +781,6 @@
    "HOUSE": "#ffcd40",
    "HOUSE.": "#ffcd40",
    "DEFENDS": "#ffcd40",
-   "BLOKKO": "#ff5a4a",
    "FORGOT": "#8fd8ff",
    "FORGETS": "#8fd8ff",
    "SNEAKLINGS": "#9fe8ff",
@@ -811,7 +810,8 @@
    "CHRISTMAS": "#7aff8a",
    "TURN": "#ff9a3a",
    "WON'T": "#ffcd40",
-   "DIDN'T": "#ffcd40"
+   "DIDN'T": "#ffcd40",
+   "BUDDY": "#ffcd40"
   }
  },
  "cards": [
@@ -859,6 +859,18 @@
     {
      "text": "12:30 AM",
      "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 112.5,
+   "t1": 113.5,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "🏠 or 🎁?",
+     "size": 110,
      "color": "#ffffff"
     }
    ]

@@ -43,6 +43,16 @@
    "color": "#ffd08a",
    "intensity": 16,
    "dist": 8
+  },
+  {
+   "pos": [
+    -3.6,
+    6.4,
+    -7.4
+   ],
+   "color": "#ff7ab0",
+   "intensity": 10,
+   "dist": 6
   }
  ],
  "props": [
@@ -212,5 +222,6 @@
   "handheld": 0.06,
   "focus": "blokko.Head",
   "bokeh": 0
- }
+ },
+ "polish": false
 }

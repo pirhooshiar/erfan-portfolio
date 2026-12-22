@@ -22,7 +22,8 @@
    ],
    "color": "#5a7aff",
    "intensity": 16,
-   "dist": 14
+   "dist": 14,
+   "accent": true
   },
   {
    "pos": [
@@ -31,7 +32,7 @@
     -7.6
    ],
    "color": "#ff7a30",
-   "intensity": 18,
+   "intensity": 12,
    "dist": 8,
    "keys": [
     {
@@ -75,6 +76,36 @@
      "v": 0.0
     }
    ]
+  },
+  {
+   "pos": [
+    5.0,
+    7.0,
+    -7.6
+   ],
+   "color": "#7ab8ff",
+   "intensity": 34,
+   "dist": 18
+  },
+  {
+   "pos": [
+    -6.0,
+    5.0,
+    -5.0
+   ],
+   "color": "#9fd0ff",
+   "intensity": 22,
+   "dist": 16
+  },
+  {
+   "pos": [
+    2.0,
+    10.0,
+    6.0
+   ],
+   "color": "#6a8aff",
+   "intensity": 16,
+   "dist": 22
   }
  ],
  "props": [
@@ -199,5 +230,6 @@
   ],
   "handheld": 0.06,
   "bokeh": 0
- }
+ },
+ "polish": false
 }

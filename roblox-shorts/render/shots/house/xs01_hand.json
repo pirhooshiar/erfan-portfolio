@@ -52,7 +52,8 @@
    ],
    "color": "#9fd0ff",
    "intensity": 14,
-   "dist": 8
+   "dist": 8,
+   "accent": true
   }
  ],
  "props": [
@@ -177,7 +178,7 @@
    "pos": [
     -13.0,
     0,
-    7.0
+    8.1
    ],
    "rotY": -90,
    "blink": true,
@@ -237,5 +238,6 @@
   ],
   "handheld": 0.08,
   "bokeh": 0
- }
+ },
+ "polish": false
 }

@@ -82,7 +82,8 @@
    ],
    "color": "#ffc060",
    "intensity": 40.0,
-   "dist": 30
+   "dist": 30,
+   "accent": true
   },
   {
    "pos": [
@@ -92,7 +93,8 @@
    ],
    "color": "#ffc060",
    "intensity": 40.0,
-   "dist": 30
+   "dist": 30,
+   "accent": true
   },
   {
    "pos": [
@@ -102,7 +104,8 @@
    ],
    "color": "#ffc060",
    "intensity": 40.0,
-   "dist": 30
+   "dist": 30,
+   "accent": true
   },
   {
    "pos": [
@@ -112,7 +115,8 @@
    ],
    "color": "#ffc060",
    "intensity": 40.0,
-   "dist": 30
+   "dist": 30,
+   "accent": true
   },
   {
    "pos": [
@@ -122,7 +126,8 @@
    ],
    "color": "#ffc060",
    "intensity": 40.0,
-   "dist": 30
+   "dist": 30,
+   "accent": true
   },
   {
    "pos": [
@@ -132,7 +137,8 @@
    ],
    "color": "#ffc060",
    "intensity": 40.0,
-   "dist": 30
+   "dist": 30,
+   "accent": true
   },
   {
    "pos": [
@@ -142,7 +148,8 @@
    ],
    "color": "#ffc060",
    "intensity": 40.0,
-   "dist": 30
+   "dist": 30,
+   "accent": true
   },
   {
    "pos": [
@@ -152,7 +159,8 @@
    ],
    "color": "#ffc060",
    "intensity": 40.0,
-   "dist": 30
+   "dist": 30,
+   "accent": true
   },
   {
    "pos": [
@@ -162,7 +170,8 @@
    ],
    "color": "#ffc060",
    "intensity": 40.0,
-   "dist": 30
+   "dist": 30,
+   "accent": true
   }
  ],
  "props": [
