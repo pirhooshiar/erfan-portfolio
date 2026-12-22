@@ -1,0 +1,226 @@
+{
+ "name": "hj04_grownups",
+ "duration": 1.2,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "honey/woods",
+ "light": "night_town",
+ "ground": false,
+ "dress": false,
+ "t_start": 42.2,
+ "t_end": 43.1,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -4.5,
+    4.9,
+    8.2
+   ],
+   "color": "#ffb040",
+   "intensity": 34,
+   "dist": 16
+  },
+  {
+   "pos": [
+    4.5,
+    4.9,
+    8.2
+   ],
+   "color": "#ffb040",
+   "intensity": 34,
+   "dist": 16
+  },
+  {
+   "pos": [
+    0,
+    7,
+    -4
+   ],
+   "color": "#a07aff",
+   "intensity": 26,
+   "dist": 26
+  }
+ ],
+ "actors": [
+  {
+   "id": "xa0",
+   "asset": "cast/crowd_02",
+   "pos": [
+    -9.0,
+    0,
+    11.0
+   ],
+   "rotY": -180,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "scared"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.7000000000000002,
+   "props": [
+    {
+     "asset": "honey/lantern",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -1.9,
+      0.0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xa1",
+   "asset": "cast/crowd_10",
+   "pos": [
+    -3.6,
+    0,
+    12.4
+   ],
+   "rotY": -180,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    },
+    {
+     "t": 0.5,
+     "pose": "recoil",
+     "blend": 0.6
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "nervous_sweat"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.17999999999999972,
+   "props": []
+  },
+  {
+   "id": "xa2",
+   "asset": "cast/crowd_08",
+   "pos": [
+    3.0,
+    0,
+    11.0
+   ],
+   "rotY": -180,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "scared"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.6600000000000001,
+   "props": [
+    {
+     "asset": "honey/lantern",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -1.9,
+      0.0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xa3",
+   "asset": "cast/crowd_06",
+   "pos": [
+    8.6,
+    0,
+    12.4
+   ],
+   "rotY": -180,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "sad"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.1399999999999988,
+   "props": []
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     0.0,
+     4.8,
+     -4.0
+    ],
+    "target": [
+     0.0,
+     3.8,
+     12.0
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 1.2,
+    "pos": [
+     0.0,
+     4.74,
+     -3.0
+    ],
+    "target": [
+     0.0,
+     3.8,
+     12.0
+    ],
+    "fov": 50,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.15,
+  "bokeh": 0
+ }
+}

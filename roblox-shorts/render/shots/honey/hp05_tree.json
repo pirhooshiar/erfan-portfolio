@@ -1,0 +1,146 @@
+{
+ "name": "hp05_tree",
+ "duration": 1.08,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "honey/woods",
+ "light": "sky_storm",
+ "ground": false,
+ "dress": false,
+ "t_start": 83.32,
+ "t_end": 84.1,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    6,
+    -70
+   ],
+   "color": "#b49aff",
+   "intensity": 26,
+   "dist": 30
+  },
+  {
+   "pos": [
+    -2,
+    6,
+    -50
+   ],
+   "color": "#5ae0e0",
+   "intensity": 12,
+   "dist": 20
+  }
+ ],
+ "actors": [
+  {
+   "id": "kai",
+   "asset": "cast/kai",
+   "wear": {
+    "skin": "#e9b48f",
+    "hair": "#dde1e8",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f08a1e",
+    "acc2": "#17181d",
+    "top": {
+     "style": "zip_jacket",
+     "color": "#17181d",
+     "stripe": "#f08a1e",
+     "tee": "#f4f4f2",
+     "cuff": "#1f2026",
+     "collar": "#1d1e24"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#3a3f4a",
+     "hem": "#353a44"
+    },
+    "shoes": {
+     "color": "#f08a1e",
+     "sole": "#f6f2ea",
+     "toe": "#ff9d3a",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    2.2,
+    0,
+    -57.0
+   ],
+   "rotY": -150,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "point_side"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 30,
+     "pitch": 0
+    },
+    {
+     "t": 0.6,
+     "yaw": -20,
+     "pitch": 0
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "determined"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "kai.Head",
+    "off": [
+     0.0,
+     -0.55,
+     0
+    ],
+    "orbit": [
+     -165,
+     5.0,
+     6.0
+    ],
+    "fov": 40
+   },
+   {
+    "t": 1.08,
+    "look": "kai.Head",
+    "off": [
+     0.0,
+     -0.55,
+     0
+    ],
+    "orbit": [
+     -165,
+     5.0,
+     5.4
+    ],
+    "fov": 40,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.12,
+  "focus": "kai.Head",
+  "bokeh": 0
+ }
+}

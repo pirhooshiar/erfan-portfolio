@@ -1,0 +1,161 @@
+{
+ "name": "hd04_who_says_no",
+ "duration": 1.48,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "honey/cafeteria",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 14.12,
+ "t_end": 15.3,
+ "saturation": 0.1,
+ "actors": [
+  {
+   "id": "kai",
+   "asset": "cast/kai",
+   "wear": {
+    "skin": "#e9b48f",
+    "hair": "#dde1e8",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f08a1e",
+    "acc2": "#17181d",
+    "top": {
+     "style": "zip_jacket",
+     "color": "#17181d",
+     "stripe": "#f08a1e",
+     "tee": "#f4f4f2",
+     "cuff": "#1f2026",
+     "collar": "#1d1e24"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#3a3f4a",
+     "hem": "#353a44"
+    },
+    "shoes": {
+     "color": "#f08a1e",
+     "sole": "#f6f2ea",
+     "toe": "#ff9d3a",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -2.5,
+    0.0,
+    3.0
+   ],
+   "rotY": 90,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cool_stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "smug_grin"
+    },
+    {
+     "t": 0.65,
+     "face": "wink"
+    }
+   ]
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 33,
+   "n": 12,
+   "area": [
+    -15,
+    -7.2,
+    4,
+    -3.8
+   ],
+   "face": [
+    0,
+    3
+   ],
+   "poses": [
+    "cheer",
+    "clap",
+    "cheer_one"
+   ],
+   "faces": [
+    "yell_happy",
+    "starry_eyes",
+    "big_laugh"
+   ],
+   "pitch": -2,
+   "bodies": [
+    "cast/crowd_02",
+    "cast/crowd_03",
+    "cast/crowd_04",
+    "cast/crowd_05",
+    "cast/crowd_06",
+    "cast/crowd_07",
+    "cast/crowd_08",
+    "cast/crowd_09",
+    "cast/crowd_10",
+    "cast/crowd_12"
+   ],
+   "spacing": 3.4,
+   "avoid": [],
+   "scale": [
+    0.8,
+    0.98
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "kai.Head",
+    "off": [
+     0.0,
+     -1.3,
+     0
+    ],
+    "orbit": [
+     40,
+     5.0,
+     9.6
+    ],
+    "fov": 42
+   },
+   {
+    "t": 1.48,
+    "look": "kai.Head",
+    "off": [
+     0.0,
+     -1.3,
+     0
+    ],
+    "orbit": [
+     40,
+     5.0,
+     8.6
+    ],
+    "fov": 42,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.15,
+  "focus": "kai.Head",
+  "bokeh": 0
+ }
+}

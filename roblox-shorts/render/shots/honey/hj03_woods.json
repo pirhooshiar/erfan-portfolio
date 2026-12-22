@@ -1,0 +1,105 @@
+{
+ "name": "hj03_woods",
+ "duration": 1.18,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "honey/woods",
+ "light": "sky_storm",
+ "ground": false,
+ "dress": false,
+ "t_start": 41.32,
+ "t_end": 42.2,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -4.5,
+    4.9,
+    8.2
+   ],
+   "color": "#ffb040",
+   "intensity": 34,
+   "dist": 16
+  },
+  {
+   "pos": [
+    4.5,
+    4.9,
+    8.2
+   ],
+   "color": "#ffb040",
+   "intensity": 34,
+   "dist": 16
+  },
+  {
+   "pos": [
+    0,
+    7,
+    -4
+   ],
+   "color": "#a07aff",
+   "intensity": 26,
+   "dist": 26
+  },
+  {
+   "pos": [
+    0,
+    6,
+    -10
+   ],
+   "color": "#b49aff",
+   "intensity": 24,
+   "dist": 26
+  },
+  {
+   "pos": [
+    0,
+    5,
+    -30
+   ],
+   "color": "#5ae0e0",
+   "intensity": 20,
+   "dist": 26
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     0.0,
+     5.0,
+     22.0
+    ],
+    "target": [
+     0.0,
+     6.0,
+     -12.0
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 1.18,
+    "pos": [
+     0.0,
+     5.09,
+     19.0
+    ],
+    "target": [
+     0.0,
+     6.0,
+     -12.0
+    ],
+    "fov": 50,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.1,
+  "bokeh": 0
+ }
+}

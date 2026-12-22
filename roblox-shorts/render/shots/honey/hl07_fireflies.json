@@ -1,0 +1,274 @@
+{
+ "name": "hl07_fireflies",
+ "duration": 1.1,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "honey/woods",
+ "light": "sky_storm",
+ "ground": false,
+ "dress": false,
+ "t_start": 59.4,
+ "t_end": 60.2,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    6,
+    -10
+   ],
+   "color": "#b49aff",
+   "intensity": 24,
+   "dist": 26
+  },
+  {
+   "pos": [
+    0,
+    5,
+    -30
+   ],
+   "color": "#5ae0e0",
+   "intensity": 20,
+   "dist": 26
+  },
+  {
+   "pos": [
+    -4.5,
+    3.0,
+    -25.0
+   ],
+   "color": "#c8ff60",
+   "intensity": 18,
+   "dist": 10
+  }
+ ],
+ "props": [
+  {
+   "id": "eyes",
+   "asset": "honey/eyes",
+   "pos": [
+    -5.0,
+    0,
+    -26.2
+   ],
+   "rot": [
+    0,
+    40,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      -5.0,
+      0,
+      -26.2
+     ],
+     "rot": [
+      0,
+      40,
+      0
+     ]
+    },
+    {
+     "t": 0.25,
+     "pos": [
+      -5.0,
+      0,
+      -26.2
+     ],
+     "rot": [
+      0,
+      40,
+      0
+     ]
+    },
+    {
+     "t": 0.3,
+     "pos": [
+      -5.0,
+      -20,
+      -26.2
+     ],
+     "rot": [
+      0,
+      40,
+      0
+     ]
+    },
+    {
+     "t": 1.1,
+     "pos": [
+      -5.0,
+      -20,
+      -26.2
+     ],
+     "rot": [
+      0,
+      40,
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "blokko",
+   "asset": "cast/blokko",
+   "wear": {
+    "skin": "#e9b98e",
+    "hair": "#6b3e22",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#d23a2e",
+     "string": "#b82a20",
+     "cuff": "#b83026"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3e5f9a"
+    },
+    "shoes": {
+     "color": "#f4f4f2",
+     "sole": "#e8e6e0",
+     "toe": "#ffffff",
+     "stripe": "#e8352c",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    0.4,
+    0,
+    -22.4
+   ],
+   "rotY": -125.1,
+   "blink": true,
+   "idle": 1.0,
+   "props": [
+    {
+     "asset": "honey/lantern",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -1.9,
+      0.0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 10
+    }
+   ],
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "shocked"
+    }
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.28,
+   "pos": [
+    -5.6,
+    1.6,
+    -26.2
+   ],
+   "color": "#e8ff8a",
+   "n": 14,
+   "size": 0.12,
+   "spread": 2.2,
+   "life": 2.0
+  },
+  {
+   "t": 0.28,
+   "pos": [
+    -4.4,
+    2.1,
+    -26.0
+   ],
+   "color": "#e8ff8a",
+   "n": 14,
+   "size": 0.12,
+   "spread": 2.2,
+   "life": 2.0
+  },
+  {
+   "t": 0.28,
+   "pos": [
+    -3.8,
+    1.4,
+    -26.2
+   ],
+   "color": "#e8ff8a",
+   "n": 14,
+   "size": 0.12,
+   "spread": 2.2,
+   "life": 2.0
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -1.2,
+     4.4,
+     -12.0
+    ],
+    "target": [
+     -1.6,
+     2.6,
+     -25.0
+    ],
+    "fov": 54,
+    "roll": 0
+   },
+   {
+    "t": 1.1,
+    "pos": [
+     -1.23,
+     4.26,
+     -12.99
+    ],
+    "target": [
+     -1.6,
+     2.6,
+     -25.0
+    ],
+    "fov": 54,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.12,
+  "bokeh": 0
+ }
+}

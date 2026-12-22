@@ -1,0 +1,847 @@
+{
+ "name": "honey_cup",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "lines": [
+  "In this town, at ten, you drink one cup. Kai drank the honey. Now he's scared of nothing.",
+  "Monday, he sang the school song alone. On the roof. Into a megaphone.",
+  "Tuesday, he ate the cafeteria's green stew. Then asked for seconds.",
+  "Wednesday, he asked Nova to the winter dance. In front of the whole school.",
+  "She said yes. Because who says no to that?",
+  "Me? I drank the other cup. Plain water.",
+  "I'm still scared of the dark. Of geese. Of the lunch lady's cough.",
+  "Almost every kid picks honey. Everybody wanted to be Kai. Honestly? So did I.",
+  "The day Kai drank it, the old Cup Keeper whispered one thing.",
+  "\"It only takes your fear. Just yours.\"",
+  "Kai laughed. So did I. We forgot all about it.",
+  "Then Kai's brave stuff started getting weird.",
+  "He petted the Mayor's goat. The one that bites. It bit.",
+  "When the fog bell rang, every kid ran home. Kai stayed out.",
+  "And one night, Kai didn't come home at all.",
+  "His mom found his shoes at the edge of the Fog Woods.",
+  "Nobody goes in there. Not even grown-ups.",
+  "Fear is what tells you to come home. Kai didn't have any left.",
+  "The whole town stood at the trees. Nobody moved.",
+  "Then Kai's mom looked at me. Of all people. Me.",
+  "I was the most scared kid in town. My knees were knocking.",
+  "And I walked in anyway.",
+  "The fog was so thick I couldn't see my own hands.",
+  "Something hooted. An owl. Probably. I screamed anyway.",
+  "Glowing eyes in the bushes. Fireflies. I screamed again.",
+  "Then the ground disappeared.",
+  "I slid into a hole full of roots and mud. My lantern went out.",
+  "Something big walked past the hole. Very slowly.",
+  "So I did the one thing I'm really good at. I got scared. Out loud.",
+  "\"KAI!\"",
+  "Far away in the fog, someone stopped walking.",
+  "Kai told me later, his stomach dropped. His hands shook. He was scared.",
+  "Not for himself. For me.",
+  "The cup never touched the fear you feel for someone else.",
+  "That kind makes you run toward.",
+  "He followed my voice through the fog, tree by tree.",
+  "He grabbed my hoodie and pulled me out of the mud.",
+  "Then he said three words he hadn't said since his birthday. \"Let's go home.\"",
+  "We walked out side by side. Both of us shaking.",
+  "The whole town cheered. Kai's mom hugged him so hard his feet left the ground.",
+  "Even the goat looked relieved.",
+  "Next morning, Kai knocked on my door holding two cups.",
+  "\"Plain water,\" he said. \"I'm keeping the scared stuff now. All of it.\"",
+  "A week later, Tim turned ten. He stared at the honey for a long, long time.",
+  "Then he picked plain.",
+  "But today, Rex turns ten.",
+  "He's been practicing his brave face all week.",
+  "And he's reaching for the honey."
+ ],
+ "voice": {
+  "segments": [
+   [
+    0.0,
+    110.32
+   ]
+  ]
+ },
+ "shots": [
+  {
+   "file": "ha01_cups.mp4",
+   "dur": 1.8667,
+   "in": "cut"
+  },
+  {
+   "file": "ha02_kai_drinks.mp4",
+   "dur": 0.9,
+   "in": "cut"
+  },
+  {
+   "file": "ha03_fearless.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "hb01_roof.mp4",
+   "dur": 1.8666,
+   "in": "cut"
+  },
+  {
+   "file": "hb02_kids_look.mp4",
+   "dur": 0.5667,
+   "in": "cut"
+  },
+  {
+   "file": "hb03_megaphone.mp4",
+   "dur": 0.9,
+   "in": "cut"
+  },
+  {
+   "file": "hc01_stew.mp4",
+   "dur": 1.4667,
+   "in": "cut"
+  },
+  {
+   "file": "hc02_eats.mp4",
+   "dur": 0.7666,
+   "in": "cut"
+  },
+  {
+   "file": "hc03_seconds.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "hd01_nova.mp4",
+   "dur": 2.0667,
+   "in": "cut"
+  },
+  {
+   "file": "hd02_whole_school.mp4",
+   "dur": 1.0333,
+   "in": "cut"
+  },
+  {
+   "file": "hd03_yes.mp4",
+   "dur": 0.7,
+   "in": "cut"
+  },
+  {
+   "file": "hd04_who_says_no.mp4",
+   "dur": 1.1667,
+   "in": "cut"
+  },
+  {
+   "file": "he01_me.mp4",
+   "dur": 1.2333,
+   "in": "cut"
+  },
+  {
+   "file": "he02_plain.mp4",
+   "dur": 0.6,
+   "in": "cut"
+  },
+  {
+   "file": "he03_dark.mp4",
+   "dur": 1.1,
+   "in": "cut"
+  },
+  {
+   "file": "he04_geese.mp4",
+   "dur": 0.5334,
+   "in": "cut"
+  },
+  {
+   "file": "he05_cough.mp4",
+   "dur": 1.1333,
+   "in": "cut"
+  },
+  {
+   "file": "hf01_line.mp4",
+   "dur": 1.2667,
+   "in": "cut"
+  },
+  {
+   "file": "hf02_everybody.mp4",
+   "dur": 1.2,
+   "in": "cut"
+  },
+  {
+   "file": "hf03_so_did_i.mp4",
+   "dur": 1.1,
+   "in": "cut"
+  },
+  {
+   "file": "hg01_keeper.mp4",
+   "dur": 1.8333,
+   "in": "cut"
+  },
+  {
+   "file": "hg02_whisper.mp4",
+   "dur": 0.8333,
+   "in": "cut"
+  },
+  {
+   "file": "hg03_only.mp4",
+   "dur": 1.0334,
+   "in": "cut"
+  },
+  {
+   "file": "hg04_just_yours.mp4",
+   "dur": 0.6666,
+   "in": "cut"
+  },
+  {
+   "file": "hg05_laugh.mp4",
+   "dur": 1.3,
+   "in": "cut"
+  },
+  {
+   "file": "hg06_forgot.mp4",
+   "dur": 0.9667,
+   "in": "cut"
+  },
+  {
+   "file": "hh01_weird.mp4",
+   "dur": 1.8333,
+   "in": "cut"
+  },
+  {
+   "file": "hh02_goat.mp4",
+   "dur": 1.0667,
+   "in": "cut"
+  },
+  {
+   "file": "hh03_bites.mp4",
+   "dur": 0.9333,
+   "in": "cut"
+  },
+  {
+   "file": "hh04_bit.mp4",
+   "dur": 0.5334,
+   "in": "cut"
+  },
+  {
+   "file": "hh05_bell.mp4",
+   "dur": 1.1,
+   "in": "cut"
+  },
+  {
+   "file": "hh06_run_home.mp4",
+   "dur": 1.1,
+   "in": "cut"
+  },
+  {
+   "file": "hh07_stayed.mp4",
+   "dur": 0.8666,
+   "in": "cut"
+  },
+  {
+   "file": "hi01_night_porch.mp4",
+   "dur": 0.7667,
+   "in": "cut"
+  },
+  {
+   "file": "hi02_mom_worried.mp4",
+   "dur": 0.9333,
+   "in": "cut"
+  },
+  {
+   "file": "hj01_shoes.mp4",
+   "dur": 1.1,
+   "in": "cut"
+  },
+  {
+   "file": "hj02_edge.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "hj03_woods.mp4",
+   "dur": 0.8667,
+   "in": "cut"
+  },
+  {
+   "file": "hj04_grownups.mp4",
+   "dur": 0.9,
+   "in": "cut"
+  },
+  {
+   "file": "hj05_fear.mp4",
+   "dur": 1.5,
+   "in": "cut"
+  },
+  {
+   "file": "hj06_none_left.mp4",
+   "dur": 1.0667,
+   "in": "cut"
+  },
+  {
+   "file": "hk01_town.mp4",
+   "dur": 1.5,
+   "in": "cut"
+  },
+  {
+   "file": "hk02_nobody_moved.mp4",
+   "dur": 0.6666,
+   "in": "cut"
+  },
+  {
+   "file": "hk03_mom_looks.mp4",
+   "dur": 0.9,
+   "in": "cut"
+  },
+  {
+   "file": "hk04_of_all.mp4",
+   "dur": 0.7,
+   "in": "cut"
+  },
+  {
+   "file": "hk05_me.mp4",
+   "dur": 0.7334,
+   "in": "cut"
+  },
+  {
+   "file": "hk06_most_scared.mp4",
+   "dur": 1.4666,
+   "in": "cut"
+  },
+  {
+   "file": "hk07_knees.mp4",
+   "dur": 0.8334,
+   "in": "cut"
+  },
+  {
+   "file": "hk08_walks_in.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "hl01_fog.mp4",
+   "dur": 0.8666,
+   "in": "cut"
+  },
+  {
+   "file": "hl02_hands.mp4",
+   "dur": 1.2334,
+   "in": "cut"
+  },
+  {
+   "file": "hl03_hoot.mp4",
+   "dur": 0.7,
+   "in": "cut"
+  },
+  {
+   "file": "hl04_owl.mp4",
+   "dur": 1.0333,
+   "in": "cut"
+  },
+  {
+   "file": "hl05_scream.mp4",
+   "dur": 0.8667,
+   "in": "cut"
+  },
+  {
+   "file": "hl06_eyes.mp4",
+   "dur": 1.2333,
+   "in": "cut"
+  },
+  {
+   "file": "hl07_fireflies.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  },
+  {
+   "file": "hl08_again.mp4",
+   "dur": 0.8667,
+   "in": "cut"
+  },
+  {
+   "file": "hm01_ground.mp4",
+   "dur": 1.1666,
+   "in": "cut"
+  },
+  {
+   "file": "hm02_slid.mp4",
+   "dur": 2.0334,
+   "in": "cut"
+  },
+  {
+   "file": "hm03_lantern.mp4",
+   "dur": 0.9666,
+   "in": "cut"
+  },
+  {
+   "file": "hm04_big.mp4",
+   "dur": 1.7667,
+   "in": "cut"
+  },
+  {
+   "file": "hm05_slowly.mp4",
+   "dur": 0.7333,
+   "in": "cut"
+  },
+  {
+   "file": "hn01_one_thing.mp4",
+   "dur": 1.5334,
+   "in": "cut"
+  },
+  {
+   "file": "hn02_got_scared.mp4",
+   "dur": 0.8666,
+   "in": "cut"
+  },
+  {
+   "file": "hn03_kai.mp4",
+   "dur": 1.0667,
+   "in": "cut"
+  },
+  {
+   "file": "hn04_far.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "hn05_stopped.mp4",
+   "dur": 1.0667,
+   "in": "cut"
+  },
+  {
+   "file": "ho01_stomach.mp4",
+   "dur": 1.7,
+   "in": "cut"
+  },
+  {
+   "file": "ho02_hands.mp4",
+   "dur": 0.8666,
+   "in": "cut"
+  },
+  {
+   "file": "ho03_scared.mp4",
+   "dur": 0.7334,
+   "in": "cut"
+  },
+  {
+   "file": "ho04_not_himself.mp4",
+   "dur": 0.5666,
+   "in": "cut"
+  },
+  {
+   "file": "ho05_for_me.mp4",
+   "dur": 0.6667,
+   "in": "cut"
+  },
+  {
+   "file": "hp01_cup.mp4",
+   "dur": 0.9667,
+   "in": "cut"
+  },
+  {
+   "file": "hp02_someone.mp4",
+   "dur": 1.5333,
+   "in": "cut"
+  },
+  {
+   "file": "hp03_run.mp4",
+   "dur": 1.4333,
+   "in": "cut"
+  },
+  {
+   "file": "hp04_follow.mp4",
+   "dur": 1.6,
+   "in": "cut"
+  },
+  {
+   "file": "hp05_tree.mp4",
+   "dur": 0.7667,
+   "in": "cut"
+  },
+  {
+   "file": "hq01_grab.mp4",
+   "dur": 0.8333,
+   "in": "cut"
+  },
+  {
+   "file": "hq02_pulled.mp4",
+   "dur": 0.9334,
+   "in": "cut"
+  },
+  {
+   "file": "hq03_three_words.mp4",
+   "dur": 2.2666,
+   "in": "cut"
+  },
+  {
+   "file": "hq04_lets_go.mp4",
+   "dur": 0.7,
+   "in": "cut"
+  },
+  {
+   "file": "hr01_side.mp4",
+   "dur": 1.3667,
+   "in": "cut"
+  },
+  {
+   "file": "hr02_shaking.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  },
+  {
+   "file": "hr03_cheer.mp4",
+   "dur": 1.1333,
+   "in": "cut"
+  },
+  {
+   "file": "hr04_hug.mp4",
+   "dur": 1.5,
+   "in": "cut"
+  },
+  {
+   "file": "hr05_feet.mp4",
+   "dur": 0.9334,
+   "in": "cut"
+  },
+  {
+   "file": "hr06_goat.mp4",
+   "dur": 1.3333,
+   "in": "cut"
+  },
+  {
+   "file": "hs01_morning.mp4",
+   "dur": 1.7,
+   "in": "cut"
+  },
+  {
+   "file": "hs02_two_cups.mp4",
+   "dur": 0.8667,
+   "in": "cut"
+  },
+  {
+   "file": "hs03_plain_water.mp4",
+   "dur": 1.2,
+   "in": "cut"
+  },
+  {
+   "file": "hs04_keeping.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  },
+  {
+   "file": "hs05_all_of_it.mp4",
+   "dur": 1.0333,
+   "in": "cut"
+  },
+  {
+   "file": "ht01_tim.mp4",
+   "dur": 1.5,
+   "in": "cut"
+  },
+  {
+   "file": "ht02_stare.mp4",
+   "dur": 1.3333,
+   "in": "cut"
+  },
+  {
+   "file": "ht03_long.mp4",
+   "dur": 0.6,
+   "in": "cut"
+  },
+  {
+   "file": "ht04_plain.mp4",
+   "dur": 0.9,
+   "in": "cut"
+  },
+  {
+   "file": "hu01_rex.mp4",
+   "dur": 1.3,
+   "in": "cut"
+  },
+  {
+   "file": "hu02_brave.mp4",
+   "dur": 1.1334,
+   "in": "cut"
+  },
+  {
+   "file": "hu03_all_week.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  },
+  {
+   "file": "hu04_reach.mp4",
+   "dur": 0.7,
+   "in": "cut"
+  },
+  {
+   "file": "hu05_honey.mp4",
+   "dur": 0.5666,
+   "in": "cut"
+  }
+ ],
+ "tail": 0.2,
+ "sfx": [
+  {
+   "kind": "chime",
+   "t": 2.52,
+   "vol": 0.4
+  },
+  {
+   "kind": "ting",
+   "t": 6.58,
+   "vol": 0.35
+  },
+  {
+   "kind": "ting",
+   "t": 9.9,
+   "vol": 0.35
+  },
+  {
+   "kind": "chime",
+   "t": 13.86,
+   "vol": 0.4
+  },
+  {
+   "kind": "ting",
+   "t": 16.6,
+   "vol": 0.35
+  },
+  {
+   "kind": "chime",
+   "t": 25.38,
+   "vol": 0.4
+  },
+  {
+   "kind": "click",
+   "t": 34.25,
+   "vol": 0.7
+  },
+  {
+   "kind": "chime",
+   "t": 35.02,
+   "vol": 0.55
+  },
+  {
+   "kind": "chime",
+   "t": 35.72,
+   "vol": 0.4
+  },
+  {
+   "kind": "click",
+   "t": 39.98,
+   "vol": 0.5
+  },
+  {
+   "kind": "ting",
+   "t": 55.94,
+   "vol": 0.35
+  },
+  {
+   "kind": "ting",
+   "t": 59.48,
+   "vol": 0.4
+  },
+  {
+   "kind": "click",
+   "t": 61.66,
+   "vol": 0.75
+  },
+  {
+   "kind": "click",
+   "t": 65.019,
+   "vol": 0.55
+  },
+  {
+   "kind": "ting",
+   "t": 70.84,
+   "vol": 0.45
+  },
+  {
+   "kind": "chime",
+   "t": 77.56,
+   "vol": 0.5
+  },
+  {
+   "kind": "chime",
+   "t": 81.4,
+   "vol": 0.45
+  },
+  {
+   "kind": "click",
+   "t": 84.28,
+   "vol": 0.6
+  },
+  {
+   "kind": "chime",
+   "t": 88.56,
+   "vol": 0.55
+  },
+  {
+   "kind": "chime",
+   "t": 91.82,
+   "vol": 0.5
+  },
+  {
+   "kind": "click",
+   "t": 96.9,
+   "vol": 0.55
+  },
+  {
+   "kind": "click",
+   "t": 97.08,
+   "vol": 0.55
+  },
+  {
+   "kind": "click",
+   "t": 97.26,
+   "vol": 0.55
+  },
+  {
+   "kind": "ting",
+   "t": 98.16,
+   "vol": 0.4
+  },
+  {
+   "kind": "ting",
+   "t": 105.42,
+   "vol": 0.45
+  },
+  {
+   "kind": "chime",
+   "t": 109.96,
+   "vol": 0.5
+  }
+ ],
+ "music": {
+  "volume": 0.16,
+  "start": 0
+ },
+ "captions": {
+  "y": 0.6,
+  "size": 104,
+  "colors": {
+   "HONEY": "#ffcd40",
+   "CUP": "#ffcd40",
+   "KAI": "#ff9a3a",
+   "KAI'S": "#ff9a3a",
+   "PLAIN": "#8fd8ff",
+   "WATER": "#8fd8ff",
+   "FOG": "#c8b8ff",
+   "WOODS": "#c8b8ff",
+   "SCARED": "#ff6a5a",
+   "FEAR": "#ff6a5a",
+   "NOVA": "#7affc8",
+   "REX": "#b8e05a",
+   "TIM": "#8fd8ff",
+   "GOAT": "#ffe2a0",
+   "GOAT.": "#ffe2a0",
+   "OWL": "#ffb070",
+   "FIREFLIES": "#e8ff8a",
+   "HOLE": "#e0a070",
+   "HOME": "#7affc8",
+   "NOTHING": "#b8c0d0",
+   "BELL": "#ffcd40",
+   "MEGAPHONE": "#ff9a3a",
+   "STEW": "#7aff6a",
+   "GEESE": "#ffffff",
+   "LANTERN": "#ffcd40",
+   "TOWARD": "#7affc8",
+   "ME": "#ff6a5a",
+   "BRAVE": "#ff9a3a"
+  }
+ },
+ "cards": [
+  {
+   "t0": 3.79,
+   "t1": 6.0,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "MONDAY",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 7.13,
+   "t1": 8.96,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "TUESDAY",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 10.37,
+   "t1": 12.36,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "WEDNESDAY",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 23.51,
+   "t1": 25.38,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "HIS 10TH BIRTHDAY",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 37.71,
+   "t1": 38.78,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "ONE NIGHT",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 95.93,
+   "t1": 97.64,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "NEXT MORNING",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 101.53,
+   "t1": 103.0,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "A WEEK LATER",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 105.99,
+   "t1": 107.16,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "TODAY",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "name": "hh03_bites",
+ "duration": 1.22,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "honey/square",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 33.0,
+ "t_end": 33.92,
+ "saturation": 0.1,
+ "props": [
+  {
+   "id": "goat",
+   "asset": "honey/goat",
+   "pos": [
+    25.4,
+    0.0,
+    22.0
+   ],
+   "rot": [
+    0,
+    -117.6,
+    0
+   ],
+   "swing": {
+    "axis": "y",
+    "amp": 6,
+    "hz": 1.4
+   }
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     21.0,
+     3.9,
+     16.0
+    ],
+    "target": [
+     25.0,
+     3.4,
+     21.8
+    ],
+    "fov": 44,
+    "roll": 0
+   },
+   {
+    "t": 1.22,
+    "pos": [
+     21.45,
+     3.84,
+     16.66
+    ],
+    "target": [
+     25.0,
+     3.4,
+     21.8
+    ],
+    "fov": 44,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.12,
+  "focus": [
+   25.0,
+   3.6,
+   21.6
+  ],
+  "bokeh": 0
+ }
+}

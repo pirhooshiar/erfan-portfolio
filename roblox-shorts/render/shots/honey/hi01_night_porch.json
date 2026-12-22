@@ -1,0 +1,148 @@
+{
+ "name": "hi01_night_porch",
+ "duration": 1.06,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "honey/porch",
+ "light": "night_town",
+ "ground": false,
+ "dress": false,
+ "t_start": 37.54,
+ "t_end": 38.3,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    9.5,
+    1
+   ],
+   "color": "#ffd8a0",
+   "intensity": 26,
+   "dist": 14
+  },
+  {
+   "pos": [
+    0,
+    6,
+    10
+   ],
+   "color": "#6a8aff",
+   "intensity": 16,
+   "dist": 24
+  }
+ ],
+ "actors": [
+  {
+   "id": "kmom",
+   "asset": "cast/jax_mom",
+   "wear": {
+    "skin": "#f1cdb0",
+    "hair": "#f2ead2",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "track",
+     "color": "#a9b8cc",
+     "trim": "#ffffff",
+     "cuff": "#8e98a8"
+    },
+    "pants": {
+     "style": "track",
+     "color": "#1f2128",
+     "trim": "#39b8ff"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#39b8ff",
+     "toe": "#eaf6ff",
+     "stripe": "#39b8ff",
+     "lace": "#39b8ff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": true
+    }
+   },
+   "pos": [
+    0.0,
+    0.6,
+    -2.4
+   ],
+   "rotY": 0,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cross_arms"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": -25,
+     "pitch": 0
+    },
+    {
+     "t": 0.8,
+     "yaw": 25,
+     "pitch": 0
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "sad"
+    },
+    {
+     "t": 0.33,
+     "face": "nervous_sweat"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     1.6,
+     4.8,
+     13.0
+    ],
+    "target": [
+     0.0,
+     3.8,
+     -2.0
+    ],
+    "fov": 46,
+    "roll": 0
+   },
+   {
+    "t": 1.06,
+    "pos": [
+     1.43,
+     4.69,
+     11.41
+    ],
+    "target": [
+     0.0,
+     3.8,
+     -2.0
+    ],
+    "fov": 46,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.12,
+  "focus": "kmom.Head",
+  "bokeh": 0
+ }
+}
