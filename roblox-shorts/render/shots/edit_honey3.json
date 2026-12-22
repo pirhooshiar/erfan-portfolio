@@ -1,0 +1,772 @@
+{
+ "name": "honey3",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "lines": [
+  "In this town, on your tenth birthday, you pick one cup. Honey takes away all your fear. Water lets you keep your fear.",
+  "Me? I picked water. I'm scared of everything.",
+  "My best friend Kai picked honey. Now he's scared of nothing.",
+  "And at first? It was awesome.",
+  "He jumped off the high dive. Backwards. Eyes closed.",
+  "He rode the Mega Coaster with no hands. Eating a hot dog.",
+  "He walked through the scariest haunted house in town. Laughing. The ghosts ran away.",
+  "The whole school chanted his name. \"Kai! Kai! Kai!\"",
+  "And me? I wouldn't even go down the kiddie slide.",
+  "I wished I'd picked honey too.",
+  "But then I noticed something. Kai didn't know when to stop.",
+  "He climbed the water tower. Just to wave.",
+  "When he scraped his knee, he just laughed and did it again.",
+  "That little voice that says \"stop\"? That's fear. Kai didn't have one anymore.",
+  "Then a kid at school said, \"Bet you won't cross the Broken Bridge.\"",
+  "The Broken Bridge hangs over Thunder Canyon. Half the boards are missing. The sign says, \"Do not cross.\"",
+  "Kai just smiled. \"Tomorrow. After school.\"",
+  "I didn't sleep all night.",
+  "Next day, the whole school was at the canyon. And a storm was rolling in.",
+  "Kai stepped onto the bridge. It swung. He didn't even hold the rope.",
+  "Halfway across, lightning hit the cliff. One rope snapped.",
+  "The bridge flipped sideways. Kai was hanging on by one hand.",
+  "And he was still smiling. He didn't know he should be scared.",
+  "Everybody screamed. Nobody moved.",
+  "My legs were shaking so hard, my shoes squeaked.",
+  "And I stepped onto the bridge anyway.",
+  "Being scared of everything makes you really, really careful.",
+  "I got down on my belly. I tested every board before I touched it.",
+  "Rotten. Skip. Rotten. Skip. Good one.",
+  "I held the rope so tight my hands hurt.",
+  "Kai yelled, \"Just run! It's faster!\"",
+  "Running is how you fall. Scared kids know that.",
+  "Inch by inch, I reached him. I grabbed his hoodie and pulled him up.",
+  "\"Do exactly what I do,\" I said. \"Slow. Scared. Careful.\"",
+  "We crawled back together. One board at a time.",
+  "Behind us, the whole middle of the bridge fell into the canyon.",
+  "We reached the edge. The whole school went wild.",
+  "Kai stared at the giant gap. \"I didn't even know I was in trouble.\"",
+  "Then he looked at me. \"You didn't save me by being brave. You saved me by being scared.\"",
+  "For the first time ever, I was glad I picked water.",
+  "Today, Rex turns ten.",
+  "Every kid is yelling, \"Honey! Honey!\"",
+  "But Rex is looking at me. The scared kid who crossed the Broken Bridge.",
+  "So I tell him what I'll tell you:"
+ ],
+ "voice": {
+  "segments": [
+   [
+    0.0,
+    99.26
+   ],
+   [
+    100.6,
+    106.34
+   ]
+  ]
+ },
+ "shots": [
+  {
+   "file": "n001_hook.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "n002_cups.mp4",
+   "dur": 1.2667,
+   "in": "whip"
+  },
+  {
+   "file": "n003_honey.mp4",
+   "dur": 1.2666,
+   "in": "cut"
+  },
+  {
+   "file": "n004_water.mp4",
+   "dur": 1.1667,
+   "in": "cut"
+  },
+  {
+   "file": "n005_me.mp4",
+   "dur": 1.8667,
+   "in": "cut"
+  },
+  {
+   "file": "n006_kai.mp4",
+   "dur": 1.3333,
+   "in": "cut"
+  },
+  {
+   "file": "n007_nothing.mp4",
+   "dur": 0.9667,
+   "in": "cut"
+  },
+  {
+   "file": "n008_awesome.mp4",
+   "dur": 1.2,
+   "in": "cut"
+  },
+  {
+   "file": "n009_dive.mp4",
+   "dur": 1.0666,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "n010_backwards.mp4",
+   "dur": 1.3334,
+   "in": "whip"
+  },
+  {
+   "file": "n011_coaster.mp4",
+   "dur": 1.8,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "n012_hotdog.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  },
+  {
+   "file": "n013_haunted.mp4",
+   "dur": 2.4,
+   "in": "cut"
+  },
+  {
+   "file": "n014_laugh.mp4",
+   "dur": 1.5,
+   "in": "cut"
+  },
+  {
+   "file": "n015_chant.mp4",
+   "dur": 1.5,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "n016_kaikai.mp4",
+   "dur": 1.3,
+   "in": "cut"
+  },
+  {
+   "file": "n017_andme.mp4",
+   "dur": 1.3,
+   "in": "cut"
+  },
+  {
+   "file": "n018_slide.mp4",
+   "dur": 0.7,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "n019_wished.mp4",
+   "dur": 1.1666,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "n020_noticed.mp4",
+   "dur": 1.1,
+   "in": "cut"
+  },
+  {
+   "file": "n021_stop.mp4",
+   "dur": 1.2334,
+   "in": "cut"
+  },
+  {
+   "file": "n022_tower.mp4",
+   "dur": 1.1,
+   "in": "cut"
+  },
+  {
+   "file": "n023_wave.mp4",
+   "dur": 0.6333,
+   "in": "cut"
+  },
+  {
+   "file": "n024_knee.mp4",
+   "dur": 0.8333,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "n025_again.mp4",
+   "dur": 1.3667,
+   "in": "cut"
+  },
+  {
+   "file": "n026_voice.mp4",
+   "dur": 1.8,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "n027_fear.mp4",
+   "dur": 0.6,
+   "in": "cut"
+  },
+  {
+   "file": "n028_none.mp4",
+   "dur": 1.1667,
+   "in": "cut"
+  },
+  {
+   "file": "n029_kid.mp4",
+   "dur": 0.9,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "n030_bet.mp4",
+   "dur": 1.3333,
+   "in": "cut"
+  },
+  {
+   "file": "n031_bridge.mp4",
+   "dur": 1.7333,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "n032_boards.mp4",
+   "dur": 0.9667,
+   "in": "cut"
+  },
+  {
+   "file": "n033_sign.mp4",
+   "dur": 1.4667,
+   "in": "cut"
+  },
+  {
+   "file": "n034_smiled.mp4",
+   "dur": 0.9,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "n035_tomorrow.mp4",
+   "dur": 1.0666,
+   "in": "cut"
+  },
+  {
+   "file": "n036_sleep.mp4",
+   "dur": 1.0,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "n037_canyon.mp4",
+   "dur": 1.7667,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "n038_storm.mp4",
+   "dur": 1.2333,
+   "in": "cut"
+  },
+  {
+   "file": "n039_step.mp4",
+   "dur": 1.2,
+   "in": "cut"
+  },
+  {
+   "file": "n040_swung.mp4",
+   "dur": 0.6,
+   "in": "cut"
+  },
+  {
+   "file": "n041_norope.mp4",
+   "dur": 1.1334,
+   "in": "cut"
+  },
+  {
+   "file": "n042_halfway.mp4",
+   "dur": 0.8666,
+   "in": "cut"
+  },
+  {
+   "file": "n043_bolt.mp4",
+   "dur": 1.0334,
+   "in": "whip"
+  },
+  {
+   "file": "n044_snap.mp4",
+   "dur": 0.9,
+   "in": "cut"
+  },
+  {
+   "file": "n045_flip.mp4",
+   "dur": 1.3,
+   "in": "whip"
+  },
+  {
+   "file": "n046_hang.mp4",
+   "dur": 1.7,
+   "in": "cut"
+  },
+  {
+   "file": "n047_smiling.mp4",
+   "dur": 1.1,
+   "in": "cut"
+  },
+  {
+   "file": "n048_should.mp4",
+   "dur": 1.2,
+   "in": "cut"
+  },
+  {
+   "file": "n049_screamed.mp4",
+   "dur": 0.9,
+   "in": "cut"
+  },
+  {
+   "file": "n050_nobody.mp4",
+   "dur": 0.7666,
+   "in": "cut"
+  },
+  {
+   "file": "n051_legs.mp4",
+   "dur": 1.3334,
+   "in": "cut"
+  },
+  {
+   "file": "n052_squeak.mp4",
+   "dur": 0.9,
+   "in": "cut"
+  },
+  {
+   "file": "n053_stepped.mp4",
+   "dur": 1.5,
+   "in": "cut"
+  },
+  {
+   "file": "n054_careful.mp4",
+   "dur": 2.4333,
+   "in": "cut"
+  },
+  {
+   "file": "n055_belly.mp4",
+   "dur": 1.0333,
+   "in": "cut"
+  },
+  {
+   "file": "n056_tested.mp4",
+   "dur": 1.6334,
+   "in": "cut"
+  },
+  {
+   "file": "n057_rotten.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  },
+  {
+   "file": "n058_skip.mp4",
+   "dur": 1.2,
+   "in": "cut"
+  },
+  {
+   "file": "n059_rope.mp4",
+   "dur": 1.7333,
+   "in": "cut"
+  },
+  {
+   "file": "n060_run.mp4",
+   "dur": 1.8667,
+   "in": "cut"
+  },
+  {
+   "file": "n061_fall.mp4",
+   "dur": 1.1,
+   "in": "cut"
+  },
+  {
+   "file": "n062_know.mp4",
+   "dur": 0.9666,
+   "in": "cut"
+  },
+  {
+   "file": "n063_inch.mp4",
+   "dur": 1.4,
+   "in": "cut"
+  },
+  {
+   "file": "n064_grab.mp4",
+   "dur": 1.3334,
+   "in": "whip"
+  },
+  {
+   "file": "n065_doexact.mp4",
+   "dur": 1.5333,
+   "in": "cut"
+  },
+  {
+   "file": "n066_slow.mp4",
+   "dur": 1.4667,
+   "in": "cut"
+  },
+  {
+   "file": "n067_crawl.mp4",
+   "dur": 1.1333,
+   "in": "cut"
+  },
+  {
+   "file": "n068_board.mp4",
+   "dur": 1.1,
+   "in": "cut"
+  },
+  {
+   "file": "n069_fell.mp4",
+   "dur": 1.7,
+   "in": "cut"
+  },
+  {
+   "file": "n070_canyon.mp4",
+   "dur": 0.9,
+   "in": "whip"
+  },
+  {
+   "file": "n071_edge.mp4",
+   "dur": 0.9,
+   "in": "cut"
+  },
+  {
+   "file": "n072_wild.mp4",
+   "dur": 1.2667,
+   "in": "whip"
+  },
+  {
+   "file": "n073_gap.mp4",
+   "dur": 1.4666,
+   "in": "cut"
+  },
+  {
+   "file": "n074_trouble.mp4",
+   "dur": 1.4334,
+   "in": "cut"
+  },
+  {
+   "file": "n075_looked.mp4",
+   "dur": 0.7666,
+   "in": "cut"
+  },
+  {
+   "file": "n076_save.mp4",
+   "dur": 1.6,
+   "in": "cut"
+  },
+  {
+   "file": "n077_scared.mp4",
+   "dur": 1.4334,
+   "in": "cut"
+  },
+  {
+   "file": "n078_water.mp4",
+   "dur": 2.1333,
+   "in": "cut"
+  },
+  {
+   "file": "n079_rex.mp4",
+   "dur": 1.3667,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "n080_honey.mp4",
+   "dur": 1.4,
+   "in": "cut"
+  },
+  {
+   "file": "n081_rexlooks.mp4",
+   "dur": 1.0666,
+   "in": "cut"
+  },
+  {
+   "file": "n082_scaredkid.mp4",
+   "dur": 1.8334,
+   "in": "cut"
+  },
+  {
+   "file": "n083_loop.mp4",
+   "dur": 1.4333,
+   "in": "cut"
+  }
+ ],
+ "tail": 0.2,
+ "sfx": [
+  {
+   "kind": "whoosh",
+   "t": 1.0,
+   "vol": 0.5
+  },
+  {
+   "kind": "chime",
+   "t": 2.34,
+   "vol": 0.4
+  },
+  {
+   "kind": "ting",
+   "t": 3.62,
+   "vol": 0.35
+  },
+  {
+   "kind": "chime",
+   "t": 7.64,
+   "vol": 0.45
+  },
+  {
+   "kind": "ting",
+   "t": 8.64,
+   "vol": 0.4
+  },
+  {
+   "kind": "whoosh",
+   "t": 11.12,
+   "vol": 0.45
+  },
+  {
+   "kind": "puff",
+   "t": 12.33,
+   "vol": 0.6
+  },
+  {
+   "kind": "creak",
+   "t": 13.0,
+   "vol": 0.35
+  },
+  {
+   "kind": "puff",
+   "t": 18.1,
+   "vol": 0.4
+  },
+  {
+   "kind": "murmur",
+   "t0": 19.7,
+   "t1": 21.84,
+   "vol": 0.5
+  },
+  {
+   "kind": "ting",
+   "t": 25.38,
+   "vol": 0.35
+  },
+  {
+   "kind": "thud",
+   "t": 27.24,
+   "vol": 0.3
+  },
+  {
+   "kind": "ting",
+   "t": 32.54,
+   "vol": 0.35
+  },
+  {
+   "kind": "chime",
+   "t": 37.16,
+   "vol": 0.35
+  },
+  {
+   "kind": "creak",
+   "t": 38.82,
+   "vol": 0.4
+  },
+  {
+   "kind": "murmur",
+   "t0": 44.7,
+   "t1": 47.2,
+   "vol": 0.35
+  },
+  {
+   "kind": "thud",
+   "t": 46.18,
+   "vol": 0.35
+  },
+  {
+   "kind": "creak",
+   "t": 48.56,
+   "vol": 0.6
+  },
+  {
+   "kind": "thud",
+   "t": 51.26,
+   "vol": 0.9
+  },
+  {
+   "kind": "ting",
+   "t": 51.26,
+   "vol": 0.5
+  },
+  {
+   "kind": "click",
+   "t": 52.54,
+   "vol": 0.8
+  },
+  {
+   "kind": "whoosh",
+   "t": 52.88,
+   "vol": 0.5
+  },
+  {
+   "kind": "creak",
+   "t": 53.38,
+   "vol": 0.7
+  },
+  {
+   "kind": "thud",
+   "t": 53.48,
+   "vol": 0.5
+  },
+  {
+   "kind": "murmur",
+   "t0": 58.26,
+   "t1": 59.16,
+   "vol": 0.6
+  },
+  {
+   "kind": "click",
+   "t": 61.72,
+   "vol": 0.5
+  },
+  {
+   "kind": "creak",
+   "t": 63.2,
+   "vol": 0.45
+  },
+  {
+   "kind": "puff",
+   "t": 69.02,
+   "vol": 0.55
+  },
+  {
+   "kind": "puff",
+   "t": 69.87,
+   "vol": 0.55
+  },
+  {
+   "kind": "ting",
+   "t": 70.32,
+   "vol": 0.45
+  },
+  {
+   "kind": "whoosh",
+   "t": 77.72,
+   "vol": 0.45
+  },
+  {
+   "kind": "thud",
+   "t": 77.88,
+   "vol": 0.4
+  },
+  {
+   "kind": "creak",
+   "t": 84.38,
+   "vol": 0.6
+  },
+  {
+   "kind": "whoosh",
+   "t": 86.0,
+   "vol": 0.5
+  },
+  {
+   "kind": "thud",
+   "t": 86.7,
+   "vol": 0.8
+  },
+  {
+   "kind": "murmur",
+   "t0": 87.98,
+   "t1": 89.14,
+   "vol": 0.7
+  },
+  {
+   "kind": "chime",
+   "t": 95.36,
+   "vol": 0.5
+  },
+  {
+   "kind": "ting",
+   "t": 97.64,
+   "vol": 0.4
+  },
+  {
+   "kind": "chime",
+   "t": 98.96,
+   "vol": 0.4
+  },
+  {
+   "kind": "murmur",
+   "t0": 99.26,
+   "t1": 100.76,
+   "vol": 0.55
+  },
+  {
+   "kind": "ting",
+   "t": 101.64,
+   "vol": 0.4
+  }
+ ],
+ "music": {
+  "volume": 0.16,
+  "start": 0
+ },
+ "captions": {
+  "y": 0.6,
+  "size": 104,
+  "colors": {
+   "HONEY": "#ffc030",
+   "HONEY.": "#ffc030",
+   "HONEY!": "#ffc030",
+   "HONEY!\"": "#ffc030",
+   "\"HONEY!": "#ffc030",
+   "WATER": "#5ac8ff",
+   "WATER.": "#5ac8ff",
+   "FEAR.": "#ff6a5a",
+   "SCARED": "#ff6a5a",
+   "SCARED.": "#ff6a5a",
+   "SCARED.\"": "#ff6a5a",
+   "\"SCARED.": "#ff6a5a",
+   "KAI": "#ffd34d",
+   "KAI!": "#ffd34d",
+   "\"KAI!": "#ffd34d",
+   "KAI!\"": "#ffd34d",
+   "REX": "#7affc8",
+   "BROKEN": "#c8a8ff",
+   "BRIDGE": "#c8a8ff",
+   "BRIDGE.": "#c8a8ff",
+   "BRIDGE.\"": "#c8a8ff",
+   "THUNDER": "#c8a8ff",
+   "CANYON.": "#c8a8ff",
+   "CANYON": "#c8a8ff",
+   "LIGHTNING": "#e8d8ff",
+   "SNAPPED.": "#ff8a3a",
+   "FLIPPED": "#ff8a3a",
+   "ROTTEN.": "#9a8a5a",
+   "SKIP.": "#7affc8",
+   "CAREFUL.": "#7affc8",
+   "CAREFUL.\"": "#7affc8",
+   "BRAVE.": "#ffd34d",
+   "TEN.": "#ffc030",
+   "TENTH": "#ffc030",
+   "NOTHING.": "#ffd34d",
+   "RUN!": "#ff6a5a",
+   "FALL.": "#ff6a5a",
+   "WILD.": "#ffd34d",
+   "STORM": "#c8a8ff"
+  }
+ },
+ "cards": [
+  {
+   "t0": 100.01,
+   "t1": 101.06,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "🍯 or 💧?",
+     "size": 110,
+     "color": "#ffffff"
+    }
+   ]
+  }
+ ]
+}

@@ -7,7 +7,7 @@
  },
  "pose_groups": {
   "airborne": "^(jump|fall|fall_ring|float|float_cross|hang|hang_two|climb|dive|pulled_up|hero_hover|power_up)$",
-  "seated": "^(sit.*|kneel.*|wrist_tug)$",
+  "seated": "^(sit.*|kneel.*|crawl|wrist_tug)$",
   "hug": "^(hug|sit_hug|hold_hands|take_hand|give_hand|pat|shake|carry|pulled_up|sit_pulled|reach_down|kneel_reach)$"
  },
  "emotional_faces": "^(crying|sad|scared|shocked|angry|relieved|gritted|determined|whisper|tired|awe|starry_eyes|big_laugh|yell_happy|shouting)$",

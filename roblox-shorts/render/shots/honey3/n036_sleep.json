@@ -1,0 +1,176 @@
+{
+ "name": "n036_sleep",
+ "duration": 1.32,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "ggd/room",
+ "light": "night_room",
+ "ground": false,
+ "dress": false,
+ "t_start": 43.12,
+ "t_end": 44.14,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -4.0,
+    7.0,
+    -6.5
+   ],
+   "color": "#9a7aff",
+   "intensity": 22,
+   "dist": 16
+  },
+  {
+   "pos": [
+    6,
+    5,
+    2
+   ],
+   "color": "#5a6aff",
+   "intensity": 10,
+   "dist": 16
+  },
+  {
+   "pos": [
+    -4.0,
+    7.0,
+    -8.0
+   ],
+   "color": "#c8b8ff",
+   "intensity": 40,
+   "dist": 18,
+   "keys": [
+    {
+     "t": 0,
+     "v": 0.0
+    },
+    {
+     "t": 0.42000000000000004,
+     "v": 0.0
+    },
+    {
+     "t": 0.45,
+     "v": 1.0
+    },
+    {
+     "t": 0.53,
+     "v": 0.25
+    },
+    {
+     "t": 0.5900000000000001,
+     "v": 0.9
+    },
+    {
+     "t": 0.9,
+     "v": 0.0
+    }
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "me",
+   "asset": "cast/v2/theo",
+   "wear": {
+    "skin": "#c68b62",
+    "hair": "#1c2650",
+    "hairTip": "#3f8cff",
+    "hairRough": 0.7,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#2f86d8",
+     "trim": "#5ab0f0"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#2a2d36"
+    },
+    "shoes": {
+     "color": "#1d1e24",
+     "sole": "#ffffff",
+     "toe": "#2a2b31",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#2f5fb0",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    4.6,
+    0.1,
+    -6.2
+   ],
+   "rotY": -40,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "sit_hug"
+    }
+   ],
+   "gait": false,
+   "look": [
+    {
+     "t": 0,
+     "yaw": -30,
+     "pitch": 6
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "sweat_nervous"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "me.Head",
+    "off": [
+     0.0,
+     -0.2,
+     0
+    ],
+    "orbit": [
+     -30,
+     1.79,
+     6.4
+    ],
+    "fov": 40
+   },
+   {
+    "t": 1.32,
+    "look": "me.Head",
+    "off": [
+     0.0,
+     -0.2,
+     0
+    ],
+    "orbit": [
+     -30,
+     1.79,
+     5.6000000000000005
+    ],
+    "fov": 40,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.05,
+  "focus": "me.Head",
+  "bokeh": 0
+ }
+}

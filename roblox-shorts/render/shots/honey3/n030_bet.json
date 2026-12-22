@@ -1,0 +1,136 @@
+{
+ "name": "n030_bet",
+ "duration": 1.62,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "honey/cafeteria",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 35.68,
+ "t_end": 37.0,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    11,
+    7,
+    -3.5
+   ],
+   "color": "#ffb060",
+   "intensity": 24,
+   "dist": 18
+  },
+  {
+   "pos": [
+    -6,
+    7,
+    4
+   ],
+   "color": "#8fd0ff",
+   "intensity": 10,
+   "dist": 18
+  }
+ ],
+ "actors": [
+  {
+   "id": "nova",
+   "asset": "cast/v2/nova",
+   "wear": {
+    "skin": "#f0c7a6",
+    "hair": "#121318",
+    "hairTip": "#8a4dff",
+    "hairRough": 0.7,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#f4f4f2",
+     "trim": "#e6e6e2"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#22252c"
+    },
+    "shoes": {
+     "color": "#ffd21f",
+     "sole": "#e0b010",
+     "toe": "#ffdc4a",
+     "stripe": "#e0b010",
+     "lace": "#e0b010"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#6b3fd1",
+     "freckles": false,
+     "lashes": true
+    }
+   },
+   "pos": [
+    2.5,
+    0.0,
+    3.0
+   ],
+   "rotY": -60,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "point"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "smirk_cool"
+    },
+    {
+     "t": 0.71,
+     "face": "skeptical"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "nova.Head",
+    "off": [
+     0.0,
+     -0.55,
+     0
+    ],
+    "orbit": [
+     -50,
+     5.0,
+     5.6
+    ],
+    "fov": 40
+   },
+   {
+    "t": 1.62,
+    "look": "nova.Head",
+    "off": [
+     0.0,
+     -0.55,
+     0
+    ],
+    "orbit": [
+     -50,
+     5.0,
+     4.699999999999999
+    ],
+    "fov": 40,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.08,
+  "focus": "nova.Head",
+  "bokeh": 0
+ }
+}

@@ -64,3 +64,11 @@ Use a **wide, high drone shot** looking down into Thunder Canyon in a storm. A l
 ## Voiceover preview
 
 This is ElevenLabs Adam (eleven_multilingual_v2, stability 0.65, similarity 0.75, style 0, speed 1.0, speaker boost), with the standard silence-trim plus pitch/tempo pass. The file is in the session scratchpad (`honey2/narration.mp3`), not in the repo. It waits for the owner's approval.
+
+## v3 final (owner notes of Dec 22, applied)
+
+- **No Blokko.** The narrator is "I". On screen he is cast v2 Theo in a water-blue tee (Theo is not a lead in any other episode this week; the leads are king = Leo, colors = Tim, forget = Zack). Kai stays Kai. Rex is the birthday kid at the end.
+- **Loop ending.** The last line is "So I tell him what I'll tell you:", which runs straight into line 1, "In this town, on your tenth birthday, you pick one cup."
+- **Cut:** the stop/go deal (the old weakest line) and "A fearless kid and a scared kid...". Line 2 is now "Me? I picked water. I'm scared of everything." The ending is "Today, Rex turns ten. Two cups are waiting on the table. / Every kid is yelling, 'Honey! Honey!' / But Rex is looking at me. The scared kid who crossed the Broken Bridge. / So I tell him what I'll tell you:"
+- **Length:** 463 words, 44 lines. The voiceover is ElevenLabs Adam, re-voiced once, with the standard ffmpeg chain: 106.3 s. The edit also cuts "Two cups are waiting on the table." through voice.segments, so the cut runs 105.2 s. The payoff ("You saved me by being scared.") lands about 9.5 s before the end, and the last 9 s are the Rex/loop tag.
+- **Pinned comment:** "Honey (no fear at all) or water (keep your fear)? Which cup are you picking on your tenth birthday? 🍯 or 💧"

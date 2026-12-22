@@ -1,0 +1,86 @@
+{
+ "name": "n032_boards",
+ "duration": 1.26,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "honey3/canyon",
+ "light": "sky_dusk",
+ "ground": false,
+ "dress": false,
+ "t_start": 38.74,
+ "t_end": 39.7,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    14,
+    26
+   ],
+   "color": "#c8a8ff",
+   "intensity": 26,
+   "dist": 46
+  }
+ ],
+ "props": [
+  {
+   "id": "bridge",
+   "asset": "honey3/bridge",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "swing": {
+    "axis": "z",
+    "amp": 1.5,
+    "hz": 0.7
+   }
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     0.6,
+     9.0,
+     16.0
+    ],
+    "target": [
+     0.0,
+     -2.0,
+     6.0
+    ],
+    "fov": 46,
+    "roll": 0
+   },
+   {
+    "t": 1.26,
+    "pos": [
+     0.4,
+     7.6,
+     13.0
+    ],
+    "target": [
+     0.0,
+     -2.4,
+     3.0
+    ],
+    "fov": 46,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.06,
+  "bokeh": 0
+ }
+}

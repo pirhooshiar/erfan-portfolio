@@ -1,0 +1,269 @@
+{
+ "name": "n038_storm",
+ "duration": 1.52,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "honey3/canyon",
+ "light": "sky_storm",
+ "ground": false,
+ "dress": false,
+ "t_start": 45.9,
+ "t_end": 47.12,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    14,
+    26
+   ],
+   "color": "#c8a8ff",
+   "intensity": 26,
+   "dist": 46
+  },
+  {
+   "pos": [
+    10,
+    6,
+    6
+   ],
+   "color": "#8a6aff",
+   "intensity": 22,
+   "dist": 34
+  },
+  {
+   "pos": [
+    -12,
+    -10,
+    0
+   ],
+   "color": "#6a4aff",
+   "intensity": 26,
+   "dist": 40
+  },
+  {
+   "pos": [
+    10,
+    40,
+    -90
+   ],
+   "color": "#e8d8ff",
+   "intensity": 80,
+   "dist": 220,
+   "keys": [
+    {
+     "t": 0,
+     "v": 0.0
+    },
+    {
+     "t": 0.31999999999999995,
+     "v": 0.0
+    },
+    {
+     "t": 0.35,
+     "v": 1.0
+    },
+    {
+     "t": 0.43,
+     "v": 0.25
+    },
+    {
+     "t": 0.49,
+     "v": 0.9
+    },
+    {
+     "t": 0.8,
+     "v": 0.0
+    },
+    {
+     "t": 0.77,
+     "v": 0.0
+    },
+    {
+     "t": 0.8,
+     "v": 0.8
+    },
+    {
+     "t": 1.05,
+     "v": 0.0
+    }
+   ]
+  }
+ ],
+ "props": [
+  {
+   "id": "bridge",
+   "asset": "honey3/bridge",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "swing": {
+    "axis": "z",
+    "amp": 2.5,
+    "hz": 0.7
+   }
+  },
+  {
+   "id": "bolt",
+   "asset": "honey3/bolt",
+   "pos": [
+    30,
+    -400.0,
+    -90
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      30,
+      -400.0,
+      -90
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.35,
+     "pos": [
+      30,
+      -10,
+      -90
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "cut": 1
+    },
+    {
+     "t": 0.55,
+     "pos": [
+      30,
+      -400.0,
+      -90
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "cut": 1
+    }
+   ],
+   "size": 2.2
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 1,
+   "n": 12,
+   "area": [
+    -14,
+    23,
+    14,
+    38
+   ],
+   "face": [
+    0,
+    0
+   ],
+   "poses": [
+    "look_up",
+    "look_up_stop"
+   ],
+   "faces": [
+    "scared",
+    "shocked",
+    "nervous_sweat",
+    "gasp",
+    "shocked_big"
+   ],
+   "pitch": -4,
+   "bodies": [
+    "cast/crowd_02",
+    "cast/crowd_03",
+    "cast/crowd_04",
+    "cast/crowd_05",
+    "cast/crowd_06",
+    "cast/crowd_07",
+    "cast/crowd_08",
+    "cast/crowd_09",
+    "cast/crowd_10",
+    "cast/crowd_12"
+   ],
+   "spacing": 3.4,
+   "avoid": [
+    [
+     0,
+     22.0,
+     4.0
+    ],
+    [
+     -5.5,
+     22.5,
+     2.5
+    ]
+   ],
+   "scale": [
+    0.8,
+    0.98
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -6.0,
+     9.0,
+     44.0
+    ],
+    "target": [
+     4.0,
+     18.0,
+     -40.0
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 1.52,
+    "pos": [
+     -5.76,
+     9.21,
+     42.03
+    ],
+    "target": [
+     4.0,
+     18.0,
+     -40.0
+    ],
+    "fov": 50,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.08,
+  "bokeh": 0
+ }
+}

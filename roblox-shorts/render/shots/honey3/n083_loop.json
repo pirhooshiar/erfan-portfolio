@@ -1,0 +1,194 @@
+{
+ "name": "n083_loop",
+ "duration": 1.72,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "honey/square",
+ "light": "golden_hour",
+ "ground": false,
+ "dress": false,
+ "t_start": 104.92,
+ "t_end": 106.34,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    8,
+    10
+   ],
+   "color": "#ffe0b0",
+   "intensity": 10,
+   "dist": 30
+  },
+  {
+   "pos": [
+    -0.9,
+    4.2,
+    -10.2
+   ],
+   "color": "#ffb030",
+   "intensity": 8,
+   "dist": 6
+  }
+ ],
+ "actors": [
+  {
+   "id": "me",
+   "asset": "cast/v2/theo",
+   "wear": {
+    "skin": "#c68b62",
+    "hair": "#1c2650",
+    "hairTip": "#3f8cff",
+    "hairRough": 0.7,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#2f86d8",
+     "trim": "#5ab0f0"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#2a2d36"
+    },
+    "shoes": {
+     "color": "#1d1e24",
+     "sole": "#ffffff",
+     "toe": "#2a2b31",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#2f5fb0",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    5.0,
+    0.0,
+    -2.0
+   ],
+   "rotY": 0,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "props": [
+    {
+     "asset": "honey/plain_cup",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -1.75,
+      0.35
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ]
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "smirk_cool"
+    },
+    {
+     "t": 1.13,
+     "face": "happy"
+    }
+   ],
+   "talk": [
+    [
+     0.08,
+     0.16,
+     1
+    ],
+    [
+     0.26,
+     0.34,
+     1
+    ],
+    [
+     0.36,
+     0.48,
+     1
+    ],
+    [
+     0.5,
+     0.62,
+     1
+    ],
+    [
+     0.66,
+     0.74,
+     1
+    ],
+    [
+     0.78,
+     0.88,
+     1
+    ],
+    [
+     0.94,
+     1.1,
+     1
+    ],
+    [
+     1.18,
+     1.3,
+     1
+    ]
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "me.Head",
+    "off": [
+     0.0,
+     0.55,
+     0
+    ],
+    "orbit": [
+     0,
+     -4.37,
+     7.2
+    ],
+    "fov": 40
+   },
+   {
+    "t": 1.72,
+    "look": "me.Head",
+    "off": [
+     0.0,
+     0.55,
+     0
+    ],
+    "orbit": [
+     0,
+     -4.37,
+     6.2
+    ],
+    "fov": 40,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.05,
+  "focus": "me.Head",
+  "bokeh": 0
+ }
+}

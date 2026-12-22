@@ -1,0 +1,316 @@
+{
+ "name": "n011_coaster",
+ "duration": 2.1,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "fair_corner",
+ "light": "sky_dusk",
+ "ground": false,
+ "dress": false,
+ "t_start": 12.48,
+ "t_end": 14.28,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    10,
+    24
+   ],
+   "color": "#ff8ad0",
+   "intensity": 24,
+   "dist": 40
+  },
+  {
+   "pos": [
+    -8,
+    6,
+    14
+   ],
+   "color": "#7aff6a",
+   "intensity": 14,
+   "dist": 16
+  }
+ ],
+ "props": [
+  {
+   "id": "coaster",
+   "asset": "honey3/coaster",
+   "pos": [
+    0.0,
+    0.0,
+    48.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "hh",
+   "asset": "honey3/haunted",
+   "pos": [
+    -6.0,
+    0.0,
+    8.0
+   ],
+   "rot": [
+    0,
+    20,
+    0
+   ]
+  },
+  {
+   "id": "car",
+   "asset": "honey3/coaster_car",
+   "pos": [
+    -3.0,
+    17.732,
+    48.0
+   ],
+   "rot": [
+    -90.0,
+    78.08,
+    90.0
+   ],
+   "keys": [
+    {
+     "t": 0.0,
+     "pos": [
+      -3.0,
+      17.732,
+      48.0
+     ],
+     "rot": [
+      -90.0,
+      78.08,
+      90.0
+     ]
+    },
+    {
+     "t": 0.263,
+     "pos": [
+      -2.569,
+      17.816,
+      48.0
+     ],
+     "rot": [
+      -90.0,
+      79.72,
+      90.0
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 0.525,
+     "pos": [
+      -1.694,
+      17.948,
+      48.0
+     ],
+     "rot": [
+      -90.0,
+      83.15,
+      90.0
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 0.788,
+     "pos": [
+      -0.502,
+      18.041,
+      48.0
+     ],
+     "rot": [
+      -90.0,
+      87.96,
+      90.0
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 1.05,
+     "pos": [
+      0.959,
+      17.935,
+      48.0
+     ],
+     "rot": [
+      90.0,
+      76.58,
+      -90.0
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 1.312,
+     "pos": [
+      2.657,
+      17.18,
+      48.0
+     ],
+     "rot": [
+      90.0,
+      57.15,
+      -90.0
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 1.575,
+     "pos": [
+      4.573,
+      15.543,
+      48.0
+     ],
+     "rot": [
+      90.0,
+      43.62,
+      -90.0
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 1.838,
+     "pos": [
+      6.692,
+      12.942,
+      48.0
+     ],
+     "rot": [
+      90.0,
+      35.93,
+      -90.0
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 2.1,
+     "pos": [
+      9.0,
+      9.527,
+      48.0
+     ],
+     "rot": [
+      90.0,
+      33.04,
+      -90.0
+     ],
+     "ease": "linear"
+    }
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "kai",
+   "asset": "cast/v2/kai",
+   "wear": {
+    "skin": "#e9b48f",
+    "hair": "#eef0f4",
+    "hairTip": "#c9d4e6",
+    "hairRough": 0.7,
+    "acc": "#f08a1e",
+    "acc2": "#17181d",
+    "top": {
+     "style": "tee",
+     "color": "#f4f4f2",
+     "trim": "#e6e6e2"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#2c313b",
+     "hem": "#2a2f38"
+    },
+    "shoes": {
+     "color": "#f08a1e",
+     "sole": "#f6f2ea",
+     "toe": "#ff9d3a",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#3a4a6a",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    0,
+    0.1,
+    -0.4
+   ],
+   "rotY": 0,
+   "blink": true,
+   "idle": 1.0,
+   "parent": "car",
+   "poses": [
+    {
+     "t": 0,
+     "pose": "sit_cheer"
+    }
+   ],
+   "gait": false,
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "yell_happy"
+    },
+    {
+     "t": 1.03,
+     "face": "cheering"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     12.0,
+     7.0,
+     68.0
+    ],
+    "target": [
+     0.0,
+     16.0,
+     48.0
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 2.1,
+    "pos": [
+     12.5,
+     6.5,
+     66.5
+    ],
+    "target": [
+     5.0,
+     11.0,
+     48.0
+    ],
+    "fov": 50,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.1,
+  "shake": [
+   {
+    "t": 0.5,
+    "amp": 0.06,
+    "dur": 0.8
+   }
+  ],
+  "bokeh": 0
+ }
+}

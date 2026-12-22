@@ -1,0 +1,247 @@
+{
+ "name": "n025_again",
+ "duration": 1.66,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "glimmer_bay",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 29.84,
+ "t_end": 31.2,
+ "saturation": 0.1,
+ "setStrip": "^(SlideRoof)",
+ "lights": [
+  {
+   "pos": [
+    -52,
+    8,
+    6
+   ],
+   "color": "#fff0d0",
+   "intensity": 10,
+   "dist": 30
+  }
+ ],
+ "actors": [
+  {
+   "id": "kai",
+   "asset": "cast/v2/kai",
+   "wear": {
+    "skin": "#e9b48f",
+    "hair": "#eef0f4",
+    "hairTip": "#c9d4e6",
+    "hairRough": 0.7,
+    "acc": "#f08a1e",
+    "acc2": "#17181d",
+    "top": {
+     "style": "tee",
+     "color": "#f4f4f2",
+     "trim": "#e6e6e2"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#2c313b",
+     "hem": "#2a2f38"
+    },
+    "shoes": {
+     "color": "#f08a1e",
+     "sole": "#f6f2ea",
+     "toe": "#ff9d3a",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#3a4a6a",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    57.0,
+    3.0,
+    -1.0
+   ],
+   "rotY": -110,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cheer"
+    },
+    {
+     "t": 0.3,
+     "pose": "jump",
+     "blend": 0.55
+    },
+    {
+     "t": 0.95,
+     "pose": "cheer",
+     "blend": 0.55
+    }
+   ],
+   "gait": false,
+   "move": [
+    {
+     "t": -1,
+     "pos": [
+      57.0,
+      3.0,
+      -1.0
+     ],
+     "rotY": -110
+    },
+    {
+     "t": 0.3,
+     "pos": [
+      57.0,
+      3.0,
+      -1.0
+     ],
+     "rotY": -110
+    },
+    {
+     "t": 0.65,
+     "pos": [
+      54.0,
+      5.2,
+      0.5
+     ],
+     "rotY": -110
+    },
+    {
+     "t": 0.95,
+     "pos": [
+      51.0,
+      0.0,
+      2.0
+     ],
+     "rotY": -110
+    },
+    {
+     "t": 99,
+     "pos": [
+      51.0,
+      0.0,
+      2.0
+     ],
+     "rotY": -110
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "big_laugh"
+    }
+   ]
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 12,
+   "n": 6,
+   "area": [
+    38,
+    2,
+    47,
+    10
+   ],
+   "face": [
+    54,
+    0
+   ],
+   "poses": [
+    "recoil",
+    "facepalm"
+   ],
+   "faces": [
+    "shocked",
+    "gasp",
+    "shocked_big"
+   ],
+   "pitch": -4,
+   "bodies": [
+    "cast/crowd_02",
+    "cast/crowd_03",
+    "cast/crowd_04",
+    "cast/crowd_05",
+    "cast/crowd_06",
+    "cast/crowd_07",
+    "cast/crowd_08",
+    "cast/crowd_09",
+    "cast/crowd_10",
+    "cast/crowd_12"
+   ],
+   "spacing": 3.4,
+   "avoid": [],
+   "scale": [
+    0.8,
+    0.98
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.95,
+   "pos": [
+    51.0,
+    0.4,
+    2.0
+   ],
+   "color": "#ffe2a0",
+   "n": 20,
+   "size": 0.14,
+   "spread": 1.6,
+   "life": 0.6
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     49.0,
+     4.2,
+     15.0
+    ],
+    "target": [
+     53.5,
+     3.6,
+     0.0
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 1.66,
+    "pos": [
+     49.34,
+     4.15,
+     13.85
+    ],
+    "target": [
+     53.5,
+     3.6,
+     0.0
+    ],
+    "fov": 50,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.1,
+  "shake": [
+   {
+    "t": 0.95,
+    "amp": 0.1,
+    "dur": 0.3
+   }
+  ],
+  "bokeh": 0
+ }
+}

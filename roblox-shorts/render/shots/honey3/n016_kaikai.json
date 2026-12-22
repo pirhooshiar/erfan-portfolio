@@ -1,0 +1,211 @@
+{
+ "name": "n016_kaikai",
+ "duration": 1.6,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "honey/square",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 20.46,
+ "t_end": 21.76,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    8,
+    10
+   ],
+   "color": "#ffe0b0",
+   "intensity": 10,
+   "dist": 30
+  },
+  {
+   "pos": [
+    -0.9,
+    4.2,
+    -10.2
+   ],
+   "color": "#ffb030",
+   "intensity": 8,
+   "dist": 6
+  }
+ ],
+ "actors": [
+  {
+   "id": "kai",
+   "asset": "cast/v2/kai",
+   "wear": {
+    "skin": "#e9b48f",
+    "hair": "#eef0f4",
+    "hairTip": "#c9d4e6",
+    "hairRough": 0.7,
+    "acc": "#f08a1e",
+    "acc2": "#17181d",
+    "top": {
+     "style": "tee",
+     "color": "#f4f4f2",
+     "trim": "#e6e6e2"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#2c313b",
+     "hem": "#2a2f38"
+    },
+    "shoes": {
+     "color": "#f08a1e",
+     "sole": "#f6f2ea",
+     "toe": "#ff9d3a",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#3a4a6a",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -3.2,
+    0.0,
+    -6.0
+   ],
+   "rotY": 0,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "fist_up"
+    },
+    {
+     "t": 0.55,
+     "pose": "cheer",
+     "blend": 0.55
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "yell_happy"
+    }
+   ]
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 2,
+   "n": 12,
+   "area": [
+    -12,
+    -16,
+    8,
+    -9
+   ],
+   "face": [
+    -3,
+    -6
+   ],
+   "poses": [
+    "cheer",
+    "cheer_one",
+    "clap"
+   ],
+   "faces": [
+    "cheering",
+    "yell_happy",
+    "starry_eyes"
+   ],
+   "pitch": -4,
+   "bodies": [
+    "cast/crowd_02",
+    "cast/crowd_03",
+    "cast/crowd_04",
+    "cast/crowd_05",
+    "cast/crowd_06",
+    "cast/crowd_07",
+    "cast/crowd_08",
+    "cast/crowd_09",
+    "cast/crowd_10",
+    "cast/crowd_12"
+   ],
+   "spacing": 3.4,
+   "avoid": [],
+   "scale": [
+    0.8,
+    0.98
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.1,
+   "pos": [
+    -3.2,
+    6.5,
+    -6.0
+   ],
+   "color": "#ffd34d",
+   "n": 20,
+   "size": 0.14,
+   "spread": 2.0,
+   "life": 1.0
+  },
+  {
+   "t": 0.6,
+   "pos": [
+    -3.2,
+    6.5,
+    -6.0
+   ],
+   "color": "#ffd34d",
+   "n": 20,
+   "size": 0.14,
+   "spread": 2.0,
+   "life": 1.0
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "kai.Head",
+    "off": [
+     0.0,
+     -1.3,
+     0
+    ],
+    "orbit": [
+     4,
+     5.0,
+     8.6
+    ],
+    "fov": 42
+   },
+   {
+    "t": 1.6,
+    "look": "kai.Head",
+    "off": [
+     0.0,
+     -1.3,
+     0
+    ],
+    "orbit": [
+     4,
+     5.0,
+     7.3999999999999995
+    ],
+    "fov": 42,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.12,
+  "focus": "kai.Head",
+  "bokeh": 0
+ }
+}

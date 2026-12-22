@@ -1,0 +1,301 @@
+{
+ "name": "n043_bolt",
+ "duration": 1.32,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "honey3/canyon",
+ "light": "sky_storm",
+ "ground": false,
+ "dress": false,
+ "t_start": 50.94,
+ "t_end": 51.96,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    14,
+    26
+   ],
+   "color": "#c8a8ff",
+   "intensity": 26,
+   "dist": 46
+  },
+  {
+   "pos": [
+    10,
+    6,
+    6
+   ],
+   "color": "#8a6aff",
+   "intensity": 22,
+   "dist": 34
+  },
+  {
+   "pos": [
+    -12,
+    -10,
+    0
+   ],
+   "color": "#6a4aff",
+   "intensity": 26,
+   "dist": 40
+  },
+  {
+   "pos": [
+    3.0,
+    8,
+    -19.0
+   ],
+   "color": "#e8d8ff",
+   "intensity": 220,
+   "dist": 140,
+   "keys": [
+    {
+     "t": 0,
+     "v": 0.0
+    },
+    {
+     "t": 0.29000000000000004,
+     "v": 0.0
+    },
+    {
+     "t": 0.32,
+     "v": 1.0
+    },
+    {
+     "t": 0.4,
+     "v": 0.25
+    },
+    {
+     "t": 0.46,
+     "v": 0.9
+    },
+    {
+     "t": 0.77,
+     "v": 0.0
+    }
+   ]
+  }
+ ],
+ "props": [
+  {
+   "id": "bridge",
+   "asset": "honey3/bridge",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "swing": {
+    "axis": "z",
+    "amp": 2.0,
+    "hz": 0.7
+   }
+  },
+  {
+   "id": "bolt",
+   "asset": "honey3/bolt",
+   "pos": [
+    3.0,
+    -400.0,
+    -23.0
+   ],
+   "rot": [
+    0,
+    -60,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      3.0,
+      -400.0,
+      -23.0
+     ],
+     "rot": [
+      0,
+      -60,
+      0
+     ]
+    },
+    {
+     "t": 0.3,
+     "pos": [
+      3.0,
+      0.0,
+      -23.0
+     ],
+     "rot": [
+      0,
+      -60,
+      0
+     ],
+     "cut": 1
+    },
+    {
+     "t": 0.62,
+     "pos": [
+      3.0,
+      -400.0,
+      -23.0
+     ],
+     "rot": [
+      0,
+      -60,
+      0
+     ],
+     "cut": 1
+    }
+   ],
+   "size": 1.0
+  }
+ ],
+ "actors": [
+  {
+   "id": "kai",
+   "asset": "cast/v2/kai",
+   "wear": {
+    "skin": "#e9b48f",
+    "hair": "#eef0f4",
+    "hairTip": "#c9d4e6",
+    "hairRough": 0.7,
+    "acc": "#f08a1e",
+    "acc2": "#17181d",
+    "top": {
+     "style": "tee",
+     "color": "#f4f4f2",
+     "trim": "#e6e6e2"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#2c313b",
+     "hem": "#2a2f38"
+    },
+    "shoes": {
+     "color": "#f08a1e",
+     "sole": "#f6f2ea",
+     "toe": "#ff9d3a",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#3a4a6a",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    0.0,
+    -1.39,
+    5.0
+   ],
+   "rotY": -180,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "pockets"
+    },
+    {
+     "t": 0.45,
+     "pose": "recoil",
+     "blend": 0.55
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "chill_smirk"
+    },
+    {
+     "t": 0.63,
+     "face": "huge_shock"
+    }
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.32,
+   "pos": [
+    3.0,
+    1.0,
+    -23.0
+   ],
+   "color": "#f0e0ff",
+   "n": 60,
+   "size": 0.35,
+   "spread": 5.0,
+   "life": 0.9
+  },
+  {
+   "t": 0.36,
+   "pos": [
+    3.0,
+    1.0,
+    -23.0
+   ],
+   "color": "#b07a5a",
+   "n": 40,
+   "size": 0.5,
+   "spread": 4.0,
+   "life": 1.2
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     22.0,
+     6.0,
+     12.0
+    ],
+    "target": [
+     1.0,
+     3.0,
+     -16.0
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 1.32,
+    "pos": [
+     20.57,
+     5.8,
+     10.09
+    ],
+    "target": [
+     1.0,
+     3.0,
+     -16.0
+    ],
+    "fov": 50,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.1,
+  "shake": [
+   {
+    "t": 0.32,
+    "amp": 0.3,
+    "dur": 0.7
+   }
+  ],
+  "bokeh": 0
+ }
+}

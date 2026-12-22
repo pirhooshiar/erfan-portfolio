@@ -1,0 +1,281 @@
+{
+ "name": "n014_laugh",
+ "duration": 1.82,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "fair_corner",
+ "light": "sky_dusk",
+ "ground": false,
+ "dress": false,
+ "t_start": 17.46,
+ "t_end": 18.98,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    10,
+    24
+   ],
+   "color": "#ff8ad0",
+   "intensity": 24,
+   "dist": 40
+  },
+  {
+   "pos": [
+    -8,
+    6,
+    14
+   ],
+   "color": "#7aff6a",
+   "intensity": 14,
+   "dist": 16
+  },
+  {
+   "pos": [
+    -3,
+    4,
+    15
+   ],
+   "color": "#7aff6a",
+   "intensity": 12,
+   "dist": 8,
+   "accent": true
+  }
+ ],
+ "props": [
+  {
+   "id": "hh",
+   "asset": "honey3/haunted",
+   "pos": [
+    -6.0,
+    0.0,
+    8.0
+   ],
+   "rot": [
+    0,
+    20,
+    0
+   ]
+  },
+  {
+   "id": "g1",
+   "asset": "honey3/ghost_scared",
+   "pos": [
+    -5.0,
+    4.0,
+    13.4
+   ],
+   "rot": [
+    0,
+    20,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      -5.0,
+      4.0,
+      13.4
+     ],
+     "rot": [
+      0,
+      20,
+      0
+     ]
+    },
+    {
+     "t": 0.54,
+     "pos": [
+      -5.0,
+      4.0,
+      13.4
+     ],
+     "rot": [
+      0,
+      20,
+      0
+     ]
+    },
+    {
+     "t": 1.82,
+     "pos": [
+      -14.0,
+      7.5,
+      22.0
+     ],
+     "rot": [
+      0,
+      -60,
+      0
+     ]
+    }
+   ],
+   "size": 0.75
+  },
+  {
+   "id": "g2",
+   "asset": "honey3/ghost_scared",
+   "pos": [
+    -1.2,
+    4.8,
+    12.8
+   ],
+   "rot": [
+    0,
+    20,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      -1.2,
+      4.8,
+      12.8
+     ],
+     "rot": [
+      0,
+      20,
+      0
+     ]
+    },
+    {
+     "t": 0.64,
+     "pos": [
+      -1.2,
+      4.8,
+      12.8
+     ],
+     "rot": [
+      0,
+      20,
+      0
+     ]
+    },
+    {
+     "t": 1.82,
+     "pos": [
+      8.0,
+      9.0,
+      20.0
+     ],
+     "rot": [
+      0,
+      70,
+      0
+     ]
+    }
+   ],
+   "size": 0.7
+  }
+ ],
+ "actors": [
+  {
+   "id": "kai",
+   "asset": "cast/v2/kai",
+   "wear": {
+    "skin": "#e9b48f",
+    "hair": "#eef0f4",
+    "hairTip": "#c9d4e6",
+    "hairRough": 0.7,
+    "acc": "#f08a1e",
+    "acc2": "#17181d",
+    "top": {
+     "style": "tee",
+     "color": "#f4f4f2",
+     "trim": "#e6e6e2"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#2c313b",
+     "hem": "#2a2f38"
+    },
+    "shoes": {
+     "color": "#f08a1e",
+     "sole": "#f6f2ea",
+     "toe": "#ff9d3a",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#3a4a6a",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -3.4,
+    0.0,
+    16.0
+   ],
+   "rotY": 20,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    },
+    {
+     "t": 0.2,
+     "pose": "clap",
+     "blend": 0.55
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "big_laugh"
+    },
+    {
+     "t": 0.59,
+     "face": "squint_laugh"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "kai.Head",
+    "off": [
+     0.0,
+     -0.4,
+     0
+    ],
+    "orbit": [
+     20,
+     2.41,
+     9.5
+    ],
+    "fov": 42
+   },
+   {
+    "t": 1.82,
+    "look": "kai.Head",
+    "off": [
+     0.0,
+     -0.4,
+     0
+    ],
+    "orbit": [
+     20,
+     2.41,
+     8.5
+    ],
+    "fov": 42,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.1,
+  "focus": "kai.Head",
+  "bokeh": 0
+ }
+}

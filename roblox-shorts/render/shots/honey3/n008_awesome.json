@@ -1,0 +1,224 @@
+{
+ "name": "n008_awesome",
+ "duration": 1.5,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "honey/square",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 8.88,
+ "t_end": 10.08,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    8,
+    10
+   ],
+   "color": "#ffe0b0",
+   "intensity": 10,
+   "dist": 30
+  },
+  {
+   "pos": [
+    -0.9,
+    4.2,
+    -10.2
+   ],
+   "color": "#ffb030",
+   "intensity": 8,
+   "dist": 6
+  }
+ ],
+ "actors": [
+  {
+   "id": "kai",
+   "asset": "cast/v2/kai",
+   "wear": {
+    "skin": "#e9b48f",
+    "hair": "#eef0f4",
+    "hairTip": "#c9d4e6",
+    "hairRough": 0.7,
+    "acc": "#f08a1e",
+    "acc2": "#17181d",
+    "top": {
+     "style": "tee",
+     "color": "#f4f4f2",
+     "trim": "#e6e6e2"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#2c313b",
+     "hem": "#2a2f38"
+    },
+    "shoes": {
+     "color": "#f08a1e",
+     "sole": "#f6f2ea",
+     "toe": "#ff9d3a",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#3a4a6a",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -3.2,
+    0.0,
+    -6.0
+   ],
+   "rotY": 0,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cool_stand"
+    },
+    {
+     "t": 0.4,
+     "pose": "fist_up",
+     "blend": 0.55
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "grin"
+    },
+    {
+     "t": 0.85,
+     "face": "yell_happy"
+    }
+   ]
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 2,
+   "n": 16,
+   "area": [
+    -15,
+    -14,
+    15,
+    -2
+   ],
+   "face": [
+    -3,
+    -6
+   ],
+   "poses": [
+    "cheer",
+    "cheer_one",
+    "clap"
+   ],
+   "faces": [
+    "cheering",
+    "happy",
+    "awe",
+    "yell_happy",
+    "starry_eyes",
+    "grin",
+    "smile_small",
+    "gasp",
+    {
+     "t": 0.85,
+     "pool": [
+      "yell_happy",
+      "starry_eyes",
+      "big_laugh",
+      "cheering"
+     ],
+     "frac": 0.8,
+     "spread": 0.55,
+     "hold": 1.5
+    }
+   ],
+   "pitch": -4,
+   "bodies": [
+    "cast/crowd_02",
+    "cast/crowd_03",
+    "cast/crowd_04",
+    "cast/crowd_05",
+    "cast/crowd_06",
+    "cast/crowd_07",
+    "cast/crowd_08",
+    "cast/crowd_09",
+    "cast/crowd_10",
+    "cast/crowd_12"
+   ],
+   "spacing": 3.4,
+   "avoid": [
+    [
+     -3.2,
+     -6.0,
+     4
+    ]
+   ],
+   "scale": [
+    0.8,
+    0.98
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.45,
+   "pos": [
+    -3.2,
+    7,
+    -6.0
+   ],
+   "color": "#ffd34d",
+   "n": 30,
+   "size": 0.18,
+   "spread": 3.0,
+   "life": 1.0
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -1.0,
+     4.2,
+     12.0
+    ],
+    "target": [
+     -3.0,
+     3.6,
+     -6.0
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 1.5,
+    "pos": [
+     -1.18,
+     4.15,
+     10.41
+    ],
+    "target": [
+     -3.0,
+     3.6,
+     -6.0
+    ],
+    "fov": 50,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.1,
+  "bokeh": 0
+ }
+}

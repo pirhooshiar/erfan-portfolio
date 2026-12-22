@@ -1,0 +1,102 @@
+{
+ "name": "n033_sign",
+ "duration": 1.78,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "honey3/canyon",
+ "light": "sky_dusk",
+ "ground": false,
+ "dress": false,
+ "t_start": 39.7,
+ "t_end": 41.18,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    14,
+    26
+   ],
+   "color": "#c8a8ff",
+   "intensity": 26,
+   "dist": 46
+  },
+  {
+   "pos": [
+    -5.5,
+    4,
+    25
+   ],
+   "color": "#ff8a6a",
+   "intensity": 8,
+   "dist": 6,
+   "accent": true
+  }
+ ],
+ "props": [
+  {
+   "id": "bridge",
+   "asset": "honey3/bridge",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "swing": {
+    "axis": "z",
+    "amp": 1.5,
+    "hz": 0.7
+   }
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -4.6,
+     3.4,
+     30.0
+    ],
+    "target": [
+     -5.5,
+     3.0,
+     22.5
+    ],
+    "fov": 42,
+    "roll": 0
+   },
+   {
+    "t": 1.78,
+    "pos": [
+     -4.84,
+     3.29,
+     28.02
+    ],
+    "target": [
+     -5.5,
+     3.0,
+     22.5
+    ],
+    "fov": 42,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.05,
+  "focus": [
+   -5.5,
+   3.0,
+   22.5
+  ],
+  "bokeh": 0
+ }
+}

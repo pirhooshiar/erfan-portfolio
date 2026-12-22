@@ -44,6 +44,13 @@ export const POSES = {
                 osc: [{ joint: 'RightArm', axis: 2, amp: 5, hz: 9 }, { joint: 'Torso', axis: 0, amp: 2, hz: 8 }] },     // shaking grip
   kneel_reach:{ LeftArm: [-50, 0, 10], RightArm: [-50, 0, -10], LeftLeg: [-90, 0, 6], RightLeg: [-90, 0, -6], Torso: [32, 0, 0],
                 osc: [{ joint: 'LeftArm', axis: 0, amp: 4, hz: 9 }, { joint: 'RightArm', axis: 0, amp: 4, hz: 8.3, phase: 0.3 }] },   // shaking arms
+  // Honey Cup v3: crawling on hands and knees along the bridge (root y ~1.3 below the floor line: see shots/honey3)
+  crawl:      { LeftArm: [-20, 0, 8], RightArm: [-20, 0, -8], LeftLeg: [-90, 0, 5], RightLeg: [-90, 0, -5], Torso: [72, 0, 0],
+                osc: [{ joint: 'LeftArm', axis: 0, amp: 14, hz: 1.1 }, { joint: 'RightArm', axis: 0, amp: 14, hz: 1.1, phase: 0.5 },
+                      { joint: 'LeftLeg', axis: 0, amp: 8, hz: 1.1, phase: 0.5 }, { joint: 'RightLeg', axis: 0, amp: 8, hz: 1.1 }] },
+  // Honey Cup v3: riding the coaster with no hands (sitting, both arms up)
+  sit_cheer:  { LeftArm: [-165, 0, 22], RightArm: [-165, 0, -22], LeftLeg: [-90, 0, 4], RightLeg: [-90, 0, -4], Torso: [-6, 0, 0],
+                osc: [{ joint: 'LeftArm', axis: 2, amp: 8, hz: 2.2 }, { joint: 'RightArm', axis: 2, amp: 8, hz: 2.2, phase: 0.5 }] },
   carry:      { LeftArm: [-70, 0, -30], RightArm: [-70, 0, 30], LeftLeg: [-30, 0, 6], RightLeg: [14, 0, -6], Torso: [-6, 0, 0] },
   shrug_sad:  { LeftArm: [-12, 0, 10], RightArm: [-12, 0, -10], LeftLeg: [0, 0, 2], RightLeg: [0, 0, -2], Torso: [10, 0, 0] },
   jump:       { LeftArm: [-150, 0, 40], RightArm: [-150, 0, -40], LeftLeg: [-24, 0, 8], RightLeg: [18, 0, -6], Torso: [-4, 0, 0] },

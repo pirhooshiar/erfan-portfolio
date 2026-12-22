@@ -1,0 +1,206 @@
+{
+ "name": "n022_tower",
+ "duration": 1.42,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "honey/square",
+ "light": "sky_dusk",
+ "ground": false,
+ "dress": false,
+ "t_start": 27.26,
+ "t_end": 28.38,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    8,
+    6
+   ],
+   "color": "#ffb070",
+   "intensity": 16,
+   "dist": 30
+  },
+  {
+   "pos": [
+    -8,
+    6,
+    -4
+   ],
+   "color": "#ff7ac0",
+   "intensity": 12,
+   "dist": 22
+  },
+  {
+   "pos": [
+    -26.0,
+    18,
+    -16.0
+   ],
+   "color": "#ffb070",
+   "intensity": 14,
+   "dist": 16,
+   "accent": true
+  }
+ ],
+ "props": [
+  {
+   "id": "wt",
+   "asset": "honey3/water_tower",
+   "pos": [
+    -26.0,
+    0.0,
+    -24.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "kai",
+   "asset": "cast/v2/kai",
+   "wear": {
+    "skin": "#e9b48f",
+    "hair": "#eef0f4",
+    "hairTip": "#c9d4e6",
+    "hairRough": 0.7,
+    "acc": "#f08a1e",
+    "acc2": "#17181d",
+    "top": {
+     "style": "tee",
+     "color": "#f4f4f2",
+     "trim": "#e6e6e2"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#2c313b",
+     "hem": "#2a2f38"
+    },
+    "shoes": {
+     "color": "#f08a1e",
+     "sole": "#f6f2ea",
+     "toe": "#ff9d3a",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#3a4a6a",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -24.78,
+    14.15,
+    -19.46
+   ],
+   "rotY": 30,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "wave"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "grin"
+    }
+   ]
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 2,
+   "n": 10,
+   "area": [
+    -20,
+    -12,
+    -6,
+    0
+   ],
+   "face": [
+    -26.0,
+    -24.0
+   ],
+   "poses": [
+    "look_up",
+    "look_up_stop",
+    "recoil"
+   ],
+   "faces": [
+    "shocked",
+    "scared",
+    "shocked_big",
+    "gasp",
+    "nervous_sweat"
+   ],
+   "pitch": 20,
+   "bodies": [
+    "cast/crowd_02",
+    "cast/crowd_03",
+    "cast/crowd_04",
+    "cast/crowd_05",
+    "cast/crowd_06",
+    "cast/crowd_07",
+    "cast/crowd_08",
+    "cast/crowd_09",
+    "cast/crowd_10",
+    "cast/crowd_12"
+   ],
+   "spacing": 3.4,
+   "avoid": [],
+   "scale": [
+    0.8,
+    0.98
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -10.0,
+     4.0,
+     12.0
+    ],
+    "target": [
+     -25.0,
+     13.0,
+     -22.0
+    ],
+    "fov": 52,
+    "roll": 0
+   },
+   {
+    "t": 1.42,
+    "pos": [
+     -11.18,
+     5.71,
+     9.33
+    ],
+    "target": [
+     -25.0,
+     14.0,
+     -22.0
+    ],
+    "fov": 52,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.08,
+  "bokeh": 0
+ }
+}

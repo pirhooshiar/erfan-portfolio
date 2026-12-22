@@ -1,0 +1,206 @@
+{
+ "name": "n082_scaredkid",
+ "duration": 2.14,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "honey/square",
+ "light": "golden_hour",
+ "ground": false,
+ "dress": false,
+ "t_start": 103.08,
+ "t_end": 104.92,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    8,
+    10
+   ],
+   "color": "#ffe0b0",
+   "intensity": 10,
+   "dist": 30
+  },
+  {
+   "pos": [
+    -0.9,
+    4.2,
+    -10.2
+   ],
+   "color": "#ffb030",
+   "intensity": 8,
+   "dist": 6
+  }
+ ],
+ "actors": [
+  {
+   "id": "me",
+   "asset": "cast/v2/theo",
+   "wear": {
+    "skin": "#c68b62",
+    "hair": "#1c2650",
+    "hairTip": "#3f8cff",
+    "hairRough": 0.7,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#2f86d8",
+     "trim": "#5ab0f0"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#2a2d36"
+    },
+    "shoes": {
+     "color": "#1d1e24",
+     "sole": "#ffffff",
+     "toe": "#2a2b31",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#2f5fb0",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    5.0,
+    0.0,
+    -2.0
+   ],
+   "rotY": -140,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "props": [
+    {
+     "asset": "honey/plain_cup",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -1.75,
+      0.35
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ]
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "blush_shy"
+    },
+    {
+     "t": 1.41,
+     "face": "chill_smirk"
+    }
+   ]
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 2,
+   "n": 10,
+   "area": [
+    -4,
+    2,
+    14,
+    14
+   ],
+   "face": [
+    5,
+    -2
+   ],
+   "poses": [
+    "stand",
+    "pockets",
+    "point"
+   ],
+   "faces": [
+    "awe",
+    "starry_eyes",
+    "happy",
+    "gasp",
+    "grin",
+    "smile_small"
+   ],
+   "pitch": -4,
+   "bodies": [
+    "cast/crowd_02",
+    "cast/crowd_03",
+    "cast/crowd_04",
+    "cast/crowd_05",
+    "cast/crowd_06",
+    "cast/crowd_07",
+    "cast/crowd_08",
+    "cast/crowd_09",
+    "cast/crowd_10",
+    "cast/crowd_12"
+   ],
+   "spacing": 3.4,
+   "avoid": [
+    [
+     5.0,
+     -2.0,
+     4.4
+    ]
+   ],
+   "scale": [
+    0.8,
+    0.98
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "me.Head",
+    "off": [
+     0.0,
+     -1.3,
+     0
+    ],
+    "orbit": [
+     -150,
+     5.0,
+     10.0
+    ],
+    "fov": 42
+   },
+   {
+    "t": 2.14,
+    "look": "me.Head",
+    "off": [
+     0.0,
+     -1.3,
+     0
+    ],
+    "orbit": [
+     -150,
+     5.0,
+     8.6
+    ],
+    "fov": 42,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.06,
+  "focus": "me.Head",
+  "bokeh": 0
+ }
+}

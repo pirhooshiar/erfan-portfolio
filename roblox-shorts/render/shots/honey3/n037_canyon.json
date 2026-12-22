@@ -1,0 +1,264 @@
+{
+ "name": "n037_canyon",
+ "duration": 2.06,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "honey3/canyon",
+ "light": "sky_storm",
+ "ground": false,
+ "dress": false,
+ "t_start": 44.14,
+ "t_end": 45.9,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    14,
+    26
+   ],
+   "color": "#c8a8ff",
+   "intensity": 26,
+   "dist": 46
+  },
+  {
+   "pos": [
+    10,
+    6,
+    6
+   ],
+   "color": "#8a6aff",
+   "intensity": 22,
+   "dist": 34
+  },
+  {
+   "pos": [
+    -12,
+    -10,
+    0
+   ],
+   "color": "#6a4aff",
+   "intensity": 26,
+   "dist": 40
+  },
+  {
+   "pos": [
+    -40,
+    30,
+    -80
+   ],
+   "color": "#e8d8ff",
+   "intensity": 60,
+   "dist": 200,
+   "keys": [
+    {
+     "t": 0,
+     "v": 0.0
+    },
+    {
+     "t": 0.87,
+     "v": 0.0
+    },
+    {
+     "t": 0.9,
+     "v": 1.0
+    },
+    {
+     "t": 0.98,
+     "v": 0.25
+    },
+    {
+     "t": 1.04,
+     "v": 0.9
+    },
+    {
+     "t": 1.35,
+     "v": 0.0
+    }
+   ]
+  }
+ ],
+ "props": [
+  {
+   "id": "bridge",
+   "asset": "honey3/bridge",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "swing": {
+    "axis": "z",
+    "amp": 2.5,
+    "hz": 0.7
+   }
+  }
+ ],
+ "actors": [
+  {
+   "id": "kai",
+   "asset": "cast/v2/kai",
+   "wear": {
+    "skin": "#e9b48f",
+    "hair": "#eef0f4",
+    "hairTip": "#c9d4e6",
+    "hairRough": 0.7,
+    "acc": "#f08a1e",
+    "acc2": "#17181d",
+    "top": {
+     "style": "tee",
+     "color": "#f4f4f2",
+     "trim": "#e6e6e2"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#2c313b",
+     "hem": "#2a2f38"
+    },
+    "shoes": {
+     "color": "#f08a1e",
+     "sole": "#f6f2ea",
+     "toe": "#ff9d3a",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#3a4a6a",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    0.0,
+    0.0,
+    23.0
+   ],
+   "rotY": -180,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cool_stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "chill_smirk"
+    },
+    {
+     "t": 0.99,
+     "face": "smirk_cool"
+    }
+   ]
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 1,
+   "n": 20,
+   "area": [
+    -14,
+    23,
+    14,
+    38
+   ],
+   "face": [
+    0,
+    0
+   ],
+   "poses": [
+    "stand",
+    "pockets",
+    "look_up_stop"
+   ],
+   "faces": [
+    "awe",
+    "scared",
+    "happy",
+    "starry_eyes",
+    "gasp",
+    "nervous_sweat",
+    "grin",
+    "smile_small"
+   ],
+   "pitch": -4,
+   "bodies": [
+    "cast/crowd_02",
+    "cast/crowd_03",
+    "cast/crowd_04",
+    "cast/crowd_05",
+    "cast/crowd_06",
+    "cast/crowd_07",
+    "cast/crowd_08",
+    "cast/crowd_09",
+    "cast/crowd_10",
+    "cast/crowd_12"
+   ],
+   "spacing": 3.4,
+   "avoid": [
+    [
+     0,
+     22.0,
+     4.0
+    ],
+    [
+     -5.5,
+     22.5,
+     2.5
+    ]
+   ],
+   "scale": [
+    0.8,
+    0.98
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -26.0,
+     20.0,
+     52.0
+    ],
+    "target": [
+     0.0,
+     0.0,
+     12.0
+    ],
+    "fov": 52,
+    "roll": 0
+   },
+   {
+    "t": 2.06,
+    "pos": [
+     -20.0,
+     16.0,
+     46.0
+    ],
+    "target": [
+     0.0,
+     -1.0,
+     8.0
+    ],
+    "fov": 52,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.06,
+  "bokeh": 0
+ }
+}
