@@ -243,3 +243,7 @@ fixes the motion side automatically.
 
 ## Owner rule (Dec 22): stop putting Blokko in everything
 - No "I'm Blokko" line and no Blokko-as-hero by default. The narrator is "I"; the main kid gets a name and look that fit the story (cast v2). Blokko appears only if the owner asks.
+
+## Owner reference (Dec 22): the "I'm locked in. HUSS HUSS HUSS" bit
+- Narrator says "I'm locked in." then breathes "Huss. Huss. Huss." in the same voice (a workout-grunt meme). Visual: the kid doing push-ups alone while everyone else is out. Caption: "HUSS x3".
+- Make Adam say it with a separate take (stability 0.4, style 0.3, speed 1.1, same pitch chain) and splice it in after the line.
