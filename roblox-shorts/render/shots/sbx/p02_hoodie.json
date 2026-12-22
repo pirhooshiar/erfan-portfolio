@@ -1,0 +1,95 @@
+{
+ "name": "p02_hoodie",
+ "duration": 1.88,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "sbx/porch",
+ "light": "snow_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 106.96,
+ "t_end": 108.54,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    9.5,
+    1
+   ],
+   "color": "#ffe0b0",
+   "intensity": 18,
+   "dist": 14
+  }
+ ],
+ "props": [
+  {
+   "id": "hood",
+   "asset": "sbx/hoodie_folded",
+   "pos": [
+    -1.9,
+    0.6,
+    -0.4
+   ],
+   "rot": [
+    0,
+    10,
+    0
+   ]
+  },
+  {
+   "id": "sbox",
+   "asset": "sbx/smoke_box",
+   "pos": [
+    1.0,
+    0.6,
+    -1.4
+   ],
+   "rot": [
+    0,
+    -14,
+    0
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -1.4,
+     2.6,
+     4.4
+    ],
+    "target": [
+     -1.9,
+     0.9,
+     -0.4
+    ],
+    "fov": 40,
+    "roll": 0
+   },
+   {
+    "t": 1.88,
+    "pos": [
+     -1.5,
+     2.27,
+     3.46
+    ],
+    "target": [
+     -1.9,
+     0.9,
+     -0.4
+    ],
+    "fov": 40,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.1,
+  "bokeh": 0
+ }
+}

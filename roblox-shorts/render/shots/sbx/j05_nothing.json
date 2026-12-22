@@ -1,0 +1,95 @@
+{
+ "name": "j05_nothing",
+ "duration": 1.42,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "sbx/slope",
+ "light": "frost_storm",
+ "ground": false,
+ "dress": false,
+ "t_start": 73.46,
+ "t_end": 74.58,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -69.0,
+    7,
+    -8.0
+   ],
+   "color": "#d8ecff",
+   "intensity": 30,
+   "dist": 22
+  }
+ ],
+ "props": [
+  {
+   "id": "storm",
+   "asset": "sbx/storm_rush",
+   "pos": [
+    -70.0,
+    34.0,
+    10
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      -70.0,
+      34.0,
+      10
+     ]
+    },
+    {
+     "t": 1.42,
+     "pos": [
+      -60.06,
+      11.280000000000001,
+      10
+     ],
+     "ease": "linear"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -67.0,
+     5.6,
+     -9.0
+    ],
+    "target": [
+     -70.0,
+     -14.0,
+     70.0
+    ],
+    "fov": 48,
+    "roll": 0
+   },
+   {
+    "t": 1.42,
+    "pos": [
+     -67.03,
+     5.41,
+     -8.22
+    ],
+    "target": [
+     -70.0,
+     -14.0,
+     70.0
+    ],
+    "fov": 48,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.4,
+  "bokeh": 0
+ }
+}

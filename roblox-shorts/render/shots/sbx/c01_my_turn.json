@@ -1,0 +1,343 @@
+{
+ "name": "c01_my_turn",
+ "duration": 0.84,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "sbx/square",
+ "light": "xmas_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 14.32,
+ "t_end": 14.86,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    9,
+    -7
+   ],
+   "color": "#ffc060",
+   "intensity": 44,
+   "dist": 30
+  },
+  {
+   "pos": [
+    -4.5,
+    2.6,
+    -6.6
+   ],
+   "color": "#ff4a3a",
+   "intensity": 12,
+   "dist": 6
+  },
+  {
+   "pos": [
+    4.6,
+    2.6,
+    -6.4
+   ],
+   "color": "#4aff8a",
+   "intensity": 10,
+   "dist": 6
+  }
+ ],
+ "props": [
+  {
+   "id": "bigp",
+   "asset": "sbx/big_present",
+   "pos": [
+    -3.0,
+    0.0,
+    -4.0
+   ],
+   "rot": [
+    0,
+    -10,
+    0
+   ]
+  },
+  {
+   "id": "theop",
+   "asset": "sbx/theo_present",
+   "pos": [
+    -8.0,
+    0.0,
+    -5.0
+   ],
+   "rot": [
+    0,
+    20,
+    0
+   ]
+  },
+  {
+   "id": "box",
+   "asset": "sbx/small_box",
+   "pos": [
+    3.2,
+    0.0,
+    -3.6
+   ],
+   "rot": [
+    0,
+    12,
+    0
+   ]
+  },
+  {
+   "id": "lid",
+   "asset": "sbx/small_lid",
+   "pos": [
+    3.2,
+    1.0,
+    -3.6
+   ],
+   "rot": [
+    0,
+    12,
+    0
+   ]
+  },
+  {
+   "id": "snow",
+   "asset": "sbx/snow_rush",
+   "pos": [
+    0.0,
+    30.0,
+    0.0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0.0,
+      30.0,
+      0.0
+     ]
+    },
+    {
+     "t": 0.84,
+     "pos": [
+      0.0,
+      27.48,
+      0.0
+     ],
+     "ease": "linear"
+    }
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "blokko",
+   "asset": "cast/blokko",
+   "wear": {
+    "skin": "#e9b98e",
+    "hair": "#6b3e22",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#d23a2e",
+     "string": "#b82a20",
+     "cuff": "#b83026"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3e5f9a"
+    },
+    "shoes": {
+     "color": "#f4f4f2",
+     "sole": "#e8e6e0",
+     "toe": "#ffffff",
+     "stripe": "#e8352c",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    1.0,
+    0,
+    4.2
+   ],
+   "rotY": -180,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "walk"
+    }
+   ],
+   "move": [
+    {
+     "t": -1,
+     "pos": [
+      1.0,
+      0,
+      4.2
+     ],
+     "rotY": 180
+    },
+    {
+     "t": 0,
+     "pos": [
+      1.0,
+      0,
+      4.2
+     ],
+     "rotY": 180
+    },
+    {
+     "t": 0.84,
+     "pos": [
+      0.6,
+      0,
+      1.4
+     ],
+     "rotY": 180
+    },
+    {
+     "t": 99,
+     "pos": [
+      0.6,
+      0,
+      1.4
+     ],
+     "rotY": 180
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "determined_grin"
+    }
+   ],
+   "talk": [
+    [
+     0.08,
+     0.24,
+     1
+    ],
+    [
+     0.28,
+     0.5,
+     1
+    ],
+    [
+     0.62,
+     0.7,
+     1
+    ],
+    [
+     0.7,
+     0.84,
+     2
+    ]
+   ]
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 6,
+   "n": 14,
+   "area": [
+    -13,
+    8,
+    13,
+    17
+   ],
+   "face": [
+    0,
+    -4
+   ],
+   "poses": [
+    "stand",
+    "cross_arms",
+    "hands_hips"
+   ],
+   "faces": [
+    "smile_small",
+    "neutral"
+   ],
+   "pitch": -2,
+   "bodies": [
+    "cast/crowd_02",
+    "cast/crowd_03",
+    "cast/crowd_04",
+    "cast/crowd_05",
+    "cast/crowd_06",
+    "cast/crowd_07",
+    "cast/crowd_08",
+    "cast/crowd_09",
+    "cast/crowd_10",
+    "cast/crowd_12"
+   ],
+   "spacing": 2.4,
+   "avoid": [
+    [
+     1.0,
+     4.2,
+     2.6
+    ],
+    [
+     -2.2,
+     4.6,
+     2.6
+    ]
+   ],
+   "palette": "winter",
+   "scale": [
+    0.88,
+    0.98
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "blokko.Head",
+    "off": [
+     0.0,
+     -1.3,
+     0
+    ],
+    "orbit": [
+     150,
+     5.0,
+     7.0
+    ],
+    "fov": 42
+   },
+   {
+    "t": 0.84,
+    "look": "blokko.Head",
+    "off": [
+     0.0,
+     -1.3,
+     0
+    ],
+    "orbit": [
+     150,
+     5.0,
+     6.1
+    ],
+    "fov": 42,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.15,
+  "focus": "blokko.Head",
+  "bokeh": 0
+ }
+}

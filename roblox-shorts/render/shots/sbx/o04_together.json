@@ -1,0 +1,296 @@
+{
+ "name": "o04_together",
+ "duration": 1.34,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "sbx/peak",
+ "light": "frost_aurora",
+ "ground": false,
+ "dress": false,
+ "t_start": 105.18,
+ "t_end": 106.22,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -6,
+    5,
+    -9
+   ],
+   "color": "#ffc870",
+   "intensity": 26,
+   "dist": 18
+  },
+  {
+   "pos": [
+    6,
+    7,
+    6
+   ],
+   "color": "#bfe0ff",
+   "intensity": 20,
+   "dist": 26
+  },
+  {
+   "pos": [
+    0,
+    -4.7669999999999995,
+    80
+   ],
+   "color": "#ffd36a",
+   "intensity": 26,
+   "dist": 24
+  }
+ ],
+ "props": [
+  {
+   "id": "sled",
+   "asset": "sbx/rocket_sled",
+   "pos": [
+    0,
+    -8.67,
+    72.6
+   ],
+   "rot": [
+    15.81919394750014,
+    0,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      -8.67,
+      72.6
+     ],
+     "rot": [
+      15.81919394750014,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1.34,
+     "pos": [
+      0,
+      -13.985,
+      91.36
+     ],
+     "rot": [
+      15.81919394750014,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gold",
+   "asset": "sbx/gold_rush",
+   "pos": [
+    0,
+    12.0,
+    80
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      12.0,
+      80
+     ]
+    },
+    {
+     "t": 1.34,
+     "pos": [
+      0.0,
+      9.32,
+      80
+     ],
+     "ease": "linear"
+    }
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "theo",
+   "asset": "cast/theo",
+   "wear": {
+    "skin": "#c68b62",
+    "hair": "#24346e",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#8b9099",
+     "string": "#f3efe6",
+     "cuff": "#7d828b"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3f4a63"
+    },
+    "shoes": {
+     "color": "#f4f4f2",
+     "sole": "#e8e6e0",
+     "toe": "#ffffff",
+     "stripe": "#24346e",
+     "lace": "#24346e"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    0,
+    -0.95,
+    1.3
+   ],
+   "rotY": 0,
+   "blink": true,
+   "idle": 1.0,
+   "parent": "sled",
+   "poses": [
+    {
+     "t": 0,
+     "pose": "sit"
+    }
+   ],
+   "gait": false,
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "big_laugh"
+    }
+   ]
+  },
+  {
+   "id": "blokko",
+   "asset": "sbx/blokko_tee",
+   "wear": {
+    "skin": "#e9b98e",
+    "hair": "#6b3e22",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#e9e4da",
+     "trim": "#cfc8bb",
+     "graphic": null
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3e5f9a"
+    },
+    "shoes": {
+     "color": "#f4f4f2",
+     "sole": "#e8e6e0",
+     "toe": "#ffffff",
+     "stripe": "#e8352c",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    0,
+    -0.95,
+    -0.9
+   ],
+   "rotY": 0,
+   "blink": true,
+   "idle": 1.0,
+   "parent": "sled",
+   "poses": [
+    {
+     "t": 0,
+     "pose": "sit_hug"
+    }
+   ],
+   "gait": false,
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "yell_happy"
+    }
+   ],
+   "talk": [
+    [
+     0.08,
+     0.2,
+     1
+    ],
+    [
+     0.28,
+     0.58,
+     1
+    ],
+    [
+     0.7,
+     1.04,
+     3
+    ],
+    [
+     1.12,
+     1.24,
+     1
+    ],
+    [
+     1.28,
+     1.34,
+     2
+    ]
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "sled",
+    "off": [
+     0,
+     3.0,
+     0.2
+    ],
+    "orbit": [
+     20,
+     0,
+     6.6
+    ],
+    "fov": 44
+   },
+   {
+    "t": 1.34,
+    "look": "sled",
+    "off": [
+     0,
+     3.0,
+     0.2
+    ],
+    "orbit": [
+     12,
+     0,
+     6.0
+    ],
+    "fov": 44,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.25,
+  "bokeh": 0
+ }
+}

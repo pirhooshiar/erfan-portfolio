@@ -1,0 +1,123 @@
+{
+ "name": "p01_porch",
+ "duration": 1.04,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "sbx/porch",
+ "light": "snow_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 106.22,
+ "t_end": 106.96,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    9.5,
+    1
+   ],
+   "color": "#ffe0b0",
+   "intensity": 18,
+   "dist": 14
+  }
+ ],
+ "props": [
+  {
+   "id": "hood",
+   "asset": "sbx/hoodie_folded",
+   "pos": [
+    -1.9,
+    0.6,
+    -0.4
+   ],
+   "rot": [
+    0,
+    10,
+    0
+   ]
+  },
+  {
+   "id": "sbox",
+   "asset": "sbx/smoke_box",
+   "pos": [
+    1.0,
+    0.6,
+    -1.4
+   ],
+   "rot": [
+    0,
+    -14,
+    0
+   ]
+  },
+  {
+   "id": "snow",
+   "asset": "sbx/snow_rush",
+   "pos": [
+    0.0,
+    30.0,
+    0.0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0.0,
+      30.0,
+      0.0
+     ]
+    },
+    {
+     "t": 1.04,
+     "pos": [
+      0.0,
+      28.336,
+      0.0
+     ],
+     "ease": "linear"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     3.0,
+     5.0,
+     22.0
+    ],
+    "target": [
+     0.0,
+     4.6,
+     -4.0
+    ],
+    "fov": 48,
+    "roll": 0
+   },
+   {
+    "t": 1.04,
+    "pos": [
+     2.77,
+     4.97,
+     20.01
+    ],
+    "target": [
+     0.0,
+     4.6,
+     -4.0
+    ],
+    "fov": 48,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.15,
+  "bokeh": 0
+ }
+}

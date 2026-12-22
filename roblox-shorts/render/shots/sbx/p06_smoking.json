@@ -1,0 +1,120 @@
+{
+ "name": "p06_smoking",
+ "duration": 1.46,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "sbx/porch",
+ "light": "snow_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 111.66,
+ "t_end": 112.82,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    9.5,
+    1
+   ],
+   "color": "#ffe0b0",
+   "intensity": 18,
+   "dist": 14
+  },
+  {
+   "pos": [
+    1.0,
+    2.4,
+    1.2000000000000002
+   ],
+   "color": "#ff9a3a",
+   "intensity": 16,
+   "dist": 6
+  }
+ ],
+ "props": [
+  {
+   "id": "hood",
+   "asset": "sbx/hoodie_folded",
+   "pos": [
+    -1.9,
+    0.6,
+    -0.4
+   ],
+   "rot": [
+    0,
+    10,
+    0
+   ]
+  },
+  {
+   "id": "sbox",
+   "asset": "sbx/smoke_box",
+   "pos": [
+    1.0,
+    0.6,
+    -1.4
+   ],
+   "rot": [
+    0,
+    -14,
+    0
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.3,
+   "pos": [
+    1.0,
+    3.2,
+    -0.6
+   ],
+   "color": "#ffb040",
+   "n": 12,
+   "size": 0.1,
+   "spread": 0.6,
+   "life": 0.9
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     2.2,
+     3.4,
+     7.6
+    ],
+    "target": [
+     1.0,
+     2.6,
+     -1.4
+    ],
+    "fov": 40,
+    "roll": 0
+   },
+   {
+    "t": 1.46,
+    "pos": [
+     2.12,
+     3.35,
+     7.01
+    ],
+    "target": [
+     1.0,
+     2.6,
+     -1.4
+    ],
+    "fov": 40,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.12,
+  "bokeh": 0
+ }
+}

@@ -85,6 +85,18 @@ export function crowdWear(seed, palette) {
       face: { lashes: r() < 0.4 },
     };
   }
+  if (palette === 'winter') { // The Small Box: kids in winter coats and puffers, Christmas colours, natural hair (no dyed tips)
+    const tops = ['#d42f3a', '#2f8a4a', '#3a7ad8', '#e9b23c', '#7a4ad8', '#1fb0a8', '#e8742a', '#2a3a6a', '#f2f2f2', '#b8323a'];
+    const top = pick(tops);
+    return {
+      skin: pick(SKINS), hair: pick(HAIRS.filter((h) => h !== '#e2c27a')), acc: pick(tops), acc2: '#1b1c22',
+      top: { style: pick(['zip_jacket', 'coat', 'hoodie', 'hoodie_zip', 'zip_jacket']), color: top, trim: shadeHex(top, -0.2), stripe: shadeHex(top, 0.35),
+        tee: '#f2f0ea', piping: shadeHex(top, 0.3), string: '#f2f0ea', graphic: null, cuff: shadeHex(top, -0.12) },
+      pants: { style: pick(['jeans', 'cargo', 'jeans']), color: pick(CROWD_PANTS) },
+      shoes: { color: pick(['#2a2a30', '#5a3a2a', '#e0e0e0', '#7a3036']), sole: '#e8e6e0', lace: '#d0d0d0' },
+      face: { lashes: r() < 0.4 },
+    };
+  }
   if (rain || fair) return {
     skin: pick(SKINS), hair: pick(HAIRS), acc: pick(RAIN_TOPS), acc2: '#1b1c22',
     hairTip: r() < 0.3 ? pick(['#2f8cff', '#e8352c', '#f3e2a0', '#b06cff']) : undefined,

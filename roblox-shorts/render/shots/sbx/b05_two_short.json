@@ -1,0 +1,332 @@
+{
+ "name": "b05_two_short",
+ "duration": 1.52,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "sbx/square",
+ "light": "xmas_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 9.86,
+ "t_end": 11.08,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    9,
+    -7
+   ],
+   "color": "#ffc060",
+   "intensity": 44,
+   "dist": 30
+  },
+  {
+   "pos": [
+    -4.5,
+    2.6,
+    -6.6
+   ],
+   "color": "#ff4a3a",
+   "intensity": 12,
+   "dist": 6
+  },
+  {
+   "pos": [
+    4.6,
+    2.6,
+    -6.4
+   ],
+   "color": "#4aff8a",
+   "intensity": 10,
+   "dist": 6
+  }
+ ],
+ "props": [
+  {
+   "id": "bigp",
+   "asset": "sbx/big_present",
+   "pos": [
+    -3.0,
+    0.0,
+    -4.0
+   ],
+   "rot": [
+    0,
+    -10,
+    0
+   ]
+  },
+  {
+   "id": "theop",
+   "asset": "sbx/theo_present",
+   "pos": [
+    -8.0,
+    0.0,
+    -5.0
+   ],
+   "rot": [
+    0,
+    20,
+    0
+   ]
+  },
+  {
+   "id": "box",
+   "asset": "sbx/small_box",
+   "pos": [
+    3.2,
+    0.0,
+    -3.6
+   ],
+   "rot": [
+    0,
+    12,
+    0
+   ]
+  },
+  {
+   "id": "lid",
+   "asset": "sbx/small_lid",
+   "pos": [
+    3.2,
+    1.0,
+    -3.6
+   ],
+   "rot": [
+    0,
+    12,
+    0
+   ]
+  },
+  {
+   "id": "snow",
+   "asset": "sbx/snow_rush",
+   "pos": [
+    0.0,
+    30.0,
+    0.0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0.0,
+      30.0,
+      0.0
+     ]
+    },
+    {
+     "t": 1.52,
+     "pos": [
+      0.0,
+      25.439999999999998,
+      0.0
+     ],
+     "ease": "linear"
+    }
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "theo",
+   "asset": "cast/theo",
+   "wear": {
+    "skin": "#c68b62",
+    "hair": "#24346e",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#8b9099",
+     "string": "#f3efe6",
+     "cuff": "#7d828b"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3f4a63"
+    },
+    "shoes": {
+     "color": "#f4f4f2",
+     "sole": "#e8e6e0",
+     "toe": "#ffffff",
+     "stripe": "#24346e",
+     "lace": "#24346e"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -2.2,
+    0,
+    4.6
+   ],
+   "rotY": 150,
+   "blink": true,
+   "idle": 1.0,
+   "look": [
+    {
+     "t": 0,
+     "yaw": 10,
+     "pitch": 0
+    }
+   ],
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "whisper"
+    },
+    {
+     "t": 0.83,
+     "face": "grin"
+    }
+   ]
+  },
+  {
+   "id": "blokko",
+   "asset": "cast/blokko",
+   "wear": {
+    "skin": "#e9b98e",
+    "hair": "#6b3e22",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#d23a2e",
+     "string": "#b82a20",
+     "cuff": "#b83026"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3e5f9a"
+    },
+    "shoes": {
+     "color": "#f4f4f2",
+     "sole": "#e8e6e0",
+     "toe": "#ffffff",
+     "stripe": "#e8352c",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    1.0,
+    0,
+    4.2
+   ],
+   "rotY": -150,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "neutral"
+    }
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.08,
+   "pos": [
+    -3.0,
+    3.7,
+    3.4
+   ],
+   "color": "#bfe8ff",
+   "n": 8,
+   "size": 0.1,
+   "spread": 0.35,
+   "life": 0.4
+  },
+  {
+   "t": 0.28,
+   "pos": [
+    -3.0,
+    3.7,
+    3.4
+   ],
+   "color": "#bfe8ff",
+   "n": 8,
+   "size": 0.1,
+   "spread": 0.35,
+   "life": 0.4
+  },
+  {
+   "t": 0.68,
+   "pos": [
+    -3.0,
+    3.7,
+    3.4
+   ],
+   "color": "#bfe8ff",
+   "n": 18,
+   "size": 0.12,
+   "spread": 0.9,
+   "life": 0.9
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "theo.Head",
+    "off": [
+     0.0,
+     -0.55,
+     0
+    ],
+    "orbit": [
+     150,
+     5.0,
+     5.2
+    ],
+    "fov": 40
+   },
+   {
+    "t": 1.52,
+    "look": "theo.Head",
+    "off": [
+     0.0,
+     -0.55,
+     0
+    ],
+    "orbit": [
+     150,
+     5.0,
+     4.7
+    ],
+    "fov": 40,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.12,
+  "focus": "theo.Head",
+  "bokeh": 0
+ }
+}

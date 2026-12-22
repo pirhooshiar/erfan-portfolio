@@ -1,0 +1,2075 @@
+{
+ "name": "k08_runway",
+ "duration": 1.72,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "sbx/slope",
+ "light": "frost_runway",
+ "ground": false,
+ "dress": false,
+ "t_start": 83.68,
+ "t_end": 85.1,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -83.0,
+    -0.4330000000000003,
+    14
+   ],
+   "color": "#ff4adc",
+   "intensity": 40,
+   "dist": 22,
+   "keys": [
+    {
+     "t": 0.0,
+     "v": 0.15
+    },
+    {
+     "t": 0.22,
+     "v": 0.15
+    },
+    {
+     "t": 0.47,
+     "v": 1.4
+    }
+   ]
+  },
+  {
+   "pos": [
+    -57.0,
+    -0.4330000000000003,
+    14
+   ],
+   "color": "#3ae8ff",
+   "intensity": 40,
+   "dist": 22,
+   "keys": [
+    {
+     "t": 0.0,
+     "v": 0.15
+    },
+    {
+     "t": 0.22,
+     "v": 0.15
+    },
+    {
+     "t": 0.47,
+     "v": 1.4
+    }
+   ]
+  },
+  {
+   "pos": [
+    -83.0,
+    -3.267,
+    24
+   ],
+   "color": "#3ae8ff",
+   "intensity": 40,
+   "dist": 22,
+   "keys": [
+    {
+     "t": 0.08,
+     "v": 0.15
+    },
+    {
+     "t": 0.3,
+     "v": 0.15
+    },
+    {
+     "t": 0.55,
+     "v": 1.4
+    }
+   ]
+  },
+  {
+   "pos": [
+    -57.0,
+    -3.267,
+    24
+   ],
+   "color": "#ffc040",
+   "intensity": 40,
+   "dist": 22,
+   "keys": [
+    {
+     "t": 0.08,
+     "v": 0.15
+    },
+    {
+     "t": 0.3,
+     "v": 0.15
+    },
+    {
+     "t": 0.55,
+     "v": 1.4
+    }
+   ]
+  },
+  {
+   "pos": [
+    -83.0,
+    -6.1,
+    34
+   ],
+   "color": "#ffc040",
+   "intensity": 40,
+   "dist": 22,
+   "keys": [
+    {
+     "t": 0.16,
+     "v": 0.15
+    },
+    {
+     "t": 0.38,
+     "v": 0.15
+    },
+    {
+     "t": 0.63,
+     "v": 1.4
+    }
+   ]
+  },
+  {
+   "pos": [
+    -57.0,
+    -6.1,
+    34
+   ],
+   "color": "#ff4adc",
+   "intensity": 40,
+   "dist": 22,
+   "keys": [
+    {
+     "t": 0.16,
+     "v": 0.15
+    },
+    {
+     "t": 0.38,
+     "v": 0.15
+    },
+    {
+     "t": 0.63,
+     "v": 1.4
+    }
+   ]
+  },
+  {
+   "pos": [
+    -83.0,
+    -8.933,
+    44
+   ],
+   "color": "#ff4adc",
+   "intensity": 40,
+   "dist": 22,
+   "keys": [
+    {
+     "t": 0.24,
+     "v": 0.15
+    },
+    {
+     "t": 0.46,
+     "v": 0.15
+    },
+    {
+     "t": 0.71,
+     "v": 1.4
+    }
+   ]
+  },
+  {
+   "pos": [
+    -57.0,
+    -8.933,
+    44
+   ],
+   "color": "#3ae8ff",
+   "intensity": 40,
+   "dist": 22,
+   "keys": [
+    {
+     "t": 0.24,
+     "v": 0.15
+    },
+    {
+     "t": 0.46,
+     "v": 0.15
+    },
+    {
+     "t": 0.71,
+     "v": 1.4
+    }
+   ]
+  },
+  {
+   "pos": [
+    -83.0,
+    -11.767,
+    54
+   ],
+   "color": "#3ae8ff",
+   "intensity": 40,
+   "dist": 22,
+   "keys": [
+    {
+     "t": 0.32,
+     "v": 0.15
+    },
+    {
+     "t": 0.54,
+     "v": 0.15
+    },
+    {
+     "t": 0.79,
+     "v": 1.4
+    }
+   ]
+  },
+  {
+   "pos": [
+    -57.0,
+    -11.767,
+    54
+   ],
+   "color": "#ffc040",
+   "intensity": 40,
+   "dist": 22,
+   "keys": [
+    {
+     "t": 0.32,
+     "v": 0.15
+    },
+    {
+     "t": 0.54,
+     "v": 0.15
+    },
+    {
+     "t": 0.79,
+     "v": 1.4
+    }
+   ]
+  },
+  {
+   "pos": [
+    -83.0,
+    -14.6,
+    64
+   ],
+   "color": "#ffc040",
+   "intensity": 40,
+   "dist": 22,
+   "keys": [
+    {
+     "t": 0.4,
+     "v": 0.15
+    },
+    {
+     "t": 0.62,
+     "v": 0.15
+    },
+    {
+     "t": 0.87,
+     "v": 1.4
+    }
+   ]
+  },
+  {
+   "pos": [
+    -57.0,
+    -14.6,
+    64
+   ],
+   "color": "#ff4adc",
+   "intensity": 40,
+   "dist": 22,
+   "keys": [
+    {
+     "t": 0.4,
+     "v": 0.15
+    },
+    {
+     "t": 0.62,
+     "v": 0.15
+    },
+    {
+     "t": 0.87,
+     "v": 1.4
+    }
+   ]
+  },
+  {
+   "pos": [
+    -83.0,
+    -17.433,
+    74
+   ],
+   "color": "#ff4adc",
+   "intensity": 40,
+   "dist": 22,
+   "keys": [
+    {
+     "t": 0.48,
+     "v": 0.15
+    },
+    {
+     "t": 0.7,
+     "v": 0.15
+    },
+    {
+     "t": 0.95,
+     "v": 1.4
+    }
+   ]
+  },
+  {
+   "pos": [
+    -57.0,
+    -17.433,
+    74
+   ],
+   "color": "#3ae8ff",
+   "intensity": 40,
+   "dist": 22,
+   "keys": [
+    {
+     "t": 0.48,
+     "v": 0.15
+    },
+    {
+     "t": 0.7,
+     "v": 0.15
+    },
+    {
+     "t": 0.95,
+     "v": 1.4
+    }
+   ]
+  },
+  {
+   "pos": [
+    -83.0,
+    -20.267000000000003,
+    84
+   ],
+   "color": "#3ae8ff",
+   "intensity": 40,
+   "dist": 22,
+   "keys": [
+    {
+     "t": 0.56,
+     "v": 0.15
+    },
+    {
+     "t": 0.78,
+     "v": 0.15
+    },
+    {
+     "t": 1.03,
+     "v": 1.4
+    }
+   ]
+  },
+  {
+   "pos": [
+    -57.0,
+    -20.267000000000003,
+    84
+   ],
+   "color": "#ffc040",
+   "intensity": 40,
+   "dist": 22,
+   "keys": [
+    {
+     "t": 0.56,
+     "v": 0.15
+    },
+    {
+     "t": 0.78,
+     "v": 0.15
+    },
+    {
+     "t": 1.03,
+     "v": 1.4
+    }
+   ]
+  },
+  {
+   "pos": [
+    -83.0,
+    -23.1,
+    94
+   ],
+   "color": "#ffc040",
+   "intensity": 40,
+   "dist": 22,
+   "keys": [
+    {
+     "t": 0.64,
+     "v": 0.15
+    },
+    {
+     "t": 0.86,
+     "v": 0.15
+    },
+    {
+     "t": 1.11,
+     "v": 1.4
+    }
+   ]
+  },
+  {
+   "pos": [
+    -57.0,
+    -23.1,
+    94
+   ],
+   "color": "#ff4adc",
+   "intensity": 40,
+   "dist": 22,
+   "keys": [
+    {
+     "t": 0.64,
+     "v": 0.15
+    },
+    {
+     "t": 0.86,
+     "v": 0.15
+    },
+    {
+     "t": 1.11,
+     "v": 1.4
+    }
+   ]
+  },
+  {
+   "pos": [
+    -83.0,
+    -25.933,
+    104
+   ],
+   "color": "#ff4adc",
+   "intensity": 40,
+   "dist": 22,
+   "keys": [
+    {
+     "t": 0.72,
+     "v": 0.15
+    },
+    {
+     "t": 0.94,
+     "v": 0.15
+    },
+    {
+     "t": 1.19,
+     "v": 1.4
+    }
+   ]
+  },
+  {
+   "pos": [
+    -57.0,
+    -25.933,
+    104
+   ],
+   "color": "#3ae8ff",
+   "intensity": 40,
+   "dist": 22,
+   "keys": [
+    {
+     "t": 0.72,
+     "v": 0.15
+    },
+    {
+     "t": 0.94,
+     "v": 0.15
+    },
+    {
+     "t": 1.19,
+     "v": 1.4
+    }
+   ]
+  },
+  {
+   "pos": [
+    -83.0,
+    -28.767000000000003,
+    114
+   ],
+   "color": "#3ae8ff",
+   "intensity": 40,
+   "dist": 22,
+   "keys": [
+    {
+     "t": 0.8,
+     "v": 0.15
+    },
+    {
+     "t": 1.02,
+     "v": 0.15
+    },
+    {
+     "t": 1.27,
+     "v": 1.4
+    }
+   ]
+  },
+  {
+   "pos": [
+    -57.0,
+    -28.767000000000003,
+    114
+   ],
+   "color": "#ffc040",
+   "intensity": 40,
+   "dist": 22,
+   "keys": [
+    {
+     "t": 0.8,
+     "v": 0.15
+    },
+    {
+     "t": 1.02,
+     "v": 0.15
+    },
+    {
+     "t": 1.27,
+     "v": 1.4
+    }
+   ]
+  }
+ ],
+ "props": [
+  {
+   "id": "sled0",
+   "asset": "sbx/rocket_sled",
+   "pos": [
+    -79.0,
+    -7.367,
+    30.0
+   ],
+   "rot": [
+    15.81919394750014,
+    180,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      -79.0,
+      -7.367,
+      30.0
+     ],
+     "rot": [
+      15.81919394750014,
+      180,
+      0
+     ]
+    },
+    {
+     "t": 1.72,
+     "pos": [
+      -79.0,
+      -3.468,
+      16.24
+     ],
+     "rot": [
+      15.81919394750014,
+      180,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bike1",
+   "asset": "sbx/snow_bike",
+   "pos": [
+    -73.0,
+    -9.35,
+    37.0
+   ],
+   "rot": [
+    15.81919394750014,
+    180,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      -73.0,
+      -9.35,
+      37.0
+     ],
+     "rot": [
+      15.81919394750014,
+      180,
+      0
+     ]
+    },
+    {
+     "t": 1.72,
+     "pos": [
+      -73.0,
+      -5.451,
+      23.24
+     ],
+     "rot": [
+      15.81919394750014,
+      180,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sled2",
+   "asset": "sbx/rocket_sled",
+   "pos": [
+    -67.0,
+    -11.333,
+    44.0
+   ],
+   "rot": [
+    15.81919394750014,
+    180,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      -67.0,
+      -11.333,
+      44.0
+     ],
+     "rot": [
+      15.81919394750014,
+      180,
+      0
+     ]
+    },
+    {
+     "t": 1.72,
+     "pos": [
+      -67.0,
+      -7.435,
+      30.24
+     ],
+     "rot": [
+      15.81919394750014,
+      180,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bike3",
+   "asset": "sbx/snow_bike",
+   "pos": [
+    -61.0,
+    -13.317,
+    51.0
+   ],
+   "rot": [
+    15.81919394750014,
+    180,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      -61.0,
+      -13.317,
+      51.0
+     ],
+     "rot": [
+      15.81919394750014,
+      180,
+      0
+     ]
+    },
+    {
+     "t": 1.72,
+     "pos": [
+      -61.0,
+      -9.418,
+      37.24
+     ],
+     "rot": [
+      15.81919394750014,
+      180,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sled4",
+   "asset": "sbx/rocket_sled",
+   "pos": [
+    -77.5,
+    -15.3,
+    58.0
+   ],
+   "rot": [
+    15.81919394750014,
+    180,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      -77.5,
+      -15.3,
+      58.0
+     ],
+     "rot": [
+      15.81919394750014,
+      180,
+      0
+     ]
+    },
+    {
+     "t": 1.72,
+     "pos": [
+      -77.5,
+      -11.401,
+      44.24
+     ],
+     "rot": [
+      15.81919394750014,
+      180,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bike5",
+   "asset": "sbx/snow_bike",
+   "pos": [
+    -71.5,
+    -17.283,
+    65.0
+   ],
+   "rot": [
+    15.81919394750014,
+    180,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      -71.5,
+      -17.283,
+      65.0
+     ],
+     "rot": [
+      15.81919394750014,
+      180,
+      0
+     ]
+    },
+    {
+     "t": 1.72,
+     "pos": [
+      -71.5,
+      -13.385,
+      51.24
+     ],
+     "rot": [
+      15.81919394750014,
+      180,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sled6",
+   "asset": "sbx/rocket_sled",
+   "pos": [
+    -65.5,
+    -19.267,
+    72.0
+   ],
+   "rot": [
+    15.81919394750014,
+    180,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      -65.5,
+      -19.267,
+      72.0
+     ],
+     "rot": [
+      15.81919394750014,
+      180,
+      0
+     ]
+    },
+    {
+     "t": 1.72,
+     "pos": [
+      -65.5,
+      -15.368,
+      58.24
+     ],
+     "rot": [
+      15.81919394750014,
+      180,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bike7",
+   "asset": "sbx/snow_bike",
+   "pos": [
+    -59.5,
+    -21.25,
+    79.0
+   ],
+   "rot": [
+    15.81919394750014,
+    180,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      -59.5,
+      -21.25,
+      79.0
+     ],
+     "rot": [
+      15.81919394750014,
+      180,
+      0
+     ]
+    },
+    {
+     "t": 1.72,
+     "pos": [
+      -59.5,
+      -17.351,
+      65.24
+     ],
+     "rot": [
+      15.81919394750014,
+      180,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sled8",
+   "asset": "sbx/rocket_sled",
+   "pos": [
+    -76.0,
+    -23.233,
+    86.0
+   ],
+   "rot": [
+    15.81919394750014,
+    180,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      -76.0,
+      -23.233,
+      86.0
+     ],
+     "rot": [
+      15.81919394750014,
+      180,
+      0
+     ]
+    },
+    {
+     "t": 1.72,
+     "pos": [
+      -76.0,
+      -19.335,
+      72.24
+     ],
+     "rot": [
+      15.81919394750014,
+      180,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bike9",
+   "asset": "sbx/snow_bike",
+   "pos": [
+    -70.0,
+    -25.217,
+    93.0
+   ],
+   "rot": [
+    15.81919394750014,
+    180,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      -70.0,
+      -25.217,
+      93.0
+     ],
+     "rot": [
+      15.81919394750014,
+      180,
+      0
+     ]
+    },
+    {
+     "t": 1.72,
+     "pos": [
+      -70.0,
+      -21.318,
+      79.24
+     ],
+     "rot": [
+      15.81919394750014,
+      180,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sled10",
+   "asset": "sbx/rocket_sled",
+   "pos": [
+    -64.0,
+    -27.2,
+    100.0
+   ],
+   "rot": [
+    15.81919394750014,
+    180,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      -64.0,
+      -27.2,
+      100.0
+     ],
+     "rot": [
+      15.81919394750014,
+      180,
+      0
+     ]
+    },
+    {
+     "t": 1.72,
+     "pos": [
+      -64.0,
+      -23.301,
+      86.24
+     ],
+     "rot": [
+      15.81919394750014,
+      180,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bike11",
+   "asset": "sbx/snow_bike",
+   "pos": [
+    -58.0,
+    -29.183,
+    107.0
+   ],
+   "rot": [
+    15.81919394750014,
+    180,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      -58.0,
+      -29.183,
+      107.0
+     ],
+     "rot": [
+      15.81919394750014,
+      180,
+      0
+     ]
+    },
+    {
+     "t": 1.72,
+     "pos": [
+      -58.0,
+      -25.285,
+      93.24
+     ],
+     "rot": [
+      15.81919394750014,
+      180,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "storm",
+   "asset": "sbx/storm_rush",
+   "pos": [
+    -70.0,
+    34.0,
+    40
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      -70.0,
+      34.0,
+      40
+     ]
+    },
+    {
+     "t": 1.72,
+     "pos": [
+      -57.96,
+      6.48,
+      40
+     ],
+     "ease": "linear"
+    }
+   ]
+  },
+  {
+   "id": "bc0l",
+   "asset": "sbx/beacon_m",
+   "pos": [
+    -81.0,
+    -3.033,
+    14
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bc0r",
+   "asset": "sbx/beacon_c",
+   "pos": [
+    -59.0,
+    -3.033,
+    14
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bc1l",
+   "asset": "sbx/beacon_c",
+   "pos": [
+    -81.0,
+    -5.867,
+    24
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bc1r",
+   "asset": "sbx/beacon_g",
+   "pos": [
+    -59.0,
+    -5.867,
+    24
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bc2l",
+   "asset": "sbx/beacon_g",
+   "pos": [
+    -81.0,
+    -8.7,
+    34
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bc2r",
+   "asset": "sbx/beacon_m",
+   "pos": [
+    -59.0,
+    -8.7,
+    34
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bc3l",
+   "asset": "sbx/beacon_m",
+   "pos": [
+    -81.0,
+    -11.533,
+    44
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bc3r",
+   "asset": "sbx/beacon_c",
+   "pos": [
+    -59.0,
+    -11.533,
+    44
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bc4l",
+   "asset": "sbx/beacon_c",
+   "pos": [
+    -81.0,
+    -14.367,
+    54
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bc4r",
+   "asset": "sbx/beacon_g",
+   "pos": [
+    -59.0,
+    -14.367,
+    54
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bc5l",
+   "asset": "sbx/beacon_g",
+   "pos": [
+    -81.0,
+    -17.2,
+    64
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bc5r",
+   "asset": "sbx/beacon_m",
+   "pos": [
+    -59.0,
+    -17.2,
+    64
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bc6l",
+   "asset": "sbx/beacon_m",
+   "pos": [
+    -81.0,
+    -20.033,
+    74
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bc6r",
+   "asset": "sbx/beacon_c",
+   "pos": [
+    -59.0,
+    -20.033,
+    74
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bc7l",
+   "asset": "sbx/beacon_c",
+   "pos": [
+    -81.0,
+    -22.867,
+    84
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bc7r",
+   "asset": "sbx/beacon_g",
+   "pos": [
+    -59.0,
+    -22.867,
+    84
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bc8l",
+   "asset": "sbx/beacon_g",
+   "pos": [
+    -81.0,
+    -25.7,
+    94
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bc8r",
+   "asset": "sbx/beacon_m",
+   "pos": [
+    -59.0,
+    -25.7,
+    94
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bc9l",
+   "asset": "sbx/beacon_m",
+   "pos": [
+    -81.0,
+    -28.533,
+    104
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bc9r",
+   "asset": "sbx/beacon_c",
+   "pos": [
+    -59.0,
+    -28.533,
+    104
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bc10l",
+   "asset": "sbx/beacon_c",
+   "pos": [
+    -81.0,
+    -31.367,
+    114
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bc10r",
+   "asset": "sbx/beacon_g",
+   "pos": [
+    -59.0,
+    -31.367,
+    114
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "x47_0",
+   "asset": "cast/crowd_09",
+   "pos": [
+    0,
+    -0.95,
+    0.4
+   ],
+   "rotY": 0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "sit"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "yell_happy"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.16999999999999993,
+   "scale": 0.94,
+   "wear": {
+    "skin": "#d9a07a",
+    "hair": "#c99a55",
+    "hairTip": null,
+    "acc": "#7a4ad8",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#1fb0a8",
+     "graphic": null,
+     "string": "#f2f0ea",
+     "tee": "#f2f0ea"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#4a5468"
+    },
+    "shoes": {
+     "color": "#e0e0e0",
+     "sole": "#e8e6e0",
+     "lace": "#d0d0d0"
+    },
+    "face": {
+     "lashes": false
+    }
+   },
+   "parent": "sled0",
+   "gait": false
+  },
+  {
+   "id": "x47_1",
+   "asset": "cast/crowd_06",
+   "pos": [
+    0,
+    -0.1,
+    -1.2
+   ],
+   "rotY": 0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "sit"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "determined_grin"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.54,
+   "scale": 0.94,
+   "wear": {
+    "skin": "#c68b62",
+    "hair": "#a4522a",
+    "hairTip": null,
+    "acc": "#1fb0a8",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#2a3a6a",
+     "graphic": null,
+     "string": "#f2f0ea",
+     "tee": "#f2f0ea"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#2f3542"
+    },
+    "shoes": {
+     "color": "#5a3a2a",
+     "sole": "#e8e6e0",
+     "lace": "#d0d0d0"
+    },
+    "face": {
+     "lashes": true
+    }
+   },
+   "parent": "bike1",
+   "gait": false
+  },
+  {
+   "id": "x47_2",
+   "asset": "cast/crowd_03",
+   "pos": [
+    0,
+    -0.95,
+    0.4
+   ],
+   "rotY": 0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "sit"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "big_laugh"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.9100000000000001,
+   "scale": 0.94,
+   "wear": {
+    "skin": "#a8704c",
+    "hair": "#1a1410",
+    "hairTip": null,
+    "acc": "#e8742a",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#d42f3a",
+     "graphic": null,
+     "string": "#f2f0ea",
+     "tee": "#f2f0ea"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#4a5468"
+    },
+    "shoes": {
+     "color": "#e0e0e0",
+     "sole": "#e8e6e0",
+     "lace": "#d0d0d0"
+    },
+    "face": {
+     "lashes": false
+    }
+   },
+   "parent": "sled2",
+   "gait": false
+  },
+  {
+   "id": "x47_3",
+   "asset": "cast/crowd_10",
+   "pos": [
+    0,
+    -0.1,
+    -1.2
+   ],
+   "rotY": 0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "sit"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "yell_happy"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.27999999999999936,
+   "scale": 0.94,
+   "wear": {
+    "skin": "#8d5a3b",
+    "hair": "#1a1410",
+    "hairTip": null,
+    "acc": "#2a3a6a",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#1fb0a8",
+     "graphic": null,
+     "string": "#f2f0ea",
+     "tee": "#f2f0ea"
+    },
+    "pants": {
+     "style": "cargo",
+     "color": "#3f5560"
+    },
+    "shoes": {
+     "color": "#5a3a2a",
+     "sole": "#e8e6e0",
+     "lace": "#d0d0d0"
+    },
+    "face": {
+     "lashes": false
+    }
+   },
+   "parent": "bike3",
+   "gait": false
+  },
+  {
+   "id": "x47_4",
+   "asset": "cast/crowd_07",
+   "pos": [
+    0,
+    -0.95,
+    0.4
+   ],
+   "rotY": 0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "sit"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "determined_grin"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.6500000000000004,
+   "scale": 0.94,
+   "wear": {
+    "skin": "#6b4430",
+    "hair": "#3a3a3a",
+    "hairTip": null,
+    "acc": "#e8742a",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#b8323a",
+     "graphic": null,
+     "string": "#f2f0ea",
+     "tee": "#f2f0ea"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#4a5468"
+    },
+    "shoes": {
+     "color": "#7a3036",
+     "sole": "#e8e6e0",
+     "lace": "#d0d0d0"
+    },
+    "face": {
+     "lashes": true
+    }
+   },
+   "parent": "sled4",
+   "gait": false
+  },
+  {
+   "id": "x47_5",
+   "asset": "cast/crowd_04",
+   "pos": [
+    0,
+    -0.1,
+    -1.2
+   ],
+   "rotY": 0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "sit"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "big_laugh"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.019999999999999574,
+   "scale": 0.94,
+   "wear": {
+    "skin": "#f3cfb3",
+    "hair": "#2b1a14",
+    "hairTip": null,
+    "acc": "#2a3a6a",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#3a7ad8",
+     "graphic": null,
+     "string": "#f2f0ea",
+     "tee": "#f2f0ea"
+    },
+    "pants": {
+     "style": "cargo",
+     "color": "#5c4d6e"
+    },
+    "shoes": {
+     "color": "#2a2a30",
+     "sole": "#e8e6e0",
+     "lace": "#d0d0d0"
+    },
+    "face": {
+     "lashes": false
+    }
+   },
+   "parent": "bike5",
+   "gait": false
+  },
+  {
+   "id": "x47_6",
+   "asset": "cast/crowd_12",
+   "pos": [
+    0,
+    -0.95,
+    0.4
+   ],
+   "rotY": 0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "sit"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "yell_happy"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.3899999999999997,
+   "scale": 0.94,
+   "wear": {
+    "skin": "#e9b48f",
+    "hair": "#4a2c1d",
+    "hairTip": null,
+    "acc": "#e9b23c",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "zip_jacket",
+     "color": "#b8323a",
+     "graphic": null,
+     "string": "#f2f0ea",
+     "tee": "#f2f0ea"
+    },
+    "pants": {
+     "style": "cargo",
+     "color": "#5c4d6e"
+    },
+    "shoes": {
+     "color": "#5a3a2a",
+     "sole": "#e8e6e0",
+     "lace": "#d0d0d0"
+    },
+    "face": {
+     "lashes": false
+    }
+   },
+   "parent": "sled6",
+   "gait": false
+  },
+  {
+   "id": "x47_7",
+   "asset": "cast/crowd_08",
+   "pos": [
+    0,
+    -0.1,
+    -1.2
+   ],
+   "rotY": 0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "sit"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "determined_grin"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.7599999999999998,
+   "scale": 0.94,
+   "wear": {
+    "skin": "#d9a07a",
+    "hair": "#1a1410",
+    "hairTip": null,
+    "acc": "#e8742a",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie_zip",
+     "color": "#3a7ad8",
+     "graphic": null,
+     "string": "#f2f0ea",
+     "tee": "#f2f0ea"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#55606e"
+    },
+    "shoes": {
+     "color": "#7a3036",
+     "sole": "#e8e6e0",
+     "lace": "#d0d0d0"
+    },
+    "face": {
+     "lashes": true
+    }
+   },
+   "parent": "bike7",
+   "gait": false
+  },
+  {
+   "id": "x47_8",
+   "asset": "cast/crowd_05",
+   "pos": [
+    0,
+    -0.95,
+    0.4
+   ],
+   "rotY": 0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "sit"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "big_laugh"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.129999999999999,
+   "scale": 0.94,
+   "wear": {
+    "skin": "#c68b62",
+    "hair": "#4a2c1d",
+    "hairTip": null,
+    "acc": "#e9b23c",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "coat",
+     "color": "#b8323a",
+     "graphic": null,
+     "string": "#f2f0ea",
+     "tee": "#f2f0ea"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#2f3542"
+    },
+    "shoes": {
+     "color": "#2a2a30",
+     "sole": "#e8e6e0",
+     "lace": "#d0d0d0"
+    },
+    "face": {
+     "lashes": false
+    }
+   },
+   "parent": "sled8",
+   "gait": false
+  },
+  {
+   "id": "x47_9",
+   "asset": "cast/crowd_02",
+   "pos": [
+    0,
+    -0.1,
+    -1.2
+   ],
+   "rotY": 0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "sit"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "yell_happy"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.5,
+   "scale": 0.94,
+   "wear": {
+    "skin": "#a8704c",
+    "hair": "#1a1410",
+    "hairTip": null,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie_zip",
+     "color": "#7a4ad8",
+     "graphic": null,
+     "string": "#f2f0ea",
+     "tee": "#f2f0ea"
+    },
+    "pants": {
+     "style": "cargo",
+     "color": "#5c4d6e"
+    },
+    "shoes": {
+     "color": "#5a3a2a",
+     "sole": "#e8e6e0",
+     "lace": "#d0d0d0"
+    },
+    "face": {
+     "lashes": false
+    }
+   },
+   "parent": "bike9",
+   "gait": false
+  },
+  {
+   "id": "x47_10",
+   "asset": "cast/crowd_09",
+   "pos": [
+    0,
+    -0.95,
+    0.4
+   ],
+   "rotY": 0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "sit"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "determined_grin"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.870000000000001,
+   "scale": 0.94,
+   "wear": {
+    "skin": "#8d5a3b",
+    "hair": "#a4522a",
+    "hairTip": null,
+    "acc": "#1fb0a8",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "coat",
+     "color": "#b8323a",
+     "graphic": null,
+     "string": "#f2f0ea",
+     "tee": "#f2f0ea"
+    },
+    "pants": {
+     "style": "cargo",
+     "color": "#3f5560"
+    },
+    "shoes": {
+     "color": "#5a3a2a",
+     "sole": "#e8e6e0",
+     "lace": "#d0d0d0"
+    },
+    "face": {
+     "lashes": true
+    }
+   },
+   "parent": "sled10",
+   "gait": false
+  },
+  {
+   "id": "x47_11",
+   "asset": "cast/crowd_06",
+   "pos": [
+    0,
+    -0.1,
+    -1.2
+   ],
+   "rotY": 0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "sit"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "big_laugh"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.2400000000000002,
+   "scale": 0.94,
+   "wear": {
+    "skin": "#6b4430",
+    "hair": "#c99a55",
+    "hairTip": null,
+    "acc": "#2a3a6a",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "zip_jacket",
+     "color": "#2a3a6a",
+     "graphic": null,
+     "string": "#f2f0ea",
+     "tee": "#f2f0ea"
+    },
+    "pants": {
+     "style": "cargo",
+     "color": "#2f3542"
+    },
+    "shoes": {
+     "color": "#e0e0e0",
+     "sole": "#e8e6e0",
+     "lace": "#d0d0d0"
+    },
+    "face": {
+     "lashes": false
+    }
+   },
+   "parent": "bike11",
+   "gait": false
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -67.6,
+     4.0,
+     -7.0
+    ],
+    "target": [
+     -70.0,
+     -16.0,
+     64.0
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 1.72,
+    "pos": [
+     -67.65,
+     3.62,
+     -5.65
+    ],
+    "target": [
+     -70.0,
+     -16.0,
+     64.0
+    ],
+    "fov": 50,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.3,
+  "bokeh": 0
+ }
+}

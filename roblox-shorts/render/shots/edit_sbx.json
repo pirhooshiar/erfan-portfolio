@@ -1,0 +1,854 @@
+{
+ "name": "small_box",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "lines": [
+  "In this town, on Christmas Eve, you pick one gift. The Big Present, or the Small Box with air holes.",
+  "Nobody ever picks the Small Box.",
+  "Theo and I had a plan. Big Presents. Matching rocket sleds. And our secret whistle. Two short, one long. It means, \"I'm coming.\"",
+  "Theo picked big. A rocket sled. Everybody cheered.",
+  "My turn. I reached for my Big Present.",
+  "And behind me, the Small Box jingled.",
+  "Then it sneezed.",
+  "Everybody yelled, \"Big! Big! Big!\" Theo whispered, \"Dude. Don't.\"",
+  "I picked the Small Box.",
+  "The square went quiet. Theo shook his head and walked away.",
+  "Inside was a reindeer the size of a cat. Wobbly legs. One tiny bell.",
+  "And a note. \"Get me home before midnight. Or Christmas can't fly.\"",
+  "Home was the top of Frost Peak. Nobody climbs Frost Peak.",
+  "I named her Sprout. She couldn't walk in the snow. So I carried her.",
+  "8 PM. Through the pine forest. Sprout licked snow off my nose.",
+  "9 PM. The frozen lake cracked with every step.",
+  "10 PM. The storm hit. I couldn't see my own hands.",
+  "Sprout was shaking. So I wrapped her in my red hoodie.",
+  "Now I was the one shaking.",
+  "11 PM. I couldn't feel my feet. I sat down, and Sprout curled up on my chest.",
+  "I told her, \"I didn't pick you to get something. I picked you because you needed somebody.\"",
+  "Then, above the storm, I heard bells. Hundreds of them.",
+  "A whole herd of reindeer. And a sleigh, stuck in the snow.",
+  "Every reindeer was looking down the mountain. Looking for her.",
+  "Sprout isn't just any reindeer. She's the lead reindeer's baby. And they won't fly without her.",
+  "11:30. I tried to stand up. I fell.",
+  "So I did the only thing I had left. Two short whistles. One long.",
+  "Nothing. Just wind.",
+  "Then, from the bottom of the mountain, the whistle came back.",
+  "Theo. On his rocket sled. Headlights on.",
+  "And behind him, every kid in town. Riding every Big Present they got.",
+  "Rocket sleds. Glow skates. Snow bikes. They lit up the mountain like a runway.",
+  "Theo pulled me onto his sled. \"You picked the box. I pick you.\"",
+  "11:58. We hit the top.",
+  "Sprout jumped out of my hoodie and touched noses with her mom.",
+  "Then the herd lifted off. And leading them?",
+  "Sprout. Antlers glowing. Flying for the first time.",
+  "At midnight, the sleigh flew over the town. And it snowed gold.",
+  "The old man driving looked down at me. And tipped his hat.",
+  "Everybody said I got nothing for Christmas. They're wrong. Theo and I raced down Pine Hill. One sled. Together.",
+  "This morning, my red hoodie was on the porch. Folded. With a tiny bell on the zipper.",
+  "Next to it was another Small Box. Way bigger.",
+  "And the air holes were smoking.",
+  "So, Big Present, or the Small Box?"
+ ],
+ "voice": {
+  "segments": [
+   [
+    0.0,
+    114.96
+   ]
+  ]
+ },
+ "shots": [
+  {
+   "file": "a01_square.mp4",
+   "dur": 1.2333,
+   "in": "cut"
+  },
+  {
+   "file": "a02_kids_line.mp4",
+   "dur": 0.8334,
+   "in": "cut"
+  },
+  {
+   "file": "a03_big.mp4",
+   "dur": 0.8666,
+   "in": "cut"
+  },
+  {
+   "file": "a04_small.mp4",
+   "dur": 1.5667,
+   "in": "cut"
+  },
+  {
+   "file": "a05_nobody.mp4",
+   "dur": 1.5333,
+   "in": "cut"
+  },
+  {
+   "file": "b01_theo_plan.mp4",
+   "dur": 1.1334,
+   "in": "cut"
+  },
+  {
+   "file": "b02_big_presents.mp4",
+   "dur": 0.7333,
+   "in": "cut"
+  },
+  {
+   "file": "b03_sleds.mp4",
+   "dur": 1.1333,
+   "in": "cut"
+  },
+  {
+   "file": "b04_whistle.mp4",
+   "dur": 0.8334,
+   "in": "cut"
+  },
+  {
+   "file": "b05_two_short.mp4",
+   "dur": 1.2,
+   "in": "cut"
+  },
+  {
+   "file": "b06_im_coming.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "b07_theo_picks.mp4",
+   "dur": 1.4666,
+   "in": "cut"
+  },
+  {
+   "file": "b08_cheer.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  },
+  {
+   "file": "c01_my_turn.mp4",
+   "dur": 0.5334,
+   "in": "cut"
+  },
+  {
+   "file": "c02_reach.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "c03_jingle.mp4",
+   "dur": 1.8333,
+   "in": "cut"
+  },
+  {
+   "file": "c04_sneeze.mp4",
+   "dur": 0.8333,
+   "in": "cut"
+  },
+  {
+   "file": "c05_big_big.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "c06_torn.mp4",
+   "dur": 0.7334,
+   "in": "cut"
+  },
+  {
+   "file": "c07_dude.mp4",
+   "dur": 1.4,
+   "in": "cut"
+  },
+  {
+   "file": "c08_picks_box.mp4",
+   "dur": 1.0333,
+   "in": "cut"
+  },
+  {
+   "file": "c09_quiet.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "c10_theo_leaves.mp4",
+   "dur": 1.4333,
+   "in": "cut"
+  },
+  {
+   "file": "d01_lid.mp4",
+   "dur": 0.6,
+   "in": "cut"
+  },
+  {
+   "file": "d02_peek.mp4",
+   "dur": 1.2334,
+   "in": "cut"
+  },
+  {
+   "file": "d03_wobbly.mp4",
+   "dur": 0.8666,
+   "in": "cut"
+  },
+  {
+   "file": "d04_bell.mp4",
+   "dur": 0.9,
+   "in": "cut"
+  },
+  {
+   "file": "d05_note.mp4",
+   "dur": 0.9334,
+   "in": "cut"
+  },
+  {
+   "file": "d06_midnight.mp4",
+   "dur": 0.7,
+   "in": "cut"
+  },
+  {
+   "file": "d07_cant_fly.mp4",
+   "dur": 1.0666,
+   "in": "cut"
+  },
+  {
+   "file": "d08_frost_peak.mp4",
+   "dur": 1.3334,
+   "in": "cut"
+  },
+  {
+   "file": "d09_nobody_climbs.mp4",
+   "dur": 1.2,
+   "in": "cut"
+  },
+  {
+   "file": "e01_named.mp4",
+   "dur": 0.7666,
+   "in": "cut"
+  },
+  {
+   "file": "e02_stumble.mp4",
+   "dur": 1.1334,
+   "in": "cut"
+  },
+  {
+   "file": "e03_carry.mp4",
+   "dur": 0.6666,
+   "in": "cut"
+  },
+  {
+   "file": "f01_forest.mp4",
+   "dur": 1.7,
+   "in": "cut"
+  },
+  {
+   "file": "f02_lick.mp4",
+   "dur": 1.5,
+   "in": "cut"
+  },
+  {
+   "file": "f03_lake.mp4",
+   "dur": 1.3667,
+   "in": "cut"
+  },
+  {
+   "file": "f04_crack.mp4",
+   "dur": 0.9333,
+   "in": "cut"
+  },
+  {
+   "file": "g01_storm.mp4",
+   "dur": 1.3,
+   "in": "cut"
+  },
+  {
+   "file": "g02_hands.mp4",
+   "dur": 1.3334,
+   "in": "cut"
+  },
+  {
+   "file": "g03_shaking.mp4",
+   "dur": 0.8666,
+   "in": "cut"
+  },
+  {
+   "file": "g04_wrap.mp4",
+   "dur": 1.4,
+   "in": "cut"
+  },
+  {
+   "file": "g05_cold.mp4",
+   "dur": 1.3334,
+   "in": "cut"
+  },
+  {
+   "file": "h01_11pm.mp4",
+   "dur": 1.8666,
+   "in": "cut"
+  },
+  {
+   "file": "h02_sat.mp4",
+   "dur": 0.6,
+   "in": "cut"
+  },
+  {
+   "file": "h03_curled.mp4",
+   "dur": 1.6334,
+   "in": "cut"
+  },
+  {
+   "file": "h04_told.mp4",
+   "dur": 1.2,
+   "in": "cut"
+  },
+  {
+   "file": "h05_sprout_looks.mp4",
+   "dur": 0.6333,
+   "in": "cut"
+  },
+  {
+   "file": "h06_needed.mp4",
+   "dur": 1.7333,
+   "in": "cut"
+  },
+  {
+   "file": "i01_bells.mp4",
+   "dur": 1.3667,
+   "in": "cut"
+  },
+  {
+   "file": "i02_sky.mp4",
+   "dur": 1.1667,
+   "in": "cut"
+  },
+  {
+   "file": "i03_herd.mp4",
+   "dur": 1.4666,
+   "in": "cut"
+  },
+  {
+   "file": "i04_sleigh.mp4",
+   "dur": 1.2334,
+   "in": "cut"
+  },
+  {
+   "file": "i05_looking.mp4",
+   "dur": 1.7333,
+   "in": "cut"
+  },
+  {
+   "file": "i06_for_her.mp4",
+   "dur": 0.8333,
+   "in": "cut"
+  },
+  {
+   "file": "i07_not_any.mp4",
+   "dur": 1.5,
+   "in": "cut"
+  },
+  {
+   "file": "i08_lead.mp4",
+   "dur": 1.6,
+   "in": "cut"
+  },
+  {
+   "file": "i09_wont_fly.mp4",
+   "dur": 1.1667,
+   "in": "cut"
+  },
+  {
+   "file": "j01_1130.mp4",
+   "dur": 1.6667,
+   "in": "cut"
+  },
+  {
+   "file": "j02_fell.mp4",
+   "dur": 0.5333,
+   "in": "cut"
+  },
+  {
+   "file": "j03_only_thing.mp4",
+   "dur": 1.5333,
+   "in": "cut"
+  },
+  {
+   "file": "j04_whistle.mp4",
+   "dur": 1.7334,
+   "in": "cut"
+  },
+  {
+   "file": "j05_nothing.mp4",
+   "dur": 1.1,
+   "in": "cut"
+  },
+  {
+   "file": "j06_then.mp4",
+   "dur": 1.2666,
+   "in": "cut"
+  },
+  {
+   "file": "j07_came_back.mp4",
+   "dur": 0.8334,
+   "in": "cut"
+  },
+  {
+   "file": "k01_theo_sled.mp4",
+   "dur": 1.2666,
+   "in": "cut"
+  },
+  {
+   "file": "k02_headlights.mp4",
+   "dur": 0.6667,
+   "in": "cut"
+  },
+  {
+   "file": "k03_behind.mp4",
+   "dur": 1.6333,
+   "in": "cut"
+  },
+  {
+   "file": "k04_every_kid.mp4",
+   "dur": 1.4334,
+   "in": "cut"
+  },
+  {
+   "file": "k05_rocket.mp4",
+   "dur": 0.7333,
+   "in": "cut"
+  },
+  {
+   "file": "k06_skates.mp4",
+   "dur": 0.7333,
+   "in": "cut"
+  },
+  {
+   "file": "k07_bikes.mp4",
+   "dur": 0.5334,
+   "in": "cut"
+  },
+  {
+   "file": "k08_runway.mp4",
+   "dur": 1.4333,
+   "in": "cut"
+  },
+  {
+   "file": "l01_pulled.mp4",
+   "dur": 1.5333,
+   "in": "cut"
+  },
+  {
+   "file": "l02_you_picked.mp4",
+   "dur": 0.9,
+   "in": "cut"
+  },
+  {
+   "file": "l03_i_pick.mp4",
+   "dur": 0.6,
+   "in": "cut"
+  },
+  {
+   "file": "l04_1158.mp4",
+   "dur": 1.6334,
+   "in": "cut"
+  },
+  {
+   "file": "m01_jumped.mp4",
+   "dur": 1.1666,
+   "in": "cut"
+  },
+  {
+   "file": "m02_noses.mp4",
+   "dur": 1.2,
+   "in": "cut"
+  },
+  {
+   "file": "m03_lift.mp4",
+   "dur": 1.6334,
+   "in": "cut"
+  },
+  {
+   "file": "m04_glowing.mp4",
+   "dur": 1.2666,
+   "in": "cut"
+  },
+  {
+   "file": "m05_flying.mp4",
+   "dur": 1.1,
+   "in": "cut"
+  },
+  {
+   "file": "n01_midnight.mp4",
+   "dur": 1.8,
+   "in": "cut"
+  },
+  {
+   "file": "n02_gold_snow.mp4",
+   "dur": 0.9667,
+   "in": "cut"
+  },
+  {
+   "file": "n03_old_man.mp4",
+   "dur": 1.6333,
+   "in": "cut"
+  },
+  {
+   "file": "n04_tipped.mp4",
+   "dur": 0.8334,
+   "in": "cut"
+  },
+  {
+   "file": "o01_nothing.mp4",
+   "dur": 1.4666,
+   "in": "cut"
+  },
+  {
+   "file": "o02_wrong.mp4",
+   "dur": 0.6,
+   "in": "cut"
+  },
+  {
+   "file": "o03_race.mp4",
+   "dur": 1.7334,
+   "in": "cut"
+  },
+  {
+   "file": "o04_together.mp4",
+   "dur": 1.0666,
+   "in": "cut"
+  },
+  {
+   "file": "p01_porch.mp4",
+   "dur": 0.7334,
+   "in": "cut"
+  },
+  {
+   "file": "p02_hoodie.mp4",
+   "dur": 1.5666,
+   "in": "cut"
+  },
+  {
+   "file": "p03_bell.mp4",
+   "dur": 1.2334,
+   "in": "cut"
+  },
+  {
+   "file": "p04_next.mp4",
+   "dur": 1.4,
+   "in": "cut"
+  },
+  {
+   "file": "p05_bigger.mp4",
+   "dur": 0.5,
+   "in": "cut"
+  },
+  {
+   "file": "p06_smoking.mp4",
+   "dur": 1.1666,
+   "in": "cut"
+  },
+  {
+   "file": "p07_so.mp4",
+   "dur": 2.1334,
+   "in": "cut"
+  }
+ ],
+ "tail": 0.2,
+ "sfx": [
+  {
+   "kind": "chime",
+   "t": 2.42,
+   "vol": 0.35
+  },
+  {
+   "kind": "ting",
+   "t": 4.08,
+   "vol": 0.35
+  },
+  {
+   "kind": "ting",
+   "t": 9.99,
+   "vol": 0.3
+  },
+  {
+   "kind": "ting",
+   "t": 10.19,
+   "vol": 0.3
+  },
+  {
+   "kind": "ting",
+   "t": 10.59,
+   "vol": 0.3
+  },
+  {
+   "kind": "chime",
+   "t": 14.0,
+   "vol": 0.45
+  },
+  {
+   "kind": "ting",
+   "t": 17.36,
+   "vol": 0.55
+  },
+  {
+   "kind": "click",
+   "t": 18.13,
+   "vol": 0.6
+  },
+  {
+   "kind": "chime",
+   "t": 22.38,
+   "vol": 0.45
+  },
+  {
+   "kind": "chime",
+   "t": 25.8,
+   "vol": 0.5
+  },
+  {
+   "kind": "ting",
+   "t": 28.44,
+   "vol": 0.5
+  },
+  {
+   "kind": "click",
+   "t": 41.18,
+   "vol": 0.7
+  },
+  {
+   "kind": "click",
+   "t": 41.86,
+   "vol": 0.6
+  },
+  {
+   "kind": "chime",
+   "t": 57.38,
+   "vol": 0.5
+  },
+  {
+   "kind": "ting",
+   "t": 72.08,
+   "vol": 0.4
+  },
+  {
+   "kind": "ting",
+   "t": 72.34,
+   "vol": 0.4
+  },
+  {
+   "kind": "ting",
+   "t": 72.96,
+   "vol": 0.45
+  },
+  {
+   "kind": "ting",
+   "t": 76.1,
+   "vol": 0.45
+  },
+  {
+   "kind": "chime",
+   "t": 83.9,
+   "vol": 0.5
+  },
+  {
+   "kind": "chime",
+   "t": 89.44,
+   "vol": 0.45
+  },
+  {
+   "kind": "ting",
+   "t": 91.28,
+   "vol": 0.45
+  },
+  {
+   "kind": "chime",
+   "t": 92.64,
+   "vol": 0.5
+  },
+  {
+   "kind": "chime",
+   "t": 98.6,
+   "vol": 0.5
+  },
+  {
+   "kind": "ting",
+   "t": 101.1,
+   "vol": 0.4
+  },
+  {
+   "kind": "ting",
+   "t": 109.15,
+   "vol": 0.5
+  },
+  {
+   "kind": "click",
+   "t": 112.46,
+   "vol": 0.4
+  }
+ ],
+ "music": {
+  "volume": 0.16,
+  "start": 0
+ },
+ "captions": {
+  "y": 0.6,
+  "size": 104,
+  "colors": {
+   "BIG": "#ff5a4a",
+   "SMALL": "#ffcd40",
+   "BOX": "#ffcd40",
+   "SPROUT": "#7affc8",
+   "THEO": "#6ab0ff",
+   "MIDNIGHT": "#8fd8ff",
+   "REINDEER": "#ffb070",
+   "REINDEER'S": "#ffb070",
+   "GOLD": "#ffcd40",
+   "STORM": "#8fd8ff",
+   "HOODIE": "#ff5a4a",
+   "RED": "#ff5a4a",
+   "SMOKING": "#ff8a3a",
+   "CHRISTMAS": "#5aff8a",
+   "FROST": "#8fd8ff",
+   "PEAK": "#8fd8ff",
+   "SNEEZED": "#ffcd40",
+   "BELLS": "#ffcd40",
+   "WHISTLE": "#6ab0ff",
+   "WHISTLES": "#6ab0ff",
+   "RUNWAY": "#ff6ae0",
+   "NOTHING": "#b8c0d0",
+   "SLED": "#ff5a4a",
+   "SLEIGH": "#ffcd40",
+   "8:00": "#ffffff"
+  }
+ },
+ "cards": [
+  {
+   "t0": 0.55,
+   "t1": 2.3,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "CHRISTMAS EVE",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 15.2,
+   "t1": 19.9,
+   "y": 0.12,
+   "lines": [
+    {
+     "text": "FREE baby reindeer pet \u00b7 code in the story",
+     "size": 34,
+     "color": "#ffcd40"
+    }
+   ]
+  },
+  {
+   "t0": 36.57,
+   "t1": 38.2,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "8 PM",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 39.77,
+   "t1": 41.2,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "9 PM",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 42.07,
+   "t1": 43.5,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "10 PM",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 48.29,
+   "t1": 49.9,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "11 PM",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 68.03,
+   "t1": 69.6,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "11:30",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 88.17,
+   "t1": 89.7,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "11:58",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 96.31,
+   "t1": 97.9,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "MIDNIGHT",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 112.87,
+   "t1": 114.82,
+   "y": 0.2,
+   "lines": [
+    {
+     "text": "CODE: SPROUT",
+     "size": 84,
+     "color": "#ffcd40"
+    },
+    {
+     "text": "saved for when our Roblox game",
+     "size": 40,
+     "color": "#ffffff"
+    },
+    {
+     "text": "Blokko HQ opens",
+     "size": 40,
+     "color": "#ffffff"
+    }
+   ]
+  }
+ ]
+}

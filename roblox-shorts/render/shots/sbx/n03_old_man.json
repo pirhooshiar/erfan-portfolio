@@ -1,0 +1,312 @@
+{
+ "name": "n03_old_man",
+ "duration": 1.94,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "sbx/peak",
+ "light": "frost_aurora",
+ "ground": false,
+ "dress": false,
+ "t_start": 98.9,
+ "t_end": 100.54,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -6,
+    5,
+    -9
+   ],
+   "color": "#ffc870",
+   "intensity": 26,
+   "dist": 18
+  },
+  {
+   "pos": [
+    6,
+    7,
+    6
+   ],
+   "color": "#bfe0ff",
+   "intensity": 20,
+   "dist": 26
+  },
+  {
+   "pos": [
+    -14,
+    15,
+    0
+   ],
+   "color": "#ffd36a",
+   "intensity": 26,
+   "dist": 20
+  }
+ ],
+ "props": [
+  {
+   "id": "sleigh",
+   "asset": "sbx/sleigh",
+   "pos": [
+    -30.0,
+    12.0,
+    -6.0
+   ],
+   "rot": [
+    -4,
+    75,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      -30.0,
+      12.0,
+      -6.0
+     ],
+     "rot": [
+      -4,
+      75,
+      0
+     ]
+    },
+    {
+     "t": 1.94,
+     "pos": [
+      -8.0,
+      11.5,
+      -1.0
+     ],
+     "rot": [
+      -4,
+      75,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "driver",
+   "asset": "sbx/driver",
+   "pos": [
+    -31.835,
+    14.45,
+    -6.492
+   ],
+   "rot": [
+    -4,
+    75,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      -31.835,
+      14.45,
+      -6.492
+     ],
+     "rot": [
+      -4,
+      75,
+      0
+     ]
+    },
+    {
+     "t": 1.94,
+     "pos": [
+      -9.835,
+      13.95,
+      -1.492
+     ],
+     "rot": [
+      -4,
+      75,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hat",
+   "asset": "sbx/driver_hat",
+   "pos": [
+    -31.787,
+    18.35,
+    -6.479
+   ],
+   "rot": [
+    -4,
+    75,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      -31.787,
+      18.35,
+      -6.479
+     ],
+     "rot": [
+      -4,
+      75,
+      0
+     ]
+    },
+    {
+     "t": 1.94,
+     "pos": [
+      -9.787,
+      17.85,
+      -1.479
+     ],
+     "rot": [
+      -4,
+      75,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gold",
+   "asset": "sbx/gold_rush",
+   "pos": [
+    0,
+    34.0,
+    18
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      34.0,
+      18
+     ]
+    },
+    {
+     "t": 1.94,
+     "pos": [
+      0.0,
+      28.18,
+      18
+     ],
+     "ease": "linear"
+    }
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "blokko",
+   "asset": "sbx/blokko_tee",
+   "wear": {
+    "skin": "#e9b98e",
+    "hair": "#6b3e22",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#e9e4da",
+     "trim": "#cfc8bb",
+     "graphic": null
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3e5f9a"
+    },
+    "shoes": {
+     "color": "#f4f4f2",
+     "sole": "#e8e6e0",
+     "toe": "#ffffff",
+     "stripe": "#e8352c",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    2.0,
+    0,
+    26.0
+   ],
+   "rotY": -160,
+   "blink": true,
+   "idle": 1.0,
+   "look": [
+    {
+     "t": 0,
+     "yaw": -20,
+     "pitch": 26
+    },
+    {
+     "t": 1.94,
+     "yaw": 0,
+     "pitch": 26
+    }
+   ],
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "awe"
+    },
+    {
+     "t": 0.95,
+     "face": "starry_eyes"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     4.4,
+     3.4,
+     31.0
+    ],
+    "target": [
+     -14.0,
+     11.0,
+     -3.0
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 1.94,
+    "pos": [
+     4.12,
+     3.52,
+     30.48
+    ],
+    "target": [
+     -14.0,
+     11.0,
+     -3.0
+    ],
+    "fov": 50,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.2,
+  "bokeh": 0
+ }
+}

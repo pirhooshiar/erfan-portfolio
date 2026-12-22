@@ -1,0 +1,596 @@
+{
+ "name": "k06_skates",
+ "duration": 1.02,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "sbx/slope",
+ "light": "frost_runway",
+ "ground": false,
+ "dress": false,
+ "t_start": 82.4,
+ "t_end": 83.12,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -83.0,
+    -2.1330000000000005,
+    20
+   ],
+   "color": "#ff4adc",
+   "intensity": 40,
+   "dist": 22
+  },
+  {
+   "pos": [
+    -57.0,
+    -2.1330000000000005,
+    20
+   ],
+   "color": "#3ae8ff",
+   "intensity": 40,
+   "dist": 22
+  },
+  {
+   "pos": [
+    -83.0,
+    -7.799999999999999,
+    40
+   ],
+   "color": "#3ae8ff",
+   "intensity": 40,
+   "dist": 22
+  },
+  {
+   "pos": [
+    -57.0,
+    -7.799999999999999,
+    40
+   ],
+   "color": "#ffc040",
+   "intensity": 40,
+   "dist": 22
+  },
+  {
+   "pos": [
+    -83.0,
+    -13.467,
+    60
+   ],
+   "color": "#ffc040",
+   "intensity": 40,
+   "dist": 22
+  },
+  {
+   "pos": [
+    -57.0,
+    -13.467,
+    60
+   ],
+   "color": "#ff4adc",
+   "intensity": 40,
+   "dist": 22
+  },
+  {
+   "pos": [
+    -64.0,
+    -9.2,
+    40
+   ],
+   "color": "#3ae8ff",
+   "intensity": 30,
+   "dist": 8
+  }
+ ],
+ "props": [
+  {
+   "id": "storm",
+   "asset": "sbx/storm_rush",
+   "pos": [
+    -70.0,
+    34.0,
+    40
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      -70.0,
+      34.0,
+      40
+     ]
+    },
+    {
+     "t": 1.02,
+     "pos": [
+      -62.86,
+      17.68,
+      40
+     ],
+     "ease": "linear"
+    }
+   ]
+  },
+  {
+   "id": "bc0l",
+   "asset": "sbx/beacon_m",
+   "pos": [
+    -81.0,
+    -3.033,
+    14
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bc0r",
+   "asset": "sbx/beacon_c",
+   "pos": [
+    -59.0,
+    -3.033,
+    14
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bc1l",
+   "asset": "sbx/beacon_c",
+   "pos": [
+    -81.0,
+    -5.867,
+    24
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bc1r",
+   "asset": "sbx/beacon_g",
+   "pos": [
+    -59.0,
+    -5.867,
+    24
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bc2l",
+   "asset": "sbx/beacon_g",
+   "pos": [
+    -81.0,
+    -8.7,
+    34
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bc2r",
+   "asset": "sbx/beacon_m",
+   "pos": [
+    -59.0,
+    -8.7,
+    34
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bc3l",
+   "asset": "sbx/beacon_m",
+   "pos": [
+    -81.0,
+    -11.533,
+    44
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bc3r",
+   "asset": "sbx/beacon_c",
+   "pos": [
+    -59.0,
+    -11.533,
+    44
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bc4l",
+   "asset": "sbx/beacon_c",
+   "pos": [
+    -81.0,
+    -14.367,
+    54
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bc4r",
+   "asset": "sbx/beacon_g",
+   "pos": [
+    -59.0,
+    -14.367,
+    54
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bc5l",
+   "asset": "sbx/beacon_g",
+   "pos": [
+    -81.0,
+    -17.2,
+    64
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bc5r",
+   "asset": "sbx/beacon_m",
+   "pos": [
+    -59.0,
+    -17.2,
+    64
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bc6l",
+   "asset": "sbx/beacon_m",
+   "pos": [
+    -81.0,
+    -20.033,
+    74
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bc6r",
+   "asset": "sbx/beacon_c",
+   "pos": [
+    -59.0,
+    -20.033,
+    74
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "sk",
+   "asset": "cast/crowd_07",
+   "pos": [
+    -67.0,
+    -11.9,
+    46
+   ],
+   "rotY": -180,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "run"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "starry_eyes"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.9500000000000002,
+   "scale": 0.94,
+   "wear": {
+    "skin": "#a8704c",
+    "hair": "#2b1a14",
+    "hairTip": null,
+    "acc": "#d42f3a",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie_zip",
+     "color": "#2a3a6a",
+     "graphic": null,
+     "string": "#f2f0ea",
+     "tee": "#f2f0ea"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#4a5468"
+    },
+    "shoes": {
+     "color": "#7a3036",
+     "sole": "#e8e6e0",
+     "lace": "#d0d0d0"
+    },
+    "face": {
+     "lashes": true
+    }
+   },
+   "props": [
+    {
+     "asset": "sbx/skate",
+     "on": "LeftLeg",
+     "offset": [
+      0,
+      -1.62,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "asset": "sbx/skate",
+     "on": "RightLeg",
+     "offset": [
+      0,
+      -1.62,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "move": [
+    {
+     "t": -1,
+     "pos": [
+      -67.0,
+      -11.9,
+      46
+     ],
+     "rotY": 180
+    },
+    {
+     "t": 0,
+     "pos": [
+      -67.0,
+      -11.9,
+      46
+     ],
+     "rotY": 180
+    },
+    {
+     "t": 1.02,
+     "pos": [
+      -67.0,
+      -9.877,
+      38.86
+     ],
+     "rotY": 180
+    },
+    {
+     "t": 99,
+     "pos": [
+      -67.0,
+      -9.877,
+      38.86
+     ],
+     "rotY": 180
+    }
+   ],
+   "gait": false
+  },
+  {
+   "id": "x45_1",
+   "asset": "cast/crowd_04",
+   "pos": [
+    -71.0,
+    -13.3,
+    51
+   ],
+   "rotY": -180,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "run"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "yell_happy"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.3200000000000003,
+   "scale": 0.94,
+   "wear": {
+    "skin": "#8d5a3b",
+    "hair": "#1a1410",
+    "hairTip": null,
+    "acc": "#3a7ad8",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#f2f2f2",
+     "graphic": null,
+     "string": "#f2f0ea",
+     "tee": "#f2f0ea"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3f5560"
+    },
+    "shoes": {
+     "color": "#2a2a30",
+     "sole": "#e8e6e0",
+     "lace": "#d0d0d0"
+    },
+    "face": {
+     "lashes": false
+    }
+   },
+   "props": [
+    {
+     "asset": "sbx/skate",
+     "on": "LeftLeg",
+     "offset": [
+      0,
+      -1.62,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "asset": "sbx/skate",
+     "on": "RightLeg",
+     "offset": [
+      0,
+      -1.62,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "move": [
+    {
+     "t": -1,
+     "pos": [
+      -71.0,
+      -13.317,
+      51
+     ],
+     "rotY": 180
+    },
+    {
+     "t": 0,
+     "pos": [
+      -71.0,
+      -13.317,
+      51
+     ],
+     "rotY": 180
+    },
+    {
+     "t": 1.02,
+     "pos": [
+      -71.0,
+      -11.294,
+      43.86
+     ],
+     "rotY": 180
+    },
+    {
+     "t": 99,
+     "pos": [
+      -71.0,
+      -11.294,
+      43.86
+     ],
+     "rotY": 180
+    }
+   ],
+   "gait": false
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -63.8,
+     -7.2,
+     38.6
+    ],
+    "target": [
+     -67.0,
+     -9.3,
+     46.0
+    ],
+    "fov": 46,
+    "roll": 0,
+    "ease": "linear"
+   },
+   {
+    "t": 1.02,
+    "pos": [
+     -63.8,
+     -5.18,
+     31.46
+    ],
+    "target": [
+     -67.0,
+     -7.28,
+     38.86
+    ],
+    "fov": 46,
+    "roll": 0,
+    "ease": "linear"
+   }
+  ],
+  "handheld": 0.35,
+  "bokeh": 0
+ }
+}

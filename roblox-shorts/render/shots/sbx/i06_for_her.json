@@ -1,0 +1,199 @@
+{
+ "name": "i06_for_her",
+ "duration": 1.14,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "sbx/peak",
+ "light": "frost_storm",
+ "ground": false,
+ "dress": false,
+ "t_start": 62.9,
+ "t_end": 63.74,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -6,
+    5,
+    -9
+   ],
+   "color": "#ffc870",
+   "intensity": 26,
+   "dist": 18
+  },
+  {
+   "pos": [
+    6,
+    7,
+    6
+   ],
+   "color": "#bfe0ff",
+   "intensity": 20,
+   "dist": 26
+  },
+  {
+   "pos": [
+    2,
+    6,
+    33
+   ],
+   "color": "#bfe0ff",
+   "intensity": 24,
+   "dist": 14
+  }
+ ],
+ "props": [
+  {
+   "id": "rl0",
+   "asset": "sbx/reindeer",
+   "pos": [
+    -6,
+    0,
+    24
+   ],
+   "rot": [
+    0,
+    -6,
+    0
+   ]
+  },
+  {
+   "id": "rl1",
+   "asset": "sbx/reindeer",
+   "pos": [
+    -3,
+    0,
+    25.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "rl2",
+   "asset": "sbx/reindeer",
+   "pos": [
+    0.5,
+    0,
+    26
+   ],
+   "rot": [
+    0,
+    4,
+    0
+   ]
+  },
+  {
+   "id": "rl3",
+   "asset": "sbx/reindeer",
+   "pos": [
+    3.5,
+    0,
+    25
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "rl4",
+   "asset": "sbx/reindeer",
+   "pos": [
+    6.5,
+    0,
+    24
+   ],
+   "rot": [
+    0,
+    6,
+    0
+   ]
+  },
+  {
+   "id": "rl5",
+   "asset": "sbx/reindeer",
+   "pos": [
+    -9,
+    0,
+    22.5
+   ],
+   "rot": [
+    0,
+    -8,
+    0
+   ]
+  },
+  {
+   "id": "storm",
+   "asset": "sbx/storm_rush",
+   "pos": [
+    0,
+    34.0,
+    30
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      34.0,
+      30
+     ]
+    },
+    {
+     "t": 1.14,
+     "pos": [
+      7.9799999999999995,
+      15.760000000000002,
+      30
+     ],
+     "ease": "linear"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     2.6,
+     5.1,
+     34.5
+    ],
+    "target": [
+     1.0,
+     4.7,
+     27.4
+    ],
+    "fov": 40,
+    "roll": 0
+   },
+   {
+    "t": 1.14,
+    "pos": [
+     2.42,
+     5.06,
+     33.72
+    ],
+    "target": [
+     1.0,
+     4.7,
+     27.4
+    ],
+    "fov": 40,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.3,
+  "bokeh": 0
+ }
+}

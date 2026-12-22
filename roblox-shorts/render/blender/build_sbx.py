@@ -229,9 +229,10 @@ def square(name="square"):
         bld(f"FrBld{i}", xs[i] + 0.2, xs[i + 1] - 0.2, 44, 14 + (i * 4) % 8, i + 5, -1, sd=40 + i)
     bp.B = _B
     # Frost Peak far behind the tree (and its neighbours), so the town knows where the mountain is
-    mountain(root, "FrostPeak", 10, -330, 150, 260, "#4a5a8e")
-    mountain(root, "PeakL", -170, -300, 110, 150, "#3f4f80")
-    mountain(root, "PeakR", 190, -310, 120, 170, "#3f4f80")
+    # (inside the night fog: Three's xmas_night fog ends at 320, so the peak sits at ~150 to still read in previews)
+    mountain(root, "FrostPeak", 36, -150, 80, 125, "#6a7ab0")
+    mountain(root, "PeakL", -150, -260, 100, 140, "#4a5a8e")
+    mountain(root, "PeakR", 170, -270, 110, 160, "#4a5a8e")
     r6.export(os.path.join(OUT, f"{name}.glb"))
 
 
@@ -546,13 +547,18 @@ def props(only=None):
         return c
 
     def small_box(root):
-        """1.3 x 1.0 x 1.3 kraft box (no lid; small_lid sits on it at y 1.0), air holes on all four sides, twine."""
-        kraft = M("kraft", "#c99a5e", 0.8)
-        B("SB", (1.3, 1.0, 1.3), (0, 0.5, 0), kraft, root, bevel=0.04)
+        """1.3 x 1.0 x 1.3 open kraft box (walls 0.07, no lid; small_lid sits on it at y 1.0), air holes on all four
+        sides. Open, so Sprout can stand inside it with her head out."""
+        kraft, inner = M("kraft", "#c99a5e", 0.8), M("kraft_in", "#8a6438", 0.9)
+        t = 0.07
+        B("SBFloor", (1.3, 0.08, 1.3), (0, 0.04, 0), kraft, root, bevel=0.0)
+        B("SBFloorIn", (1.3 - 2 * t, 0.01, 1.3 - 2 * t), (0, 0.085, 0), inner, root, bevel=0.0)
+        for sz in (-1, 1):
+            B(f"SBWallZ{sz}", (1.3, 1.0, t), (0, 0.5, sz * (0.65 - t / 2)), kraft, root, bevel=0.0)
+            B(f"SBWallX{sz}", (t, 1.0, 1.3 - 2 * t), (sz * (0.65 - t / 2), 0.5, 0), kraft, root, bevel=0.0)
+            B(f"SBInZ{sz}", (1.3 - 2 * t, 0.98, 0.01), (0, 0.5, sz * (0.65 - t - 0.006)), inner, root, bevel=0.0)
+            B(f"SBInX{sz}", (0.01, 0.98, 1.3 - 2 * t - 0.02), (sz * (0.65 - t - 0.006), 0.5, 0), inner, root, bevel=0.0)
         holes(root, "SB", 1.3, 1.0, 1.3, 0.0, r=0.07)
-        tw = M("twine", "#7a2a2a", 0.7)
-        B("SBTwX", (1.34, 1.02, 0.1), (0, 0.5, 0), tw, root, bevel=0.0)
-        B("SBTwZ", (0.1, 1.02, 1.34), (0, 0.5, 0), tw, root, bevel=0.0)
 
     def small_lid(root):
         kraft = M("kraft_lid", "#b8894f", 0.8)
@@ -592,29 +598,30 @@ def props(only=None):
             sphere(f"NoteHoof{sx}", 0.05, T(0.3 + sx * 0.04, 0.025, 0.2), ink, root, scale=(0.8, 1.2, 0.2), segs=6)
 
     def rocket_sled(root):
-        """Rocket sled facing +z, origin under the runners; deck top y 0.9 (riders sit at y ~0.9), headlights at the front."""
+        """Rocket sled facing +z, origin under the runners; flat deck top y 0.93 from z -3.2 to 3.2 (riders sit on it:
+        root y -0.4 local), low nose with headlights at the front, rocket on the back (z -3.9..-2.1)."""
         red, red2 = M("sled_red", "#e23b2f", 0.35, 0.2), M("sled_red_d", "#b82a22", 0.4)
         chrome = M("chrome", "#dfe6ee", 0.2, 1.0)
-        B("RDeck", (2.2, 0.35, 5.6), (0, 0.75, 0), red, root, bevel=0.12)
-        B("RNose", (2.2, 0.6, 1.2), (0, 0.95, 2.9), red2, root, bevel=0.25)
+        B("RDeck", (2.2, 0.36, 6.4), (0, 0.75, 0), red, root, bevel=0.12)
+        B("RNose", (2.2, 0.34, 1.0), (0, 0.72, 3.6), red2, root, bevel=0.15)
         for sx in (-1, 1):
-            B(f"RRunner{sx}", (0.22, 0.2, 6.0), (sx * 0.9, 0.1, 0), chrome, root, bevel=0.06)
-            torus(f"RCurl{sx}", 0.5, 0.1, T(sx * 0.9, 0.55, 3.0), chrome, root, rot=(0, 90, 0), segs=(16, 5))
-            B(f"RStrut{sx}", (0.18, 0.55, 0.18), (sx * 0.9, 0.4, -1.5), chrome, root, bevel=0.03)
-            B(f"RStrutF{sx}", (0.18, 0.55, 0.18), (sx * 0.9, 0.4, 1.5), chrome, root, bevel=0.03)
-            c = cyl(f"RLight{sx}", 0.22, 0.12, T(sx * 0.6, 1.0, 3.52), M("headlight", "#fffbe6", 0.2, emit="#fff2c0", es=8.0), root, axis="Y", segs=12, bevel=0.0)
-            _ = c
-            B(f"RFin{sx}", (0.1, 0.8, 0.9), (sx * 0.75, 1.5, -3.0), red2, root, bevel=0.05)
-        c = cyl("RRocket", 0.45, 1.8, T(0, 1.35, -2.6), M("rocket_w", "#f2f2f2", 0.35), root, axis="Y", segs=14, bevel=0.05)
-        cyl("RNozzle", 0.36, 0.4, T(0, 1.35, -3.65), chrome, root, axis="Y", segs=14, bevel=0.0)
-        cone("RFlameX", 0.3, 0.02, 1.0, (0, 1.35, -4.2), M("flame", "#ffb040", 0.3, emit="#ff7a1a", es=6.0), root, segs=10).rotation_euler = (math.radians(-90), 0, 0)
-        B("RStripe", (0.3, 0.02, 5.0), (0, 0.935, 0), M("stripe_w", "#ffffff", 0.4), root, bevel=0.0)
+            B(f"RRunner{sx}", (0.22, 0.2, 7.2), (sx * 0.9, 0.1, 0.2), chrome, root, bevel=0.06)
+            torus(f"RCurl{sx}", 0.45, 0.1, T(sx * 0.9, 0.55, 3.8), chrome, root, rot=(0, 90, 0), segs=(16, 5))
+            for k in (-1.8, 0.0, 1.8):
+                B(f"RStrut{sx}{k}", (0.18, 0.55, 0.18), (sx * 0.9, 0.4, k), chrome, root, bevel=0.03)
+            cyl(f"RLight{sx}", 0.17, 0.12, T(sx * 0.6, 0.72, 4.12), M("headlight", "#fffbe6", 0.2, emit="#fff2c0", es=8.0), root, axis="Y", segs=12, bevel=0.0)
+            B(f"RFin{sx}", (0.1, 0.8, 0.9), (sx * 0.75, 1.5, -3.2), red2, root, bevel=0.05)
+        cyl("RRocket", 0.45, 1.8, T(0, 1.38, -3.0), M("rocket_w", "#f2f2f2", 0.35), root, axis="Y", segs=14, bevel=0.05)
+        cyl("RNozzle", 0.36, 0.4, T(0, 1.38, -4.1), chrome, root, axis="Y", segs=14, bevel=0.0)
+        cone("RFlameX", 0.3, 0.02, 1.0, (0, 1.38, -4.75), M("flame", "#ffb040", 0.3, emit="#ff7a1a", es=6.0), root, segs=10).rotation_euler = (math.radians(-90), 0, 0)
+        B("RStripe", (0.3, 0.02, 5.6), (0, 0.94, 0), M("stripe_w", "#ffffff", 0.4), root, bevel=0.0)
 
     def snow_bike(root):
-        """Snow bike (a kid-size snowmobile) facing +z: ski in front, track at the back, seat top y ~1.5, headlight."""
+        """Snow bike (a kid-size snowmobile) facing +z: ski in front, track at the back, seat top y 1.78 (rider root (0, 0.46, -1.2)
+        local, legs clear the handlebar), headlight."""
         teal, dark = M("bike_teal", "#1fb8c8", 0.35, 0.2), M("bike_dark", "#22262e", 0.6)
         B("KBody", (1.5, 0.9, 3.6), (0, 1.0, 0.2), teal, root, bevel=0.25)
-        B("KSeat", (1.1, 0.35, 1.6), (0, 1.6, -0.6), dark, root, bevel=0.12)
+        B("KSeat", (1.1, 0.35, 1.8), (0, 1.6, -0.9), dark, root, bevel=0.12)
         B("KTrack", (1.2, 0.7, 2.4), (0, 0.4, -0.9), dark, root, bevel=0.2)
         B("KSki", (0.35, 0.12, 2.0), (0, 0.06, 2.0), M("chrome", "#dfe6ee", 0.2, 1.0), root, bevel=0.04)
         B("KSkiPost", (0.2, 0.8, 0.2), (0, 0.45, 1.8), dark, root, bevel=0.04)
@@ -659,7 +666,7 @@ def props(only=None):
 
     def storm_rush(root):
         """Blizzard: a denser column of flakes, radius 2..24; key it down and sideways fast."""
-        rush(root, "sflake", 650, 2.0, 24.0, 0.2, "#eaf4ff", "#dfeeff", 0.9, 22)
+        rush(root, "sflake", 1100, 1.5, 26.0, 0.2, "#eaf4ff", "#dfeeff", 0.9, 22)
 
     def gold_rush(root):
         """Snowing gold: glowing gold flakes (80 tall, radius 2..34)."""
@@ -708,9 +715,16 @@ def props(only=None):
     def sprout_wrap(root):
         reindeer(root, bell=True, wrap=True)
 
-    items = {"big_present": big_present, "theo_present": theo_present, "small_box": small_box, "small_lid": small_lid, "smoke_box": smoke_box,
+    def beacon(col):
+        """A runway beacon the kids planted in the snow: a short pole and a glowing ball (about 2.6 tall)."""
+        def fn(root):
+            cyl("BcPole", 0.09, 2.2, T(0, 1.1, 0), M("bc_pole", "#2a2c36", 0.5), root, segs=8, bevel=0.0)
+            sphere("BcBall", 0.32, T(0, 2.4, 0), M(f"bc_{col}", col, 0.3, emit=col, es=6.0), root, segs=12)
+        return fn
+
+    items = {"beacon_m": beacon("#ff4adc"), "beacon_c": beacon("#3ae8ff"), "beacon_g": beacon("#ffc040"), "big_present": big_present, "theo_present": theo_present, "small_box": small_box, "small_lid": small_lid, "smoke_box": smoke_box,
              "note": note, "rocket_sled": rocket_sled, "snow_bike": snow_bike, "skate": skate, "hoodie_folded": hoodie_folded,
-             "snow_rush": snow_rush, "storm_rush": storm_rush, "gold_rush": gold_rush, "ice_crack": ice_crack, "aurora": aurora,
+             "snow_rush": snow_rush, "storm_rush": storm_rush, "gold_rush": gold_rush, "ice_crack": ice_crack,
              "reindeer": reindeer_p, "sprout": sprout, "sprout_glow": sprout_glow, "sprout_wrap": sprout_wrap,
              "sleigh": sleigh, "driver": driver, "driver_hat": driver_hat}
     for nm, fn in items.items():
@@ -729,7 +743,7 @@ def blokko_tee():
     spec = json.load(open(os.path.join(ROOT, "cast", "blokko.json")))
     spec["id"] = "blokko_tee"
     spec["build"]["garments"] = []
-    spec["wear"]["top"] = {"style": "tee", "color": "#e9e4da", "trim": "#cfc8bb"}
+    spec["wear"]["top"] = {"style": "tee", "color": "#e9e4da", "trim": "#cfc8bb", "graphic": None}
     castlib.build(spec, os.path.join(OUT, "blokko_tee.glb"))
 
 

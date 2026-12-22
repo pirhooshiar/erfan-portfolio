@@ -9,7 +9,8 @@ Edit JSON (see README "Edit format"):
   voice:   {segments: [[a, b], ...]}        - source ranges of the narration to keep (tightens pauses); words follow
   sfx:     [{kind: whoosh|click|murmur|chime|boo|thud, t | t0+t1, vol}]  - all synthesised here, no sample files
   music:   {volume, start}                   - the owner's track goes UNDER the voice (file passed with --music, never committed)
-  captions:{y, size}                         - one bold word at a time, white with a black outline (Inter Black, OFL)
+  captions:{y, size, colors?}                - one bold word at a time, white with a black outline (Inter Black, OFL);
+                                               colors: {"WORD": "#hex"} paints key words (word as shown, upper case)
   card:    {t0, t1?, y, lines}               - end card; cards: [{t0, t1, y, lines}] optional extra cards (early promo)
 """
 import argparse, json, os, subprocess, tempfile
@@ -170,7 +171,7 @@ def build_sfx(spec, total, path):
 
 
 # ------------------------------------------------------------------ captions
-def caption_png(word, path, size=104, scale=1.0):
+def caption_png(word, path, size=104, scale=1.0, color=None):
     f = ImageFont.truetype(FONT, int(size * scale))
     sw = max(4, int(size * scale * 0.1))
     d0 = ImageDraw.Draw(Image.new('RGBA', (8, 8)))
@@ -178,7 +179,7 @@ def caption_png(word, path, size=104, scale=1.0):
     im = Image.new('RGBA', (r - l + 16, b - t + 24), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     d.text((8 - l + 3, 8 - t + 7), word, font=f, fill=(0, 0, 0, 120), stroke_width=sw, stroke_fill=(0, 0, 0, 120))  # drop shadow
-    d.text((8 - l, 8 - t), word, font=f, fill=(255, 255, 255, 255), stroke_width=sw, stroke_fill=(0, 0, 0, 255))
+    d.text((8 - l, 8 - t), word, font=f, fill=color or (255, 255, 255, 255), stroke_width=sw, stroke_fill=(0, 0, 0, 255))
     im.save(path)
     return im.size
 
@@ -202,7 +203,8 @@ def card_png(card, W, path):
 
 
 def clean(w):
-    return ''.join(c for c in w if c.isalnum() or c in "'’").upper()
+    w = w.strip(':')  # a clock time keeps its colon ("8:00"), any other colon goes
+    return ''.join(c for c in w if c.isalnum() or c in "'’" or (c == ':' and w.count(':') == 1 and w.replace(':', '').strip('.,!?"').isdigit())).upper()
 
 
 # ------------------------------------------------------------------ main
@@ -271,7 +273,7 @@ def main():
         end = words[j + 1]['start'] if j + 1 < len(words) and words[j + 1]['start'] - w['end'] < 0.45 else w['end'] + 0.3
         for sc, (t0, t1) in ((1.14, (w['start'], min(end, w['start'] + 2 / fps))), (1.0, (w['start'] + 2 / fps, end))):
             if t1 <= t0: continue
-            wp = f'{tmp}/w{j}_{sc}.png'; cw, ch = caption_png(txt, wp, cap.get('size', 104), sc)
+            wp = f'{tmp}/w{j}_{sc}.png'; cw, ch = caption_png(txt, wp, cap.get('size', 104), sc, cap.get('colors', {}).get(txt))
             full = Image.new('RGBA', (W, H), (0, 0, 0, 0)); full.paste(Image.open(wp), ((W - cw) // 2, int(y_c - ch / 2)))
             fp = f'{tmp}/f{j}_{sc}.png'; full.save(fp); events.append((t0, t1, fp))
     lines, t = [], 0.0
