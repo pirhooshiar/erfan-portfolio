@@ -137,6 +137,10 @@ owner or the Director's weekly review removes one.
 - Cut each clip to its best moment for the line (the laugh lands on "laughs so hard he cries"
   with the tears, not before). *(Dec 17)*
 
+- **Mouths stay still by default (owner, Dec 22, after Gold Door).** Use expression faces instead: smile, mad, scared, crying, shocked. Animate the mouth only on the big, important lines (the heart-to-heart, a scream, a serious reveal). Lip-flap on every line costs fix-up time and looks busy. Put that time into the sets instead.
+- **Keep space between characters (owner, Dec 22).** Two-shots and crowds must not overlap or intertwine; arms, hair and bodies don't touch or cross unless it's a hug. Leave at least a body-width gap, and check every two-shot in the contact sheet. Even small overlaps read as glitches.
+- **More detail in the places, built by reuse (owner, Dec 22).** Mix and match: reuse earlier sets (Brightville streets, the Gold Door square, the sky city, bedrooms, the Small Box town and mountain) and dress them up with new props, color and lights instead of building every place from scratch. Spend the saved time on city detail (signs without text, windows, lamps, plants, people in the background).
+
 ## Sound & Edit
 - **No hook card.** Captions reveal "in this world" alone, then the rule word by word (how Shadow and Snail opened). Leave `hook` out of shots.json. *(owner, Dec 17, 2 PM)*
 - "Numbers" the whole video, never switched. *(owner)*
@@ -146,6 +150,8 @@ owner or the Director's weekly review removes one.
 ## Packaging
 - Titles start "In This World, …": all 3 videos with real views do. *(data, Dec 17)*
 - Under 50 characters, emojis, new colour scheme each time. *(owner + LOG.md)*
+
+- **Higgsfield thumbnails must look like Roblox, not LEGO (owner, Dec 22).** Use our own render frames as the style reference, and prompt for Roblox avatars: smooth matte plastic, simple blocky R15 bodies, flat 2D decal faces, Roblox Studio lighting. No LEGO minifigure look (no claw/C-shaped hands, no studs, no glossy toy plastic, no pale "white LEGO" skin). Never put the code on the thumbnail.
 
 ## Audience & Growth
 - **Length isn't the problem, stalling is (owner read of the stats, Dec 17 evening).** Our two big
