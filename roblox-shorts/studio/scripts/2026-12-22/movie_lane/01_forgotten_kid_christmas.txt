@@ -5,12 +5,12 @@
 # Owner rules applied: hero by ~6 s; the villains' motive matches every joke (they steal forgotten kids' presents);
 #   the weakness is DISCOVERED at the climax (Mom's present is a clue, not an explained rule); sentences ≤ 8 words;
 #   Retention Lab test T1 = LOOP ENDING (the last line runs into line 1). Hidden CTA: share ("the friend who'd forget you").
-# ~250 words ≈ 62 s at 4 w/s. Cast: Benny (9), the Grabber brothers (big + small), the dog Pickles, Mom (voice on the note).
+# ~250 words ≈ 62 s at 4 w/s. Cast: Kevin (9; owner: the name is the wink, nothing else from the movie: no surname, no quotes), the Grabber brothers (big + small), the dog Pickles, Mom (voice on the note).
 In this town, every family forgets one kid on Christmas.
 My uncle got forgotten in 1998. He still lives at the airport.
 This year, the van left without me.
-I'm Benny. I'm nine. And the house was mine.
-Pizza for breakfast. Pizza for lunch. Pizza in the bath.
+I'm Kevin. I'm nine. Yes, everyone makes the joke.
+The house was mine. Pizza for breakfast. Pizza in the bath.
 Then the doorbell camera beeped.
 Two brothers in Santa hats. The Grabbers.
 They steal presents from forgotten kids. Every year.
