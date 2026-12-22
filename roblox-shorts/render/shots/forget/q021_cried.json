@@ -32,7 +32,8 @@
    ],
    "color": "#6a9aff",
    "intensity": 12,
-   "dist": 12
+   "dist": 12,
+   "accent": true
   }
  ],
  "actors": [

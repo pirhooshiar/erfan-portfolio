@@ -438,7 +438,33 @@ def add_practicals(shot):
         x, y, z = l["pos"]
         ob.location = (x, -z, y)
         out.append((ld, base, l.get("keys")))
+        ob["accent"] = bool(l.get("accent"))
     return out
+
+
+def link_accents(data):
+    """Practical lights marked "accent" (continuity.py: a hero light that only some shots of a scene have) light the
+    actors and props only, never the set / ground / set dressing: otherwise every new accent relights the walls and the
+    floor, and the same place changes colour from shot to shot. Blender light linking (works in Eevee)."""
+    acc = [o for o in bpy.data.objects if o.type == "LIGHT" and o.get("accent")]
+    if not acc:
+        return
+    meta = data.get("meta") or {}
+    set_nodes = [bpy.data.objects.get(n) for n, m in meta.items() if m.get("orig") == "set" and not m.get("actor")]
+    in_set = set()
+    for o in set_nodes:
+        if o is not None:
+            in_set.add(o.name)
+            in_set.update(c.name for c in o.children_recursive)
+    coll = bpy.data.collections.new("accent_receivers")
+    n = 0
+    for o in bpy.data.objects:
+        if o.type == "MESH" and o.name not in in_set and o.name.startswith("N"):  # bake nodes only (actors, props)
+            coll.objects.link(o)
+            n += 1
+    for L in acc:
+        L.light_linking.receiver_collection = coll
+    print(f"accent lights: {len(acc)} light {n} actor/prop objects only (set: {len(in_set)} objects excluded)")
 
 
 def build_world(look, hdri, mode="toon"):
@@ -841,7 +867,7 @@ class SpriteFX:
             self.pools[(tid, add)] = pool
         print(f"FX: {sum(len(p) for p in self.pools.values())} sprite quads in {len(self.pools)} pools")
 
-    def apply(self, F, cam_q):
+    def apply(self, F, cam_q, cam_pos=None, tan_half=None):
         if not self.pools:
             return
         used = {k: 0 for k in self.pools}
@@ -852,6 +878,12 @@ class SpriteFX:
             pool = self.pools.get(k)
             if pool is None or used[k] >= len(pool):
                 continue
+            if cam_pos is not None and tan_half:
+                # a snowflake / sparkle that drifts right past the lens fills the frame for a frame or two (a white
+                # flash in the edit): skip quads closer than 0.25 or taller than 45% of the frame
+                depth = -(cam_i @ (Vector((x, -z, y)) - cam_pos)).z
+                if depth < 0.25 or max(sx, sy) / (2 * depth * tan_half) > 0.45:
+                    continue
             o = pool[used[k]]; used[k] += 1
             o.location = (x, -z, y)
             if len(row) > 11:  # orient: 0 camera-facing rotated, 1 flat with normal d, 2 camera-facing along d
@@ -873,6 +905,52 @@ class SpriteFX:
                 if o.scale[0] != 0:
                     o.scale = (0, 0, 0)
                     o.color = (0, 0, 0, 0)
+
+
+NONSOLID_DEFAULT = "glow|embers|fire|aura|beacon|_rush$|storm|hearts?$|puddle|sparkle|halo|smoke|steam|snow_fx|frost_win|win_glow|strand"
+
+
+def lens_cull_objects(data):
+    """Meshes of see-through FX props (storm_rush flakes, snow_rush, embers...: qc_rules.json probe.nonsolid) as
+    [(object, local centre, radius)]. The camera may fly through these on purpose; a flake that passes right at the lens
+    fills the frame for one frame (a white flash in sbx j01), so those get hidden for that frame (cull_at_lens)."""
+    import re
+    pat = NONSOLID_DEFAULT
+    try:
+        with open(os.path.join(ROOT, "qc_rules.json"), encoding="utf-8") as fh:
+            pat = json.load(fh).get("probe", {}).get("nonsolid", pat) or pat
+    except (OSError, ValueError):
+        pass
+    rx = re.compile(pat)
+    roots = [bpy.data.objects.get(n) for n, m in (data.get("meta") or {}).items()
+             if not m.get("actor") and m.get("orig") not in ("set", "Mesh", "Object3D", "Group", "Scene") and rx.search(m.get("orig", ""))]
+    out, seen = [], set()
+    for r in roots:
+        if r is None:
+            continue
+        for o in [r] + list(r.children_recursive):
+            if o.type != "MESH" or o.name in seen:
+                continue
+            seen.add(o.name)
+            bb = [Vector(c) for c in o.bound_box]
+            ctr = sum(bb, Vector()) / 8
+            out.append((o, ctr, max((c - ctr).length for c in bb)))
+    if out:
+        print(f"lens cull: {len(out)} FX meshes")
+    return out
+
+
+def cull_at_lens(objs, M, tan_half):
+    bpy.context.view_layer.update()
+    cam_i = M.inverted()
+    for o, ctr, rad in objs:
+        sc = max(o.matrix_world.to_scale())
+        p = cam_i @ (o.matrix_world @ ctr)
+        depth, r = -p.z, rad * sc
+        # at the lens, or a small piece (flake, ember) that would cover most of the frame height
+        near = p.length - r < 0.35 or (rad < 0.6 and depth > 0 and r / (depth * tan_half) > 0.8)
+        if o.hide_render != near:
+            o.hide_render = near
 
 
 class Replay:
@@ -902,6 +980,7 @@ class Replay:
         fx_ids = {k for F in data["frames"] for k in F["fx"]}
         self.fx = {aid: actor_fx_nodes(aid) for aid in fx_ids}
         self.sprites = SpriteFX(bdir, data, data["frames"])
+        self.lens_cull = lens_cull_objects(data)
         # Max's glove: emissive gold that grows with gloveGlow (glove_gold / button_gold materials of that actor)
         self.glove = {}
         for aid in {k for F in data["frames"] for k in F.get("glove", {})}:
@@ -949,7 +1028,9 @@ class Replay:
             v = F.get("glove", {}).get(aid, 0.2)
             for b in bs:
                 b.inputs["Emission Strength"].default_value = v
-        self.sprites.apply(F, M.to_quaternion())
+        self.sprites.apply(F, M.to_quaternion(), M.to_translation(), math.tan(fov / 2))
+        if self.lens_cull:
+            cull_at_lens(self.lens_cull, M, math.tan(fov / 2))
 
 
 # ------------------------------------------------------------------ main
@@ -998,6 +1079,7 @@ def main():
     add_lights(look)
     char_fill = add_char_fill(look, shot)
     practicals = add_practicals(shot)
+    link_accents(data)  # before set dressing / FX quads exist, so those are never receivers
     sun_ob, rim_ob = bpy.data.objects.get("Sun"), bpy.data.objects.get("Rim")
     base_w = {"sun": sun_ob.data.energy, "rim": rim_ob.data.energy}
     bg_node = next((n for n in scene.world.node_tree.nodes if n.type == "BACKGROUND"), None)

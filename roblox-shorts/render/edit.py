@@ -30,6 +30,11 @@ def run(cmd):
     if r.returncode: raise SystemExit(f'ffmpeg failed: {r.stderr[-2000:]}')
 
 
+def n_frames(f):
+    return int(subprocess.check_output(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v:0', '-show_entries',
+                                        'stream=nb_read_packets', '-of', 'csv=p=0', f]).decode().strip().split(',')[0])
+
+
 def dur_of(f):
     return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]))
 
@@ -217,29 +222,42 @@ def main():
     W, H = E.get('size', [1080, 1920]); fps = E.get('fps', 30)
     tmp = tempfile.mkdtemp()
     shots = E['shots']
-    total = sum(s['dur'] for s in shots) + E.get('tail', 0.0)
 
-    # --- picture: trims, cuts, whip pans
+    # --- picture: trims, cuts, whip pans. Frame-exact: every length is a whole number of frames and the cut points
+    # are kept as running frame counts. (trim=0:L with L = 0.8334 s keeps 26 frames, not 25: over ~50 such cuts the
+    # picture drifted ~1 s behind the voice and captions, cuts landed late and the end was chopped by -t.)
     inputs, flt, cuts = [], [], []
-    T = 0.0
+    wf = round(WHIP * fps)
+    tail_f = round(E.get('tail', 0) * fps)
+    acc, prev = 0.0, 0
+    for s in shots:  # frames on screen: cut points rounded on the running time, so rounding never accumulates
+        acc += s['dur']; cut = max(prev + 1, round(acc * fps)); s['_n'] = cut - prev; prev = cut
+    total_f = sum(s['_n'] for s in shots) + tail_f
+    total = total_f / fps
     for i, s in enumerate(shots):
         nxt_whip = i + 1 < len(shots) and shots[i + 1].get('in') == 'whip'
-        L = s['dur'] + (WHIP / 2 if nxt_whip else 0) + (WHIP / 2 if s.get('in') == 'whip' else 0) + (E.get('tail', 0) if i == len(shots) - 1 else 0)
-        inputs += ['-i', os.path.join(a.shots, s['file'])]
-        flt.append(f'[{i}:v]trim=0:{L:.4f},setpts=PTS-STARTPTS,fps={fps},format=yuv420p,settb=1/{fps}[s{i}]')
-        s['_L'] = L
-    chain, Lc = 's0', shots[0]['_L']
-    T = shots[0]['dur']
+        N = s['_n'] + (wf // 2 if nxt_whip else 0) + (wf - wf // 2 if s.get('in') == 'whip' else 0) + (tail_f if i == len(shots) - 1 else 0)
+        src = os.path.join(a.shots, s['file'])
+        have = n_frames(src)
+        if N > have - 1:  # the last rendered frame can be foreign (see continuity.py foreign_last_frame): never show it
+            print(f'! {s["file"]}: the cut needs {N} frames, the shot has {have} (last one unused): holding its last good frame')
+        use = min(N, max(1, have - 1))
+        hold = f',tpad=stop_mode=clone:stop={N - use}' if N > use else ''
+        inputs += ['-i', src]
+        flt.append(f'[{i}:v]fps={fps},trim=start_frame=0:end_frame={use},setpts=PTS-STARTPTS{hold},format=yuv420p,settb=1/{fps}[s{i}]')
+        s['_N'] = N
+    chain, Nc = 's0', shots[0]['_N']
+    F = shots[0]['_n']
     for i in range(1, len(shots)):
         s = shots[i]
         if s.get('in') == 'whip':
-            off = Lc - WHIP
-            flt.append(f'[{chain}][s{i}]xfade=transition=slideleft:duration={WHIP}:offset={off:.4f},settb=1/{fps}[c{i}]')
-            cuts.append(T); Lc = Lc + s['_L'] - WHIP
+            off = (Nc - wf) / fps
+            flt.append(f'[{chain}][s{i}]xfade=transition=slideleft:duration={wf / fps:.4f}:offset={off:.4f},settb=1/{fps}[c{i}]')
+            cuts.append(F / fps); Nc = Nc + s['_N'] - wf
         else:
             flt.append(f'[{chain}][s{i}]concat=n=2:v=1:a=0,settb=1/{fps}[c{i}]')
-            Lc += s['_L']
-        chain = f'c{i}'; T += s['dur']
+            Nc += s['_N']
+        chain = f'c{i}'; F += s['_n']
     if cuts:  # horizontal smear across each whip
         en = '+'.join(f'between(t,{c - WHIP / 2 - 0.02:.3f},{c + WHIP / 2 + 0.02:.3f})' for c in cuts)
         flt.append(f"[{chain}]avgblur=sizeX=48:sizeY=1:enable='{en}'[cb]"); chain = 'cb'

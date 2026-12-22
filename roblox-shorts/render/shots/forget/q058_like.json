@@ -52,6 +52,17 @@
    ],
    "color": "#ffd060",
    "intensity": 12,
+   "dist": 6,
+   "accent": true
+  },
+  {
+   "pos": [
+    0.3,
+    2.6,
+    0.9999999999999999
+   ],
+   "color": "#ffcf6a",
+   "intensity": 10,
    "dist": 6
   }
  ],

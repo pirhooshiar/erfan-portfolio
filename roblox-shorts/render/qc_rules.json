@@ -36,7 +36,17 @@
   "too_dark":        {"severity": "warn", "min_mean": 0.12, "min_p90": 0.26, "fix": "Shot is too dark on a phone: raise lightScale / exposure or add a practical light near the faces."},
   "too_short":       {"severity": "error", "min_dur": 0.5, "fix": "Shot (or its cut) is under 0.5 s: merge it with a neighbour or lengthen it."},
   "edit_missing_shot": {"severity": "error", "fix": "The edit uses a shot with no shot JSON (it renders blank): add the shot or remove it from the edit."},
-  "talk_constant":   {"severity": "warn", "max_share": 0.8, "fix": "Mouth flaps for the whole shot: keep mouths still by default, use an expression face instead."}
+  "talk_constant":   {"severity": "warn", "max_share": 0.8, "fix": "Mouth flaps for the whole shot: keep mouths still by default, use an expression face instead."},
+  "continuity_look":   {"severity": "error", "fix": "python3 continuity.py shots/<ep> --write"},
+  "continuity_lights": {"severity": "warn", "fix": "python3 continuity.py shots/<ep> --write"},
+  "continuity_grade":  {"severity": "warn", "fix": "python3 continuity.py shots/<ep> --write"},
+  "continuity_extras": {"severity": "warn", "fix": "python3 continuity.py shots/<ep> --write"},
+  "continuity_look_change": {"severity": "info", "fix": "Same place, new look: fine for a time jump (mark its first shot \"cont\": {\"break\": true}); a 1-2 shot insert at the edge of a run is usually a flicker: give it the run's look."},
+  "foreign_last_frame": {"severity": "warn", "fix": "The shot's last frame belongs to another shot (it equals the next shot's first frame): re-encode the shot from its own frames. edit.py never shows a shot's last frame."},
+  "flash_frame":     {"severity": "error", "fix": "Re-render those frames (Eevee now skips FX quads right at the lens), or cut before them."},
+  "frozen":          {"severity": "warn", "fix": "Frames repeat in a moving shot: re-render the range (a crashed job left a gap that was filled, or the bake was short)."},
+  "frame_count":     {"severity": "warn", "fix": "Rendered frame count differs from duration*fps: re-render or re-encode the shot."},
+  "color_jump":      {"severity": "info", "fix": "Same scene, very different overall colour: look at both stills; usually a light rig or look mismatch."}
  },
  "patterns": [
   {"id": "mouth_budget", "per": "episode", "count": "shots", "path": "actors[].talk[]", "max": 6, "severity": "warn",

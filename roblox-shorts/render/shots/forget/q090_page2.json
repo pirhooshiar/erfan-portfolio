@@ -32,10 +32,10 @@
    ],
    "color": "#ffcf6a",
    "intensity": 5,
-   "dist": 5
+   "dist": 5,
+   "accent": true
   }
  ],
- "lightScale": 0.55,
  "props": [
   {
    "id": "nb",

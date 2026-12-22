@@ -4,6 +4,7 @@
     python3 qc_check.py shots/honey                 # whole episode (+ shots/edit_honey.json if it exists)
     python3 qc_check.py shots/honey/hb01_roof.json  # one or more shots
     options: --static (JSON rules only, no browser)   --force (re-probe)   --strict (exit 1 on errors)
+             --media out/<ep> (after the render: flash / frozen / foreign last frames, colour jumps; see continuity.py)
              --only check1,check2   --json out.json   --md out.md   --rules qc_rules.json   --workers 3
 
 HOW TO USE IT (every episode):
@@ -163,6 +164,37 @@ def static_checks(rep, shots, edit, rules, ep):
                 rep.add(nm, "edit_missing_shot", None, None, 30, f"edit_{ep}.json cuts to {e['file']} but there is no {nm}.json")
             elif e.get("dur", 1) < chk["too_short"]["min_dur"]:
                 rep.add(nm, "too_short", None, None, 30, f"cut is {e['dur']:.2f} s in the edit", waived=set((shots[nm].get("qc") or {}).get("ignore", [])))
+
+
+# ------------------------------------------------------------------ continuity (same place = same look)
+CONT_CHECK = {"light": "continuity_look", "lights": "continuity_lights", "crowd": "continuity_extras", "walkers": "continuity_extras"}
+
+
+def continuity_checks(rep, folder, media=None):
+    """continuity.py on the episode, in edit order: every value the continuity lock would change is a finding."""
+    sys.path.insert(0, ROOT)
+    import continuity as C
+    ep, items = C.episode_order(folder)
+    changes, scenes, _ = C.plan(items)
+    fix = f"python3 continuity.py {os.path.relpath(folder, ROOT)} --write (or mark a deliberate change: \"cont\": {{\"break\": true}} / {{\"keep\": true}})"
+    fps = {n: s.get("fps", 30) for n, _, s in items}
+    waived = {n: set((s.get("qc") or {}).get("ignore", [])) for n, _, s in items}
+    for n, field, old, new, why in changes:
+        chk = CONT_CHECK.get(field, "continuity_grade")
+        issue = why if field in ("lights", "crowd", "walkers") else f"{field} {old} -> {new}: {why}"
+        rep.add(n, chk, None, None, fps[n], issue, fix=fix, waived=waived[n])
+    for run in C.runs_of(items):  # a short look segment at the edge of a run: maybe a time jump, maybe a flicker
+        looks = [s.get("light") for _, _, s in run]
+        for i in range(1, len(run)):
+            if looks[i] != looks[i - 1] and not C.cont(run[i][2]).get("break"):
+                n = run[i][0]
+                rep.add(n, "continuity_look_change", None, None, fps[n],
+                        f"look changes {looks[i - 1]} -> {looks[i]} at the same place ({C.location(run[i][2]).split('|')[0]}) "
+                        f"after {run[i - 1][0]}", waived=waived[n])
+    if media:
+        ef = os.path.join(os.path.dirname(os.path.normpath(folder)), f"edit_{ep}.json")
+        for n, chk, fr, issue in C.media_checks(items, scenes, media, load(ef) if os.path.exists(ef) else None):
+            rep.add(n, chk, fr[0] if fr else None, fr[1] if fr else None, fps.get(n, 30), issue, waived=waived.get(n, ()))
 
 
 # ------------------------------------------------------------------ probe checks
@@ -469,6 +501,8 @@ def main():
     ap.add_argument("--workers", type=int, default=0)
     ap.add_argument("--json")
     ap.add_argument("--md")
+    ap.add_argument("--media", help="folder with the rendered shot MP4s: also check flash / frozen / foreign last frames "
+                    "and colour jumps between shots of one scene (continuity.py)")
     a = ap.parse_args()
     rules = load(a.rules)
     files = []
@@ -487,6 +521,8 @@ def main():
     edit = load(ef) if os.path.isdir(a.paths[0]) and os.path.exists(ef) else None
     rep = Report(rules, set(x for x in a.only.split(",") if x))
     static_checks(rep, {k: v[0] for k, v in shots.items()}, edit, rules, ep)
+    if os.path.isdir(a.paths[0]):
+        continuity_checks(rep, a.paths[0], a.media)
 
     probe_dir = os.path.join(ROOT, "out", "qc", "probe", ep)
     probed = False

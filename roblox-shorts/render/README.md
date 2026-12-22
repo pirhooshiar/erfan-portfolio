@@ -205,6 +205,21 @@ idle glances (+-10 deg) for leads with no look keys; emote poses `happy_bounce`,
 `shots/qc_test/polish_test.json` shows all of it. Blender gets it for free (it replays the Three.js bake).
 Already-rendered episodes: add `"polish": false` to their shot files before a re-render to keep the old motion exactly.
 
+## Continuity lock (`continuity.py`): the same place always looks the same
+
+    python3 continuity.py shots/forget            # what would change (edit order from shots/edit_<ep>.json)
+    python3 continuity.py shots/forget --write    # lock it (run after writing the shots, before qc_check + render)
+    python3 qc_check.py shots/forget --media out/forget   # after the render: flash / frozen / foreign last frames
+
+Per episode, a scene = consecutive shots at one set with one look. Inside a scene: a 1-2 shot look insert between two
+segments of one look (A B A) takes that look; saturation / lightScale / fog / ground / dress are locked; every practical
+lamp (position + colour) gets one intensity / dist (animate inside a shot with its `keys`); a lamp missing for one shot
+between shots that have it is put back; a lamp that only shows up in isolated shots becomes `"accent": true`, which the
+Eevee render light-links to actors + props only (it never relights walls / floor). Crowd and walker `seed` / `palette`
+are locked per set for the whole episode. Opt-outs on a shot: `"cont": {"break": true}` (a real time jump starts a new
+scene), `{"keep": true}` (keep this shot's look), `{"free": true}` (skip the shot); on a lamp: `"accent": false`.
+`qc_check.py` reports the same findings (`continuity_*`), so a flicker can't reach the PC.
+
 ## Blender Eevee path (GPU, higher quality look)
 
     node blender/bake_shot.js shots/part1_v2/l04p_bat_promo.json            # optional: eevee_shot.py bakes by itself
