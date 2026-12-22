@@ -250,3 +250,8 @@ fixes the motion side automatically.
 ## Owner reference (Dec 22): the "I'm locked in. HUSS HUSS HUSS" bit
 - Narrator says "I'm locked in." then breathes "Huss. Huss. Huss." in the same voice (a workout-grunt meme). Visual: the kid doing push-ups alone while everyone else is out. Caption: "HUSS x3".
 - Make Adam say it with a separate take (stability 0.4, style 0.3, speed 1.1, same pitch chain) and splice it in after the line.
+
+## Owner rule (Dec 22): every story loops into its own first line
+- The last line ends mid-thought and is completed by line 1, so viewers roll into a rewatch without noticing (Short King: "So when new kids ask me why I wear a crown, I just tell them," → "In this town, on your eleventh birthday…"). No dead air at the end.
+- Escalate: each beat raises the stakes or adds a layer; no wind-down after the climax (end within ~5 s of the payoff, then the loop line).
+- Engagement: one easy either/or question per video (pinned comment + a caption beat near the end, e.g. "👑 or 📏?"). No "comment to unlock", no asking kids for personal info.
