@@ -256,7 +256,5 @@ fixes the motion side automatically.
 - Escalate: each beat raises the stakes or adds a layer; no wind-down after the climax (end within ~5 s of the payoff, then the loop line).
 - Engagement: one easy either/or question per video (pinned comment + a caption beat near the end, e.g. "👑 or 📏?"). No "comment to unlock", no asking kids for personal info.
 
-## Owner rule (Dec 22): one special-character voice line per story
-- NOT every character. Only when a special character (the house, a villain, a monster, a giant) has the one important line of the story, that ONE sentence is voiced by them; everything else stays the narrator (Adam).
-- Deep/creepy: ElevenLabs "Brian" nPczCjzI2devNBz1zQrb pitched ~0.88 with a light echo. A woman if the key character is a woman: "Sarah" EXAVITQu4vr4xnSDxMaL. Never the owner's personal voice clones.
-- Splice it over the narrator's span (fit with atempo up to 1.25).
+## Owner decision (Dec 22): no character voices
+- Tried a special-character voice for one line (House); the owner scrapped the idea. Every line stays the narrator (Adam). Don't bring it back unless asked.
