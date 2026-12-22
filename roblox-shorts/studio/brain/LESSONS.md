@@ -259,3 +259,12 @@ fixes the motion side automatically.
 
 ## Owner decision (Dec 22): no character voices
 - Tried a special-character voice for one line (House); the owner scrapped the idea. Every line stays the narrator (Adam). Don't bring it back unless asked.
+
+## Easter eggs in every story (owner, Dec 22)
+Every episode hides 3-5 Easter eggs that make kids pause, rewatch and comment. Mix:
+- **Twist clue**: one background detail early that secretly gives away the twist (seen only on rewatch). Hold it 0.5-1 s, never pointed at.
+- **Look-alike extra**: one background extra who looks like a famous character doing a "side quest" (fan-art homage, no logos). Top comments on hits are about these.
+- **Running gag across episodes**: the same tiny hidden mascot (a gray cat with a bandaid) hides in EVERY episode. Never mentioned. Fans hunt for it.
+- **Crossover**: a prop or character from another of our episodes (crown from Short King, a honey cup, the GRAAAPE teacher on a poster).
+- **Freeze-frame sign**: a sign or note readable only when paused (real font, kid-safe joke).
+Log every egg per episode in the shots folder as EASTER_EGGS.md. Never reveal them in the video. Pinned comment can hint: "Did anyone spot the cat? 👀"
