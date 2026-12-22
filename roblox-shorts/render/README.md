@@ -175,6 +175,36 @@ hand: poses `walk_finger_r`, `finger_up_r`); Max = gold suit, white armour, cape
   render chunk (this used to cause a camera jump at chunk boundaries).
 - Crowd `avoid: [[x, z, r], ...]` keeps extras off the leads; an extra with no free spot is left out instead of overlapping.
 
+## Glitch checker (`qc_check.py`) and motion polish
+
+Run before every render (container or PC, no Blender needed; needs node + `npm install` + playwright's Chromium):
+
+    python3 qc_check.py shots/honey            # report: shot, frames, issue, fix  -> out/qc/honey_report.json
+    python3 qc_check.py shots/honey --static   # shot-JSON rules only (no browser, instant)
+
+`qc_probe.js` opens each shot in `web/qc.html` (the same Three.js stage the renders and the Blender bake use, tiny size)
+and measures camera vs set/props (BVH ray casts, `three-mesh-bvh`), body-part boxes vs each other and vs the set, feet vs
+the floor, faces vs the camera, sky share and luminance. `qc_rules.json` holds the thresholds and plain JSON rules; new
+glitches become new rules (how-to at the top of `qc_check.py`, list in `studio/brain/LESSONS.md` "Glitch log").
+Per-shot waivers: `"qc": {"ignore": ["face_back"], "hug": [["blokko", "mom"]], "main": "kai"}`.
+
+Motion polish (`web/motion.js` `polishOpts`, on for every shot, `"polish": false` = the old motion, or turn single
+features off with `"polish": {"turnStep": false}`): linear keys inside the shot ease in/out (keys reaching past the shot
+stay linear), big actions (jump, dive, cheer, fist_up...) get the strong wind-up and overshoot, a crouch + arms-back
+wind-up before the root takes off, upper-body settle overshoot on stops (lean pivots at the hips, feet stay planted),
+the head leads turns and the torso follows the look, a blink through big head turns, small steps when turning on the
+spot, an idle floor (nobody frozen; `"freeze": true` opts out), and hand props left floating at a hand get attached
+(`snap`; or say it: prop `"hold": "kai.RightArm"`, actor prop `"on": "RightHand"`). 
+Roblox-style set (also polish, on by default; `"polish": {"roblox": false, "lookAround": false, "talkGestures": false}`
+turns it off): walk = bigger bouncy arm swing with the opposite leg and a level head (the gait cycle owns the legs, a
+walk pose standing still no longer swings its legs); run = arm pump + more lean; idle = breathing, sway and a weight
+shift that holds a few seconds; jump = crouch, stretch, a hang at the apex (a key higher than both neighbours becomes a
+stop), landing squash (hips drop, legs shorten, feet stay on the floor); talk = beat gestures on each talk phrase;
+idle glances (+-10 deg) for leads with no look keys; emote poses `happy_bounce`, `facepalm`, `look_around`,
+`talk_hands` (plus the existing `cheer`, `shrug`, `point`). Root motion stays matched to step length (planted feet).
+`shots/qc_test/polish_test.json` shows all of it. Blender gets it for free (it replays the Three.js bake).
+Already-rendered episodes: add `"polish": false` to their shot files before a re-render to keep the old motion exactly.
+
 ## Blender Eevee path (GPU, higher quality look)
 
     node blender/bake_shot.js shots/part1_v2/l04p_bat_promo.json            # optional: eevee_shot.py bakes by itself

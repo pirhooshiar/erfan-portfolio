@@ -141,6 +141,32 @@ owner or the Director's weekly review removes one.
 - **Keep space between characters (owner, Dec 22).** Two-shots and crowds must not overlap or intertwine; arms, hair and bodies don't touch or cross unless it's a hug. Leave at least a body-width gap, and check every two-shot in the contact sheet. Even small overlaps read as glitches.
 - **More detail in the places, built by reuse (owner, Dec 22).** Mix and match: reuse earlier sets (Brightville streets, the Gold Door square, the sky city, bedrooms, the Small Box town and mountain) and dress them up with new props, color and lights instead of building every place from scratch. Spend the saved time on city detail (signs without text, windows, lamps, plants, people in the background).
 
+## Glitch log (Blender / Three.js renders)
+Every glitch the owner or QC finds goes here the same day: **glitch, cause, fix rule**, and the check that now catches
+it. Before every render: `python3 render/qc_check.py render/shots/<episode>` (run from `roblox-shorts/`, or
+`python3 qc_check.py shots/<episode>` from `render/`), fix every ERROR. After every episode: add new glitches here AND as a rule in
+`render/qc_rules.json` (how-to at the top of `render/qc_check.py`). Motion polish (`web/motion.js`, on by default)
+fixes the motion side automatically.
+
+| Glitch | Cause | Fix rule | Check |
+|---|---|---|---|
+| Characters walk through benches and props (Part 1 v4, Dec 21; dad out of the car in House x1b) | move keys drawn straight across the set; actor spawned at the car's position | Route walks around furniture (benches out of walking lanes); start an actor beside a vehicle, not inside it | `walk_through`, `actor_in_geometry` |
+| Camera inside walls | camera key placed behind/inside set geometry, or a set part between camera and face | Keep the lens 0.5+ studs from any surface; `setStrip` the part or move the key | `cam_inside_mesh`, `cam_too_close`, `face_blocked` |
+| Overlapping / intertwined bodies (owner, Dec 22) | two-shots and line-ups placed less than a body-width apart (R6 + arms is ~4 studs wide) | Leave a body-width gap (about 2.5 studs between roots side by side, more with arms out); touching only in a marked hug: `"qc": {"hug": [[a, b]]}` | `actor_overlap` |
+| Headphones looked glitchy (Kai, owner) | neck headphones clip through the collar/torso when the head turns | Cast versions have no neck headphones; never use the core `kai`/`niko` assets | pattern `headphones_core_kai` |
+| Mouths moving constantly (owner, Dec 22) | lip-flap on every line, crowd `talk: true` | Mouths still by default; talk on at most ~6 shots per episode (big lines, a few zoom close-ups) | pattern `mouth_budget`, `crowd_lip_flap`, `talk_constant` |
+| Megaphone floating instead of gripped (Honey hb01-hb03) | megaphone placed as a free prop at a world point next to the hand; the arm moves, the prop doesn't | Hand props are attached to the hand: actor `"props": [{"asset", "on": "RightArm"}]` or prop `"hold": "kai.RightArm"`; polish auto-attaches a grip prop left at a hand | `prop_not_held`, `prop_in_body`, polish `snap` |
+| Characters seen from behind (Honey hq01 Kai's head filling the foreground, hm01, sbx a01/c02/d08) | camera placed behind the hero, or the hero turned to face someone off-axis | The main face stays within ~60 deg of the camera on every emotional or spoken beat; over-the-shoulder heads stay small and to one side | `face_back`, `back_of_head_fg` |
+| Blank or empty shots | the edit cuts to a shot with no shot JSON / failed render; camera aimed at sky | Every edit entry has a shot; frames are not mostly sky or flat colour | `edit_missing_shot`, `empty_frame`, `probe_failed` |
+| Renders stalling partway (owner's PC) | a Blender job hangs (no crash, so the old retry never fired) | `eevee_parallel.py` kills a job that writes no new frame for `--stall` s (600, 3x for the first frame) and resumes it at the first missing frame | watchdog in `eevee_parallel.py` |
+| Tiny faces on emotional lines | wide shots on the heart lines | Push in: the main head at least ~8% of frame height on emotional or spoken beats | `face_tiny` |
+| Shots too dark on a phone | night looks without practical lights near faces | Raise `lightScale` / exposure, add a point light near the faces | `too_dark` |
+| Shots under 0.5 s | over-cut edit | Merge with a neighbour | `too_short` |
+| Feet sliding, floating or sinking | `"gait": false` on a moving actor; y not set to the floor height (rugs, roofs, upstairs windows) | Let the walk cycle drive moving actors; set y to the floor under them | `glide`, `foot_slide`, `foot_float`, `foot_sink` |
+| Robotic starts and stops | `"ease": "linear"` keys | No linear keys inside a shot (polish eases them automatically) | patterns `linear_move`, `linear_camera`, polish `ease` |
+| Feet skate at the start of a walk (polish test, Dec 22) | the `walk` pose's own leg swing runs at full strength while the actor is still standing | The gait cycle owns walking legs; a walk pose standing still doesn't swing its legs (polish) | `foot_slide`, `qa_motion.js` |
+| Movement not Roblox-like (owner, Dec 22: "more natural, like how Roblox characters move") | small arm swing, nodding head, no squash on jumps, frozen talkers | Roblox set in polish: bouncy walk arms with a level head, run pump, held weight shifts, jump crouch/stretch/hang/squash, talk beat gestures, idle glances, emotes | polish `roblox`, `talkGestures`, `lookAround` |
+
 ## Sound & Edit
 - **No hook card.** Captions reveal "in this world" alone, then the rule word by word (how Shadow and Snail opened). Leave `hook` out of shots.json. *(owner, Dec 17, 2 PM)*
 - "Numbers" the whole video, never switched. *(owner)*

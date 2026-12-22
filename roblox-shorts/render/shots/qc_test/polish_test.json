@@ -1,0 +1,256 @@
+{
+ "name": "polish_test",
+ "_note": "Motion polish + Roblox-style set test. Render it twice on the PC (as is, and with \"polish\": false) and compare. Kai walks in on a linear key and stops (ease + settle), turns on the spot to camera (turn steps, head leads, blink), talks (beat gestures), facepalms; the megaphone starts as a free prop at his hand (snap: it should ride his hand). Blokko jumps (crouch, stretch, apex hold, landing squash), happy-bounces, then looks around.",
+ "duration": 6.0,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "honey/square",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "props": [
+  {
+   "id": "meg",
+   "asset": "honey/megaphone",
+   "pos": [
+    -7.0,
+    1.9,
+    5.6
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "kai",
+   "asset": "cast/kai",
+   "pos": [
+    -7.0,
+    0,
+    4.0
+   ],
+   "rotY": 90,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "walk"
+    },
+    {
+     "t": 1.6,
+     "pose": "stand"
+    },
+    {
+     "t": 4.9,
+     "pose": "facepalm"
+    }
+   ],
+   "move": [
+    {
+     "t": 0,
+     "pos": [
+      -7.0,
+      0,
+      4.0
+     ],
+     "rotY": 90
+    },
+    {
+     "t": 1.5,
+     "pos": [
+      -2.3,
+      0,
+      4.0
+     ],
+     "rotY": 90,
+     "ease": "linear"
+    },
+    {
+     "t": 2.0,
+     "pos": [
+      -2.3,
+      0,
+      4.0
+     ],
+     "rotY": 90
+    },
+    {
+     "t": 2.6,
+     "pos": [
+      -2.3,
+      0,
+      4.0
+     ],
+     "rotY": 0,
+     "stop": true
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 0
+    }
+   ],
+   "talk": [
+    [
+     3.0,
+     3.4
+    ],
+    [
+     3.5,
+     3.9
+    ],
+    [
+     4.0,
+     4.6
+    ]
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "happy"
+    },
+    {
+     "t": 2.8,
+     "face": "shocked"
+    },
+    {
+     "t": 4.9,
+     "face": "tired"
+    }
+   ]
+  },
+  {
+   "id": "blokko",
+   "asset": "cast/blokko",
+   "pos": [
+    3.0,
+    0,
+    4.0
+   ],
+   "rotY": -15,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    },
+    {
+     "t": 1.75,
+     "pose": "jump"
+    },
+    {
+     "t": 2.5,
+     "pose": "stand"
+    },
+    {
+     "t": 3.0,
+     "pose": "happy_bounce"
+    },
+    {
+     "t": 4.3,
+     "pose": "stand"
+    },
+    {
+     "t": 4.5,
+     "pose": "look_around"
+    }
+   ],
+   "move": [
+    {
+     "t": 0,
+     "pos": [
+      2.4,
+      0,
+      4.0
+     ]
+    },
+    {
+     "t": 1.6,
+     "pos": [
+      2.4,
+      0,
+      4.0
+     ],
+     "stop": true
+    },
+    {
+     "t": 2.0,
+     "pos": [
+      2.4,
+      1.8,
+      4.0
+     ]
+    },
+    {
+     "t": 2.4,
+     "pos": [
+      2.4,
+      0,
+      4.0
+     ],
+     "stop": true
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "happy"
+    },
+    {
+     "t": 1.75,
+     "face": "cheering"
+    },
+    {
+     "t": 4.5,
+     "face": "confused"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     0.0,
+     5.0,
+     19.0
+    ],
+    "target": [
+     0.0,
+     3.2,
+     4.0
+    ],
+    "fov": 42
+   },
+   {
+    "t": 6.0,
+    "pos": [
+     0.0,
+     4.8,
+     16.5
+    ],
+    "target": [
+     0.0,
+     3.2,
+     4.0
+    ],
+    "fov": 42,
+    "ease": "linear"
+   }
+  ],
+  "handheld": 0.2,
+  "bokeh": 0
+ }
+}

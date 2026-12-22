@@ -1,0 +1,56 @@
+{
+ "_about": "Glitch rules for qc_check.py. Every glitch the owner or QC finds becomes an entry here (and a line in studio/brain/LESSONS.md 'Glitch log'). 'checks' tune the built-in measurements; 'patterns' are plain shot-JSON rules anyone can add without code. Severity: error (fix before render) | warn (look at it) | info.",
+ "probe": {
+  "step": 3,
+  "workers": 3,
+  "nonsolid": "glow|embers|fire|aura|beacon|_rush$|storm|hearts?$|puddle|sparkle|halo|smoke|steam|snow_fx|frost_win|win_glow|strand"
+ },
+ "pose_groups": {
+  "airborne": "^(jump|fall|fall_ring|float|float_cross|hang|hang_two|climb|dive|pulled_up|hero_hover|power_up)$",
+  "seated": "^(sit.*|kneel.*|wrist_tug)$",
+  "hug": "^(hug|sit_hug|hold_hands|take_hand|give_hand|pat|shake|carry|pulled_up|sit_pulled|reach_down|kneel_reach)$"
+ },
+ "emotional_faces": "^(crying|sad|scared|shocked|angry|relieved|gritted|determined|whisper|tired|awe|starry_eyes|big_laugh|yell_happy|shouting)$",
+ "handheld_props": "megaphone|cup|bowl|walkie|phone|lantern|note|tin|present|mug|bottle|card|sign_board|foam_finger|news_cam|umbrella|shoes|bell",
+ "checks": {
+  "probe_failed":    {"severity": "error", "fix": "The scene did not build in Three.js: run `node render.js <shot> --frames 0-0` and read the page error."},
+  "cam_inside_mesh": {"severity": "error", "fix": "Camera is inside a wall/prop: pull the camera key out of the geometry, or strip that set part with setStrip."},
+  "cam_too_close":   {"severity": "warn", "min_dist": 0.3, "fix": "Camera brushes a surface (near-plane clipping): move it at least 0.5 studs away."},
+  "cam_in_actor":    {"severity": "error", "fix": "Camera is inside a character: move the camera key or the actor."},
+  "face_blocked":    {"severity": "warn", "min_share": 0.34, "fix": "Set/prop blocks the main face: move the camera, nudge the actor, or setStrip the blocking part."},
+  "actor_overlap":   {"severity": "error", "crowd_severity": "warn", "crowd_arms_ok": true, "min_frames": 2, "fix": "Bodies intersect: keep a body-width gap (about 2.5 studs between roots), or mark a hug with \"qc\": {\"hug\": [[a, b]]}."},
+  "actor_in_geometry": {"severity": "error", "arm_severity": "warn", "min_frames": 2, "fix": "Body is inside a prop/wall: move the actor or the prop (benches out of walking lanes)."},
+  "walk_through":    {"severity": "error", "fix": "The walk path goes through an object: add a move key to route around it or move the object."},
+  "glide":           {"severity": "warn", "min_speed": 0.9, "fix": "Root moves while the legs stand still: drop \"gait\": false so the walk cycle runs, or keep the actor still."},
+  "foot_slide":      {"severity": "warn", "max_step": 0.09, "min_frames": 3, "fix": "Planted foot skids: let the walk cycle drive the feet (no gait:false on a moving actor), or slow the move."},
+  "foot_float":      {"severity": "warn", "max_gap": 0.3, "min_share": 0.5, "fix": "Feet float above the floor: set the actor's y to the floor height (look at the floor under them)."},
+  "foot_sink":       {"severity": "warn", "max_depth": 0.15, "min_share": 0.5, "fix": "Feet sink into the floor: raise the actor's y to the floor height."},
+  "prop_not_held":   {"severity": "error", "keyed_severity": "warn", "max_hand_dist": 1.2, "min_share": 0.5, "fix": "A hand prop floats as a free prop: attach it to the hand (actor \"props\": [{\"asset\": ..., \"on\": \"RightArm\"}]) or use \"hold\": \"<actor>.RightArm\" on the prop."},
+  "prop_snapped":    {"severity": "info", "fix": "Check the grip in the render; to keep it free instead, give the prop \"free\": true."},
+  "prop_in_body":    {"severity": "error", "min_frames": 2, "fix": "A free prop sits inside a character's body: move it, or attach it to a hand."},
+  "face_back":       {"severity": "warn", "emotional_severity": "error", "max_angle": 115, "min_share": 0.5, "fix": "Main character seen from behind: orbit the camera to the front (within ~60 deg of the face), or turn the actor (rotY / look)."},
+  "back_of_head_fg": {"severity": "warn", "max_angle": 120, "min_height": 0.15, "min_share": 0.5, "fix": "A big back-of-head fills the foreground: over-the-shoulder shots keep the near head small and to one side (or orbit the camera round)."},
+  "face_tiny":       {"severity": "warn", "min_height": 0.045, "min_share": 0.5, "fix": "Main face is tiny on an emotional / spoken line: push in (lower fov or move the camera closer) so the head is at least ~8% of frame height."},
+  "face_offscreen":  {"severity": "warn", "min_share": 0.5, "fix": "Main character's head is out of frame (or cut by the edge): re-aim the camera target at <actor>.Head."},
+  "empty_frame":     {"severity": "warn", "min_std": 0.045, "max_sky": 0.72, "fix": "Frame is mostly empty/sky: tilt down, add the character or set dressing, or cut the shot."},
+  "too_dark":        {"severity": "warn", "min_mean": 0.12, "min_p90": 0.26, "fix": "Shot is too dark on a phone: raise lightScale / exposure or add a practical light near the faces."},
+  "too_short":       {"severity": "error", "min_dur": 0.5, "fix": "Shot (or its cut) is under 0.5 s: merge it with a neighbour or lengthen it."},
+  "edit_missing_shot": {"severity": "error", "fix": "The edit uses a shot with no shot JSON (it renders blank): add the shot or remove it from the edit."},
+  "talk_constant":   {"severity": "warn", "max_share": 0.8, "fix": "Mouth flaps for the whole shot: keep mouths still by default, use an expression face instead."}
+ },
+ "patterns": [
+  {"id": "mouth_budget", "per": "episode", "count": "shots", "path": "actors[].talk[]", "max": 6, "severity": "warn",
+   "issue": "{count} shots with mouth animation in this episode (budget {max})",
+   "fix": "Mouths stay still by default (owner, Dec 22): keep talk only on the big lines and a few zoom close-ups."},
+  {"id": "crowd_lip_flap", "path": "crowd[].talk", "eq": true, "severity": "warn",
+   "issue": "crowd extras lip-flap the whole shot", "fix": "Drop crowd talk; use cheering/happy faces instead."},
+  {"id": "headphones_core_kai", "path": "actors[].asset", "regex": "^(kai|niko)$", "severity": "warn",
+   "issue": "core '{value}' asset still has the neck headphones (looked glitchy, owner)", "fix": "Use cast/kai (no headphones) or run the Blender path with the cast swap on."},
+  {"id": "linear_move", "path": "actors[].move[].ease", "regex": "^linear$", "severity": "warn",
+   "issue": "linear move key (robotic start/stop)", "fix": "Remove \"ease\": \"linear\" (the Hermite spline eases in and out), or use inOutSine."},
+  {"id": "linear_camera", "path": "camera.keys[].ease", "regex": "^linear$", "severity": "warn",
+   "issue": "linear camera key", "fix": "Remove \"ease\": \"linear\" on the camera key."},
+  {"id": "polish_off", "path": "polish", "eq": false, "severity": "info",
+   "issue": "motion polish switched off for this shot", "fix": "Remove \"polish\": false unless the old motion is needed."}
+ ]
+}

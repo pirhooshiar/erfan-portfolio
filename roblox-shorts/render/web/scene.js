@@ -10,7 +10,8 @@ import { addFaceDecal, setFace, blinkAt, visemeAt } from './faces.js';
 import { boxUV, atlas, paintTorso, paintArm, paintLeg, paintShoe, rng } from './clothes.js';
 import { WARDROBE, crowdWear, mergeWear } from './wardrobe.js';
 import { makeSparkles, makeHalo, makePuffs, patchMaterial, makeCounter, makeBurst, makeAura, makeEmbers, makeRing, makeHum } from './fx.js';
-import { EASE, keyAt, hermite, bakeActor, gaitPose, eyeDart, noise1 } from './motion.js';
+import { EASE, keyAt, hermite, bakeActor, gaitPose, eyeDart, noise1, polishOpts, easeKeys, smooth01 } from './motion.js';
+import { bakeHair } from './hairmotion.js';
 
 const D = THREE.MathUtils.degToRad, clamp = THREE.MathUtils.clamp;
 
@@ -211,17 +212,46 @@ export async function createStage(shot, canvas) {
 
   const specs = [...(shot.actors || []), ...(shot.crowd || []).flatMap(crowdSpecs), ...(shot.walkers || []).flatMap(walkerSpecs),
     ...(city?.extraActors || [])];
+  const POL = polishOpts(shot.polish); // motion polish (web/motion.js): on unless the shot says "polish": false
   const actors = {};
   for (const a of specs) {
     actors[a.id] = await buildActor(a, scene, props);
+    Object.defineProperty(a, '_polish', { value: POL, enumerable: false, configurable: true }); // not serialised
     actors[a.id].bake = bakeActor(a, shot.duration, POSES, JOINTS);
   }
   if (city) city.attach?.(actors);
+  // props held by a hand: "hold": "kai.RightArm" (grip in the arm's space, like actor props), or (polish.snap) a hand
+  // prop left floating at a lead's hand at t=0 is attached to that hand where it is, so it follows the grip
+  const leadIds = (shot.actors || []).map((a) => a.id);
+  for (const id of leadIds) animateActor(actors[id], 0);
+  scene.updateMatrixWorld(true);
+  for (const id in props) {
+    const P = props[id], p = P.spec;
+    if (p.hold) {
+      const [aid, part = 'RightArm'] = p.hold.split('.'), A = actors[aid];
+      const hand = A && (A.parts[part] || A.root.getObjectByName(part));
+      if (!hand) continue;
+      hand.add(P.obj); P.obj.position.set(...(p.grip || [0, -1.05, 0])); P.obj.rotation.set(...(p.gripRot || [0, 90, 180]).map(D));
+      P.held = aid + '.' + part;
+    } else if (POL.snap && !p.keys && !p.bob && !p.swing && !p.flap && !p.free && GRIP_PROPS.test(p.asset)) {
+      const b = new THREE.Box3().expandByObject(P.obj);
+      let best = null;
+      for (const aid of leadIds) for (const side of ['Left', 'Right']) {
+        const A = actors[aid], h = A.root.getObjectByName(side + 'Hand') || A.parts[side + 'Arm'];
+        const hp = h.getWorldPosition(new THREE.Vector3()), d = b.distanceToPoint(hp);
+        if (d < 0.6 && (!best || d < best[0])) best = [d, A.parts[side + 'Arm'], aid + '.' + side + 'Arm'];
+      }
+      if (best) { best[1].attach(P.obj); P.held = best[2]; P.snapped = true; }
+    }
+  }
+  const camKeys = POL.ease ? easeKeys(shot.camera.keys, shot.duration) : shot.camera.keys;
+  // secondary hair motion (web/hairmotion.js): loose clump-hair locks lag the head; pre-simulated, so chunk-safe
+  if (shot.hairMotion !== false) for (const id in actors) actors[id].hair = bakeHair(actors[id], shot.duration, animateActor);
 
   // post: DOF -> bloom -> grade -> ACES -> vignette
   const composer = new EffectComposer(renderer, { frameBufferType: THREE.HalfFloatType, multisampling: shot.msaa ?? 0 });
   composer.addPass(new RenderPass(scene, camera));
-  const cam = shot.camera;
+  const cam = { ...shot.camera, keys: camKeys };
   const dof = new DepthOfFieldEffect(camera, { focusDistance: 8, focusRange: cam.focusRange ?? 1.1, bokehScale: cam.bokeh ?? 4, resolutionScale: 0.5 });
   dof.target = new THREE.Vector3();
   const bloom = new BloomEffect({ intensity: 0.35, luminanceThreshold: 1.1, luminanceSmoothing: 0.25, mipmapBlur: true, radius: 0.7 });
@@ -355,6 +385,7 @@ function dress(root, wear, U, seed) {
     const std = (opt) => new THREE.MeshStandardMaterial({ roughness: 0.7, ...opt });
     if (mn === 'skin') m = std({ color: wear.skin, roughness: 0.55 });
     else if (mn === 'hair' && o.name.startsWith('HairN')) m = std({ map: hairTexN(wear.hair, wear.hairTip), roughness: Math.max(wear.hairRough ?? 0.78, 0.7) }); // v2 natural hair: matte
+    else if (mn === 'hair' && o.name.startsWith('HairC')) m = std({ map: hairTexC(wear.hair, wear.hairTip), roughness: Math.min(wear.hairRough ?? 0.6, 0.62) }); // v3 clump hair
     else if (mn === 'hair' && o.name.startsWith('Hair')) { const lk = o.name.startsWith('HairLocks'); if (!lk) o.geometry = hairUV(o.geometry); m = std({ map: hairTex(wear.hair, lk ? wear.hairTip : null), roughness: wear.hairRough ?? 0.4 }); }
     else if (mn === 'hair') m = std({ color: wear.hair, roughness: wear.hairRough ?? 0.42 });
     else if (mn === 'acc') m = std({ color: wear.acc || o.material.color, roughness: 0.6 });
@@ -421,6 +452,37 @@ function hairTex(col, tip) {
   shadow.addColorStop(0, 'rgba(0,0,0,0.25)'); shadow.addColorStop(0.4, 'rgba(0,0,0,0)');
   g.fillStyle = shadow; g.fillRect(0, 0, 512, 512);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.repeat.set(3, 1); t.anisotropy = 8;
+  return (hairTexCache[key] = t);
+}
+
+// v3 clump hair (blender/hair_clump.py): per clump u = around it, v = 1 at the scalp .. 0 at the tip (canvas top = scalp).
+// Avatar-shop paint job: darker roots -> lighter (or dyed `tip`) ends, painted strand lines down every clump and a soft
+// sheen band a third of the way down. The shell between clumps samples v=0.9: it reads as the dark roots.
+function hairTexC(col, tip) {
+  const key = 'C' + col + (tip || '');
+  if (hairTexCache[key]) return hairTexCache[key];
+  const W = 256, H = 256, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d'), r = rng(11);
+  g.fillStyle = col; g.fillRect(0, 0, W, H);
+  const root = g.createLinearGradient(0, 0, 0, H * 0.5);
+  root.addColorStop(0, 'rgba(0,0,0,0.26)'); root.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = root; g.fillRect(0, 0, W, H);
+  const lt = g.createLinearGradient(0, H * 0.45, 0, H);
+  if (tip) { lt.addColorStop(0, tip + '00'); lt.addColorStop(0.55, tip + 'd0'); lt.addColorStop(1, tip); }
+  else { lt.addColorStop(0, 'rgba(255,255,255,0)'); lt.addColorStop(1, 'rgba(255,255,255,0.16)'); }
+  g.fillStyle = lt; g.fillRect(0, H * 0.45, W, H * 0.55);
+  for (let i = 0; i < 70; i++) { // strand lines along the clump (canvas x = around it), tapering off before the tip
+    const x = r() * W, w = 1 + r() * 2.5, dark = r() < 0.62;
+    const sg = g.createLinearGradient(0, 0, 0, H);
+    const a = dark ? 0.1 + r() * 0.14 : 0.06 + r() * 0.1, cc = dark ? '0,0,0' : '255,255,255';
+    sg.addColorStop(0, `rgba(${cc},${a})`); sg.addColorStop(0.75, `rgba(${cc},${a * 0.8})`); sg.addColorStop(1, `rgba(${cc},0)`);
+    g.strokeStyle = sg; g.lineWidth = w; g.beginPath(); g.moveTo(x, 0);
+    g.bezierCurveTo(x + (r() - 0.5) * 14, H * 0.35, x + (r() - 0.5) * 14, H * 0.7, x + (r() - 0.5) * 10, H); g.stroke();
+  }
+  const sheen = g.createLinearGradient(0, H * 0.22, 0, H * 0.5);
+  sheen.addColorStop(0, 'rgba(255,255,255,0)'); sheen.addColorStop(0.5, 'rgba(255,255,255,0.2)'); sheen.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = sheen; g.fillRect(0, 0, W, H);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.anisotropy = 8;
   return (hairTexCache[key] = t);
 }
 
@@ -535,7 +597,7 @@ async function buildActor(a, scene, props) {
     if (p.color) prop.traverse((o) => { if (o.isMesh && baseName(o.material.name) === 'canopy') { o.material = o.material.clone(); o.material.color.set(p.color); } });
     prop.position.set(...(p.offset || [0, -1.05, 0])); prop.rotation.set(...(p.rot || [0, 90, 180]).map(D)); // worn on the hand
     if (p.size) prop.scale.setScalar(p.size);
-    parts[p.on].add(prop); held.push({ obj: prop, spec: p });
+    (parts[p.on] || root.getObjectByName(p.on) || parts.RightArm).add(prop); held.push({ obj: prop, spec: p }); // on: an arm, or any node (e.g. RightHand)
   }
   const A = { spec: a, root, parts, decal, seed: hash(a.id), U, fx: {}, held };
   if (a.sparkle) { A.fx.sparkle = makeSparkles(a.sparkleColor || '#ffd34d'); root.add(A.fx.sparkle); }
@@ -580,8 +642,11 @@ function track(keys, t, def = 0) {
 }
 function trackVec(keys, t, field) { return hermite(keys, t, (k) => k[field] ?? keys[0][field]); }
 
+const GRIP_PROPS = /megaphone|walkie|phone|cup|mug|bowl|lantern|umbrella|foam_finger|news_cam|bottle|torch|flashlight|wand/;
+
 function animateProp(P, t) {
   const p = P.spec, o = P.obj;
+  if (P.held) return; // rides the hand
   if (p.keys) {
     if (p.keys[0].pos) o.position.set(...trackVec(p.keys, t, 'pos'));
     if (p.keys[0].rot) o.rotation.set(...trackVec(p.keys, t, 'rot').map(D));
@@ -597,6 +662,7 @@ function animateProp(P, t) {
 }
 
 /** Looping osc layers of the pose keys around t (weights follow the same eased cross-fade). */
+let GAIT_POSES = null;
 function poseOsc(A, t, gait) {
   const { spec, parts } = A;
   const poses = spec.poses || [{ t: 0, pose: 'stand' }];
@@ -608,7 +674,10 @@ function poseOsc(A, t, gait) {
   const busy = new Set([...(p0.busy || []), ...(x > 0.5 ? p1.busy || [] : [])]);
   for (const [pp, w] of layers) for (const osc of pp.osc || []) {
     const limb = /Leg$/.test(osc.joint) || (/Arm$/.test(osc.joint) && !busy.has(osc.joint)); // gait owns free limbs
-    const k = limb ? 1 - gait : 1;
+    let k = limb ? 1 - gait : 1;
+    // polish: a walk/run pose standing still must not swing its legs (the feet would skate); the gait cycle owns them
+    GAIT_POSES ||= new Set([POSES.walk, POSES.run, POSES.walk_finger, POSES.walk_finger_r].filter(Boolean));
+    if (A.bake.polish.turnStep && /Leg$/.test(osc.joint) && GAIT_POSES.has(pp) && !spec.path && !spec.parent) k = 0;
     parts[osc.joint].rotation[['x', 'y', 'z'][osc.axis]] += k * w * D(osc.amp) * Math.sin(2 * Math.PI * (osc.hz * sp * t + (osc.phase || 0)) + ph);
   }
   return busy;
@@ -616,7 +685,8 @@ function poseOsc(A, t, gait) {
 
 function animateActor(A, t) {
   const { spec, parts, decal, seed, root } = A;
-  const idle = spec.idle ?? 1;
+  const PO = A.bake.polish;
+  const idle = PO.idle && !spec.freeze && !spec.crowd ? Math.max(spec.idle ?? 1, 0.35) : spec.idle ?? 1; // nobody stands frozen
   const S = A.bake.sample(t);
   root.position.set(...S.pos);
   root.rotation.y = D(S.heading);
@@ -640,6 +710,7 @@ function animateActor(A, t) {
   const still = 1 - g;
   if (g > 0.001) {
     const G = gaitPose(S.phase, S.speed, S.feet.map((f) => f / (spec.scale || 1))); // feet are baked in world units; legs are in the actor's (scaled) space
+    if (PO.roblox) G.lean += 4 * G.run; // Roblox run: lean into it
     parts.Torso.rotation.x += D(G.lean * g);
     parts.Torso.rotation.y += D(G.twist * g);
     parts.Torso.rotation.z += D(G.sway * 0.5 * g);
@@ -653,29 +724,97 @@ function animateActor(A, t) {
     }
     for (const [arm, th] of [['LeftArm', G.R], ['RightArm', G.L]]) { // arm swings with the opposite leg
       if (busy.has(arm)) continue;
-      parts[arm].rotation.x += g * (-th * G.armAmp - D(4) * G.run);
+      if (PO.roblox) // Roblox walk: bigger, bouncy swing (double-time bob) with the opposite leg; run: arms pump, bent forward
+        parts[arm].rotation.x += g * (-th * G.armAmp * (1.25 + 0.25 * G.run) - D(16) * G.run - D(4) * Math.sin(4 * Math.PI * S.phase));
+      else parts[arm].rotation.x += g * (-th * G.armAmp - D(4) * G.run);
     }
-    parts.Head.userData.counter = [-G.twist * 0.8 * g, -(G.lean * 0.6) * g];
-  } else parts.Head.userData.counter = [0, 0];
+    parts.Head.userData.counter = PO.roblox ? [-G.twist * g, -G.lean * g, -G.sway * 0.5 * g] // head stays level
+      : [-G.twist * 0.8 * g, -(G.lean * 0.6) * g, 0];
+  } else parts.Head.userData.counter = [0, 0, 0];
   // 3. idle: breathing + weight shift (fades out while walking)
-  const br = Math.sin(2 * Math.PI * t / 3.1 + seed * 6), ws = Math.sin(2 * Math.PI * t / 5.7 + seed * 4);
+  const br = Math.sin(2 * Math.PI * t / 3.1 + seed * 6);
+  const ws = PO.roblox ? Math.tanh(2.6 * Math.sin(2 * Math.PI * t / 6.2 + seed * 4)) / Math.tanh(2.6) // shift, hold a few seconds, shift back
+    : Math.sin(2 * Math.PI * t / 5.7 + seed * 4);
   parts.Torso.position.y += 0.025 * idle * br * still;
   parts.Torso.rotation.z += D((0.8 * Math.sin(2 * Math.PI * t / 4.3 + seed * 6) + 1.2 * ws) * idle * still);
   parts.LeftLeg.rotation.z -= D(1.2 * ws * idle * still); parts.RightLeg.rotation.z -= D(1.2 * ws * idle * still); // feet stay put under the shift
   if (!busy.has('LeftArm')) parts.LeftArm.rotation.z += D(1.5 * idle * br * still);
   if (!busy.has('RightArm')) parts.RightArm.rotation.z -= D(1.5 * idle * br * still);
+  // 3b. polish: settle (upper body keeps going on a stop, springs back), jump wind-up, head leads / torso follows
+  const L = S.look;
+  let leadYaw = 0, dH = 0;
+  if (PO.settle || PO.antic || PO.lead) {
+    const lean = (PO.settle ? S.settle : 0) + (PO.antic ? 11 * S.windup : 0); // deg forward
+    let twist = 0;
+    if (PO.lead && !spec.crowd) {
+      dH = ((A.bake.headingAt(t + 0.2) - S.heading + 540) % 360) - 180; // where the hips will face in 0.2 s
+      leadYaw = clamp(dH * 0.6, -30, 30);                                // the head gets there first
+      twist = clamp(dH * 0.2, -10, 10) + clamp(0.16 * L[0], -8, 8);      // the torso follows the turn / the look
+      leadYaw -= clamp(0.16 * L[0], -8, 8);                              // (the head keeps its look direction)
+    }
+    if (Math.abs(lean) > 1e-3 || Math.abs(twist) > 1e-3) {
+      const th = D(lean), tw = D(twist);
+      parts.Torso.rotation.x += th; parts.Torso.rotation.y += tw;
+      // pivot the lean at the hips (torso is 2 tall, hips 1 below its centre) so the feet stay planted
+      parts.Torso.position.y -= 1 - Math.cos(th); parts.Torso.position.z += Math.sin(th);
+      for (const leg of ['LeftLeg', 'RightLeg']) { parts[leg].rotation.x -= th; parts[leg].rotation.y -= tw; }
+    }
+    if (PO.antic && S.windup > 0) for (const arm of ['LeftArm', 'RightArm']) if (!busy.has(arm)) parts[arm].rotation.x += D(22 * S.windup); // arms swing back
+  }
+  // 3c. Roblox set: jump squash/stretch, emotes, talk gestures, idle glances
+  let extraYaw = 0, extraPitch = 0;
+  if (PO.roblox || PO.talkGestures || PO.lookAround) {
+    const poses = spec.poses || [{ t: 0, pose: 'stand' }], [pk, , pi] = keyAt(poses, t), pn = poses[pi + 1];
+    const pw = (pi === 0 ? 1 : smooth01(pk.t, pk.t + 0.3, t)) * (pn ? 1 - smooth01(pn.t - 0.3, pn.t, t) : 1); // weight of the current pose's extras
+    let d = PO.roblox ? S.squash : 0; // hips drop (studs); legs shorten to match, so the feet stay on the floor
+    if (PO.roblox && pk.pose === 'happy_bounce') d += pw * 0.2 * (0.5 - 0.5 * Math.cos(2 * Math.PI * 2.2 * (t - pk.t)));
+    if (PO.roblox && pk.pose === 'look_around') extraYaw += pw * 32 * Math.sin(2 * Math.PI * 0.33 * (t - pk.t));
+    if (Math.abs(d) > 1e-4) {
+      parts.Torso.position.y -= d;
+      const tt = parts.Torso.rotation.x - parts.Torso.userData.rest.x;
+      for (const leg of ['LeftLeg', 'RightLeg']) { // a tilted leg must shorten more to drop the same height
+        const c = Math.max(0.5, Math.cos(parts[leg].rotation.x - parts[leg].userData.rest.x + tt));
+        parts[leg].scale.y *= 1 - d / (2 * c);
+      }
+    }
+    const lead = !spec.crowd && !spec.path;
+    // talk ranges merged into phrases (per-syllable lip-sync ranges would make the hands twitch)
+    A.phrases ||= (spec.talk || []).slice().sort((x, y) => x[0] - y[0]).reduce((o, [a, b]) => {
+      if (o.length && a - o[o.length - 1][1] < 0.35) o[o.length - 1][1] = Math.max(o[o.length - 1][1], b); else o.push([a, b]); return o; }, []);
+    const talking = A.phrases.findIndex(([a, b]) => t >= a && t <= b);
+    if (PO.talkGestures && lead && talking >= 0 && g < 0.3 && A.phrases[talking][1] - A.phrases[talking][0] > 0.5) { // beat gestures while talking (free arms)
+      const [a, b] = A.phrases[talking], env = smooth01(a, a + 0.3, t) * (1 - smooth01(b - 0.3, b, t)) * (1 - g);
+      const beat = 0.55 + 0.45 * Math.sin(2 * Math.PI * 1.5 * (t - a)), side = talking % 2 ? 'LeftArm' : 'RightArm', other = talking % 2 ? 'RightArm' : 'LeftArm';
+      if (!busy.has(side)) { parts[side].rotation.x -= D(17 * env * beat); parts[side].rotation.z += D((side === 'LeftArm' ? 6 : -6) * env); }
+      if (!busy.has(other)) parts[other].rotation.x -= D(6 * env * (0.5 + 0.5 * Math.sin(2 * Math.PI * 1.1 * (t - a) + 1)));
+      parts.Torso.rotation.y += D(2.5 * env * Math.sin(2 * Math.PI * 0.8 * (t - a)));
+    } else if (PO.lookAround && lead && (spec.look || []).length <= 1 && g < 0.3 && !(spec.faces || []).some((k) => k.eyeLook)) {
+      // idle glances: hold a look for 2-3.5 s, glance (eased) to another spot +-10 deg
+      const hsh = (n) => { const v = Math.sin(n * 91.7 + seed * 47.3) * 43758.5453; return v - Math.floor(v); };
+      const seg = 2.2 + 1.3 * hsh(1), k = Math.floor((t + seed * 5) / seg), u = (t + seed * 5) / seg - k;
+      const at = (n) => (hsh(n + 3) < 0.4 ? [0, 0] : [(hsh(n + 7) - 0.5) * 20, (hsh(n + 11) - 0.5) * 6]);
+      const A0 = at(k - 1), A1 = at(k), e = smooth01(0, 0.12, u);
+      extraYaw += (A0[0] + (A1[0] - A0[0]) * e) * (1 - g); extraPitch += (A0[1] + (A1[1] - A0[1]) * e) * (1 - g);
+    }
+  }
   // 4. head: baked look spring + micro drift + talking nods + gait counter-rotation
   const vis = visemeAt(t, seed, spec.talk);
   const nod = vis ? 2.0 * Math.sin(t * 11 + seed) : 0;
-  const [cy, cp] = parts.Head.userData.counter;
-  const h = parts.Head, hr = h.userData.rest, L = S.look;
-  h.rotation.set(hr.x + D(L[1] + nod + cp + 1.0 * idle * Math.sin(t * 1.7 + seed)), hr.y + D(L[0] + cy + 1.6 * idle * Math.sin(t * 0.9 + seed * 2)), hr.z + D(L[2]));
+  const [cy, cp, cr = 0] = parts.Head.userData.counter;
+  const h = parts.Head, hr = h.userData.rest;
+  h.rotation.set(hr.x + D(L[1] + nod + cp + extraPitch + 1.0 * idle * Math.sin(t * 1.7 + seed)),
+    hr.y + D(L[0] + cy + leadYaw + extraYaw + 1.6 * idle * Math.sin(t * 0.9 + seed * 2)), hr.z + D(L[2] + cr));
+  if (A.hair) A.hair.apply(t); // hair bounce (web/hairmotion.js)
   // 5. face: expression keys, auto blink (+ a blink to hide every expression swap), eyes lead the head, saccades
   const faces = spec.faces || [{ t: 0, face: 'neutral' }];
   const fk = keyAt(faces, t)[0];
   let lift = track(faces.map((k) => ({ t: k.t, v: k.lift || 0 })), t) + (vis ? 0.6 * Math.max(0, Math.sin(t * 4.3 + seed * 3)) : 0);
   let blink = spec.blink === false ? 0 : blinkAt(t, seed);
   for (const k of faces) if (k.t > 0 && Math.abs(t - k.t) < 0.07 && spec.blink !== false) blink = Math.abs(t - k.t) < 0.035 ? 2 : Math.max(blink, 1);
+  if (PO.blinkTurn && spec.blink !== false && !spec.crowd) { // people blink through a big head turn
+    const turn = Math.max(Math.abs(L[3] - L[0]), Math.abs(dH) * 0.7);
+    if (turn > 26) blink = Math.max(blink, 2); else if (turn > 18) blink = Math.max(blink, 1);
+  }
   // anticipation: a quick squint (half lids, brows dip) just before a big change
   let ant = 0;
   for (const k of faces) if (k.ant && t > k.t - 0.24 && t < k.t - 0.07 && spec.blink !== false) { blink = Math.max(blink, 1); ant = 1; }

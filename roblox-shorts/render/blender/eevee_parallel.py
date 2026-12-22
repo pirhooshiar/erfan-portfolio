@@ -39,6 +39,8 @@ def main():
     ap.add_argument("--no-mp4", action="store_true")
     ap.add_argument("--retries", type=int, default=5)
     ap.add_argument("--frames", default=None, help="a-b: only this range of every shot")
+    ap.add_argument("--stall", type=float, default=600, help="kill + resume a Blender job that writes no new frame for this many "
+                    "seconds (the first frame gets 3x: scene build + shader compile); 0 = never")
     a = ap.parse_args(argv)
     node = os.environ.get("NODE", shutil.which("node") or "node")
     jobs, shots = [], []
@@ -80,14 +82,15 @@ def main():
             + [x for x in extra if x != "--rebake"]
         log = os.path.join(out, f"log_{f0:04d}.txt")
         os.makedirs(out, exist_ok=True)
-        for attempt in range(a.retries + 1):  # a crashed Blender resumes at the first missing frame
+        for attempt in range(a.retries + 1):  # a crashed (or stalled) Blender resumes at the first missing frame
             with open(log, "a", encoding="utf-8") as fh:
-                r = subprocess.run(cmd, stdout=fh, stderr=subprocess.STDOUT, cwd=ROOT)
-            if r.returncode == 0:
+                code = run_watched(cmd, fh, out, name, f0, f1, a.stall)
+            if code == 0:
                 break
-            print(f"{name} {f0}-{f1}: Blender exited {r.returncode}, resuming (attempt {attempt + 2})")
-        print(f"{name} {f0}-{f1}: {'ok' if r.returncode == 0 else 'FAILED, see ' + log} ({time.time() - t0:.0f} s)")
-        return r.returncode
+            why = "stalled (no new frame)" if code == STALLED else f"exited {code}"
+            print(f"{name} {f0}-{f1}: Blender {why}, resuming (attempt {attempt + 2})")
+        print(f"{name} {f0}-{f1}: {'ok' if code == 0 else 'FAILED, see ' + log} ({time.time() - t0:.0f} s)")
+        return code
 
     with ThreadPoolExecutor(a.workers) as ex:
         codes = list(ex.map(run, jobs))
@@ -108,6 +111,37 @@ def main():
                         "-i", os.path.join(out, f"{s['name']}_%04d{ext}"), "-c:v", "libx264", "-preset", "slow", "-crf", "16",
                         "-pix_fmt", "yuv420p", "-movflags", "+faststart", mp4], check=True)
         print("mp4:", mp4)
+
+
+STALLED = -999
+
+
+def run_watched(cmd, fh, out, name, f0, f1, stall):
+    """Run one Blender job; kill it when it stops producing frames (a render that hangs partway never exits on its own)."""
+    p = subprocess.Popen(cmd, stdout=fh, stderr=subprocess.STDOUT, cwd=ROOT)
+    if not stall:
+        return p.wait()
+
+    def frames_done():
+        n = 0
+        for f in range(f0, f1 + 1):
+            for ext in (".png", ".jpg"):
+                if os.path.exists(os.path.join(out, f"{name}_{f:04d}{ext}")):
+                    n += 1
+                    break
+        return n
+
+    last, seen, first = time.time(), frames_done(), True
+    while p.poll() is None:
+        time.sleep(5)
+        n = frames_done()
+        if n != seen:
+            seen, last, first = n, time.time(), False
+        elif time.time() - last > stall * (3 if first else 1):
+            p.kill()
+            p.wait()
+            return STALLED
+    return p.returncode
 
 
 if __name__ == "__main__":

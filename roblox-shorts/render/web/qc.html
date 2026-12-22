@@ -1,0 +1,306 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{
+  "three":"/node_modules/three/build/three.module.js",
+  "three/addons/":"/node_modules/three/examples/jsm/",
+  "postprocessing":"/node_modules/postprocessing/build/index.js",
+  "three-mesh-bvh":"/node_modules/three-mesh-bvh/src/index.js"}}</script></head>
+<body><canvas id="c"></canvas>
+<script type="module">
+// QC probe page (qc_probe.js drives it, qc_check.py reads the result). Builds the normal Three.js stage for a shot,
+// at a tiny resolution, then steps through it WITHOUT a full render and measures what the glitch checker needs:
+//   every frame : lead actors' root, gait weight, shoe boxes                      (feet sliding / gliding)
+//   every Nth   : camera vs set + props (nearest distance, inside a mesh), main faces (direction, size on screen,
+//                 blocked), body parts inside set/props, feet vs the floor under them, body-body overlaps (part OBBs),
+//                 hands vs free props, sky fraction of the frame (ray grid), walking-path hits
+//   3 renders   : luminance mean / spread (dark or empty frames)
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OBB } from 'three/addons/math/OBB.js';
+import { MeshBVH } from 'three-mesh-bvh';
+import { createStage } from './scene.js';
+
+const q = new URLSearchParams(location.search);
+const shot = await (await fetch(q.get('src'))).json();
+window.addEventListener('error', () => { window.failed = true; });
+window.addEventListener('unhandledrejection', () => { window.failed = true; });
+const STEP = +(q.get('step') || 3), RS = +(q.get('res') || 0.1);
+const NONSOLID = new RegExp(q.get('nonsolid') || '$^', 'i');
+const fullSize = shot.size;
+shot.size = [Math.max(32, Math.round(fullSize[0] * RS)), Math.max(56, Math.round(fullSize[1] * RS))];
+shot.camera = { ...shot.camera, bokeh: 0 };
+const stage = await createStage(shot, document.getElementById('c'));
+const { scene, camera, actors, props, animate, renderAt, renderer } = stage;
+const V = (...a) => new THREE.Vector3(...a);
+const r3 = (v) => Math.round(v * 1000) / 1000;
+const arr = (v) => [r3(v.x), r3(v.y), r3(v.z)];
+
+// ------------------------------------------------------------ colliders: the set (one BVH, per-vertex object id) + props
+const colliders = [];
+if (shot.set) {
+  const g = await new Promise((ok, err) => new GLTFLoader().load(`/assets/${shot.set}.glb`, (x) => ok(x.scene), undefined, err));
+  if (shot.setStrip) { const re = new RegExp(shot.setStrip), kill = []; g.traverse((o) => { if (o !== g && re.test(o.name)) kill.push(o); }); kill.forEach((o) => o.removeFromParent()); }
+  g.updateMatrixWorld(true);
+  const names = [], pos = [], oid = [];
+  g.traverse((o) => {
+    if (!o.isMesh) return;
+    const m = Array.isArray(o.material) ? o.material[0] : o.material;
+    if (m && m.transparent && m.opacity < 0.5) return;
+    const nm = (o.name && !/^(Mesh|Object|node)?_?\d*$/.test(o.name) ? o.name : o.parent?.name) || 'set';
+    if (NONSOLID.test(nm)) return;
+    const geo = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry;
+    const p = geo.attributes.position, v = new THREE.Vector3(), id = names.push(nm) - 1;
+    for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld); pos.push(v.x, v.y, v.z); oid.push(id); }
+  });
+  if (pos.length) {
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.setAttribute('oid', new THREE.Float32BufferAttribute(oid, 1));
+    const obj = new THREE.Object3D(); obj.updateMatrixWorld(true);
+    colliders.push({ kind: 'set', obj, bvh: new MeshBVH(geo), names, geo });
+  }
+}
+for (const id in props) {
+  const P = props[id];
+  if (NONSOLID.test(id) || NONSOLID.test(P.spec.asset) || P.held) continue; // held props ride a hand: checked below
+  P.obj.traverse((o) => {
+    if (!o.isMesh) return;
+    const m = Array.isArray(o.material) ? o.material[0] : o.material;
+    if (m && m.transparent && m.opacity < 0.5) return;
+    o.geometry.userData.qcBVH ||= new MeshBVH(o.geometry);
+    colliders.push({ kind: 'prop', obj: o, bvh: o.geometry.userData.qcBVH, name: id, asset: P.spec.asset, geo: o.geometry });
+  });
+}
+const hasGround = !shot.city && shot.ground !== false;
+const tmpM = new THREE.Matrix4(), tmpBox = new THREE.Box3();
+function refresh() { // world boxes + inverse matrices of colliders for this frame
+  for (const c of colliders) {
+    c.obj.updateWorldMatrix(true, false);
+    c.inv = c.obj.matrixWorld.clone().invert();
+    c.wbox = (c.lbox ||= c.bvh.getBoundingBox(new THREE.Box3())).clone().applyMatrix4(c.obj.matrixWorld);
+    c.away = c.wbox.min.y < -200; // props parked out of sight (hand-offs, swaps)
+  }
+}
+const nameOf = (c, faceIndex) => {
+  if (c.kind !== 'set') return 'prop:' + c.name;
+  const idx = c.bvh.geometry.index, vi = idx ? idx.getX(faceIndex * 3) : faceIndex * 3;
+  return c.names[c.geo.attributes.oid.getX(vi)];
+};
+/** First hit along a world ray: {dist, name, back} (back = hit the inside of a face) or null. */
+function rayFirst(o, d, far, skip) {
+  let best = null;
+  const ray = new THREE.Ray();
+  for (const c of colliders) {
+    if (c.away || c === skip) continue;
+    ray.origin.copy(o); ray.direction.copy(d);
+    if (!ray.intersectsBox(c.wbox) && !c.wbox.containsPoint(o)) continue;
+    ray.applyMatrix4(c.inv);
+    const L = ray.direction.length(); ray.direction.divideScalar(L);
+    const h = c.bvh.raycastFirst(ray, THREE.DoubleSide, 0, far * L);
+    if (!h) continue;
+    const wp = h.point.clone().applyMatrix4(c.obj.matrixWorld), dist = wp.distanceTo(o);
+    if (dist > far || (best && dist >= best.dist)) continue;
+    const n = h.face.normal.clone().transformDirection(c.obj.matrixWorld);
+    best = { dist, name: nameOf(c, h.faceIndex), back: n.dot(d) > 0, y: wp.y };
+  }
+  if (hasGround && d.y < -1e-6) { const dist = -o.y / d.y; if (dist >= 0 && dist <= far && (!best || dist < best.dist)) best = { dist, name: 'ground', back: false, y: 0 }; }
+  return best;
+}
+/** Nearest set/prop surface to a world point within maxD: {dist, name} or null. */
+function nearest(p, maxD) {
+  let best = null;
+  for (const c of colliders) {
+    if (c.away || c.wbox.distanceToPoint(p) > maxD) continue;
+    const lp = p.clone().applyMatrix4(c.inv), sc = c.obj.matrixWorld.getMaxScaleOnAxis() || 1;
+    const r = c.bvh.closestPointToPoint(lp, {}, 0, maxD / sc + 1e-6);
+    if (!r) continue;
+    const dist = r.point.clone().applyMatrix4(c.obj.matrixWorld).distanceTo(p);
+    if (dist <= maxD && (!best || dist < best.dist)) best = { dist, name: nameOf(c, r.faceIndex) };
+  }
+  if (hasGround && p.y < maxD && (!best || Math.abs(p.y) < best.dist)) best = { dist: Math.abs(p.y), name: 'ground' };
+  return best;
+}
+/** Set/prop pieces a part mesh (shrunk box) is inside of. */
+function partHits(mesh, shrink, lift) {
+  const b = meshBox(mesh).clone(), sz = b.getSize(new THREE.Vector3());
+  b.expandByVector(sz.multiplyScalar(-shrink / 2)); b.min.y += lift;
+  if (b.isEmpty()) return [];
+  const wb = b.clone().applyMatrix4(mesh.matrixWorld), out = [];
+  for (const c of colliders) {
+    if (c.away || !c.wbox.intersectsBox(wb)) continue;
+    if (mesh.userData.qcParent && c.obj.parent && isUnder(c.obj, mesh.userData.qcParent)) continue; // riding this prop
+    tmpM.multiplyMatrices(c.inv, mesh.matrixWorld);
+    if (!c.bvh.intersectsBox(b, tmpM)) continue;
+    const ctr = b.getCenter(new THREE.Vector3()).applyMatrix4(mesh.matrixWorld);
+    const nn = c.kind === 'set' ? nearest(ctr, 4) : null;
+    out.push(c.kind === 'set' ? (nn && nn.name !== 'ground' ? nn.name : 'set') : 'prop:' + c.name);
+  }
+  return [...new Set(out)];
+}
+const isUnder = (o, root) => { for (let x = o; x; x = x.parent) if (x === root) return true; return false; };
+
+// ------------------------------------------------------------ actors
+const PARTS = ['Torso', 'Head', 'LeftArm', 'RightArm', 'LeftLeg', 'RightLeg'];
+const leads = (shot.actors || []).map((a) => a.id).filter((id) => actors[id]);
+const allIds = Object.keys(actors);
+for (const id of allIds) {
+  const A = actors[id];
+  if (A.spec.parent && props[A.spec.parent]) for (const j of PARTS) if (A.parts[j]) A.parts[j].userData.qcParent = props[A.spec.parent].obj;
+}
+const shoeBox = (A, sd) => { tmpBox.makeEmpty(); for (const nm of [sd + 'Shoe', sd + 'Sole']) { const o = A.root.getObjectByName(nm); if (o) tmpBox.expandByObject(o); }
+  if (tmpBox.isEmpty()) { const L = A.parts[sd + 'Leg']; if (L) tmpBox.expandByObject(L); } return tmpBox.clone(); };
+// a body part's box in its own space: its own mesh (if any) + the head / hand / shoe meshes under it (hair, collars,
+// zips and other accessories left out, so near-misses of hair don't read as body overlaps)
+const BODY = /^(HeadMesh|Head|Torso|(Left|Right)(Arm|Leg|Hand|Shoe|Sole))$/;
+const meshBox = (m) => {
+  if (m.userData.qcBox) return m.userData.qcBox;
+  m.updateWorldMatrix(true, true);
+  const inv = m.matrixWorld.clone().invert(), b = new THREE.Box3();
+  const walk = (o) => {
+    if (o !== m && PARTS.includes(o.name)) return; // another body part hangs under this one: it has its own box
+    if (o.isMesh && (o === m || BODY.test(o.name))) {
+      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+      b.union(o.geometry.boundingBox.clone().applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld)));
+    }
+    for (const c of o.children) walk(c);
+  };
+  walk(m);
+  if (b.isEmpty()) b.setFromCenterAndSize(V(), V(1, 1, 1));
+  return (m.userData.qcBox = b);
+};
+const handOf = (A, side) => {
+  const h = A.root.getObjectByName(side + 'Hand');
+  if (h && h.isMesh) { if (!h.geometry.boundingBox) h.geometry.computeBoundingBox(); return h.geometry.boundingBox.getCenter(V()).applyMatrix4(h.matrixWorld); }
+  const m = A.parts[side + 'Arm'], b = meshBox(m); return V((b.min.x + b.max.x) / 2, b.min.y + 0.25, (b.min.z + b.max.z) / 2).applyMatrix4(m.matrixWorld);
+};
+const obbOf = (m, shrink) => { const b = meshBox(m), o = new OBB(); o.center.copy(b.getCenter(V())); o.halfSize.copy(b.getSize(V()).multiplyScalar(0.5 * (1 - shrink))); return o.applyMatrix4(m.matrixWorld); };
+const actorMeshes = []; for (const id of allIds) actors[id].root.traverse((o) => { if (o.isMesh) actorMeshes.push(o); });
+
+// ------------------------------------------------------------ run
+const N = Math.round(shot.duration * shot.fps), dt = 1 / shot.fps;
+const fogFar = scene.fog ? scene.fog.far : 400;
+const rc = new THREE.Raycaster();
+function sample(f, full) {
+  const t = f * dt;
+  animate(t); scene.updateMatrixWorld(true); camera.updateMatrixWorld(true);
+  const fr = { f, actors: {} };
+  for (const id of leads) {
+    const A = actors[id], S = A.bake.sample(t), L = shoeBox(A, 'Left'), R = shoeBox(A, 'Right');
+    fr.actors[id] = { root: arr(A.root.getWorldPosition(V())), gait: r3(S.gait), speed: r3(S.speed),
+      feet: [L, R].map((b) => [r3(b.min.y), r3((b.min.x + b.max.x) / 2), r3((b.min.z + b.max.z) / 2)]) };
+  }
+  if (!full) return fr;
+  refresh();
+  const cp = camera.getWorldPosition(V()), cf = camera.getWorldDirection(V());
+  // camera: nearest surface, inside a mesh (most axis rays hit a back face first)
+  const nn = nearest(cp, 1.5);
+  let back = 0, hits = 0;
+  for (const d of [V(1, 0, 0), V(-1, 0, 0), V(0, 1, 0), V(0, -1, 0), V(0, 0, 1), V(0, 0, -1)]) { const h = rayFirst(cp, d, 60); if (h) { hits++; if (h.back && h.name !== 'ground') back++; } }
+  fr.cam = { pos: arr(cp), fwd: arr(cf), fov: r3(camera.fov), near: nn ? [r3(nn.dist), nn.name] : null, inside: back >= 4 || (back >= 3 && hits === back) };
+  // camera inside / brushing a character
+  let camActor = null;
+  for (const id of allIds) { const A = actors[id]; for (const j of PARTS) { const m = A.parts[j]; if (!m) continue; const b = meshBox(m).clone().applyMatrix4(m.matrixWorld).expandByScalar(0.25); if (b.containsPoint(cp)) { camActor = id + '.' + j; break; } } if (camActor) break; }
+  fr.cam.inActor = camActor;
+  // leads: face, size on screen, blocked, parts inside things, feet vs floor, hands
+  for (const id of leads) {
+    const A = actors[id], a = fr.actors[id], H = A.parts.Head, hb = meshBox(H);
+    const hc = hb.getCenter(V()).applyMatrix4(H.matrixWorld);
+    const fwd = V(0, 0, 1).transformDirection(H.matrixWorld);
+    const toCam = cp.clone().sub(hc), dist = toCam.length(); toCam.normalize();
+    a.faceAngle = r3((Math.acos(THREE.MathUtils.clamp(fwd.dot(toCam), -1, 1)) * 180) / Math.PI);
+    a.camDist = r3(dist);
+    let x0 = 9, y0 = 9, x1 = -9, y1 = -9, behind = false;
+    for (let i = 0; i < 8; i++) {
+      const v = V(i & 1 ? hb.max.x : hb.min.x, i & 2 ? hb.max.y : hb.min.y, i & 4 ? hb.max.z : hb.min.z).applyMatrix4(H.matrixWorld);
+      if (v.clone().applyMatrix4(camera.matrixWorldInverse).z > -0.05) behind = true;
+      v.project(camera); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y);
+    }
+    a.head = behind ? null : [r3(x0), r3(y0), r3(x1), r3(y1)]; // NDC box (-1..1)
+    const blk = rayFirst(cp, hc.clone().sub(cp).normalize(), Math.max(0, dist - 0.9));
+    a.blocked = blk ? blk.name : null;
+    a.hits = {};
+    for (const j of PARTS) { const m = A.parts[j]; if (!m) continue; const h = partHits(m, j === 'Head' ? 0.3 : 0.22, /Leg/.test(j) ? 0.35 : 0); if (h.length) a.hits[j] = h; }
+    a.floor = ['Left', 'Right'].map((sd, i) => { const ft = a.feet[i], h = rayFirst(V(ft[1], ft[0] + 1.6, ft[2]), V(0, -1, 0), 8);
+      return h ? [r3(ft[0] - h.y), h.name] : null; });
+    a.hands = [handOf(A, 'Left'), handOf(A, 'Right')].map(arr);
+  }
+  // body-body overlaps: oriented boxes of the 6 parts, shrunk 12%
+  const obbs = {};
+  for (const id of allIds) { const A = actors[id]; if (A.root.position.y < -200) continue; obbs[id] = PARTS.filter((j) => A.parts[j]).map((j) => [j, obbOf(A.parts[j], 0.12)]); }
+  fr.overlaps = [];
+  const ids = Object.keys(obbs);
+  for (let i = 0; i < ids.length; i++) for (let k = i + 1; k < ids.length; k++) {
+    const pa = actors[ids[i]].root.getWorldPosition(V()), pb = actors[ids[k]].root.getWorldPosition(V());
+    if (pa.distanceTo(pb) > 9) continue;
+    const pp = [];
+    for (const [ja, oa] of obbs[ids[i]]) for (const [jb, ob] of obbs[ids[k]]) if (oa.intersectsOBB(ob)) pp.push(ja + '/' + jb);
+    if (pp.length) fr.overlaps.push([ids[i], ids[k], pp]);
+  }
+  // free props near hands (a held thing left floating)
+  fr.props = {};
+  fr.heldIn = [];
+  for (const id in props) {
+    const P = props[id]; const b = new THREE.Box3().expandByObject(P.obj); if (b.isEmpty() || b.min.y < -200) continue;
+    if (P.held) { // a held prop must not sit inside its holder's head or torso
+      const A = actors[P.held.split('.')[0]], c = b.getCenter(V());
+      for (const j of ['Head', 'Torso']) if (A && A.parts[j] && obbOf(A.parts[j], 0.25).containsPoint(c)) fr.heldIn.push([id, P.held, j]);
+      continue;
+    }
+    let best = null;
+    for (const aid of leads) for (const [k, hp] of (fr.actors[aid].hands || []).entries()) { const d = b.distanceToPoint(V(...hp)); if (!best || d < best[0]) best = [r3(d), aid + (k ? '.RightArm' : '.LeftArm')]; }
+    fr.props[id] = { asset: P.spec.asset, hand: best, size: r3(b.getSize(V()).length()) };
+  }
+  // sky fraction: 9 x 16 ray grid through the frame (anything closer than the fog's far end counts as "something")
+  let sky = 0, cnt = 0;
+  for (let gy = 0; gy < 16; gy++) for (let gx = 0; gx < 9; gx++) {
+    rc.setFromCamera({ x: -1 + (gx + 0.5) * 2 / 9, y: -1 + (gy + 0.5) * 2 / 16 }, camera); rc.far = fogFar;
+    const h = rayFirst(rc.ray.origin, rc.ray.direction, fogFar);
+    const ha = rc.intersectObjects(actorMeshes, false)[0];
+    if (!h && !ha) sky++; cnt++;
+  }
+  fr.sky = r3(sky / cnt);
+  return fr;
+}
+// walking-path hits: sweep each moving lead's body forward between frames at knee and chest height
+function pathHits() {
+  const out = [];
+  for (const id of leads) {
+    const A = actors[id]; if (!A.spec.move && !A.spec.path) continue;
+    const sc = A.spec.scale || 1;
+    let prev = null;
+    for (let f = 0; f <= N; f++) {
+      const t = Math.min(f, N - 1) * dt, p = V(...A.bake.sample(t).pos);
+      if (prev) {
+        const d = p.clone().sub(prev); d.y = 0; const L = d.length();
+        if (L > 0.01 && L < 3) {
+          d.normalize(); refreshOnce(t);
+          for (const h of [0.9, 2.6]) { const o = prev.clone(); o.y += h * sc; const hit = rayFirst(o, d, L + 0.55 * sc); if (hit && hit.name !== 'ground') { out.push([id, f, hit.name]); break; } }
+        }
+      }
+      prev = p;
+    }
+  }
+  return out;
+}
+let lastRef = null;
+function refreshOnce(t) { if (lastRef !== t) { animate(t); scene.updateMatrixWorld(true); refresh(); lastRef = t; } }
+function luma() {
+  const c = renderer.domElement, cv = document.createElement('canvas'); cv.width = c.width; cv.height = c.height;
+  const x = cv.getContext('2d'); x.drawImage(c, 0, 0);
+  const d = x.getImageData(0, 0, cv.width, cv.height).data, L = [];
+  for (let i = 0; i < d.length; i += 4) L.push((0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255);
+  L.sort((a, b) => a - b);
+  const m = L.reduce((s, v) => s + v, 0) / L.length, sd = Math.sqrt(L.reduce((s, v) => s + (v - m) ** 2, 0) / L.length);
+  return { mean: r3(m), std: r3(sd), p10: r3(L[Math.floor(L.length * 0.1)]), p90: r3(L[Math.floor(L.length * 0.9)]) };
+}
+window.qcRun = () => {
+  const frames = [];
+  for (let f = 0; f < N; f++) frames.push(sample(f, f % STEP === 0 || f === N - 1));
+  const renders = [];
+  for (const u of [0.1, 0.5, 0.9]) { const f = Math.min(N - 1, Math.round(u * (N - 1))); renderAt(f * dt); renders.push({ f, ...luma() }); }
+  const held = Object.fromEntries(Object.entries(props).filter(([, P]) => P.held).map(([id, P]) => [id, { by: P.held, snapped: !!P.snapped, asset: P.spec.asset }]));
+  return { shot: shot.name, fps: shot.fps, frames: N, leads, held, crowd: allIds.filter((i) => !leads.includes(i)).length, colliders: colliders.length,
+    ground: hasGround, path: pathHits(), renders, samples: frames };
+};
+window.ready = true;
+</script></body></html>

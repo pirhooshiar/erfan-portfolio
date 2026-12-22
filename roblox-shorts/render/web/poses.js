@@ -111,6 +111,14 @@ export const POSES = {
                 osc: [{ joint: 'LeftArm', axis: 0, amp: 5, hz: 1.2 }, { joint: 'RightArm', axis: 0, amp: 5, hz: 1.2, phase: 0.5 }] },  // placing a puff on top
   sit_step:   { LeftArm: [-36, 0, -10], RightArm: [-36, 0, 10], LeftLeg: [-80, 0, 6], RightLeg: [-80, 0, -6], Torso: [12, 0, 0] },           // elbows on knees, waiting
   dive:       { LeftArm: [-175, 0, 8], RightArm: [-175, 0, -8], LeftLeg: [10, 0, 3], RightLeg: [14, 0, -3], Torso: [70, 0, 0] },
+  // Roblox-style emotes (motion polish adds the bounce / head sweep in scene.js)
+  facepalm:   { LeftArm: [-6, 0, 6], RightArm: [-150, 0, 24], LeftLeg: [0, 0, 3], RightLeg: [0, 0, -3], Torso: [9, 0, 0], busy: ['RightArm'],
+                osc: [{ joint: 'Torso', axis: 1, amp: 3, hz: 0.9 }] },                                                  // hand to the face, head shakes slowly
+  happy_bounce:{ LeftArm: [-40, 0, 30], RightArm: [-40, 0, -30], LeftLeg: [0, 0, 4], RightLeg: [0, 0, -4], Torso: [-3, 0, 0],
+                osc: [{ joint: 'LeftArm', axis: 2, amp: 10, hz: 2.2 }, { joint: 'RightArm', axis: 2, amp: -10, hz: 2.2 }] },  // bounces on the spot
+  look_around:{ LeftArm: [-4, 0, 5], RightArm: [-4, 0, -5], LeftLeg: [0, 0, 3], RightLeg: [0, 0, -3] },                       // head sweeps left/right
+  talk_hands: { LeftArm: [-30, 0, 10], RightArm: [-34, 0, -12], LeftLeg: [0, 0, 3], RightLeg: [0, 0, -3],
+                osc: [{ joint: 'RightArm', axis: 0, amp: 9, hz: 1.4 }, { joint: 'LeftArm', axis: 0, amp: 7, hz: 1.1, phase: 0.3 }] },
 };
 
 export const JOINTS = ['Torso', 'LeftArm', 'RightArm', 'LeftLeg', 'RightLeg'];

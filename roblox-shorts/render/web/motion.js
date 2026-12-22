@@ -61,6 +61,40 @@ function springStep(st, target, w, z, dt) {
   st.v += a * dt; st.x += st.v * dt;
 }
 
+// ---------------------------------------------------------------- motion polish (on by default; shot "polish": false = old motion)
+// ease: linear actor/camera keys INSIDE the shot ease in and out (keys reaching past the shot stay linear = constant
+//       motion through frame) | antic: big actions (jump, throw, dive, cheer...) get the strong wind-up + overshoot,
+//       and a crouch / arms-back wind-up before the root takes off | settle: the upper body keeps going on a stop and
+//       springs back (overshoot) | lead: the head turns first, the torso follows, the hips (root) last | blinkTurn:
+//       a blink on big head turns | turnStep: turning on the spot steps the feet instead of skating them round |
+//       snap: a hand prop left floating at a hand is attached to it (web/scene.js) | idle: nobody stands frozen.
+// Turn single features off with "polish": {"turnStep": false, ...}.
+// Roblox-style set (owner, Dec 22: "more natural, like how Roblox characters move"): roblox = bouncy walk arm swing with
+// opposite-leg timing and a level head, run arm pump + lean, held weight shifts in idle, jump crouch -> stretch ->
+// apex hold -> landing squash, emotes (happy_bounce, facepalm, look_around poses) | lookAround = idle glances |
+// talkGestures = beat gestures on talk ranges.
+export const POLISH_KEYS = ['ease', 'antic', 'settle', 'lead', 'blinkTurn', 'turnStep', 'snap', 'idle', 'roblox', 'lookAround', 'talkGestures'];
+export function polishOpts(v) {
+  const on = v !== false && v !== 0;
+  const o = Object.fromEntries(POLISH_KEYS.map((k) => [k, on]));
+  if (v && typeof v === 'object') for (const k of POLISH_KEYS) if (k in v) o[k] = !!v[k];
+  return o;
+}
+export const BIG_ACTION = /^(jump|dive|fall|fall_ring|throw.*|cheer|cheer_one|fist_up|recoil|shout|power_up|build_up|cower|boo|punch.*|kick.*)$/;
+/** Jump arcs: a key higher than both neighbours (by 0.3+) becomes a full stop, so the body hangs at the top of the jump. */
+export function apexHold(keys) {
+  return keys.map((k, i) => {
+    const a = keys[i - 1], b = keys[i + 1];
+    if (!a || !b || !k.pos || !a.pos || !b.pos || k.stop !== undefined || k.cut || b.cut) return k;
+    return k.pos[1] > a.pos[1] + 0.3 && k.pos[1] > b.pos[1] + 0.3 ? { ...k, stop: true } : k;
+  });
+}
+/** Linear keys whose segment lies inside the shot become eased (Hermite) keys; segments reaching outside stay linear. */
+export function easeKeys(keys, dur) {
+  if (!keys) return keys;
+  return keys.map((k, i) => (k.ease === 'linear' && i > 0 && keys[i - 1].t >= -0.5 && k.t <= dur + 0.5 ? { ...k, ease: undefined } : k));
+}
+
 // ---------------------------------------------------------------- per-joint spring settings
 // arms are loose (overlap/follow-through), torso firmer, legs firm (they carry the weight), head medium.
 const SPR = { Torso: [15, 0.8], LeftArm: [11, 0.55], RightArm: [11.5, 0.55], LeftLeg: [17, 0.85], RightLeg: [17, 0.85], Head: [10, 0.7] };
@@ -75,23 +109,30 @@ const HZ = 120;
 export function bakeActor(spec, dur, POSES, JOINTS) {
   const t0 = -1.0, t1 = dur + 0.6, N = Math.ceil((t1 - t0) * HZ) + 1, dt = 1 / HZ;
   const base = spec.pos || [0, 0, 0];
+  const PO = spec._polish || polishOpts(false);
+  let moveKeys = PO.ease ? easeKeys(spec.move, dur) : spec.move;
+  if (PO.roblox && moveKeys) moveKeys = apexHold(moveKeys);
   const posAt = (t) => {
     if (spec.path) {
       const p = spec.path, L = Math.hypot(p.dir[0], p.dir[1]) || 1, d = (((p.offset || 0) + p.speed * t) % p.span + p.span) % p.span;
       return [p.from[0] + (p.dir[0] / L) * d, base[1], p.from[1] + (p.dir[1] / L) * d];
     }
-    if (spec.move) return hermite(spec.move, t, (k) => k.pos);
+    if (moveKeys) return hermite(moveKeys, t, (k) => k.pos);
     return base;
   };
   const explicitRot = spec.move && spec.move.some((k) => k.rotY !== undefined);
-  const rotAt = (t) => hermite(spec.move.filter((k) => k.rotY !== undefined), t, (k) => k.rotY);
+  const rotKeys = explicitRot ? moveKeys.filter((k) => k.rotY !== undefined) : null;
+  const rotAt = (t) => hermite(rotKeys, t, (k) => k.rotY);
   const poses = spec.poses || [{ t: 0, pose: 'stand' }];
   const poseTarget = (t) => { // eased cross-fade (with anticipation) between pose keys
     const [k0, , i] = keyAt(poses, t);
     const nxt = poses[i + 1];
     let p0 = POSES[k0.pose] || POSES.stand, p1 = p0, x = 0;
     if (nxt && t > k0.t - 1e-9) {
-      const bl = nxt.blend ?? 0.45, ease = nxt.antic === false ? EASE.inOutCubic : nxt.antic === 'big' ? EASE.antic : EASE.anticSoft;
+      // big actions under polish: a longer wind-up blend (the soft anticipation dip + the root wind-up); the strong
+      // back-ease overshoot stays opt-in ("antic": "big"): on 150-degree arm swings it reads as a snap
+      const auto = nxt.antic === undefined && PO.antic && BIG_ACTION.test(nxt.pose);
+      const bl = nxt.blend ?? (auto ? 0.6 : 0.45), ease = nxt.antic === false ? EASE.inOutCubic : nxt.antic === 'big' ? EASE.antic : EASE.anticSoft;
       x = ease(clamp((t - (nxt.t - bl)) / bl, 0, 1)); p1 = POSES[nxt.pose] || POSES.stand;
     }
     const out = {};
@@ -113,6 +154,11 @@ export function bakeActor(spec, dur, POSES, JOINTS) {
   const ls = [0, 1, 2].map(() => ({ x: 0, v: 0 }));
   let prev = posK(t0);
   const wantsGait = spec.gait !== false && (spec.move || spec.path);
+  // polish state: settle = upper-body inertia spring (deg of forward lean, under-damped so a stop overshoots and
+  // settles); turn = turning-on-the-spot step weight; takeoffs = times the root leaves the ground fast (jump wind-up)
+  const settle = { x: 0, v: 0 }, turnW = { x: 0, v: 0 }, takeoffs = [], landings = [];
+  let prevSp = 0, prevHead = heading, prevVy = 0;
+  S.settle = []; S.turn = [];
   for (let k = 0; k < N; k++) {
     const t = t0 + k * dt, p = posK(t);
     let dx = p[0] - prev[0], dz = p[2] - prev[2], step = Math.hypot(dx, dz);
@@ -129,12 +175,26 @@ export function bakeActor(spec, dur, POSES, JOINTS) {
       } else { hv *= 0.9; heading += hv * dt; }
     }
     dist += step;
-    const gw = wantsGait ? smooth01(0.2, 1.4, sp) : 0;
+    // turning on the spot (polish.turnStep): angular speed with no travel -> small steps, the feet don't skate round
+    const angSp = k ? Math.abs(((heading - prevHead + 540) % 360) - 180) / dt : 0;
+    const turning = PO.turnStep && wantsGait !== false && !spec.parent && !spec.float && sp < 0.45 ? smooth01(45, 140, angSp) : 0;
+    springStep(turnW, turning, 14, 1.0, dt);
+    const gw = Math.max(wantsGait ? smooth01(0.2, 1.4, sp) : 0, PO.turnStep && !spec.parent && !spec.float ? 0.55 * turning : 0);
     springStep(gaitW, gw, 9, 0.9, dt);
+    // settle (polish.settle): forward lean follows the deceleration through an under-damped spring
+    const acc = k ? (sp - prevSp) / dt : 0;
+    springStep(settle, PO.settle && !spec.path ? clamp(-acc * 0.55, -7, 7) : 0, 8, 0.42, dt);
+    // takeoffs (polish.antic): vertical speed crosses ~3 studs/s upwards
+    const vy = k ? (p[1] - prev[1]) / dt : 0;
+    if (PO.antic && vy > 3.5 && prevVy <= 3.5 && t > t0 + 0.3 && spec.gait !== false && !spec.parent && !spec.float
+      && !/hug|sit|carry|pulled|hang|float|hover|kneel/.test(keyAt(poses, t + 0.1)[0].pose)) takeoffs.push(t); // a jump, not a lift
+    if (PO.roblox && vy > -1 && prevVy <= -3.5 && t > t0 + 0.3 && !spec.parent && !spec.float) landings.push(t); // touch-down
+    prevSp = sp; prevHead = heading; prevVy = vy;
     const stride = strideFor(Math.max(sp, 2.5));
     const prevPh = phase;
     if (sp > 0.45) phase += step / (2 * stride);
-    else if (wantsGait && ((phase * 2) % 1) > 1e-3) { // stopping: finish the current step, then stand on both feet
+    else if (turning > 0.05) phase += (angSp * dt) / 150; // one step per ~75 deg of turn
+    else if ((wantsGait || turnW.x > 0.01) && ((phase * 2) % 1) > 1e-3) { // stopping: finish the current step, then stand on both feet
       const nxt = Math.floor(phase * 2 + 1) / 2;
       phase = Math.min(nxt, phase + 1.6 * dt);
     }
@@ -149,8 +209,9 @@ export function bakeActor(spec, dur, POSES, JOINTS) {
         if (F.plant) { F.liftW = F.plant; F.plant = null; }
         if (wrapped || !F.liftW) F.liftW = [p[0] + fw[0] * F.x, p[2] + fw[1] * F.x]; // swing eases in WORLD space: leaves the ground at rest, lands at rest
         const s = (u - 0.5) / 0.5, e = s * s * (3 - 2 * s);
-        const land = (stride / 2) * clamp(gw * 1.2, 0, 1); // slowing down: land under the hip
-        const ahead = (1 - u) * 2 * stride * clamp(gw * 1.2, 0, 1) + land; // where the hip will be at touch-down, plus the landing offset
+        const inPlace = 1 - clamp(turnW.x, 0, 1) * (1 - smooth01(0.2, 1.0, sp)); // turning on the spot: step under the hip
+        const land = (stride / 2) * clamp(gw * 1.2, 0, 1) * inPlace; // slowing down: land under the hip
+        const ahead = (1 - u) * 2 * stride * clamp(gw * 1.2, 0, 1) * inPlace + land; // where the hip will be at touch-down, plus the landing offset
         const L0 = F.liftW || [p[0] + fw[0] * F.x, p[2] + fw[1] * F.x], L1 = [p[0] + fw[0] * ahead, p[2] + fw[1] * ahead];
         const W = [L0[0] + (L1[0] - L0[0]) * e, L0[1] + (L1[1] - L0[1]) * e];
         F.x = (W[0] - p[0]) * fw[0] + (W[1] - p[2]) * fw[1];
@@ -167,19 +228,33 @@ export function bakeActor(spec, dur, POSES, JOINTS) {
     // head look (yaw/pitch/roll) or look-at a world point
     const lk = lookTarget(look, t, p, heading, spec);
     for (let c = 0; c < 3; c++) { if (k === 0) ls[c].x = lk[c]; else springStep(ls[c], lk[c], SPR.Head[0], SPR.Head[1], dt); }
+    S.settle.push(settle.x); S.turn.push(turnW.x);
     S.pos.push(p); S.head.push(heading); S.speed.push(sp); S.dist.push(dist); S.phase.push(phase); S.gait.push(clamp(gaitW.x, 0, 1));
     for (const j of JOINTS) S.joints[j].push(js[j].map((s) => s.x));
     S.look.push([ls[0].x, ls[1].x, ls[2].x, lk[0], lk[1]]);
     prev = p;
   }
   const lerpArr = (A, i, u) => (Array.isArray(A[i]) ? A[i].map((v, c) => v + (A[i + 1][c] - v) * u) : A[i] + (A[i + 1] - A[i]) * u);
+  const headingAt = (t) => { const f = clamp((t - t0) * HZ, 0, N - 1.001), i = Math.floor(f); return lerpArr(S.head, i, f - i); };
+  // jump wind-up: 0..1 bump over the 0.32 s before each takeoff (crouch, arms back), a pure function of t
+  const windup = (t) => { let w = 0; for (const te of takeoffs) { const u = (t - (te - 0.32)) / 0.32; if (u > 0 && u < 1) w = Math.max(w, Math.sin(Math.PI * u) ** 2); } return w; };
+  // Roblox jump squash (studs the hips drop; negative = stretch): crouch before takeoff, stretch just after, squash on landing
+  const squash = (t) => {
+    if (!PO.roblox) return 0;
+    let d = 0.32 * windup(t);
+    for (const te of takeoffs) { const u = (t - te) / 0.22; if (u > 0 && u < 1) d -= 0.1 * Math.sin(Math.PI * u); }
+    for (const tl of landings) { const u = (t - tl) / 0.3; if (u > 0 && u < 1) d += 0.3 * Math.sin(Math.PI * Math.min(1, u * 1.6)) * (1 - u) ** 0.5; }
+    return d;
+  };
   return {
+    headingAt, takeoffs, landings, polish: PO,
     sample(t) {
       const f = clamp((t - t0) * HZ, 0, N - 1.001), i = Math.floor(f), u = f - i;
       const joints = {}; for (const j of JOINTS) joints[j] = lerpArr(S.joints[j], i, u);
       // position: evaluate exactly (walkers wrap; lerp would smear the wrap)
       return { pos: posK(t), heading: lerpArr(S.head, i, u), speed: lerpArr(S.speed, i, u), dist: lerpArr(S.dist, i, u),
-        phase: lerpArr(S.phase, i, u), gait: lerpArr(S.gait, i, u), joints, look: lerpArr(S.look, i, u), feet: lerpArr(S.feet, i, u) };
+        phase: lerpArr(S.phase, i, u), gait: lerpArr(S.gait, i, u), joints, look: lerpArr(S.look, i, u), feet: lerpArr(S.feet, i, u),
+        settle: lerpArr(S.settle, i, u), turn: lerpArr(S.turn, i, u), windup: windup(t), squash: squash(t) };
     },
   };
 }
