@@ -236,3 +236,7 @@ fixes the motion side automatically.
 
 ## Owner rule (Dec 22): the hook frame
 - Shot 1 (0–1 s) is ONE big, striking frame: the strangest or most spectacular image of the story, big and centered, held about 0.8–1 s with a slow push-in, before any setup. Then line 1.
+
+## Owner rule (Dec 22): voiceover approval first
+- The owner hears and approves every story's voiceover (and the one-paragraph story) BEFORE any shot is rendered. No render starts on an unapproved voiceover.
+- Honey Cup was rejected after the edit: "makes no sense". The story must be clear to a 9-year-old on one watch, with one simple rule, clear cause and effect, and no side gags that don't move the story.
