@@ -1,0 +1,127 @@
+{
+ "name": "zo02_screamed",
+ "duration": 1.08,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "biscuit/street",
+ "light": "snow_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 48.18,
+ "t_end": 48.96,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -7.0,
+    10.0,
+    14.6
+   ],
+   "color": "#ffd890",
+   "intensity": 16,
+   "dist": 14
+  },
+  {
+   "pos": [
+    6,
+    6,
+    18
+   ],
+   "color": "#5ad8ff",
+   "intensity": 12,
+   "dist": 24
+  }
+ ],
+ "props": [
+  {
+   "id": "dr",
+   "asset": "biscuit/dragon_big_scared",
+   "pos": [
+    9.0,
+    0.0,
+    23.2
+   ],
+   "rot": [
+    0.0,
+    -154.9,
+    0
+   ],
+   "size": 6.0,
+   "flap": {
+    "hz": 5.0,
+    "amp": 30,
+    "rest": 10
+   },
+   "swing": {
+    "axis": "z",
+    "amp": 2.4,
+    "hz": 9.0
+   }
+  },
+  {
+   "id": "bf",
+   "asset": "biscuit/butterfly",
+   "pos": [
+    4.6,
+    3.32,
+    13.8
+   ],
+   "rot": [
+    0.0,
+    180,
+    0
+   ],
+   "size": 1.7,
+   "flap": {
+    "hz": 6.0,
+    "amp": 42,
+    "rest": 15
+   }
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     6.15,
+     7.8,
+     3.88
+    ],
+    "target": [
+     6.96,
+     7.8,
+     18.85
+    ],
+    "fov": 42,
+    "roll": 0
+   },
+   {
+    "t": 1.08,
+    "pos": [
+     6.19,
+     7.8,
+     4.47
+    ],
+    "target": [
+     6.96,
+     7.8,
+     18.85
+    ],
+    "fov": 42,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.3,
+  "focus": [
+   6.9638427708221275,
+   7.800000000000001,
+   18.85326976474653
+  ],
+  "bokeh": 0
+ }
+}

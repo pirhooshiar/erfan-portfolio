@@ -1,0 +1,224 @@
+{
+ "name": "zD02_snow",
+ "duration": 1.0,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "biscuit/sky",
+ "light": "frost_storm",
+ "ground": false,
+ "dress": false,
+ "t_start": 96.04,
+ "t_end": 96.74,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    10,
+    -10
+   ],
+   "color": "#b06aff",
+   "intensity": 30,
+   "dist": 46
+  },
+  {
+   "pos": [
+    10,
+    -4,
+    8
+   ],
+   "color": "#3ae0ff",
+   "intensity": 20,
+   "dist": 36
+  }
+ ],
+ "props": [
+  {
+   "id": "dr",
+   "asset": "biscuit/dragon_big",
+   "pos": [
+    0.0,
+    -4.0,
+    6.0
+   ],
+   "rot": [
+    -6,
+    180,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0.0,
+      -4.0,
+      6.0
+     ],
+     "rot": [
+      -6,
+      180,
+      0
+     ]
+    },
+    {
+     "t": 1.0,
+     "pos": [
+      0.0,
+      -4.0,
+      -8.0
+     ],
+     "rot": [
+      -6,
+      180,
+      0
+     ]
+    }
+   ],
+   "size": 6.0,
+   "flap": {
+    "hz": 2.6,
+    "amp": 42,
+    "rest": 10
+   }
+  },
+  {
+   "id": "rush",
+   "asset": "sbx/snow_rush",
+   "pos": [
+    0.0,
+    0.0,
+    -20.0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0.0,
+      0.0,
+      -20.0
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1.0,
+     "pos": [
+      0.0,
+      0.0,
+      14.0
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "blokko",
+   "asset": "cast/blokko",
+   "wear": {
+    "skin": "#e9b98e",
+    "hair": "#6b3e22",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#d23a2e",
+     "string": "#b82a20",
+     "cuff": "#b83026"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3e5f9a"
+    },
+    "shoes": {
+     "color": "#f4f4f2",
+     "sole": "#e8e6e0",
+     "toe": "#ffffff",
+     "stripe": "#e8352c",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    0.0,
+    4.7,
+    -2.1
+   ],
+   "rotY": 0,
+   "blink": true,
+   "idle": 1.0,
+   "parent": "dr",
+   "poses": [
+    {
+     "t": 0,
+     "pose": "sit"
+    }
+   ],
+   "gait": false,
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "determined"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     30.0,
+     4.4,
+     4.0
+    ],
+    "target": [
+     0.0,
+     4.4,
+     2.0
+    ],
+    "fov": 46,
+    "roll": 0
+   },
+   {
+    "t": 1.0,
+    "pos": [
+     30.0,
+     4.4,
+     -10.0
+    ],
+    "target": [
+     0.0,
+     4.4,
+     -12.0
+    ],
+    "fov": 46,
+    "roll": 0,
+    "ease": "linear"
+   }
+  ],
+  "handheld": 0.25,
+  "bokeh": 0
+ }
+}

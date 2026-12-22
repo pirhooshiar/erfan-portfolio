@@ -1,0 +1,112 @@
+{
+ "name": "zm03_hat",
+ "duration": 1.04,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "biscuit/square",
+ "light": "snow_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 44.16,
+ "t_end": 44.9,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    7.4,
+    1.0
+   ],
+   "color": "#ff8a3a",
+   "intensity": 26,
+   "dist": 18
+  },
+  {
+   "pos": [
+    12,
+    6,
+    10
+   ],
+   "color": "#3fe0d0",
+   "intensity": 18,
+   "dist": 24
+  },
+  {
+   "pos": [
+    -12,
+    6,
+    10
+   ],
+   "color": "#ff5ad0",
+   "intensity": 14,
+   "dist": 22
+  }
+ ],
+ "props": [
+  {
+   "id": "dr",
+   "asset": "biscuit/dragon_big",
+   "pos": [
+    -2.0,
+    0.0,
+    8.6
+   ],
+   "rot": [
+    0.0,
+    10,
+    0
+   ],
+   "size": 6.0,
+   "flap": {
+    "hz": 0.8,
+    "amp": 12,
+    "rest": 10
+   }
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -4.49,
+     8.52,
+     28.98
+    ],
+    "target": [
+     -1.17,
+     8.52,
+     13.33
+    ],
+    "fov": 42,
+    "roll": 0
+   },
+   {
+    "t": 1.04,
+    "pos": [
+     -4.29,
+     8.52,
+     28.0
+    ],
+    "target": [
+     -1.17,
+     8.52,
+     13.33
+    ],
+    "fov": 42,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.1,
+  "focus": [
+   -1.1664887471987344,
+   8.7,
+   13.327077214458598
+  ],
+  "bokeh": 0
+ }
+}

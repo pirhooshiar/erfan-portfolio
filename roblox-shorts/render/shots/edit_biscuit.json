@@ -1,0 +1,911 @@
+{
+ "name": "biscuit",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "lines": [
+  "In this town, never give your baby dragon the gold cookie. I did. Now he's as big as a bus. And scared of a butterfly.",
+  "I'm Blokko. He showed up on Christmas morning. In a Small Box on my porch. The air holes were smoking.",
+  "Inside was a baby dragon the size of a muffin. Orange. Chubby. Snores like a tiny lawnmower.",
+  "I named him Biscuit. He lived in my hoodie pocket and stole my socks.",
+  "Every kid here has a pocket dragon. Theo's wears sunglasses.",
+  "Biscuit was scared of everything. Balloons. Butterflies. His own sneeze.",
+  "New Year's Day. The Sky Fair. Under the giant balloon, the Dragon Keeper held out two cookies.",
+  "Blue keeps him pocket-sized forever. Gold makes him grow. Nobody knows how big.",
+  "Everybody yelled, \"Blue! Blue! Blue!\"",
+  "But Biscuit looked at the gold cookie like it was the moon.",
+  "He'd never wanted anything that much. So I gave him gold.",
+  "Pop.",
+  "He grew. And grew. And grew.",
+  "Until my pocket dragon was the size of a bus. Still wearing my hoodie. As a hat.",
+  "And he was still scared of everything.",
+  "A butterfly landed on our mailbox. Biscuit screamed and hid behind a lamppost. A very skinny lamppost.",
+  "He sneezed. One tiny puff of sparks. Every snowman on our street melted.",
+  "He still tried to sleep in my bed. So now I sleep in his.",
+  "Theo laughed so hard, his dragon's sunglasses fell off.",
+  "Then the mayor knocked. \"One more accident, and he goes to the forest.\"",
+  "That night, Biscuit wouldn't eat. He sat at my window, trying to squeeze into my pocket.",
+  "Mia said, \"He's not scared of butterflies. He's scared he's too big for you now.\"",
+  "I climbed out the window and hugged his nose all night.",
+  "One week later, the Sky Fair balloon snapped its rope. With Theo and Mia inside.",
+  "It floated up. Over the trees. Into a storm.",
+  "Every kid sent their pocket dragon.",
+  "They got about this high.",
+  "The mayor yelled, \"Somebody do something!\"",
+  "Everybody looked at Biscuit. Biscuit looked at the butterfly on his nose.",
+  "He was shaking so hard, the whole street shook.",
+  "I climbed on his back. The first time ever.",
+  "\"You were never scared in my pocket, right? So pretend the whole sky is my pocket. I'm right here.\"",
+  "Biscuit took one big breath. And flew.",
+  "Into the wind. Through the snow. Past the lightning.",
+  "A butterfly flew by. He almost turned around. Almost.",
+  "The basket tipped. Theo hung off the edge. His hand slipped.",
+  "And Biscuit caught the whole basket. In his mouth. Gently. Like a puppy carrying a sock.",
+  "He landed in the square and spat them out. A little wet.",
+  "Theo hugged his nose and whispered, \"Can mine have gold too?\"",
+  "By Monday, every dragon in town had eaten gold.",
+  "Now we have fifty bus-sized dragons. Every single one scared of everything.",
+  "Which was great. Until a butterfly landed in the square.",
+  "And fifty dragons tried to hide behind one skinny lamppost."
+ ],
+ "voice": {
+  "segments": [
+   [
+    0.0,
+    121.68
+   ]
+  ]
+ },
+ "shots": [
+  {
+   "file": "za01_lamppost.mp4",
+   "dur": 2.0,
+   "in": "cut"
+  },
+  {
+   "file": "za02_cookie.mp4",
+   "dur": 1.1667,
+   "in": "cut"
+  },
+  {
+   "file": "za04_bus.mp4",
+   "dur": 1.1,
+   "in": "cut"
+  },
+  {
+   "file": "za05_butterfly.mp4",
+   "dur": 1.2333,
+   "in": "cut"
+  },
+  {
+   "file": "zb01_blokko.mp4",
+   "dur": 1.2,
+   "in": "cut"
+  },
+  {
+   "file": "zb02_morning.mp4",
+   "dur": 0.7,
+   "in": "cut"
+  },
+  {
+   "file": "zb03_box.mp4",
+   "dur": 1.5,
+   "in": "cut"
+  },
+  {
+   "file": "zb04_holes.mp4",
+   "dur": 1.2333,
+   "in": "cut"
+  },
+  {
+   "file": "zc01_inside.mp4",
+   "dur": 1.3,
+   "in": "cut"
+  },
+  {
+   "file": "zc02_muffin.mp4",
+   "dur": 0.8334,
+   "in": "cut"
+  },
+  {
+   "file": "zc03_orange.mp4",
+   "dur": 0.9666,
+   "in": "cut"
+  },
+  {
+   "file": "zc04_snores.mp4",
+   "dur": 1.5,
+   "in": "cut"
+  },
+  {
+   "file": "zd01_named.mp4",
+   "dur": 0.8667,
+   "in": "cut"
+  },
+  {
+   "file": "zd02_pocket.mp4",
+   "dur": 0.9333,
+   "in": "cut"
+  },
+  {
+   "file": "zd03_socks.mp4",
+   "dur": 1.0334,
+   "in": "cut"
+  },
+  {
+   "file": "ze01_every.mp4",
+   "dur": 1.4,
+   "in": "cut"
+  },
+  {
+   "file": "ze02_theo.mp4",
+   "dur": 1.3666,
+   "in": "cut"
+  },
+  {
+   "file": "zf01_scared.mp4",
+   "dur": 1.3,
+   "in": "cut"
+  },
+  {
+   "file": "zf02_balloons.mp4",
+   "dur": 0.7,
+   "in": "cut"
+  },
+  {
+   "file": "zf03_butterflies.mp4",
+   "dur": 0.7,
+   "in": "cut"
+  },
+  {
+   "file": "zf04_sneeze.mp4",
+   "dur": 0.9667,
+   "in": "cut"
+  },
+  {
+   "file": "zg01_fair.mp4",
+   "dur": 1.6333,
+   "in": "cut"
+  },
+  {
+   "file": "zg02_balloon.mp4",
+   "dur": 1.2,
+   "in": "cut"
+  },
+  {
+   "file": "zg03_keeper.mp4",
+   "dur": 1.1334,
+   "in": "cut"
+  },
+  {
+   "file": "zg04_cookies.mp4",
+   "dur": 0.6666,
+   "in": "cut"
+  },
+  {
+   "file": "zh01_blue.mp4",
+   "dur": 1.7334,
+   "in": "cut"
+  },
+  {
+   "file": "zh02_gold.mp4",
+   "dur": 1.1666,
+   "in": "cut"
+  },
+  {
+   "file": "zh03_nobody.mp4",
+   "dur": 1.0667,
+   "in": "cut"
+  },
+  {
+   "file": "zi01_yell.mp4",
+   "dur": 1.1333,
+   "in": "cut"
+  },
+  {
+   "file": "zi02_blue.mp4",
+   "dur": 0.9334,
+   "in": "cut"
+  },
+  {
+   "file": "zj01_looks.mp4",
+   "dur": 1.3333,
+   "in": "cut"
+  },
+  {
+   "file": "zj02_moon.mp4",
+   "dur": 0.8333,
+   "in": "cut"
+  },
+  {
+   "file": "zk01_wanted.mp4",
+   "dur": 1.4334,
+   "in": "cut"
+  },
+  {
+   "file": "zk02_gave.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "zl01_pop.mp4",
+   "dur": 0.3666,
+   "in": "cut"
+  },
+  {
+   "file": "zl02_grew.mp4",
+   "dur": 0.5667,
+   "in": "cut"
+  },
+  {
+   "file": "zl03_grew2.mp4",
+   "dur": 0.7,
+   "in": "cut"
+  },
+  {
+   "file": "zl04_grew3.mp4",
+   "dur": 0.6333,
+   "in": "cut"
+  },
+  {
+   "file": "zm01_bus.mp4",
+   "dur": 2.0,
+   "in": "cut"
+  },
+  {
+   "file": "zm02_tee.mp4",
+   "dur": 0.6334,
+   "in": "cut"
+  },
+  {
+   "file": "zm03_hat.mp4",
+   "dur": 0.7333,
+   "in": "cut"
+  },
+  {
+   "file": "zn01_still.mp4",
+   "dur": 1.4333,
+   "in": "cut"
+  },
+  {
+   "file": "zo01_butterfly.mp4",
+   "dur": 1.8334,
+   "in": "cut"
+  },
+  {
+   "file": "zo02_screamed.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  },
+  {
+   "file": "zo03_hid.mp4",
+   "dur": 1.1666,
+   "in": "cut"
+  },
+  {
+   "file": "zo04_skinny.mp4",
+   "dur": 1.2334,
+   "in": "cut"
+  },
+  {
+   "file": "zp01_sneeze.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  },
+  {
+   "file": "zp02_sparks.mp4",
+   "dur": 1.4333,
+   "in": "cut"
+  },
+  {
+   "file": "zp03_melt.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "zp04_puddle.mp4",
+   "dur": 0.7333,
+   "in": "cut"
+  },
+  {
+   "file": "zq01_bed.mp4",
+   "dur": 1.5,
+   "in": "cut"
+  },
+  {
+   "file": "zq02_his.mp4",
+   "dur": 1.3334,
+   "in": "cut"
+  },
+  {
+   "file": "zr01_theo.mp4",
+   "dur": 1.6,
+   "in": "cut"
+  },
+  {
+   "file": "zr02_glasses.mp4",
+   "dur": 1.0666,
+   "in": "cut"
+  },
+  {
+   "file": "zs01_knock.mp4",
+   "dur": 0.9334,
+   "in": "cut"
+  },
+  {
+   "file": "zs02_accident.mp4",
+   "dur": 1.3,
+   "in": "cut"
+  },
+  {
+   "file": "zs03_forest.mp4",
+   "dur": 0.5666,
+   "in": "cut"
+  },
+  {
+   "file": "zt01_night.mp4",
+   "dur": 1.5334,
+   "in": "cut"
+  },
+  {
+   "file": "zt02_window.mp4",
+   "dur": 0.8666,
+   "in": "cut"
+  },
+  {
+   "file": "zt03_squeeze.mp4",
+   "dur": 1.3334,
+   "in": "cut"
+  },
+  {
+   "file": "zu01_mia.mp4",
+   "dur": 0.5666,
+   "in": "cut"
+  },
+  {
+   "file": "zu02_notscared.mp4",
+   "dur": 1.6667,
+   "in": "cut"
+  },
+  {
+   "file": "zu03_toobig.mp4",
+   "dur": 1.0667,
+   "in": "cut"
+  },
+  {
+   "file": "zv01_climb.mp4",
+   "dur": 1.1,
+   "in": "cut"
+  },
+  {
+   "file": "zv02_hug.mp4",
+   "dur": 1.2333,
+   "in": "cut"
+  },
+  {
+   "file": "zw01_fair.mp4",
+   "dur": 1.8333,
+   "in": "cut"
+  },
+  {
+   "file": "zw02_snap.mp4",
+   "dur": 0.7667,
+   "in": "cut"
+  },
+  {
+   "file": "zw03_inside.mp4",
+   "dur": 1.4333,
+   "in": "cut"
+  },
+  {
+   "file": "zx01_up.mp4",
+   "dur": 0.6,
+   "in": "cut"
+  },
+  {
+   "file": "zx02_trees.mp4",
+   "dur": 0.7667,
+   "in": "cut"
+  },
+  {
+   "file": "zx03_storm.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  },
+  {
+   "file": "zy01_send.mp4",
+   "dur": 1.4667,
+   "in": "cut"
+  },
+  {
+   "file": "zy02_high.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "zz01_mayor.mp4",
+   "dur": 1.7,
+   "in": "cut"
+  },
+  {
+   "file": "zz02_looked.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "zz03_nose.mp4",
+   "dur": 1.8666,
+   "in": "cut"
+  },
+  {
+   "file": "zz04_shake.mp4",
+   "dur": 1.0334,
+   "in": "cut"
+  },
+  {
+   "file": "zz05_street.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "zA01_climb.mp4",
+   "dur": 0.9333,
+   "in": "cut"
+  },
+  {
+   "file": "zA02_first.mp4",
+   "dur": 0.8333,
+   "in": "cut"
+  },
+  {
+   "file": "zB01_never.mp4",
+   "dur": 1.5667,
+   "in": "cut"
+  },
+  {
+   "file": "zB02_pretend.mp4",
+   "dur": 1.5,
+   "in": "cut"
+  },
+  {
+   "file": "zB03_here.mp4",
+   "dur": 0.6333,
+   "in": "cut"
+  },
+  {
+   "file": "zC01_breath.mp4",
+   "dur": 1.1,
+   "in": "cut"
+  },
+  {
+   "file": "zC02_flew.mp4",
+   "dur": 0.5667,
+   "in": "cut"
+  },
+  {
+   "file": "zD01_wind.mp4",
+   "dur": 0.6333,
+   "in": "cut"
+  },
+  {
+   "file": "zD02_snow.mp4",
+   "dur": 0.7,
+   "in": "cut"
+  },
+  {
+   "file": "zD03_lightning.mp4",
+   "dur": 0.7667,
+   "in": "cut"
+  },
+  {
+   "file": "zE01_bf.mp4",
+   "dur": 1.0333,
+   "in": "cut"
+  },
+  {
+   "file": "zE02_almost.mp4",
+   "dur": 1.5334,
+   "in": "cut"
+  },
+  {
+   "file": "zF01_tipped.mp4",
+   "dur": 0.7666,
+   "in": "cut"
+  },
+  {
+   "file": "zF02_theo.mp4",
+   "dur": 1.1334,
+   "in": "cut"
+  },
+  {
+   "file": "zF03_slip.mp4",
+   "dur": 0.7333,
+   "in": "cut"
+  },
+  {
+   "file": "zG01_caught.mp4",
+   "dur": 1.2667,
+   "in": "cut"
+  },
+  {
+   "file": "zG02_mouth.mp4",
+   "dur": 1.0333,
+   "in": "cut"
+  },
+  {
+   "file": "zG04_puppy.mp4",
+   "dur": 1.2667,
+   "in": "cut"
+  },
+  {
+   "file": "zH01_landed.mp4",
+   "dur": 1.7,
+   "in": "cut"
+  },
+  {
+   "file": "zH02_wet.mp4",
+   "dur": 0.6,
+   "in": "cut"
+  },
+  {
+   "file": "zI01_hug.mp4",
+   "dur": 1.5,
+   "in": "cut"
+  },
+  {
+   "file": "zI02_gold.mp4",
+   "dur": 1.2,
+   "in": "cut"
+  },
+  {
+   "file": "zJ01_monday.mp4",
+   "dur": 1.5,
+   "in": "cut"
+  },
+  {
+   "file": "zJ02_eaten.mp4",
+   "dur": 0.6,
+   "in": "cut"
+  },
+  {
+   "file": "zK01_fifty.mp4",
+   "dur": 1.8666,
+   "in": "cut"
+  },
+  {
+   "file": "zK02_every.mp4",
+   "dur": 1.5,
+   "in": "cut"
+  },
+  {
+   "file": "zL01_great.mp4",
+   "dur": 0.6,
+   "in": "cut"
+  },
+  {
+   "file": "zL02_bf.mp4",
+   "dur": 1.6334,
+   "in": "cut"
+  },
+  {
+   "file": "zM01_hide.mp4",
+   "dur": 1.5666,
+   "in": "cut"
+  },
+  {
+   "file": "zM02_lamp.mp4",
+   "dur": 1.1334,
+   "in": "cut"
+  }
+ ],
+ "tail": 0.2,
+ "sfx": [
+  {
+   "kind": "chime",
+   "t": 2.08,
+   "vol": 0.4
+  },
+  {
+   "kind": "ting",
+   "t": 4.98,
+   "vol": 0.35
+  },
+  {
+   "kind": "ting",
+   "t": 9.76,
+   "vol": 0.35
+  },
+  {
+   "kind": "chime",
+   "t": 11.08,
+   "vol": 0.45
+  },
+  {
+   "kind": "ting",
+   "t": 19.64,
+   "vol": 0.35
+  },
+  {
+   "kind": "click",
+   "t": 23.64,
+   "vol": 0.5
+  },
+  {
+   "kind": "chime",
+   "t": 28.22,
+   "vol": 0.45
+  },
+  {
+   "kind": "chime",
+   "t": 30.44,
+   "vol": 0.4
+  },
+  {
+   "kind": "ting",
+   "t": 36.56,
+   "vol": 0.4
+  },
+  {
+   "kind": "chime",
+   "t": 38.94,
+   "vol": 0.45
+  },
+  {
+   "kind": "click",
+   "t": 39.36,
+   "vol": 0.8
+  },
+  {
+   "kind": "ting",
+   "t": 39.84,
+   "vol": 0.35
+  },
+  {
+   "kind": "ting",
+   "t": 40.46,
+   "vol": 0.4
+  },
+  {
+   "kind": "ting",
+   "t": 41.16,
+   "vol": 0.45
+  },
+  {
+   "kind": "ting",
+   "t": 44.74,
+   "vol": 0.35
+  },
+  {
+   "kind": "click",
+   "t": 48.6,
+   "vol": 0.5
+  },
+  {
+   "kind": "click",
+   "t": 51.62,
+   "vol": 0.6
+  },
+  {
+   "kind": "ting",
+   "t": 54.98,
+   "vol": 0.35
+  },
+  {
+   "kind": "click",
+   "t": 60.44,
+   "vol": 0.5
+  },
+  {
+   "kind": "click",
+   "t": 61.4,
+   "vol": 0.55
+  },
+  {
+   "kind": "click",
+   "t": 61.58,
+   "vol": 0.55
+  },
+  {
+   "kind": "click",
+   "t": 61.76,
+   "vol": 0.55
+  },
+  {
+   "kind": "chime",
+   "t": 71.84,
+   "vol": 0.45
+  },
+  {
+   "kind": "click",
+   "t": 74.9,
+   "vol": 0.75
+  },
+  {
+   "kind": "ting",
+   "t": 78.8,
+   "vol": 0.4
+  },
+  {
+   "kind": "ting",
+   "t": 81.4,
+   "vol": 0.35
+  },
+  {
+   "kind": "chime",
+   "t": 93.5,
+   "vol": 0.5
+  },
+  {
+   "kind": "chime",
+   "t": 95.1,
+   "vol": 0.55
+  },
+  {
+   "kind": "click",
+   "t": 97.18,
+   "vol": 0.6
+  },
+  {
+   "kind": "ting",
+   "t": 99.7,
+   "vol": 0.4
+  },
+  {
+   "kind": "click",
+   "t": 102.44,
+   "vol": 0.6
+  },
+  {
+   "kind": "chime",
+   "t": 103.16,
+   "vol": 0.55
+  },
+  {
+   "kind": "ting",
+   "t": 108.36,
+   "vol": 0.35
+  },
+  {
+   "kind": "chime",
+   "t": 110.78,
+   "vol": 0.45
+  },
+  {
+   "kind": "chime",
+   "t": 113.92,
+   "vol": 0.5
+  },
+  {
+   "kind": "ting",
+   "t": 117.74,
+   "vol": 0.4
+  },
+  {
+   "kind": "click",
+   "t": 121.08,
+   "vol": 0.5
+  }
+ ],
+ "music": {
+  "volume": 0.16,
+  "start": 0
+ },
+ "captions": {
+  "y": 0.6,
+  "size": 104,
+  "colors": {
+   "BISCUIT": "#ff9a3a",
+   "BISCUIT'S": "#ff9a3a",
+   "GOLD": "#ffcd40",
+   "BLUE": "#5ac8ff",
+   "BLUE!": "#5ac8ff",
+   "BUTTERFLY": "#ff8ae0",
+   "BUTTERFLIES": "#ff8ae0",
+   "DRAGON": "#7affc8",
+   "DRAGONS": "#7affc8",
+   "POCKET": "#7affc8",
+   "BUS": "#ffcd40",
+   "SCARED": "#ff6a5a",
+   "POP": "#ffcd40",
+   "MAYOR": "#c8b8ff",
+   "FOREST": "#7aff6a",
+   "BALLOON": "#ff6a5a",
+   "STORM": "#c8b8ff",
+   "LAMPPOST": "#ffe2a0",
+   "SKY": "#8fd8ff",
+   "MIA": "#7affc8",
+   "THEO": "#8fd8ff",
+   "THEO'S": "#8fd8ff",
+   "SMALL": "#ffb070",
+   "BOX": "#ffb070",
+   "FIFTY": "#ffcd40",
+   "HOODIE": "#ff6a5a",
+   "COOKIE": "#ffcd40",
+   "COOKIES": "#ffcd40",
+   "SNOWMAN": "#ffffff",
+   "SPARKS": "#ff9a3a",
+   "MOON": "#ffe2a0",
+   "BLOKKO": "#ff6a5a",
+   "HERE": "#7affc8",
+   "GENTLY": "#7affc8",
+   "FLEW": "#8fd8ff",
+   "LIGHTNING": "#e8ff8a"
+  }
+ },
+ "cards": [
+  {
+   "t0": 6.73,
+   "t1": 8.24,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "CHRISTMAS MORNING",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 24.03,
+   "t1": 26.7,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "NEW YEAR'S DAY",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 46.35,
+   "t1": 47.9,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "DAY 2",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 63.65,
+   "t1": 65.24,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "THAT NIGHT",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 73.03,
+   "t1": 75.2,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "ONE WEEK LATER",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 111.31,
+   "t1": 113.36,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "MONDAY",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  }
+ ]
+}

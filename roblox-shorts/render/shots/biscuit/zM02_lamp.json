@@ -1,0 +1,312 @@
+{
+ "name": "zM02_lamp",
+ "duration": 1.44,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "biscuit/square",
+ "light": "snow_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 120.54,
+ "t_end": 121.68,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    7.4,
+    1.0
+   ],
+   "color": "#ff8a3a",
+   "intensity": 26,
+   "dist": 18
+  },
+  {
+   "pos": [
+    12,
+    6,
+    10
+   ],
+   "color": "#3fe0d0",
+   "intensity": 18,
+   "dist": 24
+  },
+  {
+   "pos": [
+    -12,
+    6,
+    10
+   ],
+   "color": "#ff5ad0",
+   "intensity": 14,
+   "dist": 22
+  }
+ ],
+ "props": [
+  {
+   "id": "h0",
+   "asset": "biscuit/dragon_big_scared",
+   "pos": [
+    -9.0,
+    0,
+    12.4
+   ],
+   "rot": [
+    0.0,
+    0,
+    0
+   ],
+   "size": 6.0,
+   "flap": {
+    "hz": 3.0,
+    "amp": 16,
+    "rest": 10
+   },
+   "swing": {
+    "axis": "z",
+    "amp": 1.2,
+    "hz": 7.0
+   }
+  },
+  {
+   "id": "h1",
+   "asset": "biscuit/big_teal",
+   "pos": [
+    -2.6,
+    0,
+    13.0
+   ],
+   "rot": [
+    0.0,
+    -12,
+    0
+   ],
+   "size": 5.4,
+   "flap": {
+    "hz": 3.0,
+    "amp": 16,
+    "rest": 10
+   },
+   "swing": {
+    "axis": "z",
+    "amp": 1.2,
+    "hz": 7.5
+   }
+  },
+  {
+   "id": "h2",
+   "asset": "biscuit/big_purple",
+   "pos": [
+    -20.5,
+    0,
+    14.0
+   ],
+   "rot": [
+    0.0,
+    14,
+    0
+   ],
+   "size": 5.6,
+   "flap": {
+    "hz": 3.0,
+    "amp": 16,
+    "rest": 10
+   },
+   "swing": {
+    "axis": "z",
+    "amp": 1.2,
+    "hz": 8.0
+   }
+  },
+  {
+   "id": "h3",
+   "asset": "biscuit/big_green",
+   "pos": [
+    -5.5,
+    0,
+    6.5
+   ],
+   "rot": [
+    0.0,
+    -6,
+    0
+   ],
+   "size": 6.6,
+   "flap": {
+    "hz": 3.0,
+    "amp": 16,
+    "rest": 10
+   },
+   "swing": {
+    "axis": "z",
+    "amp": 1.2,
+    "hz": 8.5
+   }
+  },
+  {
+   "id": "h4",
+   "asset": "biscuit/big_blue",
+   "pos": [
+    -12.6,
+    0,
+    6.0
+   ],
+   "rot": [
+    0.0,
+    6,
+    0
+   ],
+   "size": 6.8,
+   "flap": {
+    "hz": 3.0,
+    "amp": 16,
+    "rest": 10
+   },
+   "swing": {
+    "axis": "z",
+    "amp": 1.2,
+    "hz": 9.0
+   }
+  },
+  {
+   "id": "h5",
+   "asset": "biscuit/big_teal",
+   "pos": [
+    -19.6,
+    0,
+    6.2
+   ],
+   "rot": [
+    0.0,
+    16,
+    0
+   ],
+   "size": 6.4,
+   "flap": {
+    "hz": 3.0,
+    "amp": 16,
+    "rest": 10
+   },
+   "swing": {
+    "axis": "z",
+    "amp": 1.2,
+    "hz": 9.5
+   }
+  },
+  {
+   "id": "h6",
+   "asset": "biscuit/big_purple",
+   "pos": [
+    -9.0,
+    0,
+    -0.5
+   ],
+   "rot": [
+    0.0,
+    0,
+    0
+   ],
+   "size": 7.4,
+   "flap": {
+    "hz": 3.0,
+    "amp": 16,
+    "rest": 10
+   },
+   "swing": {
+    "axis": "z",
+    "amp": 1.2,
+    "hz": 10.0
+   }
+  },
+  {
+   "id": "h7",
+   "asset": "biscuit/big_green",
+   "pos": [
+    -16.0,
+    0,
+    -0.8
+   ],
+   "rot": [
+    0.0,
+    10,
+    0
+   ],
+   "size": 7.2,
+   "flap": {
+    "hz": 3.0,
+    "amp": 16,
+    "rest": 10
+   },
+   "swing": {
+    "axis": "z",
+    "amp": 1.2,
+    "hz": 10.5
+   }
+  },
+  {
+   "id": "bf",
+   "asset": "biscuit/butterfly",
+   "pos": [
+    0.3,
+    0.15,
+    21.0
+   ],
+   "rot": [
+    0.0,
+    180,
+    0
+   ],
+   "size": 1.8,
+   "flap": {
+    "hz": 6.0,
+    "amp": 42,
+    "rest": 15
+   }
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -9.0,
+     7.0,
+     38.0
+    ],
+    "target": [
+     -9.0,
+     7.6,
+     16.0
+    ],
+    "fov": 46,
+    "roll": 0
+   },
+   {
+    "t": 1.44,
+    "pos": [
+     -9.0,
+     7.06,
+     35.8
+    ],
+    "target": [
+     -9.0,
+     7.6,
+     16.0
+    ],
+    "fov": 46,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.08,
+  "focus": [
+   -9.0,
+   7.4,
+   19.0
+  ],
+  "bokeh": 0
+ }
+}

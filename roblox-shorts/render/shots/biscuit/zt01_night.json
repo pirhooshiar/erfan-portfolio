@@ -1,0 +1,127 @@
+{
+ "name": "zt01_night",
+ "duration": 1.839,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "biscuit/street",
+ "light": "xmas_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 63.62,
+ "t_end": 65.159,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    8.8,
+    4.6,
+    -10.5
+   ],
+   "color": "#ffaa40",
+   "intensity": 42,
+   "dist": 18
+  },
+  {
+   "pos": [
+    12,
+    8,
+    2
+   ],
+   "color": "#ff4ac8",
+   "intensity": 22,
+   "dist": 26
+  },
+  {
+   "pos": [
+    24,
+    6,
+    -18
+   ],
+   "color": "#3ae0ff",
+   "intensity": 24,
+   "dist": 28
+  },
+  {
+   "pos": [
+    0,
+    9.5,
+    1.5
+   ],
+   "color": "#ffd8a0",
+   "intensity": 20,
+   "dist": 14
+  }
+ ],
+ "props": [
+  {
+   "id": "dr",
+   "asset": "biscuit/dragon_big_scared",
+   "pos": [
+    16.2,
+    -2.3,
+    -10.5
+   ],
+   "rot": [
+    0.0,
+    -90,
+    0
+   ],
+   "size": 6.0
+  },
+  {
+   "id": "bowl",
+   "asset": "honey/stew_bowl",
+   "pos": [
+    10.4,
+    0.0,
+    -4.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "size": 3.0
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     34.0,
+     5.4,
+     12.0
+    ],
+    "target": [
+     14.0,
+     3.4,
+     -9.0
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 1.839,
+    "pos": [
+     33.17,
+     5.32,
+     11.13
+    ],
+    "target": [
+     14.0,
+     3.4,
+     -9.0
+    ],
+    "fov": 50,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.1,
+  "bokeh": 0
+ }
+}

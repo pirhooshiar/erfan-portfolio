@@ -1,0 +1,213 @@
+{
+ "name": "zI02_gold",
+ "duration": 1.5,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "biscuit/square",
+ "light": "snow_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 110.08,
+ "t_end": 111.28,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    7.4,
+    1.0
+   ],
+   "color": "#ff8a3a",
+   "intensity": 26,
+   "dist": 18
+  },
+  {
+   "pos": [
+    12,
+    6,
+    10
+   ],
+   "color": "#3fe0d0",
+   "intensity": 18,
+   "dist": 24
+  },
+  {
+   "pos": [
+    -12,
+    6,
+    10
+   ],
+   "color": "#ff5ad0",
+   "intensity": 14,
+   "dist": 22
+  }
+ ],
+ "props": [
+  {
+   "id": "dr",
+   "asset": "biscuit/dragon_big",
+   "pos": [
+    -4.0,
+    -3.4,
+    6.0
+   ],
+   "rot": [
+    0.0,
+    90,
+    0
+   ],
+   "size": 6.0,
+   "flap": {
+    "hz": 0.6,
+    "amp": 10,
+    "rest": 10
+   }
+  }
+ ],
+ "actors": [
+  {
+   "id": "theo",
+   "asset": "cast/theo",
+   "wear": {
+    "skin": "#c68b62",
+    "hair": "#24346e",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#8b9099",
+     "string": "#f3efe6",
+     "cuff": "#7d828b"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3f4a63"
+    },
+    "shoes": {
+     "color": "#f4f4f2",
+     "sole": "#e8e6e0",
+     "toe": "#ffffff",
+     "stripe": "#24346e",
+     "lace": "#24346e"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    2.4799999999999995,
+    0.0,
+    6.0
+   ],
+   "rotY": -20,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "whisper"
+    }
+   ],
+   "move": [
+    {
+     "t": -1.0,
+     "pos": [
+      2.4799999999999995,
+      0.052,
+      6.0
+     ]
+    },
+    {
+     "t": 99,
+     "pos": [
+      2.4799999999999995,
+      0.052,
+      6.0
+     ]
+    }
+   ],
+   "gait": false,
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "whisper"
+    },
+    {
+     "t": 0.65,
+     "face": "starry_eyes"
+    }
+   ],
+   "talk": [
+    [
+     0.08,
+     0.22,
+     1
+    ],
+    [
+     0.28,
+     0.48,
+     1
+    ],
+    [
+     0.54,
+     0.66,
+     1
+    ],
+    [
+     0.7,
+     0.92,
+     1
+    ],
+    [
+     0.96,
+     1.12,
+     1
+    ]
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "theo.Head",
+    "off": [
+     0.0,
+     -0.55,
+     0
+    ],
+    "orbit": [
+     0,
+     5.0,
+     5.6
+    ],
+    "fov": 40
+   },
+   {
+    "t": 1.5,
+    "look": "theo.Head",
+    "off": [
+     0.0,
+     -0.55,
+     0
+    ],
+    "orbit": [
+     0,
+     5.0,
+     4.8999999999999995
+    ],
+    "fov": 40,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.08,
+  "focus": "theo.Head",
+  "bokeh": 0
+ }
+}

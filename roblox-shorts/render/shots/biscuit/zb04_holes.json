@@ -1,0 +1,101 @@
+{
+ "name": "zb04_holes",
+ "duration": 1.52,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "biscuit/street",
+ "light": "snow_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 8.9,
+ "t_end": 10.12,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -3.4,
+    3.4,
+    1.4000000000000001
+   ],
+   "color": "#ff7a20",
+   "intensity": 16,
+   "dist": 9
+  }
+ ],
+ "props": [
+  {
+   "id": "box",
+   "asset": "sbx/smoke_box",
+   "pos": [
+    -3.4,
+    0.6,
+    -0.8
+   ],
+   "rot": [
+    0,
+    15,
+    0
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.3,
+   "pos": [
+    -3.0,
+    2.0,
+    0.8
+   ],
+   "color": "#ff9a3a",
+   "n": 14,
+   "size": 0.08,
+   "spread": 0.6,
+   "life": 1.0
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     0.4,
+     2.4,
+     2.4
+    ],
+    "target": [
+     -3.4,
+     2.0,
+     -0.8
+    ],
+    "fov": 44,
+    "roll": 0
+   },
+   {
+    "t": 1.52,
+    "pos": [
+     -0.06,
+     2.35,
+     2.01
+    ],
+    "target": [
+     -3.4,
+     2.0,
+     -0.8
+    ],
+    "fov": 44,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.08,
+  "focus": [
+   -3.4,
+   0.6,
+   -0.8
+  ],
+  "bokeh": 0
+ }
+}

@@ -1,0 +1,152 @@
+{
+ "name": "ze02_theo",
+ "duration": 1.66,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "biscuit/street",
+ "light": "snow_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 18.96,
+ "t_end": 20.32,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -7.0,
+    10.0,
+    14.6
+   ],
+   "color": "#ffd890",
+   "intensity": 16,
+   "dist": 14
+  },
+  {
+   "pos": [
+    6,
+    6,
+    18
+   ],
+   "color": "#5ad8ff",
+   "intensity": 12,
+   "dist": 24
+  }
+ ],
+ "actors": [
+  {
+   "id": "theo",
+   "asset": "cast/theo",
+   "wear": {
+    "skin": "#c68b62",
+    "hair": "#24346e",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#8b9099",
+     "string": "#f3efe6",
+     "cuff": "#7d828b"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3f4a63"
+    },
+    "shoes": {
+     "color": "#f4f4f2",
+     "sole": "#e8e6e0",
+     "toe": "#ffffff",
+     "stripe": "#24346e",
+     "lace": "#24346e"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    0.0,
+    0.0,
+    18.6
+   ],
+   "rotY": 6,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "props": [
+    {
+     "asset": "biscuit/pd_teal_glasses",
+     "on": "Torso",
+     "offset": [
+      0,
+      -1.0,
+      0.62
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "size": 0.5
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "smug_grin"
+    },
+    {
+     "t": 0.63,
+     "face": "wink"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "theo.Head",
+    "off": [
+     0.0,
+     -1.4,
+     0
+    ],
+    "orbit": [
+     4,
+     5.0,
+     5.2
+    ],
+    "fov": 40
+   },
+   {
+    "t": 1.66,
+    "look": "theo.Head",
+    "off": [
+     0.0,
+     -1.4,
+     0
+    ],
+    "orbit": [
+     4,
+     5.0,
+     4.7
+    ],
+    "fov": 40,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.1,
+  "focus": "theo.Head",
+  "bokeh": 0
+ }
+}

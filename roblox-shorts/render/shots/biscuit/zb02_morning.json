@@ -1,0 +1,171 @@
+{
+ "name": "zb02_morning",
+ "duration": 1.0,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "biscuit/street",
+ "light": "snow_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 6.7,
+ "t_end": 7.4,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -3.4,
+    3.4,
+    1.4000000000000001
+   ],
+   "color": "#ff7a20",
+   "intensity": 16,
+   "dist": 9
+  }
+ ],
+ "props": [
+  {
+   "id": "box",
+   "asset": "sbx/smoke_box",
+   "pos": [
+    -3.4,
+    0.6,
+    -0.8
+   ],
+   "rot": [
+    0,
+    15,
+    0
+   ]
+  },
+  {
+   "id": "s1",
+   "asset": "biscuit/snowman",
+   "pos": [
+    -11.5,
+    0.0,
+    7.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "s2",
+   "asset": "biscuit/snowman",
+   "pos": [
+    11.5,
+    0.0,
+    8.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "blokko",
+   "asset": "cast/blokko",
+   "wear": {
+    "skin": "#e9b98e",
+    "hair": "#6b3e22",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#d23a2e",
+     "string": "#b82a20",
+     "cuff": "#b83026"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3e5f9a"
+    },
+    "shoes": {
+     "color": "#f4f4f2",
+     "sole": "#e8e6e0",
+     "toe": "#ffffff",
+     "stripe": "#e8352c",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    1.8,
+    0.6,
+    0.2
+   ],
+   "rotY": -60,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": -20,
+     "pitch": -8
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "awe"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     5.0,
+     5.2,
+     18.0
+    ],
+    "target": [
+     -0.6,
+     3.6,
+     -1.0
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 1.0,
+    "pos": [
+     4.55,
+     5.07,
+     16.47
+    ],
+    "target": [
+     -0.6,
+     3.6,
+     -1.0
+    ],
+    "fov": 50,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.1,
+  "bokeh": 0
+ }
+}
