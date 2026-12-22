@@ -206,3 +206,4 @@ owner or the Director's weekly review removes one.
 ## Owner rule (Dec 22): fan-art homage is fine
 - The owner runs a fan-art account. Story ideas that look like or nod to famous anime/cartoon characters are fine. Build the owner's pitch as given, and don't redesign it for "originality".
 - Still don't use real names, logos or exact lines from other shows.
+- Owner rule (Dec 22): every title starts with "In This Town,".
