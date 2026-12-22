@@ -1,0 +1,291 @@
+{
+ "name": "kd02_milks",
+ "duration": 0.98,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "ggd/room",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 16.62,
+ "t_end": 17.3,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -4.0,
+    7.5,
+    -6.0
+   ],
+   "color": "#fff0c8",
+   "intensity": 24,
+   "dist": 20
+  }
+ ],
+ "props": [
+  {
+   "id": "m0",
+   "asset": "king/milk",
+   "pos": [
+    -6.0,
+    0,
+    2.6
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "m1",
+   "asset": "king/milk",
+   "pos": [
+    -5.25,
+    0,
+    2.6
+   ],
+   "rot": [
+    90,
+    23,
+    0
+   ]
+  },
+  {
+   "id": "m2",
+   "asset": "king/milk",
+   "pos": [
+    -4.5,
+    0,
+    2.6
+   ],
+   "rot": [
+    90,
+    6,
+    0
+   ]
+  },
+  {
+   "id": "m3",
+   "asset": "king/milk",
+   "pos": [
+    -3.75,
+    0,
+    2.6
+   ],
+   "rot": [
+    90,
+    29,
+    0
+   ]
+  },
+  {
+   "id": "m4",
+   "asset": "king/milk",
+   "pos": [
+    -3.0,
+    0,
+    2.6
+   ],
+   "rot": [
+    90,
+    12,
+    0
+   ]
+  },
+  {
+   "id": "m5",
+   "asset": "king/milk",
+   "pos": [
+    -2.25,
+    0,
+    2.6
+   ],
+   "rot": [
+    90,
+    35,
+    0
+   ]
+  },
+  {
+   "id": "m6",
+   "asset": "king/milk",
+   "pos": [
+    -1.5,
+    0,
+    2.6
+   ],
+   "rot": [
+    0,
+    18,
+    0
+   ]
+  },
+  {
+   "id": "m7",
+   "asset": "king/milk",
+   "pos": [
+    -0.75,
+    0,
+    2.6
+   ],
+   "rot": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "id": "m8",
+   "asset": "king/milk",
+   "pos": [
+    0.0,
+    0,
+    2.6
+   ],
+   "rot": [
+    0,
+    24,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "leo",
+   "asset": "cast/v2/leo",
+   "wear": {
+    "skin": "#8d5a3b",
+    "hair": "#2a180f",
+    "hairTip": null,
+    "hairRough": 0.8,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#8ad13a",
+     "string": "#f3efe6",
+     "cuff": "#79bd2f"
+    },
+    "pants": {
+     "style": "track",
+     "color": "#6c7280",
+     "trim": "#6c7280"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#f2f2f2",
+     "toe": "#ffffff",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#5a3418",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -3.0,
+    0,
+    -0.4
+   ],
+   "rotY": 0,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "hold_look"
+    }
+   ],
+   "props": [
+    {
+     "asset": "king/milk",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -1.85,
+      0.25
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "size": 1.0
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 14
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "determined_grin"
+    }
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.2,
+   "pos": [
+    -2.6,
+    4.8,
+    0.6
+   ],
+   "color": "#ffffff",
+   "n": 14,
+   "size": 0.12,
+   "spread": 0.6,
+   "life": 0.6
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "leo.Head",
+    "off": [
+     0.0,
+     0.3,
+     0
+    ],
+    "orbit": [
+     -14,
+     -2.86,
+     6.0
+    ],
+    "fov": 40
+   },
+   {
+    "t": 0.98,
+    "look": "leo.Head",
+    "off": [
+     0.0,
+     0.3,
+     0
+    ],
+    "orbit": [
+     -14,
+     -2.86,
+     5.2
+    ],
+    "fov": 40,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.1,
+  "focus": "leo.Head",
+  "bokeh": 0
+ }
+}

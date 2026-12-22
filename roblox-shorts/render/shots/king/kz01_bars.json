@@ -1,0 +1,164 @@
+{
+ "name": "kz01_bars",
+ "duration": 1.62,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "king/square",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 94.82,
+ "t_end": 96.14,
+ "saturation": 0.1,
+ "props": [
+  {
+   "id": "mb",
+   "asset": "king/monkey_bars",
+   "pos": [
+    12.0,
+    0.0,
+    2.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bell",
+   "asset": "honey/bell",
+   "pos": [
+    0.0,
+    9.5,
+    -22.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1.4
+  }
+ ],
+ "actors": [
+  {
+   "id": "leo",
+   "asset": "cast/v2/leo",
+   "wear": {
+    "skin": "#8d5a3b",
+    "hair": "#2a180f",
+    "hairTip": null,
+    "hairRough": 0.8,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#8ad13a",
+     "string": "#f3efe6",
+     "cuff": "#79bd2f"
+    },
+    "pants": {
+     "style": "track",
+     "color": "#6c7280",
+     "trim": "#6c7280"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#f2f2f2",
+     "toe": "#ffffff",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#5a3418",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    12.0,
+    0.85,
+    2.0
+   ],
+   "rotY": 0,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "hang_two"
+    }
+   ],
+   "move": [
+    {
+     "t": -1.0,
+     "pos": [
+      12.0,
+      0.986,
+      2.0
+     ]
+    },
+    {
+     "t": 99,
+     "pos": [
+      12.0,
+      0.986,
+      2.0
+     ]
+    }
+   ],
+   "gait": false,
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "gritted"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     12.0,
+     4.6,
+     17.0
+    ],
+    "target": [
+     12.0,
+     4.6,
+     2.0
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 1.62,
+    "pos": [
+     12.0,
+     4.6,
+     15.0
+    ],
+    "target": [
+     12.0,
+     4.6,
+     2.0
+    ],
+    "fov": 50,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.08,
+  "bokeh": 0
+ },
+ "cont": {
+  "keep": true
+ }
+}

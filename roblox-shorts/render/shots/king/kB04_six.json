@@ -1,0 +1,337 @@
+{
+ "name": "kB04_six",
+ "duration": 1.02,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "king/square",
+ "light": "night_town",
+ "ground": false,
+ "dress": false,
+ "t_start": 105.24,
+ "t_end": 105.96,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -14,
+    8.4,
+    -2
+   ],
+   "color": "#ffc070",
+   "intensity": 40,
+   "dist": 24
+  },
+  {
+   "pos": [
+    14,
+    8.4,
+    -2
+   ],
+   "color": "#ffc070",
+   "intensity": 40,
+   "dist": 24
+  },
+  {
+   "pos": [
+    0,
+    6,
+    6
+   ],
+   "color": "#5ad8e8",
+   "intensity": 18,
+   "dist": 26
+  },
+  {
+   "pos": [
+    0,
+    8.6,
+    -16.5
+   ],
+   "color": "#ffd080",
+   "intensity": 30,
+   "dist": 18
+  }
+ ],
+ "props": [
+  {
+   "id": "bell",
+   "asset": "honey/bell",
+   "pos": [
+    0.0,
+    9.5,
+    -22.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1.4
+  },
+  {
+   "id": "rb1",
+   "asset": "king/rubble",
+   "pos": [
+    6.25,
+    0,
+    -15.6
+   ],
+   "rot": [
+    0,
+    10,
+    0
+   ],
+   "size": 1.25
+  },
+  {
+   "id": "rb2",
+   "asset": "king/rubble",
+   "pos": [
+    8.85,
+    0,
+    -15.0
+   ],
+   "rot": [
+    0,
+    -30,
+    0
+   ],
+   "size": 0.9
+  },
+  {
+   "id": "br_a",
+   "asset": "king/brick",
+   "pos": [
+    -2.0,
+    0.3,
+    -12.6
+   ],
+   "rot": [
+    90,
+    30,
+    0
+   ]
+  },
+  {
+   "id": "br_b",
+   "asset": "king/brick",
+   "pos": [
+    3.4,
+    0.3,
+    -11.2
+   ],
+   "rot": [
+    90,
+    70,
+    0
+   ]
+  },
+  {
+   "id": "cmin",
+   "asset": "king/clock_min",
+   "pos": [
+    0,
+    19.0,
+    -18.25
+   ],
+   "rot": [
+    0,
+    0,
+    0.0
+   ]
+  },
+  {
+   "id": "chr",
+   "asset": "king/clock_hr",
+   "pos": [
+    0,
+    19.0,
+    -18.2
+   ],
+   "rot": [
+    0,
+    0,
+    30.0
+   ]
+  },
+  {
+   "id": "rush",
+   "asset": "sbx/gold_rush",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "size": 0.6
+  }
+ ],
+ "actors": [
+  {
+   "id": "theo",
+   "asset": "cast/v2/theo",
+   "wear": {
+    "skin": "#c68b62",
+    "hair": "#1c2650",
+    "hairTip": "#3f8cff",
+    "hairRough": 0.7,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#1d1e24",
+     "trim": "#2a2b31"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#2a2d36"
+    },
+    "shoes": {
+     "color": "#1d1e24",
+     "sole": "#ffffff",
+     "toe": "#2a2b31",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#2f5fb0",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    0.0,
+    0,
+    -6.0
+   ],
+   "rotY": 0,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "power_up"
+    }
+   ],
+   "glow": [
+    {
+     "t": 0,
+     "v": 0.5
+    }
+   ],
+   "glowColor": "#ffc23a",
+   "sparkle": [
+    {
+     "t": 0,
+     "v": 1
+    }
+   ],
+   "halo": [
+    {
+     "t": 0,
+     "v": 0.8
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 15
+    }
+   ],
+   "scale": 1.42,
+   "move": [
+    {
+     "t": -1.0,
+     "pos": [
+      0.0,
+      0.065,
+      -6.0
+     ]
+    },
+    {
+     "t": 99,
+     "pos": [
+      0.0,
+      0.065,
+      -6.0
+     ]
+    }
+   ],
+   "gait": false,
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "sparkle_eyes"
+    }
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.0,
+   "pos": [
+    0,
+    5.26,
+    -5.0
+   ],
+   "color": "#ffd34d",
+   "n": 46,
+   "size": 0.2,
+   "spread": 3.6919999999999997,
+   "life": 0.9
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     0.0,
+     3.2,
+     14.0
+    ],
+    "target": [
+     0,
+     6.6,
+     -6.0
+    ],
+    "fov": 52,
+    "roll": 0
+   },
+   {
+    "t": 1.02,
+    "pos": [
+     0.0,
+     3.28,
+     13.51
+    ],
+    "target": [
+     0.0,
+     6.6,
+     -6.0
+    ],
+    "fov": 52,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.08,
+  "shake": [
+   {
+    "t": 0.0,
+    "amp": 0.35,
+    "dur": 0.4
+   }
+  ],
+  "bokeh": 0
+ }
+}

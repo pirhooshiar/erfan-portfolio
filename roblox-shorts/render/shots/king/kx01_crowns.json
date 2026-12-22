@@ -1,0 +1,170 @@
+{
+ "name": "kx01_crowns",
+ "duration": 2.18,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "king/tower_in",
+ "light": "lair",
+ "ground": false,
+ "dress": false,
+ "t_start": 86.76,
+ "t_end": 88.64,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    40,
+    10,
+    0
+   ],
+   "color": "#ffc070",
+   "intensity": 40,
+   "dist": 26
+  },
+  {
+   "pos": [
+    32,
+    6,
+    0
+   ],
+   "color": "#ffd34d",
+   "intensity": 22,
+   "dist": 12
+  }
+ ],
+ "props": [
+  {
+   "id": "gear",
+   "asset": "king/gear",
+   "pos": [
+    40.0,
+    7.6,
+    -8.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.2,
+   "pos": [
+    30.7,
+    8.4,
+    -5.4
+   ],
+   "color": "#ffd34d",
+   "n": 10,
+   "size": 0.08,
+   "spread": 0.4,
+   "life": 0.6
+  },
+  {
+   "t": 0.45,
+   "pos": [
+    30.7,
+    6.2,
+    -2.0
+   ],
+   "color": "#ffd34d",
+   "n": 10,
+   "size": 0.08,
+   "spread": 0.4,
+   "life": 0.6
+  },
+  {
+   "t": 0.7,
+   "pos": [
+    30.7,
+    8.4,
+    1.4
+   ],
+   "color": "#ffd34d",
+   "n": 10,
+   "size": 0.08,
+   "spread": 0.4,
+   "life": 0.6
+  },
+  {
+   "t": 0.95,
+   "pos": [
+    30.7,
+    4.0,
+    -5.4
+   ],
+   "color": "#ffd34d",
+   "n": 10,
+   "size": 0.08,
+   "spread": 0.4,
+   "life": 0.6
+  },
+  {
+   "t": 1.2,
+   "pos": [
+    30.7,
+    6.2,
+    4.8
+   ],
+   "color": "#ffd34d",
+   "n": 10,
+   "size": 0.08,
+   "spread": 0.4,
+   "life": 0.6
+  },
+  {
+   "t": 1.45,
+   "pos": [
+    30.7,
+    4.0,
+    1.4
+   ],
+   "color": "#ffd34d",
+   "n": 10,
+   "size": 0.08,
+   "spread": 0.4,
+   "life": 0.6
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     37.2,
+     6.6,
+     -6.0
+    ],
+    "target": [
+     30.2,
+     6.2,
+     -4.0
+    ],
+    "fov": 46,
+    "roll": 0
+   },
+   {
+    "t": 2.18,
+    "pos": [
+     37.2,
+     6.0,
+     3.0
+    ],
+    "target": [
+     30.2,
+     5.6,
+     2.0
+    ],
+    "fov": 46,
+    "roll": 0
+   }
+  ],
+  "handheld": 0.06,
+  "bokeh": 0
+ }
+}

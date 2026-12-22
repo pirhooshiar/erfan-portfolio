@@ -1,0 +1,301 @@
+{
+ "name": "kf04_aura",
+ "duration": 1.56,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "king/square",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 26.9,
+ "t_end": 28.16,
+ "saturation": 0.1,
+ "props": [
+  {
+   "id": "pv",
+   "asset": "king/brick",
+   "pos": [
+    0.0,
+    0.1,
+    0.6
+   ],
+   "rot": [
+    84,
+    0,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0.0,
+      0.1,
+      0.6
+     ],
+     "rot": [
+      84,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1.56,
+     "pos": [
+      0.0,
+      0.1,
+      0.6
+     ],
+     "rot": [
+      84,
+      0,
+      0
+     ]
+    }
+   ],
+   "size": 0.001
+  },
+  {
+   "id": "bell",
+   "asset": "honey/bell",
+   "pos": [
+    0.0,
+    9.5,
+    -22.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1.4
+  }
+ ],
+ "actors": [
+  {
+   "id": "ava",
+   "asset": "cast/v2/nova",
+   "wear": {
+    "skin": "#f0c7a6",
+    "hair": "#3a2216",
+    "hairTip": "#ffb63a",
+    "hairRough": 0.7,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#fff4e0",
+     "trim": "#f0e2c8"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#22252c"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#f2f2f2",
+     "toe": "#ffffff",
+     "stripe": "#ffb63a",
+     "lace": "#ffb63a"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#2f8f6a",
+     "freckles": false,
+     "lashes": true
+    }
+   },
+   "pos": [
+    -5.8,
+    0,
+    0.0
+   ],
+   "rotY": 60,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cross_arms"
+    },
+    {
+     "t": 0.3,
+     "pose": "point_down",
+     "blend": 0.55
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 35
+    }
+   ],
+   "scale": 1.5,
+   "move": [
+    {
+     "t": -1.0,
+     "pos": [
+      -5.8,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "t": -0.25,
+     "pos": [
+      -5.8,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "t": 0.3,
+     "pos": [
+      -5.8,
+      0.054,
+      0.0
+     ]
+    },
+    {
+     "t": 99,
+     "pos": [
+      -5.8,
+      0.054,
+      0.0
+     ]
+    }
+   ],
+   "gait": false,
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "cringe"
+    },
+    {
+     "t": 0.93,
+     "face": "skeptical"
+    }
+   ]
+  },
+  {
+   "id": "leo",
+   "asset": "cast/v2/leo",
+   "wear": {
+    "skin": "#8d5a3b",
+    "hair": "#2a180f",
+    "hairTip": null,
+    "hairRough": 0.8,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#8ad13a",
+     "string": "#f3efe6",
+     "cuff": "#79bd2f"
+    },
+    "pants": {
+     "style": "track",
+     "color": "#6c7280",
+     "trim": "#6c7280"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#f2f2f2",
+     "toe": "#ffffff",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#5a3418",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rotY": 0,
+   "blink": true,
+   "idle": 1.0,
+   "parent": "pv",
+   "look": [
+    {
+     "t": 0,
+     "yaw": -40,
+     "pitch": 10
+    }
+   ],
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "teary"
+    }
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.35,
+   "pos": [
+    -5.0,
+    9.0,
+    0.6
+   ],
+   "color": "#ff5a5a",
+   "n": 22,
+   "size": 0.14,
+   "spread": 1.4,
+   "life": 0.9
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     4.0,
+     3.2,
+     13.0
+    ],
+    "target": [
+     -2.0,
+     3.8,
+     1.0
+    ],
+    "fov": 52,
+    "roll": 0
+   },
+   {
+    "t": 1.56,
+    "pos": [
+     3.64,
+     3.24,
+     12.29
+    ],
+    "target": [
+     -2.0,
+     3.8,
+     1.0
+    ],
+    "fov": 52,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.08,
+  "focus": "ava.Head",
+  "bokeh": 0
+ }
+}

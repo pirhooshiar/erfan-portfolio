@@ -5,7 +5,9 @@
       --music ../assets/music/private/numbers.mp3 --out out/part1_piece.mp4
 
 Edit JSON (see README "Edit format"):
-  shots:   [{file, dur, in: "cut"|"whip"}]  - dur = seconds on screen; the shot file needs >= 0.15 s of tail handle
+  shots:   [{file, dur, in: "cut"|"whip"|"dissolve", frames?}]  - dur = seconds on screen; the shot file needs >= 0.15 s
+                                               of tail handle; dissolve = a cross-fade of `frames` (default 5) centred
+                                               on the cut point (each side lends half; cut points stay frame-exact)
   voice:   {segments: [[a, b], ...]}        - source ranges of the narration to keep (tightens pauses); words follow
   sfx:     [{kind: whoosh|click|murmur|chime|boo|thud, t | t0+t1, vol}]  - all synthesised here, no sample files
   music:   {volume, start}                   - the owner's track goes UNDER the voice (file passed with --music, never committed)
@@ -189,20 +191,62 @@ def caption_png(word, path, size=104, scale=1.0, color=None):
     return im.size
 
 
+EMOJI_FONTS = ['/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf', 'C:/Windows/Fonts/seguiemj.ttf']
+
+
+def is_emoji(ch):
+    return ord(ch) >= 0x2190 and not ch.isalnum()
+
+
+def line_img(ln):
+    """One card line as an RGBA image: Inter Black text with a black outline; emoji characters (e.g. "\U0001F4CF or
+    \U0001F451?") are drawn from a colour emoji font (Noto Color Emoji is a bitmap font: drawn at 109 px, then scaled)."""
+    size, col = ln.get('size', 70), ln.get('color', '#ffffff')
+    f = ImageFont.truetype(FONT, size)
+    runs = []
+    for ch in ln['text']:
+        e = is_emoji(ch)
+        if runs and runs[-1][0] == e:
+            runs[-1][1] += ch
+        else:
+            runs.append([e, ch])
+    parts = []
+    for e, txt in runs:
+        if e:
+            for fp in EMOJI_FONTS:
+                if os.path.exists(fp):
+                    break
+            ef = ImageFont.truetype(fp, 109)
+            l, t, r, b = ImageDraw.Draw(Image.new('RGBA', (8, 8))).textbbox((0, 0), txt, font=ef, embedded_color=True)
+            im = Image.new('RGBA', (r - l + 4, b - t + 4), (0, 0, 0, 0))
+            ImageDraw.Draw(im).text((2 - l, 2 - t), txt, font=ef, embedded_color=True)
+            k = size * 1.05 / 109
+            parts.append(im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.LANCZOS))
+        else:
+            l, t, r, b = ImageDraw.Draw(Image.new('RGBA', (8, 8))).textbbox((0, 0), txt, font=f, stroke_width=6)
+            im = Image.new('RGBA', (r - l + 4, b - t + 4), (0, 0, 0, 0))
+            ImageDraw.Draw(im).text((2 - l, 2 - t), txt, font=f, fill=col, stroke_width=6, stroke_fill=(0, 0, 0, 255))
+            parts.append(im)
+    w, h = sum(q.width for q in parts), max(q.height for q in parts)
+    out = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    x = 0
+    for q in parts:
+        out.alpha_composite(q, (x, (h - q.height) // 2)); x += q.width
+    return out
+
+
 def card_png(card, W, path):
-    """End card (code-drawn text, never AI): rounded dark panel with a gold border and stacked lines."""
-    rows = []
-    for ln in card['lines']:
-        f = ImageFont.truetype(FONT, ln.get('size', 70))
-        l, t, r, b = ImageDraw.Draw(Image.new('RGBA', (8, 8))).textbbox((0, 0), ln['text'], font=f, stroke_width=6)
-        rows.append((ln, f, r - l, b - t, l, t))
-    pw = min(W - 80, max(r[2] for r in rows) + 120); ph = sum(r[3] for r in rows) + 40 * (len(rows) - 1) + 110
+    """Card (code-drawn text, never AI): rounded dark panel with a gold border and stacked lines (emoji allowed)."""
+    rows = [line_img(ln) for ln in card['lines']]
+    pw = min(W - 80, max(r.width for r in rows) + 120); ph = sum(r.height for r in rows) + 40 * (len(rows) - 1) + 110
     im = Image.new('RGBA', (pw, ph), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     d.rounded_rectangle((4, 4, pw - 5, ph - 5), radius=46, fill=(20, 18, 34, 220), outline=(255, 205, 64, 255), width=8)
     y = 55
-    for ln, f, w, h, l, t in rows:
-        d.text(((pw - w) // 2 - l, y - t), ln['text'], font=f, fill=ln.get('color', '#ffffff'), stroke_width=6, stroke_fill=(0, 0, 0, 255))
-        y += h + 40
+    for r in rows:
+        if r.width > pw - 40:
+            r = r.resize((pw - 40, int(r.height * (pw - 40) / r.width)), Image.LANCZOS)
+        im.alpha_composite(r, ((pw - r.width) // 2, y))
+        y += r.height + 40
     im.save(path)
     return im.size
 
@@ -234,9 +278,11 @@ def main():
         acc += s['dur']; cut = max(prev + 1, round(acc * fps)); s['_n'] = cut - prev; prev = cut
     total_f = sum(s['_n'] for s in shots) + tail_f
     total = total_f / fps
+    def tf(s):  # transition frames INTO shot s: whip = WHIP, dissolve = "frames" (default 5), cut = 0
+        return wf if s.get('in') == 'whip' else (int(s.get('frames', 5)) if s.get('in') == 'dissolve' else 0)
     for i, s in enumerate(shots):
-        nxt_whip = i + 1 < len(shots) and shots[i + 1].get('in') == 'whip'
-        N = s['_n'] + (wf // 2 if nxt_whip else 0) + (wf - wf // 2 if s.get('in') == 'whip' else 0) + (tail_f if i == len(shots) - 1 else 0)
+        nxt_tf = tf(shots[i + 1]) if i + 1 < len(shots) else 0
+        N = s['_n'] + nxt_tf // 2 + (tf(s) - tf(s) // 2) + (tail_f if i == len(shots) - 1 else 0)
         src = os.path.join(a.shots, s['file'])
         have = n_frames(src)
         if N > have - 1:  # the last rendered frame can be foreign (see continuity.py foreign_last_frame): never show it
@@ -250,10 +296,12 @@ def main():
     F = shots[0]['_n']
     for i in range(1, len(shots)):
         s = shots[i]
-        if s.get('in') == 'whip':
-            off = (Nc - wf) / fps
-            flt.append(f'[{chain}][s{i}]xfade=transition=slideleft:duration={wf / fps:.4f}:offset={off:.4f},settb=1/{fps}[c{i}]')
-            cuts.append(F / fps); Nc = Nc + s['_N'] - wf
+        if s.get('in') in ('whip', 'dissolve'):  # both overlap the shots by tf frames centred on the cut point
+            k = tf(s); off = (Nc - k) / fps
+            kind = 'slideleft' if s['in'] == 'whip' else 'fade'
+            flt.append(f'[{chain}][s{i}]xfade=transition={kind}:duration={k / fps:.4f}:offset={off:.4f},settb=1/{fps}[c{i}]')
+            if s['in'] == 'whip': cuts.append(F / fps)
+            Nc = Nc + s['_N'] - k
         else:
             flt.append(f'[{chain}][s{i}]concat=n=2:v=1:a=0,settb=1/{fps}[c{i}]')
             Nc += s['_N']

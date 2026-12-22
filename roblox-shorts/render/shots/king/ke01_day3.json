@@ -1,0 +1,158 @@
+{
+ "name": "ke01_day3",
+ "duration": 1.82,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "ggd/room",
+ "light": "night_town",
+ "ground": false,
+ "dress": false,
+ "t_start": 20.06,
+ "t_end": 21.58,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    7.0,
+    3.6,
+    -6.5
+   ],
+   "color": "#ffb040",
+   "intensity": 22,
+   "dist": 14
+  },
+  {
+   "pos": [
+    -4.0,
+    8.0,
+    -7.0
+   ],
+   "color": "#7a9aff",
+   "intensity": 18,
+   "dist": 20
+  }
+ ],
+ "actors": [
+  {
+   "id": "leo",
+   "asset": "cast/v2/leo",
+   "wear": {
+    "skin": "#8d5a3b",
+    "hair": "#2a180f",
+    "hairTip": null,
+    "hairRough": 0.8,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#8ad13a",
+     "string": "#f3efe6",
+     "cuff": "#79bd2f"
+    },
+    "pants": {
+     "style": "track",
+     "color": "#6c7280",
+     "trim": "#6c7280"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#f2f2f2",
+     "toe": "#ffffff",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#5a3418",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -3.5,
+    0,
+    -6.3
+   ],
+   "rotY": 5,
+   "blink": true,
+   "idle": 1.6,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": -28
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "sleepy_z"
+    }
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.3,
+   "pos": [
+    -2.9,
+    5.8,
+    -7.0
+   ],
+   "color": "#bfe6ff",
+   "n": 6,
+   "size": 0.12,
+   "spread": 0.6,
+   "life": 1.2
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -2.5,
+     4.2,
+     5.5
+    ],
+    "target": [
+     -3.5,
+     3.4,
+     -6.3
+    ],
+    "fov": 48,
+    "roll": 0
+   },
+   {
+    "t": 1.82,
+    "pos": [
+     -2.6,
+     4.12,
+     4.31
+    ],
+    "target": [
+     -3.5,
+     3.4,
+     -6.3
+    ],
+    "fov": 48,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.06,
+  "bokeh": 0
+ },
+ "cont": {
+  "break": true
+ }
+}

@@ -1,0 +1,183 @@
+{
+ "name": "ka02_bed",
+ "duration": 1.32,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "ggd/room",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 0.94,
+ "t_end": 1.96,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -4.0,
+    7.5,
+    -6.0
+   ],
+   "color": "#fff0c8",
+   "intensity": 24,
+   "dist": 20
+  }
+ ],
+ "props": [
+  {
+   "id": "pv",
+   "asset": "king/brick",
+   "pos": [
+    6.0,
+    3.0,
+    -2.6
+   ],
+   "rot": [
+    -90,
+    0,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      6.0,
+      3.0,
+      -2.6
+     ],
+     "rot": [
+      -90,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1.32,
+     "pos": [
+      6.0,
+      3.0,
+      -2.6
+     ],
+     "rot": [
+      -90,
+      0,
+      0
+     ]
+    }
+   ],
+   "size": 0.001
+  }
+ ],
+ "actors": [
+  {
+   "id": "kai",
+   "asset": "cast/v2/kai",
+   "wear": {
+    "skin": "#e9b48f",
+    "hair": "#eef0f4",
+    "hairTip": "#c9d4e6",
+    "hairRough": 0.7,
+    "acc": "#f08a1e",
+    "acc2": "#17181d",
+    "top": {
+     "style": "tee",
+     "color": "#f4f4f2",
+     "trim": "#e6e6e2"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#2c313b",
+     "hem": "#2a2f38"
+    },
+    "shoes": {
+     "color": "#f08a1e",
+     "sole": "#f6f2ea",
+     "toe": "#ff9d3a",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#3a4a6a",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rotY": 0,
+   "blink": true,
+   "idle": 1.0,
+   "parent": "pv",
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "sleepy"
+    }
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.35,
+   "pos": [
+    6.0,
+    3.8,
+    -5.0
+   ],
+   "color": "#ffd34d",
+   "n": 30,
+   "size": 0.16,
+   "spread": 2.2,
+   "life": 1.2
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     4.5,
+     7.2,
+     1.8
+    ],
+    "target": [
+     6.0,
+     3.4,
+     -6.0
+    ],
+    "fov": 46,
+    "roll": 0
+   },
+   {
+    "t": 1.32,
+    "pos": [
+     4.65,
+     6.81,
+     1.0
+    ],
+    "target": [
+     6.0,
+     3.4,
+     -6.0
+    ],
+    "fov": 46,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.08,
+  "bokeh": 0
+ }
+}

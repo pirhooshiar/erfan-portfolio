@@ -1,0 +1,150 @@
+{
+ "name": "kd04_bathroom",
+ "duration": 2.14,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "king/street",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 18.22,
+ "t_end": 20.06,
+ "saturation": 0.1,
+ "actors": [
+  {
+   "id": "leo",
+   "asset": "cast/v2/leo",
+   "wear": {
+    "skin": "#8d5a3b",
+    "hair": "#2a180f",
+    "hairTip": null,
+    "hairRough": 0.8,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#8ad13a",
+     "string": "#f3efe6",
+     "cuff": "#79bd2f"
+    },
+    "pants": {
+     "style": "track",
+     "color": "#6c7280",
+     "trim": "#6c7280"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#f2f2f2",
+     "toe": "#ffffff",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#5a3418",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -14.0,
+    0,
+    14.4
+   ],
+   "rotY": 90,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "run"
+    }
+   ],
+   "move": [
+    {
+     "t": -1,
+     "pos": [
+      -14.0,
+      0,
+      14.4
+     ],
+     "rotY": 90
+    },
+    {
+     "t": 0.0,
+     "pos": [
+      -14.0,
+      0,
+      14.4
+     ],
+     "rotY": 90
+    },
+    {
+     "t": 2.14,
+     "pos": [
+      2.5,
+      0,
+      14.4
+     ],
+     "rotY": 90
+    },
+    {
+     "t": 99,
+     "pos": [
+      2.5,
+      0,
+      14.4
+     ],
+     "rotY": 90
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "sweat_nervous"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -13.0,
+     3.6,
+     25.0
+    ],
+    "target": [
+     -12.0,
+     3.0,
+     14.4
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 2.14,
+    "pos": [
+     1.5,
+     3.6,
+     25.0
+    ],
+    "target": [
+     2.5,
+     3.0,
+     14.4
+    ],
+    "fov": 50,
+    "roll": 0,
+    "ease": "linear"
+   }
+  ],
+  "handheld": 0.12,
+  "focus": "leo.Head",
+  "bokeh": 0
+ }
+}

@@ -1,0 +1,194 @@
+{
+ "name": "ki02_rex",
+ "duration": 1.38,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "king/square",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 37.52,
+ "t_end": 38.6,
+ "saturation": 0.1,
+ "props": [
+  {
+   "id": "bell",
+   "asset": "honey/bell",
+   "pos": [
+    0.0,
+    9.5,
+    -22.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1.4
+  },
+  {
+   "id": "cmin",
+   "asset": "king/clock_min",
+   "pos": [
+    0,
+    19.0,
+    -18.25
+   ],
+   "rot": [
+    0,
+    0,
+    240.0
+   ]
+  },
+  {
+   "id": "chr",
+   "asset": "king/clock_hr",
+   "pos": [
+    0,
+    19.0,
+    -18.2
+   ],
+   "rot": [
+    0,
+    0,
+    20.0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "rex",
+   "asset": "cast/v2/rex",
+   "wear": {
+    "skin": "#f0c39e",
+    "hair": "#16171d",
+    "hairTip": "#d42a3a",
+    "hairRough": 0.6,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#3a3d45",
+     "trim": "#33363d"
+    },
+    "pants": {
+     "style": "cargo",
+     "color": "#1f2128"
+    },
+    "shoes": {
+     "color": "#1d1e24",
+     "sole": "#d42a3a",
+     "toe": "#2a2b31",
+     "stripe": "#d42a3a",
+     "lace": "#d42a3a"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#b81f30",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    0.0,
+    0,
+    -6.0
+   ],
+   "rotY": -180,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "walk"
+    }
+   ],
+   "move": [
+    {
+     "t": -1,
+     "pos": [
+      0.0,
+      0,
+      -6.0
+     ],
+     "rotY": 180
+    },
+    {
+     "t": 0.0,
+     "pos": [
+      0.0,
+      0,
+      -6.0
+     ],
+     "rotY": 180
+    },
+    {
+     "t": 1.78,
+     "pos": [
+      0.0,
+      0,
+      -14.5
+     ],
+     "rotY": 180
+    },
+    {
+     "t": 99,
+     "pos": [
+      0.0,
+      0,
+      -14.5
+     ],
+     "rotY": 180
+    }
+   ],
+   "scale": 1.6,
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "smirk_cool"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -6.0,
+     5.0,
+     4.0
+    ],
+    "target": [
+     0,
+     6.5,
+     -12.0
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 1.38,
+    "pos": [
+     -5.65,
+     5.09,
+     3.07
+    ],
+    "target": [
+     0.0,
+     6.5,
+     -12.0
+    ],
+    "fov": 50,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.08,
+  "focus": "rex.Head",
+  "bokeh": 0
+ }
+}

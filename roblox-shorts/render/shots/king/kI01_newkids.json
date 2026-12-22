@@ -1,0 +1,261 @@
+{
+ "name": "kI01_newkids",
+ "duration": 1.399,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "king/square",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 129.74,
+ "t_end": 130.839,
+ "saturation": 0.1,
+ "props": [
+  {
+   "id": "bell",
+   "asset": "honey/bell",
+   "pos": [
+    0.0,
+    9.5,
+    -22.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1.4
+  }
+ ],
+ "actors": [
+  {
+   "id": "leo",
+   "asset": "cast/v2/leo",
+   "wear": {
+    "skin": "#8d5a3b",
+    "hair": "#2a180f",
+    "hairTip": null,
+    "hairRough": 0.8,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#8ad13a",
+     "string": "#f3efe6",
+     "cuff": "#79bd2f"
+    },
+    "pants": {
+     "style": "track",
+     "color": "#6c7280",
+     "trim": "#6c7280"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#f2f2f2",
+     "toe": "#ffffff",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#5a3418",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    0.0,
+    0.0,
+    2.0
+   ],
+   "rotY": 0,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    },
+    {
+     "t": 0.6,
+     "pose": "hands_hips",
+     "blend": 0.55
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": -12
+    }
+   ],
+   "props": [
+    {
+     "asset": "king/crown",
+     "on": "Head",
+     "offset": [
+      0,
+      1.0,
+      0.05
+     ],
+     "rot": [
+      -8,
+      0,
+      0
+     ],
+     "size": 0.8
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "smile_small"
+    },
+    {
+     "t": 0.909,
+     "face": "chill_smirk"
+    }
+   ]
+  },
+  {
+   "id": "nk0",
+   "asset": "cast/crowd_04",
+   "pos": [
+    -3.4,
+    0,
+    6.6
+   ],
+   "rotY": 143.5,
+   "scale": 0.74,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "look_up"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 25
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.0,
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "starry"
+    }
+   ]
+  },
+  {
+   "id": "nk1",
+   "asset": "cast/crowd_09",
+   "pos": [
+    2.9,
+    0,
+    -1.2000000000000002
+   ],
+   "rotY": -42.2,
+   "scale": 0.74,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 25
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.2,
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "sparkle_eyes"
+    }
+   ]
+  },
+  {
+   "id": "nk2",
+   "asset": "cast/crowd_04",
+   "pos": [
+    3.4,
+    0,
+    6.6
+   ],
+   "rotY": -143.5,
+   "scale": 0.74,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "look_up"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 25
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.4,
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "gasp"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -1.0,
+     3.6,
+     18.0
+    ],
+    "target": [
+     0,
+     3.6,
+     3.0
+    ],
+    "fov": 48,
+    "roll": 0
+   },
+   {
+    "t": 1.399,
+    "pos": [
+     -0.92,
+     3.6,
+     16.8
+    ],
+    "target": [
+     0.0,
+     3.6,
+     3.0
+    ],
+    "fov": 48,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.06,
+  "focus": "leo.Head",
+  "bokeh": 0
+ }
+}

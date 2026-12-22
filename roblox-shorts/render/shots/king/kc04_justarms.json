@@ -1,0 +1,182 @@
+{
+ "name": "kc04_justarms",
+ "duration": 1.06,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "king/square",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 15.18,
+ "t_end": 15.94,
+ "saturation": 0.1,
+ "props": [
+  {
+   "id": "mb",
+   "asset": "king/monkey_bars",
+   "pos": [
+    12.0,
+    0.0,
+    2.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bell",
+   "asset": "honey/bell",
+   "pos": [
+    0.0,
+    9.5,
+    -22.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1.4
+  }
+ ],
+ "actors": [
+  {
+   "id": "leo",
+   "asset": "cast/v2/leo",
+   "wear": {
+    "skin": "#8d5a3b",
+    "hair": "#2a180f",
+    "hairTip": null,
+    "hairRough": 0.8,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#8ad13a",
+     "string": "#f3efe6",
+     "cuff": "#79bd2f"
+    },
+    "pants": {
+     "style": "track",
+     "color": "#6c7280",
+     "trim": "#6c7280"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#f2f2f2",
+     "toe": "#ffffff",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#5a3418",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    9.5,
+    0,
+    5.0
+   ],
+   "rotY": 20,
+   "blink": true,
+   "idle": 1.0,
+   "props": [
+    {
+     "asset": "king/long_arm",
+     "on": "LeftArm",
+     "offset": [
+      0,
+      -0.85,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "size": 1.8
+    },
+    {
+     "asset": "king/long_arm",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -0.85,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "size": 1.8
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 0
+    }
+   ],
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "skeptical"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "leo.Head",
+    "off": [
+     0.0,
+     -0.7,
+     0
+    ],
+    "orbit": [
+     20,
+     4.21,
+     9.5
+    ],
+    "fov": 42
+   },
+   {
+    "t": 1.06,
+    "look": "leo.Head",
+    "off": [
+     0.0,
+     -0.7,
+     0
+    ],
+    "orbit": [
+     20,
+     4.21,
+     8.3
+    ],
+    "fov": 42,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.1,
+  "focus": "leo.Head",
+  "bokeh": 0
+ }
+}

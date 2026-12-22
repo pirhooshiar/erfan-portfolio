@@ -1,0 +1,103 @@
+{
+ "name": "kx03_hundred",
+ "duration": 1.62,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "king/tower_in",
+ "light": "lair",
+ "ground": false,
+ "dress": false,
+ "t_start": 90.14,
+ "t_end": 91.46,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    40,
+    10,
+    0
+   ],
+   "color": "#ffc070",
+   "intensity": 40,
+   "dist": 26
+  },
+  {
+   "pos": [
+    32,
+    6,
+    0
+   ],
+   "color": "#ffd34d",
+   "intensity": 22,
+   "dist": 12
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.3,
+   "pos": [
+    30.7,
+    8.4,
+    -2.0
+   ],
+   "color": "#ffd34d",
+   "n": 14,
+   "size": 0.09,
+   "spread": 0.5,
+   "life": 0.7
+  },
+  {
+   "t": 0.8,
+   "pos": [
+    30.7,
+    6.2,
+    1.4
+   ],
+   "color": "#ffd34d",
+   "n": 14,
+   "size": 0.09,
+   "spread": 0.5,
+   "life": 0.7
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     35.2,
+     7.6,
+     -1.0
+    ],
+    "target": [
+     30.2,
+     7.0,
+     0.0
+    ],
+    "fov": 44,
+    "roll": 0
+   },
+   {
+    "t": 1.62,
+    "pos": [
+     33.84,
+     7.46,
+     -1.74
+    ],
+    "target": [
+     30.01,
+     7.0,
+     -0.97
+    ],
+    "fov": 44,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.06,
+  "bokeh": 0
+ }
+}

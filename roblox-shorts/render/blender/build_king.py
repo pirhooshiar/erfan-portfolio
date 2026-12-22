@@ -18,8 +18,8 @@ Built by REUSE (owner, Dec 22), two new builds only (the bell tower interior, th
   the crank at Blokko's height (prop), the crown wall: eleven little gold crowns on plaques, one empty glowing slot.
 
 Props (assets/king/<prop>.glb): tiny_door, tiny_door_open (NEW: a four-foot door with frame, dark inside), gear, crank,
-crown, ladder, brick, rubble, shingle, hoop, bus_seat, gold_wave, clock_min, clock_hr, letter_B, letter_L, letter_O,
-letter_K (BLOKKO burn-in: real font Inter Black, extruded, glowing gold; not AI text).
+crown, ladder, brick, rubble, shingle, hoop, bus_seat, gold_wave, clock_min, clock_hr, milk, juice, bench, chalk,
+chalk_up, bump, sign (plain, no words), long_arm, monkey_bars, bell_crack, nameplate (SHORT KING), letter_B, letter_L, letter_O, letter_K (real font Inter Black; not AI text).
 Reused props (not built here): honey/bell (the bell), ggd/crack (the crack on the bell), cast/props/bus_town (size 2),
 sbx/gold_rush (gold snow).
 
@@ -555,6 +555,92 @@ def props(only=None):
             else:
                 sphere(f"WaveDot{i}", rnd.uniform(0.1, 0.22), T(x, y, z), g3, root, segs=6)
 
+
+    def milk(root):
+        """Plain milk carton (white + blue band, gable top, no text), ~1.1 tall, origin at the bottom."""
+        B("MilkBody", (0.6, 0.8, 0.6), (0, 0.4, 0), M("milk_w", "#f6f6f2", 0.5), root, bevel=0.04)
+        B("MilkBand", (0.62, 0.25, 0.62), (0, 0.45, 0), M("milk_b", "#3a7ae0", 0.5), root, bevel=0.0)
+        B("MilkTop", (0.6, 0.3, 0.42), (0, 0.95, 0), M("milk_w", "#f6f6f2", 0.5), root, bevel=0.05, rot=(0, 0, 0))
+        B("MilkFin", (0.62, 0.12, 0.08), (0, 1.15, 0), M("milk_w", "#f6f6f2", 0.5), root, bevel=0.0)
+
+    def juice(root):
+        """A tiny juice box with a straw (plain orange), ~0.7 tall, origin at the middle (held in both hands)."""
+        B("JuiceBody", (0.5, 0.7, 0.3), (0, 0, 0), M("juice_o", "#ff9a2a", 0.5), root, bevel=0.04)
+        B("JuiceBand", (0.52, 0.18, 0.32), (0, -0.1, 0), M("juice_g", "#5ac84a", 0.5), root, bevel=0.0)
+        C("Straw", 0.04, 0.5, (0.12, 0.55, 0), M("straw_w", "#ffffff", 0.5), root, segs=6, bevel=0.0)
+
+    def bench(root):
+        """Padded gym bench, pad top y 1.6, 6 long along z, origin on the floor at its middle."""
+        B("Pad", (1.6, 0.5, 6.0), (0, 1.35, 0), M("pad_r", "#d23a2e", 0.6), root, bevel=0.2)
+        for sz in (-1, 1):
+            B(f"BLeg{sz}", (1.4, 1.1, 0.4), (0, 0.55, sz * 2.4), IRON(), root, bevel=0.05)
+        B("RackPostL", (0.25, 4.0, 0.25), (-1.4, 2.0, -2.6), IRON(), root, bevel=0.03)
+        B("RackPostR", (0.25, 4.0, 0.25), (1.4, 2.0, -2.6), IRON(), root, bevel=0.03)
+
+    def chalk(root):
+        """Chalk height marks on a door frame (white dashes, each lower than the last, the newest lowest; a few
+        plain tally dots instead of words). Facing +z, origin at the floor under the marks, ~0.8 wide."""
+        w = M("chalk", "#ffffff", 0.9, emit="#ffffff", es=0.15)
+        for k, y in enumerate((4.4, 4.3, 4.18, 4.05, 3.9)):
+            B(f"Mark{k}", (0.8 - k * 0.05, 0.07, 0.03), (0, y, 0), w, root, bevel=0.0)
+            for j in range(k + 1):
+                B(f"Dot{k}_{j}", (0.06, 0.06, 0.03), (0.5 + j * 0.1, y, 0), w, root, bevel=0.0)
+        B("Arrow", (0.06, 0.5, 0.03), (-0.55, 4.0, 0), w, root, bevel=0.0)
+        B("ArrowHeadA", (0.06, 0.25, 0.03), (-0.62, 3.82, 0), w, root, bevel=0.0, rot=(0, 35, 0))
+        B("ArrowHeadB", (0.06, 0.25, 0.03), (-0.48, 3.82, 0), w, root, bevel=0.0, rot=(0, -35, 0))
+
+    def chalk_up(root):
+        """The last chalk mark goes UP half an inch (a gold-ish new mark above the others)."""
+        chalk(root)
+        B("MarkUp", (0.85, 0.08, 0.03), (0, 3.98, 0.01), M("chalk_g", "#ffe08a", 0.6, emit="#ffc23a", es=1.2), root, bevel=0.0)
+
+    def bump(root):
+        """The bump on a head (skin bump + three little stars round it), origin at the bump's base."""
+        sphere("Bump", 0.32, T(0, 0.1, 0), M("bump_skin", "#e0a07a", 0.6), root, scale=(1, 1, 0.8), segs=10)
+        for k in range(3):
+            a = 2 * math.pi * k / 3
+            star(f"BumpStar{k}", 0.2, 0.09, 0.05, T(math.cos(a) * 0.7, 0.6, math.sin(a) * 0.7), M("bstar", "#ffe08a", 0.4, emit="#ffc23a", es=2.0), root)
+
+    def sign(root):
+        """The tiny door's sign: a plain wooden plate with a crank icon (no words), origin at its centre, facing +z."""
+        B("SignPlate", (2.4, 0.9, 0.12), (0, 0, 0), M("signwood", "#c8965a", 0.7), root, bevel=0.05)
+        torus("SignGear", 0.25, 0.07, T(-0.5, 0, 0.08), GOLD(), root, rot=(90, 0, 0), segs=(14, 4))
+        B("SignArm", (0.7, 0.1, 0.05), (0.05, 0.12, 0.08), GOLD(), root, bevel=0.0, rot=(0, -20, 0))
+        sphere("SignKnob", 0.1, T(0.45, 0.25, 0.1), M("crank_red", "#d23a2e", 0.5), root, segs=8)
+
+    def long_arm(root):
+        """Leo's stretched arm (the monkey bars gag): a lime hoodie sleeve block + a brown block hand, hung under his
+        own arm (actor prop on LeftArm / RightArm, offset [0, -2.0, 0]); origin at the top of the sleeve."""
+        B("LongSleeve", (0.98, 2.4, 0.98), (0, -1.2, 0), M("leo_sleeve", "#8ad13a", 0.7), root, bevel=0.12)
+        B("LongCuff", (1.0, 0.3, 1.0), (0, -2.3, 0), M("leo_cuff", "#79bd2f", 0.7), root, bevel=0.08)
+        B("LongHand", (0.9, 0.8, 0.9), (0, -2.85, 0), M("leo_skin", "#8d5a3b", 0.6), root, bevel=0.2)
+
+    def monkey_bars(root):
+        """Playground monkey bars: two ladder ends (x +-4.2) joined by a row of rungs on top at y 6.2 (rungs run along
+        z, the row along x), blue posts, yellow rungs. Origin on the ground at the middle; a hanging kid's hands at y 6.2."""
+        post = M("mb_post", "#2f7be0", 0.5)
+        rung = M("mb_rung", "#ffd21f", 0.45)
+        for sx in (-1, 1):
+            for sz in (-1, 1):
+                C(f"MBPost{sx}{sz}", 0.14, 6.4, (sx * 4.2, 3.2, sz * 0.9), post, root, segs=10, bevel=0.0)
+            for k in range(1, 6):
+                r6.cyl(f"MBStep{sx}_{k}", 0.08, 1.8, T(sx * 4.2, k * 1.05, 0), rung, root, axis="Y", segs=8, bevel=0.0)
+        for sz in (-1, 1):
+            r6.cyl(f"MBRail{sz}", 0.12, 8.4, T(0, 6.25, sz * 0.9), post, root, axis="X", segs=10, bevel=0.0)
+        for k in range(11):
+            r6.cyl(f"MBRung{k}", 0.08, 1.8, T(-3.75 + k * 0.75, 6.25, 0), rung, root, axis="Y", segs=8, bevel=0.0)
+
+    def bell_crack(root):
+        """A dark zigzag crack (a few thin slabs), ~1.6 tall, facing +z, origin at its top; stuck on the bell's front."""
+        dk = M("crack_dk", "#1a1208", 0.9)
+        pts = [(0, 0), (0.25, -0.35), (-0.1, -0.7), (0.3, -1.05), (0.05, -1.35), (0.25, -1.6)]
+        for k in range(len(pts) - 1):
+            (x0, y0), (x1, y1) = pts[k], pts[k + 1]
+            L = math.hypot(x1 - x0, y1 - y0)
+            a = math.degrees(math.atan2(x1 - x0, y0 - y1))
+            B(f"Crack{k}", (0.09, L + 0.06, 0.05), ((x0 + x1) / 2, (y0 + y1) / 2, 0), dk, root, bevel=0.0, rot=(0, -a, 0))
+        B("CrackBranch", (0.07, 0.45, 0.05), (-0.2, -0.95, 0), dk, root, bevel=0.0, rot=(0, -40, 0))
+
     def clock_min(root):
         B("MinHand", (0.22, 2.1, 0.08), (0, 0.95, 0.0), INK(), root, bevel=0.0)
 
@@ -563,9 +649,11 @@ def props(only=None):
 
     items = {"tiny_door": tiny_door, "tiny_door_open": tiny_door_open, "gear": gear_fixed, "crank": crank, "crown": crown,
              "ladder": ladder, "brick": brick, "rubble": rubble, "shingle": shingle, "hoop": hoop, "bus_seat": bus_seat,
-             "gold_wave": gold_wave, "clock_min": clock_min, "clock_hr": clock_hr}
+             "gold_wave": gold_wave, "clock_min": clock_min, "clock_hr": clock_hr, "milk": milk, "juice": juice, "bench": bench,
+             "chalk": chalk, "chalk_up": chalk_up, "bump": bump, "sign": sign, "long_arm": long_arm, "monkey_bars": monkey_bars, "bell_crack": bell_crack}
     for ch in "BLOK":
         items[f"letter_{ch}"] = (lambda c_: (lambda root: letter(root, c_)))(ch)
+    items["nameplate"] = lambda root: letter(root, "SHORT KING")   # the empty slot's plaque lights up (real font)
     for nm, fn in items.items():
         if only and nm not in only:
             continue

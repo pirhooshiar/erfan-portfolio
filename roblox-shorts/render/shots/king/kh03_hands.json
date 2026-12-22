@@ -1,0 +1,437 @@
+{
+ "name": "kh03_hands",
+ "duration": 1.8,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "king/street",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 34.04,
+ "t_end": 35.54,
+ "saturation": 0.1,
+ "setStrip": "^KaiRoofMid",
+ "actors": [
+  {
+   "id": "kai",
+   "asset": "cast/v2/kai",
+   "wear": {
+    "skin": "#e9b48f",
+    "hair": "#eef0f4",
+    "hairTip": "#c9d4e6",
+    "hairRough": 0.7,
+    "acc": "#f08a1e",
+    "acc2": "#17181d",
+    "top": {
+     "style": "tee",
+     "color": "#f4f4f2",
+     "trim": "#e6e6e2"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#2c313b",
+     "hem": "#2a2f38"
+    },
+    "shoes": {
+     "color": "#f08a1e",
+     "sole": "#f6f2ea",
+     "toe": "#ff9d3a",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#3a4a6a",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    30.0,
+    0,
+    9.0
+   ],
+   "rotY": -20,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "shrug"
+    },
+    {
+     "t": 0.17,
+     "pose": "carry",
+     "blend": 0.15
+    },
+    {
+     "t": 0.34,
+     "pose": "shrug",
+     "blend": 0.15
+    },
+    {
+     "t": 0.51,
+     "pose": "carry",
+     "blend": 0.15
+    },
+    {
+     "t": 0.68,
+     "pose": "shrug",
+     "blend": 0.15
+    },
+    {
+     "t": 0.85,
+     "pose": "carry",
+     "blend": 0.15
+    },
+    {
+     "t": 1.02,
+     "pose": "shrug",
+     "blend": 0.15
+    },
+    {
+     "t": 1.19,
+     "pose": "carry",
+     "blend": 0.15
+    },
+    {
+     "t": 1.36,
+     "pose": "shrug",
+     "blend": 0.15
+    },
+    {
+     "t": 1.53,
+     "pose": "carry",
+     "blend": 0.15
+    },
+    {
+     "t": 1.7,
+     "pose": "shrug",
+     "blend": 0.15
+    },
+    {
+     "t": 1.87,
+     "pose": "carry",
+     "blend": 0.15
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": -12
+    }
+   ],
+   "scale": 1.6,
+   "move": [
+    {
+     "t": -1.0,
+     "pos": [
+      30.0,
+      0.0,
+      9.0
+     ]
+    },
+    {
+     "t": 0.02,
+     "pos": [
+      30.0,
+      0.0,
+      9.0
+     ]
+    },
+    {
+     "t": 0.17,
+     "pos": [
+      30.0,
+      0.071,
+      9.0
+     ]
+    },
+    {
+     "t": 0.19,
+     "pos": [
+      30.0,
+      0.071,
+      9.0
+     ]
+    },
+    {
+     "t": 0.34,
+     "pos": [
+      30.0,
+      0.0,
+      9.0
+     ]
+    },
+    {
+     "t": 0.36,
+     "pos": [
+      30.0,
+      0.0,
+      9.0
+     ]
+    },
+    {
+     "t": 0.51,
+     "pos": [
+      30.0,
+      0.071,
+      9.0
+     ]
+    },
+    {
+     "t": 0.53,
+     "pos": [
+      30.0,
+      0.071,
+      9.0
+     ]
+    },
+    {
+     "t": 0.68,
+     "pos": [
+      30.0,
+      0.0,
+      9.0
+     ]
+    },
+    {
+     "t": 0.7,
+     "pos": [
+      30.0,
+      0.0,
+      9.0
+     ]
+    },
+    {
+     "t": 0.85,
+     "pos": [
+      30.0,
+      0.071,
+      9.0
+     ]
+    },
+    {
+     "t": 0.87,
+     "pos": [
+      30.0,
+      0.071,
+      9.0
+     ]
+    },
+    {
+     "t": 1.02,
+     "pos": [
+      30.0,
+      0.0,
+      9.0
+     ]
+    },
+    {
+     "t": 1.04,
+     "pos": [
+      30.0,
+      0.0,
+      9.0
+     ]
+    },
+    {
+     "t": 1.19,
+     "pos": [
+      30.0,
+      0.071,
+      9.0
+     ]
+    },
+    {
+     "t": 1.21,
+     "pos": [
+      30.0,
+      0.071,
+      9.0
+     ]
+    },
+    {
+     "t": 1.36,
+     "pos": [
+      30.0,
+      0.0,
+      9.0
+     ]
+    },
+    {
+     "t": 1.38,
+     "pos": [
+      30.0,
+      0.0,
+      9.0
+     ]
+    },
+    {
+     "t": 1.53,
+     "pos": [
+      30.0,
+      0.071,
+      9.0
+     ]
+    },
+    {
+     "t": 1.55,
+     "pos": [
+      30.0,
+      0.071,
+      9.0
+     ]
+    },
+    {
+     "t": 1.7,
+     "pos": [
+      30.0,
+      0.0,
+      9.0
+     ]
+    },
+    {
+     "t": 1.72,
+     "pos": [
+      30.0,
+      0.0,
+      9.0
+     ]
+    },
+    {
+     "t": 1.87,
+     "pos": [
+      30.0,
+      0.071,
+      9.0
+     ]
+    },
+    {
+     "t": 99,
+     "pos": [
+      30.0,
+      0.071,
+      9.0
+     ]
+    }
+   ],
+   "gait": false,
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "squint_laugh"
+    }
+   ]
+  },
+  {
+   "id": "leo",
+   "asset": "cast/v2/leo",
+   "wear": {
+    "skin": "#8d5a3b",
+    "hair": "#2a180f",
+    "hairTip": null,
+    "hairRough": 0.8,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#8ad13a",
+     "string": "#f3efe6",
+     "cuff": "#79bd2f"
+    },
+    "pants": {
+     "style": "track",
+     "color": "#6c7280",
+     "trim": "#6c7280"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#f2f2f2",
+     "toe": "#ffffff",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#5a3418",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    24.5,
+    0,
+    13.9
+   ],
+   "rotY": 131.7,
+   "blink": true,
+   "idle": 1.0,
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 25
+    }
+   ],
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "skeptical"
+    },
+    {
+     "t": 1.11,
+     "face": "cringe"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     24.0,
+     3.0,
+     24.0
+    ],
+    "target": [
+     29.0,
+     7.0,
+     9.0
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 1.8,
+    "pos": [
+     24.49,
+     3.39,
+     22.53
+    ],
+    "target": [
+     29.0,
+     7.0,
+     9.0
+    ],
+    "fov": 50,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.1,
+  "focus": "kai.Head",
+  "bokeh": 0
+ }
+}

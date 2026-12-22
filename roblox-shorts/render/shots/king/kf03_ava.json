@@ -1,0 +1,118 @@
+{
+ "name": "kf03_ava",
+ "duration": 1.02,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "king/square",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 26.18,
+ "t_end": 26.9,
+ "saturation": 0.1,
+ "actors": [
+  {
+   "id": "ava",
+   "asset": "cast/v2/nova",
+   "wear": {
+    "skin": "#f0c7a6",
+    "hair": "#3a2216",
+    "hairTip": "#ffb63a",
+    "hairRough": 0.7,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#fff4e0",
+     "trim": "#f0e2c8"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#22252c"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#f2f2f2",
+     "toe": "#ffffff",
+     "stripe": "#ffb63a",
+     "lace": "#ffb63a"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#2f8f6a",
+     "freckles": false,
+     "lashes": true
+    }
+   },
+   "pos": [
+    -5.8,
+    0,
+    0.0
+   ],
+   "rotY": 30,
+   "blink": true,
+   "idle": 1.0,
+   "look": [
+    {
+     "t": 0,
+     "yaw": 20,
+     "pitch": -35
+    }
+   ],
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "scale": 1.5,
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "skeptical"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "ava.Head",
+    "off": [
+     0.0,
+     -0.6,
+     0.0
+    ],
+    "orbit": [
+     40,
+     -12,
+     9.75
+    ],
+    "fov": 40
+   },
+   {
+    "t": 1.02,
+    "look": "ava.Head",
+    "off": [
+     0.0,
+     -0.6,
+     0.0
+    ],
+    "orbit": [
+     40,
+     -12,
+     7.95
+    ],
+    "fov": 40,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.08,
+  "focus": "ava.Head",
+  "bokeh": 0
+ }
+}

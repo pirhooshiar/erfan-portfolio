@@ -1,0 +1,325 @@
+{
+ "name": "kr02_mysize",
+ "duration": 1.74,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "king/square",
+ "light": "night_town",
+ "ground": false,
+ "dress": false,
+ "t_start": 69.6,
+ "t_end": 71.04,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -14,
+    8.4,
+    -2
+   ],
+   "color": "#ffc070",
+   "intensity": 40,
+   "dist": 24
+  },
+  {
+   "pos": [
+    14,
+    8.4,
+    -2
+   ],
+   "color": "#ffc070",
+   "intensity": 40,
+   "dist": 24
+  },
+  {
+   "pos": [
+    0,
+    6,
+    6
+   ],
+   "color": "#5ad8e8",
+   "intensity": 18,
+   "dist": 26
+  },
+  {
+   "pos": [
+    0,
+    8.6,
+    -16.5
+   ],
+   "color": "#ffd080",
+   "intensity": 30,
+   "dist": 18
+  }
+ ],
+ "props": [
+  {
+   "id": "bell",
+   "asset": "honey/bell",
+   "pos": [
+    0.0,
+    9.5,
+    -22.0
+   ],
+   "rot": [
+    0,
+    0,
+    32.0
+   ],
+   "size": 1.4
+  },
+  {
+   "id": "crk",
+   "asset": "king/bell_crack",
+   "pos": [
+    0.795,
+    8.228,
+    -20.68
+   ],
+   "rot": [
+    0,
+    0,
+    32.0
+   ]
+  },
+  {
+   "id": "rb1",
+   "asset": "king/rubble",
+   "pos": [
+    6.25,
+    0,
+    -15.6
+   ],
+   "rot": [
+    0,
+    10,
+    0
+   ],
+   "size": 1.25
+  },
+  {
+   "id": "rb2",
+   "asset": "king/rubble",
+   "pos": [
+    8.85,
+    0,
+    -15.0
+   ],
+   "rot": [
+    0,
+    -30,
+    0
+   ],
+   "size": 0.9
+  },
+  {
+   "id": "br_a",
+   "asset": "king/brick",
+   "pos": [
+    -2.0,
+    0.3,
+    -12.6
+   ],
+   "rot": [
+    90,
+    30,
+    0
+   ]
+  },
+  {
+   "id": "br_b",
+   "asset": "king/brick",
+   "pos": [
+    3.4,
+    0.3,
+    -11.2
+   ],
+   "rot": [
+    90,
+    70,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "leo",
+   "asset": "cast/v2/leo",
+   "wear": {
+    "skin": "#8d5a3b",
+    "hair": "#2a180f",
+    "hairTip": null,
+    "hairRough": 0.8,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#8ad13a",
+     "string": "#f3efe6",
+     "cuff": "#79bd2f"
+    },
+    "pants": {
+     "style": "track",
+     "color": "#6c7280",
+     "trim": "#6c7280"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#f2f2f2",
+     "toe": "#ffffff",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#5a3418",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -4.2,
+    0,
+    -7.5
+   ],
+   "rotY": 160,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "hands_hips"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 15
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "smirk_cool"
+    }
+   ]
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 7,
+   "n": 16,
+   "area": [
+    -16,
+    -10,
+    16,
+    14
+   ],
+   "face": [
+    0,
+    -22
+   ],
+   "poses": [
+    "stand",
+    "sad"
+   ],
+   "faces": [
+    "teary",
+    "sob",
+    "sweat_nervous"
+   ],
+   "pitch": -4,
+   "bodies": [
+    "cast/crowd_02",
+    "cast/crowd_03",
+    "cast/crowd_04",
+    "cast/crowd_05",
+    "cast/crowd_06",
+    "cast/crowd_07",
+    "cast/crowd_08",
+    "cast/crowd_09",
+    "cast/crowd_10",
+    "cast/crowd_12"
+   ],
+   "spacing": 6.6,
+   "avoid": [
+    [
+     0,
+     -12,
+     4.5
+    ],
+    [
+     0,
+     2,
+     5
+    ],
+    [
+     -4.2,
+     -7.5,
+     4.5
+    ],
+    [
+     -4.2,
+     -1.5,
+     3.5
+    ],
+    [
+     -6.25,
+     -10,
+     6
+    ],
+    [
+     1.5,
+     -10,
+     3
+    ]
+   ],
+   "scale": [
+    1.45,
+    1.7
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -4.2,
+     2.2,
+     -1.0
+    ],
+    "target": [
+     -4.2,
+     5.4,
+     -7.5
+    ],
+    "fov": 52,
+    "roll": 0
+   },
+   {
+    "t": 1.74,
+    "pos": [
+     -4.2,
+     2.64,
+     -1.9
+    ],
+    "target": [
+     -4.2,
+     5.4,
+     -7.5
+    ],
+    "fov": 52,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.08,
+  "focus": "leo.Head",
+  "bokeh": 0
+ }
+}

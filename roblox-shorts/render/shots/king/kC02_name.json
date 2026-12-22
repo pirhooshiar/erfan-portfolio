@@ -1,0 +1,135 @@
+{
+ "name": "kC02_name",
+ "duration": 1.02,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "king/tower_in",
+ "light": "lair",
+ "ground": false,
+ "dress": false,
+ "t_start": 107.74,
+ "t_end": 108.46,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    40,
+    10,
+    0
+   ],
+   "color": "#ffc070",
+   "intensity": 40,
+   "dist": 26
+  },
+  {
+   "pos": [
+    32,
+    6,
+    0
+   ],
+   "color": "#ffd34d",
+   "intensity": 22,
+   "dist": 12
+  }
+ ],
+ "props": [
+  {
+   "id": "plate",
+   "asset": "king/nameplate",
+   "pos": [
+    30.8,
+    3.05,
+    4.8
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      30.8,
+      3.05,
+      4.8
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ]
+    },
+    {
+     "t": 9,
+     "pos": [
+      30.8,
+      3.05,
+      4.8
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ]
+    }
+   ],
+   "size": 0.6
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.1,
+   "pos": [
+    30.85,
+    3.3,
+    4.8
+   ],
+   "color": "#ffd34d",
+   "n": 22,
+   "size": 0.1,
+   "spread": 1.0,
+   "life": 0.8
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     38.95,
+     3.5,
+     4.8
+    ],
+    "target": [
+     30.45,
+     3.2,
+     4.8
+    ],
+    "fov": 40,
+    "roll": 0
+   },
+   {
+    "t": 1.02,
+    "pos": [
+     37.75,
+     3.46,
+     4.8
+    ],
+    "target": [
+     30.45,
+     3.2,
+     4.8
+    ],
+    "fov": 40,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.05,
+  "bokeh": 0
+ }
+}

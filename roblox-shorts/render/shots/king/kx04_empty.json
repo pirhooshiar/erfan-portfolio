@@ -1,0 +1,101 @@
+{
+ "name": "kx04_empty",
+ "duration": 1.06,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "king/tower_in",
+ "light": "lair",
+ "ground": false,
+ "dress": false,
+ "t_start": 91.46,
+ "t_end": 92.22,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    40,
+    10,
+    0
+   ],
+   "color": "#ffc070",
+   "intensity": 40,
+   "dist": 26
+  },
+  {
+   "pos": [
+    32,
+    6,
+    0
+   ],
+   "color": "#ffd34d",
+   "intensity": 22,
+   "dist": 12
+  },
+  {
+   "pos": [
+    31.65,
+    3.3,
+    4.8
+   ],
+   "color": "#ffd34d",
+   "intensity": 10,
+   "dist": 5,
+   "accent": true
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.2,
+   "pos": [
+    30.85,
+    3.9,
+    4.8
+   ],
+   "color": "#ffd34d",
+   "n": 14,
+   "size": 0.09,
+   "spread": 0.6,
+   "life": 0.9
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     34.95,
+     4.0,
+     4.3
+    ],
+    "target": [
+     30.45,
+     3.3,
+     4.8
+    ],
+    "fov": 40,
+    "roll": 0
+   },
+   {
+    "t": 1.06,
+    "pos": [
+     33.38,
+     3.76,
+     4.47
+    ],
+    "target": [
+     30.45,
+     3.3,
+     4.8
+    ],
+    "fov": 40,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.05,
+  "bokeh": 0
+ }
+}

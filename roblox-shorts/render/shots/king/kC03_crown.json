@@ -1,0 +1,278 @@
+{
+ "name": "kC03_crown",
+ "duration": 1.88,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "king/tower_in",
+ "light": "lair",
+ "ground": false,
+ "dress": false,
+ "t_start": 108.46,
+ "t_end": 110.04,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    40,
+    10,
+    0
+   ],
+   "color": "#ffc070",
+   "intensity": 40,
+   "dist": 26
+  },
+  {
+   "pos": [
+    32,
+    6,
+    0
+   ],
+   "color": "#ffd34d",
+   "intensity": 22,
+   "dist": 12
+  }
+ ],
+ "props": [
+  {
+   "id": "plate",
+   "asset": "king/nameplate",
+   "pos": [
+    30.8,
+    3.05,
+    4.8
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      30.8,
+      3.05,
+      4.8
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ]
+    },
+    {
+     "t": 9,
+     "pos": [
+      30.8,
+      3.05,
+      4.8
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ]
+    }
+   ],
+   "size": 0.6
+  },
+  {
+   "id": "crownf",
+   "asset": "king/crown",
+   "pos": [
+    31.05,
+    4.3,
+    4.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      31.05,
+      4.3,
+      4.8
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.765,
+     "pos": [
+      34.7,
+      7.2,
+      3.4
+     ],
+     "rot": [
+      0,
+      180,
+      0
+     ]
+    },
+    {
+     "t": 1.53,
+     "pos": [
+      36.7,
+      5.35,
+      3.0
+     ],
+     "rot": [
+      -8,
+      270,
+      0
+     ]
+    },
+    {
+     "t": 2.88,
+     "pos": [
+      36.7,
+      5.35,
+      3.0
+     ],
+     "rot": [
+      -8,
+      270,
+      0
+     ]
+    }
+   ],
+   "size": 0.95
+  }
+ ],
+ "actors": [
+  {
+   "id": "leo",
+   "asset": "cast/v2/leo",
+   "wear": {
+    "skin": "#8d5a3b",
+    "hair": "#2a180f",
+    "hairTip": null,
+    "hairRough": 0.8,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#8ad13a",
+     "string": "#f3efe6",
+     "cuff": "#79bd2f"
+    },
+    "pants": {
+     "style": "track",
+     "color": "#6c7280",
+     "trim": "#6c7280"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#f2f2f2",
+     "toe": "#ffffff",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#5a3418",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    36.7,
+    0,
+    3.0
+   ],
+   "rotY": -100,
+   "blink": true,
+   "idle": 1.0,
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 30
+    },
+    {
+     "t": 1.5299999999999998,
+     "yaw": 0,
+     "pitch": 5
+    }
+   ],
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "starry"
+    },
+    {
+     "t": 1.21,
+     "face": "sparkle_eyes"
+    }
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": 1.53,
+   "pos": [
+    36.7,
+    5.6,
+    3.0
+   ],
+   "color": "#ffd34d",
+   "n": 50,
+   "size": 0.16,
+   "spread": 1.8,
+   "life": 1.1
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     32.2,
+     4.6,
+     6.5
+    ],
+    "target": [
+     36.7,
+     5.6,
+     3.0
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 1.88,
+    "pos": [
+     32.82,
+     4.74,
+     6.02
+    ],
+    "target": [
+     36.7,
+     5.6,
+     3.0
+    ],
+    "fov": 50,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.06,
+  "bokeh": 0
+ }
+}

@@ -1,0 +1,1065 @@
+{
+ "name": "king",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "lines": [
+  "In this town, on your eleventh birthday, you wake up over six feet tall. I woke up four foot two.",
+  "Now everybody calls me Short King. Worst part? Ava, the girl I like, only likes guys over six feet. So I did the only thing I could. I locked in.",
+  "Day one, two hours hanging from the monkey bars. My arms got longer. Just my arms.",
+  "Day two, nine milks. Grew zero inches. Learned where every bathroom in town is.",
+  "Day three, I slept standing up. Woke up on the floor. With a bump.",
+  "In every photo, I'm on tiptoes. In every photo, I fall over. Ava gave me minus a thousand aura.",
+  "Mom marks my height on the doorframe every Sunday. The chalk marks are going down.",
+  "Meanwhile, Kai hit six foot seven. Don't say it. He said it. He's still doing the hands.",
+  "The growth bell hangs low over the school gate. Rex bonks it daily, to look cool. DONG.",
+  "Under the bell tower there's a tiny door. The sign says, \"Crank inside. Only a short kid can reach it.\"",
+  "Theo's my best friend. The last kid at eye level. He turns eleven tonight.",
+  "He said, \"If I don't grow, we're both short kings. Fine by me.\"",
+  "He's wanted to dunk since he was five. Not fine by him.",
+  "Last glow-up workout. I bench-pressed a juice box. Theo spotted me.",
+  "Eleven fifty. The whole town came to watch Theo grow.",
+  "Rex walked under the bell one last time. DONG.",
+  "The bell cracked. Bricks rained. The bell jammed sideways.",
+  "No ring at midnight, nobody grows. Not Theo. Not anyone. Ever.",
+  "\"We're so cooked,\" said Kai. With a brick on his head.",
+  "For one second, I thought, good. Now everybody stays my size.",
+  "Then I saw Theo's face.",
+  "The big door was buried. Only the tiny door was left.",
+  "Rex tried first. Stuck at the shoulders. Legs kicking.",
+  "Zack tried. Kai tried. Mia tried backwards. Somehow worse.",
+  "Then the whole town turned around. And looked down. At me.",
+  "At the top, a giant gear. And the crank. Exactly short-kid height.",
+  "On the wall, little gold crowns. A sign: \"The Short Kings.\" One every hundred years. One empty spot.",
+  "Eleven fifty-nine. I grabbed the crank. It wouldn't move.",
+  "But two hours on the monkey bars doesn't make you tall. It makes you strong.",
+  "I locked in. It turned. The bell swung straight. Midnight. DONG.",
+  "Gold sparkles rolled over town. Theo stretched. Five feet... six feet... six foot three.",
+  "The empty spot lit up. Short King. A crown floated onto my head.",
+  "Theo was the tallest kid in town. First thing he did? Knelt down. \"Still eye level.\"",
+  "Rex, still stuck in the door, saw my crown. \"Short King.\" And he bowed. Kind of.",
+  "Then Ava walked over. Looked at the crown. \"Okay. Short kings are kind of cool.\" Plus a thousand aura.",
+  "That night, Mom checked the doorframe. The chalk mark went up. Half an inch. It was the crown.",
+  "Because somebody has to stay short. Or nobody in this town ever grows.",
+  "So when new kids ask me why I wear a crown, I just tell them,"
+ ],
+ "voice": {
+  "segments": [
+   [
+    0.0,
+    132.284
+   ]
+  ]
+ },
+ "shots": [
+  {
+   "file": "ka01_hook.mp4",
+   "dur": 0.9333,
+   "in": "cut"
+  },
+  {
+   "file": "ka02_bed.mp4",
+   "dur": 1.0334,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "ka03_giant.mp4",
+   "dur": 1.3666,
+   "in": "cut"
+  },
+  {
+   "file": "ka04_me.mp4",
+   "dur": 1.1,
+   "in": "cut"
+  },
+  {
+   "file": "kb01_shortking.mp4",
+   "dur": 2.1,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "kb02_ava.mp4",
+   "dur": 1.2334,
+   "in": "cut"
+  },
+  {
+   "file": "kb03_six.mp4",
+   "dur": 1.5333,
+   "in": "cut"
+  },
+  {
+   "file": "kb04_could.mp4",
+   "dur": 1.2667,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "kb05_locked.mp4",
+   "dur": 0.5666,
+   "in": "cut"
+  },
+  {
+   "file": "kb06_huss.mp4",
+   "dur": 0.8334,
+   "in": "cut"
+  },
+  {
+   "file": "kc01_day1.mp4",
+   "dur": 1.1,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "kc02_hours.mp4",
+   "dur": 1.1,
+   "in": "cut"
+  },
+  {
+   "file": "kc03_longer.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "kc04_justarms.mp4",
+   "dur": 0.7666,
+   "in": "cut"
+  },
+  {
+   "file": "kd01_day2.mp4",
+   "dur": 0.7,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "kd02_milks.mp4",
+   "dur": 0.6667,
+   "in": "cut"
+  },
+  {
+   "file": "kd03_zero.mp4",
+   "dur": 0.9333,
+   "in": "cut"
+  },
+  {
+   "file": "kd04_bathroom.mp4",
+   "dur": 1.8334,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "ke01_day3.mp4",
+   "dur": 1.5,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "ke02_floor.mp4",
+   "dur": 0.9666,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "ke03_bump.mp4",
+   "dur": 0.5334,
+   "in": "cut"
+  },
+  {
+   "file": "kf01_tiptoe.mp4",
+   "dur": 1.7,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "kf02_fall.mp4",
+   "dur": 1.4,
+   "in": "cut"
+  },
+  {
+   "file": "kf03_ava.mp4",
+   "dur": 0.7333,
+   "in": "cut"
+  },
+  {
+   "file": "kf04_aura.mp4",
+   "dur": 1.2667,
+   "in": "cut"
+  },
+  {
+   "file": "kg01_mom.mp4",
+   "dur": 1.5666,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "kg02_mark.mp4",
+   "dur": 0.6667,
+   "in": "cut"
+  },
+  {
+   "file": "kg03_down.mp4",
+   "dur": 1.3333,
+   "in": "cut"
+  },
+  {
+   "file": "kh01_kai.mp4",
+   "dur": 1.7334,
+   "in": "cut"
+  },
+  {
+   "file": "kh02_dontsay.mp4",
+   "dur": 0.5666,
+   "in": "cut"
+  },
+  {
+   "file": "kh03_hands.mp4",
+   "dur": 1.5,
+   "in": "cut"
+  },
+  {
+   "file": "ki01_bell.mp4",
+   "dur": 2.0,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "ki02_rex.mp4",
+   "dur": 1.0667,
+   "in": "cut"
+  },
+  {
+   "file": "ki03_dong.mp4",
+   "dur": 1.2667,
+   "in": "cut"
+  },
+  {
+   "file": "kj01_tiny.mp4",
+   "dur": 1.7,
+   "in": "cut"
+  },
+  {
+   "file": "kj02_sign.mp4",
+   "dur": 1.6,
+   "in": "cut"
+  },
+  {
+   "file": "kj03_reach.mp4",
+   "dur": 1.2333,
+   "in": "cut"
+  },
+  {
+   "file": "kk01_theo.mp4",
+   "dur": 0.9667,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "kk02_eye.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "kk03_tonight.mp4",
+   "dur": 0.9333,
+   "in": "cut"
+  },
+  {
+   "file": "kk04_said.mp4",
+   "dur": 2.0333,
+   "in": "cut"
+  },
+  {
+   "file": "kk05_fine.mp4",
+   "dur": 0.6,
+   "in": "cut"
+  },
+  {
+   "file": "kk06_dunk.mp4",
+   "dur": 1.5,
+   "in": "cut"
+  },
+  {
+   "file": "kk07_notfine.mp4",
+   "dur": 0.9334,
+   "in": "cut"
+  },
+  {
+   "file": "kl01_workout.mp4",
+   "dur": 1.0333,
+   "in": "cut"
+  },
+  {
+   "file": "kl02_juice.mp4",
+   "dur": 1.2,
+   "in": "cut"
+  },
+  {
+   "file": "kl03_spotted.mp4",
+   "dur": 0.8333,
+   "in": "cut"
+  },
+  {
+   "file": "km01_clock.mp4",
+   "dur": 0.6667,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "km02_town.mp4",
+   "dur": 1.7333,
+   "in": "cut"
+  },
+  {
+   "file": "kn01_rex.mp4",
+   "dur": 1.0334,
+   "in": "cut"
+  },
+  {
+   "file": "kn02_dong.mp4",
+   "dur": 1.3,
+   "in": "cut"
+  },
+  {
+   "file": "ko01_crack.mp4",
+   "dur": 0.7666,
+   "in": "cut"
+  },
+  {
+   "file": "ko02_bricks.mp4",
+   "dur": 0.7334,
+   "in": "cut"
+  },
+  {
+   "file": "ko03_jammed.mp4",
+   "dur": 1.3,
+   "in": "cut"
+  },
+  {
+   "file": "kp01_noring.mp4",
+   "dur": 0.8333,
+   "in": "cut"
+  },
+  {
+   "file": "kp02_nobody.mp4",
+   "dur": 0.7667,
+   "in": "cut"
+  },
+  {
+   "file": "kp03_theo.mp4",
+   "dur": 0.6,
+   "in": "cut"
+  },
+  {
+   "file": "kp04_ever.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "kq01_cooked.mp4",
+   "dur": 1.2333,
+   "in": "cut"
+  },
+  {
+   "file": "kq02_brick.mp4",
+   "dur": 0.9333,
+   "in": "cut"
+  },
+  {
+   "file": "kr01_good.mp4",
+   "dur": 1.2667,
+   "in": "cut"
+  },
+  {
+   "file": "kr02_mysize.mp4",
+   "dur": 1.4333,
+   "in": "cut"
+  },
+  {
+   "file": "kr03_face.mp4",
+   "dur": 1.1334,
+   "in": "cut"
+  },
+  {
+   "file": "ks01_buried.mp4",
+   "dur": 1.0333,
+   "in": "cut"
+  },
+  {
+   "file": "ks02_tinydoor.mp4",
+   "dur": 1.3667,
+   "in": "cut"
+  },
+  {
+   "file": "kt01_rexfirst.mp4",
+   "dur": 1.1,
+   "in": "cut"
+  },
+  {
+   "file": "kt02_stuck.mp4",
+   "dur": 0.9,
+   "in": "cut"
+  },
+  {
+   "file": "kt03_kicking.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  },
+  {
+   "file": "ku01_zack.mp4",
+   "dur": 0.7333,
+   "in": "cut"
+  },
+  {
+   "file": "ku02_kai.mp4",
+   "dur": 0.7667,
+   "in": "cut"
+  },
+  {
+   "file": "ku03_mia.mp4",
+   "dur": 1.1,
+   "in": "cut"
+  },
+  {
+   "file": "ku04_worse.mp4",
+   "dur": 0.8333,
+   "in": "cut"
+  },
+  {
+   "file": "kv01_turned.mp4",
+   "dur": 1.4333,
+   "in": "cut"
+  },
+  {
+   "file": "kv02_lookdown.mp4",
+   "dur": 1.2667,
+   "in": "cut"
+  },
+  {
+   "file": "kw01_top.mp4",
+   "dur": 1.3667,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "kw02_crank.mp4",
+   "dur": 0.6,
+   "in": "cut"
+  },
+  {
+   "file": "kw03_height.mp4",
+   "dur": 1.3,
+   "in": "cut"
+  },
+  {
+   "file": "kx01_crowns.mp4",
+   "dur": 1.8666,
+   "in": "cut"
+  },
+  {
+   "file": "kx02_sign.mp4",
+   "dur": 1.5,
+   "in": "cut"
+  },
+  {
+   "file": "kx03_hundred.mp4",
+   "dur": 1.3334,
+   "in": "cut"
+  },
+  {
+   "file": "kx04_empty.mp4",
+   "dur": 0.7666,
+   "in": "cut"
+  },
+  {
+   "file": "ky01_1159.mp4",
+   "dur": 1.0667,
+   "in": "cut"
+  },
+  {
+   "file": "ky02_grab.mp4",
+   "dur": 0.8333,
+   "in": "cut"
+  },
+  {
+   "file": "ky03_wontmove.mp4",
+   "dur": 0.7,
+   "in": "cut"
+  },
+  {
+   "file": "kz01_bars.mp4",
+   "dur": 1.3,
+   "in": "whip"
+  },
+  {
+   "file": "kz02_tall.mp4",
+   "dur": 0.9667,
+   "in": "cut"
+  },
+  {
+   "file": "kz03_strong.mp4",
+   "dur": 0.9667,
+   "in": "whip"
+  },
+  {
+   "file": "kA01_locked.mp4",
+   "dur": 1.4333,
+   "in": "cut"
+  },
+  {
+   "file": "kA02_turned.mp4",
+   "dur": 0.5667,
+   "in": "cut"
+  },
+  {
+   "file": "kA03_swung.mp4",
+   "dur": 1.1,
+   "in": "whip"
+  },
+  {
+   "file": "kA04_dong.mp4",
+   "dur": 1.1,
+   "in": "cut"
+  },
+  {
+   "file": "kB01_wave.mp4",
+   "dur": 1.5333,
+   "in": "cut"
+  },
+  {
+   "file": "kB02_stretch.mp4",
+   "dur": 0.8333,
+   "in": "cut"
+  },
+  {
+   "file": "kB03_five.mp4",
+   "dur": 0.6,
+   "in": "cut"
+  },
+  {
+   "file": "kB04_six.mp4",
+   "dur": 0.7334,
+   "in": "cut"
+  },
+  {
+   "file": "kB05_63.mp4",
+   "dur": 0.6,
+   "in": "cut"
+  },
+  {
+   "file": "kC01_lit.mp4",
+   "dur": 1.1666,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "kC02_name.mp4",
+   "dur": 0.7334,
+   "in": "cut"
+  },
+  {
+   "file": "kC03_crown.mp4",
+   "dur": 1.5666,
+   "in": "cut"
+  },
+  {
+   "file": "kD01_tallest.mp4",
+   "dur": 1.5334,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "kD02_knelt.mp4",
+   "dur": 1.5,
+   "in": "cut"
+  },
+  {
+   "file": "kD03_eye.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  },
+  {
+   "file": "kE01_rex.mp4",
+   "dur": 1.5,
+   "in": "cut"
+  },
+  {
+   "file": "kE02_shortking.mp4",
+   "dur": 1.5333,
+   "in": "cut"
+  },
+  {
+   "file": "kE03_bowed.mp4",
+   "dur": 1.2,
+   "in": "cut"
+  },
+  {
+   "file": "kF01_ava.mp4",
+   "dur": 1.0333,
+   "in": "cut"
+  },
+  {
+   "file": "kF02_crown.mp4",
+   "dur": 0.7334,
+   "in": "cut"
+  },
+  {
+   "file": "kF03_okay.mp4",
+   "dur": 1.5666,
+   "in": "cut"
+  },
+  {
+   "file": "kF04_plus.mp4",
+   "dur": 1.1667,
+   "in": "cut"
+  },
+  {
+   "file": "kG01_mom.mp4",
+   "dur": 1.5667,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "kG02_up.mp4",
+   "dur": 1.5,
+   "in": "cut"
+  },
+  {
+   "file": "kG03_crown.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  },
+  {
+   "file": "kH01_stay.mp4",
+   "dur": 1.3666,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "kH02_grows.mp4",
+   "dur": 1.9,
+   "in": "cut"
+  },
+  {
+   "file": "kI01_newkids.mp4",
+   "dur": 1.1,
+   "in": "cut"
+  },
+  {
+   "file": "kI02_tell.mp4",
+   "dur": 1.4667,
+   "in": "cut"
+  }
+ ],
+ "tail": 0.0,
+ "sfx": [
+  {
+   "kind": "chime",
+   "t": 2.63,
+   "vol": 0.4
+  },
+  {
+   "kind": "ting",
+   "t": 5.68,
+   "vol": 0.4
+  },
+  {
+   "kind": "ting",
+   "t": 6.6,
+   "vol": 0.35
+  },
+  {
+   "kind": "click",
+   "t": 12.06,
+   "vol": 0.4
+  },
+  {
+   "kind": "ting",
+   "t": 14.86,
+   "vol": 0.4
+  },
+  {
+   "kind": "click",
+   "t": 16.02,
+   "vol": 0.4
+  },
+  {
+   "kind": "ting",
+   "t": 17.6,
+   "vol": 0.35
+  },
+  {
+   "kind": "click",
+   "t": 20.14,
+   "vol": 0.4
+  },
+  {
+   "kind": "click",
+   "t": 22.2,
+   "vol": 0.6
+  },
+  {
+   "kind": "ting",
+   "t": 22.82,
+   "vol": 0.4
+  },
+  {
+   "kind": "click",
+   "t": 24.44,
+   "vol": 0.5
+  },
+  {
+   "kind": "click",
+   "t": 25.78,
+   "vol": 0.6
+  },
+  {
+   "kind": "ting",
+   "t": 26.98,
+   "vol": 0.45
+  },
+  {
+   "kind": "click",
+   "t": 31.4,
+   "vol": 0.4
+  },
+  {
+   "kind": "click",
+   "t": 32.27,
+   "vol": 0.7
+  },
+  {
+   "kind": "chime",
+   "t": 33.21,
+   "vol": 0.4
+  },
+  {
+   "kind": "chime",
+   "t": 39.44,
+   "vol": 0.6
+  },
+  {
+   "kind": "ting",
+   "t": 41.02,
+   "vol": 0.4
+  },
+  {
+   "kind": "ting",
+   "t": 55.5,
+   "vol": 0.4
+  },
+  {
+   "kind": "chime",
+   "t": 59.82,
+   "vol": 0.65
+  },
+  {
+   "kind": "click",
+   "t": 60.56,
+   "vol": 0.8
+  },
+  {
+   "kind": "click",
+   "t": 61.02,
+   "vol": 0.5
+  },
+  {
+   "kind": "click",
+   "t": 61.16,
+   "vol": 0.5
+  },
+  {
+   "kind": "click",
+   "t": 61.3,
+   "vol": 0.5
+  },
+  {
+   "kind": "click",
+   "t": 61.44,
+   "vol": 0.5
+  },
+  {
+   "kind": "click",
+   "t": 61.58,
+   "vol": 0.5
+  },
+  {
+   "kind": "click",
+   "t": 62.38,
+   "vol": 0.6
+  },
+  {
+   "kind": "click",
+   "t": 67.68,
+   "vol": 0.5
+  },
+  {
+   "kind": "click",
+   "t": 75.74,
+   "vol": 0.55
+  },
+  {
+   "kind": "click",
+   "t": 80.46,
+   "vol": 0.45
+  },
+  {
+   "kind": "ting",
+   "t": 83.24,
+   "vol": 0.45
+  },
+  {
+   "kind": "chime",
+   "t": 88.14,
+   "vol": 0.45
+  },
+  {
+   "kind": "ting",
+   "t": 91.68,
+   "vol": 0.4
+  },
+  {
+   "kind": "ting",
+   "t": 92.3,
+   "vol": 0.4
+  },
+  {
+   "kind": "click",
+   "t": 94.56,
+   "vol": 0.5
+  },
+  {
+   "kind": "click",
+   "t": 100.82,
+   "vol": 0.6
+  },
+  {
+   "kind": "chime",
+   "t": 101.84,
+   "vol": 0.75
+  },
+  {
+   "kind": "chime",
+   "t": 102.64,
+   "vol": 0.5
+  },
+  {
+   "kind": "ting",
+   "t": 104.72,
+   "vol": 0.4
+  },
+  {
+   "kind": "ting",
+   "t": 105.32,
+   "vol": 0.45
+  },
+  {
+   "kind": "ting",
+   "t": 106.04,
+   "vol": 0.5
+  },
+  {
+   "kind": "chime",
+   "t": 107.32,
+   "vol": 0.55
+  },
+  {
+   "kind": "chime",
+   "t": 109.72,
+   "vol": 0.6
+  },
+  {
+   "kind": "ting",
+   "t": 112.44,
+   "vol": 0.4
+  },
+  {
+   "kind": "ting",
+   "t": 117.24,
+   "vol": 0.4
+  },
+  {
+   "kind": "chime",
+   "t": 121.52,
+   "vol": 0.55
+  },
+  {
+   "kind": "ting",
+   "t": 125.02,
+   "vol": 0.45
+  },
+  {
+   "kind": "ting",
+   "t": 131.24,
+   "vol": 0.4
+  }
+ ],
+ "music": {
+  "volume": 0.16,
+  "start": 0
+ },
+ "captions": {
+  "y": 0.6,
+  "size": 104,
+  "colors": {
+   "SHORT": "#ffcd40",
+   "KING": "#ffcd40",
+   "KING.": "#ffcd40",
+   "KINGS": "#ffcd40",
+   "AVA": "#ff9ad0",
+   "THEO": "#8fd8ff",
+   "THEO'S": "#8fd8ff",
+   "KAI": "#ff9a3a",
+   "REX": "#ff6a5a",
+   "ZACK": "#ff6a5a",
+   "MIA": "#7affc8",
+   "BELL": "#ffcd40",
+   "DONG": "#ffcd40",
+   "CRANK": "#ffcd40",
+   "CROWN": "#ffcd40",
+   "CROWNS": "#ffcd40",
+   "GOLD": "#ffcd40",
+   "SIX": "#7affc8",
+   "FEET": "#7affc8",
+   "MIDNIGHT": "#c8b8ff",
+   "TINY": "#7affc8",
+   "DOOR": "#7affc8",
+   "AURA": "#ff9ad0",
+   "LOCKED": "#ff6a5a",
+   "MILKS": "#ffffff",
+   "BRICKS": "#ff9a3a",
+   "BRICK": "#ff9a3a",
+   "COOKED": "#ff6a5a",
+   "STRONG": "#ff6a5a",
+   "GROW": "#7affc8",
+   "GROWS": "#7affc8",
+   "TALL": "#7affc8",
+   "ELEVEN": "#c8b8ff",
+   "GEAR": "#ffcd40"
+  }
+ },
+ "cards": [
+  {
+   "t0": 11.2,
+   "t1": 11.95,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "HUSS x3",
+     "size": 100,
+     "color": "#ff9a3a"
+    }
+   ]
+  },
+  {
+   "t0": 12.01,
+   "t1": 14.06,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "DAY 1",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 15.97,
+   "t1": 17.16,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "DAY 2",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 20.09,
+   "t1": 21.68,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "DAY 3",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 26.93,
+   "t1": 28.12,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "-1000 AURA",
+     "size": 100,
+     "color": "#ff5a5a"
+    }
+   ]
+  },
+  {
+   "t0": 55.45,
+   "t1": 56.68,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "11:50 PM",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 92.25,
+   "t1": 94.02,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "11:59 PM",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 98.75,
+   "t1": 99.45,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "HUSS x3",
+     "size": 100,
+     "color": "#ff9a3a"
+    }
+   ]
+  },
+  {
+   "t0": 121.47,
+   "t1": 122.56,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "+1000 AURA",
+     "size": 100,
+     "color": "#ffcd40"
+    }
+   ]
+  },
+  {
+   "t0": 130.32,
+   "t1": 131.32,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "\ud83d\udccf or \ud83d\udc51?",
+     "size": 110,
+     "color": "#ffffff"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,315 @@
+{
+ "name": "kl01_workout",
+ "duration": 1.34,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "king/street",
+ "light": "golden_hour",
+ "ground": false,
+ "dress": false,
+ "t_start": 52.36,
+ "t_end": 53.4,
+ "saturation": 0.1,
+ "props": [
+  {
+   "id": "bench",
+   "asset": "king/bench",
+   "pos": [
+    -16.0,
+    0,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "pv",
+   "asset": "king/brick",
+   "pos": [
+    -16.0,
+    2.55,
+    2.8
+   ],
+   "rot": [
+    -90,
+    0,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      -16.0,
+      2.55,
+      2.8
+     ],
+     "rot": [
+      -90,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 3.0,
+     "pos": [
+      -16.0,
+      2.55,
+      2.8
+     ],
+     "rot": [
+      -90,
+      0,
+      0
+     ]
+    }
+   ],
+   "size": 0.001
+  },
+  {
+   "id": "hoop",
+   "asset": "king/hoop",
+   "pos": [
+    -16.0,
+    0.0,
+    1.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "leo",
+   "asset": "cast/v2/leo",
+   "wear": {
+    "skin": "#8d5a3b",
+    "hair": "#2a180f",
+    "hairTip": null,
+    "hairRough": 0.8,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#8ad13a",
+     "string": "#f3efe6",
+     "cuff": "#79bd2f"
+    },
+    "pants": {
+     "style": "track",
+     "color": "#6c7280",
+     "trim": "#6c7280"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#f2f2f2",
+     "toe": "#ffffff",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#5a3418",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rotY": 0,
+   "blink": true,
+   "idle": 1.0,
+   "parent": "pv",
+   "poses": [
+    {
+     "t": 0,
+     "pose": "offer"
+    },
+    {
+     "t": 0.32,
+     "pose": "carry",
+     "blend": 0.3
+    },
+    {
+     "t": 0.64,
+     "pose": "offer",
+     "blend": 0.3
+    },
+    {
+     "t": 0.96,
+     "pose": "carry",
+     "blend": 0.3
+    },
+    {
+     "t": 1.28,
+     "pose": "offer",
+     "blend": 0.3
+    },
+    {
+     "t": 1.6,
+     "pose": "carry",
+     "blend": 0.3
+    }
+   ],
+   "props": [
+    {
+     "asset": "king/juice",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -1.95,
+      0.0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "size": 1.0
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "gritted"
+    }
+   ]
+  },
+  {
+   "id": "theo",
+   "asset": "cast/v2/theo",
+   "wear": {
+    "skin": "#c68b62",
+    "hair": "#1c2650",
+    "hairTip": "#3f8cff",
+    "hairRough": 0.7,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#1d1e24",
+     "trim": "#2a2b31"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#2a2d36"
+    },
+    "shoes": {
+     "color": "#1d1e24",
+     "sole": "#ffffff",
+     "toe": "#2a2b31",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#2f5fb0",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -16.0,
+    0,
+    -4.4
+   ],
+   "rotY": 0,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "reach_down"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": -30
+    }
+   ],
+   "move": [
+    {
+     "t": -1.0,
+     "pos": [
+      -16.0,
+      0.112,
+      -4.4
+     ]
+    },
+    {
+     "t": 99,
+     "pos": [
+      -16.0,
+      0.112,
+      -4.4
+     ]
+    }
+   ],
+   "gait": false,
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "determined"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -23.0,
+     4.4,
+     6.5
+    ],
+    "target": [
+     -16.0,
+     2.4,
+     -0.5
+    ],
+    "fov": 48,
+    "roll": 0
+   },
+   {
+    "t": 1.34,
+    "pos": [
+     -22.31,
+     4.2,
+     5.81
+    ],
+    "target": [
+     -16.0,
+     2.4,
+     -0.5
+    ],
+    "fov": 48,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.08,
+  "bokeh": 0
+ },
+ "qc": {
+  "hug": [
+   [
+    "leo",
+    "theo"
+   ]
+  ]
+ }
+}

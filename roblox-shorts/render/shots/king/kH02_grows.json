@@ -1,0 +1,219 @@
+{
+ "name": "kH02_grows",
+ "duration": 2.22,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "king/square",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 127.82,
+ "t_end": 129.74,
+ "saturation": 0.1,
+ "props": [
+  {
+   "id": "bell",
+   "asset": "honey/bell",
+   "pos": [
+    0.0,
+    9.5,
+    -22.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0.0,
+      9.5,
+      -22.0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.7,
+     "pos": [
+      0.0,
+      9.5,
+      -22.0
+     ],
+     "rot": [
+      0,
+      0,
+      6
+     ]
+    },
+    {
+     "t": 1.4,
+     "pos": [
+      0.0,
+      9.5,
+      -22.0
+     ],
+     "rot": [
+      0,
+      0,
+      -5
+     ]
+    },
+    {
+     "t": 2.1,
+     "pos": [
+      0.0,
+      9.5,
+      -22.0
+     ],
+     "rot": [
+      0,
+      0,
+      3
+     ]
+    }
+   ],
+   "size": 1.4
+  },
+  {
+   "id": "cmin",
+   "asset": "king/clock_min",
+   "pos": [
+    0,
+    19.0,
+    -18.25
+   ],
+   "rot": [
+    0,
+    0,
+    180.0
+   ]
+  },
+  {
+   "id": "chr",
+   "asset": "king/clock_hr",
+   "pos": [
+    0,
+    19.0,
+    -18.2
+   ],
+   "rot": [
+    0,
+    0,
+    15.0
+   ]
+  }
+ ],
+ "crowd": [
+  {
+   "seed": 7,
+   "n": 14,
+   "area": [
+    -16,
+    -10,
+    16,
+    14
+   ],
+   "face": [
+    0,
+    -22
+   ],
+   "poses": [
+    "stand",
+    "walk",
+    "cheer_one",
+    "pockets"
+   ],
+   "faces": [
+    "happy",
+    "grin",
+    "smile_small"
+   ],
+   "pitch": -4,
+   "bodies": [
+    "cast/crowd_02",
+    "cast/crowd_03",
+    "cast/crowd_04",
+    "cast/crowd_05",
+    "cast/crowd_06",
+    "cast/crowd_07",
+    "cast/crowd_08",
+    "cast/crowd_09",
+    "cast/crowd_10",
+    "cast/crowd_12"
+   ],
+   "spacing": 6.6,
+   "avoid": [
+    [
+     0,
+     2,
+     5
+    ]
+   ],
+   "scale": [
+    1.45,
+    1.7
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.3,
+   "pos": [
+    0,
+    7.0,
+    -21.0
+   ],
+   "color": "#ffd34d",
+   "n": 20,
+   "size": 0.12,
+   "spread": 2.0,
+   "life": 1.2
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     10.0,
+     14.0,
+     34.0
+    ],
+    "target": [
+     0,
+     9.0,
+     -14.0
+    ],
+    "fov": 52,
+    "roll": 0
+   },
+   {
+    "t": 2.22,
+    "pos": [
+     9.39,
+     13.7,
+     31.08
+    ],
+    "target": [
+     0.0,
+     9.0,
+     -14.0
+    ],
+    "fov": 52,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.06,
+  "bokeh": 0
+ }
+}
