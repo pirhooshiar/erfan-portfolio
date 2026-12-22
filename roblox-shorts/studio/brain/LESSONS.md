@@ -240,3 +240,6 @@ fixes the motion side automatically.
 ## Owner rule (Dec 22): voiceover approval first
 - The owner hears and approves every story's voiceover (and the one-paragraph story) BEFORE any shot is rendered. No render starts on an unapproved voiceover.
 - Honey Cup was rejected after the edit: "makes no sense". The story must be clear to a 9-year-old on one watch, with one simple rule, clear cause and effect, and no side gags that don't move the story.
+
+## Owner rule (Dec 22): stop putting Blokko in everything
+- No "I'm Blokko" line and no Blokko-as-hero by default. The narrator is "I"; the main kid gets a name and look that fit the story (cast v2). Blokko appears only if the owner asks.
