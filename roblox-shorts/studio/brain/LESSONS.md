@@ -256,7 +256,7 @@ fixes the motion side automatically.
 - Escalate: each beat raises the stakes or adds a layer; no wind-down after the climax (end within ~5 s of the payoff, then the loop line).
 - Engagement: one easy either/or question per video (pinned comment + a caption beat near the end, e.g. "👑 or 📏?"). No "comment to unlock", no asking kids for personal info.
 
-## Owner rule (Dec 22): character voices for quoted lines
-- When a character speaks in quotes, that line uses that character's own voice, not the narrator: a house/monster/giant = deep voice (ElevenLabs "Brian" nPczCjzI2devNBz1zQrb, pitched slightly down), a mom/woman = female voice ("Sarah" EXAVITQu4vr4xnSDxMaL), a girl kid = "Jessica" cgSgspJ2msm6clMCkdW9 pitched up ~1.12, a boy kid ≠ narrator = "Liam" TX3LPaxmHKxFdv7VOQHJ pitched up ~1.2, old man = "Bill" pqHfZKP75CvOlQylNhV4. The narrator's own quotes stay Adam.
-- Never use the owner's personal voice clones for characters.
-- Build: narrator take as usual, then render each quoted line separately and splice it over the narrator's span (fit with atempo 0.8–1.25).
+## Owner rule (Dec 22): one special-character voice line per story
+- NOT every character. Only when a special character (the house, a villain, a monster, a giant) has the one important line of the story, that ONE sentence is voiced by them; everything else stays the narrator (Adam).
+- Deep/creepy: ElevenLabs "Brian" nPczCjzI2devNBz1zQrb pitched ~0.88 with a light echo. A woman if the key character is a woman: "Sarah" EXAVITQu4vr4xnSDxMaL. Never the owner's personal voice clones.
+- Splice it over the narrator's span (fit with atempo up to 1.25).
