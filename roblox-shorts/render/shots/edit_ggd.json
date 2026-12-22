@@ -1000,7 +1000,7 @@
  ],
  "card": {
   "t0": 143.94,
-  "y": 0.3,
+  "y": 0.76,
   "lines": [
    {
     "text": "SECRET CODE: GRAYDOOR",
@@ -1013,8 +1013,8 @@
     "color": "#ffffff"
    },
    {
-    "text": "Blokko Hero HQ on Roblox",
-    "size": 44,
+    "text": "saved for when Blokko HQ opens on Roblox",
+    "size": 40,
     "color": "#ffffff"
    }
   ]
