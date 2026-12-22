@@ -372,6 +372,38 @@ LOOKS = {  # mirrors web/scene.js LOOKS.sunny_day (Three.js directions)
                  "rim_dir": [0.6, 0.35, -0.75], "rim_col": "#ff9fc0", "rim_w": 2.0,
                  "fog": "#e8a8a8", "fog_range": [70, 320], "cloud": "#ffe2d4", "cloud_shadow": "#a984b0", "cloud_k": 1.4,
                  "sky_top": "#3a46a0", "sky_hor": "#ffb49e", "sky_k": 1.0, "amb_neutral": 0.55, "amb_col": "#f0d4d0"},
+    # The Small Box (web/scene.js LOOKS of the same names): bold colour at night, never just dark. Night looks keep a
+    # strong character fill (light-linked to the cast) so faces read; snow (white) carries the colour of the key.
+    "xmas_night": {"sun_dir": [-0.45, 0.8, 0.4], "sun_col": "#a8bcff", "sun_w": 1.6, "sky_w": 0.12,
+                   "rim_dir": [0.5, 0.4, -0.75], "rim_col": "#ffbe62", "rim_w": 2.0,
+                   "fog": "#2a2f66", "fog_range": [60, 320], "cloud": "#2a3a70", "cloud_shadow": "#1a2450", "cloud_k": 0.7,
+                   "sky_top": "#0d1a48", "sky_hor": "#3a3f8e", "sky_k": 1.0, "amb_neutral": 0.45, "amb_col": "#6a6aa0",
+                   "fill_w": 2.0, "fill_col": "#ffe8cc"},
+    "frost_dusk": {"sun_dir": [-0.55, 0.4, 0.7], "sun_col": "#ffb898", "sun_w": 3.0, "sky_w": 0.28,
+                   "rim_dir": [0.6, 0.35, -0.75], "rim_col": "#8fb4ff", "rim_w": 1.8,
+                   "fog": "#c88aa8", "fog_range": [70, 330], "cloud": "#e0a0c0", "cloud_shadow": "#7a6aa8", "cloud_k": 1.2,
+                   "sky_top": "#2a2c78", "sky_hor": "#ff9a84", "sky_k": 1.0, "amb_neutral": 0.5, "amb_col": "#d0b0d0",
+                   "fill_w": 1.0, "fill_col": "#ffe4dc"},
+    "frost_night": {"sun_dir": [-0.45, 0.8, 0.4], "sun_col": "#aed8ff", "sun_w": 2.1, "sky_w": 0.14,
+                    "rim_dir": [0.6, 0.35, -0.7], "rim_col": "#6fe4ff", "rim_w": 1.8,
+                    "fog": "#1f4a7a", "fog_range": [60, 300], "cloud": "#2a4a78", "cloud_shadow": "#13284c", "cloud_k": 0.8,
+                    "sky_top": "#071a40", "sky_hor": "#1f5c94", "sky_k": 1.0, "amb_neutral": 0.45, "amb_col": "#5a80b8",
+                    "fill_w": 2.0, "fill_col": "#dcefff"},
+    "frost_storm": {"sun_dir": [-0.45, 0.8, 0.4], "sun_col": "#d2e4ff", "sun_w": 2.6, "sky_w": 0.22,
+                    "rim_dir": [0.6, 0.35, -0.7], "rim_col": "#7fbcff", "rim_w": 1.8,
+                    "fog": "#8aa8dc", "fog_range": [26, 150], "cloud": "#a8bce4", "cloud_shadow": "#5a70a8", "cloud_k": 1.0,
+                    "sky_top": "#2c4282", "sky_hor": "#86a6dc", "sky_k": 1.0, "amb_neutral": 0.45, "amb_col": "#8aa0d4",
+                    "fill_w": 2.4, "fill_col": "#e4eeff"},
+    "frost_runway": {"sun_dir": [-0.45, 0.8, 0.4], "sun_col": "#9aa8ff", "sun_w": 1.6, "sky_w": 0.12,
+                     "rim_dir": [0.6, 0.35, -0.7], "rim_col": "#ff5adc", "rim_w": 2.2,
+                     "fog": "#2a2460", "fog_range": [60, 300], "cloud": "#2a2a66", "cloud_shadow": "#161640", "cloud_k": 0.7,
+                     "sky_top": "#0a1036", "sky_hor": "#40307a", "sky_k": 1.0, "amb_neutral": 0.45, "amb_col": "#6a60b0",
+                     "fill_w": 2.2, "fill_col": "#f0e8ff"},
+    "frost_aurora": {"sun_dir": [-0.45, 0.8, 0.4], "sun_col": "#b4f0e0", "sun_w": 2.0, "sky_w": 0.14,
+                     "rim_dir": [0.6, 0.35, -0.7], "rim_col": "#7affc8", "rim_w": 2.2,
+                     "fog": "#1a4a6a", "fog_range": [60, 320], "cloud": "#1a4a5a", "cloud_shadow": "#0e2a3a", "cloud_k": 0.7,
+                     "sky_top": "#06183e", "sky_hor": "#1f9a8a", "sky_k": 1.0, "amb_neutral": 0.45, "amb_col": "#4a90a8",
+                     "fill_w": 2.0, "fill_col": "#e0fff4"},
 }
 P1V4_SURF = {  # p1v4 set material names -> (kind, size); only for shots on assets/p1v4/* sets (other shots unchanged)
     "paving": ("paving", 5.0), "paving2": ("paving", 5.0), "wood": ("wood", 3.0), "grass": ("grass", 6.0),
@@ -957,7 +989,7 @@ def main():
     use_tex = not a.no_textures
     if use_tex and not os.path.isdir(TEXDIR):
         print("note: blender/textures/ missing (run blender/fetch_textures.py); using procedural materials")
-    if str(shot.get("set", "")).startswith(("p1v4/", "ggd/")):
+    if str(shot.get("set", "")).startswith(("p1v4/", "ggd/", "sbx/")):
         EXTRA_SURF.update(P1V4_SURF)
     style_materials(use_tex)
     if shot.get("ground") is not False:  # sets with their own floor (p1v4 rooms, lair, square) skip the plaza + grass
