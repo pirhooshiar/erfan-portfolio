@@ -77,7 +77,7 @@ def label(png, out, title, names, xs, W, y_lab):
     print("wrote", out, img.size, os.path.getsize(out) // 1024, "KB")
 
 
-def lineup(ids, name="lineup", title="Blokko cast v2"):
+def lineup(ids, name="lineup", title="Blokko cast v2", rot=0, pose=None):
     sp = 4.6
     n = len(ids)
     xs = [(i - (n - 1) / 2) * sp for i in range(n)]
@@ -87,7 +87,7 @@ def lineup(ids, name="lineup", title="Blokko cast v2"):
         extra = {}
         if e["signature"].get("face", "").startswith("glow"):
             extra = {"eyeGlow": 1, "eyeGlowColor": "#3fb8ff" if "blue" in e["signature"]["face"] else "#ff3b3b", "eyeGlowKeys": []}
-        acts.append(actor(cid, x, 0, 0, extra=extra))
+        acts.append(actor(cid, x, 0, rot, pose=pose, extra=extra))
     W, H = (3600, 1150) if n > 6 else (2400 if n <= 5 else 2800, 1100)
     half_w = (n * sp) / 2 + 0.6
     import math
@@ -142,6 +142,59 @@ def faces(cid="blokko", name="faces"):
     print("wrote", out, img.size, os.path.getsize(out) // 1024, "KB")
 
 
+def heads_row(ids, rot, name, size=(2600, 760)):
+    """Close-up head row: every head centred at the same height (actor y shifted by its scale)."""
+    sp, Y = 2.75, 5.0
+    n = len(ids)
+    xs = [(i - (n - 1) / 2) * sp for i in range(n)]
+    acts = []
+    for cid, x in zip(ids, xs):
+        e = INDEX[cid]
+        hs = json.load(open(os.path.join(HERE, (e.get("variant_of") or cid) + ".json")))["build"].get("body", {}).get("head", 1.0)
+        sc = json.load(open(os.path.join(HERE, (e.get("variant_of") or cid) + ".json")))["build"].get("scale", 1.0)
+        hy = (4.0 + 0.62 * hs) * sc
+        extra = {"scale": sc} if False else {}
+        a = actor(cid, x, 0, rot, pose="stand", extra=extra)
+        a["pos"] = [x, Y - hy, 0]
+        acts.append(a)
+    import math
+    W, H = size
+    half_w = n * sp / 2
+    fov_h = 2 * math.degrees(math.atan(half_w / 18.0))
+    fov = 2 * math.degrees(math.atan(math.tan(math.radians(fov_h / 2)) * H / W))
+    return render(name, base([W, H], acts, [0, Y + 0.25, 18], [0, Y + 0.15, 0], fov)), xs, half_w
+
+
+def heads(ids=None):
+    """Close-up grid of the crew's heads: front row and 3/4 row for each half of the cast."""
+    ids = ids or CREW
+    rows = []
+    for k in range(0, len(ids), 5):
+        grp = ids[k:k + 5]
+        for rot, tag in ((0, "front"), (-38, "3/4")):
+            png, xs, half_w = heads_row(grp, rot, f"_heads_{k}_{tag.replace('/', '')}")
+            im = Image.open(png).convert("RGB")
+            g = ImageDraw.Draw(im)
+            f = font(30)
+            kpx = im.width / 2 / half_w
+            for cid, x in zip(grp, xs):
+                nm = INDEX[cid]["name"] + ("" if tag == "front" else " 3/4")
+                tw = g.textlength(nm, font=f)
+                cx = im.width / 2 + x * kpx
+                g.rounded_rectangle((cx - tw / 2 - 10, im.height - 54, cx + tw / 2 + 10, im.height - 14), 10, fill="#ffffff")
+                g.text((cx - tw / 2, im.height - 50), nm, fill="#22252c", font=f)
+            rows.append(im)
+    top = 80
+    img = Image.new("RGB", (rows[0].width, sum(r.height for r in rows) + top), "#e9eaed")
+    ImageDraw.Draw(img).text((28, 18), "Cast v3 hair: close-ups", fill="#1b1d22", font=font(42))
+    y = top
+    for r in rows:
+        img.paste(r, (0, y)); y += r.height
+    out = os.path.join(OUT, "heads.png")
+    img.save(out, optimize=True)
+    print("wrote", out, img.size)
+
+
 def one(cid):
     sp = 4.2
     views = [(-1.5 * sp, 0), (-0.5 * sp, -35), (0.5 * sp, -90), (1.5 * sp, 180)]
@@ -178,6 +231,21 @@ if __name__ == "__main__":
         img.paste(a, (0, 0)); img.paste(b.crop((0, 80, b.width, b.height)), (0, a.height))
         img.save(os.path.join(OUT, "kits.png"), optimize=True)
         print("wrote kits.png", img.size)
+    elif cmd == "lineup3":  # v3 hair: front row + 3/4 row of the crew
+        parts = []
+        for k, (grp, rot, tag) in enumerate(((CREW[:5], 0, "front"), (CREW[5:], 0, "front"), (CREW[:5], -35, "3/4"), (CREW[5:], -35, "3/4"))):
+            lineup(grp, name=f"_l3_{k}", title=f"Blokko cast v3 hair ({tag})" if k in (0, 2) else " ", rot=rot)
+            parts.append(Image.open(os.path.join(OUT, f"_l3_{k}.png")))
+        img = Image.new("RGB", (parts[0].width, sum(p.height for p in parts) - 80 * 2), "#e9eaed")
+        y = 0
+        for k, p in enumerate(parts):
+            if k in (1, 3):
+                p = p.crop((0, 80, p.width, p.height))
+            img.paste(p, (0, y)); y += p.height
+        img.save(os.path.join(OUT, "lineup.png"), optimize=True)
+        print("wrote", os.path.join(OUT, "lineup.png"), img.size)
+    elif cmd == "heads":
+        heads(rest or None)
     elif cmd == "one":
         for c in rest:
             one(c)

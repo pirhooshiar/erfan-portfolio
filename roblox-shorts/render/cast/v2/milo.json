@@ -3,7 +3,7 @@
  "name": "Milo",
  "series": "crew_v2",
  "replaces": null,
- "look": "Medium-tan skin, white hair swept straight up in spikes, a dark band tied over his eyes with two knot tails, long dark-navy coat (high collar, zipped) to the knees, dark slacks, black boots. Calm. Variant eyes: the band is off and his eyes glow bright blue. Four Colors: the light-gray/blue power.",
+ "look": "Medium-tan skin, white hair swept up and back in big soft rounded anime clumps, a dark band tied over his eyes with two knot tails, long dark-navy coat (high collar, zipped) to the knees, dark slacks, black boots. Calm. Variant eyes: the band is off and his eyes glow bright blue. Four Colors: the light-gray/blue power.",
  "build": {
   "scale": 0.95,
   "body": {
@@ -14,7 +14,7 @@
    "head": 1.05
   },
   "hair": {
-   "style": "gravity_up"
+   "style": "anime_up"
   },
   "garments": [
    {

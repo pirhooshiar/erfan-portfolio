@@ -19,7 +19,7 @@
    }
   },
   "hair": {
-   "style": "curly_top"
+   "style": "fluffy_curls"
   },
   "garments": [
    {
@@ -37,8 +37,8 @@
     "type": "bandana",
     "color": "#ff8a1e",
     "dots": "#ffffff",
-    "z": 0.56,
-    "r": 0.8
+    "z": 0.34,
+    "r": 0.71
    },
    {
     "type": "badge",

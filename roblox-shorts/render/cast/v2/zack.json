@@ -3,7 +3,7 @@
  "name": "Zack",
  "series": "crew_v2",
  "replaces": "zack",
- "look": "Light skin, huge wild blond spikes with orange-gold tips, red track jacket (nearly zipped) with two gold stripes down each sleeve and a high collar over a white tee, black track pants, red chunky sneakers. The show-off. Variant power: red cape with gold lining + chest emblem.",
+ "look": "Light skin, fluffy blond top flopping forward over short undercut sides, orange-gold tips, red track jacket (nearly zipped) with two gold stripes down each sleeve and a high collar over a white tee, black track pants, red chunky sneakers. The show-off. Variant power: red cape with gold lining + chest emblem.",
  "build": {
   "scale": 0.96,
   "body": {
@@ -19,7 +19,7 @@
    }
   },
   "hair": {
-   "style": "wild_spiky"
+   "style": "fluffy_undercut"
   },
   "garments": [
    {

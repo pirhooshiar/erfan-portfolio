@@ -3,7 +3,7 @@
  "name": "Blokko",
  "series": "crew_v2",
  "replaces": "blokko",
- "look": "Tan skin, big bold spiky dark-brown hair, brass steampunk goggles (orange lenses) pushed up on his head, signature red hoodie (hood down, drawstrings, kangaroo pocket) under a charcoal puffer vest with orange trim, blue jeans, white chunky sneakers, friendship bracelet on his left wrist. Variant hood: red hood up, fringe spikes poking out.",
+ "look": "Tan skin, fluffy messy dark-brown Roblox-catalog hair with side-swept bangs, brass steampunk goggles (orange lenses) pushed up on his head, signature red hoodie (hood down, drawstrings, kangaroo pocket) under a charcoal puffer vest with orange trim, blue jeans, white chunky sneakers, friendship bracelet on his left wrist. Variant hood: red hood up, his side-swept fringe peeking out.",
  "build": {
   "scale": 0.88,
   "body": {
@@ -19,7 +19,7 @@
    }
   },
   "hair": {
-   "style": "anime_spiky"
+   "style": "fluffy_swept"
   },
   "garments": [
    {
@@ -103,7 +103,7 @@
    "look": "Blokko with the red hood up; goggles off.",
    "build": {
     "hair": {
-     "style": "anime_spiky",
+     "style": "fluffy_swept",
      "hooded": true
     },
     "garments": [

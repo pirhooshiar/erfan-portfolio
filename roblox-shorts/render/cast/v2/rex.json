@@ -3,7 +3,7 @@
  "name": "Rex",
  "series": "crew_v2",
  "replaces": "rex",
- "look": "Light skin, black hair swept back into sharp spikes with crimson tips and one loose lock, long black coat with a crimson lining and a tall crimson collar over a dark-grey tee, silver chain with a glowing red pendant, black cargo pants with a wallet chain, black chunky sneakers with red soles. The cool rival.",
+ "look": "Light skin, slicked-back black hair with a little quiff, crimson tips flicking out behind, one loose lock, long black coat with a crimson lining and a tall crimson collar over a dark-grey tee, silver chain with a glowing red pendant, black cargo pants with a wallet chain, black chunky sneakers with red soles. The cool rival.",
  "build": {
   "scale": 0.94,
   "body": {
@@ -19,7 +19,7 @@
    }
   },
   "hair": {
-   "style": "slick_spikes"
+   "style": "slick_back"
   },
   "garments": [
    {

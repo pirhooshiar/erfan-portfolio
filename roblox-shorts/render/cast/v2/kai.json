@@ -3,7 +3,7 @@
  "name": "Kai",
  "series": "crew_v2",
  "replaces": "kai",
- "look": "Light skin, white spiky hair bursting out under a backwards orange cap, open black jacket with two orange stripes down each sleeve over a white tee, baggy dark jeans, orange chunky sneakers. No headphones (banned).",
+ "look": "Light skin, white fluffy curtain-bang hair under a backwards orange cap, open black jacket with two orange stripes down each sleeve over a white tee, baggy dark jeans, orange chunky sneakers. No headphones (banned).",
  "build": {
   "scale": 0.9,
   "body": {
@@ -19,7 +19,7 @@
    }
   },
   "hair": {
-   "style": "cap_fringe"
+   "style": "curtain_cap"
   },
   "garments": [
    {

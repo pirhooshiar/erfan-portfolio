@@ -18,6 +18,7 @@ sys.path.insert(0, HERE)
 import castlib  # noqa: E402
 from castlib import M, fixed, shade, HZ, A, lk, core  # noqa: E402
 from r6 import box, cyl, empty, mat, sculpt, sphere, star, strands, torus, tri  # noqa: E402
+import hair_clump  # noqa: E402  (blender/hair_clump.py: v3 clump hair)
 
 EC, ER = core.EC, core.ER
 
@@ -164,11 +165,24 @@ def hair(spec, P):
     h = spec.get("hair", {})
     style = h.get("style", "short")
     color = spec.get("wear", {}).get("hair", "#4a2c1d")
+    head = P["head"]
+    m = mat("hair", color, 0.5)
+    if style in hair_clump.STYLES or style in hair_clump.ALIASES:  # v3 clump hair (Roblox catalog look)
+        o = dict(h)
+        if "hat" not in o:
+            o["hat"], o["hat_z"], o["hat_vol"] = hair_clump.hat_of(spec)
+        if any(g["type"] == "hood_up" for g in spec.get("garments", [])):
+            o["hooded"] = True
+        hair_clump.build(style, o, m, head)
+        if h.get("streak"):  # one dyed lock in a fixed colour (two-tone look)
+            sc = hair_clump.Clumps(seed=7)
+            hair_clump.bang(sc, h.get("streak_az", -30) * 0.5, 0.24, h.get("streak_az", -30), 4.9, w=0.36, th=0.2, flow=False)
+            sc.locks = sc.locks[-1:]
+            sc.build(fixed("streak", h["streak"], 0.45), head, name="HairStreak", shell=False)
+        return
     L, B = hair_v2(style, h)
     if L is None and B is None:
         return castlib.hair(spec, P)
-    head = P["head"]
-    m = mat("hair", color, 0.5)
     sculpt("Hair", B, m, head, voxel=0.035, smooth=10)
     if L:
         strands("HairLocks", L, m, head, sides=8, center=(0, 0.1, HZ + 0.2))
@@ -603,16 +617,21 @@ def a_scarf_long(P, a):
 
 
 def a_cap_v2(P, a):
-    """Baseball cap sized to sit over v2 hair (backwards by default)."""
+    """Baseball cap sized to sit over v2 hair (backwards by default). Dec 22 fix: the old flat crown read as a beret, so the
+    crown is now a snug dome with a top button; backwards, the long stiff brim sticks out
+    behind the head and the snapback opening (dark arch + strap) sits over the forehead, so it reads from the front too."""
     h = P["head"]
     c = fixed("cap2", a["color"], 0.6)
+    dk = fixed("capbrim2", a.get("brim", a["color"]), 0.6)
     back = a.get("backwards", True)
-    cyl("CapCrown", 0.8, 0.5, (0, 0.08, HZ + 0.86), c, h, bevel=0.2)
-    box("CapBrim", (1.2, 0.8, 0.09), (0, 0.95 if back else -0.85, HZ + 0.7), fixed("capbrim2", a.get("brim", a["color"]), 0.6), h,
-        bevel=0.03, rot=(8 if back else -8, 0, 0))
-    sphere("CapButton", 0.09, (0, 0.08, HZ + 1.12), c, h)
-    if back:
-        box("CapStrap", (0.5, 0.05, 0.14), (0, 0.86, HZ + 0.72), fixed("capstrap", "#1d1e24", 0.6), h, bevel=0.02)
+    s = 1 if back else -1          # +y = the back of the head
+    sculpt("CapCrown", [("ball", (1.74, 1.8, 1.0), (0, 0.04, HZ + 0.62), None)], c, h, voxel=0.035, smooth=5, decimate=0.5)
+    sphere("CapButton", 0.12, (0, 0.04, HZ + 1.12), dk, h)
+    box("CapBrim", (1.3, 1.1, 0.1), (0, s * 1.3, HZ + 0.52), dk, h, bevel=0.04, rot=(s * -6, 0, 0))
+    if back:                       # snapback opening over the forehead: dark arch, the strap across it, a little buckle
+        box("CapGap", (0.62, 0.1, 0.34), (0, -0.86, HZ + 0.52), fixed("capgap", "#141419", 0.8), h, bevel=0.06)
+        box("CapStrap", (0.76, 0.1, 0.1), (0, -0.9, HZ + 0.44), dk, h, bevel=0.02)
+        box("CapBuckle", (0.16, 0.12, 0.14), (0.2, -0.94, HZ + 0.44), fixed("capbuckle", "#d8d8dc", 0.3, 0.8), h, bevel=0.02)
 
 
 def a_beanie_v2(P, a):
