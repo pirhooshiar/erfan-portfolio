@@ -1,6 +1,6 @@
 {
  "name": "q011_bro",
- "duration": 1.22,
+ "duration": 1.2,
  "fps": 30,
  "size": [
   1080,
@@ -10,8 +10,8 @@
  "light": "sunny_day",
  "ground": false,
  "dress": false,
- "t_start": 10.46,
- "t_end": 11.38,
+ "t_start": 10.64,
+ "t_end": 11.54,
  "saturation": 0.1,
  "lights": [
   {
@@ -80,7 +80,7 @@
      ]
     },
     {
-     "t": 1.22,
+     "t": 1.2,
      "pos": [
       -1.0,
       0.0,
@@ -132,11 +132,11 @@
     }
    },
    "pos": [
-    5.4,
+    5.8,
     0,
-    3.0
+    6.2
    ],
-   "rotY": -30,
+   "rotY": -40,
    "blink": true,
    "idle": 1.0,
    "look": [
@@ -193,7 +193,7 @@
     "roll": 0
    },
    {
-    "t": 1.22,
+    "t": 1.2,
     "pos": [
      -1.0,
      3.11,

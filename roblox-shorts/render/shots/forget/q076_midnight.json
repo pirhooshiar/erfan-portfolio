@@ -1,6 +1,6 @@
 {
  "name": "q076_midnight",
- "duration": 0.82,
+ "duration": 0.92,
  "fps": 30,
  "size": [
   1080,
@@ -10,8 +10,8 @@
  "light": "frost_aurora",
  "ground": false,
  "dress": false,
- "t_start": 84.02,
- "t_end": 84.54,
+ "t_start": 84.34,
+ "t_end": 84.96,
  "saturation": 0.1,
  "lights": [
   {
@@ -181,7 +181,7 @@
     "roll": 0
    },
    {
-    "t": 0.82,
+    "t": 0.92,
     "pos": [
      0.0,
      25.6,

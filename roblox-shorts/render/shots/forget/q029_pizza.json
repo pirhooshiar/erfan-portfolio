@@ -1,6 +1,6 @@
 {
  "name": "q029_pizza",
- "duration": 1.4,
+ "duration": 1.379,
  "fps": 30,
  "size": [
   1080,
@@ -10,8 +10,8 @@
  "light": "golden_hour",
  "ground": false,
  "dress": false,
- "t_start": 30.66,
- "t_end": 31.76,
+ "t_start": 31.14,
+ "t_end": 32.219,
  "saturation": 0.1,
  "lights": [
   {
@@ -74,7 +74,7 @@
     "roll": 0
    },
    {
-    "t": 1.4,
+    "t": 1.379,
     "pos": [
      11.68,
      5.87,

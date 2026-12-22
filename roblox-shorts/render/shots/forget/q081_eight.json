@@ -1,6 +1,6 @@
 {
  "name": "q081_eight",
- "duration": 1.06,
+ "duration": 1.08,
  "fps": 30,
  "size": [
   1080,
@@ -10,8 +10,8 @@
  "light": "night_room",
  "ground": false,
  "dress": false,
- "t_start": 86.94,
- "t_end": 87.7,
+ "t_start": 87.46,
+ "t_end": 88.24,
  "saturation": 0.1,
  "lights": [
   {
@@ -190,7 +190,7 @@
      "cut": 1
     },
     {
-     "t": 0.665,
+     "t": 0.675,
      "pos": [
       -1.4,
       6.8,
@@ -203,7 +203,7 @@
      ]
     },
     {
-     "t": 1.31,
+     "t": 1.33,
      "pos": [
       -4.9,
       7.0,
@@ -216,7 +216,7 @@
      ]
     },
     {
-     "t": 1.34,
+     "t": 1.36,
      "pos": [
       -4.9,
       -400.0,
@@ -275,7 +275,7 @@
      "cut": 1
     },
     {
-     "t": 0.725,
+     "t": 0.735,
      "pos": [
       -2.7,
       6.95,
@@ -288,7 +288,7 @@
      ]
     },
     {
-     "t": 1.31,
+     "t": 1.33,
      "pos": [
       -4.3,
       7.3,
@@ -301,7 +301,7 @@
      ]
     },
     {
-     "t": 1.34,
+     "t": 1.36,
      "pos": [
       -4.3,
       -400.0,
@@ -360,7 +360,7 @@
      "cut": 1
     },
     {
-     "t": 0.785,
+     "t": 0.795,
      "pos": [
       -0.8,
       7.1,
@@ -373,7 +373,7 @@
      ]
     },
     {
-     "t": 1.31,
+     "t": 1.33,
      "pos": [
       -3.7,
       7.6,
@@ -386,7 +386,7 @@
      ]
     },
     {
-     "t": 1.34,
+     "t": 1.36,
      "pos": [
       -3.7,
       -400.0,
@@ -445,7 +445,7 @@
      "cut": 1
     },
     {
-     "t": 0.845,
+     "t": 0.855,
      "pos": [
       -2.1,
       7.25,
@@ -458,7 +458,7 @@
      ]
     },
     {
-     "t": 1.31,
+     "t": 1.33,
      "pos": [
       -3.1,
       7.9,
@@ -471,7 +471,7 @@
      ]
     },
     {
-     "t": 1.34,
+     "t": 1.36,
      "pos": [
       -3.1,
       -400.0,
@@ -491,35 +491,35 @@
  ],
  "actors": [
   {
-   "id": "blokko",
-   "asset": "cast/v2/blokko",
+   "id": "zack",
+   "asset": "cast/v2/zack",
    "wear": {
-    "skin": "#e9b98e",
-    "hair": "#4a2a16",
-    "hairTip": null,
-    "hairRough": 0.7,
+    "skin": "#f0c39e",
+    "hair": "#f2c94c",
+    "hairTip": "#ff9a2e",
+    "hairRough": 0.6,
     "acc": "#f2f2f2",
     "acc2": "#1b1c22",
     "top": {
-     "style": "hoodie",
-     "color": "#d23a2e",
-     "string": "#b82a20",
-     "cuff": "#b83026"
+     "style": "tee",
+     "color": "#f4f4f2",
+     "trim": "#e6e6e2"
     },
     "pants": {
-     "style": "jeans",
-     "color": "#3e5f9a"
+     "style": "track",
+     "color": "#1d1e24",
+     "trim": "#f2c230"
     },
     "shoes": {
-     "color": "#f4f4f2",
-     "sole": "#e8e6e0",
-     "toe": "#ffffff",
-     "stripe": "#e8352c",
+     "color": "#d42a2a",
+     "sole": "#ffffff",
+     "toe": "#e23a3a",
+     "stripe": "#ffffff",
      "lace": "#ffffff"
     },
     "face": {
      "anime": true,
-     "iris": "#7a4a26",
+     "iris": "#2f6fb0",
      "freckles": false,
      "lashes": false
     }
@@ -535,7 +535,7 @@
    "poses": [
     {
      "t": 0,
-     "pose": "hold_look"
+     "pose": "sit"
     }
    ],
    "props": [
@@ -658,7 +658,7 @@
     "roll": 0
    },
    {
-    "t": 1.06,
+    "t": 1.08,
     "pos": [
      4.36,
      4.58,

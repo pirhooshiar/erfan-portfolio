@@ -1,6 +1,6 @@
 {
  "name": "q033_remember",
- "duration": 1.6,
+ "duration": 1.52,
  "fps": 30,
  "size": [
   1080,
@@ -10,8 +10,8 @@
  "light": "sky_dusk",
  "ground": false,
  "dress": false,
- "t_start": 35.36,
- "t_end": 36.66,
+ "t_start": 35.64,
+ "t_end": 36.86,
  "saturation": 0.1,
  "lights": [
   {
@@ -109,7 +109,7 @@
     "fov": 40
    },
    {
-    "t": 1.6,
+    "t": 1.52,
     "look": "theo.Head",
     "off": [
      0.0,

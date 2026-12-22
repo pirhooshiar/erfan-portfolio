@@ -1,6 +1,6 @@
 {
  "name": "q086_pillow",
- "duration": 1.62,
+ "duration": 1.74,
  "fps": 30,
  "size": [
   1080,
@@ -10,8 +10,8 @@
  "light": "sunny_day",
  "ground": false,
  "dress": false,
- "t_start": 91.02,
- "t_end": 92.34,
+ "t_start": 91.58,
+ "t_end": 93.02,
  "saturation": 0.1,
  "lights": [
   {
@@ -86,7 +86,7 @@
     "roll": 0
    },
    {
-    "t": 1.62,
+    "t": 1.74,
     "pos": [
      7.42,
      4.66,

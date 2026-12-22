@@ -1,6 +1,6 @@
 {
  "name": "q048_nofish",
- "duration": 1.26,
+ "duration": 1.24,
  "fps": 30,
  "size": [
   1080,
@@ -10,8 +10,8 @@
  "light": "night_room",
  "ground": false,
  "dress": false,
- "t_start": 52.56,
- "t_end": 53.52,
+ "t_start": 52.38,
+ "t_end": 53.32,
  "saturation": 0.1,
  "lights": [
   {
@@ -91,7 +91,7 @@
     "roll": 0
    },
    {
-    "t": 1.26,
+    "t": 1.24,
     "pos": [
      -6.2,
      4.29,

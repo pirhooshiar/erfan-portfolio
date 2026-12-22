@@ -1,6 +1,6 @@
 {
  "name": "q051_pickles",
- "duration": 1.16,
+ "duration": 1.08,
  "fps": 30,
  "size": [
   1080,
@@ -10,8 +10,8 @@
  "light": "golden_hour",
  "ground": false,
  "dress": false,
- "t_start": 55.26,
- "t_end": 56.12,
+ "t_start": 54.94,
+ "t_end": 55.72,
  "saturation": 0.1,
  "lights": [
   {
@@ -85,7 +85,7 @@
     "roll": 0
    },
    {
-    "t": 1.16,
+    "t": 1.08,
     "pos": [
      12.88,
      5.56,

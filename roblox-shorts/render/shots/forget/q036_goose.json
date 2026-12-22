@@ -1,6 +1,6 @@
 {
  "name": "q036_goose",
- "duration": 1.66,
+ "duration": 1.58,
  "fps": 30,
  "size": [
   1080,
@@ -10,8 +10,8 @@
  "light": "sky_dusk",
  "ground": false,
  "dress": false,
- "t_start": 39.18,
- "t_end": 40.54,
+ "t_start": 39.22,
+ "t_end": 40.5,
  "saturation": 0.1,
  "lights": [
   {
@@ -146,7 +146,7 @@
     "roll": 0
    },
    {
-    "t": 1.66,
+    "t": 1.58,
     "pos": [
      9.16,
      3.43,

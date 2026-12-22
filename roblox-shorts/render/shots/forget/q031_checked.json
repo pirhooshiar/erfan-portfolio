@@ -1,6 +1,6 @@
 {
  "name": "q031_checked",
- "duration": 1.06,
+ "duration": 1.1,
  "fps": 30,
  "size": [
   1080,
@@ -10,8 +10,8 @@
  "light": "golden_hour",
  "ground": false,
  "dress": false,
- "t_start": 33.16,
- "t_end": 33.92,
+ "t_start": 33.6,
+ "t_end": 34.4,
  "saturation": 0.1,
  "lights": [
   {
@@ -123,7 +123,7 @@
     "fov": 40
    },
    {
-    "t": 1.06,
+    "t": 1.1,
     "look": "theo.Head",
     "off": [
      0.0,

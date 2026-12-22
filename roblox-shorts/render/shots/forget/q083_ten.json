@@ -1,6 +1,6 @@
 {
  "name": "q083_ten",
- "duration": 0.84,
+ "duration": 0.9,
  "fps": 30,
  "size": [
   1080,
@@ -10,8 +10,8 @@
  "light": "frost_aurora",
  "ground": false,
  "dress": false,
- "t_start": 87.7,
- "t_end": 88.24,
+ "t_start": 88.24,
+ "t_end": 88.84,
  "saturation": 0.1,
  "lights": [
   {
@@ -212,7 +212,7 @@
      ]
     },
     {
-     "t": 0.84,
+     "t": 0.9,
      "pos": [
       0.0,
       0.05,
@@ -220,7 +220,7 @@
      ],
      "rot": [
       0,
-      20.16,
+      21.6,
       0
      ],
      "ease": "linear"
@@ -895,7 +895,7 @@
     "roll": 0
    },
    {
-    "t": 0.84,
+    "t": 0.9,
     "pos": [
      -2.91,
      8.49,
@@ -911,7 +911,7 @@
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.12,
+  "handheld": 0.3,
   "bokeh": 0
  }
 }

@@ -1,6 +1,6 @@
 {
  "name": "q073_name",
- "duration": 1.62,
+ "duration": 1.68,
  "fps": 30,
  "size": [
   1080,
@@ -10,8 +10,8 @@
  "light": "night_room",
  "ground": false,
  "dress": false,
- "t_start": 79.86,
- "t_end": 81.18,
+ "t_start": 79.62,
+ "t_end": 81.0,
  "saturation": 0.1,
  "lights": [
   {
@@ -158,7 +158,7 @@
     "fov": 40
    },
    {
-    "t": 1.62,
+    "t": 1.68,
     "look": "theo.Head",
     "off": [
      0.0,

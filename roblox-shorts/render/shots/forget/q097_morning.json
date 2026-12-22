@@ -1,83 +1,88 @@
 {
- "name": "q097_month",
- "duration": 1.1,
+ "name": "q097_morning",
+ "duration": 1.12,
  "fps": 30,
  "size": [
   1080,
   1920
  ],
- "set": "honey/cafeteria",
+ "set": "ggd/room",
  "light": "sunny_day",
  "ground": false,
  "dress": false,
- "t_start": 104.38,
- "t_end": 105.18,
+ "t_start": 104.48,
+ "t_end": 105.3,
  "saturation": 0.1,
  "lights": [
   {
    "pos": [
-    11,
-    7,
-    -3.5
+    -4.0,
+    7.5,
+    -6.0
    ],
-   "color": "#ffb060",
+   "color": "#fff0c8",
    "intensity": 24,
-   "dist": 18
+   "dist": 20
   }
  ],
  "actors": [
   {
-   "id": "theo",
-   "asset": "cast/v2/theo",
+   "id": "zack",
+   "asset": "cast/v2/zack",
    "wear": {
-    "skin": "#c68b62",
-    "hair": "#1c2650",
-    "hairTip": "#3f8cff",
-    "hairRough": 0.7,
+    "skin": "#f0c39e",
+    "hair": "#f2c94c",
+    "hairTip": "#ff9a2e",
+    "hairRough": 0.6,
     "acc": "#f2f2f2",
     "acc2": "#1b1c22",
     "top": {
      "style": "tee",
-     "color": "#1d1e24",
-     "trim": "#2a2b31"
+     "color": "#f4f4f2",
+     "trim": "#e6e6e2"
     },
     "pants": {
-     "style": "jeans",
-     "color": "#2a2d36"
+     "style": "track",
+     "color": "#1d1e24",
+     "trim": "#f2c230"
     },
     "shoes": {
-     "color": "#1d1e24",
+     "color": "#d42a2a",
      "sole": "#ffffff",
-     "toe": "#2a2b31",
+     "toe": "#e23a3a",
      "stripe": "#ffffff",
      "lace": "#ffffff"
     },
     "face": {
      "anime": true,
-     "iris": "#2f5fb0",
+     "iris": "#2f6fb0",
      "freckles": false,
      "lashes": false
     }
    },
    "pos": [
-    13.0,
-    -0.35,
-    -1.6
+    0.9,
+    0.0,
+    -0.6
    ],
-   "rotY": -180,
+   "rotY": -90,
    "blink": true,
    "idle": 1.0,
    "poses": [
     {
      "t": 0,
-     "pose": "sit"
+     "pose": "kneel_reach"
     }
    ],
    "gait": false,
    "faces": [
     {
      "t": 0.0,
-     "face": "smirk_cool"
+     "face": "happy"
+    },
+    {
+     "t": 0.43,
+     "face": "squint_laugh"
     }
    ]
   }
@@ -86,38 +91,38 @@
   "keys": [
    {
     "t": 0,
-    "look": "theo.Head",
+    "look": "zack.Head",
     "off": [
      0.0,
-     -0.7,
+     -0.6,
      0
     ],
     "orbit": [
-     170,
+     -60,
      5.0,
-     5.6
+     5.4
     ],
     "fov": 40
    },
    {
-    "t": 1.1,
-    "look": "theo.Head",
+    "t": 1.12,
+    "look": "zack.Head",
     "off": [
      0.0,
-     -0.7,
+     -0.6,
      0
     ],
     "orbit": [
-     170,
+     -60,
      5.0,
-     5.0
+     4.800000000000001
     ],
     "fov": 40,
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.08,
-  "focus": "theo.Head",
+  "handheld": 0.06,
+  "focus": "zack.Head",
   "bokeh": 0
  }
 }

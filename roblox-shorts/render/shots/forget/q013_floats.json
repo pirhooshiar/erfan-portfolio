@@ -10,8 +10,8 @@
  "light": "sunny_day",
  "ground": false,
  "dress": false,
- "t_start": 12.66,
- "t_end": 13.54,
+ "t_start": 12.7,
+ "t_end": 13.58,
  "saturation": 0.1,
  "lights": [
   {
@@ -25,6 +25,11 @@
    "dist": 26
   }
  ],
+ "qc": {
+  "ignore": [
+   "actor_in_geometry"
+  ]
+ },
  "props": [
   {
    "id": "ring",

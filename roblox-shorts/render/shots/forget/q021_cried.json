@@ -1,6 +1,6 @@
 {
  "name": "q021_cried",
- "duration": 1.58,
+ "duration": 2.02,
  "fps": 30,
  "size": [
   1080,
@@ -10,8 +10,8 @@
  "light": "sunny_day",
  "ground": false,
  "dress": false,
- "t_start": 21.22,
- "t_end": 22.5,
+ "t_start": 21.16,
+ "t_end": 22.88,
  "saturation": 0.1,
  "lights": [
   {
@@ -88,6 +88,10 @@
     {
      "t": 0.0,
      "face": "sob"
+    },
+    {
+     "t": 0.81,
+     "face": "teary"
     }
    ]
   }
@@ -110,7 +114,7 @@
     "fov": 40
    },
    {
-    "t": 1.58,
+    "t": 2.02,
     "look": "theo.Head",
     "off": [
      0.0,

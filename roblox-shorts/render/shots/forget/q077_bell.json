@@ -1,6 +1,6 @@
 {
  "name": "q077_bell",
- "duration": 0.96,
+ "duration": 0.94,
  "fps": 30,
  "size": [
   1080,
@@ -10,8 +10,8 @@
  "light": "frost_aurora",
  "ground": false,
  "dress": false,
- "t_start": 84.54,
- "t_end": 85.2,
+ "t_start": 84.96,
+ "t_end": 85.6,
  "saturation": 0.1,
  "lights": [
   {
@@ -682,7 +682,7 @@
     "roll": 0
    },
    {
-    "t": 0.96,
+    "t": 0.94,
     "pos": [
      -4.85,
      31.84,
@@ -698,7 +698,7 @@
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.16,
+  "handheld": 0.3,
   "focus": [
    0,
    32.4,

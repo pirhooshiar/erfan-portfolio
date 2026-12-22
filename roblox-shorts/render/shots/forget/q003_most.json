@@ -10,8 +10,8 @@
  "light": "frost_aurora",
  "ground": false,
  "dress": false,
- "t_start": 2.5,
- "t_end": 3.2,
+ "t_start": 2.62,
+ "t_end": 3.32,
  "saturation": 0.1,
  "lights": [
   {

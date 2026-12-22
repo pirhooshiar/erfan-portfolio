@@ -1,6 +1,6 @@
 {
  "name": "q058_like",
- "duration": 1.18,
+ "duration": 1.259,
  "fps": 30,
  "size": [
   1080,
@@ -10,8 +10,8 @@
  "light": "night_room",
  "ground": false,
  "dress": false,
- "t_start": 65.18,
- "t_end": 66.06,
+ "t_start": 64.34,
+ "t_end": 65.299,
  "saturation": 0.1,
  "lights": [
   {
@@ -172,7 +172,7 @@
     "fov": 40
    },
    {
-    "t": 1.18,
+    "t": 1.259,
     "look": "theo.Head",
     "off": [
      0.0,

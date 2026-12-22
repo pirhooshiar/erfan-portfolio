@@ -1,6 +1,6 @@
 {
  "name": "q064_onepage",
- "duration": 1.22,
+ "duration": 1.2,
  "fps": 30,
  "size": [
   1080,
@@ -10,8 +10,8 @@
  "light": "night_room",
  "ground": false,
  "dress": false,
- "t_start": 71.82,
- "t_end": 72.74,
+ "t_start": 71.02,
+ "t_end": 71.92,
  "saturation": 0.1,
  "lights": [
   {
@@ -149,13 +149,13 @@
      1
     ],
     [
-     0.44,
-     0.52,
+     0.46,
+     0.54,
      1
     ],
     [
-     0.52,
-     0.6,
+     0.54,
+     0.62,
      1
     ],
     [
@@ -199,7 +199,7 @@
     "fov": 40
    },
    {
-    "t": 1.22,
+    "t": 1.2,
     "look": "theo.Head",
     "off": [
      0.0,

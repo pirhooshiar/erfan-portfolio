@@ -1,6 +1,6 @@
 {
  "name": "q012_rex",
- "duration": 1.58,
+ "duration": 1.46,
  "fps": 30,
  "size": [
   1080,
@@ -10,8 +10,8 @@
  "light": "sunny_day",
  "ground": false,
  "dress": false,
- "t_start": 11.38,
- "t_end": 12.66,
+ "t_start": 11.54,
+ "t_end": 12.7,
  "saturation": 0.1,
  "lights": [
   {
@@ -25,6 +25,11 @@
    "dist": 26
   }
  ],
+ "qc": {
+  "ignore": [
+   "actor_in_geometry"
+  ]
+ },
  "props": [
   {
    "id": "ring",
@@ -187,7 +192,7 @@
    "faces": [
     {
      "t": 0.0,
-     "face": "neutral"
+     "face": "chill_smirk"
     }
    ]
   },
@@ -260,7 +265,7 @@
      "face": "confused"
     },
     {
-     "t": 0.91,
+     "t": 0.83,
      "face": "squint_doubt"
     }
    ]
@@ -284,7 +289,7 @@
     "roll": 0
    },
    {
-    "t": 1.58,
+    "t": 1.46,
     "pos": [
      10.29,
      3.12,

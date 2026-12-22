@@ -1,6 +1,6 @@
 {
  "name": "q035_laughed",
- "duration": 1.8,
+ "duration": 1.68,
  "fps": 30,
  "size": [
   1080,
@@ -10,8 +10,8 @@
  "light": "sky_dusk",
  "ground": false,
  "dress": false,
- "t_start": 37.68,
- "t_end": 39.18,
+ "t_start": 37.84,
+ "t_end": 39.22,
  "saturation": 0.1,
  "lights": [
   {
@@ -89,7 +89,7 @@
      "face": "happy"
     },
     {
-     "t": 1.25,
+     "t": 1.13,
      "face": "sweat_nervous"
     }
    ]
@@ -113,7 +113,7 @@
     "fov": 40
    },
    {
-    "t": 1.8,
+    "t": 1.68,
     "look": "theo.Head",
     "off": [
      0.0,

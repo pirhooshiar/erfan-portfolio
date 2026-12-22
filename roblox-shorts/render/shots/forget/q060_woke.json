@@ -1,6 +1,6 @@
 {
  "name": "q060_woke",
- "duration": 1.7,
+ "duration": 1.68,
  "fps": 30,
  "size": [
   1080,
@@ -10,8 +10,8 @@
  "light": "night_room",
  "ground": false,
  "dress": false,
- "t_start": 67.12,
- "t_end": 68.52,
+ "t_start": 66.42,
+ "t_end": 67.8,
  "saturation": 0.1,
  "lights": [
   {
@@ -152,11 +152,11 @@
      "face": "sleepy"
     },
     {
-     "t": 0.31,
+     "t": 0.29,
      "face": "huge_shock"
     },
     {
-     "t": 0.99,
+     "t": 1.03,
      "face": "sad"
     }
    ]
@@ -180,7 +180,7 @@
     "fov": 40
    },
    {
-    "t": 1.7,
+    "t": 1.68,
     "look": "theo.Head",
     "off": [
      0.0,

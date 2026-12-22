@@ -1,6 +1,6 @@
 {
  "name": "q015_pancakes",
- "duration": 1.78,
+ "duration": 1.68,
  "fps": 30,
  "size": [
   1080,
@@ -10,8 +10,8 @@
  "light": "sunny_day",
  "ground": false,
  "dress": false,
- "t_start": 14.54,
- "t_end": 16.02,
+ "t_start": 14.52,
+ "t_end": 15.9,
  "saturation": 0.1,
  "lights": [
   {
@@ -103,7 +103,7 @@
      "face": "happy"
     },
     {
-     "t": 0.93,
+     "t": 0.87,
      "face": "big_laugh"
     }
    ]
@@ -142,7 +142,7 @@
     "fov": 40
    },
    {
-    "t": 1.78,
+    "t": 1.68,
     "look": "mom.Head",
     "off": [
      0.0,

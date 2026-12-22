@@ -1,69 +1,84 @@
 {
- "name": "q098_morning",
- "duration": 1.16,
+ "name": "q096_month",
+ "duration": 1.0,
  "fps": 30,
  "size": [
   1080,
   1920
  ],
- "set": "honey/cafeteria",
+ "set": "ggd/room",
  "light": "sunny_day",
  "ground": false,
  "dress": false,
- "t_start": 105.18,
- "t_end": 106.04,
+ "t_start": 103.78,
+ "t_end": 104.48,
  "saturation": 0.1,
  "lights": [
   {
    "pos": [
-    11,
-    7,
-    -3.5
+    -4.0,
+    7.5,
+    -6.0
    ],
-   "color": "#ffb060",
+   "color": "#fff0c8",
    "intensity": 24,
-   "dist": 18
+   "dist": 20
+  }
+ ],
+ "props": [
+  {
+   "id": "bag",
+   "asset": "forget/sleeping_bag",
+   "pos": [
+    -2.5,
+    0.0,
+    -4.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
   }
  ],
  "actors": [
   {
-   "id": "blokko",
-   "asset": "cast/v2/blokko",
+   "id": "theo",
+   "asset": "cast/v2/theo",
    "wear": {
-    "skin": "#e9b98e",
-    "hair": "#4a2a16",
-    "hairTip": null,
+    "skin": "#c68b62",
+    "hair": "#1c2650",
+    "hairTip": "#3f8cff",
     "hairRough": 0.7,
     "acc": "#f2f2f2",
     "acc2": "#1b1c22",
     "top": {
-     "style": "hoodie",
-     "color": "#d23a2e",
-     "string": "#b82a20",
-     "cuff": "#b83026"
+     "style": "tee",
+     "color": "#1d1e24",
+     "trim": "#2a2b31"
     },
     "pants": {
      "style": "jeans",
-     "color": "#3e5f9a"
+     "color": "#2a2d36"
     },
     "shoes": {
-     "color": "#f4f4f2",
-     "sole": "#e8e6e0",
-     "toe": "#ffffff",
-     "stripe": "#e8352c",
+     "color": "#1d1e24",
+     "sole": "#ffffff",
+     "toe": "#2a2b31",
+     "stripe": "#ffffff",
      "lace": "#ffffff"
     },
     "face": {
      "anime": true,
-     "iris": "#7a4a26",
+     "iris": "#2f5fb0",
      "freckles": false,
      "lashes": false
     }
    },
    "pos": [
-    9.0,
-    -0.35,
-    -5.4
+    -2.5,
+    -1.75,
+    -4.9
    ],
    "rotY": 0,
    "blink": true,
@@ -75,13 +90,20 @@
     }
    ],
    "gait": false,
+   "look": [
+    {
+     "t": 0,
+     "yaw": 30,
+     "pitch": -4
+    }
+   ],
    "faces": [
     {
      "t": 0.0,
-     "face": "happy"
+     "face": "smirk_cool"
     },
     {
-     "t": 0.47,
+     "t": 0.45,
      "face": "squint_laugh"
     }
    ]
@@ -91,38 +113,38 @@
   "keys": [
    {
     "t": 0,
-    "look": "blokko.Head",
+    "look": "theo.Head",
     "off": [
      0.0,
-     -0.7,
+     -0.5,
      0
     ],
     "orbit": [
-     10,
+     30,
      5.0,
-     5.6
+     5.2
     ],
     "fov": 40
    },
    {
-    "t": 1.16,
-    "look": "blokko.Head",
+    "t": 1.0,
+    "look": "theo.Head",
     "off": [
      0.0,
-     -0.7,
+     -0.5,
      0
     ],
     "orbit": [
-     10,
+     30,
      5.0,
-     5.0
+     4.6000000000000005
     ],
     "fov": 40,
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.08,
-  "focus": "blokko.Head",
+  "handheld": 0.06,
+  "focus": "theo.Head",
   "bokeh": 0
  }
 }

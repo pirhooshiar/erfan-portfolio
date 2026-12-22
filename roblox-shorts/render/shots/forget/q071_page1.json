@@ -10,8 +10,8 @@
  "light": "night_room",
  "ground": false,
  "dress": false,
- "t_start": 77.94,
- "t_end": 78.54,
+ "t_start": 77.62,
+ "t_end": 78.22,
  "saturation": 0.1,
  "lights": [
   {

@@ -1,6 +1,6 @@
 {
  "name": "q006_bell",
- "duration": 1.54,
+ "duration": 1.46,
  "fps": 30,
  "size": [
   1080,
@@ -10,8 +10,8 @@
  "light": "frost_aurora",
  "ground": false,
  "dress": false,
- "t_start": 4.84,
- "t_end": 6.08,
+ "t_start": 4.4,
+ "t_end": 5.56,
  "saturation": 0.1,
  "lights": [
   {
@@ -682,7 +682,7 @@
     "roll": 0
    },
    {
-    "t": 1.54,
+    "t": 1.46,
     "pos": [
      4.66,
      32.21,

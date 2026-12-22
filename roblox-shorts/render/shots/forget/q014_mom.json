@@ -1,6 +1,6 @@
 {
  "name": "q014_mom",
- "duration": 1.3,
+ "duration": 1.24,
  "fps": 30,
  "size": [
   1080,
@@ -10,8 +10,8 @@
  "light": "sunny_day",
  "ground": false,
  "dress": false,
- "t_start": 13.54,
- "t_end": 14.54,
+ "t_start": 13.58,
+ "t_end": 14.52,
  "saturation": 0.1,
  "lights": [
   {
@@ -81,7 +81,7 @@
      "face": "smile_small"
     },
     {
-     "t": 0.73,
+     "t": 0.67,
      "face": "sad_wobble"
     }
    ]
@@ -105,7 +105,7 @@
     "fov": 42
    },
    {
-    "t": 1.3,
+    "t": 1.24,
     "look": "mom.Head",
     "off": [
      0.0,

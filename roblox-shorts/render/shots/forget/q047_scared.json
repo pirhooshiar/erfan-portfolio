@@ -1,6 +1,6 @@
 {
  "name": "q047_scared",
- "duration": 1.22,
+ "duration": 1.12,
  "fps": 30,
  "size": [
   1080,
@@ -10,8 +10,8 @@
  "light": "night_room",
  "ground": false,
  "dress": false,
- "t_start": 51.64,
- "t_end": 52.56,
+ "t_start": 51.56,
+ "t_end": 52.38,
  "saturation": 0.1,
  "lights": [
   {
@@ -147,7 +147,7 @@
     "fov": 40
    },
    {
-    "t": 1.22,
+    "t": 1.12,
     "look": "theo.Head",
     "off": [
      0.0,

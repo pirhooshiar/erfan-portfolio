@@ -1,6 +1,6 @@
 {
  "name": "q027_first",
- "duration": 1.92,
+ "duration": 2.0,
  "fps": 30,
  "size": [
   1080,
@@ -10,8 +10,8 @@
  "light": "sunny_day",
  "ground": false,
  "dress": false,
- "t_start": 28.16,
- "t_end": 29.78,
+ "t_start": 28.52,
+ "t_end": 30.22,
  "saturation": 0.1,
  "lights": [
   {
@@ -118,7 +118,7 @@
      "face": "skeptical"
     },
     {
-     "t": 0.97,
+     "t": 0.99,
      "face": "side_eye"
     }
    ]
@@ -142,7 +142,7 @@
     "fov": 40
    },
    {
-    "t": 1.92,
+    "t": 2.0,
     "look": "theo.Head",
     "off": [
      0.0,

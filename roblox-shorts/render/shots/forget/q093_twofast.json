@@ -1,6 +1,6 @@
 {
  "name": "q093_twofast",
- "duration": 1.38,
+ "duration": 1.44,
  "fps": 30,
  "size": [
   1080,
@@ -10,8 +10,8 @@
  "light": "sunny_day",
  "ground": false,
  "dress": false,
- "t_start": 100.08,
- "t_end": 101.16,
+ "t_start": 101.0,
+ "t_end": 102.14,
  "saturation": 0.1,
  "lights": [
   {
@@ -515,7 +515,7 @@
     "roll": 0
    },
    {
-    "t": 1.38,
+    "t": 1.44,
     "pos": [
      1.74,
      2.73,

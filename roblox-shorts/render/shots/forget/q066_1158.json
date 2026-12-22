@@ -1,6 +1,6 @@
 {
  "name": "q066_1158",
- "duration": 1.12,
+ "duration": 1.16,
  "fps": 30,
  "size": [
   1080,
@@ -10,8 +10,8 @@
  "light": "frost_aurora",
  "ground": false,
  "dress": false,
- "t_start": 73.66,
- "t_end": 74.48,
+ "t_start": 72.88,
+ "t_end": 73.74,
  "saturation": 0.1,
  "lights": [
   {
@@ -124,7 +124,7 @@
     "roll": 0
    },
    {
-    "t": 1.12,
+    "t": 1.16,
     "pos": [
      0.54,
      25.78,
