@@ -55,7 +55,7 @@
 
 ## Copy checks (YouTube public search pages only, Dec 22 ~23:30 UTC) [M]
 
-- **Method:** `youtube.com/results` HTML, with no login, no cookies and no Apify. 26 queries were run.
+- **Method:** `youtube.com/results` HTML, with no login, no cookies and no Apify. 45 queries were run.
 - **Limit:** Shorts results show rounded views, and some show none. This is a sample, not a census.
 
 **1. Secret role (Hero/Thief/Ghost, daily, whodunit)**
