@@ -1,0 +1,160 @@
+{
+ "id": "blokko",
+ "name": "Blokko",
+ "series": "crew_v2",
+ "replaces": "blokko",
+ "look": "Tan skin, big bold spiky dark-brown hair, brass steampunk goggles (orange lenses) pushed up on his head, signature red hoodie (hood down, drawstrings, kangaroo pocket) under a charcoal puffer vest with orange trim, blue jeans, white chunky sneakers, friendship bracelet on his left wrist. Variant hood: red hood up, fringe spikes poking out.",
+ "build": {
+  "scale": 0.88,
+  "body": {
+   "soft": true,
+   "shoes": "chunky",
+   "legs": "long",
+   "cuffs": true,
+   "head": 1.08,
+   "shoe_colors": {
+    "outsole": "#d9d6cf",
+    "tongue": "#ffffff",
+    "heel": "#e8352c"
+   }
+  },
+  "hair": {
+   "style": "anime_spiky"
+  },
+  "garments": [
+   {
+    "type": "hood_down",
+    "color": "#d23a2e",
+    "string": "#f3efe6"
+   },
+   {
+    "type": "pocket",
+    "color": "#c4342a"
+   },
+   {
+    "type": "vest",
+    "color": "#2b2f38",
+    "puffy": true,
+    "gap": 0.62,
+    "trim": "#ff8a1e",
+    "collar": "#2b2f38"
+   }
+  ],
+  "accessories": [
+   {
+    "type": "goggles"
+   },
+   {
+    "type": "bracelet",
+    "side": "Left"
+   }
+  ]
+ },
+ "wear": {
+  "skin": "#e9b98e",
+  "hair": "#4a2a16",
+  "hairTip": null,
+  "hairRough": 0.7,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "hoodie",
+   "color": "#d23a2e",
+   "string": "#b82a20",
+   "cuff": "#b83026"
+  },
+  "pants": {
+   "style": "jeans",
+   "color": "#3e5f9a"
+  },
+  "shoes": {
+   "color": "#f4f4f2",
+   "sole": "#e8e6e0",
+   "toe": "#ffffff",
+   "stripe": "#e8352c",
+   "lace": "#ffffff"
+  },
+  "face": {
+   "anime": true,
+   "iris": "#7a4a26",
+   "freckles": false,
+   "lashes": false
+  }
+ },
+ "faces": {
+  "neutral": "neutral",
+  "happy": "happy",
+  "laugh": "squint_laugh",
+  "shocked": "huge_shock",
+  "sad": "teary",
+  "angry": "rage",
+  "smug": "chill_smirk",
+  "scared": "sweat_nervous",
+  "determined": "fired_up"
+ },
+ "signature": {
+  "pose": "wave",
+  "face": "squint_laugh"
+ },
+ "fx": {},
+ "variants": {
+  "hood": {
+   "name": "Blokko (hood up)",
+   "look": "Blokko with the red hood up; goggles off.",
+   "build": {
+    "hair": {
+     "style": "anime_spiky",
+     "hooded": true
+    },
+    "garments": [
+     {
+      "type": "pocket",
+      "color": "#c4342a"
+     },
+     {
+      "type": "hood_up",
+      "color": "#d23a2e"
+     },
+     {
+      "type": "vest",
+      "color": "#2b2f38",
+      "puffy": true,
+      "gap": 0.62,
+      "trim": "#ff8a1e",
+      "collar": "#2b2f38"
+     }
+    ],
+    "accessories": [
+     {
+      "type": "bracelet",
+      "side": "Left"
+     }
+    ]
+   },
+   "signature": {
+    "pose": "stand",
+    "face": "smirk_cool"
+   }
+  },
+  "knight": {
+   "name": "Blokko (knight kit)",
+   "kits": [
+    "medieval_knight"
+   ],
+   "signature": {
+    "pose": "fist_up",
+    "face": "fired_up"
+   }
+  },
+  "winter": {
+   "name": "Blokko (winter kit)",
+   "kits": [
+    "winter"
+   ],
+   "signature": {
+    "pose": "wave",
+    "face": "happy"
+   }
+  }
+ }
+}

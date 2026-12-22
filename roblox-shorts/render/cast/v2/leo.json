@@ -1,0 +1,110 @@
+{
+ "id": "leo",
+ "name": "Leo",
+ "series": "crew_v2",
+ "replaces": "leo",
+ "look": "Brown skin, big curly dark-brown top, orange bandana with white dots tied round his forehead (knot tails at the back), lime-green hoodie (hood down), round power-button badge (no text), grey joggers, white chunky sneakers.",
+ "build": {
+  "scale": 0.9,
+  "body": {
+   "soft": true,
+   "shoes": "chunky",
+   "legs": "long",
+   "cuffs": true,
+   "head": 1.08,
+   "shoe_colors": {
+    "outsole": "#8ad13a",
+    "tongue": "#ffffff",
+    "heel": "#8ad13a"
+   }
+  },
+  "hair": {
+   "style": "curly_top"
+  },
+  "garments": [
+   {
+    "type": "hood_down",
+    "color": "#8ad13a",
+    "string": "#f3efe6"
+   },
+   {
+    "type": "hem",
+    "color": "#79bd2f"
+   }
+  ],
+  "accessories": [
+   {
+    "type": "bandana",
+    "color": "#ff8a1e",
+    "dots": "#ffffff",
+    "z": 0.56,
+    "r": 0.8
+   },
+   {
+    "type": "badge",
+    "shape": "round",
+    "dot": "#2fb3e8"
+   }
+  ]
+ },
+ "wear": {
+  "skin": "#8d5a3b",
+  "hair": "#2a180f",
+  "hairTip": null,
+  "hairRough": 0.8,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "hoodie",
+   "color": "#8ad13a",
+   "string": "#f3efe6",
+   "cuff": "#79bd2f"
+  },
+  "pants": {
+   "style": "track",
+   "color": "#6c7280",
+   "trim": "#6c7280"
+  },
+  "shoes": {
+   "color": "#ffffff",
+   "sole": "#f2f2f2",
+   "toe": "#ffffff",
+   "stripe": "#ffffff",
+   "lace": "#ffffff"
+  },
+  "face": {
+   "anime": true,
+   "iris": "#5a3418",
+   "freckles": false,
+   "lashes": false
+  }
+ },
+ "faces": {
+  "neutral": "neutral",
+  "happy": "happy",
+  "laugh": "squint_laugh",
+  "shocked": "huge_shock",
+  "sad": "teary",
+  "angry": "rage",
+  "smug": "chill_smirk",
+  "scared": "sweat_nervous",
+  "determined": "fired_up"
+ },
+ "signature": {
+  "pose": "cheer",
+  "face": "starry"
+ },
+ "fx": {},
+ "variants": {
+  "school": {
+   "name": "Leo (school kit)",
+   "kits": [
+    "school"
+   ],
+   "signature": {
+    "pose": "wave",
+    "face": "happy"
+   }
+  }
+ }
+}

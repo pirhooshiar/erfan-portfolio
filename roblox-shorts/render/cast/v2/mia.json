@@ -1,0 +1,103 @@
+{
+ "id": "mia",
+ "name": "Mia",
+ "series": "crew_v2",
+ "replaces": "mia",
+ "look": "Tan skin, teal hair in two space buns with face-framing strands, star + bar hair clips (yellow and blue), cropped yellow puffer over a purple tee, black crossbody bag, baggy grey-violet cargo pants, white chunky sneakers with teal. The streetwear kid.",
+ "build": {
+  "scale": 0.86,
+  "body": {
+   "soft": true,
+   "shoes": "chunky",
+   "legs": "baggy",
+   "cuffs": true,
+   "head": 1.1,
+   "shoe_colors": {
+    "outsole": "#1fb5a8",
+    "tongue": "#ffffff",
+    "heel": "#1fb5a8"
+   }
+  },
+  "hair": {
+   "style": "space_buns"
+  },
+  "garments": [
+   {
+    "type": "puffer_crop",
+    "color": "#ffc928"
+   }
+  ],
+  "accessories": [
+   {
+    "type": "hair_clips",
+    "side": 1,
+    "color": "#ffd23a",
+    "color2": "#3fd0ff"
+   },
+   {
+    "type": "crossbody",
+    "color": "#1d1e24",
+    "strap": "#1d1e24"
+   }
+  ]
+ },
+ "wear": {
+  "skin": "#c68b62",
+  "hair": "#1fb5a8",
+  "hairTip": "#7ff0e4",
+  "hairRough": 0.7,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "tee",
+   "color": "#8b5cf6",
+   "trim": "#7446e0"
+  },
+  "pants": {
+   "style": "baggy",
+   "color": "#5a5872",
+   "hem": "#535068"
+  },
+  "shoes": {
+   "color": "#ffffff",
+   "sole": "#f2f2f2",
+   "toe": "#ffffff",
+   "stripe": "#1fb5a8",
+   "lace": "#1fb5a8"
+  },
+  "face": {
+   "anime": true,
+   "iris": "#3a2a6a",
+   "freckles": false,
+   "lashes": true
+  }
+ },
+ "faces": {
+  "neutral": "neutral",
+  "happy": "happy",
+  "laugh": "squint_laugh",
+  "shocked": "huge_shock",
+  "sad": "teary",
+  "angry": "rage",
+  "smug": "chill_smirk",
+  "scared": "sweat_nervous",
+  "determined": "fired_up"
+ },
+ "signature": {
+  "pose": "offer",
+  "face": "sparkle_eyes"
+ },
+ "fx": {},
+ "variants": {
+  "winter": {
+   "name": "Mia (winter kit)",
+   "kits": [
+    "winter"
+   ],
+   "signature": {
+    "pose": "wave",
+    "face": "happy"
+   }
+  }
+ }
+}

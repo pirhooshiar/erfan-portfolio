@@ -1,0 +1,103 @@
+{
+ "id": "nova",
+ "name": "Nova",
+ "series": "crew_v2",
+ "replaces": "nova",
+ "look": "Light skin, black shaggy wolf cut with purple tips, purple beanie, dark-green open jacket over a white tee, silver star pin, black jeans, yellow boots. Cool and quiet.",
+ "build": {
+  "scale": 0.92,
+  "body": {
+   "soft": true,
+   "shoes": "boots",
+   "legs": "long",
+   "cuffs": true,
+   "head": 1.06
+  },
+  "hair": {
+   "style": "wolf_cut"
+  },
+  "garments": [
+   {
+    "type": "jacket",
+    "color": "#2f6b45",
+    "gap": 0.5,
+    "cuff": "#285c3b",
+    "collar": "#285c3b",
+    "collar_h": 0.3,
+    "pockets": true
+   }
+  ],
+  "accessories": [
+   {
+    "type": "beanie2",
+    "color": "#1d1e24",
+    "cuff": "#6b3fd1"
+   },
+   {
+    "type": "badge",
+    "shape": "star",
+    "x": 0.62,
+    "z": 3.55,
+    "on_jacket": true
+   }
+  ]
+ },
+ "wear": {
+  "skin": "#f0c7a6",
+  "hair": "#121318",
+  "hairTip": "#8a4dff",
+  "hairRough": 0.7,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "tee",
+   "color": "#f4f4f2",
+   "trim": "#e6e6e2"
+  },
+  "pants": {
+   "style": "jeans",
+   "color": "#22252c"
+  },
+  "shoes": {
+   "color": "#ffd21f",
+   "sole": "#e0b010",
+   "toe": "#ffdc4a",
+   "stripe": "#e0b010",
+   "lace": "#e0b010"
+  },
+  "face": {
+   "anime": true,
+   "iris": "#6b3fd1",
+   "freckles": false,
+   "lashes": true
+  }
+ },
+ "faces": {
+  "neutral": "neutral",
+  "happy": "chill_smirk",
+  "laugh": "squint_laugh",
+  "shocked": "huge_shock",
+  "sad": "teary",
+  "angry": "rage",
+  "smug": "chill_smirk",
+  "scared": "sweat_nervous",
+  "determined": "fired_up"
+ },
+ "signature": {
+  "pose": "pockets",
+  "face": "chill_smirk"
+ },
+ "fx": {},
+ "variants": {
+  "royal": {
+   "name": "Nova (royal kit)",
+   "kits": [
+    "medieval_royal"
+   ],
+   "signature": {
+    "pose": "stand",
+    "face": "smirk_cool"
+   }
+  }
+ }
+}

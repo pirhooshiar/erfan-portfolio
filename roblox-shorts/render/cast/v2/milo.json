@@ -1,0 +1,122 @@
+{
+ "id": "milo",
+ "name": "Milo",
+ "series": "crew_v2",
+ "replaces": null,
+ "look": "Medium-tan skin, white hair swept straight up in spikes, a dark band tied over his eyes with two knot tails, long dark-navy coat (high collar, zipped) to the knees, dark slacks, black boots. Calm. Variant eyes: the band is off and his eyes glow bright blue. Four Colors: the light-gray/blue power.",
+ "build": {
+  "scale": 0.95,
+  "body": {
+   "soft": true,
+   "shoes": "boots",
+   "legs": "long",
+   "cuffs": true,
+   "head": 1.05
+  },
+  "hair": {
+   "style": "gravity_up"
+  },
+  "garments": [
+   {
+    "type": "jacket",
+    "color": "#1b1d27",
+    "gap": 0.0,
+    "collar": "#1b1d27",
+    "collar_h": 0.55,
+    "long": 1.2,
+    "cuff": "#14151d"
+   },
+   {
+    "type": "zip",
+    "color": "#8a90a0",
+    "x": 0.0,
+    "len": 1.9,
+    "pull_z": 3.85
+   }
+  ],
+  "accessories": [
+   {
+    "type": "bandana",
+    "color": "#15161b",
+    "blind": true,
+    "tail": 0.9,
+    "z": 0.08,
+    "h": 0.34,
+    "r": 0.7
+   }
+  ]
+ },
+ "wear": {
+  "skin": "#d9a07a",
+  "hair": "#f2f4f8",
+  "hairTip": "#cfe3ff",
+  "hairRough": 0.6,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "tee",
+   "color": "#1b1d27",
+   "trim": "#1b1d27"
+  },
+  "pants": {
+   "style": "slacks",
+   "color": "#1d1f28"
+  },
+  "shoes": {
+   "color": "#15161b",
+   "sole": "#2a2d36",
+   "toe": "#1d1f26",
+   "stripe": "#2a2d36",
+   "lace": "#2a2d36"
+  },
+  "face": {
+   "anime": true,
+   "iris": "#3fb8ff",
+   "freckles": false,
+   "lashes": false
+  }
+ },
+ "faces": {
+  "neutral": "neutral",
+  "happy": "chill_smirk",
+  "laugh": "squint_laugh",
+  "shocked": "huge_shock",
+  "sad": "teary",
+  "angry": "rage",
+  "smug": "chill_smirk",
+  "scared": "sweat_nervous",
+  "determined": "fired_up"
+ },
+ "signature": {
+  "pose": "cool_stand",
+  "face": "chill_smirk"
+ },
+ "fx": {},
+ "variants": {
+  "eyes": {
+   "name": "Milo (eyes uncovered)",
+   "look": "Milo with the band off: bright glowing blue eyes.",
+   "build": {
+    "accessories": []
+   },
+   "wear": {
+    "face": {
+     "anime": true,
+     "iris": "#3fb8ff",
+     "freckles": false,
+     "lashes": false,
+     "sparkle": true
+    }
+   },
+   "faces": {
+    "neutral": "glow_blue_calm",
+    "determined": "glow_blue",
+    "smug": "glow_blue_calm"
+   },
+   "signature": {
+    "pose": "stand",
+    "face": "glow_blue_calm"
+   }
+  }
+ }
+}
