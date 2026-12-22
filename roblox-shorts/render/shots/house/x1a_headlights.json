@@ -1,0 +1,295 @@
+{
+ "name": "x1a_headlights",
+ "duration": 1.08,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "house/street",
+ "light": "xmas_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 101.9,
+ "t_end": 102.68,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    6.6,
+    -2.4
+   ],
+   "color": "#ffd8a0",
+   "intensity": 24,
+   "dist": 14
+  },
+  {
+   "pos": [
+    0,
+    16,
+    30
+   ],
+   "color": "#6a8aff",
+   "intensity": 30,
+   "dist": 60
+  },
+  {
+   "pos": [
+    0,
+    12,
+    90
+   ],
+   "color": "#5a6aff",
+   "intensity": 30,
+   "dist": 80
+  },
+  {
+   "pos": [
+    -3.0,
+    -5.96,
+    62.0
+   ],
+   "color": "#fff1c8",
+   "intensity": 70,
+   "dist": 30
+  }
+ ],
+ "props": [
+  {
+   "id": "gH0",
+   "asset": "house/win_glow",
+   "pos": [
+    -25.0,
+    -2.56,
+    30.0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "gH1",
+   "asset": "house/win_glow",
+   "pos": [
+    25.0,
+    -2.56,
+    30.0
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "id": "gH2",
+   "asset": "house/win_glow",
+   "pos": [
+    -25.0,
+    -5.76,
+    50.0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "gH3",
+   "asset": "house/win_glow",
+   "pos": [
+    25.0,
+    -5.76,
+    50.0
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "id": "gH4",
+   "asset": "house/win_glow",
+   "pos": [
+    -25.0,
+    -8.96,
+    70.0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "gH5",
+   "asset": "house/win_glow",
+   "pos": [
+    25.0,
+    -8.96,
+    70.0
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "id": "gH6",
+   "asset": "house/win_glow",
+   "pos": [
+    -25.0,
+    -12.16,
+    90.0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "gH7",
+   "asset": "house/win_glow",
+   "pos": [
+    25.0,
+    -12.16,
+    90.0
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "id": "snowman",
+   "asset": "house/snowman",
+   "pos": [
+    0.0,
+    -5.2,
+    47.0
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ]
+  },
+  {
+   "id": "car",
+   "asset": "car",
+   "pos": [
+    -3.0,
+    -8.96,
+    70.0
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      -3.0,
+      -8.96,
+      70.0
+     ],
+     "rot": [
+      0,
+      180,
+      0
+     ]
+    },
+    {
+     "t": 1.08,
+     "pos": [
+      -3.0,
+      -6.72,
+      56.0
+     ],
+     "rot": [
+      0,
+      180,
+      0
+     ],
+     "ease": "linear"
+    }
+   ],
+   "size": 1.3
+  },
+  {
+   "id": "snow",
+   "asset": "sbx/storm_rush",
+   "pos": [
+    0.0,
+    30.0,
+    50
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0.0,
+      30.0,
+      50
+     ]
+    },
+    {
+     "t": 1.08,
+     "pos": [
+      0.0,
+      20.28,
+      53.24
+     ],
+     "ease": "linear"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -6.0,
+     -0.16,
+     40.0
+    ],
+    "target": [
+     -3.0,
+     -6.96,
+     70.0
+    ],
+    "fov": 48,
+    "roll": 0
+   },
+   {
+    "t": 1.08,
+    "pos": [
+     -5.92,
+     -0.34,
+     40.78
+    ],
+    "target": [
+     -3.0,
+     -6.96,
+     70.0
+    ],
+    "fov": 48,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.15,
+  "bokeh": 0
+ }
+}

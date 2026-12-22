@@ -1,0 +1,401 @@
+{
+ "name": "xc03_nobody",
+ "duration": 1.2,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "house/street",
+ "light": "xmas_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 8.12,
+ "t_end": 9.02,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    6.6,
+    -2.4
+   ],
+   "color": "#ffd8a0",
+   "intensity": 24,
+   "dist": 14
+  },
+  {
+   "pos": [
+    0,
+    16,
+    30
+   ],
+   "color": "#6a8aff",
+   "intensity": 30,
+   "dist": 60
+  },
+  {
+   "pos": [
+    0,
+    12,
+    90
+   ],
+   "color": "#5a6aff",
+   "intensity": 30,
+   "dist": 80
+  },
+  {
+   "pos": [
+    10,
+    6,
+    9
+   ],
+   "color": "#ffd8a0",
+   "intensity": 18,
+   "dist": 14
+  }
+ ],
+ "props": [
+  {
+   "id": "roof",
+   "asset": "house/bh_roof",
+   "pos": [
+    0.0,
+    13.0,
+    -13.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "car",
+   "asset": "car",
+   "pos": [
+    14.0,
+    0,
+    9.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1.3
+  },
+  {
+   "id": "snow",
+   "asset": "sbx/snow_rush",
+   "pos": [
+    0.0,
+    30.0,
+    10
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0.0,
+      30.0,
+      10
+     ]
+    },
+    {
+     "t": 1.2,
+     "pos": [
+      0.0,
+      26.4,
+      10
+     ],
+     "ease": "linear"
+    }
+   ]
+  },
+  {
+   "id": "attic",
+   "asset": "house/win_glow",
+   "pos": [
+    0,
+    -80.0,
+    -6.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      -80.0,
+      -6.2
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 99,
+     "pos": [
+      0,
+      0,
+      -6.2
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "cut": true
+    }
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "mom",
+   "asset": "cast/mom",
+   "wear": {
+    "skin": "#8d5a3b",
+    "hair": "#121318",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "cardigan",
+     "color": "#efe3c8",
+     "pattern": "knit",
+     "shirt": "#ffffff",
+     "button": "#c9a46a",
+     "cuff": "#e3d6b8"
+    },
+    "pants": {
+     "style": "slacks",
+     "color": "#4a4f5c"
+    },
+    "shoes": {
+     "color": "#6b4630",
+     "sole": "#2b1d14",
+     "toe": "#7a5238",
+     "stripe": "#3a281b",
+     "lace": "#3a281b"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": true,
+     "tired": true
+    }
+   },
+   "pos": [
+    6.2,
+    0,
+    7.0
+   ],
+   "rotY": 130,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "walk"
+    }
+   ],
+   "move": [
+    {
+     "t": -1,
+     "pos": [
+      5.6,
+      0,
+      6.0
+     ],
+     "rotY": 150
+    },
+    {
+     "t": 0,
+     "pos": [
+      5.6,
+      0,
+      6.0
+     ],
+     "rotY": 150
+    },
+    {
+     "t": 1.2,
+     "pos": [
+      6.8,
+      0,
+      8.6
+     ],
+     "rotY": 150
+    },
+    {
+     "t": 99,
+     "pos": [
+      6.8,
+      0,
+      8.6
+     ],
+     "rotY": 150
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "smile_small"
+    }
+   ]
+  },
+  {
+   "id": "dad",
+   "asset": "cast/booed_man",
+   "wear": {
+    "skin": "#e3a982",
+    "hair": "#5b3a24",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#6b4a2e",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "coat",
+     "color": "#8a5a35",
+     "cuff": "#6e4627",
+     "collar": "#6e4627"
+    },
+    "pants": {
+     "style": "slacks",
+     "color": "#4b4038"
+    },
+    "shoes": {
+     "color": "#3a2618",
+     "sole": "#22160e",
+     "toe": "#4a3020",
+     "stripe": "#22160e",
+     "lace": "#22160e"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false,
+     "stubble": true
+    }
+   },
+   "pos": [
+    10.4,
+    0,
+    5.6
+   ],
+   "rotY": -160,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "walk"
+    }
+   ],
+   "props": [
+    {
+     "asset": "house/cookie_tin",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -1.8,
+      0.5
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "move": [
+    {
+     "t": -1,
+     "pos": [
+      10.8,
+      0,
+      4.6
+     ],
+     "rotY": 160
+    },
+    {
+     "t": 0,
+     "pos": [
+      10.8,
+      0,
+      4.6
+     ],
+     "rotY": 160
+    },
+    {
+     "t": 1.2,
+     "pos": [
+      11.4,
+      0,
+      7.4
+     ],
+     "rotY": 160
+    },
+    {
+     "t": 99,
+     "pos": [
+      11.4,
+      0,
+      7.4
+     ],
+     "rotY": 160
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "happy"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     2.0,
+     5.4,
+     24.0
+    ],
+    "target": [
+     8.6,
+     4.0,
+     5.0
+    ],
+    "fov": 48,
+    "roll": 0
+   },
+   {
+    "t": 1.2,
+    "pos": [
+     2.33,
+     5.33,
+     23.06
+    ],
+    "target": [
+     8.6,
+     4.0,
+     5.0
+    ],
+    "fov": 48,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.12,
+  "bokeh": 0
+ }
+}

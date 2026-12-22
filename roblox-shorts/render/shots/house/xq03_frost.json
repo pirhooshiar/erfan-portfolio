@@ -1,0 +1,263 @@
+{
+ "name": "xq03_frost",
+ "duration": 1.62,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "house/living",
+ "light": "night_room",
+ "ground": false,
+ "dress": false,
+ "t_start": 59.54,
+ "t_end": 60.86,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -5.0,
+    2.8,
+    -6.4
+   ],
+   "color": "#ff9a40",
+   "intensity": 46.0,
+   "dist": 18,
+   "keys": [
+    {
+     "t": 0,
+     "v": 1.0
+    },
+    {
+     "t": 0.0,
+     "v": 1.0
+    },
+    {
+     "t": 1.62,
+     "v": 0.6
+    }
+   ]
+  },
+  {
+   "pos": [
+    -12.4,
+    6.4,
+    -3.8
+   ],
+   "color": "#ffd08a",
+   "intensity": 22,
+   "dist": 13
+  },
+  {
+   "pos": [
+    5.0,
+    7.0,
+    -7.6
+   ],
+   "color": "#7ab8ff",
+   "intensity": 34,
+   "dist": 18
+  },
+  {
+   "pos": [
+    -6.0,
+    5.0,
+    -5.0
+   ],
+   "color": "#9fd0ff",
+   "intensity": 22,
+   "dist": 16
+  },
+  {
+   "pos": [
+    2.0,
+    10.0,
+    6.0
+   ],
+   "color": "#6a8aff",
+   "intensity": 16,
+   "dist": 22
+  }
+ ],
+ "props": [
+  {
+   "id": "treeoff",
+   "asset": "house/tree_off",
+   "pos": [
+    10.5,
+    0.0,
+    -5.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "fire",
+   "asset": "house/fire",
+   "pos": [
+    -5.0,
+    0.3,
+    -9.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "presents",
+   "asset": "house/presents",
+   "pos": [
+    7.4,
+    0,
+    -1.8
+   ],
+   "rot": [
+    0,
+    -20,
+    0
+   ]
+  },
+  {
+   "id": "couch",
+   "asset": "house/couch",
+   "pos": [
+    -11.9,
+    0.0,
+    1.0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "fr1",
+   "asset": "house/frost_wall",
+   "pos": [
+    -10.0,
+    -8.4,
+    -9.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      -10.0,
+      -8.4,
+      -9.5
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1.62,
+     "pos": [
+      -10.0,
+      0.0,
+      -9.5
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ease": "linear"
+    }
+   ]
+  },
+  {
+   "id": "fr2",
+   "asset": "house/frost_wall",
+   "pos": [
+    14.9,
+    -8.4,
+    -6.0
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      14.9,
+      -8.4,
+      -6.0
+     ],
+     "rot": [
+      0,
+      -90,
+      0
+     ]
+    },
+    {
+     "t": 1.62,
+     "pos": [
+      14.9,
+      -0.6,
+      -6.0
+     ],
+     "rot": [
+      0,
+      -90,
+      0
+     ],
+     "ease": "linear"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -2.0,
+     6.4,
+     18.0
+    ],
+    "target": [
+     -2.0,
+     5.0,
+     -8.0
+    ],
+    "fov": 52,
+    "roll": 0
+   },
+   {
+    "t": 1.62,
+    "pos": [
+     -2.0,
+     6.32,
+     16.6
+    ],
+    "target": [
+     -2.0,
+     5.0,
+     -8.0
+    ],
+    "fov": 52,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.1,
+  "bokeh": 0
+ }
+}

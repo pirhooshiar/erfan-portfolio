@@ -1,0 +1,140 @@
+{
+ "name": "xz07_lampshade",
+ "duration": 1.36,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "house/street",
+ "light": "xmas_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 100.84,
+ "t_end": 101.9,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    6.6,
+    -2.4
+   ],
+   "color": "#ffd8a0",
+   "intensity": 24,
+   "dist": 14
+  },
+  {
+   "pos": [
+    0,
+    16,
+    30
+   ],
+   "color": "#6a8aff",
+   "intensity": 30,
+   "dist": 60
+  },
+  {
+   "pos": [
+    0,
+    12,
+    90
+   ],
+   "color": "#5a6aff",
+   "intensity": 30,
+   "dist": 80
+  },
+  {
+   "pos": [
+    0.0,
+    0.8,
+    41.0
+   ],
+   "color": "#ffd8a0",
+   "intensity": 26,
+   "dist": 14
+  }
+ ],
+ "props": [
+  {
+   "id": "snowman",
+   "asset": "house/snowman",
+   "pos": [
+    0.0,
+    -5.2,
+    47.0
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ]
+  },
+  {
+   "id": "puddle",
+   "asset": "house/puddle",
+   "pos": [
+    0.0,
+    -5.23,
+    47.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.3,
+   "pos": [
+    0.0,
+    1.8,
+    47.0
+   ],
+   "color": "#ffe9a0",
+   "n": 18,
+   "size": 0.1,
+   "spread": 1.0,
+   "life": 1.0
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     1.0,
+     0.79,
+     40.0
+    ],
+    "target": [
+     0.0,
+     0.2,
+     47.0
+    ],
+    "fov": 44,
+    "roll": 0
+   },
+   {
+    "t": 1.36,
+    "pos": [
+     0.89,
+     0.73,
+     40.79
+    ],
+    "target": [
+     0.0,
+     0.2,
+     47.0
+    ],
+    "fov": 44,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.08,
+  "bokeh": 0
+ }
+}

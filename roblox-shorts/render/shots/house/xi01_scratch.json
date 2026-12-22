@@ -1,0 +1,153 @@
+{
+ "name": "xi01_scratch",
+ "duration": 2.04,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "sbx/porch",
+ "light": "xmas_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 28.82,
+ "t_end": 30.56,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    9.5,
+    1
+   ],
+   "color": "#ffd8a0",
+   "intensity": 26,
+   "dist": 14
+  },
+  {
+   "pos": [
+    0,
+    6,
+    10
+   ],
+   "color": "#6a8aff",
+   "intensity": 18,
+   "dist": 24
+  }
+ ],
+ "props": [
+  {
+   "id": "s1",
+   "asset": "house/sneak2",
+   "pos": [
+    -0.6,
+    0.6,
+    -3.6
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ],
+   "bob": {
+    "amp": 0.12,
+    "hz": 2.3
+   },
+   "swing": {
+    "axis": "z",
+    "amp": 5.0,
+    "hz": 1.84,
+    "phase": 1.2000000000000002
+   }
+  },
+  {
+   "id": "s2",
+   "asset": "house/sneak",
+   "pos": [
+    2.6,
+    0.6,
+    -2.8
+   ],
+   "rot": [
+    0,
+    200,
+    0
+   ],
+   "bob": {
+    "amp": 0.12,
+    "hz": 2.4
+   },
+   "swing": {
+    "axis": "z",
+    "amp": 5.0,
+    "hz": 1.9200000000000002,
+    "phase": 1.6
+   }
+  },
+  {
+   "id": "snow",
+   "asset": "sbx/snow_rush",
+   "pos": [
+    0.0,
+    30.0,
+    4
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0.0,
+      30.0,
+      4
+     ]
+    },
+    {
+     "t": 2.04,
+     "pos": [
+      0.0,
+      23.88,
+      4
+     ],
+     "ease": "linear"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     5.0,
+     4.16,
+     9.0
+    ],
+    "target": [
+     0.4,
+     3.0,
+     -4.0
+    ],
+    "fov": 48,
+    "roll": 0
+   },
+   {
+    "t": 2.04,
+    "pos": [
+     4.6,
+     4.06,
+     7.87
+    ],
+    "target": [
+     0.4,
+     3.0,
+     -4.0
+    ],
+    "fov": 48,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.12,
+  "bokeh": 0
+ }
+}

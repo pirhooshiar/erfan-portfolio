@@ -1,0 +1,168 @@
+{
+ "name": "xs02_shivering",
+ "duration": 1.46,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "house/street",
+ "light": "xmas_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 66.64,
+ "t_end": 67.8,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    6.6,
+    -2.4
+   ],
+   "color": "#ffd8a0",
+   "intensity": 24,
+   "dist": 14
+  },
+  {
+   "pos": [
+    0,
+    16,
+    30
+   ],
+   "color": "#6a8aff",
+   "intensity": 30,
+   "dist": 60
+  },
+  {
+   "pos": [
+    0,
+    12,
+    90
+   ],
+   "color": "#5a6aff",
+   "intensity": 30,
+   "dist": 80
+  },
+  {
+   "pos": [
+    0,
+    12.72,
+    33.0
+   ],
+   "color": "#9fc8ff",
+   "intensity": 60.0,
+   "dist": 50
+  }
+ ],
+ "props": [
+  {
+   "id": "roof",
+   "asset": "house/bh_roof",
+   "pos": [
+    0.0,
+    13.0,
+    -13.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "swing": {
+    "axis": "x",
+    "amp": 0.8,
+    "hz": 9.0
+   }
+  },
+  {
+   "id": "bigc",
+   "asset": "house/big_cold",
+   "pos": [
+    0.0,
+    -5.28,
+    47.0
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ],
+   "size": 0.85,
+   "bob": {
+    "amp": 0.5,
+    "hz": 1.1
+   },
+   "swing": {
+    "axis": "z",
+    "amp": 2.0,
+    "hz": 0.55
+   }
+  },
+  {
+   "id": "snow",
+   "asset": "sbx/storm_rush",
+   "pos": [
+    0.0,
+    30.0,
+    10
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0.0,
+      30.0,
+      10
+     ]
+    },
+    {
+     "t": 1.46,
+     "pos": [
+      0.0,
+      16.86,
+      14.379999999999999
+     ],
+     "ease": "linear"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -8.0,
+     7.0,
+     26.0
+    ],
+    "target": [
+     0.0,
+     10.0,
+     -8.0
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 1.46,
+    "pos": [
+     -7.77,
+     7.09,
+     25.03
+    ],
+    "target": [
+     0.0,
+     10.0,
+     -8.0
+    ],
+    "fov": 50,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.4,
+  "bokeh": 0
+ }
+}

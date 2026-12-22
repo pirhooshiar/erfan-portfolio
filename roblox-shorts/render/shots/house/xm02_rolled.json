@@ -1,0 +1,277 @@
+{
+ "name": "xm02_rolled",
+ "duration": 1.14,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "house/living",
+ "light": "night_room",
+ "ground": false,
+ "dress": false,
+ "t_start": 47.24,
+ "t_end": 48.08,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -5.0,
+    2.8,
+    -6.4
+   ],
+   "color": "#ff9a40",
+   "intensity": 46.0,
+   "dist": 18
+  },
+  {
+   "pos": [
+    8.6,
+    5.0,
+    -2.6
+   ],
+   "color": "#ffd070",
+   "intensity": 30.0,
+   "dist": 15,
+   "keys": [
+    {
+     "t": 0,
+     "v": 0.7
+    }
+   ]
+  },
+  {
+   "pos": [
+    -12.4,
+    6.4,
+    -3.8
+   ],
+   "color": "#ffd08a",
+   "intensity": 22,
+   "dist": 13
+  },
+  {
+   "pos": [
+    2.0,
+    11.0,
+    2.0
+   ],
+   "color": "#ffd98a",
+   "intensity": 14,
+   "dist": 18
+  },
+  {
+   "pos": [
+    5.0,
+    7.0,
+    -7.6
+   ],
+   "color": "#6a8aff",
+   "intensity": 26,
+   "dist": 16
+  },
+  {
+   "pos": [
+    0.0,
+    9.0,
+    10.0
+   ],
+   "color": "#8a7aff",
+   "intensity": 12,
+   "dist": 26
+  }
+ ],
+ "props": [
+  {
+   "id": "treeoff",
+   "asset": "house/tree_off",
+   "pos": [
+    10.5,
+    0.0,
+    -5.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "fire",
+   "asset": "house/fire",
+   "pos": [
+    -5.0,
+    0.3,
+    -9.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "presents",
+   "asset": "house/presents",
+   "pos": [
+    7.4,
+    0,
+    -1.8
+   ],
+   "rot": [
+    0,
+    -20,
+    0
+   ]
+  },
+  {
+   "id": "couch",
+   "asset": "house/couch",
+   "pos": [
+    -11.9,
+    0.0,
+    1.0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "st0",
+   "asset": "house/strand",
+   "pos": [
+    6.0,
+    0.2,
+    2.0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      6.0,
+      0.2,
+      2.0
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ]
+    },
+    {
+     "t": 1.14,
+     "pos": [
+      2.0,
+      0.6,
+      3.0
+     ],
+     "rot": [
+      720,
+      90,
+      0
+     ],
+     "ease": "linear"
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "asset": "house/sneak",
+   "pos": [
+    3.0,
+    0,
+    3.0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      3.0,
+      0,
+      3.0
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ]
+    },
+    {
+     "t": 0.684,
+     "pos": [
+      2.2,
+      0,
+      3.0
+     ],
+     "rot": [
+      0,
+      90,
+      -40
+     ]
+    },
+    {
+     "t": 1.14,
+     "pos": [
+      2.0,
+      0,
+      3.0
+     ],
+     "rot": [
+      0,
+      90,
+      -85
+     ]
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     3.0,
+     3.6,
+     11.0
+    ],
+    "target": [
+     3.0,
+     2.0,
+     2.4
+    ],
+    "fov": 46,
+    "roll": 0
+   },
+   {
+    "t": 1.14,
+    "pos": [
+     3.0,
+     3.49,
+     10.41
+    ],
+    "target": [
+     3.0,
+     2.0,
+     2.4
+    ],
+    "fov": 46,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.12,
+  "bokeh": 0
+ }
+}
