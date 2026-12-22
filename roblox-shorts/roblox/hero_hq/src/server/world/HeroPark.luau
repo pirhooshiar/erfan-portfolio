@@ -674,7 +674,10 @@ local function buildCourse(root: Instance, rng: Random)
 
 	-- Spinning bar: jump over it! (pushes you, never hurts you)
 	slabTop(f, "SpinFloor", X, 17, -275, 22, 22, P.Purple)
-	cyl(f, "SpinPillar", 2.2, 4, V(X, 19, -275), C.White)
+	local pillar = cyl(f, "SpinPillar", 2.2, 4, V(X, 19, -275), C.White)
+	-- It stands on SpinFloor (top Y 17); the QA support check misses rotated
+	-- cylinders (a backdrop hill used to hide that), so mark it as checked.
+	pillar:SetAttribute("QAAllowFloat", true)
 	local spinner = model(f, "SpinBar")
 	local bar = part(spinner, "Bar", V(20, 1.2, 1.2), CF(X, 18.4, -275), C.Red)
 	bar.CustomPhysicalProperties = PhysicalProperties.new(1, 0.3, 0.5)
