@@ -1,0 +1,95 @@
+{
+ "id": "kai",
+ "name": "Kai",
+ "series": "crew_v2",
+ "replaces": "kai",
+ "look": "Light skin, white spiky hair bursting out under a backwards orange cap, open black jacket with two orange stripes down each sleeve over a white tee, baggy dark jeans, orange chunky sneakers. No headphones (banned).",
+ "build": {
+  "scale": 0.9,
+  "body": {
+   "soft": true,
+   "shoes": "chunky",
+   "legs": "baggy",
+   "cuffs": true,
+   "head": 1.06,
+   "shoe_colors": {
+    "outsole": "#2a2d36",
+    "tongue": "#ffffff",
+    "heel": "#17181d"
+   }
+  },
+  "hair": {
+   "style": "cap_fringe"
+  },
+  "garments": [
+   {
+    "type": "jacket",
+    "color": "#17181d",
+    "gap": 0.5,
+    "stripes": [
+     "#f08a1e",
+     "#f08a1e"
+    ],
+    "cuff": "#f08a1e",
+    "collar": "#17181d",
+    "collar_h": 0.3
+   }
+  ],
+  "accessories": [
+   {
+    "type": "cap2",
+    "color": "#f08a1e",
+    "brim": "#17181d",
+    "backwards": true
+   }
+  ]
+ },
+ "wear": {
+  "skin": "#e9b48f",
+  "hair": "#eef0f4",
+  "hairTip": "#c9d4e6",
+  "hairRough": 0.7,
+  "acc": "#f08a1e",
+  "acc2": "#17181d",
+  "top": {
+   "style": "tee",
+   "color": "#f4f4f2",
+   "trim": "#e6e6e2"
+  },
+  "pants": {
+   "style": "baggy",
+   "color": "#2c313b",
+   "hem": "#2a2f38"
+  },
+  "shoes": {
+   "color": "#f08a1e",
+   "sole": "#f6f2ea",
+   "toe": "#ff9d3a",
+   "stripe": "#ffffff",
+   "lace": "#ffffff"
+  },
+  "face": {
+   "anime": true,
+   "iris": "#3a4a6a",
+   "freckles": false,
+   "lashes": false
+  }
+ },
+ "faces": {
+  "neutral": "neutral",
+  "happy": "happy",
+  "laugh": "squint_laugh",
+  "shocked": "huge_shock",
+  "sad": "teary",
+  "angry": "rage",
+  "smug": "chill_smirk",
+  "scared": "sweat_nervous",
+  "determined": "fired_up"
+ },
+ "signature": {
+  "pose": "cheer",
+  "face": "squint_laugh"
+ },
+ "fx": {},
+ "variants": {}
+}

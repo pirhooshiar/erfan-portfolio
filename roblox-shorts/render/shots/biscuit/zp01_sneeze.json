@@ -1,0 +1,130 @@
+{
+ "name": "zp01_sneeze",
+ "duration": 1.12,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "biscuit/street",
+ "light": "snow_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 51.36,
+ "t_end": 52.18,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -7.0,
+    10.0,
+    14.6
+   ],
+   "color": "#ffd890",
+   "intensity": 16,
+   "dist": 14
+  },
+  {
+   "pos": [
+    6,
+    6,
+    18
+   ],
+   "color": "#5ad8ff",
+   "intensity": 12,
+   "dist": 24
+  }
+ ],
+ "props": [
+  {
+   "id": "dr",
+   "asset": "biscuit/dragon_big_open",
+   "pos": [
+    -7.0,
+    0.0,
+    20.2
+   ],
+   "rot": [
+    0.0,
+    180,
+    0
+   ],
+   "size": 6.0,
+   "flap": {
+    "hz": 2.0,
+    "amp": 18,
+    "rest": 10
+   }
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.26,
+   "pos": [
+    -7.0,
+    6.72,
+    14.08
+   ],
+   "color": "#ff9a3a",
+   "n": 30,
+   "size": 0.16,
+   "spread": 1.6,
+   "life": 0.9
+  },
+  {
+   "t": 0.31,
+   "pos": [
+    -7.0,
+    6.72,
+    14.08
+   ],
+   "color": "#ffd34d",
+   "n": 18,
+   "size": 0.12,
+   "spread": 1.2,
+   "life": 0.8
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -16.23,
+     7.8,
+     3.58
+    ],
+    "target": [
+     -7.0,
+     7.8,
+     15.4
+    ],
+    "fov": 42,
+    "roll": 0
+   },
+   {
+    "t": 1.12,
+    "pos": [
+     -15.87,
+     7.8,
+     4.05
+    ],
+    "target": [
+     -7.0,
+     7.8,
+     15.4
+    ],
+    "fov": 42,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.35,
+  "focus": [
+   -6.999999999999999,
+   6.720000000000001,
+   14.079999999999998
+  ],
+  "bokeh": 0
+ }
+}

@@ -1,0 +1,182 @@
+{
+ "name": "zz01_mayor",
+ "duration": 1.98,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "biscuit/square",
+ "light": "snow_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 81.68,
+ "t_end": 83.36,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    7.4,
+    1.0
+   ],
+   "color": "#ff8a3a",
+   "intensity": 26,
+   "dist": 18
+  },
+  {
+   "pos": [
+    12,
+    6,
+    10
+   ],
+   "color": "#3fe0d0",
+   "intensity": 18,
+   "dist": 24
+  },
+  {
+   "pos": [
+    -12,
+    6,
+    10
+   ],
+   "color": "#ff5ad0",
+   "intensity": 14,
+   "dist": 22
+  }
+ ],
+ "actors": [
+  {
+   "id": "mayor",
+   "asset": "cast/booed_man",
+   "wear": {
+    "skin": "#e3a982",
+    "hair": "#5b3a24",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#6b4a2e",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "coat",
+     "color": "#8a5a35",
+     "cuff": "#6e4627",
+     "collar": "#6e4627"
+    },
+    "pants": {
+     "style": "slacks",
+     "color": "#4b4038"
+    },
+    "shoes": {
+     "color": "#3a2618",
+     "sole": "#22160e",
+     "toe": "#4a3020",
+     "stripe": "#22160e",
+     "lace": "#22160e"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false,
+     "stubble": true
+    }
+   },
+   "pos": [
+    9.0,
+    0.0,
+    13.0
+   ],
+   "rotY": -150,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "shout"
+    }
+   ],
+   "move": [
+    {
+     "t": -1.0,
+     "pos": [
+      9.0,
+      0.053,
+      13.0
+     ]
+    },
+    {
+     "t": 99,
+     "pos": [
+      9.0,
+      0.053,
+      13.0
+     ]
+    }
+   ],
+   "gait": false,
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "shocked_big"
+    },
+    {
+     "t": 0.69,
+     "face": "shouting"
+    }
+   ],
+   "talk": [
+    [
+     0.74,
+     1.04,
+     4
+    ],
+    [
+     1.1,
+     1.2,
+     1
+    ],
+    [
+     1.28,
+     1.6,
+     3
+    ]
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "mayor.Head",
+    "off": [
+     0.0,
+     -0.55,
+     0
+    ],
+    "orbit": [
+     -150,
+     5.0,
+     5.4
+    ],
+    "fov": 40
+   },
+   {
+    "t": 1.98,
+    "look": "mayor.Head",
+    "off": [
+     0.0,
+     -0.55,
+     0
+    ],
+    "orbit": [
+     -150,
+     5.0,
+     4.5
+    ],
+    "fov": 40,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.2,
+  "focus": "mayor.Head",
+  "bokeh": 0
+ }
+}

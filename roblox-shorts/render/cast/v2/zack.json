@@ -1,0 +1,106 @@
+{
+ "id": "zack",
+ "name": "Zack",
+ "series": "crew_v2",
+ "replaces": "zack",
+ "look": "Light skin, huge wild blond spikes with orange-gold tips, red track jacket (nearly zipped) with two gold stripes down each sleeve and a high collar over a white tee, black track pants, red chunky sneakers. The show-off. Variant power: red cape with gold lining + chest emblem.",
+ "build": {
+  "scale": 0.96,
+  "body": {
+   "soft": true,
+   "shoes": "chunky",
+   "legs": "long",
+   "cuffs": true,
+   "head": 1.04,
+   "shoe_colors": {
+    "outsole": "#1d1e24",
+    "tongue": "#ffffff",
+    "heel": "#f2c230"
+   }
+  },
+  "hair": {
+   "style": "wild_spiky"
+  },
+  "garments": [
+   {
+    "type": "jacket",
+    "color": "#d42a2a",
+    "gap": 0.18,
+    "stripes": [
+     "#f2c230",
+     "#f2c230"
+    ],
+    "cuff": "#b82222",
+    "collar": "#b82222",
+    "collar_h": 0.36
+   },
+   {
+    "type": "zip",
+    "color": "#f2c230",
+    "x": 0.0,
+    "len": 1.8,
+    "pull_z": 3.7
+   }
+  ],
+  "accessories": []
+ },
+ "wear": {
+  "skin": "#f0c39e",
+  "hair": "#f2c94c",
+  "hairTip": "#ff9a2e",
+  "hairRough": 0.6,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "tee",
+   "color": "#f4f4f2",
+   "trim": "#e6e6e2"
+  },
+  "pants": {
+   "style": "track",
+   "color": "#1d1e24",
+   "trim": "#f2c230"
+  },
+  "shoes": {
+   "color": "#d42a2a",
+   "sole": "#ffffff",
+   "toe": "#e23a3a",
+   "stripe": "#ffffff",
+   "lace": "#ffffff"
+  },
+  "face": {
+   "anime": true,
+   "iris": "#2f6fb0",
+   "freckles": false,
+   "lashes": false
+  }
+ },
+ "faces": {
+  "neutral": "neutral",
+  "happy": "smirk_cool",
+  "laugh": "squint_laugh",
+  "shocked": "huge_shock",
+  "sad": "teary",
+  "angry": "rage",
+  "smug": "chill_smirk",
+  "scared": "sweat_nervous",
+  "determined": "fired_up"
+ },
+ "signature": {
+  "pose": "fist_up",
+  "face": "fired_up"
+ },
+ "fx": {},
+ "variants": {
+  "power": {
+   "name": "Zack (power: cape)",
+   "kits": [
+    "power"
+   ],
+   "signature": {
+    "pose": "fist_up",
+    "face": "fired_up"
+   }
+  }
+ }
+}

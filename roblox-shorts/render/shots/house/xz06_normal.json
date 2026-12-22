@@ -1,0 +1,254 @@
+{
+ "name": "xz06_normal",
+ "duration": 1.44,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "house/street",
+ "light": "xmas_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 99.7,
+ "t_end": 100.84,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    6.6,
+    -2.4
+   ],
+   "color": "#ffd8a0",
+   "intensity": 24,
+   "dist": 14
+  },
+  {
+   "pos": [
+    0,
+    16,
+    30
+   ],
+   "color": "#6a8aff",
+   "intensity": 30,
+   "dist": 60
+  },
+  {
+   "pos": [
+    0,
+    12,
+    90
+   ],
+   "color": "#5a6aff",
+   "intensity": 30,
+   "dist": 80
+  },
+  {
+   "pos": [
+    0,
+    6.44,
+    30
+   ],
+   "color": "#ffc060",
+   "intensity": 40.0,
+   "dist": 30
+  },
+  {
+   "pos": [
+    0,
+    3.24,
+    50
+   ],
+   "color": "#ffc060",
+   "intensity": 40.0,
+   "dist": 30
+  },
+  {
+   "pos": [
+    0,
+    0.04,
+    70
+   ],
+   "color": "#ffc060",
+   "intensity": 40.0,
+   "dist": 30
+  },
+  {
+   "pos": [
+    0.0,
+    0.8,
+    39.0
+   ],
+   "color": "#ffd8a0",
+   "intensity": 26,
+   "dist": 16
+  }
+ ],
+ "props": [
+  {
+   "id": "snowman",
+   "asset": "house/snowman",
+   "pos": [
+    0.0,
+    -5.2,
+    47.0
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ]
+  },
+  {
+   "id": "puddle",
+   "asset": "house/puddle",
+   "pos": [
+    0.0,
+    -5.23,
+    47.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "gH0",
+   "asset": "house/win_glow",
+   "pos": [
+    -25.0,
+    -2.56,
+    30.0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "gH1",
+   "asset": "house/win_glow",
+   "pos": [
+    25.0,
+    -2.56,
+    30.0
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "id": "gH2",
+   "asset": "house/win_glow",
+   "pos": [
+    -25.0,
+    -5.76,
+    50.0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "gH3",
+   "asset": "house/win_glow",
+   "pos": [
+    25.0,
+    -5.76,
+    50.0
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "id": "gH4",
+   "asset": "house/win_glow",
+   "pos": [
+    -25.0,
+    -8.96,
+    70.0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "gH5",
+   "asset": "house/win_glow",
+   "pos": [
+    25.0,
+    -8.96,
+    70.0
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.1,
+   "pos": [
+    0.0,
+    -1.2,
+    47.0
+   ],
+   "color": "#ffffff",
+   "n": 26,
+   "size": 0.14,
+   "spread": 3.0,
+   "life": 1.0
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     3.0,
+     -0.6,
+     32.0
+    ],
+    "target": [
+     0.0,
+     -1.6,
+     47.0
+    ],
+    "fov": 46,
+    "roll": 0
+   },
+   {
+    "t": 1.44,
+    "pos": [
+     2.69,
+     -0.7,
+     33.57
+    ],
+    "target": [
+     0.0,
+     -1.6,
+     47.0
+    ],
+    "fov": 46,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.1,
+  "bokeh": 0
+ }
+}

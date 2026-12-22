@@ -1,0 +1,117 @@
+{
+ "name": "zu03_toobig",
+ "duration": 1.36,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "biscuit/street",
+ "light": "xmas_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 69.6,
+ "t_end": 70.66,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    8.8,
+    4.6,
+    -10.5
+   ],
+   "color": "#ffaa40",
+   "intensity": 42,
+   "dist": 18
+  },
+  {
+   "pos": [
+    12,
+    8,
+    2
+   ],
+   "color": "#ff4ac8",
+   "intensity": 22,
+   "dist": 26
+  },
+  {
+   "pos": [
+    24,
+    6,
+    -18
+   ],
+   "color": "#3ae0ff",
+   "intensity": 24,
+   "dist": 28
+  },
+  {
+   "pos": [
+    0,
+    9.5,
+    1.5
+   ],
+   "color": "#ffd8a0",
+   "intensity": 20,
+   "dist": 14
+  }
+ ],
+ "props": [
+  {
+   "id": "dr",
+   "asset": "biscuit/dragon_big_scared",
+   "pos": [
+    16.2,
+    -2.3,
+    -10.5
+   ],
+   "rot": [
+    0.0,
+    -90,
+    0
+   ],
+   "size": 6.0
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     3.4,
+     5.5,
+     3.36
+    ],
+    "target": [
+     11.4,
+     5.5,
+     -10.5
+    ],
+    "fov": 42,
+    "roll": 0
+   },
+   {
+    "t": 1.36,
+    "pos": [
+     3.85,
+     5.5,
+     2.58
+    ],
+    "target": [
+     11.4,
+     5.5,
+     -10.5
+    ],
+    "fov": 42,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.06,
+  "focus": [
+   11.399999999999999,
+   5.500000000000001,
+   -10.5
+  ],
+  "bokeh": 0
+ }
+}

@@ -1,0 +1,121 @@
+{
+ "name": "zc02_muffin",
+ "duration": 1.14,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "biscuit/street",
+ "light": "snow_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 11.42,
+ "t_end": 12.26,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -3.4,
+    3.4,
+    0.19999999999999996
+   ],
+   "color": "#ffb040",
+   "intensity": 5,
+   "dist": 6
+  }
+ ],
+ "props": [
+  {
+   "id": "box",
+   "asset": "biscuit/box_open",
+   "pos": [
+    -3.4,
+    0.6,
+    -0.8
+   ],
+   "rot": [
+    0,
+    15,
+    0
+   ]
+  },
+  {
+   "id": "baby",
+   "asset": "biscuit/dragon_baby",
+   "pos": [
+    -3.4,
+    2.35,
+    -0.5
+   ],
+   "rot": [
+    0.0,
+    20,
+    0
+   ],
+   "size": 0.62,
+   "flap": {
+    "hz": 2.2,
+    "amp": 22,
+    "rest": 10
+   }
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.25,
+   "pos": [
+    -3.4,
+    1.8,
+    -0.5
+   ],
+   "color": "#ffd34d",
+   "n": 14,
+   "size": 0.07,
+   "spread": 0.5,
+   "life": 1.0
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -3.2,
+     4.2,
+     2.2
+    ],
+    "target": [
+     -3.4,
+     2.6,
+     -0.5
+    ],
+    "fov": 40,
+    "roll": 0
+   },
+   {
+    "t": 1.14,
+    "pos": [
+     -3.24,
+     3.89,
+     1.68
+    ],
+    "target": [
+     -3.4,
+     2.6,
+     -0.5
+    ],
+    "fov": 40,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.08,
+  "focus": [
+   -3.4,
+   1.1,
+   -0.8
+  ],
+  "bokeh": 0
+ }
+}

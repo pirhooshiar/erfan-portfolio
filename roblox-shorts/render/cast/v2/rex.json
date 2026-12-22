@@ -1,0 +1,103 @@
+{
+ "id": "rex",
+ "name": "Rex",
+ "series": "crew_v2",
+ "replaces": "rex",
+ "look": "Light skin, black hair swept back into sharp spikes with crimson tips and one loose lock, long black coat with a crimson lining and a tall crimson collar over a dark-grey tee, silver chain with a glowing red pendant, black cargo pants with a wallet chain, black chunky sneakers with red soles. The cool rival.",
+ "build": {
+  "scale": 0.94,
+  "body": {
+   "soft": true,
+   "shoes": "chunky",
+   "legs": "long",
+   "cuffs": true,
+   "head": 1.05,
+   "shoe_colors": {
+    "outsole": "#d42a3a",
+    "tongue": "#1d1e24",
+    "heel": "#d42a3a"
+   }
+  },
+  "hair": {
+   "style": "slick_spikes"
+  },
+  "garments": [
+   {
+    "type": "jacket",
+    "color": "#16171c",
+    "gap": 0.62,
+    "lining": "#b81f30",
+    "collar": "#9e1b2b",
+    "collar_h": 0.5,
+    "long": 1.15,
+    "cuff": "#9e1b2b"
+   },
+   {
+    "type": "chain",
+    "side": "Right"
+   }
+  ],
+  "accessories": [
+   {
+    "type": "chain_necklace",
+    "pendant": "#ff3b4a",
+    "pendant_glow": "#ff3b4a"
+   }
+  ]
+ },
+ "wear": {
+  "skin": "#f0c39e",
+  "hair": "#16171d",
+  "hairTip": "#d42a3a",
+  "hairRough": 0.6,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "tee",
+   "color": "#3a3d45",
+   "trim": "#33363d"
+  },
+  "pants": {
+   "style": "cargo",
+   "color": "#1f2128"
+  },
+  "shoes": {
+   "color": "#1d1e24",
+   "sole": "#d42a3a",
+   "toe": "#2a2b31",
+   "stripe": "#d42a3a",
+   "lace": "#d42a3a"
+  },
+  "face": {
+   "anime": true,
+   "iris": "#b81f30",
+   "freckles": false,
+   "lashes": false
+  }
+ },
+ "faces": {
+  "neutral": "smirk_cool",
+  "happy": "evil_grin",
+  "laugh": "evil_grin",
+  "shocked": "huge_shock",
+  "sad": "teary",
+  "angry": "rage",
+  "smug": "evil_grin",
+  "scared": "sweat_nervous",
+  "determined": "fired_up"
+ },
+ "signature": {
+  "pose": "cross_arms",
+  "face": "evil_grin"
+ },
+ "fx": {},
+ "variants": {
+  "power": {
+   "name": "Rex (power: red eyes)",
+   "signature": {
+    "pose": "stand",
+    "face": "glow_red"
+   }
+  }
+ }
+}

@@ -1,0 +1,200 @@
+{
+ "name": "zp02_sparks",
+ "duration": 1.72,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "biscuit/street",
+ "light": "snow_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 52.18,
+ "t_end": 53.6,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -7.0,
+    10.0,
+    14.6
+   ],
+   "color": "#ffd890",
+   "intensity": 16,
+   "dist": 14
+  },
+  {
+   "pos": [
+    6,
+    6,
+    18
+   ],
+   "color": "#5ad8ff",
+   "intensity": 12,
+   "dist": 24
+  }
+ ],
+ "props": [
+  {
+   "id": "s0",
+   "asset": "biscuit/snowman",
+   "pos": [
+    9.0,
+    0.0,
+    29.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "s1",
+   "asset": "biscuit/snowman",
+   "pos": [
+    15.0,
+    0.0,
+    29.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "s2",
+   "asset": "biscuit/snowman",
+   "pos": [
+    21.0,
+    0.0,
+    29.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "s9",
+   "asset": "biscuit/snowman",
+   "pos": [
+    11.5,
+    0.0,
+    8.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.1,
+   "pos": [
+    7.0,
+    7.5,
+    22.0
+   ],
+   "color": "#ff9a3a",
+   "n": 14,
+   "size": 0.12,
+   "spread": 1.0,
+   "life": 1.0
+  },
+  {
+   "t": 0.35,
+   "pos": [
+    10.2,
+    6.9,
+    23.6
+   ],
+   "color": "#ffd34d",
+   "n": 14,
+   "size": 0.12,
+   "spread": 1.0,
+   "life": 1.0
+  },
+  {
+   "t": 0.6,
+   "pos": [
+    13.4,
+    6.3,
+    25.2
+   ],
+   "color": "#ff9a3a",
+   "n": 14,
+   "size": 0.12,
+   "spread": 1.0,
+   "life": 1.0
+  },
+  {
+   "t": 0.85,
+   "pos": [
+    16.6,
+    5.7,
+    26.8
+   ],
+   "color": "#ffd34d",
+   "n": 14,
+   "size": 0.12,
+   "spread": 1.0,
+   "life": 1.0
+  },
+  {
+   "t": 1.1,
+   "pos": [
+    19.8,
+    5.1,
+    28.4
+   ],
+   "color": "#ff9a3a",
+   "n": 14,
+   "size": 0.12,
+   "spread": 1.0,
+   "life": 1.0
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     8.0,
+     5.0,
+     8.0
+    ],
+    "target": [
+     14.0,
+     4.2,
+     26.0
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 1.72,
+    "pos": [
+     8.32,
+     4.96,
+     8.95
+    ],
+    "target": [
+     14.0,
+     4.2,
+     26.0
+    ],
+    "fov": 50,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.12,
+  "bokeh": 0
+ }
+}

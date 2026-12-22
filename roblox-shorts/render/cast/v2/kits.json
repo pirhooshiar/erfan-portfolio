@@ -1,0 +1,246 @@
+{
+ "_doc": "Outfit kits: add \"kits\": [\"winter\"] to a spec or variant. Garments/accessories are APPENDED, \"remove\" lists garment/accessory types to drop first, \"wear\" is deep-merged (so the painted top/pants change too).",
+ "medieval_knight": {
+  "remove": [
+   "cap",
+   "cap2",
+   "crossbody",
+   "goggles",
+   "hood_down",
+   "jacket",
+   "pocket",
+   "puffer_crop",
+   "vest"
+  ],
+  "garments": [
+   {
+    "type": "tunic",
+    "color": "#b3262e",
+    "trim": "#f0c24a",
+    "sash": "#f0c24a"
+   },
+   {
+    "type": "armor_plates"
+   },
+   {
+    "type": "cape2",
+    "color": "#2a4f9e",
+    "lining": "#f0c24a"
+   }
+  ],
+  "accessories": [],
+  "wear": {
+   "top": {
+    "style": "coat",
+    "color": "#8a8f9a",
+    "cuff": "#6a6f7a",
+    "collar": "#8a8f9a"
+   },
+   "pants": {
+    "style": "slacks",
+    "color": "#4a3a2e"
+   },
+   "shoes": {
+    "color": "#5a3a26",
+    "sole": "#2b1d14",
+    "toe": "#6b4630",
+    "stripe": "#3a281b",
+    "lace": "#3a281b"
+   }
+  }
+ },
+ "medieval_royal": {
+  "remove": [
+   "badge",
+   "beanie",
+   "beanie2",
+   "jacket",
+   "vest"
+  ],
+  "garments": [
+   {
+    "type": "robe",
+    "color": "#6b1f8a"
+   },
+   {
+    "type": "belt",
+    "color": "#f0c24a",
+    "buckle": "#fff2b0"
+   }
+  ],
+  "accessories": [
+   {
+    "type": "crown",
+    "z": 1.0,
+    "r": 0.62
+   }
+  ],
+  "wear": {
+   "top": {
+    "style": "coat",
+    "color": "#6b1f8a",
+    "cuff": "#f6f3ea",
+    "collar": "#6b1f8a"
+   },
+   "pants": {
+    "style": "slacks",
+    "color": "#2a2340"
+   }
+  }
+ },
+ "medieval_scholar": {
+  "remove": [
+   "badge",
+   "collar"
+  ],
+  "garments": [
+   {
+    "type": "robe",
+    "color": "#4a3b8a",
+    "fur": "#e8dcc0"
+   },
+   {
+    "type": "belt",
+    "color": "#5a3a26"
+   }
+  ],
+  "accessories": [
+   {
+    "type": "wizard_hat",
+    "color": "#3a3f8a",
+    "band": "#f0c24a"
+   }
+  ],
+  "wear": {
+   "top": {
+    "style": "tee",
+    "color": "#d9cfb8"
+   }
+  }
+ },
+ "winter": {
+  "remove": [
+   "beanie2",
+   "cap",
+   "cap2",
+   "crossbody",
+   "goggles",
+   "hair_clips",
+   "jacket",
+   "puffer_crop",
+   "vest"
+  ],
+  "garments": [
+   {
+    "type": "puffer",
+    "color": "#2f8cff",
+    "collars": []
+   }
+  ],
+  "accessories": [
+   {
+    "type": "scarf_long",
+    "color": "#e8352c",
+    "stripe": "#ffffff",
+    "fringe_color": "#ffffff"
+   },
+   {
+    "type": "beanie2",
+    "color": "#f2f2f2",
+    "pom": "#e8352c",
+    "cuff": "#e8352c"
+   }
+  ],
+  "wear": {
+   "pants": {
+    "style": "cargo",
+    "color": "#3a3f4a"
+   }
+  }
+ },
+ "school": {
+  "remove": [
+   "bandana"
+  ],
+  "garments": [
+   {
+    "type": "collar",
+    "color": "#ffffff",
+    "h": 0.3
+   }
+  ],
+  "accessories": [
+   {
+    "type": "backpack",
+    "color": "#2f8cff",
+    "trim": "#1f5fb0",
+    "charms": [
+     "#ffd23a",
+     "#3dff7a"
+    ]
+   }
+  ],
+  "wear": {
+   "top": {
+    "style": "vest",
+    "color": "#2a3f6e",
+    "shirt": "#f4f4f0"
+   }
+  }
+ },
+ "adventure": {
+  "remove": [
+   "chain"
+  ],
+  "garments": [
+   {
+    "type": "belt2",
+    "color": "#5a3a26",
+    "pouches": [
+     0.62,
+     -0.62
+    ]
+   }
+  ],
+  "accessories": [
+   {
+    "type": "satchel",
+    "color": "#8a5a35"
+   },
+   {
+    "type": "goggles",
+    "lens": "#3fd0ff",
+    "z": 0.7
+   },
+   {
+    "type": "scarf_long",
+    "color": "#c8553a",
+    "fringe": false
+   }
+  ],
+  "wear": {
+   "pants": {
+    "style": "cargo",
+    "color": "#6b5a40"
+   }
+  }
+ },
+ "power": {
+  "remove": [],
+  "garments": [
+   {
+    "type": "cape2",
+    "color": "#c4202a",
+    "lining": "#f2c230",
+    "collar": "#c4202a"
+   }
+  ],
+  "accessories": [
+   {
+    "type": "hero_emblem",
+    "color": "#fff2b0",
+    "emit": "#ffc93a"
+   }
+  ]
+ }
+}

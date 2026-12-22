@@ -1,0 +1,196 @@
+{
+ "name": "xu01_glowed",
+ "duration": 1.24,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "house/street",
+ "light": "xmas_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 73.54,
+ "t_end": 74.48,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    6.6,
+    -2.4
+   ],
+   "color": "#ffd8a0",
+   "intensity": 24,
+   "dist": 14
+  },
+  {
+   "pos": [
+    0,
+    16,
+    30
+   ],
+   "color": "#6a8aff",
+   "intensity": 30,
+   "dist": 60
+  },
+  {
+   "pos": [
+    0,
+    12,
+    90
+   ],
+   "color": "#5a6aff",
+   "intensity": 30,
+   "dist": 80
+  },
+  {
+   "pos": [
+    0,
+    6,
+    -2
+   ],
+   "color": "#ff7ab0",
+   "intensity": 30,
+   "dist": 14,
+   "keys": [
+    {
+     "t": 0,
+     "v": 0.0
+    },
+    {
+     "t": 0.15,
+     "v": 0.0
+    },
+    {
+     "t": 0.55,
+     "v": 1.0
+    }
+   ]
+  }
+ ],
+ "props": [
+  {
+   "id": "roof",
+   "asset": "house/bh_roof",
+   "pos": [
+    0.0,
+    13.0,
+    -13.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "hh0",
+   "asset": "house/bh_hearts",
+   "pos": [
+    0.0,
+    -80.0,
+    -6.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0.0,
+      -80.0,
+      -6.0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.15,
+     "pos": [
+      0.0,
+      0.0,
+      -6.0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "cut": true
+    }
+   ]
+  },
+  {
+   "id": "snow",
+   "asset": "sbx/snow_rush",
+   "pos": [
+    0.0,
+    30.0,
+    8
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0.0,
+      30.0,
+      8
+     ]
+    },
+    {
+     "t": 1.24,
+     "pos": [
+      0.0,
+      26.28,
+      8
+     ],
+     "ease": "linear"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     0.0,
+     7.0,
+     20.0
+    ],
+    "target": [
+     0.0,
+     7.0,
+     -6.0
+    ],
+    "fov": 48,
+    "roll": 0
+   },
+   {
+    "t": 1.24,
+    "pos": [
+     0.0,
+     7.0,
+     18.0
+    ],
+    "target": [
+     0.0,
+     7.0,
+     -6.0
+    ],
+    "fov": 48,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.08,
+  "bokeh": 0
+ }
+}

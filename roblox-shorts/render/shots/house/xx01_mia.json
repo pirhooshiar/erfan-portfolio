@@ -1,0 +1,184 @@
+{
+ "name": "xx01_mia",
+ "duration": 1.52,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "p1v4/room_kai",
+ "light": "night_room",
+ "ground": false,
+ "dress": false,
+ "t_start": 83.36,
+ "t_end": 84.58,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -4.0,
+    7.0,
+    -5.0
+   ],
+   "color": "#ffc070",
+   "intensity": 60,
+   "dist": 16,
+   "keys": [
+    {
+     "t": 0,
+     "v": 0.08
+    },
+    {
+     "t": 0.79,
+     "v": 0.08
+    },
+    {
+     "t": 0.99,
+     "v": 1.0
+    }
+   ]
+  },
+  {
+   "pos": [
+    -4.0,
+    6.0,
+    -14.0
+   ],
+   "color": "#6a8aff",
+   "intensity": 24,
+   "dist": 14
+  }
+ ],
+ "props": [
+  {
+   "id": "dress",
+   "asset": "house/win_dress",
+   "pos": [
+    -4.0,
+    6.6,
+    -9.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "mia",
+   "asset": "cast/mia",
+   "wear": {
+    "skin": "#c68b62",
+    "hair": "#1fb5a8",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#8b5cf6",
+     "trim": "#7446e0"
+    },
+    "pants": {
+     "style": "track",
+     "color": "#3b6fd1",
+     "trim": "#3b6fd1"
+    },
+    "shoes": {
+     "color": "#ff5fa2",
+     "sole": "#ffffff",
+     "toe": "#ff7fb6",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": true
+    }
+   },
+   "pos": [
+    -4.0,
+    2.0,
+    -7.4
+   ],
+   "rotY": -180,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    },
+    {
+     "t": 0.79,
+     "pose": "wave",
+     "blend": 0.55
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "whisper"
+    },
+    {
+     "t": 0.79,
+     "face": "happy"
+    }
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.79,
+   "pos": [
+    -4.0,
+    6.6,
+    -9.6
+   ],
+   "color": "#ffd34d",
+   "n": 24,
+   "size": 0.14,
+   "spread": 2.6,
+   "life": 0.9
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -3.0,
+     6.2,
+     -20.0
+    ],
+    "target": [
+     -4.0,
+     6.0,
+     -7.0
+    ],
+    "fov": 46,
+    "roll": 0
+   },
+   {
+    "t": 1.52,
+    "pos": [
+     -3.09,
+     6.18,
+     -18.8
+    ],
+    "target": [
+     -4.0,
+     6.0,
+     -7.0
+    ],
+    "fov": 46,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.1,
+  "bokeh": 0
+ }
+}

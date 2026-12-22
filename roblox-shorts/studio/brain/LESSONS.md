@@ -202,3 +202,8 @@ owner or the Director's weekly review removes one.
 - Put "natural skin tones, NOT yellow, not LEGO minifigures" in EVERY cut prompt that has background extras (crowds, cafeteria, gym, mailman). The main-prompt look block alone did not stop yellow LEGO extras.
 - Kling drew a pizza for "dinosaur-shaped pancake"; reuse an approved still/clip for story-critical props instead of rerolling.
 - Cut boundaries drift from the requested durations: detect them with ffmpeg `select='gt(scene,0.2)'` before splicing.
+
+## Owner rule (Dec 22): fan-art homage is fine
+- The owner runs a fan-art account. Story ideas that look like or nod to famous anime/cartoon characters are fine. Build the owner's pitch as given, and don't redesign it for "originality".
+- Still don't use real names, logos or exact lines from other shows.
+- Owner rule (Dec 22): every title starts with "In This Town,".

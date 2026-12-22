@@ -50,17 +50,56 @@ export const EXPRESSIONS = {
   pout:           { eyes: 'dot', brows: [6, 0.3], mouth: 'pout', blush: 1 },
   squint_doubt:   { eyes: 'focus', brows: [6, -0.1, -22], mouth: 'flat_side', mouthX: -10 },
   dizzy:          { eyes: 'swirl', brows: [-12, 0.3], mouth: 'squiggle' },
+  // ---- v3 face pack (cast v2, Dec 22): huge anime eyes, big reads at phone size. Old faces are unchanged.
+  huge_shock:     { eyes: 'huge', brows: [-48, 0.3], mouth: 'scream', sweat: 1, shock: 1 },
+  squint_laugh:   { eyes: 'xd', brows: [-26, 0.14], mouth: 'laugh', blush: 2, joy: 1 },
+  skeptical:      { eyes: 'skeptic', brows: [8, -0.05, -38], browTilt2: 0.35, mouth: 'flat_side', mouthX: 16 },
+  teary:          { eyes: 'teary', brows: [-16, 0.55], mouth: 'sad_wobble', blush: 1 },
+  fired_up:       { eyes: 'fierce', brows: [12, -0.45], mouth: 'smug_grin', fire: 1 },
+  smirk_cool:     { eyes: 'lidded', brows: [2, -0.12, -24], mouth: 'smirk' },
+  sweat_nervous:  { eyes: 'huge', brows: [-22, 0.5], mouth: 'nervous', sweat: 2, pupil: 0.7 },
+  starry:         { eyes: 'star', brows: [-28, 0.12], mouth: 'open_smile', blush: 2, sparkles: 1 },
+  rage:           { eyes: 'fierce', brows: [18, -0.6], mouth: 'grimace', vein: 1, flush: 1 },
+  sleepy_z:       { eyes: 'sleepy', brows: [12, 0.2], mouth: 'small_o', bubble: 1 },
+  sob:            { eyes: 'squeeze', brows: [-14, 0.6], mouth: 'wail', tears: 2, blush: 1 },
+  evil_grin:      { eyes: 'sharp', brows: [14, -0.55], mouth: 'evil' },
+  chill_smirk:    { eyes: 'lidded', brows: [-2, 0.05], mouth: 'smirk', blush: 1 },
+  blush_shy:      { eyes: 'side', brows: [-12, 0.3], mouth: 'squiggle', blush: 2 },
+  sparkle_eyes:   { eyes: 'sparkle', brows: [-20, 0.1], mouth: 'open_smile', blush: 1, sparkles: 1 },
+  glow_red:       { eyes: 'glow', glow: '#ff3b3b', brows: [10, -0.4], mouth: 'tight' },
+  glow_green:     { eyes: 'glow', glow: '#3dff7a', brows: [10, -0.4], mouth: 'tight' },
+  glow_blue:      { eyes: 'glow', glow: '#3fb8ff', brows: [8, -0.3], mouth: 'tight' },
+  glow_gray:      { eyes: 'glow', glow: '#b8bfcc', brows: [8, -0.3], mouth: 'tight' },
+  glow_blue_calm: { eyes: 'glow', glow: '#3fb8ff', brows: [-4, 0.05], mouth: 'smirk' },
 };
 export const FACE_NAMES = Object.keys(EXPRESSIONS);
 
 // ---------------------------------------------------------------- parts
 const EX = [198, 314], EY = 228;
+const EXPRESSIONS_PUPIL = { k: 1 };
 
 function oval(g, x, y, w, h, col = INK) { g.fillStyle = col; g.beginPath(); g.ellipse(x, y, w, h, 0, 0, Math.PI * 2); g.fill(); }
 function glints(g, x, y, w, h, look = [0, 0]) {
   oval(g, x - w * 0.3 + look[0], y - h * 0.36 + look[1], w * 0.36, h * 0.24, '#fff');
   oval(g, x + w * 0.3 + look[0], y + h * 0.3 + look[1], w * 0.14, w * 0.14, '#fff');
 }
+// Cast v2 anime eye: big dark eye, coloured iris low in it, pupil, two big shines. Only drawn when opts.anime.
+function animeEye(g, x, y, w, h, look, o, k = 1) {
+  w *= 1.22 * k; h *= 1.14 * k;
+  oval(g, x, y, w, h);
+  const ir = o.iris || '#6b3e22';
+  const gr = g.createLinearGradient(0, y - h * 0.3, 0, y + h);
+  gr.addColorStop(0, shadeHex(ir, -0.35)); gr.addColorStop(1, shadeHex(ir, 0.35));
+  g.fillStyle = gr; g.beginPath(); g.ellipse(x + look[0] * 0.5, y + h * 0.12 + look[1] * 0.5, w * 0.78, h * 0.74, 0, 0, Math.PI * 2); g.fill();
+  oval(g, x + look[0] * 0.6, y + h * 0.16 + look[1] * 0.6, w * 0.36, h * 0.36);
+  oval(g, x - w * 0.32 + look[0] * 0.4, y - h * 0.3 + look[1] * 0.4, w * 0.36, h * 0.27, '#fff');
+  oval(g, x + w * 0.34 + look[0] * 0.4, y + h * 0.34 + look[1] * 0.4, w * 0.15, w * 0.15, '#fff');
+}
+function shadeHex(hex, k) {
+  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).map((v) => Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k));
+  return '#' + c.map((v) => Math.max(0, Math.min(255, v)).toString(16).padStart(2, '0')).join('');
+}
+function eyeBall(g, x, y, w, h, look, o) { if (o.anime) animeEye(g, x, y, w, h, look, o); else { oval(g, x, y, w, h); glints(g, x, y, w, h, look); } }
 function arc(g, x, y, r, a0, a1, lw = 15) { g.strokeStyle = INK; g.lineWidth = lw; g.lineCap = 'round'; g.beginPath(); g.arc(x, y, r, a0, a1); g.stroke(); }
 function stroke(g, pts, lw = 14, col = INK) {
   g.strokeStyle = col; g.lineWidth = lw; g.lineCap = 'round'; g.lineJoin = 'round';
@@ -82,11 +121,12 @@ function star(g, x, y, r, col) {
 
 function drawEye(g, type, i, blink, look, opts) {
   const x = EX[i], y = EY, s = i ? 1 : -1;
-  if (blink === 2 && !['happy', 'squeeze', 'soft', 'sleepy', 'cringe'].includes(type)) { arc(g, x, y - 10, 30, Math.PI * 0.15, Math.PI * 0.85, 13); return; }
+  if (blink === 2 && !['happy', 'squeeze', 'soft', 'sleepy', 'cringe', 'xd', 'glow'].includes(type)) { arc(g, x, y - 10, 30, Math.PI * 0.15, Math.PI * 0.85, 13); return; }
   g.save();
+  if (opts.anime && !['huge', 'glow', 'xd'].includes(type)) { g.translate(x, y + 6); g.scale(1.5, 1.5); g.translate(-x, -y - 6); } // v2 cast: big anime eyes
   if (blink === 1) { g.beginPath(); g.rect(x - 70, y - 2, 140, 120); g.clip(); }
   switch (type) {
-    case 'big': oval(g, x, y - 6, 34, 50); glints(g, x, y - 6, 34, 50, look); oval(g, x - 10, y + 22, 6, 6, '#fff'); break;
+    case 'big': if (opts.anime) { animeEye(g, x, y - 6, 30, 44, look, opts); break; } oval(g, x, y - 6, 34, 50); glints(g, x, y - 6, 34, 50, look); oval(g, x - 10, y + 22, 6, 6, '#fff'); break;
     case 'wide': case 'scared': {
       const w = type === 'wide' ? 44 : 38, h = type === 'wide' ? 54 : 46;
       g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 10;
@@ -94,23 +134,23 @@ function drawEye(g, type, i, blink, look, opts) {
       oval(g, x - s * 6 + look[0], y - 10 + look[1], type === 'wide' ? 15 : 12, type === 'wide' ? 15 : 12);
       break;
     }
-    case 'angry': oval(g, x, y + 4, 24, 32); glints(g, x, y + 4, 24, 32, look);
+    case 'angry': eyeBall(g, x, y + 4, 24, 32, look, opts);
       g.fillStyle = '#000'; g.globalCompositeOperation = 'destination-out';
-      g.beginPath(); g.moveTo(x - 40, y - 40); g.lineTo(x + 40, y - 40); g.lineTo(x + 40, y + (s > 0 ? -16 : 6)); g.lineTo(x - 40, y + (s > 0 ? 6 : -16)); g.fill();
+      g.beginPath(); g.moveTo(x - 40, y - (opts.anime ? 70 : 40)); g.lineTo(x + 40, y - (opts.anime ? 70 : 40)); g.lineTo(x + 40, y + (s > 0 ? -16 : 6)); g.lineTo(x - 40, y + (s > 0 ? 6 : -16)); g.fill();
       g.globalCompositeOperation = 'source-over'; break;
-    case 'half': oval(g, x, y + 6, 26, 30); glints(g, x, y + 6, 26, 30, look);
-      g.globalCompositeOperation = 'destination-out'; g.fillRect(x - 40, y - 40, 80, 42); g.globalCompositeOperation = 'source-over';
+    case 'half': eyeBall(g, x, y + 6, 26, 30, look, opts);
+      g.globalCompositeOperation = 'destination-out'; if (opts.anime) g.fillRect(x - 50, y - 70, 100, 72); else g.fillRect(x - 40, y - 40, 80, 42); g.globalCompositeOperation = 'source-over';
       stroke(g, [[x - 32, y + 2], [x + 32, y + 2]], 11); break;
-    case 'sad': oval(g, x, y + 8, 22, 30); glints(g, x, y + 8, 22, 30, [look[0], 6]); break;
+    case 'sad': eyeBall(g, x, y + 8, 22, 30, [look[0], 6], opts); break;
     case 'squeeze': stroke(g, [[x - s * 26, y - 22], [x + s * 22, y], [x - s * 26, y + 20]], 14); break;
     case 'happy': g.strokeStyle = INK; g.lineWidth = 16; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - 27, y + 12); g.quadraticCurveTo(x, y - 34, x + 27, y + 12); g.stroke(); break;
     case 'soft': g.strokeStyle = INK; g.lineWidth = 14; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - 26, y - 6); g.quadraticCurveTo(x, y + 24, x + 26, y - 6); g.stroke(); break;
-    case 'side': oval(g, x, y, 24, 34); glints(g, x + 12, y, 18, 30, [8, 0]); break;
-    case 'focus': oval(g, x, y + 4, 24, 32); glints(g, x, y + 4, 24, 32, look);
-      g.globalCompositeOperation = 'destination-out'; g.fillRect(x - 40, y - 40, 80, 30); g.globalCompositeOperation = 'source-over';
+    case 'side': if (opts.anime) animeEye(g, x, y, 24, 34, [10, 0], opts); else { oval(g, x, y, 24, 34); glints(g, x + 12, y, 18, 30, [8, 0]); } break;
+    case 'focus': eyeBall(g, x, y + 4, 24, 32, look, opts);
+      g.globalCompositeOperation = 'destination-out'; if (opts.anime) g.fillRect(x - 50, y - 70, 100, 60); else g.fillRect(x - 40, y - 40, 80, 30); g.globalCompositeOperation = 'source-over';
       stroke(g, [[x - 30, y - 10], [x + 30, y - 10]], 10); break;
-    case 'confused': { const k = i ? 1.15 : 0.8; oval(g, x, y, 24 * k, 34 * k); glints(g, x, y, 24 * k, 34 * k, look); break; }
-    case 'wink': if (i) { g.strokeStyle = INK; g.lineWidth = 15; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - 26, y + 12); g.quadraticCurveTo(x, y - 30, x + 26, y + 12); g.stroke(); } else { oval(g, x, y, 25, 36); glints(g, x, y, 25, 36, look); } break;
+    case 'confused': { const k = i ? 1.15 : 0.8; eyeBall(g, x, y, 24 * k, 34 * k, look, opts); break; }
+    case 'wink': if (i) { g.strokeStyle = INK; g.lineWidth = 15; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - 26, y + 12); g.quadraticCurveTo(x, y - 30, x + 26, y + 12); g.stroke(); } else { eyeBall(g, x, y, 25, 36, look, opts); } break;
     case 'heart': heart(g, x, y - 2, 36, '#e8283c'); oval(g, x - 13, y - 14, 8, 6, 'rgba(255,255,255,0.9)'); break;
     case 'star': star(g, x, y - 4, 40, '#ffd23a'); oval(g, x - 9, y - 12, 6, 5, '#fff'); break;
     case 'tiny': {
@@ -136,11 +176,43 @@ function drawEye(g, type, i, blink, look, opts) {
       oval(g, x, y + 30, 22, 7, 'rgba(140,210,255,0.95)'); break;
     case 'swirl': g.strokeStyle = INK; g.lineWidth = 12; g.lineCap = 'round'; g.beginPath();
       for (let a = 0; a < Math.PI * 5; a += 0.2) { const r = 4 + a * 2.4; const px = x + Math.cos(a * s) * r, py = y + Math.sin(a * s) * r; a ? g.lineTo(px, py) : g.moveTo(px, py); } g.stroke(); break;
-    default: oval(g, x, y, 25, 36); glints(g, x, y, 25, 36, look);
+    // ---- v3 eye types
+    case 'huge': { // giant white eyes, tiny shaking pupil
+      g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 11;
+      g.beginPath(); g.ellipse(x, y - 10, 56, 70, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+      const pr = 14 * (EXPRESSIONS_PUPIL.k || 1);
+      oval(g, x + look[0] * 0.5, y - 6 + look[1] * 0.5, pr, pr); oval(g, x - 4 + look[0] * 0.5, y - 10 + look[1] * 0.5, pr * 0.35, pr * 0.35, '#fff'); break;
+    }
+    case 'xd': stroke(g, [[x + s * 38, y - 34], [x - s * 32, y], [x + s * 38, y + 34]], 20); break; // the > < squint
+    case 'skeptic': if (i) { eyeBall(g, x, y - 4, 28, 40, look, opts); } else { eyeBall(g, x, y + 8, 24, 30, look, opts);
+      g.globalCompositeOperation = 'destination-out'; g.fillRect(x - 50, y - 70, 100, 72); g.globalCompositeOperation = 'source-over'; stroke(g, [[x - 34, y + 2], [x + 34, y + 2]], 12); } break;
+    case 'teary': animeEye(g, x, y, 28, 40, [0, 4], { ...opts, iris: opts.iris || '#4a6fb0' }, 1.05);
+      oval(g, x - 16, y - 8, 9, 9, '#fff'); g.fillStyle = 'rgba(120,200,255,0.85)'; g.beginPath(); g.ellipse(x, y + 40, 40, 13, 0, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = 'rgba(255,255,255,0.9)'; g.lineWidth = 4; g.beginPath(); g.ellipse(x, y + 40, 40, 13, 0, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); break;
+    case 'fierce': eyeBall(g, x, y + 6, 26, 32, look, opts);
+      g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.moveTo(x - 60, y - 80); g.lineTo(x + 60, y - 80); g.lineTo(x + 60, y + (s > 0 ? -12 : 10)); g.lineTo(x - 60, y + (s > 0 ? 10 : -12)); g.fill();
+      g.globalCompositeOperation = 'source-over'; stroke(g, [[x - 38, y + (s > 0 ? 12 : -10)], [x + 38, y + (s > 0 ? -10 : 12)]], 13); break;
+    case 'lidded': eyeBall(g, x, y + 8, 26, 30, look, opts);
+      g.globalCompositeOperation = 'destination-out'; g.fillRect(x - 50, y - 70, 100, 76); g.globalCompositeOperation = 'source-over';
+      stroke(g, [[x - 34, y + 6], [x + 34, y + 4]], 12); break;
+    case 'sharp': { // narrow slanted eye, small bright pupil (cartoon villain, not scary)
+      g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 10; g.beginPath();
+      g.moveTo(x - 40, y + (s > 0 ? -12 : 10)); g.quadraticCurveTo(x, y - 18, x + 40, y + (s > 0 ? 10 : -12)); g.quadraticCurveTo(x, y + 30, x - 40, y + (s > 0 ? -12 : 10));
+      g.closePath(); g.fill(); g.stroke();
+      oval(g, x + s * -6, y + 6, 11, 14, opts.iris || '#c0182a'); oval(g, x + s * -6, y + 6, 5, 8); break;
+    }
+    case 'sparkle': animeEye(g, x, y - 2, 28, 40, look, opts, 1.05); star(g, x - 12, y - 16, 13, '#fff'); break;
+    case 'glow': { // power eyes: filled glowing colour, bright core (the decal turns emissive for these)
+      const gc = opts.glow || '#3fb8ff';
+      g.save(); g.shadowColor = gc; g.shadowBlur = 36; oval(g, x, y, 42, 52, gc); g.restore();
+      oval(g, x, y + 4, 28, 36, shadeHex(gc, 0.2)); oval(g, x - 6, y - 4, 9, 13, '#ffffff');
+      g.strokeStyle = shadeHex(gc, -0.55); g.lineWidth = 7; g.beginPath(); g.ellipse(x, y, 42, 52, 0, 0, Math.PI * 2); g.stroke(); break;
+    }
+    default: eyeBall(g, x, y, 25, 36, look, opts);
   }
   g.restore();
-  if (blink === 1 && !['happy', 'squeeze', 'soft', 'half', 'sleepy', 'cringe', 'heart', 'star', 'swirl'].includes(type)) stroke(g, [[x - 32, y - 2], [x + 32, y - 2]], 11);
-  if (opts.lashes && !['happy', 'squeeze', 'soft', 'sleepy', 'cringe', 'heart', 'star', 'swirl'].includes(type) && blink !== 2) {
+  if (blink === 1 && !['happy', 'squeeze', 'soft', 'half', 'sleepy', 'cringe', 'heart', 'star', 'swirl', 'xd', 'glow', 'lidded', 'fierce', 'sharp'].includes(type)) stroke(g, [[x - 32, y - 2], [x + 32, y - 2]], 11);
+  if (opts.lashes && !['happy', 'squeeze', 'soft', 'sleepy', 'cringe', 'heart', 'star', 'swirl', 'xd', 'glow'].includes(type) && blink !== 2) {
     stroke(g, [[x + s * 22, y - 30], [x + s * 36, y - 42]], 7); stroke(g, [[x + s * 28, y - 20], [x + s * 44, y - 26]], 7);
   }
   if (opts.tired && ['dot', 'side', 'big'].includes(type) && blink === 0) stroke(g, [[x - 30, y - 12], [x + 30, y - 12]], 9);
@@ -150,7 +222,7 @@ function drawBrows(g, [y0 = 0, tilt = 0, asym = 0], lift, opts) {
   const thick = opts.brow || 15;
   for (const i of [0, 1]) {
     const x = EX[i], y = 150 + y0 + (i ? asym : 0) - lift * 14;
-    const ang = (i ? 1 : -1) * tilt;
+    const ang = (i ? 1 : -1) * (i && opts._tilt2 !== undefined ? opts._tilt2 : tilt);
     g.save(); g.translate(x, y); g.rotate(ang);
     g.fillStyle = opts.browColor || INK; g.beginPath(); g.roundRect(-32, -thick / 2, 64, thick, thick / 2); g.fill();
     g.restore();
@@ -218,6 +290,12 @@ function drawMouth(g, type, dx = 0, big = 1) {
     case 'gasp': oval(g, x, y + 12, 26, 32); break;
     case 'sad_wobble': stroke(g, [[x - 46, y + 26], [x - 30, y + 8], [x - 14, y + 2], [x, y + 8], [x + 14, y + 2], [x + 30, y + 8], [x + 46, y + 26]], 13); break;
     case 'flat_side': stroke(g, [[x - 24, y + 2], [x + 26, y - 4]], 14); break;
+    case 'evil': {
+      g.fillStyle = INK; g.beginPath(); g.moveTo(x - 72, y - 26); g.quadraticCurveTo(x, y + 8, x + 72, y - 26); g.quadraticCurveTo(x + 40, y + 46, x, y + 46); g.quadraticCurveTo(x - 40, y + 46, x - 72, y - 26); g.fill();
+      g.fillStyle = '#fff'; g.beginPath(); g.moveTo(x - 60, y - 16); g.quadraticCurveTo(x, y + 14, x + 60, y - 16);
+      for (let k = 6; k >= -6; k--) g.lineTo(x + k * 9.5, y + (k % 2 ? 22 : 10) - Math.abs(k) * 2.4);
+      g.closePath(); g.fill(); break;
+    }
     case 'pout': stroke(g, [[x - 12, y - 4], [x + 6, y + 4], [x - 12, y + 12]], 12); break;
     default: stroke(g, [[x - 30, y - 8], [x, y], [x + 30, y - 8]], 15); // flat
   }
@@ -244,6 +322,11 @@ function extras(g, ex, opts) {
     g.strokeStyle = '#d0202a'; g.lineWidth = 10; g.lineCap = 'round';
     for (const [a, b, c, d] of [[384, 150, 398, 168], [416, 150, 402, 168], [384, 196, 398, 178], [416, 196, 402, 178]]) { g.beginPath(); g.moveTo(a, b); g.quadraticCurveTo((a + c) / 2 + 6, (b + d) / 2, c, d); g.stroke(); }
   }
+  if (ex.shock) for (const [a, b, c, d] of [[96, 120, 70, 92], [86, 170, 56, 166], [416, 120, 442, 92], [426, 170, 456, 166]]) stroke(g, [[a, b], [c, d]], 8); // shock lines
+  if (ex.sparkles) for (const [x, y, r] of [[96, 150, 16], [430, 140, 20], [452, 210, 10], [70, 220, 11]]) star(g, x, y, r, '#fff6b0');
+  if (ex.fire) { g.fillStyle = 'rgba(255,150,40,0.35)'; for (const x of EX) { g.beginPath(); g.ellipse(x, EY + 4, 46, 40, 0, 0, Math.PI * 2); g.fill(); } }
+  if (ex.bubble) { g.strokeStyle = 'rgba(120,200,255,0.95)'; g.fillStyle = 'rgba(200,235,255,0.55)'; g.lineWidth = 5; g.beginPath(); g.arc(300, 352, 22, 0, Math.PI * 2); g.fill(); g.stroke(); }
+  if (ex.shade) { const sg = g.createLinearGradient(0, 70, 0, 190); sg.addColorStop(0, 'rgba(40,20,60,0.4)'); sg.addColorStop(1, 'rgba(40,20,60,0)'); g.fillStyle = sg; g.fillRect(60, 70, 392, 120); }
   if (opts.glasses) { g.strokeStyle = '#3a2a22'; g.lineWidth = 9; for (const x of EX) { g.beginPath(); g.arc(x, EY, 50, 0, Math.PI * 2); g.stroke(); } stroke(g, [[EX[0] + 50, EY - 6], [EX[1] - 50, EY - 6]], 8, '#3a2a22'); }
   if (opts.mustache) {
     g.fillStyle = opts.mustache;
@@ -253,7 +336,10 @@ function extras(g, ex, opts) {
 }
 
 function paint(g, st) {
-  const ex = EXPRESSIONS[st.expr] || EXPRESSIONS.neutral, o = st.opts || {};
+  const ex = EXPRESSIONS[st.expr] || EXPRESSIONS.neutral;
+  let o = st.opts || {};
+  if (ex.glow || ex.browTilt2 !== undefined) o = { ...o, glow: ex.glow || o.glow, _tilt2: ex.browTilt2 };
+  EXPRESSIONS_PUPIL.k = ex.pupil || 1;
   for (const i of [0, 1]) drawEye(g, ex.eyes, i, st.blink, st.look || [0, 0], o);
   drawBrows(g, ex.brows || [0, 0], st.lift || 0, o);
   const loud = ['shout', 'wail', 'laugh', 'scream'].includes(ex.mouth);
@@ -292,7 +378,12 @@ export function setFace(decal, st) {
   st.opts = decal.userData.opts;
   const tex = faceTexture(st);
   if (decal.material.map === tex) return;
-  decal.material.map = tex; decal.material.needsUpdate = true;
+  decal.material.map = tex;
+  const glow = !!(EXPRESSIONS[st.expr] || {}).glow;
+  if (glow || decal.material.emissiveMap) { // v3 power eyes light up; everything else stays as before
+    decal.material.emissive.set(glow ? '#ffffff' : '#000000'); decal.material.emissiveMap = glow ? tex : null; decal.material.emissiveIntensity = glow ? 1.0 : 1;
+  }
+  decal.material.needsUpdate = true;
 }
 
 // ---------------------------------------------------------------- automatic blink + lip flap

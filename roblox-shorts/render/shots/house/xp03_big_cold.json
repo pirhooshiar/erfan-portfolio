@@ -1,0 +1,160 @@
+{
+ "name": "xp03_big_cold",
+ "duration": 1.12,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "house/street",
+ "light": "xmas_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 56.88,
+ "t_end": 57.7,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    6.6,
+    -2.4
+   ],
+   "color": "#ffd8a0",
+   "intensity": 24,
+   "dist": 14
+  },
+  {
+   "pos": [
+    0,
+    16,
+    30
+   ],
+   "color": "#6a8aff",
+   "intensity": 30,
+   "dist": 60
+  },
+  {
+   "pos": [
+    0,
+    12,
+    90
+   ],
+   "color": "#5a6aff",
+   "intensity": 30,
+   "dist": 80
+  },
+  {
+   "pos": [
+    0,
+    4.24,
+    86.0
+   ],
+   "color": "#9fc8ff",
+   "intensity": 60.0,
+   "dist": 50
+  },
+  {
+   "pos": [
+    0,
+    8.425,
+    86.09
+   ],
+   "color": "#c8e0ff",
+   "intensity": 40,
+   "dist": 20
+  }
+ ],
+ "props": [
+  {
+   "id": "bigc",
+   "asset": "house/big_cold",
+   "pos": [
+    0.0,
+    -14.24,
+    103.0
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0.0,
+      -14.24,
+      103.0
+     ],
+     "rot": [
+      0,
+      180,
+      0
+     ]
+    },
+    {
+     "t": 1.12,
+     "pos": [
+      0.0,
+      -13.76,
+      100.0
+     ],
+     "rot": [
+      0,
+      180,
+      0
+     ],
+     "ease": "linear"
+    }
+   ],
+   "size": 0.85,
+   "bob": {
+    "amp": 0.5,
+    "hz": 1.1
+   },
+   "swing": {
+    "axis": "z",
+    "amp": 2.0,
+    "hz": 0.55
+   }
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     0.0,
+     4.43,
+     70.09
+    ],
+    "target": [
+     0.0,
+     7.43,
+     96.09
+    ],
+    "fov": 48,
+    "roll": 0
+   },
+   {
+    "t": 1.12,
+    "pos": [
+     0.0,
+     4.77,
+     73.07
+    ],
+    "target": [
+     0.0,
+     7.43,
+     96.09
+    ],
+    "fov": 48,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.2,
+  "bokeh": 0
+ }
+}
