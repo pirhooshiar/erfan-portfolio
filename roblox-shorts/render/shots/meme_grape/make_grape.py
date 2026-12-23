@@ -87,7 +87,7 @@ FACES = {  # teacher: ONE bored face (half-lidded, flat mouth, auto blinks); the
                 (31.5, "deadpan_side"), (32.1, "deadpan"), (32.42, "laugh_glow")],
     "shades": [(0, "gritted"), (0.2, "angry"), (3.4, "gritted"), (4.38, "shouting"), (4.95, "gritted")],
     "army": [(0, "happy"), (7.4, "determined"), (10.4, "determined_grin"), (11.2, "fired_up"), (12.3, "sparkle_eyes"), (13.0, "teary")],
-    "white": [(0, "angry"), (17.5, "furious"), (19.0, "shouting"), (20.3, "furious"), (23.4, "angry")],
+    "white": [(0, "angry"), (17.5, "yell_angry"), (23.4, "rage")],
     "glasses": [(0, "happy"), (24.45, "grin"), (27.3, "nervous_sweat"), (28.95, "sweat_nervous"), (30.2, "grin"), (30.8, "squint_laugh")],
 }
 LOOKS = {  # head yaw (+ = to the actor's left), pitch (+ = down)
@@ -184,8 +184,9 @@ def kid_cu(kid, t, d=5.2, yaw=-6, pitch=7, fov=30, dx=-0.3, dy=-0.25, **kw):
     return k
 
 
-def t_cu(t, d=5.0, yaw=58, pitch=2, fov=30, dy=-0.35, **kw):
-    """Teacher's deadpan close-up (she is turned to rotY 64 in her shots): face + the mic at her chin."""
+def t_cu(t, d=6.2, yaw=58, pitch=2, fov=30, dy=-0.05, **kw):
+    """Teacher's deadpan close-up (she is turned to rotY 64 in her shots): the whole hijab, face, mic at her chin.
+    look teacher.Head is the NECK joint: at d >= 5 the hijab crown stays in frame and her face rides above the captions."""
     k = {"t": t, "look": "teacher.Head", "off": [0, dy, 0], "orbit": [yaw, pitch, d], "fov": fov}
     k.update(kw)
     return k
@@ -197,15 +198,15 @@ SHOTS = [
     ("j02_help", 2.30, 4.38, "shades", [kid_cu("shades", 0, d=6.4), kid_cu("shades", 2.08, d=5.7)], {}),
     ("j03_pilot", 4.38, 4.98, "shades", [kid_cu("shades", 0, d=4.6, dy=-0.2), kid_cu("shades", 0.6, d=4.1, dy=-0.2)],
      {"shake": [{"t": 0.02, "amp": 0.1, "dur": 0.45}]}),
-    ("j04_yeah", 4.98, 7.15, "shades", [t_cu(0, d=5.4), t_cu(2.17, d=4.7)], {}),
+    ("j04_yeah", 4.98, 7.15, "shades", [t_cu(0, d=6.6), t_cu(2.17, d=5.9)], {}),
     ("j05_army", 7.15, 10.40, "army", [kid_mid("army", 0, d=9.2), kid_mid("army", 3.25, d=8.2)], {}),
     ("j06_save", 10.40, 14.06, "army", [kid_cu("army", 0, d=6.4), kid_cu("army", 2.4, d=5.2), kid_cu("army", 3.66, d=4.5)], {}),
-    ("j07_strong", 14.06, 16.30, "army", [t_cu(0, d=5.6), t_cu(2.24, d=5.0)], {}),
-    ("j08_great2", 16.30, 17.30, "army", [t_cu(0, d=4.4, dy=-0.2), t_cu(1.0, d=4.0, dy=-0.2)], {}),
+    ("j07_strong", 14.06, 16.30, "army", [t_cu(0, d=6.8), t_cu(2.24, d=6.1)], {}),
+    ("j08_great2", 16.30, 17.30, "army", [t_cu(0, d=5.4), t_cu(1.0, d=5.0)], {}),
     ("j09_open", 17.30, 20.30, "white", [kid_mid("white", 0, d=9.0), kid_mid("white", 3.0, d=8.0)], {"shake": [{"t": 0.3, "amp": 0.05, "dur": 0.4}]}),
     ("j10_proud", 20.30, 23.50, "white", [kid_cu("white", 0, d=6.2), kid_cu("white", 3.2, d=5.0)],
      {"shake": [{"t": 2.4, "amp": 0.07, "dur": 0.5}]}),
-    ("j11_great3", 23.50, 24.42, "white", [t_cu(0, d=4.6, dy=-0.25), t_cu(0.92, d=4.2, dy=-0.25)], {}),
+    ("j11_great3", 23.50, 24.42, "white", [t_cu(0, d=5.6), t_cu(0.92, d=5.2)], {}),
     ("j12_homes", 24.42, 27.30, "glasses", [kid_mid("glasses", 0, d=9.0), kid_mid("glasses", 2.88, d=8.2)], {}),
     ("j13_uh", 27.30, 28.98, "glasses", [kid_cu("glasses", 0, d=6.2), kid_cu("glasses", 1.68, d=5.6)], {}),
     # "by, by": quick comedic zooms on each stammer (src 32.54 / 33.24 -> 29.14 / 29.84)
@@ -214,9 +215,9 @@ SHOTS = [
                                           kid_cu("glasses", 0.9, d=2.9, dy=-0.15, ease="outCubic"), kid_cu("glasses", 1.32, d=2.85, dy=-0.15)],
      {"interp": "segment", "shake": [{"t": 0.18, "amp": 0.06, "dur": 0.3}, {"t": 0.88, "amp": 0.07, "dur": 0.3}]}),
     ("j15_giving", 30.30, 31.05, "glasses", [kid_cu("glasses", 0, d=5.4), kid_cu("glasses", 0.75, d=5.0)], {}),
-    ("j16_inshallah", 31.05, 32.16, "glasses", [t_cu(0, d=5.2), t_cu(1.11, d=4.6)], {}),
+    ("j16_inshallah", 31.05, 32.16, "glasses", [t_cu(0, d=6.4), t_cu(1.11, d=5.7)], {}),
     # the break: red-tinted punch-in on her laugh (tint + zoom pulse are added in the assembler)
-    ("j17_laugh", 32.16, END, "glasses", [t_cu(0, d=4.4, dy=-0.2), t_cu(0.22, d=3.6, dy=-0.2, ease="outCubic"), t_cu(1.06, d=3.4, dy=-0.2)],
+    ("j17_laugh", 32.16, END, "glasses", [t_cu(0, d=5.6), t_cu(0.22, d=4.4, dy=0.1, ease="outCubic"), t_cu(1.06, d=4.2, dy=0.1)],
      {"interp": "segment", "shake": [{"t": 0.2, "amp": 0.12, "dur": 0.9}]}),
 ]
 

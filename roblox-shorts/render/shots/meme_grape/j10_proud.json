@@ -286,11 +286,11 @@
    "faces": [
     {
      "t": 0.0,
-     "face": "furious"
+     "face": "yell_angry"
     },
     {
      "t": 3.1,
-     "face": "angry"
+     "face": "rage"
     }
    ],
    "look": [

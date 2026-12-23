@@ -285,11 +285,7 @@
     },
     {
      "t": 0.2,
-     "face": "furious"
-    },
-    {
-     "t": 1.7,
-     "face": "shouting"
+     "face": "yell_angry"
     }
    ],
    "look": [

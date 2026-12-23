@@ -74,6 +74,7 @@ export const EXPRESSIONS = {
   deadpan:        { eyes: 'lidded', brows: [2, 0.0], mouth: 'flat', quiet: 0.5 },
   deadpan_blink:  { eyes: 'sleepy', brows: [2, 0.02], mouth: 'flat', quiet: 0.5 },
   deadpan_side:   { eyes: 'lidded', brows: [4, -0.04, -10], mouth: 'flat', mouthX: 8, quiet: 0.5 },
+  yell_angry:     { eyes: 'fierce', brows: [20, -0.62], mouth: 'shout', vein: 1, flush: 1 },
   laugh_glow:     { eyes: 'glow', glow: '#ff3b3b', brows: [-24, 0.12], mouth: 'laugh', blush: 1 },
   glow_blue_calm: { eyes: 'glow', glow: '#3fb8ff', brows: [-4, 0.05], mouth: 'smirk' },
   cheek_scream:   { eyes: 'huge', brows: [-52, 0.38], mouth: 'scream', pupil: 0.55, shock: 1 }, // House: Home Alone nod (pose cheek_scream)
