@@ -310,6 +310,16 @@ def main():
         en = '+'.join(f'between(t,{c - WHIP / 2 - 0.02:.3f},{c + WHIP / 2 + 0.02:.3f})' for c in cuts)
         flt.append(f"[{chain}]avgblur=sizeX=48:sizeY=1:enable='{en}'[cb]"); chain = 'cb'
 
+    # --- punch zooms: "punch": [t | [t, strength], ...]: the picture snaps in on the beat and eases back in ~0.3 s
+    if E.get('punch'):
+        terms = []
+        for q in E['punch']:
+            pt, st = q if isinstance(q, list) else (q, 0.08)
+            f0 = round(pt * fps); terms.append(f'{st / 2:.4f}*between(on,{f0},{f0 + 12})*exp(-(on-{f0})*0.28)')
+        k = '(' + '+'.join(terms) + ')'
+        flt.append(f"[{chain}]perspective=x0='W*{k}':y0='H*{k}':x1='W-W*{k}':y1='H*{k}':x2='W*{k}':y2='H-H*{k}':x3='W-W*{k}':y3='H-H*{k}':"
+                   f"interpolation=cubic:eval=frame[cp]"); chain = 'cp'
+
     # --- audio: voice (tightened), sfx, music
     voice = cut_voice(a.voice, E['voice']['segments'], tmp)
     words = map_words(json.load(open(a.words)), E['voice']['segments'])
@@ -339,9 +349,15 @@ def main():
         if not txt: continue
         end = words[j + 1]['start'] if j + 1 < len(words) and words[j + 1]['start'] - w['end'] < 0.45 else w['end'] + 0.3
         yw = next((y * H for a, b, y in y_at if a <= w['start'] < b), y_c)
-        for sc, (t0, t1) in ((1.14, (w['start'], min(end, w['start'] + 2 / fps))), (1.0, (w['start'] + 2 / fps, end))):
+        col = cap.get('colors', {}).get(txt)
+        b = cap.get('big', 1.0) if col else 1.0  # "big": key (coloured) words are drawn this much larger and pop harder
+        ws = w['start']; f1 = 1 / fps
+        steps = [(1.14, ws, ws + 2 * f1), (1.0, ws + 2 * f1, end)] if b == 1.0 else \
+                [(b * 0.75, ws, ws + f1), (b * 1.22, ws + f1, ws + 2 * f1), (b * 1.1, ws + 2 * f1, ws + 3 * f1), (b, ws + 3 * f1, end)]
+        for sc, t0, t1 in steps:
+            t1 = min(t1, end)
             if t1 <= t0: continue
-            wp = f'{tmp}/w{j}_{sc}.png'; cw, ch = caption_png(txt, wp, cap.get('size', 104), sc, cap.get('colors', {}).get(txt))
+            wp = f'{tmp}/w{j}_{sc}.png'; cw, ch = caption_png(txt, wp, cap.get('size', 104), sc, col)
             full = Image.new('RGBA', (W, H), (0, 0, 0, 0)); full.paste(Image.open(wp), ((W - cw) // 2, int(yw - ch / 2)))
             fp = f'{tmp}/f{j}_{sc}.png'; full.save(fp); events.append((t0, t1, fp))
     lines, t = [], 0.0
