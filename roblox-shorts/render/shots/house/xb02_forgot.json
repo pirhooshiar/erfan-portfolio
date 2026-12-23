@@ -100,12 +100,17 @@
     -6.4
    ],
    "rotY": 15,
-   "blink": true,
+   "blink": false,
    "idle": 1.0,
    "poses": [
     {
      "t": 0,
      "pose": "sad"
+    },
+    {
+     "t": 0.36,
+     "pose": "cheek_scream",
+     "blend": 0.12
     }
    ],
    "faces": [
@@ -114,8 +119,23 @@
      "face": "sad"
     },
     {
-     "t": 0.47,
-     "face": "sad_wobble"
+     "t": 0.36,
+     "face": "cheek_scream",
+     "lift": 0.6
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 4,
+     "roll": 0
+    },
+    {
+     "t": 0.4,
+     "yaw": 0,
+     "pitch": -6,
+     "roll": 0
     }
    ]
   }
@@ -138,7 +158,7 @@
     "fov": 40
    },
    {
-    "t": 1.3,
+    "t": 0.36,
     "look": "blokko.Head",
     "off": [
      0.0,
@@ -148,7 +168,38 @@
     "orbit": [
      15,
      5.0,
-     5.2
+     5.6
+    ],
+    "fov": 40
+   },
+   {
+    "t": 0.56,
+    "look": "blokko.Head",
+    "off": [
+     0.0,
+     -0.35,
+     0
+    ],
+    "orbit": [
+     12,
+     4.0,
+     4.5
+    ],
+    "fov": 40,
+    "ease": "outCubic"
+   },
+   {
+    "t": 1.3,
+    "look": "blokko.Head",
+    "off": [
+     0.0,
+     -0.35,
+     0
+    ],
+    "orbit": [
+     12,
+     4.0,
+     4.3
     ],
     "fov": 40,
     "ease": "inOutSine"
@@ -156,6 +207,13 @@
   ],
   "handheld": 0.1,
   "focus": "blokko.Head",
-  "bokeh": 0
+  "bokeh": 0,
+  "shake": [
+   {
+    "t": 0.38,
+    "amp": 0.07,
+    "dur": 0.35
+   }
+  ]
  }
 }

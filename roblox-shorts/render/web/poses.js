@@ -141,6 +141,11 @@ export const POSES = {
                 osc: [{ joint: 'Torso', axis: 2, amp: 7, hz: 0.9 }] },
   bat_up:     { LeftArm: [-150, 0, 14], RightArm: [-6, 0, -6], LeftLeg: [0, 0, 4], RightLeg: [0, 0, -4], Torso: [-3, 0, 0], busy: ['LeftArm'] },  // bat in the LEFT hand
   bat_rest:   { LeftArm: [-24, 0, 6], RightArm: [-6, 0, -6], LeftLeg: [0, 0, 3], RightLeg: [0, 0, -3], busy: ['LeftArm'] },
+  // House Defends You (Home Alone nod): both hands slapped on the cheeks, mouth wide open. Arms up beside the head with
+  // the block hands on the cheeks, elbows out, a small back-lean and a fast tremble so it reads as the iconic scream
+  cheek_scream:{ LeftArm: [-140, 0, -21], RightArm: [-140, 0, 21], LeftLeg: [-3, 0, 7], RightLeg: [3, 0, -7], Torso: [-6, 0, 0],
+                busy: ['LeftArm', 'RightArm'],
+                osc: [{ joint: 'Torso', axis: 2, amp: 1.2, hz: 9 }, { joint: 'LeftArm', axis: 2, amp: 1.5, hz: 9 }, { joint: 'RightArm', axis: 2, amp: -1.5, hz: 9 }] },
 };
 
 export const JOINTS = ['Torso', 'LeftArm', 'RightArm', 'LeftLeg', 'RightLeg'];

@@ -92,6 +92,11 @@ def parse():
     p.add_argument("--save-blend", default=None)
     p.add_argument("--fast", action="store_true", help="daily preset: no raytracing/fast GI, smaller shadow maps, no overscan")
     p.add_argument("--no-dress", action="store_true", help="skip blender/set_dress.py (town + extra fair dressing)")
+    p.add_argument("--look2", action="store_true", help="Look v2 (blender/look2.py): Roblox material library, raytraced "
+                   "'Future lighting', light pools, rim light, haze, auto DOF, motion blur, grade. Overrides --fast's quality cuts")
+    p.add_argument("--quality", default=None, choices=["fast", "std", "pro"], help="fast = --fast, pro = --look2")
+    p.add_argument("--no-motion-blur", action="store_true", help="look2: no motion blur")
+    p.add_argument("--look2-off", default="", help="look2: comma list of parts to skip (haze,rt,gi,mb,pools,dof,rim) for speed")
     return p.parse_args(argv)
 
 
@@ -1042,6 +1047,10 @@ def default_look(shot):
 
 def main():
     a = parse()
+    if a.quality == "fast":
+        a.fast = True
+    elif a.quality == "pro":
+        a.look2 = True
     t_start = time.time()
     with open(a.shot, encoding="utf-8") as fh:
         shot = json.load(fh)
@@ -1087,11 +1096,22 @@ def main():
     fstop = a.fstop if a.fstop is not None else (0 if bokeh <= 0 else max(0.5, 5.6 / bokeh))
     cam = make_camera(shot, fstop)
     setup_render(scene, a, shot, (W, H))
-    compositor(scene, look, bloom=not a.no_bloom, haze=a.haze)
+    if not a.look2:
+        compositor(scene, look, bloom=not a.no_bloom, haze=a.haze)
     scene.view_settings.exposure = look.get("exposure", 0.0)
     rp = Replay(bdir, data, cam, fstop)
     if not a.no_dress and shot.get("dress") is not False:  # town round the fair + more fair life (blender/set_dress.py)
         sys.path.insert(0, HERE); __import__("set_dress").dress(scene, data, a)
+    l2 = None
+    if a.look2:  # Look v2 (blender/look2.py), after the dressing so its materials get the library too
+        sys.path.insert(0, HERE)
+        import look2
+        l2 = look2.Look2(scene, shot, a.look, look, cam, a, (W, H))
+        rp.apply(f0)
+        bpy.context.view_layer.update()
+        if char_fill is not None:
+            aim_char_fill(char_fill, cam)
+        l2.setup_lights()
     scene.frame_start, scene.frame_end = f0, f1
 
     fps = shot.get("fps", 30)
@@ -1100,6 +1120,8 @@ def main():
         rp.apply(sc.frame_current + sc.frame_subframe)
         if char_fill is not None:
             aim_char_fill(char_fill, cam)
+        if l2 is not None:
+            l2.frame(sc)
         tt = (sc.frame_current + sc.frame_subframe) / fps
         for ld, base, keys in practicals:  # practical lamps switching / flickering (shot["lights"][i]["keys"])
             ld.energy = base * light_key_at(keys, tt)
@@ -1112,7 +1134,8 @@ def main():
     if a.save_blend:
         scene.frame_set(f0)
         bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(a.save_blend))
-    print(f"scene built in {time.time() - t_start:.1f} s; rendering {f0}-{f1} at {W}x{H}, {a.engine}, {a.samples} samples, f/{fstop:.2f}")
+    print(f"scene built in {time.time() - t_start:.1f} s; rendering {f0}-{f1} at {W}x{H}, {a.engine}, {a.samples} samples, f/{fstop:.2f}"
+          + (", look2" if a.look2 else ""))
     times = []
     ext = ".jpg" if a.jpg else ".png"
     for f in range(f0, f1 + 1):

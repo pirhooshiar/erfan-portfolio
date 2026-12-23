@@ -20,7 +20,9 @@ Built by REUSE (owner, Dec 22):
 Sets (assets/house/<set>.glb): living, street (+ street.layout.json: house fronts for win_glow, the road heights).
 Props (assets/house/<prop>.glb): sneak, sneak2, sneak_shade, sneak_burrito, fire, tree_on_a, tree_on_b, tree_on_c,
 tree_off, strand, couch, lampshade, presents, present, blanket, blanket_tuck, fort, frost_wall, frost_win, heart,
-big_cold, snowman, puddle, win_glow, bh_glow, bh_hearts, bh_roof, win_dress, walkie, cookie_tin, embers.
+big_cold, snowman, puddle, win_glow, bh_glow, bh_hearts, bh_roof, win_dress, walkie, cookie_tin, embers;
+Home Alone nod traps: bucket (upside-down pail), paint_swing (paint can on a rope, pivot at the top), marbles (+ toy
+cars, scattered), toy_car.
 
 Same conventions as build_ggd.py: positions in THREE.JS coordinates through T(x, y, z); every set is built round the
 origin with its own floor (shots: "ground": false). Props face +z, origin on the ground under their middle.
@@ -887,13 +889,64 @@ def props(only=None):
             a = 2 * math.pi * k / 5
             C(f"TinCookie{k}", 0.2, 0.08, (math.sin(a) * 0.35, 0.28, math.cos(a) * 0.35), M("cookie", "#c9864a", 0.8), root, segs=10, bevel=0.0)
 
+    # ---- Home Alone nod (kid-safe slapstick traps the HOUSE sets during the Sneakling invasion)
+    def bucket(root):
+        """A tin pail held UPSIDE DOWN (open rim at the origin, closed bottom up at y 1.5): drops over a Sneakling's
+        head. Rim radius 0.95, so it swallows the head down to the eyes."""
+        tin = M("bucket_metal", "#b9c2cc", 0.35, 0.8)
+        C("BkBody", 0.95, 1.5, (0, 0.75, 0), tin, root, segs=24, bevel=0.03, r2=0.72)
+        for k, y in enumerate((0.35, 1.15)):
+            torus(f"BkRib{k}", 0.95 - y * 0.15, 0.05, T(0, y, 0), tin, root, segs=(24, 5))
+        torus("BkRim", 0.95, 0.07, T(0, 0.02, 0), M("bucket_rim", "#8e98a4", 0.3, 0.9), root, segs=(28, 6))
+        torus("BkHandle", 0.9, 0.04, T(0, 0.1, 0), M("iron", "#2f3640", 0.5, 0.5), root, rot=(0, 0, 90), segs=(24, 4))
+
+    def paint_swing(root):
+        """A paint can on a rope hung from the ceiling (living room ceiling y 16): origin = the knot at the top (pivot),
+        the can hangs 13 below it (key the prop's rot z to swing it). Red paint drips round the lid."""
+        L = 12.5
+        C("PsRope", 0.06, L, (0, -L / 2, 0), M("rope", "#c9a46a", 0.9), root, segs=8, bevel=0.0)
+        C("PsHook", 0.25, 0.15, (0, 0.0, 0), M("iron", "#2f3640", 0.5, 0.5), root, segs=10, bevel=0.0)
+        y = -L - 0.55
+        C("PsCan", 0.6, 1.0, (0, y, 0), M("paintcan_metal", "#c8ced6", 0.3, 0.8), root, segs=24, bevel=0.04)
+        C("PsLabel", 0.615, 0.55, (0, y - 0.05, 0), M("paint_label", "#3a7ad8", 0.5), root, segs=24, bevel=0.0)
+        C("PsLid", 0.62, 0.08, (0, y + 0.52, 0), M("paint_red", "#d42f3a", 0.25), root, segs=24, bevel=0.02)
+        for k in range(6):
+            a = 2 * math.pi * k / 6 + 0.3
+            C(f"PsDrip{k}", 0.08, 0.35 + (k % 3) * 0.12, (math.sin(a) * 0.6, y + 0.35 - (k % 3) * 0.06, math.cos(a) * 0.6),
+              M("paint_red", "#d42f3a", 0.25), root, segs=6, bevel=0.0)
+        torus("PsBail", 0.62, 0.035, T(0, y + 0.5, 0), M("iron", "#2f3640", 0.5, 0.5), root, rot=(0, 0, 90), segs=(20, 4))
+
+    def marbles(root):
+        """Marbles + two toy cars scattered on the floor (about 4 x 3), origin under the middle."""
+        rnd = random.Random(31)
+        cols = ["#ff5a4a", "#4ad0ff", "#7aff7a", "#ffcf5a", "#c87aff", "#ffffff"]
+        for i in range(26):
+            x, z = rnd.uniform(-2.0, 2.0), rnd.uniform(-1.4, 1.4)
+            c = cols[i % len(cols)]
+            sphere(f"Mb{i}", 0.17, T(x, 0.17, z), M("marble_" + c.lstrip("#"), c, 0.08, emit=c, es=0.15), root, segs=12)
+        for k, (x, z, a, c) in enumerate(((-1.3, 0.6, 30, "#d42f3a"), (1.2, -0.5, -55, "#3a7ad8"))):
+            car(root, f"Car{k}", x, z, a, c)
+
+    def car(root, nm, x, z, a, c):
+        ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
+        P = lambda dx, dy, dz: (x + dx * ca + dz * sa, dy, z - dx * sa + dz * ca)  # noqa: E731
+        B(nm + "Body", (1.1, 0.3, 0.55), P(0, 0.3, 0), M("toycar_" + c.lstrip("#"), c, 0.25), root, bevel=0.08, rot=(0, a, 0))
+        B(nm + "Cab", (0.55, 0.25, 0.48), P(-0.05, 0.55, 0), M("toycar_glass", "#9fd8ff", 0.1, emit="#6ab8ff", es=0.2), root, bevel=0.06, rot=(0, a, 0))
+        for sx in (-1, 1):
+            for sz in (-1, 1):
+                C(f"{nm}W{sx}{sz}", 0.14, 0.1, P(sx * 0.35, 0.14, sz * 0.3), INK(), root, segs=10, bevel=0.0)
+
+    def toy_car(root):
+        """One toy car (rolls along +x), origin on the floor under it."""
+        car(root, "TC", 0, 0, 0, "#d42f3a")
+
     items = {"sneak": sneak, "sneak2": sneak2, "sneak_shade": sneak_shade, "sneak_burrito": sneak_burrito, "fire": fire, "embers": embers,
              "tree_on_a": lambda r: tree_lights(r, 0), "tree_on_b": lambda r: tree_lights(r, 1), "tree_on_c": lambda r: tree_lights(r, 2),
              "tree_off": lambda r: tree_lights(r, None, on=False), "strand": strand, "couch": couch, "lampshade": lampshade,
              "presents": presents, "present": present, "present_g": present_g, "blanket": blanket, "blanket_tuck": blanket_tuck, "fort": fort,
              "frost_wall": frost_wall, "frost_win": frost_win, "heart": heart, "big_cold": big_cold, "snowman": snowman, "puddle": puddle,
              "win_glow": win_glow, "bh_glow": bh_glow, "bh_hearts": bh_hearts, "bh_roof": bh_roof, "win_dress": win_dress, "walkie": walkie,
-             "cookie_tin": cookie_tin}
+             "cookie_tin": cookie_tin, "bucket": bucket, "paint_swing": paint_swing, "marbles": marbles, "toy_car": toy_car}
     for nm, fn in items.items():
         if only and nm not in only:
             continue

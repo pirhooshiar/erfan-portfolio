@@ -230,3 +230,26 @@ Three.js stays the source of motion: `bake_shot.js` exports the dressed stage (G
 face images and gray/glow to `out/bake/<shot>/`; `eevee_shot.py` replays it in Eevee with a sunny look (toon sky +
 clouds, soft sun shadows, screen-space GI/AO, bloom, DOF, CC0 PBR detail from `blender/fetch_textures.py`).
 Setup and options: `blender/WINDOWS_SETUP.md`; texture sources: `blender/CREDITS.md`. Sprite FX are not ported yet.
+
+### Look v2 (`--look2`, `blender/look2.py`): "is this the real Roblox game?"
+
+Opt-in cinematic look (old renders reproduce unchanged without the flag; `--quality pro` = `--look2`, `--quality fast` = `--fast`):
+
+- **Roblox material library**: every set / prop material is matched by name (`RULES` in `look2.py`) to a Roblox
+  material: Brick, WoodPlanks, lap Siding, Wood, RoofShingles, Slate, Concrete, Snow (with sparkle), Ice, leaves
+  (pine / shrub / wreath), Fabric, Carpet, Metal, Glass, Neon, SmoothPlastic, Plaster, Wallpaper. Textures are painted
+  in numpy on first use (`out/rbx_tex/`, git-ignored, deterministic, no downloads, no AI images), box-projected and
+  multiplied over the part colour (the palette stays), with bump + roughness. Cast: fabric weave + sheen on clothes,
+  coat sheen on hair, a whisper of subsurface on skin (colour untouched). Per-shot override:
+  `"look2": {"mat": {"hs_couch": "fabric"}, "dof": false, "dofK": 1.5, "key": 0.85, "pools": false, "interior": true}`.
+- **Geometry**: smooth-by-angle on set + props (no faceted moons / snowballs), falling-snow cubes become soft round
+  glowing flakes, moon halo, snow caps on up-facing roofs / pines / rails outside, snowy-gully mountains, lit windows
+  in the far town, emissive parts cast no shadow.
+- **Future lighting**: raytraced reflections + GI, warm light pools spilling out of lit windows, small coloured pools
+  under string lights, a camera-following rim light on the cast (cool outside, warm inside), the character key moved
+  45 deg off the lens for modelling, a thin volume haze box (never a world volume: Eevee would black out the sky
+  light), twinkling stars on night skies.
+- **Camera / grade**: auto depth of field on close + medium shots (focus = the shot's focus point), motion blur,
+  two-stage bloom, cool-shadow / warm-highlight balance, AgX Punchy, vignette.
+- Speed knobs: `--look2-off haze,rt,gi,mb,pools,dof,rim`; `--no-motion-blur`. Measured in the 4-vCPU container
+  (software GL, no GPU): about 2.4x the `--fast` frame time at the same samples.
