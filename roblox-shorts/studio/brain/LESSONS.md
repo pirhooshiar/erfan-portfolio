@@ -282,3 +282,10 @@ Every video gets this check BEFORE it is sent. No exceptions, even when rushing.
 4. Captions never cover a mouth or eyes. Battle videos: `Y_CAP_FACE`. Stories: `captions.y_at` in the edit file.
 5. Scribe re-transcribes the final voice and it must match the script.
 Found this way on day one: caption over the mouth in close-ups (Boys vs Girls), a white frost sheet inside the fireplace that looked like a hole (House).
+
+## Every-frame rule (owner, Dec 23)
+- Check EVERY frame of a rendered scene, not samples: full-frame contact sheets at the native frame rate plus glitch_check. Anything off gets fixed and re-rendered before the owner sees it.
+- Never send a picture with a known fault "to clean later". The owner found arms through each other, jagged jacket panels, floating collar pieces and beret hair in a sheet that was already sent.
+- Characters are minimal: one closed jacket, no stuck-on panels, no hats on main characters, one smooth hair shape. Limbs never share a face plane.
+- Before any character is shown: `turn_<look>` shots in make_titan_test.py (close-up full turn, arms and legs through their whole range), all sides looked at.
+- Story first, then character pictures, then render. Daytime cities use light `city_day` + polish `city`; never put a sun disc behind the subject.

@@ -48,5 +48,9 @@ shot("tt2_smash", 2.5, parts("titan") + suit("kai", "storm") + tower, [titan(c, 
 lift = lambda a: dict(a, pos=[a["pos"][0], 6, 13], anim=[dict(k, pos=[k["pos"][0], 6, 13]) for k in a["anim"]])  # second row
 # design sheet: both heroes, front and back
 P0 = dict(S0, Head=[0, 0, 0]); hero = lambda i, x, r, f, an={}: dict(kid([K(0, pos=[x, 0, 14], rotY=r, **dict(P0, **an))], [x, 0, 14], r, [{"t": 0, "face": f}]), id=i)
-shot("hero_sheet", .5, suit("h1", "storm") + suit("h2", "ember") + suit("h3", "storm") + suit("h4", "ember"), [hero("h1", -1.3, 14, "chill_smirk", dict(LeftArm=[-14, 0, 12], RightArm=[-24, 0, -10])), hero("h2", 1.3, -14, "fired_up", dict(LeftArm=[-150, 0, 10], RightArm=[-10, 0, -12], Torso=[-4, 0, 0])), lift(hero("h3", -1.5, 168, "neutral")), lift(hero("h4", 1.5, 205, "neutral"))],
-     {"keys": [{"t": 0, "pos": [0, 3.6, 30], "target": [0, 4.4, 14], "fov": 42}]}, [])
+shot("hero_sheet", .5, suit("h1", "storm") + suit("h2", "ember"), [hero("h1", -2.1, 12, "smirk", dict(LeftArm=[-12, 0, 5], RightArm=[14, 0, -5])), hero("h2", 2.1, -12, "fired_up", dict(LeftArm=[14, 0, 5], RightArm=[-12, 0, -5]))],
+     {"keys": [{"t": 0, "pos": [0, 3.4, 31], "target": [0, 2.7, 14], "fov": 38}]}, [])
+# clothing check: close-up turntable (one full turn in 2 s) with the arms and legs swinging through their whole range. Look at EVERY frame of the contact sheet before showing a character
+for look in ("storm", "ember"):
+    turn = [K(q * .25, "io", pos=[0, 0, 14], rotY=q * 45, **dict(P0, LeftArm=[(-150, -80, 0, 45)[q % 4], 0, 6], RightArm=[(45, 0, -80, -150)[q % 4], 0, -6], LeftLeg=[(-35, 0, 35, 0)[q % 4], 0, 0], RightLeg=[(35, 0, -35, 0)[q % 4], 0, 0], Head=[(0, 14, 0, -14)[q % 4], 0, 0])) for q in range(9)]
+    shot(f"turn_{look}", 2.0, suit("kai", look), [kid(turn, [0, 0, 14], 0, [{"t": 0, "face": "smirk"}])], {"keys": [{"t": 0, "pos": [0, 3.9, 25], "target": [0, 2.9, 14], "fov": 34}]}, [])
