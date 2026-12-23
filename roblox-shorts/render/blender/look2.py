@@ -285,7 +285,8 @@ KINDS = {
 }
 # (regex on the material base name without its set prefix (hs_, sb_, p4_ ...), kind). First match wins.
 RULES = [
-    (r"bulb|flame|ember|goldglow|bh_lit|bellopen|^heart|beacon|neon|glow|shine", "neon"),
+    (r"^flame", "flame"),
+    (r"bulb|ember|goldglow|bellopen|^heart|beacon|neon|glow|shine", "neon"),
     (r"winlit|bh_lit", "window"),
     (r"darkglass|frostpane|glass|screen", "glass"),
     (r"icicle|^frost|^ice", "ice"),
@@ -476,6 +477,37 @@ def mountain(m):
     b.inputs["Roughness"].default_value = 0.85
 
 
+def flame(m):
+    """Fire cones: hot yellow core at the base -> saturated orange -> red tips that fade out (alpha), instead of
+    white-hot plastic cones."""
+    nt = m.node_tree
+    b = _bsdf(m)
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(tc.outputs["Generated"], sep.inputs[0])
+    nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 4.0
+    nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+    h = _math(nt, "MULTIPLY_ADD", nz.outputs["Fac"], 0.25, _math(nt, "SUBTRACT", sep.outputs["Z"], 0.12))
+    cr = nt.nodes.new("ShaderNodeValToRGB")
+    els = cr.color_ramp.elements
+    els[0].position, els[0].color = 0.0, (*_srgb("#ffd25a"), 1)
+    els[1].position, els[1].color = 0.75, (*_srgb("#ff4a08"), 1)
+    e = els.new(0.35); e.color = (*_srgb("#ff8c14"), 1)
+    nt.links.new(h, cr.inputs["Fac"])
+    nt.links.new(cr.outputs["Color"], b.inputs["Emission Color"])
+    nt.links.new(cr.outputs["Color"], b.inputs["Base Color"])
+    st = nt.nodes.new("ShaderNodeMapRange")
+    st.inputs["From Min"].default_value, st.inputs["From Max"].default_value = 0.0, 1.0
+    st.inputs["To Min"].default_value, st.inputs["To Max"].default_value = 4.5, 1.2
+    nt.links.new(h, st.inputs["Value"])
+    nt.links.new(st.outputs[0], b.inputs["Emission Strength"])
+    al = nt.nodes.new("ShaderNodeMapRange")
+    al.inputs["From Min"].default_value, al.inputs["From Max"].default_value = 0.55, 0.95
+    al.inputs["To Min"].default_value, al.inputs["To Max"].default_value = 1.0, 0.0
+    nt.links.new(h, al.inputs["Value"])
+    nt.links.new(al.outputs[0], b.inputs["Alpha"])
+    _setp(m, surface_render_method="DITHERED")
+
+
 def town_windows(m):
     """Far town blocks: a grid of windows, about a third of them lit warm (random per window): distant town lights."""
     nt = m.node_tree
@@ -528,10 +560,10 @@ def style_materials(overrides, winter_ext):
             nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 0.35
             nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
             g = _math(nt, "MULTIPLY_ADD", nz.outputs["Fac"], 0.9, 0.55)
-            nt.links.new(_math(nt, "MULTIPLY", g, 0.55), b.inputs["Emission Strength"])
+            nt.links.new(_math(nt, "MULTIPLY", g, 1.1), b.inputs["Emission Strength"])
             cr = nt.nodes.new("ShaderNodeValToRGB")
-            cr.color_ramp.elements[0].color = (*_srgb("#ff6414"), 1)
-            cr.color_ramp.elements[1].color = (*_srgb("#ffbe6e"), 1)
+            cr.color_ramp.elements[0].color = (*_srgb("#ff8a30"), 1)
+            cr.color_ramp.elements[1].color = (*_srgb("#ffd890"), 1)
             cr.color_ramp.elements[0].position, cr.color_ramp.elements[1].position = 0.35, 0.7
             nt.links.new(nz.outputs["Fac"], cr.inputs["Fac"])
             nt.links.new(cr.outputs["Color"], b.inputs["Emission Color"])
@@ -539,6 +571,8 @@ def style_materials(overrides, winter_ext):
             dim.inputs["Factor"].default_value = 1.0; dim.inputs[7].default_value = (0.25, 0.25, 0.25, 1)
             nt.links.new(cr.outputs["Color"], dim.inputs[6])
             nt.links.new(dim.outputs[2], b.inputs["Base Color"])
+        elif kind == "flame":
+            flame(m)
         elif kind == "mountain":
             mountain(m)
         elif kind == "town":
@@ -944,7 +978,7 @@ def compositor(scene, W, H, night):
     lift = next(s for s in ins if s.name == "Lift" and s.type == "RGBA")
     gain = next(s for s in ins if s.name == "Gain" and s.type == "RGBA")
     gamma = next(s for s in ins if s.name == "Gamma" and s.type == "RGBA")
-    lift.default_value = (0.97, 1.0, 1.06, 1) if night else (0.99, 1.0, 1.03, 1)
+    lift.default_value = (0.985, 1.0, 1.03, 1) if night else (0.99, 1.0, 1.02, 1)
     gamma.default_value = (1.0, 1.0, 1.0, 1)
     gain.default_value = (1.06, 1.02, 0.96, 1)
     nt.links.new(last, cb.inputs["Image"])
@@ -988,11 +1022,12 @@ class Look2:
         self.rim = char_rim(look, self.winter_ext) if "rim" not in off else None
         self.key = bpy.data.objects.get("CharFill")
         if self.key is not None:
-            self.key.data.energy *= cfg.get("key", 0.85)
+            self.key.data.energy *= cfg.get("key", 1.0)
             self.key.data.angle = math.radians(35)
         self.twinkle = world_extras(look, self.winter_ext, self.interior, self.night, haze="haze" not in off)
         render_preset(scene, a, off)
         compositor(scene, size[0], size[1], self.night)
+        scene.view_settings.exposure += cfg.get("exposure", 0.25)  # the grade (vignette, punchy contrast) eats ~1/4 stop
         self.auto_dof = cfg.get("dof", True) and a.fstop is None and "dof" not in off
         self.dof_k = cfg.get("dofK", 1.0)
         self.no_pools = cfg.get("pools") is False or "pools" in off
