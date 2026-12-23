@@ -240,6 +240,9 @@ fixes the motion side automatically.
 
 ## Owner rule (Dec 22): the hook frame
 - Shot 1 (0–1 s) is ONE big, striking frame: the strangest or most spectacular image of the story, big and centered, held about 0.8–1 s with a slow push-in, before any setup. Then line 1.
+- **Cold open on the big outcome (owner, Dec 23):** open on the craziest scene from the CLIMAX (flash-forward), then rewind to the setup. Shots 1–3 (about 0–3 s) are climax footage running under line 1 (the rule), so viewers see where it's heading and stay to find out how. Then cut (a whip or flash) back to the start.
+  - Show the peak tension, NOT the answer. Don't reveal the twist or who did it (Two Giants: the kid at the lock, both giants towering, the town chanting, the countdown. Secret Role: chalk floating up and drawing a giant arrow across the street, the whole town frozen, with the target off-frame).
+  - The loop still works: the last shot returns to that same climax camera.
 
 ## Owner rule (Dec 22): voiceover approval first
 - The owner hears and approves every story's voiceover (and the one-paragraph story) BEFORE any shot is rendered. No render starts on an unapproved voiceover.
