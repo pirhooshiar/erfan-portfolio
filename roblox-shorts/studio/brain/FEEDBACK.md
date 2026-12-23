@@ -34,3 +34,4 @@ marks it DONE here.
 - First one written: scripts/2026-12-23/challenge/02_find_the_fake.md
 - Owner rejected "Find the Fake": wants rage-bait for both sides on a hugely popular game, a strong hook, "let's settle this once and for all", counting comments + likes. Script: scripts/2026-12-23/challenge/03_lets_settle_this.md
 - Voice: owner's cousin (13-14) says the narrator "sounds a little depressed. Make it more energetic." New default for challenge videos: Adam with stability 0.22, style 0.75, speed 1.12 (scratch take settle_v4).
+- "Let's Settle This" (Steal An Egg): first 12 min on YouTube = 81 engaged views, 46% stayed / 54% swiped (tiny sample). Owner: "pretty bad number", wants a different hook. Hook B built (assemble_settle.py --hook b): cage slam in frame 1 + "Girls can't steal one egg without getting caught!" first.
