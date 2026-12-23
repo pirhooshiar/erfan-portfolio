@@ -25,6 +25,9 @@ from scipy.signal import butter, sosfilt
 SR = 44100
 FONT = '/usr/share/fonts/opentype/inter/Inter-Black.otf'
 WHIP = 0.2
+# slide left, written out: ffmpeg's own slideleft reads past the edge on its first frame and leaves a green strip
+SLIDE = (r"custom:expr='if(lt(X\,W*P)\,if(eq(PLANE\,0)\,a0(X+W*(1-P)\,Y)\,if(eq(PLANE\,1)\,a1(X+W*(1-P)\,Y)\,a2(X+W*(1-P)\,Y)))\,"
+         r"if(eq(PLANE\,0)\,b0(X-W*P\,Y)\,if(eq(PLANE\,1)\,b1(X-W*P\,Y)\,b2(X-W*P\,Y))))'")
 
 
 def run(cmd):
@@ -298,7 +301,7 @@ def main():
         s = shots[i]
         if s.get('in') in ('whip', 'dissolve'):  # both overlap the shots by tf frames centred on the cut point
             k = tf(s); off = (Nc - k) / fps
-            kind = 'slideleft' if s['in'] == 'whip' else 'fade'
+            kind = SLIDE if s['in'] == 'whip' else 'fade'
             flt.append(f'[{chain}][s{i}]xfade=transition={kind}:duration={k / fps:.4f}:offset={off:.4f},settb=1/{fps}[c{i}]')
             if s['in'] == 'whip': cuts.append(F / fps)
             Nc = Nc + s['_N'] - k
@@ -306,7 +309,7 @@ def main():
             flt.append(f'[{chain}][s{i}]concat=n=2:v=1:a=0,settb=1/{fps}[c{i}]')
             Nc += s['_N']
         chain = f'c{i}'; F += s['_n']
-    if cuts:  # horizontal smear across each whip (not avgblur: it leaves a green strip on the first frame)
+    if cuts:  # horizontal smear across each whip
         en = '+'.join(f'between(t,{c - WHIP / 2 - 0.02:.3f},{c + WHIP / 2 + 0.02:.3f})' for c in cuts)
         flt.append(f"[{chain}]gblur=sigma=26:sigmaV=0.6:enable='{en}'[cb]"); chain = 'cb'
 
