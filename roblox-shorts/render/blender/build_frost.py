@@ -93,11 +93,11 @@ def frost_head_geo(root, c=(0.0, 0.0, 0.0)):
         # brows: icy ridges (a gentle, slightly sad tilt)
         B(f"FHBrow{sx}", (3.6, 0.7, 0.9), (x0 + sx * 2.7, y0 + 2.75, z0 + 5.1), ice, root, bevel=0.3, rot=(0, sx * 8, 0))
         # eyes: a white-blue ring, a frozen-lake iris (glows), a navy pupil, a catch-light
-        sphere(f"FHEyeW{sx}", 1.75, T(x0 + sx * 2.7, y0 + 0.6, z0 + 4.95), M("eyewhite", "#eef8ff", 0.3), root, scale=(1, 1.15, 0.28), segs=20)
-        sphere(f"FHEyeI{sx}", 1.3, T(x0 + sx * 2.7, y0 + 0.5, z0 + 5.32), LAKE(), root, scale=(1, 1.12, 0.22), segs=20)
-        sphere(f"FHEyeR{sx}", 0.85, T(x0 + sx * 2.7, y0 + 0.45, z0 + 5.48), M("lake_deep", "#1a5ac8", 0.15, emit="#1450c0", es=0.8), root, scale=(1, 1.1, 0.2), segs=16)
-        sphere(f"FHEyeP{sx}", 0.42, T(x0 + sx * 2.7, y0 + 0.4, z0 + 5.6), NAVY(), root, scale=(1, 1.1, 0.2), segs=12)
-        sphere(f"FHEyeH{sx}", 0.22, T(x0 + sx * 2.7 + 0.42, y0 + 0.95, z0 + 5.68), M("catch", "#ffffff", 0.2, emit="#ffffff", es=1.5), root, scale=(1, 1, 0.3), segs=8)
+        sphere(f"FHEyeW{sx}", 1.75, T(x0 + sx * 2.7, y0 + 0.6, z0 + 4.95), M("eyewhite", "#eef8ff", 0.3), root, scale=(1, 1.15, 0.28), segs=48)
+        sphere(f"FHEyeI{sx}", 1.3, T(x0 + sx * 2.7, y0 + 0.5, z0 + 5.32), LAKE(), root, scale=(1, 1.12, 0.22), segs=48)
+        sphere(f"FHEyeR{sx}", 0.85, T(x0 + sx * 2.7, y0 + 0.45, z0 + 5.48), M("lake_deep", "#1a5ac8", 0.15, emit="#1450c0", es=0.8), root, scale=(1, 1.1, 0.2), segs=48)
+        sphere(f"FHEyeP{sx}", 0.42, T(x0 + sx * 2.7, y0 + 0.4, z0 + 5.6), NAVY(), root, scale=(1, 1.1, 0.2), segs=32)
+        sphere(f"FHEyeH{sx}", 0.22, T(x0 + sx * 2.7 + 0.42, y0 + 0.95, z0 + 5.68), M("catch", "#ffffff", 0.2, emit="#ffffff", es=1.5), root, scale=(1, 1, 0.3), segs=32)
     nose = bs.cone("FHNose", 0.75, 0.1, 2.4, (0, 0, 0), ice, root, segs=8)
     nose.rotation_euler = (math.radians(90), 0, 0)       # pointing out of the face (+z three = -y blender)
     nose.location = T(x0, y0 - 1.3, z0 + 6.1)
@@ -145,25 +145,27 @@ def frost_head(root):
 
 
 def frost_rim(root):
-    """Frost crystals growing in from the edges of a 5 x 5.6 window opening (no pane), facing +z, origin = middle."""
-    ice, ice2 = M("rim", "#d8eeff", 0.3, emit="#bfe2ff", es=0.2), M("rim2", "#c4e4ff", 0.25, emit="#8fcfff", es=0.3)
+    """Frost shards growing in from the edges of a 5 x 5.6 window opening (no pane), facing +z, origin = middle.
+    Short and pointed, hugging the frame, so whatever is behind the window stays readable."""
+    ice, ice2 = M("rim", "#a9d4f2", 0.3), M("rim2", "#6fb4e6", 0.25)
     rnd = random.Random(12)
-    for i in range(46):
+    n = 64
+    for i in range(n):
         side = i % 4
+        k = (i // 4 + rnd.uniform(0.1, 0.9)) / (n / 4) * 2 - 1       # -1..1 along the edge
+        edge = 0.55 + 0.9 * abs(k) ** 2                               # longer in the corners
+        L = edge * rnd.uniform(0.6, 1.1)
         if side < 2:
-            x = (-1 if side == 0 else 1) * rnd.uniform(1.7, 2.5)
-            y = rnd.uniform(-2.8, 2.8)
+            sx = -1 if side == 0 else 1
+            x, y, ang = sx * 2.62, k * 2.8, (0 if sx < 0 else 180)
         else:
-            x = rnd.uniform(-2.5, 2.5)
-            y = (-1 if side == 2 else 1) * rnd.uniform(2.0, 2.8)
-        r = rnd.uniform(0.25, 0.6) * (1.25 if abs(x) > 2.1 and abs(y) > 2.3 else 1.0)
-        sphere(f"Rim{i}", r, T(x, y, 0.0), ice if i % 3 else ice2, root, scale=(1, 1, 0.18), segs=8)
-    for i in range(10):   # fern streaks reaching in from the corners
-        sx, sy = (-1 if i % 2 else 1), (-1 if (i // 2) % 2 else 1)
-        L = rnd.uniform(0.9, 1.6)
-        ang = math.degrees(math.atan2(-sy, -sx)) + rnd.uniform(-18, 18)
-        B(f"RimFern{i}", (L, 0.09, 0.04), (sx * 2.2 + math.cos(math.radians(ang)) * L / 2, sy * 2.5 + math.sin(math.radians(ang)) * L / 2, 0.02), ice2, root,
-          bevel=0.0, rot=(0, -ang, 0))
+            sy = -1 if side == 2 else 1
+            x, y, ang = k * 2.5, sy * 2.92, (90 if sy < 0 else -90)
+        ang += rnd.uniform(-24, 24)
+        r = math.radians(ang)
+        c = bs.cone(f"Rim{i}", rnd.uniform(0.13, 0.24), 0.01, L, (0, 0, 0), ice if i % 3 else ice2, root, segs=6)
+        c.rotation_euler = (0, math.radians(90 - ang), 0)
+        c.location = T(x + math.cos(r) * L / 2, y + math.sin(r) * L / 2, rnd.uniform(-0.05, 0.05))
 
 
 # ------------------------------------------------------------------ the town heater
@@ -231,9 +233,12 @@ def igloo(root):
 
 
 def ice_dome(root):
-    ice = M("dome", "#a8dcf6", 0.18, emit="#5fc4ff", es=0.3)
-    ice2 = M("dome2", "#c4e8fa", 0.18, emit="#8fd8ff", es=0.42)
+    """Deep-blue ice blocks over a glowing inner shell (the seams glow): faces inside keep their colours."""
+    ice = M("dome", "#2e78b4", 0.3)
+    ice2 = M("dome2", "#4a96cc", 0.3)
+    seam = M("domeseam", "#7fdcff", 0.4, emit="#4fc8ff", es=0.45)
     dome_rings(root, "Dm", 5.2, ice, ice2, door=False, thick=0.45, rings=6)
+    sphere("DmShell", 5.2, T(0, 0, 0), seam, root, segs=40)
     torus("DmRing", 5.2, 0.35, T(0, 0.15, 0), ice2, root, rot=(0, 0, 0), segs=(40, 8))
 
 

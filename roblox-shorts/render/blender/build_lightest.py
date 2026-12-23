@@ -479,7 +479,7 @@ def props(only=None):
         # the dial
         cx, cy, z = 0.0, 6.4, 8.0
         R = 5.2
-        d = C("ScDialFace", R, 0.3, (cx, cy, z + 0.15), M("sc_dial", "#fffaf0", 0.5, emit="#fff2d0", es=0.35), root, segs=48, bevel=0.0)
+        d = C("ScDialFace", R, 0.3, (cx, cy, z + 0.15), M("sc_dial", "#e9dfc8", 0.7), root, segs=48, bevel=0.0)
         d.rotation_euler = (math.radians(90), 0, 0)
         torus("ScDialRim", R + 0.15, 0.35, T(cx, cy, z + 0.3), body2, root, rot=(90, 0, 0), segs=(48, 8))
         zf = z + 0.32
@@ -492,8 +492,8 @@ def props(only=None):
                 seg = (r1 - r0)
                 wd = 2 * rm * math.sin(math.radians(abs(a1 - a0) / n) / 2) + 0.04
                 B(f"{nm}{k}", (wd, seg, 0.04), (cx + math.sin(a) * rm, cy + math.cos(a) * rm, zf), m, root, bevel=0.0, rot=(0, math.degrees(a), 0))
-        arc("ScRed", -135, -80, R * 0.62, R * 0.93, M("sc_zone_red", "#e8343a", 0.6, emit="#ff3a3a", es=0.35))
-        arc("ScGreen", 140, 180, R * 0.62, R * 0.93, M("sc_zone_grn", "#2fb05a", 0.6, emit="#2fd06a", es=0.25))
+        arc("ScRed", -135, -80, R * 0.62, R * 0.93, M("sc_zone_red", "#d8141e", 0.6))
+        arc("ScGreen", 140, 180, R * 0.62, R * 0.93, M("sc_zone_grn", "#12953e", 0.6))
         for k in range(0, 63):   # ticks every 5 degrees from -135 to +180
             a = -135 + k * 5
             r = math.radians(a)
@@ -503,8 +503,8 @@ def props(only=None):
             B(f"ScTick{k}", (0.12 if big else 0.07, L, 0.03), (cx + math.sin(r) * rm, cy + math.cos(r) * rm, zf + 0.03), INK(), root, bevel=0.0,
               rot=(0, a, 0))
         white = M("sc_text_w", "#ffffff", 0.5, emit="#ffffff", es=0.3)
-        text(root, "LIGHTEST", 0.95, (cx - 1.1, cy + 1.25, zf + 0.02), M("sc_text_r", "#e0202a", 0.5, emit="#ff2020", es=0.5), extrude=0.05)
-        text(root, "HEAVIEST", 0.8, (cx + 0.9, cy - 2.3, zf + 0.02), M("sc_text_g", "#178a3c", 0.5, emit="#10a040", es=0.3), extrude=0.05)
+        text(root, "LIGHTEST", 0.95, (cx - 1.1, cy + 1.25, zf + 0.02), M("sc_text_r", "#c80c18", 0.6), extrude=0.05)
+        text(root, "HEAVIEST", 0.8, (cx + 0.9, cy - 2.3, zf + 0.02), M("sc_text_g", "#0a6e2a", 0.6), extrude=0.05)
         del white
         C("ScHubBack", 0.6, 0.2, (cx, cy, zf + 0.1), INK(), root, segs=16, bevel=0.0).rotation_euler = (math.radians(90), 0, 0)
         # cute feet + a red stripe round the bottom (retro kitchen scale)
