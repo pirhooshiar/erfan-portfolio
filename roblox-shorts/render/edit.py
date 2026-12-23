@@ -253,7 +253,7 @@ def card_png(card, W, path):
 
 def clean(w):
     w = w.strip(':')  # a clock time keeps its colon ("8:00"), any other colon goes
-    return ''.join(c for c in w if c.isalnum() or c in "'’" or (c == ':' and w.count(':') == 1 and w.replace(':', '').strip('.,!?"').isdigit())).upper()
+    return ''.join(c for i, c in enumerate(w) if c.isalnum() or c in "'’" or (c == '-' and 0 < i < len(w) - 1 and w[i - 1].isalpha() and w[i + 1].isalpha()) or (c == ':' and w.count(':') == 1 and w.replace(':', '').strip('.,!?"').isdigit())).upper()
 
 
 # ------------------------------------------------------------------ main
@@ -312,12 +312,18 @@ def main():
 
     # --- punch zooms: "punch": [t | [t, strength], ...]: the picture snaps in on the beat and eases back in ~0.3 s
     if E.get('punch'):
-        terms = []
+        zt, xt, yt = [], [], []
         for q in E['punch']:
-            pt, st = q if isinstance(q, list) else (q, 0.08)
-            f0 = round(pt * fps); terms.append(f'{st / 2:.4f}*between(on,{f0},{f0 + 12})*exp(-(on-{f0})*0.28)')
-        k = '(' + '+'.join(terms) + ')'
-        flt.append(f"[{chain}]perspective=x0='W*{k}':y0='H*{k}':x1='W-W*{k}':y1='H*{k}':x2='W*{k}':y2='H-H*{k}':x3='W-W*{k}':y3='H-H*{k}':"
+            q = q if isinstance(q, list) else [q]
+            pt, st, shake = q[0], (q[1] if len(q) > 1 else 0.08), len(q) > 2 and q[2]
+            f0 = round(pt * fps); n, dec = (20, 0.15) if shake else (12, 0.28)
+            # max(0, ...): without it exp() overflows to inf (and 0 * inf = nan) far before the punch
+            z = f'{st / 2:.4f}*between(on,{f0},{f0 + n})*exp(-{dec}*max(0,on-{f0}))'; zt.append(z)
+            if shake:  # "shake" ([t, strength, 1]): the ground trembles; it never moves further than the zoom hides
+                xt.append(f'0.8*{z}*sin((on-{f0})*2.3)'); yt.append(f'0.8*{z}*cos((on-{f0})*2.9)')
+        k, dx, dy = ('(' + ('+'.join(v) or '0') + ')' for v in (zt, xt, yt))
+        flt.append(f"[{chain}]perspective=x0='W*({k}+{dx})':y0='H*({k}+{dy})':x1='W*(1-{k}+{dx})':y1='H*({k}+{dy})':"
+                   f"x2='W*({k}+{dx})':y2='H*(1-{k}+{dy})':x3='W*(1-{k}+{dx})':y3='H*(1-{k}+{dy})':"
                    f"interpolation=cubic:eval=frame[cp]"); chain = 'cp'
 
     # --- audio: voice (tightened), sfx, music
@@ -351,6 +357,8 @@ def main():
         yw = next((y * H for a, b, y in y_at if a <= w['start'] < b), y_c)
         col = cap.get('colors', {}).get(txt)
         b = cap.get('big', 1.0) if col else 1.0  # "big": key (coloured) words are drawn this much larger and pop harder
+        if b > 1.0:  # a long key word may never touch the screen edges, not even at the top of its pop
+            b = min(b, max(1.001, b * 0.92 * W / caption_png(txt, f'{tmp}/fit.png', cap.get('size', 104), b * 1.22, col)[0]))
         ws = w['start']; f1 = 1 / fps
         steps = [(1.14, ws, ws + 2 * f1), (1.0, ws + 2 * f1, end)] if b == 1.0 else \
                 [(b * 0.75, ws, ws + f1), (b * 1.22, ws + f1, ws + 2 * f1), (b * 1.1, ws + 2 * f1, ws + 3 * f1), (b, ws + 3 * f1, end)]
