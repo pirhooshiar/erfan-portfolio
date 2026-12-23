@@ -801,7 +801,7 @@
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.04,
+  "handheld": 0.28,
   "focus": "gran.Head",
   "bokeh": 0
  },

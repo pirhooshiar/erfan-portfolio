@@ -154,7 +154,7 @@
     0,
     2.5
    ],
-   "rotY": 10,
+   "rotY": 4,
    "blink": true,
    "idle": 1.0,
    "poses": [
@@ -167,6 +167,10 @@
     {
      "t": 0.0,
      "face": "squint_doubt"
+    },
+    {
+     "t": 0.6,
+     "face": "cringe"
     }
    ]
   }
@@ -175,37 +179,37 @@
   "keys": [
    {
     "t": 0,
-    "pos": [
+    "look": "kai.Head",
+    "off": [
      0.0,
-     7.0,
-     17.0
+     -0.9,
+     0
     ],
-    "target": [
-     1.6,
-     4.4,
-     -4.0
+    "orbit": [
+     -14,
+     1,
+     9.4
     ],
-    "fov": 52,
-    "roll": 0
+    "fov": 46
    },
    {
     "t": 1.0,
-    "pos": [
-     0.11,
-     6.83,
-     15.61
+    "look": "kai.Head",
+    "off": [
+     0.0,
+     -0.9,
+     0
     ],
-    "target": [
-     1.6,
-     4.4,
-     -4.0
+    "orbit": [
+     12,
+     1,
+     8.6
     ],
-    "fov": 52,
-    "roll": 0,
+    "fov": 46,
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.05,
+  "handheld": 0.35,
   "bokeh": 0
  },
  "cont": {

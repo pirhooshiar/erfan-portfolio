@@ -41,6 +41,8 @@ END = 105.482
 TAIL = 0.0           # "...squeezes into one house. Because" runs straight back into "In this town" (loop)
 AD = 1.1             # grown-ups
 GS = 9.0             # the giant
+HAND_MIN = 0.28      # handheld floor (0.6 = the stage default)
+CAM_LOCKED = ('va01_hook', 'vB03_loop')
 KID_H = 4.4
 
 
@@ -156,6 +158,12 @@ def push(T, eye, tgt, fov=42, d=1.0, side=0.0, rise=0.0, ease='inOutSine'):
     e2 = [eye[0] + u[0] * d + sx * side, eye[1] + u[1] * d + rise, eye[2] + u[2] * d + sz * side]
     t2 = [tgt[0] + sx * side, tgt[1] + rise, tgt[2] + sz * side]
     return [cam(0, eye, tgt, fov), cam(T, e2, t2, fov, ease=ease)]
+
+
+def roll_(keys, r0, r1):
+    """A slight dutch tilt that settles (or grows) over the shot."""
+    keys[0]['roll'], keys[-1]['roll'] = r0, r1
+    return keys
 
 
 def on(who, T, yaw, dist=5.6, fov=40, dy=-0.6, push_=0.6, yaw2=None, pitch=None, ox=0.0):
@@ -492,9 +500,11 @@ def build():
     d = shot('va02_town', TOWN, NIGHT, lights=ST_NIGHT, pitch_ok=True)
     T = d['T']
     d['props'] = street(locks=('bakery', 'fig', 'mayor'))
-    d['crowd'] = [crowd(3, 7, (-26, 21, 26, 26), (0, -60), ['look_up', 'stand', 'clap'], ['awe', 'happy'], pitch=-25)]
     d['bursts'] = fireworks(T, (0, 40, -40), seed=2, n=3, span=(24, 6), big=1.6, t0=-0.3)
-    d['camera'] = dict(keys=push(T, (3.0, 8.5, 31.0), (0.0, 9.0, -4.0), 52, d=2.0, rise=0.6), handheld=0.06)
+    d['camera'] = dict(keys=push(T, (0.0, 2.8, 26.4), (-0.2, 5.4, 10.0), 52, d=1.6, side=-0.8), handheld=0.35)
+    d['actors'] = [extra(0, (-0.9, 0, 16.0), 8, pose='look_up', face='awe', seed=3, look=[dict(t=0, yaw=0, pitch=-8)]),
+                   extra(1, (4.4, 0, 13.0), -15, pose='cheer', face='yell_happy', seed=3),
+                   extra(2, (-5.4, 0, 12.8), 22, pose='clap', face='grin', seed=3)]
 
     # the giant's hands weigh a house (the legend: an old grey house)
     d = shot('va03_weighs', TOWN, NIGHT, lights=FIELD, pitch_ok=True)
@@ -522,7 +532,7 @@ def build():
     d = shot('vb02_onebyone', TOWN, NIGHT, lights=FIELD, close=True, pitch_ok=True)
     T = d['T']
     d['props'] = scale_set([(0, -55), (0.12, -55)] + swing(0.15, -55, REST, 0.25)[1:] + swing(0.45, REST, 25, 0.3)[1:])
-    d['camera'] = dict(keys=push(T, (104.0, 8.0, 13.0), (104.0, 6.6, 2.5), 46, d=1.2), handheld=0.05)
+    d['camera'] = dict(keys=roll_(push(T, (102.9, 8.0, 14.8), (103.4, 6.8, 2.5), 46, d=1.8), -7, 4), handheld=0.3)
 
     d = shot('vb03_apples', TOWN, NIGHT, lights=FIELD, pitch_ok=True)
     T = d['T']
@@ -546,32 +556,31 @@ def build():
     d = shot('vb06_nobody', TOWN, NIGHT, lights=ST_NIGHT, pitch_ok=True)
     T = d['T']
     d['props'] = street(locks=('bakery', 'fig', 'mayor'))
-    d['actors'] = [extra(i, p, r, pose='look_up', face=f, seed=6, look=[dict(t=0, yaw=0, pitch=-30)])
-                   for i, (p, r, f) in enumerate((((-6.5, 0, 15.5), 20, 'sad'), ((-1.5, 0, 17.0), 5, 'scared'), ((4.0, 0, 15.0), -15, 'sad_wobble'),
-                                                  ((9.0, 0, 16.5), -30, 'nervous_sweat')))]
+    d['actors'] = [extra(i, p, r, pose=po, face=f, seed=6, look=[dict(t=0, yaw=0, pitch=-10)])
+                   for i, (p, r, po, f) in enumerate((((-1.3, 0, 17.4), 10, 'look_up', 'scared'), ((3.4, 0, 14.6), -12, 'hold_hands', 'nervous_sweat'),
+                                                      ((-5.2, 0, 13.4), 20, 'stand', 'sad')))]
     d['bursts'] = fireworks(T, (0, 46, -30), seed=6, n=2, span=(20, 6), big=1.5)
-    d['camera'] = dict(keys=push(T, (1.0, 4.0, 29.0), (0.5, 6.5, 14.0), 54, d=1.0), handheld=0.06)
+    d['camera'] = dict(keys=push(T, (0.2, 3.0, 27.8), (0.7, 4.9, 14.0), 50, d=1.4, side=0.6), handheld=0.35)
 
     # ================= 2: all December everybody makes their house heavy (day, snow)
     d = shot('vc01_december', TOWN, DAY, lights=ST_DAY, pitch_ok=True, cont={'break': True})
     T = d['T']
     BRICK_H = dict(asset='king/brick', on='RightArm', offset=[0.6, -2.0, 0.7], rot=[0, 0, 0], size=2.0)
-    walkers = []
-    for i, (a0, a1, yaw) in enumerate((((-30, 0, 13.0), (-24, 0, 13.0), 90), ((-12, 0, 14.5), (-17, 0, 14.5), -90), ((24, 0, 13.0), (30, 0, 13.0), 90),
-                                       ((12.0, 0, 15.0), (7.5, 0, 15.0), -90))):
-        walkers.append(extra(i, a0, yaw, pose='walk', face='determined', seed=8, move=walkto(a0, a1, 0.0, T, yaw), props=[dict(BRICK_H)]))
-    d['actors'] = walkers
+    d['actors'] = [extra(0, (3.6, 0, 11.6), -40, pose='walk', face='gritted', seed=8, move=walkto((3.6, 0, 11.6), (0.4, 0, 15.4), 0.0, T, -40),
+                         props=[dict(BRICK_H, offset=[0.6, -2.0, 0.7])]),
+                   extra(3, (-4.8, 0, 12.4), -80, pose='walk', face='determined', seed=8, move=walkto((-4.8, 0, 12.4), (-8.4, 0, 13.0), 0.0, T, -80), props=[dict(BRICK_H)]),
+                   extra(2, (8.6, 0, 14.0), -90, pose='walk', face='nervous_sweat', seed=8, move=walkto((8.6, 0, 14.0), (5.2, 0, 14.0), 0.0, T, -90), props=[dict(BRICK_H)])]
     d['props'] = street(night=False)
-    d['camera'] = dict(keys=push(T, (3.0, 8.0, 30.5), (0.0, 4.6, 2.0), 52, d=2.0), handheld=0.05)
+    d['camera'] = dict(keys=on('x8_0', T, -12, dist=9.4, dy=-0.9, fov=46, push_=1.0, yaw2=6, pitch=-3), handheld=0.4)
 
     # the bakery: the baker carrying more bread in (the sidewalk sign in front: freeze-frame egg)
     d = shot('vc02_heavy', TOWN, DAY, lights=ST_DAY, pitch_ok=True)
     T = d['T']
-    b0, b1 = (-36.4, 0, 11.6), (-38.0, 0, 5.4)
-    d['actors'] = [baker(b0, -130, loaf=True, poses=[dict(t=0, pose='walk')], move=walkto(b0, b1, 0.0, T + 0.6, -130))]
+    b0, b1 = (-37.6, 0, 5.4), (-36.3, 0, 7.4)
+    d['actors'] = [baker(b0, 32, loaf=True, poses=[dict(t=0, pose='walk'), dict(t=0.05, pose='carry')], move=walkto(b0, b1, 0.0, T, 32))]
     d['props'] = street(night=False)
-    d['camera'] = dict(keys=push(T, (-33.2, 3.4, 18.2), (-34.6, 2.2, 9.4), 46, d=1.0), handheld=0.04)
-    d['dirs'] = {'baker': '0>determined_grin'}
+    d['camera'] = dict(keys=push(T, (-34.0, 3.4, 20.4), (-34.7, 3.3, 9.0), 48, d=1.6), handheld=0.35)
+    d['dirs'] = {'baker': '0>gritted, 0.6>determined_grin'}
 
     # ================= 3: the bakery basement: bread, old bread, a wall of bread (lair light)
     BW = (0.0, 0.1, -5.0)
@@ -585,9 +594,9 @@ def build():
     d = shot('vd02_old', BASE, 'lair', lights=BASE_L, close=True, setStrip='^(Bed|Footboard|Headboard|Mattress|Pillow|Blanket)')
     T = d['T']
     d['props'] = [P('bw', 'lightest/bread_wall', BW)]
-    d['actors'] = [baker((3.6, 0.1, -1.8), -20, loaf=True, poses=[dict(t=0, pose='hold_look')], look=[dict(t=0, yaw=10, pitch=20)])]
-    d['camera'] = dict(keys=CU('baker', T, 0, dist=6.0, push_=0.8), handheld=0.06, focus='baker.Head')
-    d['dirs'] = {'baker': '0>skeptical'}
+    d['actors'] = [baker((3.6, 0.1, -1.8), -5, loaf=True, poses=[dict(t=0, pose='hold_look')], look=[dict(t=0, yaw=10, pitch=14)])]
+    d['camera'] = dict(keys=on('baker', T, -8, dist=7.4, dy=-0.7, push_=0.9, yaw2=6, pitch=-3), handheld=0.35, focus='baker.Head')
+    d['dirs'] = {'baker': '0>skeptical, 0.6>cringe'}
 
     d = shot('vd03_wall', BASE, 'lair', lights=BASE_L, pitch_ok=True, setStrip='^(Bed|Footboard|Headboard|Mattress|Pillow|Blanket)')
     T = d['T']
@@ -628,10 +637,12 @@ def build():
     d['camera'] = dict(keys=push(T, (31.0, 4.5, 27.0), (38.0, 8.0, -2.0), 52, d=1.8), handheld=0.05)
     d['dirs'] = {'mayor': '0>smirk_cool'}
 
-    d = shot('vf02_door', TOWN, DAY, lights=ST_DAY, close=True, pitch_ok=True)
+    d = shot('vf02_door', TOWN, DAY, lights=ST_DAY, close=True, pitch_ok=True, qc_ignore=['foot_sink'])
     T = d['T']
     d['props'] = street(night=False)
-    d['camera'] = dict(keys=push(T, (39.0, 4.0, 7.0), (38.6, 1.2, 1.8), 46, d=1.0), handheld=0.04)
+    d['camera'] = dict(keys=push(T, (37.6, 1.9, 15.8), (41.3, 3.1, 3.6), 48, d=1.8), handheld=0.35)
+    d['dirs'] = {'mayor': '0>cringe'}
+    d['actors'] = [mayor((42.0, 0, 5.6), -25, poses=[dict(t=0, pose='sad')], look=[dict(t=0, yaw=-25, pitch=16)])]
 
     d = shot('vf03_sank', TOWN, DAY, lights=ST_DAY, pitch_ok=True)
     T = d['T']
@@ -654,10 +665,10 @@ def build():
     d = shot('vg01_bignight', TOWN, NIGHT, lights=ST_NIGHT, pitch_ok=True, cont={'break': True})
     T = d['T']
     d['props'] = street(locks=('bakery', 'mayor'))
-    w0 = [((-14, 0, 13.5), (-19.0, 0, 9.0), -130), ((6.5, 0, 14.0), (13.5, 0, 11.5), 110)]
-    d['actors'] = [extra(i, a0, yaw, pose='run', face='nervous_sweat', seed=11, move=walkto(a0, a1, 0.0, T + 0.4, yaw)) for i, (a0, a1, yaw) in enumerate(w0)]
+    w0 = [((3.4, 0.2, 10.8), (1.7, 0, 15.8), -19), ((-5.0, 0.2, 11.0), (-3.3, 0, 14.4), 28)]
+    d['actors'] = [extra(i, a0, yaw, pose='run', face=('shocked_big', 'nervous_sweat')[i], seed=11, move=walkto(a0, a1, 0.0, T + 0.3, yaw)) for i, (a0, a1, yaw) in enumerate(w0)]
     d['bursts'] = fireworks(T, (-4, 38, -40), seed=7, n=3, span=(22, 6), big=1.5)
-    d['camera'] = dict(keys=push(T, (-4.0, 6.5, 30.0), (0.0, 7.0, 0.0), 52, d=1.8), handheld=0.06)
+    d['camera'] = dict(keys=roll_(push(T, (-0.6, 2.6, 24.6), (-0.6, 4.8, 10.0), 52, d=-1.0), -3, 2), handheld=0.5)
 
     d = shot('vg02_locks', TOWN, NIGHT, lights=ST_NIGHT + [dict(pos=[0, 5, 28], color='#ffd8a0', intensity=26, dist=16)], close=True)
     T = d['T']
@@ -667,15 +678,16 @@ def build():
         lk.append(keyed('lk_' + nm, 'lightest/padlock', [(0, (p0[0], p0[1] + 0.7, p0[2] - 0.6), (0, 180, 0)), (tt, (p0[0], p0[1] + 0.7, p0[2] - 0.6), (0, 180, 0)),
                                                        (tt + 0.12, tuple(p0), (0, 180, 0)), (T + 1, tuple(p0), (0, 180, 0))]))
     d['props'] = street() + lk
-    d['camera'] = dict(keys=push(T, (2.0, 3.6, 21.5), (0.0, 3.0, 33.0), 46, d=1.2, side=-1.5), handheld=0.04)
+    d['camera'] = dict(keys=push(T, (1.4, 3.2, 19.6), (1.1, 3.6, 33.0), 46, d=1.6, side=-0.6), handheld=0.35)
+    d['actors'] = [extra(0, (3.3, 0, 29.8), -165, pose='stand', face='nervous_sweat', seed=12, look=[dict(t=0, yaw=25, pitch=0)])]
 
     d = shot('vg03_hopes', TOWN, NIGHT, lights=ST_NIGHT + [dict(pos=[-19, 5, 28], color='#ffd8a0', intensity=26, dist=16)], pitch_ok=True)
     T = d['T']
     d['props'] = street(locks=('s1',))
-    d['actors'] = [extra(0, (-21.4, 0, 29.4), 170, pose='look_up', face='nervous_sweat', seed=12, look=[dict(t=0, yaw=0, pitch=-30)]),
-                   extra(1, (-16.6, 0, 29.8), -170, pose='hold_hands', face='scared', seed=12, look=[dict(t=0, yaw=0, pitch=-30)])]
+    d['actors'] = [extra(0, (-16.7, 0, 27.6), -172, pose='hold_hands', face='scared', seed=12, look=[dict(t=0, yaw=0, pitch=-12)]),
+                   extra(1, (-21.3, 0, 29.6), 165, pose='cross_arms', face='nervous_sweat', seed=12, look=[dict(t=0, yaw=0, pitch=-8)])]
     d['bursts'] = fireworks(T, (-19, 30, 70), seed=8, n=2, span=(12, 5), big=1.2)
-    d['camera'] = dict(keys=push(T, (-19.0, 4.2, 16.5), (-19.0, 4.6, 31.0), 50, d=1.0), handheld=0.05)
+    d['camera'] = dict(keys=push(T, (-18.6, 3.2, 17.0), (-18.5, 4.3, 30.0), 48, d=1.4), handheld=0.35)
 
     # ================= 7: our house (WELCOME, EVERYONE: the twist clue); me + Grandma; two rooms, one couch; Waffles; a sandwich
     d = shot('vh01_ours', TOWN, NIGHT, lights=ST_NIGHT, pitch_ok=True)
@@ -686,17 +698,18 @@ def build():
     kp, gp = (-1.8, 0, 6.6), (3.0, 0, 6.2)
     d = shot('vh02_grandma', TOWN, NIGHT, lights=ST_NIGHT + [dict(pos=[0.6, 6, 12], color='#ffe0b0', intensity=24, dist=14)])
     T = d['T']
+    kp, gp = (-1.5, 0, 14.0), (3.0, 0, 12.4)
     d['props'] = street(doors={'ours': -95})
     d['actors'] = [kai(kp, 15, poses=[dict(t=0, pose='stand'), dict(t=0.25, pose='wave')]), gran(gp, -15, poses=[dict(t=0, pose='wave')])]
-    d['camera'] = dict(keys=push(T, (0.6, 4.6, 17.5), (0.6, 4.2, 5.0), 50, d=1.2), handheld=0.05)
-    d['dirs'] = {'kai': '0>grin', 'gran': '0>smile_small'}
+    d['camera'] = dict(keys=push(T, (1.1, 3.4, 26.6), (1.0, 4.0, 12.0), 48, d=1.8, side=-0.6), handheld=0.35)
+    d['dirs'] = {'kai': '0>grin, 0.7>wink', 'gran': '0>happy'}
 
     d = shot('vh03_rooms', LIV, 'night_room', lights=LIV_L, cont={'break': True}, setStrip='^(Gift|TreeSkirt)', pitch_ok=True)
     T = d['T']
     d['props'] = LIV_PROPS
-    d['actors'] = [kai((1.0, 0, 2.5), 10, poses=[dict(t=0, pose='shrug')])]
-    d['camera'] = dict(keys=push(T, (0.0, 7.0, 17.0), (1.6, 4.4, -4.0), 52, d=1.4), handheld=0.05)
-    d['dirs'] = {'kai': '0>squint_doubt'}
+    d['actors'] = [kai((1.0, 0, 2.5), 4, poses=[dict(t=0, pose='shrug')])]
+    d['camera'] = dict(keys=on('kai', T, -14, dist=9.4, dy=-0.9, fov=46, push_=0.8, yaw2=12, pitch=1), handheld=0.35)
+    d['dirs'] = {'kai': '0>squint_doubt, 0.6>cringe'}
 
     d = shot('vh04_couch', LIV, 'night_room', lights=LIV_L, setStrip='^(Gift|TreeSkirt)', pitch_ok=True)
     T = d['T']
@@ -708,32 +721,32 @@ def build():
     d = shot('vh05_waffles', LIV, 'night_room', lights=LIV_L, setStrip='^(Gift|TreeSkirt)', pitch_ok=True)
     T = d['T']
     d['props'] = LIV_PROPS + [keyed('waf', 'forget/dog', [(0, (2.6, 0.0, 2.6), (0, 20, 0)), (T, (2.6, 0.0, 2.6), (0, 40, 0))], size=0.45)]
-    d['actors'] = [kai((6.6, 0, 1.0), -60, poses=[dict(t=0, pose='kneel_reach')], look=[dict(t=0, yaw=0, pitch=20)])]
-    d['camera'] = dict(keys=push(T, (3.0, 2.8, 9.6), (3.4, 1.4, 2.4), 46, d=1.0), handheld=0.05)
-    d['dirs'] = {'kai': '0>happy'}
+    d['actors'] = [kai((5.7, 0, 1.4), -35, poses=[dict(t=0, pose='kneel_reach')], look=[dict(t=0, yaw=0, pitch=8)])]
+    d['camera'] = dict(keys=push(T, (3.2, 1.9, 11.0), (4.2, 2.3, 1.8), 50, d=1.6), handheld=0.35)
+    d['dirs'] = {'kai': '0>happy, 0.6>squint_laugh'}
 
     d = shot('vh06_sandwich', LIV, 'night_room', lights=LIV_L, setStrip='^(Gift|TreeSkirt)', close=True)
     T = d['T']
     d['props'] = LIV_PROPS
-    d['actors'] = [kai((2.0, 0, 3.0), 5, poses=[dict(t=0, pose='carry')],
-                       props=[dict(asset='forget/dog', on='LeftArm', offset=[0, -2.1, 0.8], rot=[0, 0, 0], size=0.42),
-                              dict(asset='lightest/bread_loaf', on='RightArm', offset=[0, -2.1, 0.8], rot=[0, 90, 0])])]
-    d['camera'] = dict(keys=MS('kai', T, 0, dist=8.0, push_=1.2, dy=-1.0), handheld=0.05, focus='kai.Head')
+    d['actors'] = [kai((2.0, 0, 3.0), 5, poses=[dict(t=0, pose='shrug')],
+                       props=[dict(asset='forget/dog', on='LeftArm', offset=[0, -2.2, 0.3], rot=[0, 0, 0], size=0.42),
+                              dict(asset='lightest/bread_loaf', on='RightArm', offset=[0, -2.2, 0.3], rot=[0, 90, 0])])]
+    d['camera'] = dict(keys=MS('kai', T, 4, dist=8.8, push_=1.4, dy=-0.9), handheld=0.35, focus='kai.Head')
     d['dirs'] = {'kai': '0>skeptical, sandwich>squint_laugh'}
 
     # ================= 8: Grandma never worries: "A house is only as heavy as who's inside it." (mouth moves)
     d = shot('vi01_never', LIV, 'night_room', lights=LIV_L, setStrip='^(Gift|TreeSkirt)', pitch_ok=True)
     T = d['T']
     d['props'] = LIV_PROPS
-    d['actors'] = [gran(COUCH_L, 10, poses=[dict(t=0, pose='sit')]), kai(COUCH_R, -10, poses=[dict(t=0, pose='sit')], look=[dict(t=0, yaw=-25, pitch=0)])]
-    d['camera'] = dict(keys=push(T, (4.6, 4.6, 6.0), (4.6, 3.2, -6.9), 46, d=1.0), handheld=0.04)
+    d['actors'] = [gran(COUCH_L, 25, poses=[dict(t=0, pose='sit')]), kai(COUCH_R, 10, poses=[dict(t=0, pose='sit')], look=[dict(t=0, yaw=-12, pitch=0)])]
+    d['camera'] = dict(keys=push(T, (8.6, 4.4, 4.0), (4.0, 3.7, -6.9), 48, d=1.4, side=-0.6), handheld=0.35)
     d['dirs'] = {'gran': '0>relieved', 'kai': '0>sweat_nervous'}
 
     d = shot('vi02_says', LIV, 'night_room', lights=LIV_L, setStrip='^(Gift|TreeSkirt)', close=True)
     T = d['T']
     d['props'] = LIV_PROPS
     d['actors'] = [gran(COUCH_L, 10, poses=[dict(t=0, pose='sit')], look=[dict(t=0, yaw=15, pitch=0)]), kai(COUCH_R, -10, poses=[dict(t=0, pose='sit')])]
-    d['camera'] = dict(keys=CU('gran', T, 25, dist=6.2, push_=0.6), handheld=0.05, focus='gran.Head')
+    d['camera'] = dict(keys=on('gran', T, 30, dist=7.8, dy=-0.9, push_=0.9, yaw2=20), handheld=0.35, focus='gran.Head')
     d['dirs'] = {'gran': '0>smile_small', 'kai': '0>confused'}
 
     d = shot('vi03_inside', LIV, 'night_room', lights=LIV_L, setStrip='^(Gift|TreeSkirt)', close=True, talk=True, say=[('gran', 8, 'house', 8, 'it')])
@@ -748,30 +761,31 @@ def build():
     d = shot('vj01_everyone', TOWN, DAY, lights=ST_DAY, pitch_ok=True, cont={'break': True})
     T = d['T']
     d['props'] = street(night=False)
-    gos = [((-2.4, 0, 17.4), 35, 'whisper', 'side_eye'), ((2.4, 0, 16.8), -30, 'cross_arms', 'smug_grin')]
+    gos = [((-1.7, 0, 18.2), 40, 'whisper', 'side_eye'), ((2.9, 0, 16.4), -28, 'cross_arms', 'smug_grin')]
     d['actors'] = [extra(i, p, r, pose=po, face=f, seed=14) for i, (p, r, po, f) in enumerate(gos)]
-    d['camera'] = dict(keys=push(T, (0.0, 5.4, 30.0), (0.0, 4.6, 4.0), 52, d=1.6), handheld=0.05)
+    d['camera'] = dict(keys=push(T, (0.4, 3.0, 28.0), (0.5, 4.2, 15.0), 48, d=1.8, side=0.6), handheld=0.35)
 
     d = shot('vj02_ours', TOWN, DAY, lights=ST_DAY, pitch_ok=True)
     T = d['T']
     d['props'] = street(night=False)
-    d['actors'] = [kai(IN_WIN, 0, look=[dict(t=0, yaw=-10, pitch=0)])]
-    d['camera'] = dict(keys=push(T, (5.0, 4.8, 14.0), (2.4, 4.4, 0.5), 46, d=1.6), handheld=0.04, focus='kai.Head')
-    d['dirs'] = {'kai': '0>sad'}
+    d['actors'] = [kai(IN_WIN, 0, look=[dict(t=0, yaw=8, pitch=0)])]
+    d['camera'] = dict(keys=push(T, (4.2, 4.3, 10.4), (2.7, 4.3, 0.5), 44, d=1.8), handheld=0.3, focus='kai.Head')
+    d['dirs'] = {'kai': '0>sad, 0.6>pout'}
 
     kids = [((-5.2, 0, 1.0), 25, 'sad_wobble'), ((5.4, 0, 0.6), -25, 'pout'), ((-2.6, 0, -4.0), 10, 'sad'), ((3.0, 0, -4.6), -10, 'teary')]
     d = shot('vj03_kids', SCH, 'sunny_day', cont={'break': True})
     T = d['T']
+    kids = [((-4.2, 0, 0.6), 18, 'sad_wobble'), ((4.2, 0, 0.0), -18, 'teary'), ((-6.6, 0, -5.0), 15, 'sad'), ((6.8, 0, -5.4), -15, 'pout')]
     d['actors'] = [kai((0, 0, 5.0), 180, poses=[dict(t=0, pose='stand')])] + \
         [extra(i, p, r, pose='wave', face=f, seed=15, scale=0.95) for i, (p, r, f) in enumerate(kids)]
     d['actors'][0]['rotY'] = 0
-    d['camera'] = dict(keys=push(T, (0.0, 4.8, 20.0), (0.0, 4.0, 0.0), 50, d=1.4), handheld=0.05)
-    d['dirs'] = {'kai': '0>side_eye'}
+    d['camera'] = dict(keys=push(T, (0.9, 3.0, 16.4), (0.2, 4.0, 2.0), 46, d=1.8, side=-0.8), handheld=0.35)
+    d['dirs'] = {'kai': '0>side_eye, 0.6>confused'}
 
     d = shot('vj04_goodbye', SCH, 'sunny_day', close=True)
     T = d['T']
     d['actors'] = [kai((0, 0, 5.0), 0), extra(0, (-5.2, 0, 1.0), 25, pose='wave', face='sad_wobble', seed=15, scale=0.95)]
-    d['camera'] = dict(keys=CU('kai', T, 10, dist=6.0, push_=0.8), handheld=0.05, focus='kai.Head')
+    d['camera'] = dict(keys=on('kai', T, 16, dist=7.6, dy=-0.6, push_=1.2, yaw2=8), handheld=0.35, focus='kai.Head')
     d['dirs'] = {'kai': '0>side_eye, early>deadpan'}
 
     # ================= 10-11: I tried everything: socks full of rocks; a bathtub of soup; sitting really, really hard
@@ -781,14 +795,14 @@ def build():
     T = d['T']
     d['props'] = LIV_PROPS
     d['actors'] = [kai((2.0, 0, 2.6), 10, poses=[dict(t=0, pose='hands_hips'), dict(t=0.3, pose='fist_up')])]
-    d['camera'] = dict(keys=CU('kai', T, 15, dist=6.0, push_=1.0), handheld=0.06, focus='kai.Head')
+    d['camera'] = dict(keys=on('kai', T, -4, dist=8.2, dy=-0.7, push_=1.2, yaw2=18, pitch=-5), handheld=0.4, focus='kai.Head')
     d['dirs'] = {'kai': '0>determined, everything>fired_up'}
 
     d = shot('vk02_socks', LIV, 'night_room', lights=LIV_L, setStrip='^(Gift|TreeSkirt)', pitch_ok=True)
     T = d['T']
     d['props'] = LIV_PROPS + socks
-    d['actors'] = [kai((2.6, 0, 3.6), 5, poses=[dict(t=0, pose='carry')], props=[dict(asset='lightest/rock_sock', on='RightArm', offset=[0, -2.1, 0.6], rot=[0, 0, 0])])]
-    d['camera'] = dict(keys=push(T, (2.6, 5.4, 14.0), (2.6, 2.6, 3.0), 48, d=1.4), handheld=0.05)
+    d['actors'] = [kai((2.6, 0, 3.6), 5, poses=[dict(t=0, pose='fist_up')], props=[dict(asset='lightest/rock_sock', on='RightArm', offset=[0, -2.1, 0.6], rot=[0, 0, 0])])]
+    d['camera'] = dict(keys=push(T, (3.4, 2.6, 13.2), (2.6, 3.4, 3.0), 48, d=1.4, side=-0.8), handheld=0.35)
     d['dirs'] = {'kai': '0>determined_grin'}
 
     d = shot('vk03_rocks', LIV, 'night_room', lights=LIV_L, setStrip='^(Gift|TreeSkirt)', close=True, pitch_ok=True)
@@ -805,8 +819,8 @@ def build():
     d['props'] = LIV_PROPS + [P('tub', 'lightest/soup_tub', TUB)]
     d['actors'] = [kai((2.6, 0, 2.8), -30, poses=[dict(t=0, pose='stand'), dict(t=0.3, pose='cheer_one')])]
     d['bursts'] = [sparkle(0.2, [TUB[0], 3.2, TUB[2]], '#ffd8a0', 10, 0.18, 0.8, 1.0)]
-    d['camera'] = dict(keys=push(T, (0.6, 7.6, 12.5), (0.6, 2.6, 1.8), 50, d=1.2), handheld=0.05)
-    d['dirs'] = {'kai': '0>determined_grin'}
+    d['camera'] = dict(keys=push(T, (2.6, 4.2, 12.4), (0.9, 3.6, 1.8), 48, d=1.8, side=-0.6), handheld=0.35)
+    d['dirs'] = {'kai': '0>determined_grin, 0.6>fired_up'}
 
     d = shot('vk05_sitting', LIV, 'night_room', lights=LIV_L, setStrip='^(Gift|TreeSkirt)', pitch_ok=True)
     T = d['T']
@@ -828,22 +842,22 @@ def build():
     d = shot('vl01_milo', TOWN, DAY, lights=ST_DAY, cont={'break': True})
     T = d['T']
     d['props'] = street(night=False, doors={'ours': -95})
-    d['actors'] = [kai(km, -100), milo(mm, 80, ball=True, poses=[dict(t=0, pose='stand')])]
-    d['camera'] = dict(keys=push(T, (-2.7, 5.0, 21.5), (-2.7, 4.0, 6.0), 52, d=1.2), handheld=0.05)
+    d['actors'] = [kai(km, -60), milo(mm, 45, ball=True, poses=[dict(t=0, pose='stand')])]
+    d['camera'] = dict(keys=push(T, (-2.8, 3.2, 20.6), (-2.8, 3.9, 6.0), 50, d=1.8), handheld=0.35)
     d['dirs'] = {'kai': '0>confused', 'milo': '0>smile_small'}
 
     d = shot('vl02_ball', TOWN, DAY, lights=ST_DAY, close=True, pitch_ok=True)
     T = d['T']
     d['props'] = street(night=False, doors={'ours': -95})
-    d['actors'] = [kai(km, -100), milo(mm, 80, ball=True, poses=[dict(t=0, pose='stand'), dict(t=0.2, pose='offer')])]
-    d['camera'] = dict(keys=push(T, (-1.5, 4.2, 12.4), (-4.4, 3.0, 6.8), 46, d=0.9), handheld=0.05, focus='milo.Head')
+    d['actors'] = [kai(km, -100), milo(mm, 55, ball=True, poses=[dict(t=0, pose='stand'), dict(t=0.2, pose='offer')])]
+    d['camera'] = dict(keys=push(T, (-1.6, 3.4, 15.0), (-4.2, 3.9, 6.8), 44, d=1.4), handheld=0.35, focus='milo.Head')
     d['dirs'] = {'kai': '0>awe', 'milo': '0>blush_shy'}
 
     d = shot('vl03_allgot', TOWN, DAY, lights=ST_DAY, close=True, talk=True, say=[('milo', 12, 'its', 12, 'got')])
     T = d['T']
     d['props'] = street(night=False, doors={'ours': -95})
-    d['actors'] = [kai(km, -100), milo(mm, 80, ball=True, poses=[dict(t=0, pose='offer')])]
-    d['camera'] = dict(keys=CU('milo', T, 115, dist=6.0, dy=-0.2, push_=0.8), handheld=0.05, focus='milo.Head')
+    d['actors'] = [kai(km, -100), milo(mm, 55, ball=True, poses=[dict(t=0, pose='offer')])]
+    d['camera'] = dict(keys=on('milo', T, 62, dist=7.0, dy=-0.5, push_=1.2, yaw2=52), handheld=0.35, focus='milo.Head')
     d['dirs'] = {'milo': '0>smile_small, got>teary', 'kai': '0>awe'}
 
     # ================= 13-15: ten minutes to midnight, the ground shook; BOOM x3; the giant was walking (night)
@@ -852,15 +866,15 @@ def build():
     d['props'] = street(locks=('fig', 'milo', 'bakery'))
     d['actors'] = [kai(IN_WIN, 0, look=[dict(t=0, yaw=0, pitch=-15)])]
     d['bursts'] = fireworks(T, (0, 36, -40), seed=9, n=2, span=(16, 5), big=1.4)
-    d['camera'] = dict(keys=push(T, (5.0, 5.0, 19.0), (1.0, 6.0, 0.0), 50, d=1.6), handheld=0.05)
-    d['dirs'] = {'kai': '0>sweat_nervous'}
+    d['camera'] = dict(keys=push(T, (5.6, 3.4, 13.6), (2.0, 5.4, 0.0), 48, d=1.8), handheld=0.4)
+    d['dirs'] = {'kai': '0>sweat_nervous, 0.6>scared'}
 
     d = shot('vm02_shook', LIV, 'night_room', lights=LIV_L, setStrip='^(Gift|TreeSkirt)', pitch_ok=True, cont={'break': True})
     T = d['T']
     d['props'] = LIV_PROPS
-    d['actors'] = [gran(COUCH_L, 10, poses=[dict(t=0, pose='sit')]), kai(COUCH_R, -10, poses=[dict(t=0, pose='sit')])]
+    d['actors'] = [gran(COUCH_L, 25, poses=[dict(t=0, pose='sit')]), kai(COUCH_R, 10, poses=[dict(t=0, pose='sit')])]
     sh = R(d, 'shook', 13)
-    d['camera'] = dict(keys=push(T, (4.6, 4.8, 6.4), (4.6, 3.2, -6.9), 46, d=0.6), handheld=0.05, shake=[dict(t=sh, amp=0.3, dur=0.5)])
+    d['camera'] = dict(keys=push(T, (8.6, 4.4, 3.6), (4.0, 3.7, -6.9), 48, d=0.8, side=-0.6), handheld=0.4, shake=[dict(t=sh, amp=0.3, dur=0.5)])
     d['dirs'] = {'gran': '0>happy, shook>shocked', 'kai': '0>tired, shook>huge_shock'}
 
     d = shot('vn01_boom', TOWN, NIGHT, lights=ST_NIGHT, pitch_ok=True, cont={'break': True})
@@ -920,16 +934,16 @@ def build():
             for s, nm in ((-1, 'gl'), (1, 'gr'))]
     d['props'] = street(locks=('fig', 'milo')) + arms
     d['actors'] = [kai(IN_WIN, 0, look=[dict(t=0, yaw=-10, pitch=-35)])]
-    d['camera'] = dict(keys=push(T, (5.0, 2.6, 22.0), (1.0, 11.0, -2.5), 54, d=1.0), handheld=0.06)
+    d['camera'] = dict(keys=push(T, (4.8, 2.0, 16.0), (3.0, 7.0, -2.5), 54, d=1.6), handheld=0.5)
     d['dirs'] = {'kai': '0>huge_shock'}
 
     # ================= 18: Grandma grabbed my hand; Waffles hid in the soup (inside)
     d = shot('vp02_grab', LIV, 'night_room', lights=LIV_L, setStrip='^(Gift|TreeSkirt)', hug=['gran', 'kai'], cont={'break': True})
     T = d['T']
     d['props'] = LIV_PROPS
-    d['actors'] = [gran((0.6, 0, 1.6), 65, poses=[dict(t=0, pose='stand'), dict(t=0.25, pose='take_hand')]),
-                   kai((3.2, 0, 1.8), -70, poses=[dict(t=0, pose='stand'), dict(t=0.25, pose='give_hand')], look=[dict(t=0, yaw=0, pitch=-25)])]
-    d['camera'] = dict(keys=push(T, (2.0, 4.6, 11.0), (2.0, 4.0, 1.5), 48, d=1.0), handheld=0.06, shake=[dict(t=0.1, amp=0.15, dur=0.4)])
+    d['actors'] = [gran((0.6, 0, 1.6), 45, poses=[dict(t=0, pose='stand'), dict(t=0.25, pose='take_hand')]),
+                   kai((3.6, 0, 2.2), -40, poses=[dict(t=0, pose='stand'), dict(t=0.25, pose='give_hand')], look=[dict(t=0, yaw=15, pitch=-10)])]
+    d['camera'] = dict(keys=push(T, (2.4, 3.6, 12.4), (2.2, 4.0, 1.5), 46, d=1.6), handheld=0.5, shake=[dict(t=0.1, amp=0.15, dur=0.4)])
     d['dirs'] = {'gran': '0>determined', 'kai': '0>scared'}
 
     d = shot('vp03_soup', LIV, 'night_room', lights=LIV_L, setStrip='^(Gift|TreeSkirt)', close=True, pitch_ok=True)
@@ -945,7 +959,7 @@ def build():
     tp = R(d, 'scale', 19)
     d['props'] = carry('hs', HOUSE['ours'], HALF['ours'], [(0.0, (SC[0], 24.0, SC[2])), (tp, S0), (T + 2, S0)]) + scale_set([(0, REST)])
     d['actors'] = [kai_in(face_up=-15)]
-    d['camera'] = dict(keys=push(T, (86.0, 12.0, 16.0), (104.0, 16.5, -6.0), 52, d=1.4), handheld=0.06)
+    d['camera'] = dict(keys=roll_(push(T, (114.0, 14.0, 13.0), (105.4, 17.6, -4.0), 48, d=2.0), 4, -2), handheld=0.4)
     d['dirs'] = {'kai': '0>scared'}
 
     d = shot('vq02_barely', TOWN, NIGHT, lights=FIELD, close=True, pitch_ok=True)
@@ -969,7 +983,7 @@ def build():
     d['actors'][0]['float'] = True
     pts = [(104 + dx, 18 + 1.5 * k, -4 - 6 * k) for k, dx in enumerate((-2, 2, -1, 1, 0))]
     d['bursts'] = [puff(0.1 + 0.16 * k, p, n=18, size=1.4, spread=2.5, life=0.8) for k, p in enumerate(pts)]
-    d['camera'] = dict(keys=push(T, (124.0, 17.0, 16.0), (106.0, 23.0, -16.0), 54, d=1.0), handheld=0.06)
+    d['camera'] = dict(keys=push(T, (121.0, 16.6, 13.0), (107.6, 22.6, -18.0), 48, d=2.4), handheld=0.4)
     d['dirs'] = {'giant': '0>gasp'}
 
     CURT = [(3.95, 9.6, -9.3), (6.05, 9.6, -9.3)]
@@ -1001,7 +1015,7 @@ def build():
     d['props'] = LIV_PROPS + curtains(0.0, T, amp=70)
     d['actors'] = [kai(COUCH_R, -10, poses=[dict(t=0, pose='sit'), dict(t=0.2, pose='sit_hug')], look=[dict(t=0, yaw=30, pitch=-20)])]
     d['bursts'] = [sparkle(0.1 + 0.15 * k, [5.0, 6.8, -8.6], '#e6f2ff', 14, 0.25, 1.6, 0.7) for k in range(4)]
-    d['camera'] = dict(keys=push(T, (3.0, 6.4, -1.0), (5.0, 7.0, -10.0), 46, d=0.8), handheld=0.08)
+    d['camera'] = dict(keys=push(T, (3.2, 5.2, 2.4), (5.6, 5.2, -8.0), 48, d=1.4), handheld=0.5)
     d['dirs'] = {'kai': '0>huge_shock'}
 
     # ================= 22: the only thing I could think of; I threw the window open; "Everybody! Get in our house!" (mouth)
@@ -1022,7 +1036,7 @@ def build():
     d['props'] = street(locks=('fig', 'milo')) + win
     d['actors'] = [kai(IN_WIN, 0, poses=[dict(t=0, pose='stand'), dict(t=to, pose='cheer')])]
     d['bursts'] = fireworks(T, (2, 30, 60), seed=12, n=2, span=(14, 5), big=1.2)
-    d['camera'] = dict(keys=push(T, (6.0, 4.6, 12.0), (2.8, 4.4, 1.0), 48, d=1.2), handheld=0.06)
+    d['camera'] = dict(keys=push(T, (4.8, 4.2, 10.6), (2.9, 4.4, 1.0), 46, d=1.8), handheld=0.45)
     d['dirs'] = {'kai': '0>determined, open>fired_up'}
 
     d = shot('vs03_scream', TOWN, NIGHT, lights=ST_NIGHT + [dict(pos=[2.8, 5.0, 5.0], color='#ffd8a0', intensity=20, dist=8)], close=True,
@@ -1037,9 +1051,9 @@ def build():
     d = shot('vt01_nobody', TOWN, NIGHT, lights=ST_NIGHT, pitch_ok=True)
     T = d['T']
     d['props'] = street(locks=('bakery', 'fig', 'milo', 'mayor'), doors={'winl': -100, 'winr': 280})
-    d['actors'] = [kai(IN_WIN, 0, poses=[dict(t=0, pose='stand')], look=[dict(t=0, yaw=-40, pitch=0)])]
-    d['camera'] = dict(keys=push(T, (9.0, 5.5, 24.0), (-12.0, 4.5, 0.0), 52, d=1.2), handheld=0.04)
-    d['dirs'] = {'kai': '0>sad'}
+    d['actors'] = [kai(IN_WIN, 0, poses=[dict(t=0, pose='stand')], look=[dict(t=0, yaw=10, pitch=0)])]
+    d['camera'] = dict(keys=push(T, (6.8, 4.6, 10.4), (1.2, 4.6, 0.0), 50, d=0.9, side=-0.8), handheld=0.35)
+    d['dirs'] = {'kai': '0>awe, 0.6>sad_wobble'}
 
     CROWN = P('crown', 'king/crown', (21.0, 2.78, 2.9), (0, -15, 0), size=1.3)
     d = shot('vt02_locked', TOWN, NIGHT, lights=ST_NIGHT + [dict(pos=[16.0, 4.0, 8.0], color='#ffd8a0', intensity=10, dist=8)], close=True, pitch_ok=True)
@@ -1058,15 +1072,16 @@ def build():
     d['props'] = [p for p in street() if p['id'] != 'd_milo'] + [dm, lock, CROWN]
     d['actors'] = [milo(m0, 0, poses=[dict(t=0, pose='run')], move=popout(m0, m1, to + 0.12, T + 0.6, 0))]
     d['qc_ignore'] = ['foot_float', 'foot_sink', 'foot_slide']
-    d['camera'] = dict(keys=push(T, (8.0, 4.6, 16.0), (15.0, 3.8, 3.0), 50, d=1.0), handheld=0.06)
+    d['camera'] = dict(keys=push(T, (10.8, 3.2, 17.0), (15.8, 4.0, 4.0), 48, d=-0.8), handheld=0.5)
     d['dirs'] = {'milo': '0>determined_grin'}
 
     m0, m1 = (-3.0, 0, 13.0), (-3.0, 0, 4.2)
     d = shot('vu02_ranin', TOWN, NIGHT, lights=ST_NIGHT, pitch_ok=True)
     T = d['T']
+    m0, m1 = (-3.0, 0, 20.4), (-3.0, 0, 11.6)
     d['props'] = street(doors={'ours': -100, 'winl': -100, 'winr': 280})
     d['actors'] = [milo(m0, 180, poses=[dict(t=0, pose='run')], move=walkto(m0, m1, 0.0, T + 0.2, 180))]
-    d['camera'] = dict(keys=push(T, (-10.5, 4.6, 15.0), (-2.0, 3.6, 5.0), 50, d=1.0), handheld=0.06)
+    d['camera'] = dict(keys=on('milo', T, 168, dist=8.6, dy=-0.8, fov=46, push_=0.6, pitch=-5), handheld=0.6)
     d['dirs'] = {'milo': '0>fired_up'}
 
     a0, a1 = (16.4, 0, 3.6), (16.4, 0, 11.4)
@@ -1082,8 +1097,7 @@ def build():
     T = d['T']
     d['props'] = street(doors={'ours': -100})
     d['actors'] = [baker(b0, 90, loaf=True, poses=[dict(t=0, pose='run')], move=walkto(b0, b1, 0.0, T, 90))]
-    d['camera'] = dict(keys=[cam(0, (-24.0, 4.4, 24.0), (-23.0, 4.0, 13.6), 50), cam(T, (-12.0, 4.4, 24.0), (-11.0, 4.0, 13.6), 50)], handheld=0.06,
-                       focus='baker.Head')
+    d['camera'] = dict(keys=on('baker', T, 42, dist=9.2, dy=-0.8, fov=46, push_=0.5, yaw2=58, pitch=-4), handheld=0.6, focus='baker.Head')
     d['dirs'] = {'baker': '0>yell_happy'}
 
     p0, p1 = (-24.0, 0, 15.0), (-14.5, 0, 15.0)
@@ -1092,20 +1106,19 @@ def build():
     d['props'] = street(doors={'ours': -100}) + [keyed('pn', 'lightest/piano', [(0, p0, (0, 90, 0)), (T, p1, (0, 90, 0))])]
     f0, f1 = (p0[0] - 3.4, 0, p0[2]), (p1[0] - 3.4, 0, p1[2])
     d['actors'] = [fig(f0, 90, poses=[dict(t=0, pose='walk'), dict(t=0.05, pose='carry')], move=walkto(f0, f1, 0.0, T, 90))]
-    d['camera'] = dict(keys=[cam(0, (-26.0, 4.4, 27.0), (-26.0, 3.6, 15.0), 50), cam(T, (-16.5, 4.4, 27.0), (-16.5, 3.6, 15.0), 50)], handheld=0.06)
+    d['camera'] = dict(keys=on('fig', T, 34, dist=9.4, dy=-0.7, fov=46, push_=0.6, yaw2=26, pitch=0, ox=1.2), handheld=0.5)
     d['dirs'] = {'fig': '0>gritted'}
 
     d = shot('vu06_street', TOWN, NIGHT, lights=ST_NIGHT, pitch_ok=True)
     T = d['T']
     d['props'] = [p for p in street(doors={'ours': -100, 'milo': -100}) if not p['id'].startswith('lk')]
     runs = []
-    for i, (a0, yaw) in enumerate((((-16.0, 0, 14.0), 100), ((-10.0, 0, 17.0), 110), ((12.0, 0, 15.5), -100), ((17.0, 0, 18.0), -110),
-                                   ((-20.0, 0, 18.0), 100), ((8.0, 0, 19.0), -120))):
-        a1 = (a0[0] + 6.5 * math.sin(math.radians(yaw)), 0, max(13.0, a0[2] + 6.5 * math.cos(math.radians(yaw))))
+    for i, (a0, yaw) in enumerate((((-9.0, 0, 13.0), 95), ((11.0, 0, 13.6), -95), ((-6.0, 0, 20.4), 135), ((8.4, 0, 20.4), -135))):
+        a1 = (a0[0] + 5.0 * math.sin(math.radians(yaw)), 0, a0[2] + 5.0 * math.cos(math.radians(yaw)))
         runs.append(extra(i, a0, yaw, pose='run', face=['yell_happy', 'determined_grin', 'cheering'][i % 3], seed=21, move=walkto(a0, a1, 0.0, T + 0.4, yaw)))
-    d['actors'] = runs + [fry((1.2, 0, 11.0), 8, poses=[dict(t=0, pose='happy_bounce')])]
+    d['actors'] = runs + [fry((1.2, 0.24, 11.0), 8, poses=[dict(t=0, pose='happy_bounce')])]
     d['bursts'] = fireworks(T, (0, 34, -40), seed=13, n=2, span=(20, 5), big=1.4)
-    d['camera'] = dict(keys=push(T, (5.0, 5.6, 27.0), (0.0, 4.0, 8.0), 52, d=1.2), handheld=0.06)
+    d['camera'] = dict(keys=push(T, (2.4, 2.8, 24.6), (0.8, 4.4, 8.0), 50, d=1.8, side=-0.8), handheld=0.5)
 
     d = shot('vu07_mayor', TOWN, NIGHT, lights=ST_NIGHT + [dict(pos=[0, 14, 4], color='#ffd8a0', intensity=26, dist=14)], pitch_ok=True,
              qc_ignore=['foot_float'])
@@ -1114,8 +1127,8 @@ def build():
     d['props'] = [p for p in street(doors={'ours': -100, 'milo': -100}) if not p['id'].startswith('lk')]
     d['actors'] = [mayor(mp, 20, poses=[dict(t=0, pose='stand'), dict(t=0.3, pose='cheer_one')])]
     d['actors'][0]['float'] = True
-    d['camera'] = dict(keys=push(T, (7.0, 9.0, 17.0), (-2.4, 12.6, -3.5), 50, d=1.2), handheld=0.05)
-    d['dirs'] = {'mayor': '0>determined_grin'}
+    d['camera'] = dict(keys=push(T, (2.2, 12.6, 9.6), (-2.9, 15.0, -3.6), 46, d=1.4), handheld=0.4)
+    d['dirs'] = {'mayor': '0>determined_grin, 0.6>yell_happy'}
 
     d = shot('vu08_chimney', TOWN, NIGHT, lights=ST_NIGHT + [dict(pos=[0, 14, 4], color='#ffd8a0', intensity=26, dist=14)], pitch_ok=True,
              qc_ignore=['foot_float', 'actor_in_geometry', 'foot_sink', 'prop_in_body'])
@@ -1148,7 +1161,7 @@ def build():
 
     d = squish(shot('vv01_squished', LIV, 'night_room', lights=LIV_L, setStrip='^(Gift|TreeSkirt)', pitch_ok=True, cont={'break': True}), cat=True)
     T = d['T']
-    d['camera'] = dict(keys=push(T, (2.0, 8.0, 18.5), (1.6, 4.2, -2.0), 54, d=1.2), handheld=0.05)
+    d['camera'] = dict(keys=push(T, (3.4, 7.2, 16.8), (2.6, 4.3, -2.0), 54, d=1.6), handheld=0.35)
     d['dirs'] = {'kai': '0>sweat_nervous', 'gran': '0>smile_small', 'milo': '0>squint_laugh', 'mom': '0>happy', 'baker': '0>grin',
                  'mayor': '0>cringe', 'fig': '0>chill_smirk', 'fry': '0>squint_laugh'}
 
@@ -1234,7 +1247,7 @@ def build():
     d['actors'][0]['float'] = True
     tb = R(d, 'blew', 29)
     d['bursts'] = breath(tb, (104, 30, -20), (104, 19, -6), k=5, dt=0.08, n=28, size=2.4, spread=5.0)
-    d['camera'] = dict(keys=push(T, (128.0, 16.0, 14.0), (104.0, 22.0, -14.0), 54, d=1.0), handheld=0.06)
+    d['camera'] = dict(keys=push(T, (121.0, 17.0, 12.0), (106.6, 23.0, -18.0), 48, d=2.0), handheld=0.4)
     d['dirs'] = {'giant': '0>happy, blew>whisper'}
 
     d = shot('vz02_sailed', TOWN, NIGHT, lights=FIELD, pitch_ok=True)
@@ -1277,7 +1290,7 @@ def build():
                          look=[dict(t=0, yaw=0, pitch=10)]),
                    kai((KAI_IN_LOCAL[0], 0.2, KAI_IN_LOCAL[2]), 30, parent='hs', look=[dict(t=0, yaw=0, pitch=-20)])]
     d['actors'][0]['float'] = True
-    d['camera'] = dict(keys=push(T, (88.0, 18.0, 24.0), (110.0, 20.0, -2.0), 54, d=1.6), handheld=0.05)
+    d['camera'] = dict(keys=push(T, (83.0, 17.0, 13.0), (111.0, 20.4, 0.0), 48, d=2.2), handheld=0.35)
     d['dirs'] = {'giant': '0>smile_small', 'kai': '0>awe'}
 
     d = shot('vA02_smiled', TOWN, NIGHT, lights=FIELD + [HOOK_LIGHT, dict(pos=[112, 22, 10], color='#ffe2b8', intensity=40, dist=24)], pitch_ok=True,
@@ -1317,12 +1330,12 @@ def build():
     T = d['T']
     d['props'] = [p for p in street(doors={'ours': -100, 'winl': -100, 'winr': 280, 'milo': -100}) if not p['id'].startswith('lk')]
     q = []
-    for i, (a0, yaw) in enumerate((((6.0, 0, 13.4), -90), ((11.5, 0, 16.0), -90), ((-7.5, 0, 13.8), 90), ((16.0, 0, 13.6), -90), ((-13.0, 0, 16.4), 90))):
-        a1 = (a0[0] + 4.0 * math.sin(math.radians(yaw)), 0, a0[2])
+    for i, (a0, yaw) in enumerate((((-9.6, 0, 14.4), 90), ((11.0, 0, 13.6), -90), ((9.4, 0, 18.4), -90))):
+        a1 = (a0[0] + 3.4 * math.sin(math.radians(yaw)), 0, a0[2])
         q.append(extra(i, a0, yaw, pose='walk', face=['happy', 'grin', 'cheering'][i % 3], seed=41, move=walkto(a0, a1, 0.0, T + 0.4, yaw)))
-    d['actors'] = q + [kai(DOOR_OURS, 15, poses=[dict(t=0, pose='wave')]), fry((-3.0, 0, 10.6), 10)]
+    d['actors'] = q + [kai(DOOR_OURS, 5, poses=[dict(t=0, pose='wave')]), fry((1.6, 0.31, 11.6), 0)]
     d['bursts'] = fireworks(T, (0, 34, -40), seed=19, n=4, span=(22, 6), big=1.6)
-    d['camera'] = dict(keys=push(T, (4.0, 6.0, 26.0), (-1.0, 5.0, 2.0), 52, d=1.6), handheld=0.05)
+    d['camera'] = dict(keys=push(T, (-0.8, 3.2, 23.6), (-0.7, 4.4, 5.0), 48, d=2.0), handheld=0.4)
     d['dirs'] = {'kai': '0>big_laugh'}
 
     d = shot('vB02_squeezes', TOWN, NIGHT, lights=ST_NIGHT + [dict(pos=[0, 4.2, 6], color='#ffd8a0', intensity=26, dist=12)], pitch_ok=True,
@@ -1333,7 +1346,7 @@ def build():
                    extra(0, (-8.6, 0, 6.0), 120, pose='walk', face='squint_laugh', seed=51, move=walkto((-8.6, 0, 6.0), (-6.4, 0, 5.0), 0.0, T + 0.4, 120))]
     d['qc_ignore'] = ['prop_in_body']
     d['bursts'] = fireworks(T, (0, 30, -30), seed=20, n=3, span=(14, 5), big=1.4)
-    d['camera'] = dict(keys=push(T, (1.4, 5.0, 15.0), (0.4, 4.6, 0.5), 50, d=1.4), handheld=0.05)
+    d['camera'] = dict(keys=push(T, (2.0, 4.0, 13.4), (0.8, 4.2, 0.5), 48, d=1.6), handheld=0.35)
     d['dirs'] = {'kai': '0>happy', 'milo': '0>big_laugh', 'gran': '0>smile_small'}
 
     # the loop: the hands bring our house in again; the camera lands on the hook's first frame
@@ -1618,6 +1631,8 @@ def finish(d):
         if abs(p) > 5.01 and not d.get('pitch_ok'):
             print(f"   ! PITCH {d['name']}: camera pitch {p:.1f} deg outside +-5")
     s['camera'].setdefault('bokeh', 0)
+    if d['name'] not in CAM_LOCKED:   # owner, Dec 23: the camera is alive (slight handheld) in every shot but the hook + its loop twin
+        s['camera']['handheld'] = max(HAND_MIN, s['camera'].get('handheld', 0))
     if d.get('cont'):
         s['cont'] = d['cont']
     hug = d.get('hug') or []

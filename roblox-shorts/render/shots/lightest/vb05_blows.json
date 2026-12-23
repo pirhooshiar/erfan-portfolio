@@ -390,7 +390,7 @@
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.08,
+  "handheld": 0.28,
   "bokeh": 0
  },
  "qc": {

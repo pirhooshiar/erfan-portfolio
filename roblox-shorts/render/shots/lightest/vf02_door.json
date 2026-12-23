@@ -153,45 +153,126 @@
    ]
   }
  ],
+ "actors": [
+  {
+   "id": "mayor",
+   "asset": "cast/booed_man",
+   "wear": {
+    "skin": "#e3a982",
+    "hair": "#5b3a24",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#6b4a2e",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "coat",
+     "color": "#2a3a6a",
+     "cuff": "#1f2c52",
+     "collar": "#1f2c52"
+    },
+    "pants": {
+     "style": "slacks",
+     "color": "#4b4038"
+    },
+    "shoes": {
+     "color": "#3a2618",
+     "sole": "#22160e",
+     "toe": "#4a3020",
+     "stripe": "#22160e",
+     "lace": "#22160e"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false,
+     "stubble": true
+    }
+   },
+   "pos": [
+    42.0,
+    0,
+    5.6
+   ],
+   "rotY": -25,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "sad"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": -25,
+     "pitch": 16
+    }
+   ],
+   "scale": 1.1,
+   "props": [
+    {
+     "asset": "lightest/mayor_chain",
+     "on": "Torso",
+     "offset": [
+      0,
+      0.35,
+      0.55
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "cringe"
+    }
+   ]
+  }
+ ],
  "camera": {
   "keys": [
    {
     "t": 0,
     "pos": [
-     39.0,
-     4.0,
-     7.0
+     37.6,
+     1.9,
+     15.8
     ],
     "target": [
-     38.6,
-     1.2,
-     1.8
+     41.3,
+     3.1,
+     3.6
     ],
-    "fov": 46,
+    "fov": 48,
     "roll": 0
    },
    {
     "t": 0.94,
     "pos": [
-     38.93,
-     3.53,
-     6.12
+     38.12,
+     2.07,
+     14.09
     ],
     "target": [
-     38.6,
-     1.2,
-     1.8
+     41.3,
+     3.1,
+     3.6
     ],
-    "fov": 46,
+    "fov": 48,
     "roll": 0,
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.04,
+  "handheld": 0.35,
   "bokeh": 0
  },
  "qc": {
   "ignore": [
+   "foot_sink",
    "prop_not_held"
   ]
  }

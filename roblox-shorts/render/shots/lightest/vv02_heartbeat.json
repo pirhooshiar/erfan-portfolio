@@ -837,7 +837,7 @@
     "fov": 40
    }
   ],
-  "handheld": 0.03,
+  "handheld": 0.28,
   "focus": "kai.Head",
   "bokeh": 0
  },

@@ -92,7 +92,7 @@
     0.1,
     -1.8
    ],
-   "rotY": -20,
+   "rotY": -5,
    "blink": true,
    "idle": 1.0,
    "poses": [
@@ -105,7 +105,7 @@
     {
      "t": 0,
      "yaw": 10,
-     "pitch": 20
+     "pitch": 14
     }
    ],
    "scale": 1.1,
@@ -144,6 +144,10 @@
     {
      "t": 0.0,
      "face": "skeptical"
+    },
+    {
+     "t": 0.6,
+     "face": "cringe"
     }
    ]
   }
@@ -155,13 +159,13 @@
     "look": "baker.Head",
     "off": [
      0.0,
-     0.33,
+     -0.77,
      0.0
     ],
     "orbit": [
-     0,
-     -2.86,
-     6.6
+     -8,
+     -3,
+     8.14
     ],
     "fov": 40
    },
@@ -170,19 +174,19 @@
     "look": "baker.Head",
     "off": [
      0.0,
-     0.33,
+     -0.77,
      0.0
     ],
     "orbit": [
-     0,
-     -2.86,
-     5.72
+     6,
+     -3,
+     7.15
     ],
     "fov": 40,
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.06,
+  "handheld": 0.35,
   "focus": "baker.Head",
   "bokeh": 0
  }

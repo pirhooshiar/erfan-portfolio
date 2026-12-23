@@ -334,36 +334,37 @@
   "keys": [
    {
     "t": 0,
-    "pos": [
-     -24.0,
-     4.4,
-     24.0
+    "look": "baker.Head",
+    "off": [
+     0.0,
+     -0.88,
+     0.0
     ],
-    "target": [
-     -23.0,
-     4.0,
-     13.6
+    "orbit": [
+     42,
+     -4,
+     10.12
     ],
-    "fov": 50,
-    "roll": 0
+    "fov": 46
    },
    {
     "t": 1.8,
-    "pos": [
-     -12.0,
-     4.4,
-     24.0
+    "look": "baker.Head",
+    "off": [
+     0.0,
+     -0.88,
+     0.0
     ],
-    "target": [
-     -11.0,
-     4.0,
-     13.6
+    "orbit": [
+     58,
+     -4,
+     9.57
     ],
-    "fov": 50,
-    "roll": 0
+    "fov": 46,
+    "ease": "inOutSine"
    }
   ],
-  "handheld": 0.06,
+  "handheld": 0.6,
   "focus": "baker.Head",
   "bokeh": 0
  },

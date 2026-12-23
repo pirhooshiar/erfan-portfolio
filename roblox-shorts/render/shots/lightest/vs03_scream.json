@@ -407,7 +407,7 @@
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.08,
+  "handheld": 0.28,
   "focus": "kai.Head",
   "bokeh": 0
  },

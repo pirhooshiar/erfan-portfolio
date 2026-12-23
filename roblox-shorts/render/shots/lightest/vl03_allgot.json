@@ -247,7 +247,7 @@
     0,
     6.8
    ],
-   "rotY": 80,
+   "rotY": 55,
    "blink": true,
    "idle": 1.0,
    "poses": [
@@ -313,13 +313,13 @@
     "look": "milo.Head",
     "off": [
      0.0,
-     -0.2,
+     -0.5,
      0
     ],
     "orbit": [
-     115,
-     1.91,
-     6.0
+     62,
+     4.09,
+     7.0
     ],
     "fov": 40
    },
@@ -328,19 +328,19 @@
     "look": "milo.Head",
     "off": [
      0.0,
-     -0.2,
+     -0.5,
      0
     ],
     "orbit": [
-     115,
-     1.91,
-     5.2
+     52,
+     4.09,
+     5.8
     ],
     "fov": 40,
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.05,
+  "handheld": 0.35,
   "focus": "milo.Head",
   "bokeh": 0
  },

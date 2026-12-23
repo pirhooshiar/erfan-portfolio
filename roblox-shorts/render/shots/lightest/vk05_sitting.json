@@ -209,7 +209,7 @@
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.05,
+  "handheld": 0.28,
   "shake": [
    {
     "t": 0.64,
