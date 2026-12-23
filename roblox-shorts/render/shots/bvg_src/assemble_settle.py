@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""Assemble "Let's Settle This": rendered + polished shots, approved voice, music, captions, vote bubbles, zoom punches.
+    python3 shots/bvg_src/assemble_settle.py --shots <dir> --voice <mp3> --music <mp3> --out <mp4>"""
+import argparse, json, math, os, random, subprocess, sys
+import numpy as np
+from PIL import Image
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import assemble_bvg as A
+from assemble_bvg import BLUE, FPS, H, PINK, W, bubble_img, build_audio, cap_img, frames_of, place
+GOLD, RED, GREEN = (255, 210, 58), (255, 59, 59), (61, 255, 122)
+KEY = {"TRASH": RED, "CAUGHT": RED, "NO": RED, "STEAL": GOLD, "AN": GOLD, "EGG": GOLD, "SETTLE": GOLD, "ALL": GOLD, "BOYS": BLUE, "GIRLS": PINK, "B": BLUE, "G": PINK,
+       "EVERY": GREEN, "ANOTHER": GREEN, "VOTE": GREEN, "LOSERS": RED, "LOUD": GOLD, "ZERO": GOLD, "WHO'S": GOLD, "BETTER": GREEN}
+PUNCH = {"TRASH": .12, "EGG": .08, "CAUGHT": .14, "NO": .1, "SETTLE": .1, "ALL": .12, "B": .12, "G": .12, "COMMENT": .06, "VOTE": .1, "LOSERS": .1, "LOUD": .1, "ZERO": .1, "BETTER": .08}
+Y = {"sa01": .80, "sa02": .84, "sa03": .80, "sa04": .72, "sa05": .80, "sa06": .82, "sa07": .74, "sa08": .74, "sa09": .74, "sa10": .56, "sa11": .56, "sa12": .74, "sa13": .60, "sa14": .74, "sa15": .74, "sa16": .74, "sa17": .74}
+ap = argparse.ArgumentParser()
+for k in ("shots", "voice", "music", "out", "words"): ap.add_argument("--" + k)
+a = ap.parse_args()
+ed = json.load(open(os.path.join(A.ROOT, "shots", "edit_settle.json")))["shots"]
+ws = [w for w in json.load(open(a.words))["words"] if w["type"] == "word"]
+total = sum(s["frames"] for s in ed) / FPS
+fix = {5: "AN"}  # Scribe writes "steal and egg"
+caps = []
+for i, w in enumerate(ws):
+    x = fix.get(i) or "".join(c for c in w["text"] if c.isalnum() or c == "'").upper()
+    t1 = ws[i + 1]["start"] if i + 1 < len(ws) else total
+    caps.append((w["start"] - .03, min(t1, max(w["end"] + .3, w["start"] + .35)) - .03, x, i))
+t_of = lambda i: ws[i]["start"]
+# vote bubbles: a storm of B and G while he counts (index 45 "I'm" .. 56 "vote"), kept off the faces and the caption
+rng = random.Random(3); bub = []; t = t_of(45); slots = [(x, y) for y in (.07, .15, .23, .31) for x in (.13, .32, .68, .87)] + [(.5, .1), (.5, .2)]
+rng.shuffle(slots); n = 0; tend = t_of(57) - .04
+while t < tend - .15:
+    x, y = slots[n % len(slots)]; bub.append((t, min(tend, t + 1.0), x * W, y * H, n % 2, rng.uniform(-9, 9), rng.uniform(.95, 1.35))); t += .1; n += 1
+bi = [bubble_img("B", BLUE), bubble_img("G", PINK)]
+sfx = [("ting", t_of(6), .45), ("click", t_of(23) + .02, .9), ("chime", t_of(28), .5), ("click", t_of(34), .9), ("click", t_of(40), .9), ("ting", t_of(72), .6), ("ting", t_of(74), .7), ("ting", t_of(76) + .3, .4)]
+sfx += [("ting", b[0], .22) for b in bub[::3]]
+wav = a.out[:-4] + "_a.wav"; build_audio(a.voice, a.music, total, sfx, wav)
+enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "30", "-i", "-", "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "16",
+                        "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}", "-movflags", "+faststart", a.out], stdin=subprocess.PIPE)
+cache, fi = {}, 0
+for s in ed:
+    y = Y[s["file"][:4]]
+    for arr in frames_of(os.path.join(a.shots, s["file"]), s["frames"]):
+        t = fi / FPS; im = Image.fromarray(arr); z = 1.0
+        for c0, _, x, i in caps:
+            u = t - c0
+            if x in PUNCH and 0 <= u < .4: z = max(z, 1 + PUNCH[x] * math.exp(-u * 8) * min(1, .5 + u / .05))
+        if z > 1.002:
+            cw, ch = W / z, H / z; im = im.resize((W, H), Image.BICUBIC, box=((W - cw) / 2, (H - ch) / 2, (W + cw) / 2, (H + ch) / 2))
+        fr = im.convert("RGBA")
+        for b0, b1, bx, by, side, rot, sc in bub:
+            if b0 <= t < b1:
+                g = t - b0; k = sc * (1 + .35 * math.exp(-g * 12) * math.cos(g * 28)) * min(1, .3 + g / .06) * min(1, (b1 - t) / .1 + .2); place(fr, bi[side], bx, by - 40 * g, scale=k, rot=rot)
+        for c0, c1, x, i in caps:
+            if c0 <= t < c1:
+                col, big = KEY.get(x, (255, 255, 255)), x in KEY; giant = x in ("B", "G") and i in (34, 40)
+                size = 260 if giant else 164 if big else 126
+                if (x, size) not in cache: cache[(x, size)] = cap_img(x, size, col)
+                g = t - c0; m = cache[(x, size)]; k = 1 + (.3 if big else .14) * max(0, 1 - g / .09); k = min(k, W * .94 / m.width)
+                place(fr, m, W / 2, y * H, scale=k, rot=3 * math.sin(g * 20) * math.exp(-g * 6) if big else 0)
+        enc.stdin.write(np.asarray(fr.convert("RGB")).tobytes()); fi += 1
+enc.stdin.close(); enc.wait(); print(fi, f"{total:.2f}", a.out)

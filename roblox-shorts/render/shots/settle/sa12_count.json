@@ -1,0 +1,311 @@
+{
+ "name": "sa12_count",
+ "duration": 1.1333,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "light": "frost_runway",
+ "ground": false,
+ "saturation": 0.12,
+ "lightScale": 1.0,
+ "props": [
+  {
+   "id": "sign",
+   "asset": "bvg/vs_sign",
+   "pos": [
+    0,
+    0,
+    -9.0
+   ]
+  },
+  {
+   "id": "fill_b",
+   "asset": "bvg/fill_b",
+   "pos": [
+    -3.9,
+    1,
+    -7.8
+   ],
+   "keys": [
+    {
+     "t": 0.0,
+     "pos": [
+      -3.9,
+      1,
+      -7.8
+     ]
+    },
+    {
+     "t": 0.378,
+     "pos": [
+      -3.9,
+      4.2,
+      -7.8
+     ]
+    },
+    {
+     "t": 0.756,
+     "pos": [
+      -3.9,
+      4.6,
+      -7.8
+     ]
+    },
+    {
+     "t": 1.133,
+     "pos": [
+      -3.9,
+      8.4,
+      -7.8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fill_p",
+   "asset": "bvg/fill_p",
+   "pos": [
+    3.9,
+    1,
+    -7.8
+   ],
+   "keys": [
+    {
+     "t": 0.0,
+     "pos": [
+      3.9,
+      1,
+      -7.8
+     ]
+    },
+    {
+     "t": 0.378,
+     "pos": [
+      3.9,
+      2.4,
+      -7.8
+     ]
+    },
+    {
+     "t": 0.756,
+     "pos": [
+      3.9,
+      6.8,
+      -7.8
+     ]
+    },
+    {
+     "t": 1.133,
+     "pos": [
+      3.9,
+      8.4,
+      -7.8
+     ]
+    }
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "kai",
+   "asset": "cast/bvg/bvg_kai",
+   "wear": {
+    "skin": "#e9b48f",
+    "hair": "#eef0f4",
+    "hairTip": "#bcd6ff",
+    "hairRough": 0.7,
+    "acc": "#2f6bff",
+    "acc2": "#0d1430",
+    "top": {
+     "style": "tee",
+     "color": "#2f8bff",
+     "trim": "#1f6be0"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#1b2238",
+     "hem": "#161c30"
+    },
+    "shoes": {
+     "color": "#2f6bff",
+     "sole": "#f6f6fa",
+     "toe": "#4f8bff",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#2a4a8a",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -3.4,
+    0,
+    -3.0
+   ],
+   "rotY": 16,
+   "blink": true,
+   "idle": 0.9,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "fists_pump"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "shouting"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": -4
+    }
+   ]
+  },
+  {
+   "id": "mia",
+   "asset": "cast/bvg/bvg_mia",
+   "wear": {
+    "skin": "#c68b62",
+    "hair": "#1fb5a8",
+    "hairTip": "#7ff0e4",
+    "hairRough": 0.7,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#ffffff",
+     "trim": "#ff8cc8"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#6a3fc8",
+     "hem": "#5a34b0"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#f2f2f2",
+     "toe": "#ffffff",
+     "stripe": "#ff4fae",
+     "lace": "#ff4fae"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#3a2a6a",
+     "freckles": false,
+     "lashes": true
+    }
+   },
+   "pos": [
+    3.4,
+    0,
+    -3.0
+   ],
+   "rotY": -16,
+   "blink": true,
+   "idle": 0.9,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cheer"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "shouting"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": -4
+    }
+   ],
+   "phase": 0.5
+  }
+ ],
+ "lights": [
+  {
+   "pos": [
+    -9,
+    9,
+    5
+   ],
+   "color": "#4a7bff",
+   "intensity": 70,
+   "dist": 34
+  },
+  {
+   "pos": [
+    9,
+    9,
+    5
+   ],
+   "color": "#ff4fae",
+   "intensity": 70,
+   "dist": 34
+  },
+  {
+   "pos": [
+    0,
+    12,
+    14
+   ],
+   "color": "#f2e8ff",
+   "intensity": 40,
+   "dist": 40
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     0,
+     6.4,
+     14.5
+    ],
+    "target": [
+     0,
+     7.0,
+     -6
+    ],
+    "fov": 56
+   },
+   {
+    "t": 1.133,
+    "pos": [
+     0,
+     6.6,
+     12.0
+    ],
+    "target": [
+     0,
+     7.2,
+     -6
+    ],
+    "fov": 56
+   }
+  ],
+  "handheld": 0.35,
+  "bokeh": 1.4,
+  "focusRange": 5.0,
+  "focus": "mia.Head"
+ },
+ "set": "bvg/arena",
+ "t_start": 10.3333,
+ "t_end": 11.4667,
+ "qc": {
+  "main": "mia"
+ }
+}

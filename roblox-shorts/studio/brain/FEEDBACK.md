@@ -33,3 +33,4 @@ marks it DONE here.
 - So: finish the five stories already made (Frost Man gets ground shakes and bigger hits). NEW work = short challenge videos and wilder ideas with an anticlimactic twist, not more long sweet stories.
 - First one written: scripts/2026-12-23/challenge/02_find_the_fake.md
 - Owner rejected "Find the Fake": wants rage-bait for both sides on a hugely popular game, a strong hook, "let's settle this once and for all", counting comments + likes. Script: scripts/2026-12-23/challenge/03_lets_settle_this.md
+- Voice: owner's cousin (13-14) says the narrator "sounds a little depressed. Make it more energetic." New default for challenge videos: Adam with stability 0.22, style 0.75, speed 1.12 (scratch take settle_v4).

@@ -33,3 +33,9 @@ B or G? 👇 Every comment is a vote, every like on it is a vote too. Results in
 
 ## Honesty
 The result video must use the real count. "Zero to zero" is true when it goes up.
+
+## FINAL (owner, Dec 23)
+- Version 1 wording (opens on "Boys are TRASH at Steal An Egg!"), no extra setup line; the egg heist plays under it.
+- Egg in his arms from frame 1; the guard monster chases (the real game: steal eggs from guards, run home, hatch pets).
+- Voice re-recorded with more energy after a 13-14 year old viewer said it "sounds a little depressed": stability 0.22, style 0.75, speed 1.12, "Steal, An, Egg" in quotes so the name is clear.
+- Shots: shots/settle (make_settle.py), edit: assemble_settle.py.

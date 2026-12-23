@@ -26,6 +26,11 @@ export const POSES = {
   run:        { LeftArm: [0, 0, 8], RightArm: [0, 0, -8], LeftLeg: [0, 0, 0], RightLeg: [0, 0, 0], Torso: [12, 0, 0],
                 osc: [{ joint: 'LeftArm', axis: 0, amp: 50, hz: 2.2 }, { joint: 'RightArm', axis: 0, amp: 50, hz: 2.2, phase: 0.5 },
                       { joint: 'LeftLeg', axis: 0, amp: 42, hz: 2.2, phase: 0.5 }, { joint: 'RightLeg', axis: 0, amp: 42, hz: 2.2 }] },
+  run_over:   { busy: ['LeftArm', 'RightArm'], LeftArm: [-72, 0, -20], RightArm: [-72, 0, 20], LeftLeg: [0, 0, 0], RightLeg: [0, 0, 0], Torso: [4, 0, 0], // sprinting with something hugged in both arms
+                osc: [{ joint: 'LeftLeg', axis: 0, amp: 46, hz: 2.6, phase: 0.5 }, { joint: 'RightLeg', axis: 0, amp: 46, hz: 2.6 }] },
+  sneak:      { busy: ['LeftArm', 'RightArm'], LeftArm: [-66, 0, -26], RightArm: [-66, 0, 26], LeftLeg: [0, 0, 0], RightLeg: [0, 0, 0], Torso: [16, 0, 0], // tiptoeing off with something in both arms
+                osc: [{ joint: 'LeftLeg', axis: 0, amp: 30, hz: 1.5, phase: 0.5 }, { joint: 'RightLeg', axis: 0, amp: 30, hz: 1.5 }] },
+  grab_front: { busy: ['LeftArm', 'RightArm'], LeftArm: [-84, 0, -12], RightArm: [-84, 0, 12], LeftLeg: [-16, 0, 4], RightLeg: [14, 0, -4], Torso: [6, 0, 0] }, // both hands on something straight ahead
   walk:       { LeftArm: [0, 0, 6], RightArm: [0, 0, -6], LeftLeg: [0, 0, 0], RightLeg: [0, 0, 0], Torso: [3, 0, 0],
                 osc: [{ joint: 'LeftArm', axis: 0, amp: 28, hz: 1.7 }, { joint: 'RightArm', axis: 0, amp: 28, hz: 1.7, phase: 0.5 },
                       { joint: 'LeftLeg', axis: 0, amp: 30, hz: 1.7, phase: 0.5 }, { joint: 'RightLeg', axis: 0, amp: 30, hz: 1.7 }] },

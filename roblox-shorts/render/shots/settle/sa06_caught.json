@@ -1,0 +1,503 @@
+{
+ "name": "sa06_caught",
+ "duration": 0.6667,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "light": "frost_runway",
+ "ground": false,
+ "saturation": 0.12,
+ "lightScale": 1.0,
+ "props": [
+  {
+   "id": "sign",
+   "asset": "bvg/vs_sign",
+   "pos": [
+    0,
+    0,
+    -9.0
+   ]
+  },
+  {
+   "id": "fill_b",
+   "asset": "bvg/fill_b",
+   "pos": [
+    -3.9,
+    0.0,
+    -7.8
+   ]
+  },
+  {
+   "id": "fill_p",
+   "asset": "bvg/fill_p",
+   "pos": [
+    3.9,
+    0.0,
+    -7.8
+   ]
+  },
+  {
+   "id": "egg",
+   "asset": "bvg/gold_egg",
+   "free": true,
+   "hold": "mia.Torso",
+   "grip": [
+    0,
+    0.3,
+    1.65
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 0.78
+  },
+  {
+   "id": "cage",
+   "asset": "bvg/cage",
+   "size": 0.92,
+   "pos": [
+    0.6,
+    14,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0.6,
+      15,
+      0
+     ]
+    },
+    {
+     "t": 0.14999999999999997,
+     "pos": [
+      0.6,
+      13,
+      0
+     ]
+    },
+    {
+     "t": 0.35,
+     "pos": [
+      0.6,
+      0,
+      0
+     ],
+     "ease": "inQuad"
+    },
+    {
+     "t": 0.42,
+     "pos": [
+      0.6,
+      0.35,
+      0
+     ]
+    },
+    {
+     "t": 0.49,
+     "pos": [
+      0.6,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 9,
+     "pos": [
+      0.6,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "siren0",
+   "asset": "bvg/siren",
+   "pos": [
+    -6.6,
+    0,
+    -4
+   ]
+  },
+  {
+   "id": "siren1",
+   "asset": "bvg/siren",
+   "pos": [
+    5.8,
+    0,
+    -4
+   ]
+  },
+  {
+   "id": "guard",
+   "asset": "bvg/monster",
+   "size": 1.35,
+   "pos": [
+    -3.6,
+    0,
+    -1.6
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      -3.6,
+      -12,
+      -1.6
+     ],
+     "rot": [
+      0,
+      26,
+      0
+     ]
+    },
+    {
+     "t": 0.22999999999999998,
+     "pos": [
+      -3.6,
+      -12,
+      -1.6
+     ],
+     "rot": [
+      0,
+      26,
+      0
+     ]
+    },
+    {
+     "t": 0.43,
+     "pos": [
+      -3.6,
+      0.7,
+      -1.6
+     ],
+     "rot": [
+      6,
+      26,
+      0
+     ],
+     "ease": "outCubic"
+    },
+    {
+     "t": 0.55,
+     "pos": [
+      -3.6,
+      0,
+      -1.6
+     ],
+     "rot": [
+      0,
+      26,
+      5
+     ]
+    },
+    {
+     "t": 9,
+     "pos": [
+      -3.6,
+      0,
+      -1.6
+     ],
+     "rot": [
+      0,
+      26,
+      -5
+     ]
+    }
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "mia",
+   "asset": "cast/bvg/bvg_mia",
+   "wear": {
+    "skin": "#c68b62",
+    "hair": "#1fb5a8",
+    "hairTip": "#7ff0e4",
+    "hairRough": 0.7,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#ffffff",
+     "trim": "#ff8cc8"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#6a3fc8",
+     "hem": "#5a34b0"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#f2f2f2",
+     "toe": "#ffffff",
+     "stripe": "#ff4fae",
+     "lace": "#ff4fae"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#3a2a6a",
+     "freckles": false,
+     "lashes": true
+    }
+   },
+   "pos": [
+    0.6,
+    0,
+    0
+   ],
+   "rotY": 0,
+   "blink": true,
+   "idle": 0.9,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "carry"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "evil_grin"
+    },
+    {
+     "t": 0.29,
+     "face": "huge_shock",
+     "lift": 1
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": -2
+    },
+    {
+     "t": 0.3,
+     "yaw": 0,
+     "pitch": -12
+    }
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "pos": [
+    -9,
+    9,
+    5
+   ],
+   "color": "#4a7bff",
+   "intensity": 70,
+   "dist": 34
+  },
+  {
+   "pos": [
+    9,
+    9,
+    5
+   ],
+   "color": "#ff4fae",
+   "intensity": 70,
+   "dist": 34
+  },
+  {
+   "pos": [
+    0,
+    12,
+    14
+   ],
+   "color": "#f2e8ff",
+   "intensity": 40,
+   "dist": 40
+  },
+  {
+   "pos": [
+    -4,
+    7,
+    4
+   ],
+   "color": "#ff2030",
+   "intensity": 150,
+   "dist": 26,
+   "keys": [
+    {
+     "t": 0.0,
+     "v": 0.68
+    },
+    {
+     "t": 0.067,
+     "v": 0.99
+    },
+    {
+     "t": 0.133,
+     "v": 0.82
+    },
+    {
+     "t": 0.2,
+     "v": 0.42
+    },
+    {
+     "t": 0.267,
+     "v": 0.42
+    },
+    {
+     "t": 0.333,
+     "v": 0.81
+    },
+    {
+     "t": 0.4,
+     "v": 0.99
+    },
+    {
+     "t": 0.467,
+     "v": 0.69
+    },
+    {
+     "t": 0.533,
+     "v": 0.36
+    },
+    {
+     "t": 0.6,
+     "v": 0.52
+    },
+    {
+     "t": 0.667,
+     "v": 0.92
+    }
+   ]
+  },
+  {
+   "pos": [
+    5,
+    7,
+    4
+   ],
+   "color": "#ff2030",
+   "intensity": 150,
+   "dist": 26,
+   "keys": [
+    {
+     "t": 0.0,
+     "v": 0.68
+    },
+    {
+     "t": 0.067,
+     "v": 0.36
+    },
+    {
+     "t": 0.133,
+     "v": 0.53
+    },
+    {
+     "t": 0.2,
+     "v": 0.93
+    },
+    {
+     "t": 0.267,
+     "v": 0.93
+    },
+    {
+     "t": 0.333,
+     "v": 0.54
+    },
+    {
+     "t": 0.4,
+     "v": 0.36
+    },
+    {
+     "t": 0.467,
+     "v": 0.66
+    },
+    {
+     "t": 0.533,
+     "v": 0.99
+    },
+    {
+     "t": 0.6,
+     "v": 0.83
+    },
+    {
+     "t": 0.667,
+     "v": 0.43
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -0.6,
+     4.6,
+     18.6
+    ],
+    "target": [
+     -0.7,
+     3.9,
+     0
+    ],
+    "fov": 46
+   },
+   {
+    "t": 0.667,
+    "pos": [
+     -0.6,
+     4.4,
+     17.0
+    ],
+    "target": [
+     -0.7,
+     3.9,
+     0
+    ],
+    "fov": 46
+   }
+  ],
+  "handheld": 0.35,
+  "bokeh": 1.4,
+  "focusRange": 5.0,
+  "shake": [
+   {
+    "t": 0.35,
+    "amp": 0.38,
+    "dur": 0.45
+   }
+  ],
+  "focus": "mia.Head"
+ },
+ "set": "bvg/arena",
+ "t_start": 5.1,
+ "t_end": 5.7667,
+ "qc": {
+  "main": "mia",
+  "ignore": [
+   "actor_in_geometry",
+   "prop_overlap",
+   "body_prop"
+  ]
+ },
+ "bursts": [
+  {
+   "t": 0.35,
+   "pos": [
+    0.6,
+    0.4,
+    2.4
+   ],
+   "color": "#ffffff",
+   "n": 40,
+   "size": 0.4,
+   "spread": 5,
+   "life": 0.5
+  }
+ ]
+}

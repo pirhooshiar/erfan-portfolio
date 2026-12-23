@@ -1,0 +1,203 @@
+{
+ "name": "sa15_loser_mia",
+ "duration": 1.4667,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "light": "frost_runway",
+ "ground": false,
+ "saturation": 0.12,
+ "lightScale": 1.0,
+ "props": [
+  {
+   "id": "stage",
+   "asset": "bvg/loser_stage",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "mic",
+   "asset": "bvg/mic",
+   "pos": [
+    -0.75,
+    0.6,
+    1.5
+   ],
+   "size": 1.0
+  }
+ ],
+ "actors": [
+  {
+   "id": "hero",
+   "asset": "cast/bvg/bvg_mia",
+   "wear": {
+    "skin": "#c68b62",
+    "hair": "#1fb5a8",
+    "hairTip": "#7ff0e4",
+    "hairRough": 0.7,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#ffffff",
+     "trim": "#ff8cc8"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#6a3fc8",
+     "hem": "#5a34b0"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#f2f2f2",
+     "toe": "#ffffff",
+     "stripe": "#ff4fae",
+     "lace": "#ff4fae"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#3a2a6a",
+     "freckles": false,
+     "lashes": true
+    }
+   },
+   "pos": [
+    0,
+    0.6,
+    0
+   ],
+   "rotY": 0,
+   "blink": true,
+   "idle": 0.9,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "shrug_sad"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "sweat_nervous"
+    },
+    {
+     "t": 0.806685,
+     "face": "gritted"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": -22,
+     "pitch": 6
+    },
+    {
+     "t": 0.35,
+     "yaw": 14,
+     "pitch": 4
+    },
+    {
+     "t": 0.8,
+     "yaw": -10,
+     "pitch": 10
+    }
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "pos": [
+    -9,
+    9,
+    5
+   ],
+   "color": "#4a7bff",
+   "intensity": 70,
+   "dist": 34
+  },
+  {
+   "pos": [
+    9,
+    9,
+    5
+   ],
+   "color": "#ff4fae",
+   "intensity": 70,
+   "dist": 34
+  },
+  {
+   "pos": [
+    0,
+    12,
+    14
+   ],
+   "color": "#f2e8ff",
+   "intensity": 40,
+   "dist": 40
+  },
+  {
+   "pos": [
+    0,
+    11,
+    5
+   ],
+   "color": "#ffffff",
+   "intensity": 60,
+   "dist": 24
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "hero.Head",
+    "off": [
+     0,
+     0.2,
+     0
+    ],
+    "orbit": [
+     8,
+     0,
+     13.2
+    ],
+    "fov": 40
+   },
+   {
+    "t": 1.467,
+    "look": "hero.Head",
+    "off": [
+     0,
+     0.1,
+     0
+    ],
+    "orbit": [
+     3,
+     1,
+     10.2
+    ],
+    "fov": 40
+   }
+  ],
+  "handheld": 0.35,
+  "bokeh": 1.4,
+  "focusRange": 5.0,
+  "focus": "hero.Head"
+ },
+ "set": "bvg/arena",
+ "t_start": 14.1,
+ "t_end": 15.5667,
+ "qc": {
+  "main": "hero",
+  "ignore": [
+   "feet_floor",
+   "feet_sink",
+   "prop_overlap"
+  ]
+ }
+}

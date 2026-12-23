@@ -1,0 +1,90 @@
+{
+ "end": 18.7,
+ "shots": [
+  {
+   "file": "sa01_heist.mp4",
+   "t0": 0.0,
+   "frames": 23
+  },
+  {
+   "file": "sa02_snatch.mp4",
+   "t0": 0.7667,
+   "frames": 42
+  },
+  {
+   "file": "sa03_girls_said.mp4",
+   "t0": 2.1667,
+   "frames": 26
+  },
+  {
+   "file": "sa04_boys_said.mp4",
+   "t0": 3.0333,
+   "frames": 21
+  },
+  {
+   "file": "sa05_sneak.mp4",
+   "t0": 3.7333,
+   "frames": 41
+  },
+  {
+   "file": "sa06_caught.mp4",
+   "t0": 5.1,
+   "frames": 20
+  },
+  {
+   "file": "sa07_ohno.mp4",
+   "t0": 5.7667,
+   "frames": 18
+  },
+  {
+   "file": "sa08_charge.mp4",
+   "t0": 6.3667,
+   "frames": 19
+  },
+  {
+   "file": "sa09_back2back.mp4",
+   "t0": 7.0,
+   "frames": 16
+  },
+  {
+   "file": "sa10_b.mp4",
+   "t0": 7.5333,
+   "frames": 40
+  },
+  {
+   "file": "sa11_g.mp4",
+   "t0": 8.8667,
+   "frames": 44
+  },
+  {
+   "file": "sa12_count.mp4",
+   "t0": 10.3333,
+   "frames": 34
+  },
+  {
+   "file": "sa13_like.mp4",
+   "t0": 11.4667,
+   "frames": 52
+  },
+  {
+   "file": "sa14_loser_kai.mp4",
+   "t0": 13.2,
+   "frames": 27
+  },
+  {
+   "file": "sa15_loser_mia.mp4",
+   "t0": 14.1,
+   "frames": 44
+  },
+  {
+   "file": "sa16_zero.mp4",
+   "t0": 15.5667,
+   "frames": 53
+  },
+  {
+   "file": "sa17_who.mp4",
+   "t0": 17.3333,
+   "frames": 41
+  }
+ ]
+}
