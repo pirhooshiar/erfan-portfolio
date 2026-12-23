@@ -401,34 +401,34 @@
     "look": "mayor.Head",
     "off": [
      0.0,
-     0.33,
+     -0.77,
      0.0
     ],
     "orbit": [
-     90,
-     -3.58,
-     5.28
+     84,
+     5.0,
+     6.6
     ],
-    "fov": 40
+    "fov": 42
    },
    {
     "t": 1.04,
     "look": "mayor.Head",
     "off": [
      0.0,
-     0.33,
+     -0.77,
      0.0
     ],
     "orbit": [
-     90,
-     -3.58,
-     4.29
+     96,
+     5.0,
+     5.17
     ],
-    "fov": 40,
+    "fov": 42,
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.05,
+  "handheld": 0.35,
   "focus": "mayor.Head",
   "bokeh": 0
  }

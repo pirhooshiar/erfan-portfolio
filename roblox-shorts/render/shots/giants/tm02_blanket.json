@@ -229,112 +229,6 @@
  ],
  "actors": [
   {
-   "id": "cg",
-   "asset": "giants/cake_giant",
-   "wear": {
-    "skin": "#e8b896",
-    "hair": "#f2f2f2",
-    "hairTip": null,
-    "hairRough": 0.78,
-    "acc": "#f2f2f2",
-    "acc2": "#1b1c22",
-    "top": {
-     "style": "tee",
-     "color": "#4a2a7a",
-     "trim": "#3a1f62",
-     "cuff": "#f2c23a"
-    },
-    "pants": {
-     "style": "slacks",
-     "color": "#3a1f62"
-    },
-    "shoes": {
-     "color": "#f2c23a",
-     "sole": "#c98f2a",
-     "toe": "#f2c23a",
-     "stripe": "#c98f2a",
-     "lace": "#c98f2a"
-    },
-    "face": {
-     "freckles": false,
-     "lashes": false,
-     "glasses": false
-    }
-   },
-   "pos": [
-    114.0,
-    0.0,
-    6.5
-   ],
-   "rotY": -90,
-   "blink": true,
-   "idle": 1.0,
-   "poses": [
-    {
-     "t": 0,
-     "pose": "power_up"
-    }
-   ],
-   "scale": 6.0,
-   "shadow": false,
-   "hairMotion": false,
-   "props": [
-    {
-     "asset": "giants/cake",
-     "on": "Torso",
-     "offset": [
-      0,
-      0,
-      0
-     ],
-     "rot": [
-      0,
-      0,
-      0
-     ]
-    },
-    {
-     "asset": "giants/hat_wig",
-     "on": "Head",
-     "offset": [
-      0,
-      0,
-      0
-     ],
-     "rot": [
-      0,
-      0,
-      0
-     ]
-    }
-   ],
-   "move": [
-    {
-     "t": -1.0,
-     "pos": [
-      114.0,
-      0.065,
-      6.5
-     ]
-    },
-    {
-     "t": 99,
-     "pos": [
-      114.0,
-      0.065,
-      6.5
-     ]
-    }
-   ],
-   "gait": false,
-   "faces": [
-    {
-     "t": 0,
-     "face": "neutral"
-    }
-   ]
-  },
-  {
    "id": "bg",
    "asset": "giants/blanket_giant",
    "wear": {
@@ -412,36 +306,36 @@
    {
     "t": 0,
     "pos": [
-     52.0,
-     24.0,
-     23.0
+     89.6,
+     5.0,
+     9.0
     ],
     "target": [
      114.0,
-     18.0,
-     29.5
+     17.5,
+     27.0
     ],
-    "fov": 46,
+    "fov": 55,
     "roll": 0
    },
    {
     "t": 1.66,
     "pos": [
-     53.98,
-     23.81,
-     23.21
+     90.49,
+     5.46,
+     9.66
     ],
     "target": [
      114.0,
-     18.0,
-     29.5
+     17.5,
+     27.0
     ],
-    "fov": 46,
+    "fov": 55,
     "roll": 0,
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.04,
+  "handheld": 0.35,
   "bokeh": 0
  }
 }

@@ -394,73 +394,6 @@
      "face": "neutral"
     }
    ]
-  },
-  {
-   "id": "zack",
-   "asset": "cast/v2/zack",
-   "wear": {
-    "skin": "#f0c39e",
-    "hair": "#f2c94c",
-    "hairTip": "#ff9a2e",
-    "hairRough": 0.6,
-    "acc": "#f2f2f2",
-    "acc2": "#1b1c22",
-    "top": {
-     "style": "tee",
-     "color": "#f4f4f2",
-     "trim": "#e6e6e2"
-    },
-    "pants": {
-     "style": "track",
-     "color": "#1d1e24",
-     "trim": "#f2c230"
-    },
-    "shoes": {
-     "color": "#d42a2a",
-     "sole": "#ffffff",
-     "toe": "#e23a3a",
-     "stripe": "#ffffff",
-     "lace": "#ffffff"
-    },
-    "face": {
-     "anime": true,
-     "iris": "#2f6fb0",
-     "freckles": false,
-     "lashes": false
-    }
-   },
-   "pos": [
-    84.3,
-    0.0,
-    18.9
-   ],
-   "rotY": -180,
-   "blink": true,
-   "idle": 1.0,
-   "poses": [
-    {
-     "t": 0,
-     "pose": "point_side"
-    }
-   ],
-   "look": [
-    {
-     "t": 0,
-     "yaw": -30,
-     "pitch": 20
-    },
-    {
-     "t": 0.4,
-     "yaw": 30,
-     "pitch": 20
-    }
-   ],
-   "faces": [
-    {
-     "t": 0,
-     "face": "neutral"
-    }
-   ]
   }
  ],
  "bursts": [
@@ -522,66 +455,66 @@
    {
     "t": 0,
     "pos": [
-     62.0,
-     20.0,
-     12.0
+     89.4,
+     18.0,
+     21.0
     ],
     "target": [
      114.0,
-     25,
-     6.5
+     33.0,
+     7.5
     ],
-    "fov": 48,
+    "fov": 54,
     "roll": 0
    },
    {
-    "t": 0.3,
+    "t": 0.34,
     "pos": [
-     62.0,
-     20.0,
-     12.0
+     89.4,
+     18.0,
+     21.0
     ],
     "target": [
      114.0,
-     25,
-     6.5
+     34.0,
+     7.5
     ],
-    "fov": 48,
+    "fov": 54,
     "roll": 0
    },
    {
-    "t": 0.55,
+    "t": 0.6,
     "pos": [
-     62.0,
-     20.0,
-     24.0
+     89.4,
+     18.0,
+     15.0
     ],
     "target": [
      114.0,
-     25,
-     29.5
+     33.0,
+     28.5
     ],
-    "fov": 48,
+    "fov": 54,
     "roll": 0,
     "ease": "inOutCubic"
    },
    {
     "t": 1.18,
     "pos": [
-     61.0,
-     20.0,
-     24.0
+     90.8,
+     18.0,
+     15.0
     ],
     "target": [
      114.0,
-     25,
-     29.5
+     34.0,
+     28.5
     ],
-    "fov": 48,
+    "fov": 54,
     "roll": 0
    }
   ],
-  "handheld": 0.04,
+  "handheld": 0.35,
   "bokeh": 0
  }
 }

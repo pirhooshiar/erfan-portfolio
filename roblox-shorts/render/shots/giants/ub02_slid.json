@@ -429,7 +429,7 @@
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.06,
+  "handheld": 0.28,
   "focus": "oy.Head",
   "shake": [
    {

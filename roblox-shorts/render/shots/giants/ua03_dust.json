@@ -202,6 +202,80 @@
    ]
   }
  ],
+ "actors": [
+  {
+   "id": "baby",
+   "asset": "giants/baby_new",
+   "wear": {
+    "skin": "#d9a07a",
+    "hair": "#6a4428",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#d9a07a",
+     "trim": "#d9a07a",
+     "cuff": "#d9a07a"
+    },
+    "pants": {
+     "style": "slacks",
+     "color": "#f8f8f6"
+    },
+    "shoes": {
+     "color": "#f4f4f2",
+     "sole": "#f6f2ea",
+     "toe": "#f4f4f2",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false,
+     "blushAlways": true
+    }
+   },
+   "pos": [
+    114.0,
+    0.0,
+    29.5
+   ],
+   "rotY": -90,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "point_side"
+    }
+   ],
+   "scale": 6.0,
+   "hairMotion": false,
+   "props": [
+    {
+     "asset": "giants/broom",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -1.3,
+      0.25
+     ],
+     "rot": [
+      72,
+      0,
+      0
+     ]
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "yell_happy"
+    }
+   ]
+  }
+ ],
  "bursts": [
   {
    "t": 0.05,
@@ -339,36 +413,36 @@
    {
     "t": 0,
     "pos": [
-     66.0,
-     10.0,
-     18.0
+     90.0,
+     8.0,
+     15.0
     ],
     "target": [
      114.0,
-     34.0,
-     18.0
+     28.0,
+     25.2
     ],
-    "fov": 52,
+    "fov": 55,
     "roll": 0
    },
    {
     "t": 0.94,
     "pos": [
-     67.43,
-     11.72,
-     18.0
+     91.17,
+     9.97,
+     15.5
     ],
     "target": [
      114.0,
-     35.0,
-     18.0
+     29.0,
+     25.2
     ],
-    "fov": 52,
+    "fov": 55,
     "roll": 0,
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.04,
+  "handheld": 0.4,
   "bokeh": 0
  }
 }

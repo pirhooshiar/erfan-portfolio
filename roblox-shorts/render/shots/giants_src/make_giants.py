@@ -167,6 +167,16 @@ def push(T, eye, tgt, fov=42, d=1.0, side=0.0, rise=0.0, ease='inOutSine'):
     return [cam(0, eye, tgt, fov), cam(T, e2, t2, fov, ease=ease)]
 
 
+HAND_MIN = 0.28      # handheld floor (0.6 = the stage default)
+CAM_LOCKED = ('ta01_hook', 'ta02_ffchant', 'ta03_fflock', 'ue03_loop')
+
+
+def roll_(keys, r0, r1):
+    """A slight dutch tilt that settles (or grows) over the shot."""
+    keys[0]['roll'], keys[-1]['roll'] = r0, r1
+    return keys
+
+
 def on(who, T, yaw, dist=5.6, fov=40, dy=-0.6, push_=0.6, yaw2=None, pitch=None, ox=0.0):
     p = pitch if pitch is not None else round(math.degrees(math.atan2(-dy, dist)), 2)
     p = max(-5.0, min(5.0, p)) if pitch is None else p
@@ -181,6 +191,15 @@ def CU(who, T, yaw, **kw):
     return on(who, T, yaw, **kw)
 
 
+def WU(who, T, yaw, **kw):
+    """Waist-up: face AND outfit (owner, Dec 23)."""
+    kw.setdefault('dist', 7.6)
+    kw.setdefault('dy', -0.7)
+    kw.setdefault('push_', 1.0)
+    kw.setdefault('fov', 42)
+    return on(who, T, yaw, **kw)
+
+
 def MS(who, T, yaw, **kw):
     kw.setdefault('dist', 9.0)
     kw.setdefault('dy', -0.7)
@@ -191,6 +210,13 @@ def MS(who, T, yaw, **kw):
 
 def face_to(a, b, off=0.0):
     return round(math.degrees(math.atan2(b[0] - a[0], b[2] - a[2])) + off, 1)
+
+
+def turn3(pos, eye, at, a=50):
+    """Yaw of someone at pos who looks towards `at` but keeps a 3/4 face to the camera at `eye` (a deg off the lens)."""
+    base = face_to(pos, eye)
+    w = (face_to(pos, at) - base + 180) % 360 - 180
+    return round(base + max(-a, min(a, w)), 1)
 
 
 def pitch_of(k):
@@ -604,18 +630,18 @@ def build():
     d['props'] = gate_props()
     d['actors'] = giants() + [kid(KID_LOCK, 180, poses=[dict(t=0, pose='point_side')], look=[dict(t=0, yaw=20, pitch=14)])]
     d['bursts'] = town_bursts(T, 4, n=2)
-    d['camera'] = dict(keys=CU('zack', T, -150, dist=6.4, push_=1.0, dy=0.2), handheld=0.04, focus='zack.Head')
+    d['camera'] = dict(keys=WU('zack', T, -152, dist=7.6, push_=1.4, yaw2=-142), handheld=0.35, focus='zack.Head')
     d['dirs'] = {'zack': '0>nervous_sweat, pick>gasp'}
 
     # which one gets in (whip from one giant to the other: the cake giant, then the blanket giant)
     d = shot('ta06_which', TOWN, NIGHT, **G)
     T = d['T']
     d['props'] = gate_props()
-    d['actors'] = giants() + [kid(KID_LOCK, 180, poses=[dict(t=0, pose='point_side')], look=[dict(t=0, yaw=-30, pitch=20), dict(t=0.4, yaw=30, pitch=20)])]
+    d['actors'] = giants()
     d['bursts'] = town_bursts(T, 5, n=2)
-    e0, e1 = g(-6.0, 24.0, 20.0), g(6.0, 24.0, 20.0)
-    d['camera'] = dict(keys=[cam(0, e0, g(-11.5, -28.0, 25), 48), cam(0.3, e0, g(-11.5, -28.0, 25), 48), cam(0.55, e1, g(11.5, -28.0, 25), 48, ease='inOutCubic'),
-                             cam(T, (e1[0] - 1.0, e1[1], e1[2]), g(11.5, -28.0, 25), 48)], handheld=0.04)
+    e0, e1 = g(3.0, -3.4, 18.0), g(-3.0, -3.4, 18.0)
+    d['camera'] = dict(keys=[cam(0, e0, g(-10.5, -28.0, 33.0), 54), cam(0.34, e0, g(-10.5, -28.0, 34.0), 54), cam(0.6, e1, g(10.5, -28.0, 33.0), 54, ease='inOutCubic'),
+                             cam(T, (e1[0] + 1.4, e1[1], e1[2]), g(10.5, -28.0, 34.0), 54)], handheld=0.35)
     d['dirs'] = {'cg': '0>grin', 'bg': '0>neutral'}
 
     # ================= 1: one of them is the New Year, the other one is a fake
@@ -664,8 +690,8 @@ def build():
     d = shot('td01_bday', LIV, 'night_room', lights=LIV_L, pitch_ok=True, cont={'break': True}, setStrip='^(Gift|TreeSkirt)', **LIV_EXTRA)
     T = d['T']
     d['props'] = LIV_PROPS + [P('tbl', 'giants/snack_table', (0.0, 0.0, -1.5)), P('bc', 'giants/bday_cake', (0.0, 2.8, -0.9))]
-    d['actors'] = [kid((0.0, 0, 1.8), 180, poses=[dict(t=0, pose='sad')], look=[dict(t=0, yaw=0, pitch=-22)])]
-    d['camera'] = dict(keys=push(T, (2.2, 5.2, -8.5), (0.0, 3.8, 0.8), 46, d=1.0), handheld=0.04)
+    d['actors'] = [kid((0.0, 0, -4.6), 0, poses=[dict(t=0, pose='sad')], look=[dict(t=0, yaw=8, pitch=4)])]
+    d['camera'] = dict(keys=push(T, (1.8, 5.6, 6.0), (0.0, 4.0, -3.0), 46, d=1.6, side=-0.6), handheld=0.35)
     d['dirs'] = {'zack': '0>sad, birthdays>sad_wobble'}
 
     d = shot('td02_summer', TOWN, NIGHT, lights=GATE_L, setStrip=STRIP, pitch_ok=True, cont={'break': True})
@@ -689,16 +715,15 @@ def build():
     d = shot('te01_grandpa', LIV, 'night_room', cont={'break': True}, **LIVK)
     T = d['T']
     d['props'] = LIV_PROPS + [P('tbl', 'giants/snack_table', (0.0, 0.0, -1.5))]
-    d['actors'] = [grandpa((-2.3, 0, 2.6), 25, poses=[dict(t=0, pose='stand'), dict(t=0.5, pose='talk_hands')]),
-                   kid((2.4, 0, 3.0), -70, look=[dict(t=0, yaw=0, pitch=8)])]
-    d['camera'] = dict(keys=push(T, (0.0, 4.6, 15.0), (0.0, 3.8, 2.0), 46, d=1.4), handheld=0.04)
+    d['actors'] = [grandpa((-1.5, 0, 4.4), 22, poses=[dict(t=0, pose='stand'), dict(t=0.5, pose='talk_hands')]), kid((2.2, 0, 1.6), -34, look=[dict(t=0, yaw=0, pitch=8)])]
+    d['camera'] = dict(keys=push(T, (0.6, 3.8, 15.4), (0.4, 4.0, 2.0), 50, d=1.4, side=0.4), handheld=0.35)
     d['dirs'] = {'gpa': '0>side_eye', 'zack': '0>confused'}
 
     d = shot('te02_almost', LIV, 'night_room', close=True, **LIVK)
     T = d['T']
     d['props'] = LIV_PROPS + [P('tbl', 'giants/snack_table', (0.0, 0.0, -1.5))]
-    d['actors'] = [grandpa((-2.3, 0, 2.6), 25, poses=[dict(t=0, pose='facepalm')]), kid((2.4, 0, 3.0), -70)]
-    d['camera'] = dict(keys=CU('gpa', T, 15, dist=5.8, push_=0.8), handheld=0.05, focus='gpa.Head')
+    d['actors'] = [grandpa((-1.5, 0, 4.4), 22, poses=[dict(t=0, pose='facepalm')]), kid((2.2, 0, 1.6), -34)]
+    d['camera'] = dict(keys=WU('gpa', T, 8, dist=7.4, push_=1.2, yaw2=18), handheld=0.35, focus='gpa.Head')
     d['dirs'] = {'gpa': '0>cringe, wrong>grimace'.replace('grimace', 'gritted')}
 
     d = shot('te03_snacks', LIV, 'night_room', **LIVK)
@@ -713,7 +738,7 @@ def build():
     T = d['T']
     d['props'] = LIV_PROPS + [P('tbl', 'giants/snack_table', (0.0, 0.0, -1.5))]
     d['actors'] = [extra(0, (-2.6, 0, 1.8), 10, pose='tired_hold', face='tired', seed=21), extra(1, (2.6, 0, 1.8), -10, pose='sad', face='side_eye', seed=21)]
-    d['camera'] = dict(keys=CU('x21_0', T, 10, dist=5.6, push_=0.7), handheld=0.05, focus='x21_0.Head')
+    d['camera'] = dict(keys=WU('x21_0', T, 2, dist=7.8, push_=1.2, yaw2=14), handheld=0.35, focus='x21_0.Head')
     d['dirs'] = {'x21_0': '0>tired, month>sad_wobble'}
 
     # ================= 5-6: and this year, the kid who picks is me; everybody told me what to do (the gate street, night)
@@ -730,7 +755,7 @@ def build():
     T = d['T']
     d['props'] = gate_props()
     d['actors'] = townsfolk(kid={'look': [dict(t=0, yaw=0, pitch=6)]})
-    d['camera'] = dict(keys=CU('zack', T, 90, dist=6.2, push_=1.4), handheld=0.04, focus='zack.Head')
+    d['camera'] = dict(keys=WU('zack', T, 98, dist=7.4, push_=1.8, yaw2=88), handheld=0.35, focus='zack.Head')
     d['dirs'] = {'zack': '0>gasp, me>nervous_sweat'}
 
     ring = dict(kid_rot=TO_GATE, gpa_pos=g(-4.5, 9.5), gpa_rot=-150 + 180, baker_pos=g(4.6, 9.0), baker_rot=-30 + 180 - 180,
@@ -748,7 +773,7 @@ def build():
     d['dirs'] = {'zack': '0>nervous_sweat', 'baker': '0>grin', 'fig': '0>happy', 'mayor': '0>smug'}
 
     # ================= 7: "Pick the nice one" x3 (fast cuts on the three faces); grounded; he's not even my dad
-    def adult_cu(name, who, rot, line_word=None, talk=False, say=None, dirs='', pose='point', dist=5.4, yaw=None):
+    def adult_cu(name, who, rot, line_word=None, talk=False, say=None, dirs='', pose='point', dist=7.6, yaw=None):
         d = shot(name, TOWN, NIGHT, close=True, **G)
         T = d['T']
         d['props'] = gate_props()
@@ -756,7 +781,7 @@ def build():
         others = [x for x in ('gpa', 'baker', 'fig', 'mayor') if x != who]
         d['actors'] = townsfolk(skip=tuple(others), kid_=False, **over)
         d['crowd'] = [plaza_crowd(6, 8, area=(-10.0, 23.0, 10.0, 33.0), faces=('happy',), poses=('stand',))]
-        d['camera'] = dict(keys=CU(who, T, rot if yaw is None else yaw, dist=dist, push_=0.9), handheld=0.05, focus=who + '.Head')
+        d['camera'] = dict(keys=WU(who, T, (rot if yaw is None else yaw) - 6, dist=dist, push_=1.3, yaw2=(rot if yaw is None else yaw) + 6), handheld=0.35, focus=who + '.Head')
         d['dirs'] = {who: dirs}
         if talk:
             d['talk'] = True
@@ -769,7 +794,7 @@ def build():
     d['actors'] = townsfolk(skip=('gpa', 'fig', 'mayor'), kid_pos=g(-3.6, 13.0), kid_rot=110, baker_pos=g(0, 18.0), baker_rot=TO_GATE,
                             baker={'poses': [dict(t=0, pose='walk')], 'move': walkto(g(3.0, 20.0), g(0, 18.0), 0.0, T, 120, TO_GATE)})
     d['crowd'] = [plaza_crowd(6, 8, area=(-10.0, 23.0, 10.0, 33.0), faces=('happy',), poses=('stand',))]
-    d['camera'] = dict(keys=push(T, g(2.5, 9.0, 5.2), g(0.0, 18.0, 4.8), 50, d=1.4), handheld=0.04)
+    d['camera'] = dict(keys=WU('baker', T, 78, dist=8.6, push_=0.8, yaw2=96), handheld=0.4)
     d['dirs'] = {'baker': '0>happy', 'zack': '0>neutral'}
     adult_cu('th02_nice', 'baker', TO_GATE, talk=True, say=('baker', 7, 'pick', 7, 'one'), dirs='0>grin', pose='point')
     d = shot('th03_fig', TOWN, NIGHT, **G)
@@ -778,7 +803,7 @@ def build():
     d['actors'] = townsfolk(skip=('gpa', 'baker', 'mayor'), kid_pos=g(-3.6, 13.0), kid_rot=110, fig_pos=g(-1.0, 18.5),
                             fig={'poses': [dict(t=0, pose='walk')], 'move': walkto(g(-5.0, 21.0), g(-1.0, 18.5), 0.0, T, 60, TO_GATE)})
     d['crowd'] = [plaza_crowd(6, 8, area=(-10.0, 23.0, 10.0, 33.0), faces=('happy',), poses=('stand',))]
-    d['camera'] = dict(keys=push(T, g(2.5, 9.0, 5.2), g(-1.0, 18.5, 4.8), 50, d=1.4), handheld=0.04)
+    d['camera'] = dict(keys=WU('fig', T, 70, dist=8.6, push_=0.8, yaw2=80), handheld=0.4)
     d['dirs'] = {'fig': '0>happy'}
     adult_cu('th04_nice', 'fig', TO_GATE, dirs='0>grin', pose='finger_up')
     d = shot('th05_mayor', TOWN, NIGHT, **G)
@@ -787,16 +812,16 @@ def build():
     d['actors'] = townsfolk(skip=('gpa', 'baker', 'fig'), kid_pos=g(-3.6, 13.0), kid_rot=110, mayor_pos=g(0.5, 18.5),
                             mayor={'poses': [dict(t=0, pose='walk')], 'move': walkto(g(4.5, 21.0), g(0.5, 18.5), 0.0, T, 120, TO_GATE)})
     d['crowd'] = [plaza_crowd(6, 8, area=(-10.0, 23.0, 10.0, 33.0), faces=('happy',), poses=('stand',))]
-    d['camera'] = dict(keys=push(T, g(3.0, 9.0, 5.2), g(0.5, 18.5, 4.8), 50, d=1.4), handheld=0.04)
+    d['camera'] = dict(keys=WU('mayor', T, 78, dist=8.6, push_=0.8, yaw2=96), handheld=0.4)
     d['dirs'] = {'mayor': '0>smug'}
     adult_cu('th06_nice', 'mayor', TO_GATE, dirs='0>smug_grin', pose='point')
-    adult_cu('th07_grounded', 'mayor', TO_GATE, talk=True, say=('mayor', 7, 'or', 7, 'grounded'), dirs='0>angry, grounded>furious', pose='point', dist=4.8)
+    adult_cu('th07_grounded', 'mayor', TO_GATE, talk=True, say=('mayor', 7, 'or', 7, 'grounded'), dirs='0>angry, grounded>furious', pose='point', dist=6.0)
     d = shot('th08_dad', TOWN, NIGHT, close=True, **G)
     T = d['T']
     d['props'] = gate_props()
     d['actors'] = townsfolk(skip=('gpa', 'baker', 'fig'), kid_pos=g(0, 12.0), mayor_pos=g(0, 18.0), mayor={'poses': [dict(t=0, pose='point')]},
                             kid={'poses': [dict(t=0, pose='cross_arms')]})
-    d['camera'] = dict(keys=CU('zack', T, 120, dist=6.0, push_=0.6), handheld=0.04, focus='zack.Head')
+    d['camera'] = dict(keys=WU('zack', T, 112, dist=7.6, push_=1.0, yaw2=104), handheld=0.35, focus='zack.Head')
     d['dirs'] = {'zack': '0>side_eye, dad>squint_doubt'}
 
     # ================= 8: my grandpa just said, "Look closer."
@@ -833,7 +858,7 @@ def build():
     d['crowd'] = [plaza_crowd(5, 14, faces=('scared', 'shocked'), poses=('recoil', 'look_up'))]
     ts = R(d, 'shook', 9)
     d['bursts'] = [dust(ts + k * 0.1, g(-8 + 8 * k, 0.5, 8.4), n=14, spread=4.0) for k in range(3)]
-    d['camera'] = dict(keys=push(T, g(3.0, 28.0, 10.0), g(0.0, 10.0, 4.0), 50, d=1.0), handheld=0.06, shake=[dict(t=round(ts, 3), amp=0.2, dur=0.5)])
+    d['camera'] = dict(keys=roll_(push(T, g(1.4, 1.6, 3.4), g(0.6, 14.0, 3.6), 50, d=1.4), 4, -3), handheld=0.6, shake=[dict(t=round(ts, 3), amp=0.25, dur=0.5)])
     d['dirs'] = {'zack': '0>shocked', 'gpa': '0>gasp', 'baker': '0>scared'}
 
     # BOOM, BOOM: on the wall top looking out: the giants stomp up across the snow (fireworks behind them; the cake giant
@@ -846,7 +871,7 @@ def build():
                    blanket_giant(g(11.5, -33.0), TO_TOWN, poses=[dict(t=0, pose='walk')], move=walkto(g(11.5, -36.0), g(11.5, -28.0), 0.0, T + 0.3, TO_TOWN))]
     d['bursts'] = [dust(b1, g(-11.5, -32, 0.5), n=24, spread=6.0, size=0.9), dust(b2, g(11.5, -31, 0.5), n=24, spread=6.0, size=0.9)] + \
         fireworks(T + 0.4, g(0, -60, 50), seed=12, n=2, span=(20, 6), big=2.4)
-    d['camera'] = dict(keys=push(T, g(0.0, 4.0, 29.0), g(0.0, -34.0, 14.0), 60, d=1.6), handheld=0.05,
+    d['camera'] = dict(keys=push(T, g(0.0, 13.0, 2.4), g(0.0, -30.0, 20.0), 58, d=2.0), handheld=0.4,
                        shake=[dict(t=round(b1, 3), amp=0.3, dur=0.4), dict(t=round(b2, 3), amp=0.3, dur=0.4)])
     d['dirs'] = {'cg': '0>grin', 'bg': '0>neutral'}
 
@@ -879,9 +904,9 @@ def build():
     d = shot('tk04_cake', TOWN, NIGHT, **G)
     T = d['T']
     d['props'] = gate_props()
-    d['actors'] = giants(bg=False) + [kid(g(-4.0, -6.0), face_to(g(-4.0, -6.0), CG0), look=[dict(t=0, yaw=0, pitch=30)])]
+    d['actors'] = giants(bg=False) + [kid(g(-1.2, -9.0), turn3(g(-1.2, -9.0), g(3.6, -2.6), CG0, 50), look=[dict(t=0, yaw=0, pitch=-14)])]
     d['bursts'] = [sparkle_burst(0.1 + 0.2 * k, p, n=12) for k, p in enumerate(candles_world())] + town_bursts(T, 15, n=2)
-    d['camera'] = dict(keys=push(T, g(3.0, -4.0, 4.0), g(-9.0, -20.0, 13.0), 56, d=1.6), handheld=0.04)
+    d['camera'] = dict(keys=push(T, g(3.6, -2.6, 2.6), g(-7.0, -20.0, 10.5), 58, d=1.6), handheld=0.35)
     d['dirs'] = {'zack': '0>awe, bus>starry_eyes'}
 
     # sparklers (clue 2 planted: the number candles read 12 31, held ~1 s, never pointed at)
@@ -911,14 +936,14 @@ def build():
     d['props'] = gate_props()
     d['actors'] = [cake_giant(cake=False, poses=[dict(t=0, pose='stand'), dict(t=0.15, pose='wave')]), blanket_giant()]
     d['bursts'] = fireworks(T + 0.4, g(-10, -45, 50), seed=16, n=2, span=(10, 4), big=1.8)
-    d['camera'] = dict(keys=push(T, g(-4.0, 30.0, 14.0), g(-11.5, -28.0, 25.0), 48, d=1.6), handheld=0.04)
+    d['camera'] = dict(keys=push(T, g(6.0, 12.5, 2.6), g(-9.5, -28.0, 25.0), 56, d=1.8), handheld=0.35)
     d['dirs'] = {'cg': '0>happy, me>wink'}
 
     d = shot('tl03_name', TOWN, NIGHT, close=True, **G)
     T = d['T']
     d['props'] = gate_props()
     d['actors'] = townsfolk(skip=('baker', 'fig', 'mayor'), kid={'look': [dict(t=0, yaw=0, pitch=18)]})
-    d['camera'] = dict(keys=CU('zack', T, 80, dist=5.6, push_=1.2), handheld=0.04, focus='zack.Head')
+    d['camera'] = dict(keys=CU('zack', T, 84, dist=6.4, push_=1.6), handheld=0.35, focus='zack.Head')
     d['dirs'] = {'zack': '0>shocked, name>huge_shock'}
 
     # ================= 12: the second giant: the old gray blanket (clue 3 planted: duck socks), the hood, the broom, a grunt
@@ -926,14 +951,14 @@ def build():
     T = d['T']
     d['props'] = gate_props()
     d['actors'] = giants(cg=False)
-    d['camera'] = dict(keys=push(T, g(6.0, 30.0, 12.0), g(11.5, -28.0, 22.0), 50, d=2.0), handheld=0.04)
+    d['camera'] = dict(keys=push(T, g(-6.0, 12.5, 2.6), g(9.5, -28.0, 22.0), 56, d=1.8), handheld=0.35)
     d['dirs'] = {'bg': '0>neutral'}
 
     d = shot('tm02_blanket', TOWN, NIGHT, lights=GATE_L + [FW_LIGHT], pitch_ok=True, setStrip=STRIP)
     T = d['T']
     d['props'] = gate_props()
-    d['actors'] = giants()
-    d['camera'] = dict(keys=push(T, g(5.0, 34.0, 24.0), g(11.5, -28.0, 18.0), 46, d=2.0), handheld=0.04)
+    d['actors'] = giants(cg=False)
+    d['camera'] = dict(keys=push(T, g(-9.0, -3.6, 5.0), g(9.0, -28.0, 17.5), 60, d=1.2), handheld=0.35)
 
     d = shot('tm03_hood', TOWN, NIGHT, close=True, **G)
     T = d['T']
@@ -941,19 +966,18 @@ def build():
     d['actors'] = giants(cg=False)
     d['camera'] = dict(keys=CU('bg', T, -100, dist=6.5, push_=1.0, dy=0.2), handheld=0.04, focus='bg.Head')
 
-    d = shot('tm04_broom', TOWN, NIGHT, close=True, **G)
+    d = shot('tm04_broom', TOWN, NIGHT, close=True, pitch_ok=True, setStrip=STRIP, lights=GATE_L + [dict(pos=list(g(-2.0, -14.0, 13.0)), color='#ffd8a0', intensity=160, dist=34, accent=True)])
     T = d['T']
     d['props'] = gate_props()
     d['actors'] = giants(cg=False)
-    d['camera'] = dict(keys=push(T, g(8.0, 26.0, 22.0), g(13.0, -22.0, 14.0), 44, d=1.4), handheld=0.04)
+    d['camera'] = dict(keys=push(T, g(-6.0, -4.0, 4.0), g(4.6, -26.0, 17.6), 58, d=1.6), handheld=0.35)
 
     d = shot('tm05_word', TOWN, NIGHT, **G)
     T = d['T']
     d['props'] = gate_props()
-    d['actors'] = giants() + townsfolk(skip=('fig', 'mayor'))
-    d['crowd'] = [plaza_crowd(5, 12, faces=('confused', 'scared'), poses=('stand', 'look_up'))]
-    d['camera'] = dict(keys=push(T, g(12.0, 34.0, 10.0), g(4.0, -10.0, 16.0), 52, d=1.6), handheld=0.04)
-    d['dirs'] = {'zack': '0>confused', 'gpa': '0>neutral'}
+    d['actors'] = giants(cg=False) + [kid(g(-1.6, 5.0), face_to(g(-1.6, 5.0), g(-5.5, 14.0)), poses=[dict(t=0, pose='shrug')])]
+    d['camera'] = dict(keys=push(T, g(-6.0, 14.0, 2.6), g(5.0, -20.0, 16.0), 56, d=1.0), handheld=0.35)
+    d['dirs'] = {'zack': '0>confused, 0.6>side_eye'}
 
     d = shot('tm06_grunt', TOWN, NIGHT, close=True, **G)
     T = d['T']
@@ -961,7 +985,7 @@ def build():
     d['props'] = gate_props()
     d['actors'] = townsfolk(skip=('baker', 'fig', 'mayor'), kid={'poses': [dict(t=0, pose='stand'), dict(t=round(tg, 3), pose='recoil', fast=True)]})
     d['crowd'] = [plaza_crowd(5, 10, faces=('scared',), poses=('recoil', 'stand'), area=(-10.0, 17.0, 10.0, 31.0))]
-    d['camera'] = dict(keys=CU('zack', T, 100, dist=6.0, push_=0.6), handheld=0.05, focus='zack.Head', shake=[dict(t=round(tg, 3), amp=0.12, dur=0.35)])
+    d['camera'] = dict(keys=WU('zack', T, 98, dist=7.4, push_=1.2), handheld=0.4, focus='zack.Head', shake=[dict(t=round(tg, 3), amp=0.12, dur=0.35)])
     d['dirs'] = {'zack': '0>nervous_sweat, grunted>shocked_big'}
 
     # ================= 13: the whole town chanting Cake (the ice-dress lady runs her ballot box; the gi guy guards the gate)
@@ -984,7 +1008,7 @@ def build():
                                      mayor={'poses': [dict(t=0, pose='cheer')]})
     d['crowd'] = [plaza_crowd(5, 14, faces=('cheering',), poses=('cheer', 'cheer_one'))]
     d['bursts'] = town_bursts(T, 18, n=3)
-    d['camera'] = dict(keys=push(T, g(3.0, 2.0, 5.0), g(0.0, 20.0, 5.0), 52, d=2.6), handheld=0.06,
+    d['camera'] = dict(keys=push(T, g(2.6, 2.4, 3.0), g(0.4, 18.0, 4.4), 44, d=2.6), handheld=0.5,
                        shake=[dict(t=round(R(d, 'cake', 13, k), 3), amp=0.05, dur=0.2) for k in range(3)])
     d['dirs'] = {'baker': '0>yell_happy', 'fig': '0>cheering', 'mayor': '0>yell_happy', 'gi': '0>determined'}
 
@@ -993,7 +1017,7 @@ def build():
     T = d['T']
     d['props'] = gate_props()
     d['actors'] = giants(bg=False) + townsfolk(skip=('baker', 'fig', 'mayor', 'gpa'), kid={'look': [dict(t=0, yaw=-25, pitch=18)]})
-    d['camera'] = dict(keys=CU('zack', T, 70, dist=5.6, push_=1.0), handheld=0.04, focus='zack.Head')
+    d['camera'] = dict(keys=WU('zack', T, 64, dist=7.4, push_=1.4, yaw2=76), handheld=0.35, focus='zack.Head')
     d['dirs'] = {'zack': '0>awe, really>heart_eyes'}
 
     d = shot('to02_cake', TOWN, NIGHT, close=True, **G)
@@ -1035,7 +1059,7 @@ def build():
     d['props'] = gate_props()
     d['actors'] = giants() + [kid(KID_LOCK, 180, poses=[dict(t=0, pose='point_side')], look=[dict(t=0, yaw=35, pitch=0)]),
                               grandpa(g(-5.0, 15.0), TO_GATE)]
-    d['camera'] = dict(keys=CU('zack', T, -140, dist=6.0, push_=0.8), handheld=0.04, focus='zack.Head')
+    d['camera'] = dict(keys=WU('zack', T, -148, dist=7.2, push_=1.2, yaw2=-138), handheld=0.35, focus='zack.Head')
     d['dirs'] = {'zack': '0>confused, words>squint_doubt', 'gpa': '0>smile_small'}
 
     d = shot('tq03_closer', TOWN, NIGHT, close=True, **G)
@@ -1114,13 +1138,13 @@ def build():
     T = d['T']
     d['props'] = gate_props()
     d['actors'] = giants(cg=False)
-    d['camera'] = dict(keys=push(T, g(9.5, -15.0, 2.0), g(11.5, -28.0, 1.4), 44, d=2.0), handheld=0.03)
+    d['camera'] = dict(keys=push(T, g(6.0, -11.5, 1.5), g(8.8, -23.0, 3.0), 50, d=1.8), handheld=0.3)
 
     d = shot('tu03_ducks', TOWN, NIGHT, close=True, **G)
     T = d['T']
     d['props'] = gate_props()
     d['actors'] = giants() + [kid(KID_LOCK, 180, poses=[dict(t=0, pose='point_side')], look=[dict(t=0, yaw=-15, pitch=-10)])]
-    d['camera'] = dict(keys=CU('zack', T, -165, dist=5.2, push_=1.0), handheld=0.04, focus='zack.Head')
+    d['camera'] = dict(keys=WU('zack', T, -160, dist=7.2, push_=1.2, yaw2=-150), handheld=0.35, focus='zack.Head')
     d['dirs'] = {'zack': '0>squint_doubt, ducks>smile_small'}
 
     # ================= 21: ten seconds left; the whole town chanting Cake (the crowd surges: the gi guy is bowled over)
@@ -1154,16 +1178,16 @@ def build():
         [keyed('lock', 'lightest/padlock', [(0, LOCK, (0, -90, 0)), (to, LOCK, (0, -90, 0)), (to + 0.35, (LOCK[0] - 0.4, 0.45, LOCK[2]), (0, -60, 90)),
                                             (T + 1, (LOCK[0] - 0.4, 0.45, LOCK[2]), (0, -60, 90))])]
     d['actors'] = giants() + [kid(KID_LOCK, 180, poses=[dict(t=0, pose='point_side'), dict(t=round(to + 0.2, 3), pose='stand')])]
-    d['camera'] = dict(keys=push(T, g(-5.0, 14.0, 6.5), g(0.0, -2.0, 6.0), 50, d=1.8), handheld=0.05, shake=[dict(t=round(to + 0.5, 3), amp=0.06, dur=0.3)])
+    d['camera'] = dict(keys=push(T, g(-8.5, 9.5, 3.4), g(1.0, 0.0, 5.0), 50, d=1.6), handheld=0.4, shake=[dict(t=round(to + 0.5, 3), amp=0.06, dur=0.3)])
     d['dirs'] = {'zack': '0>determined'}
 
     d = shot('tw02_for', TOWN, NIGHT, **G)
     T = d['T']
     d['props'] = gate_props(leaves=78.0, lock=False, ballot=False) + [P('lock', 'lightest/padlock', (LOCK[0] - 0.4, 0.45, LOCK[2]), (0, -60, 90))]
-    d['actors'] = giants() + [kid(g(1.8, 3.0), TO_TOWN + 180, poses=[dict(t=0, pose='point_side')], look=[dict(t=0, yaw=-40, pitch=20)])]
+    d['actors'] = giants() + [kid(g(-1.4, 3.4), turn3(g(-1.4, 3.4), g(-6.0, 13.0), BG0, 45), poses=[dict(t=0, pose='recoil')], look=[dict(t=0, yaw=0, pitch=-12)])]
     d['actors'][-1]['rotY'] = TO_GATE + 30
     d['actors'][-1]['poses'] = [dict(t=0, pose='point')]
-    d['camera'] = dict(keys=push(T, g(-6.0, 22.0, 9.0), g(4.0, -16.0, 14.0), 50, d=1.6), handheld=0.04)
+    d['camera'] = dict(keys=push(T, g(-6.0, 13.0, 2.6), g(4.5, -24.0, 20.0), 56, d=1.6), handheld=0.35)
     d['dirs'] = {'zack': '0>determined_grin', 'cg': '0>shocked', 'bg': '0>neutral'}
 
     # ================= 23-24: everybody gasped; somebody dropped a trumpet; three, two, one
@@ -1174,7 +1198,7 @@ def build():
                                               fig={'poses': [dict(t=0, pose='recoil')]}, mayor={'poses': [dict(t=0, pose='recoil')]})
     d['crowd'] = [plaza_crowd(5, 14, faces=('shocked', 'scared'), poses=('recoil', 'stand'))]
     d['_crowd'] = 'gasped>gasp'
-    d['camera'] = dict(keys=push(T, g(0.0, 3.0, 5.5), g(0.0, 20.0, 4.5), 52, d=1.8), handheld=0.05)
+    d['camera'] = dict(keys=push(T, g(0.6, 3.0, 3.6), g(0.2, 18.0, 4.2), 42, d=2.4), handheld=0.4)
     d['dirs'] = {'gpa': '0>smile_small', 'baker': '0>shocked_big', 'fig': '0>gasp', 'mayor': '0>shocked_big', 'ice': '0>shocked'}
 
     d = shot('tx02_trumpet', TOWN, NIGHT, close=True, **G)
@@ -1210,7 +1234,7 @@ def build():
                         poses=[dict(t=0, pose='umbrella')])]
     d['qc_ignore'] = ['actor_overlap', 'foot_float', 'actor_in_geometry']
     d['bursts'] = [dust(tsw + 0.02 * k, g(11.5 + (k - 3) * 2.0, -12.0, 2.0 + k), n=20, spread=5.0, size=1.0) for k in range(6)]
-    d['camera'] = dict(keys=push(T, g(4.0, 20.0, 12.0), g(11.5, -28.0, 18.0), 52, d=2.0), handheld=0.05, shake=[dict(t=tsw, amp=0.2, dur=0.45)])
+    d['camera'] = dict(keys=push(T, g(-6.0, 12.5, 2.8), g(9.5, -28.0, 22.0), 56, d=2.0), handheld=0.35, shake=[dict(t=tsw, amp=0.2, dur=0.45)])
     d['dirs'] = {'baby': '0>happy', 'bg': '0>neutral'}
 
     d = shot('tz02_baby', TOWN, NIGHT, **G)
@@ -1218,16 +1242,15 @@ def build():
     d['props'] = gate_props(leaves=78.0, lock=False) + [P('heap', 'giants/blanket_heap', (BABY[0] + 2.0, 0.0, BABY[2]), (0, 20, 0))]
     d['actors'] = [baby(BABY, TO_TOWN, poses=[dict(t=0, pose='umbrella')])]
     d['bursts'] = fireworks(T + 0.4, g(10, -45, 50), seed=24, n=2, span=(10, 4), big=2.0)
-    d['camera'] = dict(keys=push(T, g(4.0, 26.0, 22.0), g(11.5, -28.0, 22.0), 50, d=2.0), handheld=0.04)
+    d['camera'] = dict(keys=push(T, g(-4.0, -4.0, 16.0), g(10.5, -28.0, 32.0), 52, d=2.2), handheld=0.35)
     d['dirs'] = {'baby': '0>happy, baby>big_laugh'}
 
     d = shot('tz03_giantbaby', TOWN, NIGHT, **G)
     T = d['T']
     d['props'] = gate_props(leaves=78.0, lock=False) + [P('heap', 'giants/blanket_heap', (BABY[0] + 2.0, 0.0, BABY[2]), (0, 20, 0))]
-    d['actors'] = [baby(BABY, TO_TOWN, poses=[dict(t=0, pose='umbrella')]), cake_giant()] + townsfolk(skip=('baker', 'fig', 'mayor'), kid_pos=g(0.0, 4.0))
-    d['crowd'] = [plaza_crowd(5, 12, faces=('shocked', 'awe'), poses=('look_up', 'recoil'))]
-    d['camera'] = dict(keys=push(T, g(-4.0, 40.0, 10.0), g(4.0, -10.0, 16.0), 50, d=2.4), handheld=0.04)
-    d['dirs'] = {'baby': '0>grin', 'cg': '0>shocked_big', 'zack': '0>awe'}
+    d['actors'] = [baby(BABY, TO_TOWN, poses=[dict(t=0, pose='umbrella')]), cake_giant(), kid(g(-1.6, 4.0), face_to(g(-1.6, 4.0), g(-7.5, 12.0)), poses=[dict(t=0, pose='recoil')])]
+    d['camera'] = dict(keys=push(T, g(-6.5, 13.0, 2.6), g(5.0, -20.0, 17.0), 56, d=1.2), handheld=0.35)
+    d['dirs'] = {'baby': '0>grin', 'cg': '0>shocked_big', 'zack': '0>huge_shock'}
 
     d = shot('tz04_diaper', TOWN, NIGHT, **G)
     T = d['T']
@@ -1250,7 +1273,7 @@ def build():
     d['props'] = gate_props(leaves=78.0, lock=False) + [P('heap', 'giants/blanket_heap', (BABY[0] + 2.0, 0.0, BABY[2]), (0, 20, 0))]
     d['actors'] = [baby(BABY, TO_TOWN, poses=[dict(t=0, pose='umbrella'), dict(t=round(tsw, 3), pose='point_side', fast=True)])]
     d['bursts'] = [dust(tsw + 0.05 * k, g(11.5 - 3.0 * k, -8.0, 2.0), n=22, spread=5.0, size=1.1) for k in range(6)]
-    d['camera'] = dict(keys=push(T, g(2.0, 30.0, 24.0), g(8.0, -28.0, 20.0), 48, d=1.6), handheld=0.05, shake=[dict(t=round(tsw + 0.1, 3), amp=0.15, dur=0.4)])
+    d['camera'] = dict(keys=push(T, g(-7.0, 13.0, 2.8), g(6.5, -28.0, 21.0), 58, d=1.8), handheld=0.4, shake=[dict(t=round(tsw + 0.1, 3), amp=0.15, dur=0.4)])
     d['dirs'] = {'baby': '0>determined_grin'}
 
     d = shot('ua02_swept', TOWN, NIGHT, **G)
@@ -1267,7 +1290,9 @@ def build():
     d['props'] = gate_props(leaves=78.0, lock=False)
     d['bursts'] = [sparkle(0.05 + 0.1 * k, g(-2.0 + 2 * k, -14 + k, 20 + 4 * k), '#b8b8c6', n=24, size=0.9, spread=7.0, life=1.6) for k in range(6)] + \
         fireworks(T + 0.4, g(0, -40, 52), seed=25, n=2, span=(14, 6), big=2.0)
-    d['camera'] = dict(keys=push(T, g(0.0, 20.0, 10.0), g(0.0, -28.0, 34.0), 52, d=1.6, rise=1.0), handheld=0.04)
+    d['camera'] = dict(keys=push(T, g(-3.0, -4.0, 8.0), g(7.2, -28.0, 28.0), 60, d=1.6, rise=1.0), handheld=0.4)
+    d['dirs'] = {'baby': '0>yell_happy'}
+    d['actors'] = [baby(BABY, TO_TOWN, poses=[dict(t=0, pose='point_side')])]
 
     d = shot('ua04_flipped', TOWN, NIGHT, close=True, **G)
     T = d['T']
@@ -1312,7 +1337,7 @@ def build():
     T = d['T']
     d['props'] = gate_props(cal='jan', leaves=78.0, lock=False)
     d['actors'] = [old_year()]
-    d['camera'] = dict(keys=CU('oy', T, -90, dist=4.6, push_=1.0, dy=0.15), handheld=0.04, focus='oy.Head')
+    d['camera'] = dict(keys=WU('oy', T, -98, dist=6.6, push_=1.4, yaw2=-88), handheld=0.3, focus='oy.Head')
     d['dirs'] = {'oy': '0>sad, old>tired'}
 
     d = shot('ub04_wrinkly', TOWN, NIGHT, close=True, **G)
@@ -1325,19 +1350,17 @@ def build():
     d = shot('ub05_costume', TOWN, NIGHT, **G)
     T = d['T']
     d['props'] = gate_props(cal='jan', leaves=78.0, lock=False) + [P('hatf', 'giants/hat_free', (CG0[0] - 10.0, 2.0, CG0[2] + 9.0), (80, 0, -120), size=GS)]
-    d['actors'] = [old_year(), baby(BABY, TO_TOWN, poses=[dict(t=0, pose='umbrella')])] + townsfolk(skip=('baker', 'fig', 'mayor'), kid_pos=g(0.0, 4.0))
-    d['crowd'] = [plaza_crowd(5, 12, faces=('shocked', 'sad'), poses=('look_up', 'stand'))]
+    d['actors'] = [old_year(), baby(BABY, TO_TOWN, poses=[dict(t=0, pose='umbrella')]), kid(g(1.4, 4.0), face_to(g(1.4, 4.0), g(6.5, 12.0)))]
     d['qc_ignore'] = ['prop_not_held']
-    d['camera'] = dict(keys=push(T, g(-8.0, 36.0, 10.0), g(-6.0, -16.0, 16.0), 50, d=2.4), handheld=0.04)
-    d['dirs'] = {'oy': '0>tired', 'baby': '0>happy', 'zack': '0>sad'}
+    d['camera'] = dict(keys=push(T, g(6.5, 13.0, 2.6), g(-5.0, -20.0, 17.0), 56, d=1.2), handheld=0.35)
+    d['dirs'] = {'oy': '0>tired', 'baby': '0>happy', 'zack': '0>shocked_big, 0.6>sad'}
 
     # ================= 28: he looked down at me and whispered, "I just wanted one more day."
-    d = shot('uc01_looked', TOWN, NIGHT, **G)
+    d = shot('uc01_looked', TOWN, NIGHT, **G, qc_ignore=['face_back'])
     T = d['T']
     d['props'] = gate_props(cal='jan', leaves=78.0, lock=False)
-    d['actors'] = [old_year(look=[dict(t=0, yaw=0, pitch=-6), dict(t=0.3, yaw=8, pitch=-34)]),
-                   kid(g(-1.5, -3.0), face_to(g(-1.5, -3.0), CG0), look=[dict(t=0, yaw=0, pitch=30)])]
-    d['camera'] = dict(keys=push(T, g(-5.0, -7.0, 2.5), g(-1.5, -3.0, 5.0), 52, d=0.8), handheld=0.04)
+    d['actors'] = [old_year(look=[dict(t=0, yaw=0, pitch=-6), dict(t=0.3, yaw=8, pitch=-34)]), kid(g(1.8, 4.2), turn3(g(1.8, 4.2), g(6.5, 12.6), CG0, 55), look=[dict(t=0, yaw=0, pitch=-12)])]
+    d['camera'] = dict(keys=push(T, g(6.5, 12.6, 3.0), g(-5.2, -20.0, 19.5), 54, d=1.0), handheld=0.35)
     d['dirs'] = {'oy': '0>sad', 'zack': '0>sad'}
 
     d = shot('uc02_whisper', TOWN, NIGHT, close=True, talk=True, say=[('oy', 28, 'i', 28, 'day')], **G)
@@ -1355,14 +1378,14 @@ def build():
                                               fig={'poses': [dict(t=0, pose='cheer')]}, gpa={'poses': [dict(t=0, pose='clap')]})
     d['crowd'] = [plaza_crowd(5, 7, faces=('cheering',), poses=('cheer', 'clap'), area=(-10.0, 9.5, 0.0, 31.0)),
                   plaza_crowd(8, 7, faces=('pout', 'angry'), poses=('cross_arms', 'stand'), area=(1.0, 9.5, 10.0, 31.0))]
-    d['camera'] = dict(keys=push(T, g(0.0, 3.0, 5.5), g(0.0, 20.0, 4.5), 52, d=1.6), handheld=0.04)
+    d['camera'] = dict(keys=push(T, g(0.6, 3.0, 3.6), g(0.2, 18.0, 4.2), 44, d=2.2), handheld=0.35)
     d['dirs'] = {'baker': '0>pout', 'mayor': '0>angry', 'fig': '0>cheering', 'gpa': '0>happy'}
 
     d = shot('ud02_cake', TOWN, NIGHT, close=True, **G)
     T = d['T']
     d['props'] = gate_props(cal='jan', leaves=78.0, lock=False)
     d['actors'] = [kid(g(-1.0, 1.5), TO_GATE - 150, poses=[dict(t=0, pose='shrug')], look=[dict(t=0, yaw=0, pitch=0)]), old_year()]
-    d['camera'] = dict(keys=CU('zack', T, -60, dist=5.4, push_=0.8), handheld=0.04, focus='zack.Head')
+    d['camera'] = dict(keys=WU('zack', T, -66, dist=7.2, push_=1.2, yaw2=-56), handheld=0.35, focus='zack.Head')
     d['dirs'] = {'zack': '0>side_eye, cake>smug_grin'}
 
     # ================= 30: next year, when the knocking starts, it's my turn again. Because (-> the hook frame)
@@ -1372,16 +1395,16 @@ def build():
     kt = [tk_ + 0.2 * k for k in range(3)]
     rattle = [(0, 0.0)] + [(t + dt, a) for t in kt for dt, a in ((0.0, 0.0), (0.05, 3.0), (0.12, -1.5), (0.18, 0.0))]
     d['props'] = gate_props(leaves=rattle)
-    d['actors'] = [kid(g(0.0, 9.0), TO_GATE, look=[dict(t=0, yaw=0, pitch=10)])]
+    d['actors'] = [kid(g(0.0, 10.4), TO_GATE, look=[dict(t=0, yaw=0, pitch=10)])]
     d['bursts'] = town_bursts(T, 28, n=2) + [dust(t, g(0, -1.5, 8.0), n=16, spread=4.0) for t in kt]
-    d['camera'] = dict(keys=push(T, g(-3.0, 4.5, 4.6), g(0.0, 9.0, 4.6), 50, d=0.8), handheld=0.05, shake=[dict(t=round(t, 3), amp=0.1, dur=0.25) for t in kt])
+    d['camera'] = dict(keys=WU('zack', T, 112, dist=7.4, push_=0.9, yaw2=100), handheld=0.35, shake=[dict(t=round(t, 3), amp=0.1, dur=0.25) for t in kt])
     d['dirs'] = {'zack': '0>neutral, knocking>determined'}
 
     d = shot('ue02_turn', TOWN, NIGHT, close=True, **G)
     T = d['T']
     d['props'] = gate_props()
     d['actors'] = giants() + [kid(KID_LOCK, 180, poses=[dict(t=0, pose='point_side')], look=[dict(t=0, yaw=25, pitch=8)])]
-    d['camera'] = dict(keys=CU('zack', T, -150, dist=5.0, push_=1.0), handheld=0.04, focus='zack.Head')
+    d['camera'] = dict(keys=WU('zack', T, -152, dist=7.2, push_=1.6, yaw2=-142), handheld=0.35, focus='zack.Head')
     d['dirs'] = {'zack': '0>determined_grin'}
 
     # the loop: swing back to the hook camera (the same gate, giants and kid), landing on the hook's first frame
@@ -1666,6 +1689,12 @@ def finish(d):
         if abs(p) > 5.01 and not d.get('pitch_ok'):
             print(f"   ! PITCH {d['name']}: camera pitch {p:.1f} deg outside +-5")
     s['camera'].setdefault('bokeh', 0)
+    if d['name'] not in CAM_LOCKED:   # owner, Dec 23: the camera is alive (slight handheld) in every shot but the approved cold open + loop
+        s['camera']['handheld'] = max(HAND_MIN, s['camera'].get('handheld', 0))
+        for p in s.get('props', []):                   # things that appear out of the ground pop in place (the spline used to overshoot: they floated)
+            for k0, k1 in zip(p.get('keys', []), p.get('keys', [])[1:]):
+                if abs(k0['pos'][1] - k1['pos'][1]) > 15 and k1['t'] - k0['t'] < 0.1:
+                    k1['cut'] = True
     if d.get('cont'):
         s['cont'] = d['cont']
     hug = d.get('hug') or []

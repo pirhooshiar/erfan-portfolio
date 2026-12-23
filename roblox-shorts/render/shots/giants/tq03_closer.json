@@ -492,7 +492,7 @@
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.03,
+  "handheld": 0.28,
   "focus": "zack.Head",
   "bokeh": 0
  }

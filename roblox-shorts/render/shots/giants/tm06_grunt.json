@@ -424,34 +424,34 @@
     "look": "zack.Head",
     "off": [
      0.0,
-     0.3,
+     -0.7,
      0
     ],
     "orbit": [
-     100,
-     -2.86,
-     6.0
+     98,
+     5.0,
+     7.4
     ],
-    "fov": 40
+    "fov": 42
    },
    {
     "t": 1.06,
     "look": "zack.Head",
     "off": [
      0.0,
-     0.3,
+     -0.7,
      0
     ],
     "orbit": [
-     100,
-     -2.86,
-     5.4
+     98,
+     5.0,
+     6.2
     ],
-    "fov": 40,
+    "fov": 42,
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.05,
+  "handheld": 0.4,
   "focus": "zack.Head",
   "shake": [
    {

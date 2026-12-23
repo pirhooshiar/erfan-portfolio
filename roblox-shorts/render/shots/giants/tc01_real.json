@@ -292,7 +292,8 @@
       0,
       0,
       -175
-     ]
+     ],
+     "cut": true
     },
     {
      "t": 3.12,
@@ -411,7 +412,7 @@
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.04,
+  "handheld": 0.28,
   "bokeh": 0
  }
 }
