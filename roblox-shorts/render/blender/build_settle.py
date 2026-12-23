@@ -79,6 +79,51 @@ def mic(root):  # mic stand, head at 3.75
     sphere("Ball", 0.27, (0, 0.03, 3.8), m, root, segs=20)
 
 
+def _feather():
+    return M("chkwhite", "#f7f4ee", 0.85), M("chkred", "#e8202c", 0.5), M("chkbeak", "#ff8a1f", 0.45), M("chkeye", "#15151c", 0.2)
+
+
+def chk_hood(root):  # origin = head centre, front = -Y: a chicken head worn as a hat, face stays open
+    w, r, b, e = _feather()
+    sphere("Dome", 1.02, (0, 0.12, 0.62), w, root, scale=(1, 0.98, 0.86), segs=36)
+    for x in (-1, 1):
+        sphere(f"Cheek{x}", 0.42, (x * 0.84, 0.2, -0.1), w, root, scale=(0.5, 1.3, 1.6), segs=20)
+        sphere(f"White{x}", 0.24, (x * 0.42, -0.76, 0.98), M("chkeyew", "#ffffff", 0.2), root, scale=(1, 0.6, 1.1), segs=20)
+        sphere(f"Pupil{x}", 0.12, (x * 0.38, -0.9, 0.97), e, root, scale=(1, 0.5, 1.1), segs=16)
+    sphere("Back", 0.95, (0, 0.55, 0.05), w, root, scale=(0.95, 0.55, 1.1), segs=28)
+    for k, (y, z, q) in enumerate(((-0.42, 1.52, 0.27), (0.0, 1.68, 0.34), (0.45, 1.56, 0.28))):
+        sphere(f"Comb{k}", q, (0, y, z), r, root, scale=(0.5, 1, 1.25), segs=20)
+    sphere("BeakT", 0.3, (0, -1.0, 0.68), b, root, scale=(0.95, 1.35, 0.42), segs=20)
+    sphere("BeakB", 0.24, (0, -0.95, 0.54), b, root, scale=(0.9, 1.1, 0.35), segs=20)
+
+
+def chk_body(root):  # origin = torso centre: round feather suit, bib and tail
+    w, r, b, e = _feather()
+    sphere("Belly", 1.22, (0, -0.02, -0.18), w, root, scale=(1.0, 0.88, 1.06), segs=36)
+    for k, a in enumerate((-32, 0, 32)):
+        import math
+        sphere(f"Tail{k}", 0.42, (0.55 * math.sin(math.radians(a)), 1.2, 0.35 + 0.3 * math.cos(math.radians(a))), w, root, scale=(0.5, 0.75, 1.5), segs=18)
+    for k in range(9):
+        x = -0.8 + 0.2 * k
+        sphere(f"Ruff{k}", 0.24, (x, -0.62 - 0.22 * (1 - x * x), 0.72), w, root, scale=(1, 0.7, 1), segs=14)
+    sphere("Wattle", 0.17, (0, -1.02, 0.62), r, root, scale=(0.8, 0.6, 1.4), segs=16)
+
+
+def chk_wing(root):  # origin = arm centre
+    w, r, b, e = _feather()
+    sphere("Wing", 0.9, (0, 0, -0.45), w, root, scale=(0.9, 0.98, 1.6), segs=28)
+    for k, x in enumerate((-0.4, 0, 0.4)):
+        sphere(f"Tip{k}", 0.3, (x, 0, -1.72), w, root, scale=(0.85, 1.5, 1.2), segs=16)
+
+
+def chk_leg(root):  # origin = leg centre: orange leg and a three-toed foot
+    w, r, b, e = _feather()
+    sphere("Thigh", 0.8, (0, 0, 0.05), w, root, scale=(0.82, 1, 0.8), segs=24)
+    box("Shin", (1.08, 1.12, 1.5), (0, 0, -0.62), b, root, bevel=0.2)
+    for k, x in enumerate((-0.42, 0, 0.42)):
+        sphere(f"Toe{k}", 0.3, (x, -0.55, -1.32), b, root, scale=(0.85, 2.3, 0.75), segs=18)
+
+
 def loser(root):  # round stage + LOSER sign behind
     cyl("Stage", 4.2, 0.6, (0, 0, 0.3), M("peddark", "#1a1830", 0.3, 0.3), root, segs=48, bevel=0.05)
     cyl("StageRim", 4.24, 0.1, (0, 0, 0.42), glow("loserred", "#ff2a3a", 3.0), root, segs=48, bevel=0.0)
@@ -92,7 +137,8 @@ def loser(root):  # round stage + LOSER sign behind
 
 ITEMS = {"gold_egg": egg, "pedestal": pedestal, "cage": cage, "siren": siren, "desk_b": lambda r: letter_desk(r, "B", "#2f7bff"),
          "desk_g": lambda r: letter_desk(r, "G", "#ff4fae"), "btn_pink": lambda r: B.btn_cap(r, "#ff4fae"),
-         "score_b": lambda r: score(r, "BOYS", "#3f86ff"), "score_g": lambda r: score(r, "GIRLS", "#ff4fae"), "mic": mic, "loser_stage": loser}
+         "score_b": lambda r: score(r, "BOYS", "#3f86ff"), "score_g": lambda r: score(r, "GIRLS", "#ff4fae"), "mic": mic, "loser_stage": loser,
+         "chk_hood": chk_hood, "chk_body": chk_body, "chk_wing": chk_wing, "chk_leg": chk_leg}
 
 
 if __name__ == "__main__":

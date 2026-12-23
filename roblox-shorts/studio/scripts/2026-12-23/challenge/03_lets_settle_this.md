@@ -39,3 +39,7 @@ The result video must use the real count. "Zero to zero" is true when it goes up
 - Egg in his arms from frame 1; the guard monster chases (the real game: steal eggs from guards, run home, hatch pets).
 - Voice re-recorded with more energy after a 13-14 year old viewer said it "sounds a little depressed": stability 0.22, style 0.75, speed 1.12, "Steal, An, Egg" in quotes so the name is clear.
 - Shots: shots/settle (make_settle.py), edit: assemble_settle.py.
+
+## v3 "Chickens" (Dec 23, after 46% stayed; owner: "better messaging", "maybe a better punishment")
+Punishment first, visible with the sound off: the losers turn into chickens. Waiting for the owner's OK on the voice.
+> LOSERS turn into CHICKENS! Boys say girls can't steal ONE egg without getting CAUGHT! Girls say boys are TRASH at Steal An Egg! So let's SETTLE this! Comment B if boys are better! Comment G if girls are better! Every LIKE is another vote! And the losers? CHICKENS! In every video, for a WHOLE WEEK! Right now, it's ZERO to ZERO! So... who's growing FEATHERS?
