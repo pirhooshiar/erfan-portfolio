@@ -131,6 +131,24 @@ export function paintTorso(wear) {
   const t = wear.top, P = wear.pants;
   return (g, f, W, H, r) => {
     fabric(g, W, H, t.color, r, t.style === 'hero' ? 0.02 : 0.06);
+    if (t.style === 'tank') { // sleeveless tank top (grape dub): bare shoulders, scoop neck, ribbed trim on every edge
+      const skin = wear.skin, tr = shade(t.trim || t.color, -0.1);
+      if (f === 2) { g.fillStyle = skin; g.fillRect(0, 0, W, H); g.fillStyle = t.color; g.fillRect(W * 0.22, 0, W * 0.14, H); g.fillRect(W * 0.64, 0, W * 0.14, H); return; }
+      if (f === 5) return;
+      if (f === 3 || f === 4) { g.fillStyle = skin; g.beginPath(); g.ellipse(W / 2, 0, W * 0.62, 0.42, 0, 0, Math.PI); g.fill();
+        g.strokeStyle = tr; g.lineWidth = 0.07; g.beginPath(); g.ellipse(W / 2, 0, W * 0.62, 0.42, 0, 0, Math.PI); g.stroke(); }
+      else {
+        g.fillStyle = skin; g.beginPath(); g.ellipse(W / 2, 0, W * 0.14, f === 0 ? 0.42 : 0.22, 0, 0, Math.PI); g.fill(); // neck scoop
+        for (const x of [0, W]) { g.beginPath(); g.ellipse(x, 0, W * 0.22, 0.55, 0, 0, Math.PI * 2); g.fill(); }          // armholes
+        g.strokeStyle = tr; g.lineWidth = 0.07;
+        g.beginPath(); g.ellipse(W / 2, 0, W * 0.14, f === 0 ? 0.42 : 0.22, 0, 0, Math.PI); g.stroke();
+        for (const x of [0, W]) { g.beginPath(); g.ellipse(x, 0, W * 0.22, 0.55, 0, 0, Math.PI * 2); g.stroke(); }
+        if (f === 0) for (let y = 0.75; y < H - 0.35; y += 0.3) line(g, [[W * 0.36, y], [W * 0.5, y + 0.12], [W * 0.64, y]], shade(t.color, -0.22), 0.03); // stitched chevrons
+      }
+      belt(g, W, H - 0.17, P.belt || shade(P.color, -0.4), '#c9c9cf', f === 0);
+      vshade(g, W, H, 0.04, 0.1);
+      return;
+    }
     if (t.pattern === 'pinstripe') pinstripe(g, W, H, shade(t.color, 0.5));
     if (t.pattern === 'herringbone') herringbone(g, W, H, shade(t.color, -0.5));
     if (t.pattern === 'knit') for (let x = 0.05; x < W; x += 0.1) line(g, [[x, 0], [x, H]], 'rgba(0,0,0,0.07)', 0.03);
@@ -293,7 +311,7 @@ export function paintArm(wear, side) {
   const t = wear.top, skin = wear.skin;
   return (g, f, W, H, r) => {
     const S = t.style;
-    const sleeve = S === 'tee' || S === 'dress' ? 0.62 : S === 'vest' ? H : H;
+    const sleeve = S === 'tank' ? 0 : S === 'tee' || S === 'dress' ? 0.62 : S === 'vest' ? H : H;
     const col = S === 'vest' ? (t.shirt || '#f4f4f0') : t.sleeve || t.color;
     fabric(g, W, H, col, r, S === 'hero' ? 0.02 : 0.06);
     if (t.pattern === 'pinstripe' && f !== 2) pinstripe(g, W, H, shade(t.color, 0.5));
@@ -302,7 +320,7 @@ export function paintArm(wear, side) {
     const outer = (side === 'L' && f === 3) || (side === 'R' && f === 4);
     if (sleeve < H) { // short sleeve: skin below
       g.fillStyle = skin; g.fillRect(0, sleeve, W, H - sleeve);
-      g.fillStyle = shade(t.trim || t.color, -0.15); g.fillRect(0, sleeve - 0.1, W, 0.1);
+      if (sleeve > 0) { g.fillStyle = shade(t.trim || t.color, -0.15); g.fillRect(0, sleeve - 0.1, W, 0.1); }
       g.fillStyle = 'rgba(0,0,0,0.12)'; g.fillRect(0, sleeve, W, 0.05);
       return;
     }

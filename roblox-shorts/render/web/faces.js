@@ -70,7 +70,13 @@ export const EXPRESSIONS = {
   glow_green:     { eyes: 'glow', glow: '#3dff7a', brows: [10, -0.4], mouth: 'tight' },
   glow_blue:      { eyes: 'glow', glow: '#3fb8ff', brows: [8, -0.3], mouth: 'tight' },
   glow_gray:      { eyes: 'glow', glow: '#d6dce8', rim: '#16181f', brows: [8, -0.3], mouth: 'tight' }, // Dec 22: pale glow needs a dark rim to read on skin
+  // grape dub (Dec 22): the deadpan teacher. quiet = viseme scale while talking (a small, bored mouth on her lines)
+  deadpan:        { eyes: 'lidded', brows: [2, 0.0], mouth: 'flat', quiet: 0.5 },
+  deadpan_blink:  { eyes: 'sleepy', brows: [2, 0.02], mouth: 'flat', quiet: 0.5 },
+  deadpan_side:   { eyes: 'lidded', brows: [4, -0.04, -10], mouth: 'flat', mouthX: 8, quiet: 0.5 },
+  laugh_glow:     { eyes: 'glow', glow: '#ff3b3b', brows: [-24, 0.12], mouth: 'laugh', blush: 1 },
   glow_blue_calm: { eyes: 'glow', glow: '#3fb8ff', brows: [-4, 0.05], mouth: 'smirk' },
+  cheek_scream:   { eyes: 'huge', brows: [-52, 0.38], mouth: 'scream', pupil: 0.55, shock: 1 }, // House: Home Alone nod (pose cheek_scream)
 };
 export const FACE_NAMES = Object.keys(EXPRESSIONS);
 
@@ -349,7 +355,7 @@ function paint(g, st) {
   const loud = ['shout', 'wail', 'laugh', 'scream'].includes(ex.mouth);
   const m = st.viseme && st.viseme !== 'rest' ? (loud ? { A: 'shout', O: 'shout', E: 'shout', U: 'o', M: ex.mouth }[st.viseme] : st.viseme) : ex.mouth;
   drawMouth(g, m === 'M' && ex.mouth !== 'flat' ? ['smile', 'grin', 'open_smile', 'smug_grin'].includes(ex.mouth) ? 'soft' : 'M' : m, ex.mouthX || 0,
-    loud && st.viseme ? { A: 1.05, O: 0.85, E: 0.92 }[st.viseme] || 1 : 1);
+    loud && st.viseme ? { A: 1.05, O: 0.85, E: 0.92 }[st.viseme] || 1 : ex.quiet && st.viseme ? ex.quiet : 1);
   extras(g, ex, o);
 }
 

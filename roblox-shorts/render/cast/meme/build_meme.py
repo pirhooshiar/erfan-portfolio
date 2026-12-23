@@ -51,6 +51,27 @@ def g_hijab(P, a):
         sphere("HijabPin", 0.07, (0.42, -0.62, HZ - 0.62), fixed("hijabpin", a["pin"], 0.3, 0.6), h, segs=8)
 
 
+def g_hijab_soft(P, a):
+    """Softer hijab (grape dub): hugs the skull instead of a round shell, comes down to just above the brows, wraps the
+    cheeks and passes under the chin (so it frames the face from the front), then falls in a soft cowl over the
+    shoulders and down the chest. Reads as cloth, not a helmet. Head: cylinder r 0.62, h 1.22 round HZ."""
+    c = fixed("hijab", a["color"], a.get("rough", 0.9))
+    h = P["head"]
+    sculpt("Hijab", [("ball", (1.44, 1.46, 0.92), (0, 0.1, HZ + 0.5), None),           # crown, close to the skull
+                     ("ball", (1.34, 0.9, 0.42), (0, -0.2, HZ + 0.5), None),           # band over the hairline
+                     ("ball", (1.42, 1.0, 1.5), (0, 0.4, HZ - 0.02), None),            # back of the head + nape
+                     ("ball", (0.34, 0.9, 1.22), (0.58, -0.24, HZ - 0.1), None),       # cheeks: frames the face
+                     ("ball", (0.34, 0.9, 1.22), (-0.58, -0.24, HZ - 0.1), None),
+                     ("ball", (1.24, 1.06, 0.44), (0, -0.18, HZ - 0.66), None)],        # wrapped under the chin
+           c, h, voxel=0.03, smooth=12, decimate=0.5)
+    t = P["torso"]
+    sculpt("HijabDrape", [("ball", (2.2, 1.3, 0.5), (0, 0.06, 4.0), None),               # over the shoulders
+                          ("ball", (1.5, 0.3, 1.3), (0, -0.56, 3.45), None),            # cowl down the chest
+                          ("ball", (0.8, 0.26, 0.7), (0, -0.58, 2.85), None),           # soft point
+                          ("ball", (1.8, 0.3, 1.3), (0, 0.6, 3.4), None)],              # back panel
+           c, t, voxel=0.04, smooth=8, decimate=0.5)
+
+
 def g_abaya(P, a):
     """Long loose dress to the ankles: a skirt round each leg (no trim), a front seam line."""
     c = fixed("abaya", a["color"], 0.8)
@@ -102,7 +123,7 @@ def a_cap_fwd(P, a):
     sculpt("CapBrim", [("box", (1.3, 0.62, 0.09), (0, -0.98, HZ + 0.5), (-12, 0, 0))], dk, h, voxel=0.03, smooth=3, decimate=0.6)
 
 
-castlib_v2.GARMENTS.update({"hijab": g_hijab, "abaya": g_abaya})
+castlib_v2.GARMENTS.update({"hijab": g_hijab, "hijab_soft": g_hijab_soft, "abaya": g_abaya})
 castlib_v2.ACCESSORIES.update({"pilot_cap": a_pilot_cap, "cheek_stripes": a_cheek_stripes, "cap_fwd": a_cap_fwd})
 hair_clump.HATS.setdefault("cap_fwd", "cap")
 

@@ -1,4 +1,189 @@
 {
+ "grape_army": {
+  "asset": "cast/meme/grape_army",
+  "wear": {
+   "skin": "#9a6440",
+   "hair": "#17120e",
+   "hairTip": null,
+   "hairRough": 0.7,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "tank",
+    "color": "#c8252c",
+    "trim": "#8e1419",
+    "cuff": "#c8252c",
+    "graphic": null
+   },
+   "pants": {
+    "style": "slacks",
+    "color": "#2a2d36",
+    "hem": "#2a2d36"
+   },
+   "shoes": {
+    "color": "#18191d",
+    "sole": "#2a2b30",
+    "toe": "#18191d",
+    "stripe": "#18191d",
+    "lace": "#18191d"
+   },
+   "face": {
+    "anime": true,
+    "iris": "#3a2416",
+    "freckles": false,
+    "lashes": false
+   }
+  },
+  "scale": 0.8
+ },
+ "grape_glasses": {
+  "asset": "cast/meme/grape_glasses",
+  "wear": {
+   "skin": "#bb8458",
+   "hair": "#17120e",
+   "hairTip": null,
+   "hairRough": 0.7,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "tee",
+    "color": "#3a4fc4",
+    "trim": "#1d2a7a",
+    "cuff": "#3a4fc4",
+    "graphic": null
+   },
+   "pants": {
+    "style": "slacks",
+    "color": "#2a2d36",
+    "hem": "#2a2d36"
+   },
+   "shoes": {
+    "color": "#18191d",
+    "sole": "#2a2b30",
+    "toe": "#18191d",
+    "stripe": "#18191d",
+    "lace": "#18191d"
+   },
+   "face": {
+    "anime": true,
+    "iris": "#3a2416",
+    "freckles": false,
+    "lashes": false
+   }
+  },
+  "scale": 0.8
+ },
+ "grape_shades": {
+  "asset": "cast/meme/grape_shades",
+  "wear": {
+   "skin": "#b47a50",
+   "hair": "#17120e",
+   "hairTip": null,
+   "hairRough": 0.7,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "tee",
+    "color": "#6aa6dc",
+    "trim": "#3f78b0",
+    "cuff": "#6aa6dc",
+    "graphic": null
+   },
+   "pants": {
+    "style": "slacks",
+    "color": "#2a2d36",
+    "hem": "#2a2d36"
+   },
+   "shoes": {
+    "color": "#18191d",
+    "sole": "#2a2b30",
+    "toe": "#18191d",
+    "stripe": "#18191d",
+    "lace": "#18191d"
+   },
+   "face": {
+    "anime": true,
+    "iris": "#3a2416",
+    "freckles": false,
+    "lashes": false
+   }
+  },
+  "scale": 0.8
+ },
+ "grape_teacher": {
+  "asset": "cast/meme/grape_teacher",
+  "wear": {
+   "skin": "#b17752",
+   "hair": "#141418",
+   "hairTip": null,
+   "hairRough": 0.8,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "coat",
+    "color": "#1c1c22",
+    "cuff": "#24242c",
+    "collar": "#1c1c22",
+    "graphic": null
+   },
+   "pants": {
+    "style": "slacks",
+    "color": "#1c1c22",
+    "hem": "#1c1c22"
+   },
+   "shoes": {
+    "color": "#141418",
+    "sole": "#222228",
+    "toe": "#141418",
+    "stripe": "#141418",
+    "lace": "#141418"
+   },
+   "face": {
+    "anime": true,
+    "iris": "#4a2a18",
+    "freckles": false,
+    "lashes": true
+   }
+  },
+  "scale": 1.0
+ },
+ "grape_white": {
+  "asset": "cast/meme/grape_white",
+  "wear": {
+   "skin": "#8d5a3a",
+   "hair": "#eeeeea",
+   "hairTip": null,
+   "hairRough": 0.7,
+   "acc": "#f2f2f2",
+   "acc2": "#1b1c22",
+   "top": {
+    "style": "tee",
+    "color": "#d0262c",
+    "trim": "#16161a",
+    "cuff": "#d0262c",
+    "graphic": null
+   },
+   "pants": {
+    "style": "slacks",
+    "color": "#2a2d36",
+    "hem": "#2a2d36"
+   },
+   "shoes": {
+    "color": "#18191d",
+    "sole": "#2a2b30",
+    "toe": "#18191d",
+    "stripe": "#18191d",
+    "lace": "#18191d"
+   },
+   "face": {
+    "anime": true,
+    "iris": "#3a2416",
+    "freckles": false,
+    "lashes": false
+   }
+  },
+  "scale": 0.8
+ },
  "pledge_cricket": {
   "asset": "cast/meme/pledge_cricket",
   "wear": {

@@ -1,0 +1,278 @@
+{
+ "name": "j08_great2",
+ "duration": 1.0,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "honey/square",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 16.3,
+ "t_end": 17.3,
+ "saturation": -0.04,
+ "lightScale": 0.86,
+ "setStrip": "^(Cup|Canopy|Comb|HoneyPot|WaterJug|ClothHex|RoofFlag|Goat|GPicket|GRail|Hay|Mayor)",
+ "props": [
+  {
+   "id": "wall",
+   "asset": "meme/woven_wall",
+   "pos": [
+    0,
+    0,
+    -33.4
+   ]
+  },
+  {
+   "id": "plantL",
+   "asset": "meme/leafy_plant",
+   "pos": [
+    -5.4,
+    0,
+    -32.6
+   ],
+   "rot": [
+    0,
+    20,
+    0
+   ]
+  },
+  {
+   "id": "plantR",
+   "asset": "meme/leafy_plant",
+   "pos": [
+    3.4,
+    0,
+    -32.3
+   ],
+   "rot": [
+    0,
+    160,
+    0
+   ],
+   "size": 0.9
+  },
+  {
+   "id": "plantL2",
+   "asset": "meme/leafy_plant",
+   "pos": [
+    -9.4,
+    0,
+    -32.5
+   ],
+   "size": 1.1
+  },
+  {
+   "id": "plantR2",
+   "asset": "meme/leafy_plant",
+   "pos": [
+    7.4,
+    0,
+    -32.4
+   ],
+   "rot": [
+    0,
+    70,
+    0
+   ]
+  },
+  {
+   "id": "flagL",
+   "asset": "meme/flag_pole",
+   "pos": [
+    -7.2,
+    0,
+    -32.7
+   ],
+   "size": 0.8,
+   "swing": {
+    "axis": "y",
+    "amp": 2.5,
+    "hz": 0.35
+   }
+  },
+  {
+   "id": "flagR",
+   "asset": "meme/flag_pole",
+   "pos": [
+    5.8,
+    0,
+    -32.6
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ],
+   "size": 0.8,
+   "swing": {
+    "axis": "y",
+    "amp": 2.5,
+    "hz": 0.3
+   }
+  }
+ ],
+ "actors": [
+  {
+   "id": "teacher",
+   "asset": "cast/meme/grape_teacher",
+   "wear": {
+    "skin": "#b17752",
+    "hair": "#141418",
+    "hairTip": null,
+    "hairRough": 0.8,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "coat",
+     "color": "#1c1c22",
+     "cuff": "#24242c",
+     "collar": "#1c1c22",
+     "graphic": null
+    },
+    "pants": {
+     "style": "slacks",
+     "color": "#1c1c22",
+     "hem": "#1c1c22"
+    },
+    "shoes": {
+     "color": "#141418",
+     "sole": "#222228",
+     "toe": "#141418",
+     "stripe": "#141418",
+     "lace": "#141418"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#4a2a18",
+     "freckles": false,
+     "lashes": true
+    }
+   },
+   "blink": true,
+   "idle": 0.45,
+   "pos": [
+    -2.55,
+    0,
+    -30.05
+   ],
+   "rotY": 64,
+   "props": [
+    {
+     "asset": "meme/green_mic",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -1.55,
+      0.5
+     ],
+     "rot": [
+      180,
+      0,
+      0
+     ],
+     "show": [
+      [
+       -2,
+       -1
+      ]
+     ]
+    },
+    {
+     "asset": "meme/green_mic",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -1.15,
+      -0.35
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "show": [
+      [
+       0.0,
+       1.0
+      ]
+     ]
+    }
+   ],
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "mic_self",
+     "blend": 0.25
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "deadpan"
+    }
+   ],
+   "look": [
+    {
+     "t": 0.0,
+     "yaw": 0,
+     "pitch": 0
+    }
+   ],
+   "talk": [
+    [
+     0.22,
+     0.86,
+     1
+    ]
+   ]
+  }
+ ],
+ "qc": {
+  "ignore": [
+   "talk_constant",
+   "mouth_budget"
+  ],
+  "main": "teacher"
+ },
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "teacher.Head",
+    "off": [
+     0,
+     -0.2,
+     0
+    ],
+    "orbit": [
+     58,
+     2,
+     4.4
+    ],
+    "fov": 30
+   },
+   {
+    "t": 1.0,
+    "look": "teacher.Head",
+    "off": [
+     0,
+     -0.2,
+     0
+    ],
+    "orbit": [
+     58,
+     2,
+     4.0
+    ],
+    "fov": 30
+   }
+  ],
+  "handheld": 0.3,
+  "focus": "teacher.Head",
+  "bokeh": 3,
+  "focusRange": 3.0
+ }
+}

@@ -6,6 +6,10 @@ flag_pole   green flag with a white hoist band, white crescent + star, on a pole
 bunting_gw  a 16-stud string of alternating green / white pennants (origin at the middle of the string)
 plant_pot   terracotta pot with a round green bush
 cricket_bat cricket bat, grip at the origin, blade along +Y in Three.js (hold it by the handle)
+woven_wall  grape dub backdrop: a 34 x 17 stud basket-weave reed wall (tan / honey / brown slats over a dark backing,
+            alternate slats pushed in and out), bottom centre at the origin, faces +Z; slats joined per material
+leafy_plant grape dub: tall teal-green leafy plant (clumps of pointed leaves) in a terracotta pot (~6 studs)
+green_mic   grape dub: handheld mic with a green foam head (same grip layout as cast/props/news_mic)
 Built Z-up, front -Y (Three.js: Y up, front +Z). No text anywhere.
 """
 import math
@@ -81,7 +85,72 @@ def cricket_bat(root):
     box("BatToe", (0.44, 0.16, 0.08), (0, 0, 2.45), M("willow2", "#c9a86a", 0.6), root, bevel=0.02)
 
 
-ITEMS = {"flag_pole": flag_pole, "bunting_gw": bunting_gw, "plant_pot": plant_pot, "cricket_bat": cricket_bat}
+def join_by_material(root):
+    """Join every mesh under root that shares a material into one object (hundreds of slats -> a few draw calls)."""
+    groups = {}
+    for ob in root.children_recursive:
+        if ob.type == "MESH" and ob.data.materials:
+            groups.setdefault(ob.data.materials[0].name, []).append(ob)
+    for name, obs in groups.items():
+        if len(obs) < 2:
+            continue
+        bpy.ops.object.select_all(action="DESELECT")
+        for ob in obs:
+            ob.select_set(True)
+        bpy.context.view_layer.objects.active = obs[0]
+        bpy.ops.object.join()
+        obs[0].name = "Woven_" + name
+
+
+def woven_wall(root, W=34.0, H=17.0):
+    """Basket weave: a checkerboard of 1.2-stud blocks, each three reeds wide, horizontal and vertical in turn, over a
+    dark backing (the gaps read as the weave's shadow lines)."""
+    import random
+    rnd = random.Random(5)
+    back = M("weaveback", "#4a2c14", 0.95)
+    box("WeaveBack", (W + 0.6, 0.3, H + 0.6), (0, 0.3, H / 2), back, root, bevel=0.0)
+    cols = [M("reed_a", "#d09550", 0.85), M("reed_b", "#b07438", 0.85), M("reed_c", "#e0b06c", 0.85), M("reed_d", "#94592a", 0.85)]
+    B, n = 1.2, 3
+    s = B / n
+    nx, nz = int(W / B), int(H / B)
+    for j in range(nz):
+        for i in range(nx):
+            cx, cz = -W / 2 + (i + 0.5) * B, (j + 0.5) * B
+            horiz = (i + j) % 2 == 0
+            for k in range(n):
+                c = cols[(k + (0 if horiz else 2) + rnd.randrange(2)) % 4]
+                off = (k - (n - 1) / 2) * s
+                if horiz:
+                    sz, ctr = (B - 0.06, 0.12, s - 0.06), (cx, -0.05, cz + off)
+                else:
+                    sz, ctr = (s - 0.06, 0.12, B - 0.06), (cx + off, -0.05, cz)
+                box(f"R{j}_{i}_{k}", sz, ctr, c, root, bevel=0.025)
+    join_by_material(root)
+
+
+def leafy_plant(root):
+    cyl("Pot", 0.7, 1.0, (0, 0, 0.5), M("terracotta", "#c8643a", 0.8), root, segs=16, bevel=0.06, radius2=0.9)
+    cyl("PotRim", 0.95, 0.2, (0, 0, 1.02), M("terracotta2", "#b5562f", 0.8), root, segs=16, bevel=0.05)
+    leaf = [M("leaf_a", "#2f8a7a", 0.85), M("leaf_b", "#3fa38f", 0.85), M("leaf_c", "#24705f", 0.85)]
+    import random
+    rnd = random.Random(3)
+    for i in range(15):
+        az = i * 137.5
+        h = 1.6 + (i % 5) * 0.9 + rnd.uniform(0, 0.4)
+        r = 0.25 + 0.12 * (i % 4)
+        x, y = r * math.cos(math.radians(az)), r * math.sin(math.radians(az))
+        sculpt(f"Leaf{i}", [("ball", (0.9, 0.5, 1.9), (x * 2.2, y * 2.2, h + 0.6), (rnd.uniform(-25, 25), rnd.uniform(-25, 25), az))],
+               leaf[i % 3], root, voxel=0.05, smooth=4, decimate=0.5)
+
+
+def green_mic(root):
+    box("MicHandle", (0.2, 0.2, 0.95), (0, -0.5, 0.2), M("michandle", "#1b1c22", 0.5), root, bevel=0.06)
+    box("MicBand", (0.3, 0.3, 0.1), (0, -0.5, 0.62), M("micband", "#2a2b31", 0.4, 0.4), root, bevel=0.03)
+    box("MicHead", (0.5, 0.44, 0.56), (0, -0.5, 0.92), M("micfoam", "#2e9e52", 0.95), root, bevel=0.14)
+
+
+ITEMS = {"flag_pole": flag_pole, "bunting_gw": bunting_gw, "plant_pot": plant_pot, "cricket_bat": cricket_bat,
+         "woven_wall": woven_wall, "leafy_plant": leafy_plant, "green_mic": green_mic}
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)

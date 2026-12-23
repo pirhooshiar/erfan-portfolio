@@ -1,0 +1,59 @@
+{
+ "id": "grape_white",
+ "name": "White-hair kid",
+ "series": "meme_grape",
+ "look": "Brown skin, white hair swept up, red tee with a black collar, dark slacks. Angry and shouty.",
+ "build": {
+  "scale": 0.8,
+  "body": {
+   "soft": true,
+   "shoes": "flat",
+   "legs": "long",
+   "cuffs": false,
+   "head": 1.12
+  },
+  "hair": {
+   "style": "anime_up"
+  },
+  "garments": [],
+  "accessories": []
+ },
+ "wear": {
+  "skin": "#8d5a3a",
+  "hair": "#eeeeea",
+  "hairTip": null,
+  "hairRough": 0.7,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "tee",
+   "color": "#d0262c",
+   "trim": "#16161a",
+   "cuff": "#d0262c",
+   "graphic": null
+  },
+  "pants": {
+   "style": "slacks",
+   "color": "#2a2d36",
+   "hem": "#2a2d36"
+  },
+  "shoes": {
+   "color": "#18191d",
+   "sole": "#2a2b30",
+   "toe": "#18191d",
+   "stripe": "#18191d",
+   "lace": "#18191d"
+  },
+  "face": {
+   "anime": true,
+   "iris": "#3a2416",
+   "freckles": false,
+   "lashes": false
+  }
+ },
+ "faces": {
+  "neutral": "neutral",
+  "happy": "happy",
+  "angry": "angry"
+ }
+}

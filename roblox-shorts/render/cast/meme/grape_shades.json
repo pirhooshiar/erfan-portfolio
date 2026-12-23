@@ -1,0 +1,65 @@
+{
+ "id": "grape_shades",
+ "name": "Sunglasses kid",
+ "series": "meme_grape",
+ "look": "Tan skin, messy black hair, dark round-ish sunglasses over the eyes, light blue tee, dark slacks. Grumpy.",
+ "build": {
+  "scale": 0.8,
+  "body": {
+   "soft": true,
+   "shoes": "flat",
+   "legs": "long",
+   "cuffs": false,
+   "head": 1.12
+  },
+  "hair": {
+   "style": "fluffy_undercut"
+  },
+  "garments": [],
+  "accessories": [
+   {
+    "type": "sunglasses",
+    "up": false,
+    "color": "#111216"
+   }
+  ]
+ },
+ "wear": {
+  "skin": "#b47a50",
+  "hair": "#17120e",
+  "hairTip": null,
+  "hairRough": 0.7,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "tee",
+   "color": "#6aa6dc",
+   "trim": "#3f78b0",
+   "cuff": "#6aa6dc",
+   "graphic": null
+  },
+  "pants": {
+   "style": "slacks",
+   "color": "#2a2d36",
+   "hem": "#2a2d36"
+  },
+  "shoes": {
+   "color": "#18191d",
+   "sole": "#2a2b30",
+   "toe": "#18191d",
+   "stripe": "#18191d",
+   "lace": "#18191d"
+  },
+  "face": {
+   "anime": true,
+   "iris": "#3a2416",
+   "freckles": false,
+   "lashes": false
+  }
+ },
+ "faces": {
+  "neutral": "neutral",
+  "happy": "happy",
+  "angry": "angry"
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "id": "grape_glasses",
+ "name": "Glasses kid",
+ "series": "meme_grape",
+ "look": "Tan skin, swept black hair, round glasses, royal-blue tee, dark slacks. Stammers.",
+ "build": {
+  "scale": 0.8,
+  "body": {
+   "soft": true,
+   "shoes": "flat",
+   "legs": "long",
+   "cuffs": false,
+   "head": 1.12
+  },
+  "hair": {
+   "style": "fluffy_swept"
+  },
+  "garments": [],
+  "accessories": [
+   {
+    "type": "glasses_round",
+    "color": "#2b2b33"
+   }
+  ]
+ },
+ "wear": {
+  "skin": "#bb8458",
+  "hair": "#17120e",
+  "hairTip": null,
+  "hairRough": 0.7,
+  "acc": "#f2f2f2",
+  "acc2": "#1b1c22",
+  "top": {
+   "style": "tee",
+   "color": "#3a4fc4",
+   "trim": "#1d2a7a",
+   "cuff": "#3a4fc4",
+   "graphic": null
+  },
+  "pants": {
+   "style": "slacks",
+   "color": "#2a2d36",
+   "hem": "#2a2d36"
+  },
+  "shoes": {
+   "color": "#18191d",
+   "sole": "#2a2b30",
+   "toe": "#18191d",
+   "stripe": "#18191d",
+   "lace": "#18191d"
+  },
+  "face": {
+   "anime": true,
+   "iris": "#3a2416",
+   "freckles": false,
+   "lashes": false
+  }
+ },
+ "faces": {
+  "neutral": "neutral",
+  "happy": "happy",
+  "angry": "angry"
+ }
+}
