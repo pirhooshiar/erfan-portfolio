@@ -1,0 +1,178 @@
+{
+ "name": "wh01_banged",
+ "duration": 1.64,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "house/street",
+ "light": "frost_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 45.78,
+ "t_end": 47.12,
+ "saturation": 0.1,
+ "setStrip": "^(J_sb_bulb|J_hs_bulb_warm|J_hs_winlit|J_p4_bulb|Over\\d+B|ChBellOpen|PathLampB)",
+ "lights": [
+  {
+   "pos": [
+    0,
+    14,
+    30
+   ],
+   "color": "#7aa8ff",
+   "intensity": 34,
+   "dist": 70
+  },
+  {
+   "pos": [
+    0,
+    4,
+    205
+   ],
+   "color": "#8ab4ff",
+   "intensity": 34,
+   "dist": 46
+  },
+  {
+   "pos": [
+    0,
+    30,
+    240
+   ],
+   "color": "#9fe0ff",
+   "intensity": 60,
+   "dist": 90
+  },
+  {
+   "pos": [
+    0,
+    6.0,
+    -1.0
+   ],
+   "color": "#fff0c8",
+   "intensity": 26,
+   "dist": 12
+  }
+ ],
+ "actors": [
+  {
+   "id": "mom",
+   "asset": "frost/theo_mom_puffer",
+   "wear": {
+    "skin": "#c68b62",
+    "hair": "#1d2440",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "cardigan",
+     "color": "#9db89a",
+     "pattern": "knit",
+     "shirt": "#ffffff",
+     "button": "#e8dcc0",
+     "cuff": "#8aa687"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3f4a63"
+    },
+    "shoes": {
+     "color": "#6b4630",
+     "sole": "#2b1d14",
+     "toe": "#7a5238",
+     "stripe": "#3a281b",
+     "lace": "#3a281b"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": true,
+     "tired": false
+    }
+   },
+   "pos": [
+    0.6,
+    0.8,
+    -2.2
+   ],
+   "rotY": -180,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "knock"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 0
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "sweat_nervous"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     6.0,
+     4.4,
+     10.0
+    ],
+    "target": [
+     0.6,
+     4.4,
+     -3.0
+    ],
+    "fov": 46,
+    "roll": 0
+   },
+   {
+    "t": 1.64,
+    "pos": [
+     5.62,
+     4.4,
+     9.08
+    ],
+    "target": [
+     0.6,
+     4.4,
+     -3.0
+    ],
+    "fov": 46,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.1,
+  "shake": [
+   {
+    "t": 0.56,
+    "amp": 0.12,
+    "dur": 0.3
+   },
+   {
+    "t": 0.8600000000000001,
+    "amp": 0.12,
+    "dur": 0.3
+   }
+  ],
+  "bokeh": 0
+ },
+ "qc": {
+  "ignore": [
+   "face_back"
+  ]
+ }
+}

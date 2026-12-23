@@ -1,0 +1,154 @@
+{
+ "name": "wp04_brows",
+ "duration": 1.42,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "house/street",
+ "light": "golden_hour",
+ "ground": false,
+ "dress": false,
+ "t_start": 97.24,
+ "t_end": 98.36,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    8,
+    4
+   ],
+   "color": "#fff4e0",
+   "intensity": 10,
+   "dist": 20
+  }
+ ],
+ "actors": [
+  {
+   "id": "grandpa",
+   "asset": "frost/grandpa_frost",
+   "wear": {
+    "skin": "#e8b896",
+    "hair": "#eeeeee",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#b8443a",
+     "trim": "#9a3a30"
+    },
+    "pants": {
+     "style": "slacks",
+     "color": "#7a6f62"
+    },
+    "shoes": {
+     "color": "#5a3a26",
+     "sole": "#2b1d14",
+     "toe": "#6b4630",
+     "stripe": "#3a281b",
+     "lace": "#3a281b"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false,
+     "glasses": false,
+     "mustache": "#f1f1f1"
+    }
+   },
+   "pos": [
+    3.0,
+    0.0,
+    6.0
+   ],
+   "rotY": 0,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "hands_hips"
+    }
+   ],
+   "props": [
+    {
+     "asset": "frost/brow_frost",
+     "on": "Head",
+     "offset": [
+      0,
+      0.98,
+      0.9
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "size": 0.7
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "smile_small"
+    }
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.2,
+   "pos": [
+    3.0,
+    5.6,
+    6.9
+   ],
+   "color": "#dff6ff",
+   "n": 14,
+   "size": 0.08,
+   "spread": 0.6,
+   "life": 0.8
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "grandpa.Head",
+    "off": [
+     0.0,
+     0.55,
+     0
+    ],
+    "orbit": [
+     5,
+     -5.0,
+     4.4
+    ],
+    "fov": 40
+   },
+   {
+    "t": 1.42,
+    "look": "grandpa.Head",
+    "off": [
+     0.0,
+     0.55,
+     0
+    ],
+    "orbit": [
+     5,
+     -5.0,
+     3.6000000000000005
+    ],
+    "fov": 40,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.04,
+  "focus": "grandpa.Head",
+  "bokeh": 0
+ }
+}

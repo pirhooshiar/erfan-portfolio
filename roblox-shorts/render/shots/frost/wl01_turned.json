@@ -1,0 +1,203 @@
+{
+ "name": "wl01_turned",
+ "duration": 1.5,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "house/street",
+ "light": "frost_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 67.68,
+ "t_end": 68.88,
+ "saturation": 0.1,
+ "setStrip": "^(J_sb_bulb|J_hs_bulb_warm|J_hs_winlit|J_p4_bulb|Over\\d+B|ChBellOpen|PathLampB)",
+ "lights": [
+  {
+   "pos": [
+    0,
+    14,
+    30
+   ],
+   "color": "#7aa8ff",
+   "intensity": 34,
+   "dist": 70
+  },
+  {
+   "pos": [
+    0,
+    4,
+    205
+   ],
+   "color": "#8ab4ff",
+   "intensity": 34,
+   "dist": 46
+  },
+  {
+   "pos": [
+    0,
+    30,
+    240
+   ],
+   "color": "#9fe0ff",
+   "intensity": 60,
+   "dist": 90
+  },
+  {
+   "pos": [
+    3.6,
+    -26.76,
+    205.5
+   ],
+   "color": "#fff0c8",
+   "intensity": 40,
+   "dist": 12
+  }
+ ],
+ "props": [
+  {
+   "id": "bus",
+   "asset": "frost/bus_stop",
+   "pos": [
+    9.5,
+    -29.76,
+    204.0
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "id": "shadow",
+   "asset": "frost/shadow",
+   "pos": [
+    0,
+    -29.7,
+    216
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ],
+   "size": 1.5
+  },
+  {
+   "id": "fm",
+   "asset": "frost/frost_man",
+   "pos": [
+    0.0,
+    -29.76,
+    224.0
+   ],
+   "rot": [
+    0,
+    110,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0.0,
+      -29.76,
+      224.0
+     ],
+     "rot": [
+      0,
+      110,
+      0
+     ]
+    },
+    {
+     "t": 0.62,
+     "pos": [
+      0.0,
+      -29.76,
+      224.0
+     ],
+     "rot": [
+      0,
+      110,
+      0
+     ]
+    },
+    {
+     "t": 1.32,
+     "pos": [
+      0.0,
+      -29.76,
+      224.0
+     ],
+     "rot": [
+      0,
+      200,
+      0
+     ]
+    },
+    {
+     "t": 1.5,
+     "pos": [
+      0.0,
+      -29.76,
+      224.0
+     ],
+     "rot": [
+      0,
+      196,
+      0
+     ]
+    }
+   ],
+   "size": 1.5
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -4.0,
+     -26.8,
+     194.0
+    ],
+    "target": [
+     0,
+     14.24,
+     224.0
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 1.5,
+    "pos": [
+     -3.84,
+     -25.19,
+     195.18
+    ],
+    "target": [
+     0.0,
+     14.24,
+     224.0
+    ],
+    "fov": 50,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.06,
+  "shake": [
+   {
+    "t": 1.1199999999999999,
+    "amp": 0.15,
+    "dur": 0.4
+   }
+  ],
+  "bokeh": 0
+ }
+}

@@ -1,0 +1,303 @@
+{
+ "name": "wn06_saving",
+ "duration": 1.1,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "house/street",
+ "light": "frost_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 88.38,
+ "t_end": 89.18,
+ "saturation": 0.1,
+ "setStrip": "^(J_sb_bulb|J_hs_bulb_warm|J_hs_winlit|J_p4_bulb|Over\\d+B|ChBellOpen|PathLampB)",
+ "lights": [
+  {
+   "pos": [
+    0,
+    14,
+    30
+   ],
+   "color": "#7aa8ff",
+   "intensity": 34,
+   "dist": 70
+  },
+  {
+   "pos": [
+    0,
+    4,
+    205
+   ],
+   "color": "#8ab4ff",
+   "intensity": 34,
+   "dist": 46
+  },
+  {
+   "pos": [
+    0,
+    30,
+    240
+   ],
+   "color": "#9fe0ff",
+   "intensity": 60,
+   "dist": 90
+  },
+  {
+   "pos": [
+    -10.0,
+    0.48,
+    36.0
+   ],
+   "color": "#8fe0ff",
+   "intensity": 26.0,
+   "dist": 14,
+   "accent": true
+  },
+  {
+   "pos": [
+    10.0,
+    -3.04,
+    58.0
+   ],
+   "color": "#8fe0ff",
+   "intensity": 26.0,
+   "dist": 14
+  },
+  {
+   "pos": [
+    -11.0,
+    -7.2,
+    84.0
+   ],
+   "color": "#8fe0ff",
+   "intensity": 26.0,
+   "dist": 14
+  },
+  {
+   "pos": [
+    9.0,
+    -11.36,
+    110.0
+   ],
+   "color": "#8fe0ff",
+   "intensity": 26.0,
+   "dist": 14,
+   "accent": true
+  },
+  {
+   "pos": [
+    -10.0,
+    -15.52,
+    136.0
+   ],
+   "color": "#8fe0ff",
+   "intensity": 26.0,
+   "dist": 14,
+   "accent": true
+  },
+  {
+   "pos": [
+    11.0,
+    -19.36,
+    160.0
+   ],
+   "color": "#8fe0ff",
+   "intensity": 26.0,
+   "dist": 14,
+   "accent": true
+  },
+  {
+   "pos": [
+    -9.0,
+    -22.88,
+    182.0
+   ],
+   "color": "#8fe0ff",
+   "intensity": 26.0,
+   "dist": 14,
+   "accent": true
+  },
+  {
+   "pos": [
+    -14.0,
+    2.72,
+    22.0
+   ],
+   "color": "#8fe0ff",
+   "intensity": 26.0,
+   "dist": 14,
+   "accent": true
+  },
+  {
+   "pos": [
+    14.0,
+    4.0,
+    8.0
+   ],
+   "color": "#8fe0ff",
+   "intensity": 26.0,
+   "dist": 14,
+   "accent": true
+  }
+ ],
+ "props": [
+  {
+   "id": "fm",
+   "asset": "frost/frost_man",
+   "pos": [
+    0.0,
+    -29.76,
+    224.0
+   ],
+   "rot": [
+    0.0,
+    180,
+    0
+   ],
+   "size": 1.5
+  },
+  {
+   "id": "dome",
+   "asset": "frost/ice_dome",
+   "pos": [
+    2.6,
+    -29.76,
+    204.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1.25
+  },
+  {
+   "id": "dm4",
+   "asset": "frost/ice_dome",
+   "pos": [
+    -10.0,
+    -19.52,
+    136.0
+   ],
+   "rot": [
+    0,
+    92,
+    0
+   ],
+   "size": 1.0
+  },
+  {
+   "id": "dm5",
+   "asset": "frost/ice_dome",
+   "pos": [
+    11.0,
+    -23.36,
+    160.0
+   ],
+   "rot": [
+    0,
+    115,
+    0
+   ],
+   "size": 1.0
+  },
+  {
+   "id": "dm6",
+   "asset": "frost/ice_dome",
+   "pos": [
+    -9.0,
+    -26.88,
+    182.0
+   ],
+   "rot": [
+    0,
+    138,
+    0
+   ],
+   "size": 1.0
+  },
+  {
+   "id": "snow",
+   "asset": "sbx/storm_rush",
+   "pos": [
+    0,
+    20,
+    200
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      20,
+      200
+     ]
+    },
+    {
+     "t": 1.1,
+     "pos": [
+      0,
+      10.1,
+      203.3
+     ],
+     "ease": "linear"
+    }
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.1,
+   "pos": [
+    2.6,
+    -23.76,
+    204.8
+   ],
+   "color": "#bfefff",
+   "n": 30,
+   "size": 0.3,
+   "spread": 4.0,
+   "life": 1.2
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -20.0,
+     8.24,
+     150.0
+    ],
+    "target": [
+     0,
+     -19.76,
+     206.0
+    ],
+    "fov": 52,
+    "roll": 0
+   },
+   {
+    "t": 1.1,
+    "pos": [
+     -19.09,
+     6.96,
+     152.56
+    ],
+    "target": [
+     0.0,
+     -19.76,
+     206.0
+    ],
+    "fov": 52,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.04,
+  "bokeh": 0
+ }
+}

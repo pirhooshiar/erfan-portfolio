@@ -1,0 +1,162 @@
+{
+ "name": "wh05_footsteps",
+ "duration": 1.68,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "house/street",
+ "light": "frost_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 51.36,
+ "t_end": 52.74,
+ "saturation": 0.1,
+ "setStrip": "^(J_sb_bulb|J_hs_bulb_warm|J_hs_winlit|J_p4_bulb|Over\\d+B|ChBellOpen|PathLampB)",
+ "lights": [
+  {
+   "pos": [
+    0,
+    14,
+    30
+   ],
+   "color": "#7aa8ff",
+   "intensity": 34,
+   "dist": 70
+  },
+  {
+   "pos": [
+    0,
+    4,
+    205
+   ],
+   "color": "#8ab4ff",
+   "intensity": 34,
+   "dist": 46
+  },
+  {
+   "pos": [
+    0,
+    30,
+    240
+   ],
+   "color": "#9fe0ff",
+   "intensity": 60,
+   "dist": 90
+  }
+ ],
+ "props": [
+  {
+   "id": "bus",
+   "asset": "frost/bus_stop",
+   "pos": [
+    9.5,
+    -29.76,
+    204.0
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "id": "fp0",
+   "asset": "frost/footprint",
+   "pos": [
+    9.0,
+    -29.66,
+    228
+   ],
+   "rot": [
+    0.0,
+    168,
+    0
+   ],
+   "size": 1.6
+  },
+  {
+   "id": "fp1",
+   "asset": "frost/footprint",
+   "pos": [
+    15.0,
+    -29.66,
+    214
+   ],
+   "rot": [
+    0.0,
+    192,
+    0
+   ],
+   "size": 1.6
+  },
+  {
+   "id": "fp2",
+   "asset": "frost/footprint",
+   "pos": [
+    9.0,
+    -29.66,
+    200
+   ],
+   "rot": [
+    0.0,
+    168,
+    0
+   ],
+   "size": 1.6
+  },
+  {
+   "id": "fp3",
+   "asset": "frost/footprint",
+   "pos": [
+    15.0,
+    -27.42,
+    186
+   ],
+   "rot": [
+    -9.1,
+    192,
+    0
+   ],
+   "size": 1.6
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     0.0,
+     -14.8,
+     194.0
+    ],
+    "target": [
+     11,
+     -29.76,
+     216
+    ],
+    "fov": 48,
+    "roll": 0
+   },
+   {
+    "t": 1.68,
+    "pos": [
+     0.76,
+     -15.84,
+     195.53
+    ],
+    "target": [
+     11.0,
+     -29.76,
+     216.0
+    ],
+    "fov": 48,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.05,
+  "bokeh": 0
+ }
+}

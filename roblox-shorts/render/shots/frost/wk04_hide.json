@@ -1,0 +1,261 @@
+{
+ "name": "wk04_hide",
+ "duration": 1.4,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "house/street",
+ "light": "frost_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 66.58,
+ "t_end": 67.68,
+ "saturation": 0.1,
+ "setStrip": "^(J_sb_bulb|J_hs_bulb_warm|J_hs_winlit|J_p4_bulb|Over\\d+B|ChBellOpen|PathLampB)",
+ "lights": [
+  {
+   "pos": [
+    0,
+    14,
+    30
+   ],
+   "color": "#7aa8ff",
+   "intensity": 34,
+   "dist": 70
+  },
+  {
+   "pos": [
+    0,
+    4,
+    205
+   ],
+   "color": "#8ab4ff",
+   "intensity": 34,
+   "dist": 46
+  },
+  {
+   "pos": [
+    0,
+    30,
+    240
+   ],
+   "color": "#9fe0ff",
+   "intensity": 60,
+   "dist": 90
+  },
+  {
+   "pos": [
+    3.6,
+    -26.76,
+    205.5
+   ],
+   "color": "#fff0c8",
+   "intensity": 40,
+   "dist": 12
+  }
+ ],
+ "props": [
+  {
+   "id": "bus",
+   "asset": "frost/bus_stop",
+   "pos": [
+    9.5,
+    -29.76,
+    204.0
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "id": "shadow",
+   "asset": "frost/shadow",
+   "pos": [
+    0,
+    -29.7,
+    216
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ],
+   "size": 1.5
+  },
+  {
+   "id": "fm",
+   "asset": "frost/frost_man",
+   "pos": [
+    0.0,
+    -29.76,
+    224.0
+   ],
+   "rot": [
+    0.0,
+    110,
+    0
+   ],
+   "size": 1.5
+  }
+ ],
+ "actors": [
+  {
+   "id": "kai",
+   "asset": "frost/kai_tee",
+   "wear": {
+    "skin": "#e9b48f",
+    "hair": "#eef0f4",
+    "hairTip": "#c9d4e6",
+    "hairRough": 0.7,
+    "acc": "#f08a1e",
+    "acc2": "#17181d",
+    "top": {
+     "style": "tee",
+     "color": "#f4f4f2",
+     "trim": "#e6e6e2"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#2c313b",
+     "hem": "#2a2f38"
+    },
+    "shoes": {
+     "color": "#f08a1e",
+     "sole": "#f6f2ea",
+     "toe": "#ff9d3a",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#3a4a6a",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    2.0,
+    -29.76,
+    204.4
+   ],
+   "rotY": 140,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cross_arms"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "sweat_nervous"
+    }
+   ]
+  },
+  {
+   "id": "theo",
+   "asset": "frost/theo_wrapped",
+   "wear": {
+    "skin": "#c68b62",
+    "hair": "#1c2650",
+    "hairTip": "#3f8cff",
+    "hairRough": 0.7,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#ffffff",
+     "trim": "#f2f2f2"
+    },
+    "pants": {
+     "style": "cargo",
+     "color": "#e9c98a"
+    },
+    "shoes": {
+     "color": "#1d1e24",
+     "sole": "#ffffff",
+     "toe": "#2a2b31",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#2f5fb0",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    4.6,
+    -31.19,
+    207.0
+   ],
+   "rotY": -160,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "sit_hug"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "shocked_big"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -4.0,
+     -25.08,
+     192.0
+    ],
+    "target": [
+     2.0,
+     -21.76,
+     214.0
+    ],
+    "fov": 52,
+    "roll": 0
+   },
+   {
+    "t": 1.4,
+    "pos": [
+     -3.74,
+     -24.94,
+     192.95
+    ],
+    "target": [
+     2.0,
+     -21.76,
+     214.0
+    ],
+    "fov": 52,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.08,
+  "bokeh": 0
+ },
+ "qc": {
+  "hug": [
+   [
+    "kai",
+    "theo"
+   ]
+  ]
+ }
+}

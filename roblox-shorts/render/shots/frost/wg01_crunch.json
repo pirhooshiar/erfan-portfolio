@@ -1,0 +1,159 @@
+{
+ "name": "wg01_crunch",
+ "duration": 0.86,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "house/street",
+ "light": "frost_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 42.86,
+ "t_end": 43.42,
+ "saturation": 0.1,
+ "setStrip": "^(J_sb_bulb|J_hs_bulb_warm|J_hs_winlit|J_p4_bulb|Over\\d+B|ChBellOpen|PathLampB)",
+ "lights": [
+  {
+   "pos": [
+    0,
+    14,
+    30
+   ],
+   "color": "#7aa8ff",
+   "intensity": 34,
+   "dist": 70
+  },
+  {
+   "pos": [
+    0,
+    4,
+    205
+   ],
+   "color": "#8ab4ff",
+   "intensity": 34,
+   "dist": 46
+  },
+  {
+   "pos": [
+    0,
+    30,
+    240
+   ],
+   "color": "#9fe0ff",
+   "intensity": 60,
+   "dist": 90
+  }
+ ],
+ "props": [
+  {
+   "id": "fp0",
+   "asset": "frost/footprint",
+   "pos": [
+    14,
+    -29.02,
+    196
+   ],
+   "rot": [
+    -9.1,
+    160,
+    0
+   ],
+   "size": 1.6,
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      14,
+      -80.0,
+      196
+     ],
+     "rot": [
+      -9.1,
+      160,
+      0
+     ]
+    },
+    {
+     "t": 0.05,
+     "pos": [
+      14,
+      -29.02,
+      196
+     ],
+     "rot": [
+      -9.1,
+      160,
+      0
+     ],
+     "cut": true
+    }
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.05,
+   "pos": [
+    14,
+    -28.12,
+    196
+   ],
+   "color": "#eef6ff",
+   "n": 40,
+   "size": 0.4,
+   "spread": 4.0,
+   "life": 1.0
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     4.0,
+     -20.2,
+     184.0
+    ],
+    "target": [
+     13,
+     -29.28,
+     197
+    ],
+    "fov": 46,
+    "roll": 0
+   },
+   {
+    "t": 0.86,
+    "pos": [
+     4.3,
+     -20.5,
+     184.43
+    ],
+    "target": [
+     13.0,
+     -29.28,
+     197.0
+    ],
+    "fov": 46,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.05,
+  "shake": [
+   {
+    "t": 0.04,
+    "amp": 0.35,
+    "dur": 0.45
+   }
+  ],
+  "bokeh": 0
+ },
+ "qc": {
+  "ignore": [
+   "empty_frame"
+  ]
+ }
+}

@@ -1,0 +1,130 @@
+{
+ "name": "wa04_snow",
+ "duration": 1.28,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "house/street",
+ "light": "frost_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 3.48,
+ "t_end": 4.46,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    6.6,
+    -2.0
+   ],
+   "color": "#ffd8a0",
+   "intensity": 28,
+   "dist": 16
+  },
+  {
+   "pos": [
+    0,
+    16,
+    30
+   ],
+   "color": "#6a8aff",
+   "intensity": 30,
+   "dist": 60
+  },
+  {
+   "pos": [
+    0,
+    12,
+    90
+   ],
+   "color": "#5a6aff",
+   "intensity": 30,
+   "dist": 80
+  }
+ ],
+ "props": [
+  {
+   "id": "fm",
+   "asset": "frost/frost_man",
+   "pos": [
+    0,
+    -29.76,
+    268
+   ],
+   "rot": [
+    0.0,
+    180,
+    0
+   ],
+   "size": 1.6
+  },
+  {
+   "id": "snow",
+   "asset": "sbx/snow_rush",
+   "pos": [
+    0,
+    10,
+    240
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      10,
+      240
+     ]
+    },
+    {
+     "t": 1.28,
+     "pos": [
+      0,
+      6.16,
+      240
+     ],
+     "ease": "linear"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     14.0,
+     2.8,
+     218.0
+    ],
+    "target": [
+     0,
+     22.8,
+     268
+    ],
+    "fov": 46,
+    "roll": 0
+   },
+   {
+    "t": 1.28,
+    "pos": [
+     12.99,
+     6.24,
+     221.59
+    ],
+    "target": [
+     0.0,
+     24.8,
+     268.0
+    ],
+    "fov": 46,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.06,
+  "bokeh": 0
+ }
+}

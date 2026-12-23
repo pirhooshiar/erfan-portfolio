@@ -1,0 +1,130 @@
+{
+ "name": "wh04_busstop",
+ "duration": 1.94,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "house/street",
+ "light": "frost_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 49.72,
+ "t_end": 51.36,
+ "saturation": 0.1,
+ "setStrip": "^(J_sb_bulb|J_hs_bulb_warm|J_hs_winlit|J_p4_bulb|Over\\d+B|ChBellOpen|PathLampB)",
+ "lights": [
+  {
+   "pos": [
+    0,
+    14,
+    30
+   ],
+   "color": "#7aa8ff",
+   "intensity": 34,
+   "dist": 70
+  },
+  {
+   "pos": [
+    0,
+    4,
+    205
+   ],
+   "color": "#8ab4ff",
+   "intensity": 34,
+   "dist": 46
+  },
+  {
+   "pos": [
+    0,
+    30,
+    240
+   ],
+   "color": "#9fe0ff",
+   "intensity": 60,
+   "dist": 90
+  }
+ ],
+ "props": [
+  {
+   "id": "bus",
+   "asset": "frost/bus_stop",
+   "pos": [
+    9.5,
+    -29.76,
+    204.0
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "id": "snow",
+   "asset": "sbx/snow_rush",
+   "pos": [
+    0,
+    10,
+    120
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      10,
+      120
+     ]
+    },
+    {
+     "t": 1.94,
+     "pos": [
+      0,
+      4.18,
+      120
+     ],
+     "ease": "linear"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     0.0,
+     9.0,
+     10.0
+    ],
+    "target": [
+     4,
+     -27.76,
+     200
+    ],
+    "fov": 46,
+    "roll": 0
+   },
+   {
+    "t": 1.94,
+    "pos": [
+     0.1,
+     8.05,
+     14.91
+    ],
+    "target": [
+     4.0,
+     -27.76,
+     200.0
+    ],
+    "fov": 46,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.05,
+  "bokeh": 0
+ }
+}

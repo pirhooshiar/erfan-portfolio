@@ -1,0 +1,251 @@
+{
+ "name": "wi02_ran",
+ "duration": 0.92,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "house/street",
+ "light": "frost_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 53.6,
+ "t_end": 54.22,
+ "saturation": 0.1,
+ "setStrip": "^(J_sb_bulb|J_hs_bulb_warm|J_hs_winlit|J_p4_bulb|Over\\d+B|ChBellOpen|PathLampB)",
+ "lights": [
+  {
+   "pos": [
+    0,
+    14,
+    30
+   ],
+   "color": "#7aa8ff",
+   "intensity": 34,
+   "dist": 70
+  },
+  {
+   "pos": [
+    0,
+    4,
+    205
+   ],
+   "color": "#8ab4ff",
+   "intensity": 34,
+   "dist": 46
+  },
+  {
+   "pos": [
+    0,
+    30,
+    240
+   ],
+   "color": "#9fe0ff",
+   "intensity": 60,
+   "dist": 90
+  },
+  {
+   "pos": [
+    -1.5,
+    1.84,
+    40
+   ],
+   "color": "#fff0c8",
+   "intensity": 30,
+   "dist": 16,
+   "accent": true
+  }
+ ],
+ "props": [
+  {
+   "id": "snow",
+   "asset": "sbx/snow_rush",
+   "pos": [
+    0,
+    10,
+    40
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      10,
+      40
+     ]
+    },
+    {
+     "t": 0.92,
+     "pos": [
+      0,
+      7.24,
+      40
+     ],
+     "ease": "linear"
+    }
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "kai",
+   "asset": "frost/kai_puffer",
+   "wear": {
+    "skin": "#e9b48f",
+    "hair": "#eef0f4",
+    "hairTip": "#c9d4e6",
+    "hairRough": 0.7,
+    "acc": "#f08a1e",
+    "acc2": "#17181d",
+    "top": {
+     "style": "tee",
+     "color": "#f4f4f2",
+     "trim": "#e6e6e2"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#2c313b",
+     "hem": "#2a2f38"
+    },
+    "shoes": {
+     "color": "#f08a1e",
+     "sole": "#f6f2ea",
+     "toe": "#ff9d3a",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#3a4a6a",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -1.5,
+    -1.6,
+    24.0
+   ],
+   "rotY": 0,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "run"
+    }
+   ],
+   "move": [
+    {
+     "t": -1,
+     "pos": [
+      -1.5,
+      -1.6,
+      24.0
+     ],
+     "rotY": 0
+    },
+    {
+     "t": 0.0,
+     "pos": [
+      -1.5,
+      -1.6,
+      24.0
+     ],
+     "rotY": 0
+    },
+    {
+     "t": 2.92,
+     "pos": [
+      -1.5,
+      -7.36,
+      60.0
+     ],
+     "rotY": 0
+    },
+    {
+     "t": 99,
+     "pos": [
+      -1.5,
+      -7.36,
+      60.0
+     ],
+     "rotY": 0
+    }
+   ],
+   "props": [
+    {
+     "asset": "frost/flashlight",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -2.0,
+      0.35
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "asset": "frost/beam",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -2.0,
+      1.3
+     ],
+     "rot": [
+      -90,
+      0,
+      0
+     ]
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "fired_up"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     6.0,
+     0.48,
+     36.0
+    ],
+    "target": [
+     -1.5,
+     1.08,
+     26.0
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 0.92,
+    "pos": [
+     5.0,
+     -1.12,
+     46.0
+    ],
+    "target": [
+     -1.5,
+     -0.52,
+     36.0
+    ],
+    "fov": 50,
+    "roll": 0
+   }
+  ],
+  "handheld": 0.12,
+  "bokeh": 0
+ }
+}

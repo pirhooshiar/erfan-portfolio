@@ -1,0 +1,350 @@
+{
+ "name": "wn02_domes",
+ "duration": 1.82,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "house/street",
+ "light": "frost_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 82.52,
+ "t_end": 84.04,
+ "saturation": 0.1,
+ "setStrip": "^(J_sb_bulb|J_hs_bulb_warm|J_hs_winlit|J_p4_bulb|Over\\d+B|ChBellOpen|PathLampB)",
+ "lights": [
+  {
+   "pos": [
+    0,
+    14,
+    30
+   ],
+   "color": "#7aa8ff",
+   "intensity": 34,
+   "dist": 70
+  },
+  {
+   "pos": [
+    0,
+    4,
+    205
+   ],
+   "color": "#8ab4ff",
+   "intensity": 34,
+   "dist": 46
+  },
+  {
+   "pos": [
+    0,
+    30,
+    240
+   ],
+   "color": "#9fe0ff",
+   "intensity": 60,
+   "dist": 90
+  },
+  {
+   "pos": [
+    -10.0,
+    0.48,
+    36.0
+   ],
+   "color": "#8fe0ff",
+   "intensity": 26.0,
+   "dist": 14,
+   "accent": true
+  },
+  {
+   "pos": [
+    10.0,
+    -3.04,
+    58.0
+   ],
+   "color": "#8fe0ff",
+   "intensity": 26.0,
+   "dist": 14
+  },
+  {
+   "pos": [
+    -11.0,
+    -7.2,
+    84.0
+   ],
+   "color": "#8fe0ff",
+   "intensity": 26.0,
+   "dist": 14
+  },
+  {
+   "pos": [
+    9.0,
+    -11.36,
+    110.0
+   ],
+   "color": "#8fe0ff",
+   "intensity": 26.0,
+   "dist": 14,
+   "accent": true
+  },
+  {
+   "pos": [
+    -10.0,
+    -15.52,
+    136.0
+   ],
+   "color": "#8fe0ff",
+   "intensity": 26.0,
+   "dist": 14,
+   "accent": true
+  },
+  {
+   "pos": [
+    11.0,
+    -19.36,
+    160.0
+   ],
+   "color": "#8fe0ff",
+   "intensity": 26.0,
+   "dist": 14,
+   "accent": true
+  },
+  {
+   "pos": [
+    -9.0,
+    -22.88,
+    182.0
+   ],
+   "color": "#8fe0ff",
+   "intensity": 26.0,
+   "dist": 14,
+   "accent": true
+  },
+  {
+   "pos": [
+    -14.0,
+    2.72,
+    22.0
+   ],
+   "color": "#8fe0ff",
+   "intensity": 26.0,
+   "dist": 14,
+   "accent": true
+  },
+  {
+   "pos": [
+    14.0,
+    4.0,
+    8.0
+   ],
+   "color": "#8fe0ff",
+   "intensity": 26.0,
+   "dist": 14,
+   "accent": true
+  }
+ ],
+ "props": [
+  {
+   "id": "dm0",
+   "asset": "frost/ice_dome",
+   "pos": [
+    -10.0,
+    -3.52,
+    36.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1.0
+  },
+  {
+   "id": "dm1",
+   "asset": "frost/ice_dome",
+   "pos": [
+    10.0,
+    -7.04,
+    58.0
+   ],
+   "rot": [
+    0,
+    23,
+    0
+   ],
+   "size": 1.0
+  },
+  {
+   "id": "dm2",
+   "asset": "frost/ice_dome",
+   "pos": [
+    -11.0,
+    -11.2,
+    84.0
+   ],
+   "rot": [
+    0,
+    46,
+    0
+   ],
+   "size": 1.0
+  },
+  {
+   "id": "dm3",
+   "asset": "frost/ice_dome",
+   "pos": [
+    9.0,
+    -15.36,
+    110.0
+   ],
+   "rot": [
+    0,
+    69,
+    0
+   ],
+   "size": 1.0
+  },
+  {
+   "id": "dm4",
+   "asset": "frost/ice_dome",
+   "pos": [
+    -10.0,
+    -19.52,
+    136.0
+   ],
+   "rot": [
+    0,
+    92,
+    0
+   ],
+   "size": 1.0
+  },
+  {
+   "id": "dm5",
+   "asset": "frost/ice_dome",
+   "pos": [
+    11.0,
+    -23.36,
+    160.0
+   ],
+   "rot": [
+    0,
+    115,
+    0
+   ],
+   "size": 1.0
+  },
+  {
+   "id": "dm6",
+   "asset": "frost/ice_dome",
+   "pos": [
+    -9.0,
+    -26.88,
+    182.0
+   ],
+   "rot": [
+    0,
+    138,
+    0
+   ],
+   "size": 1.0
+  },
+  {
+   "id": "dm7",
+   "asset": "frost/ice_dome",
+   "pos": [
+    -14.0,
+    -1.28,
+    22.0
+   ],
+   "rot": [
+    0,
+    161,
+    0
+   ],
+   "size": 1.0
+  },
+  {
+   "id": "dm8",
+   "asset": "frost/ice_dome",
+   "pos": [
+    14.0,
+    0.0,
+    8.0
+   ],
+   "rot": [
+    0,
+    184,
+    0
+   ],
+   "size": 1.0
+  },
+  {
+   "id": "dome",
+   "asset": "frost/ice_dome",
+   "pos": [
+    2.6,
+    -29.76,
+    204.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1.25
+  },
+  {
+   "id": "fm",
+   "asset": "frost/frost_man",
+   "pos": [
+    0.0,
+    -29.76,
+    224.0
+   ],
+   "rot": [
+    0.0,
+    180,
+    0
+   ],
+   "size": 1.5
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     16.0,
+     -3.76,
+     214.0
+    ],
+    "target": [
+     0,
+     -19.36,
+     110
+    ],
+    "fov": 52,
+    "roll": 0
+   },
+   {
+    "t": 1.82,
+    "pos": [
+     16.0,
+     0.24,
+     210.0
+    ],
+    "target": [
+     0,
+     -21.76,
+     100
+    ],
+    "fov": 52,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.04,
+  "bokeh": 0
+ }
+}

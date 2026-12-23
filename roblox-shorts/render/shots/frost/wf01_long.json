@@ -1,0 +1,108 @@
+{
+ "name": "wf01_long",
+ "duration": 1.38,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "house/street",
+ "light": "frost_dusk",
+ "ground": false,
+ "dress": false,
+ "t_start": 36.12,
+ "t_end": 37.2,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    6.6,
+    -2.0
+   ],
+   "color": "#ffd8a0",
+   "intensity": 24,
+   "dist": 16
+  },
+  {
+   "pos": [
+    -25,
+    4,
+    30
+   ],
+   "color": "#ffb060",
+   "intensity": 18,
+   "dist": 18
+  }
+ ],
+ "props": [
+  {
+   "id": "snow",
+   "asset": "sbx/snow_rush",
+   "pos": [
+    0,
+    20,
+    30
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      20,
+      30
+     ]
+    },
+    {
+     "t": 1.38,
+     "pos": [
+      0,
+      15.86,
+      30
+     ],
+     "ease": "linear"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     0.0,
+     11.84,
+     40.0
+    ],
+    "target": [
+     0,
+     8.0,
+     0
+    ],
+    "fov": 52,
+    "roll": 0
+   },
+   {
+    "t": 1.38,
+    "pos": [
+     0.0,
+     11.55,
+     37.01
+    ],
+    "target": [
+     0.0,
+     8.0,
+     0.0
+    ],
+    "fov": 52,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.05,
+  "bokeh": 0
+ },
+ "cont": {
+  "break": true
+ }
+}

@@ -1,0 +1,133 @@
+{
+ "name": "wa03_church",
+ "duration": 1.4,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "house/street",
+ "light": "frost_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 2.38,
+ "t_end": 3.48,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    6.6,
+    -2.0
+   ],
+   "color": "#ffd8a0",
+   "intensity": 28,
+   "dist": 16
+  },
+  {
+   "pos": [
+    0,
+    16,
+    30
+   ],
+   "color": "#6a8aff",
+   "intensity": 30,
+   "dist": 60
+  },
+  {
+   "pos": [
+    0,
+    12,
+    90
+   ],
+   "color": "#5a6aff",
+   "intensity": 30,
+   "dist": 80
+  }
+ ],
+ "props": [
+  {
+   "id": "fm",
+   "asset": "frost/frost_man",
+   "pos": [
+    0,
+    -29.76,
+    268
+   ],
+   "rot": [
+    0.0,
+    180,
+    0
+   ],
+   "size": 1.6
+  },
+  {
+   "id": "snow",
+   "asset": "sbx/snow_rush",
+   "pos": [
+    0,
+    10,
+    180
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      10,
+      180
+     ]
+    },
+    {
+     "t": 1.4,
+     "pos": [
+      0,
+      5.8,
+      180
+     ],
+     "ease": "linear"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -6.0,
+     -15.76,
+     150.0
+    ],
+    "target": [
+     0,
+     0.24,
+     250
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 1.4,
+    "pos": [
+     -5.65,
+     -14.81,
+     155.91
+    ],
+    "target": [
+     0.0,
+     0.24,
+     250.0
+    ],
+    "fov": 50,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.06,
+  "bokeh": 0
+ },
+ "cont": {
+  "break": true
+ }
+}

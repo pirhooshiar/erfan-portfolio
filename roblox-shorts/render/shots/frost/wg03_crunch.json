@@ -1,0 +1,150 @@
+{
+ "name": "wg03_crunch",
+ "duration": 0.84,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "house/street",
+ "light": "frost_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 44.0,
+ "t_end": 44.54,
+ "saturation": 0.1,
+ "setStrip": "^(J_sb_bulb|J_hs_bulb_warm|J_hs_winlit|J_p4_bulb|Over\\d+B|ChBellOpen|PathLampB)",
+ "lights": [
+  {
+   "pos": [
+    0,
+    14,
+    30
+   ],
+   "color": "#7aa8ff",
+   "intensity": 34,
+   "dist": 70
+  },
+  {
+   "pos": [
+    0,
+    4,
+    205
+   ],
+   "color": "#8ab4ff",
+   "intensity": 34,
+   "dist": 46
+  },
+  {
+   "pos": [
+    0,
+    30,
+    240
+   ],
+   "color": "#9fe0ff",
+   "intensity": 60,
+   "dist": 90
+  }
+ ],
+ "props": [
+  {
+   "id": "fm",
+   "asset": "frost/frost_man",
+   "pos": [
+    0,
+    -29.76,
+    284
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      -29.76,
+      284
+     ],
+     "rot": [
+      0,
+      180,
+      0
+     ]
+    },
+    {
+     "t": 1.14,
+     "pos": [
+      0,
+      -29.76,
+      280
+     ],
+     "rot": [
+      0,
+      180,
+      0
+     ]
+    }
+   ],
+   "size": 1.6,
+   "bob": {
+    "amp": 0.9,
+    "hz": 0.9
+   },
+   "swing": {
+    "axis": "z",
+    "amp": 2.5,
+    "hz": 0.45
+   }
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -4.0,
+     -27.76,
+     200.0
+    ],
+    "target": [
+     0,
+     10.8,
+     280
+    ],
+    "fov": 48,
+    "roll": 0
+   },
+   {
+    "t": 0.84,
+    "pos": [
+     -3.96,
+     -27.33,
+     200.9
+    ],
+    "target": [
+     0.0,
+     10.8,
+     280.0
+    ],
+    "fov": 48,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.06,
+  "shake": [
+   {
+    "t": 0.04,
+    "amp": 0.35,
+    "dur": 0.45
+   }
+  ],
+  "bokeh": 0
+ },
+ "cont": {
+  "break": true
+ }
+}

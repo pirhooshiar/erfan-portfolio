@@ -1,0 +1,209 @@
+{
+ "name": "wn05_wasnt",
+ "duration": 1.46,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "house/street",
+ "light": "frost_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 87.22,
+ "t_end": 88.38,
+ "saturation": 0.1,
+ "setStrip": "^(J_sb_bulb|J_hs_bulb_warm|J_hs_winlit|J_p4_bulb|Over\\d+B|ChBellOpen|PathLampB)",
+ "lights": [
+  {
+   "pos": [
+    0,
+    14,
+    30
+   ],
+   "color": "#7aa8ff",
+   "intensity": 34,
+   "dist": 70
+  },
+  {
+   "pos": [
+    0,
+    4,
+    205
+   ],
+   "color": "#8ab4ff",
+   "intensity": 34,
+   "dist": 46
+  },
+  {
+   "pos": [
+    0,
+    30,
+    240
+   ],
+   "color": "#9fe0ff",
+   "intensity": 60,
+   "dist": 90
+  },
+  {
+   "pos": [
+    0.0,
+    25.14,
+    210.0
+   ],
+   "color": "#9fe4ff",
+   "intensity": 50,
+   "dist": 30,
+   "accent": true
+  },
+  {
+   "pos": [
+    -10.0,
+    0.48,
+    36.0
+   ],
+   "color": "#8fe0ff",
+   "intensity": 26.0,
+   "dist": 14
+  },
+  {
+   "pos": [
+    10.0,
+    -3.04,
+    58.0
+   ],
+   "color": "#8fe0ff",
+   "intensity": 26.0,
+   "dist": 14
+  },
+  {
+   "pos": [
+    -11.0,
+    -7.2,
+    84.0
+   ],
+   "color": "#8fe0ff",
+   "intensity": 26.0,
+   "dist": 14
+  },
+  {
+   "pos": [
+    9.0,
+    -11.36,
+    110.0
+   ],
+   "color": "#8fe0ff",
+   "intensity": 26.0,
+   "dist": 14
+  },
+  {
+   "pos": [
+    -10.0,
+    -15.52,
+    136.0
+   ],
+   "color": "#8fe0ff",
+   "intensity": 26.0,
+   "dist": 14
+  },
+  {
+   "pos": [
+    11.0,
+    -19.36,
+    160.0
+   ],
+   "color": "#8fe0ff",
+   "intensity": 26.0,
+   "dist": 14
+  },
+  {
+   "pos": [
+    -9.0,
+    -22.88,
+    182.0
+   ],
+   "color": "#8fe0ff",
+   "intensity": 26.0,
+   "dist": 14
+  },
+  {
+   "pos": [
+    -14.0,
+    2.72,
+    22.0
+   ],
+   "color": "#8fe0ff",
+   "intensity": 26.0,
+   "dist": 14
+  },
+  {
+   "pos": [
+    14.0,
+    4.0,
+    8.0
+   ],
+   "color": "#8fe0ff",
+   "intensity": 26.0,
+   "dist": 14
+  }
+ ],
+ "props": [
+  {
+   "id": "fm",
+   "asset": "frost/frost_man",
+   "pos": [
+    0.0,
+    -29.76,
+    224.0
+   ],
+   "rot": [
+    0.0,
+    180,
+    0
+   ],
+   "size": 1.5
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     6.0,
+     24.14,
+     194.0
+    ],
+    "target": [
+     0.0,
+     24.14,
+     224.0
+    ],
+    "fov": 46,
+    "roll": 0
+   },
+   {
+    "t": 1.46,
+    "pos": [
+     5.22,
+     24.14,
+     197.92
+    ],
+    "target": [
+     0.0,
+     24.14,
+     224.0
+    ],
+    "fov": 46,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.04,
+  "bokeh": 0
+ },
+ "qc": {
+  "ignore": [
+   "empty_frame"
+  ]
+ }
+}

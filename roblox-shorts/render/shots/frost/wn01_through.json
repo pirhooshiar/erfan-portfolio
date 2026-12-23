@@ -1,0 +1,171 @@
+{
+ "name": "wn01_through",
+ "duration": 1.26,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "house/street",
+ "light": "frost_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 81.56,
+ "t_end": 82.52,
+ "saturation": 0.1,
+ "setStrip": "^(J_sb_bulb|J_hs_bulb_warm|J_hs_winlit|J_p4_bulb|Over\\d+B|ChBellOpen|PathLampB)",
+ "lights": [
+  {
+   "pos": [
+    0,
+    14,
+    30
+   ],
+   "color": "#7aa8ff",
+   "intensity": 34,
+   "dist": 70
+  },
+  {
+   "pos": [
+    0,
+    4,
+    205
+   ],
+   "color": "#8ab4ff",
+   "intensity": 34,
+   "dist": 46
+  },
+  {
+   "pos": [
+    0,
+    30,
+    240
+   ],
+   "color": "#9fe0ff",
+   "intensity": 60,
+   "dist": 90
+  },
+  {
+   "pos": [
+    2.6,
+    -24.76,
+    204.8
+   ],
+   "color": "#9fe4ff",
+   "intensity": 40,
+   "dist": 16,
+   "accent": true
+  }
+ ],
+ "props": [
+  {
+   "id": "dome",
+   "asset": "frost/ice_dome",
+   "pos": [
+    2.6,
+    -29.76,
+    204.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1.25
+  },
+  {
+   "id": "bus",
+   "asset": "frost/bus_stop",
+   "pos": [
+    9.5,
+    -29.76,
+    204.0
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "id": "fm",
+   "asset": "frost/frost_man",
+   "pos": [
+    0.0,
+    -29.76,
+    224.0
+   ],
+   "rot": [
+    0.0,
+    180,
+    0
+   ],
+   "size": 1.5
+  },
+  {
+   "id": "snow",
+   "asset": "sbx/storm_rush",
+   "pos": [
+    0,
+    10,
+    196
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      10,
+      196
+     ]
+    },
+    {
+     "t": 1.26,
+     "pos": [
+      0,
+      -1.34,
+      199.78
+     ],
+     "ease": "linear"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -4.0,
+     -21.52,
+     186.0
+    ],
+    "target": [
+     2.6,
+     -27.76,
+     204.8
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 1.26,
+    "pos": [
+     -3.49,
+     -22.0,
+     187.44
+    ],
+    "target": [
+     2.6,
+     -27.76,
+     204.8
+    ],
+    "fov": 50,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.05,
+  "bokeh": 0
+ }
+}

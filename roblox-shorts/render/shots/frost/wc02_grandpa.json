@@ -1,0 +1,188 @@
+{
+ "name": "wc02_grandpa",
+ "duration": 1.26,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "house/street",
+ "light": "snow_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 21.16,
+ "t_end": 22.12,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    8,
+    4
+   ],
+   "color": "#fff4e0",
+   "intensity": 10,
+   "dist": 20
+  }
+ ],
+ "props": [
+  {
+   "id": "egg_fp0",
+   "asset": "frost/footprint",
+   "pos": [
+    4.0,
+    -3.1,
+    34.0
+   ],
+   "rot": [
+    -9.1,
+    186,
+    0
+   ],
+   "size": 0.62
+  },
+  {
+   "id": "egg_fp1",
+   "asset": "frost/footprint",
+   "pos": [
+    -1.0,
+    -1.82,
+    26.0
+   ],
+   "rot": [
+    -9.1,
+    174,
+    0
+   ],
+   "size": 0.62
+  },
+  {
+   "id": "egg_fp2",
+   "asset": "frost/footprint",
+   "pos": [
+    3.4,
+    -0.54,
+    18.0
+   ],
+   "rot": [
+    -9.1,
+    186,
+    0
+   ],
+   "size": 0.62
+  },
+  {
+   "id": "egg_fp3",
+   "asset": "frost/footprint",
+   "pos": [
+    2.6,
+    0.1,
+    9.6
+   ],
+   "rot": [
+    0.0,
+    176,
+    0
+   ],
+   "size": 0.62
+  }
+ ],
+ "actors": [
+  {
+   "id": "grandpa",
+   "asset": "frost/grandpa_frost",
+   "wear": {
+    "skin": "#e8b896",
+    "hair": "#eeeeee",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#b8443a",
+     "trim": "#9a3a30"
+    },
+    "pants": {
+     "style": "slacks",
+     "color": "#7a6f62"
+    },
+    "shoes": {
+     "color": "#5a3a26",
+     "sole": "#2b1d14",
+     "toe": "#6b4630",
+     "stripe": "#3a281b",
+     "lace": "#3a281b"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false,
+     "glasses": false,
+     "mustache": "#f1f1f1"
+    }
+   },
+   "pos": [
+    0.0,
+    0.0,
+    8.6
+   ],
+   "rotY": 0,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    },
+    {
+     "t": 0.3,
+     "pose": "hands_hips",
+     "blend": 0.55
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "grin"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "grandpa.Head",
+    "off": [
+     0.0,
+     -0.7,
+     0
+    ],
+    "orbit": [
+     15,
+     4.65,
+     8.6
+    ],
+    "fov": 42
+   },
+   {
+    "t": 1.26,
+    "look": "grandpa.Head",
+    "off": [
+     0.0,
+     -0.7,
+     0
+    ],
+    "orbit": [
+     15,
+     4.65,
+     7.0
+    ],
+    "fov": 42,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.08,
+  "bokeh": 0
+ }
+}
