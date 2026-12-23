@@ -1,0 +1,193 @@
+{
+ "name": "bg03_smirk",
+ "duration": 0.8333,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "light": "frost_runway",
+ "ground": false,
+ "saturation": 0.12,
+ "lightScale": 1.0,
+ "props": [
+  {
+   "id": "sign",
+   "asset": "bvg/vs_sign",
+   "pos": [
+    0,
+    0,
+    -9.0
+   ]
+  },
+  {
+   "id": "fill_b",
+   "asset": "bvg/fill_b",
+   "pos": [
+    -3.9,
+    0.0,
+    -7.8
+   ]
+  },
+  {
+   "id": "fill_p",
+   "asset": "bvg/fill_p",
+   "pos": [
+    3.9,
+    0.0,
+    -7.8
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "other",
+   "asset": "cast/bvg/bvg_kai",
+   "wear": {
+    "skin": "#e9b48f",
+    "hair": "#eef0f4",
+    "hairTip": "#bcd6ff",
+    "hairRough": 0.7,
+    "acc": "#2f6bff",
+    "acc2": "#0d1430",
+    "top": {
+     "style": "tee",
+     "color": "#2f8bff",
+     "trim": "#1f6be0"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#1b2238",
+     "hem": "#161c30"
+    },
+    "shoes": {
+     "color": "#2f6bff",
+     "sole": "#f6f6fa",
+     "toe": "#4f8bff",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#2a4a8a",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -1.4,
+    0,
+    0
+   ],
+   "rotY": 14,
+   "blink": true,
+   "idle": 0.9,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cross_arms"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "smirk_cool"
+    },
+    {
+     "t": 0.35,
+     "face": "chill_smirk"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 0,
+     "roll": 0
+    },
+    {
+     "t": 0.4,
+     "yaw": 10,
+     "pitch": -6,
+     "roll": -8
+    }
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "pos": [
+    -9,
+    9,
+    5
+   ],
+   "color": "#4a7bff",
+   "intensity": 70,
+   "dist": 34
+  },
+  {
+   "pos": [
+    9,
+    9,
+    5
+   ],
+   "color": "#ff4fae",
+   "intensity": 70,
+   "dist": 34
+  },
+  {
+   "pos": [
+    0,
+    12,
+    14
+   ],
+   "color": "#f2e8ff",
+   "intensity": 40,
+   "dist": 40
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "other.Head",
+    "off": [
+     0,
+     -0.2,
+     0
+    ],
+    "orbit": [
+     8,
+     3,
+     7.6
+    ],
+    "fov": 30
+   },
+   {
+    "t": 0.833,
+    "look": "other.Head",
+    "off": [
+     0,
+     -0.15,
+     0
+    ],
+    "orbit": [
+     12,
+     3,
+     6.6
+    ],
+    "fov": 30
+   }
+  ],
+  "handheld": 0.35,
+  "bokeh": 2,
+  "focusRange": 3.0,
+  "focus": "other.Head"
+ },
+ "set": "bvg/arena",
+ "t_start": 1.1667,
+ "t_end": 2.0,
+ "qc": {
+  "main": "other"
+ }
+}

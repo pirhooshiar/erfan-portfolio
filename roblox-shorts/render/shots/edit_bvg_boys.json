@@ -1,0 +1,121 @@
+{
+ "name": "bvg_boys",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "voice": "boys_vo_v5.mp3",
+ "end": 13.4667,
+ "hero": "kai",
+ "side": -1,
+ "cuts": {
+  "b01": "Boys,",
+  "b02": "this",
+  "b03": "The",
+  "b04": "saying",
+  "b05": "bad",
+  "b06": "Let's",
+  "b08": "they",
+  "b09": "single",
+  "b10": "I",
+  "b11": "Most",
+  "b12": "and",
+  "b13": "gets",
+  "b14": "Hit",
+  "b15": "and",
+  "b16": "let's"
+ },
+ "shots": [
+  {
+   "file": "bb01_hook.mp4",
+   "t0": 0.0,
+   "t1": 0.5333,
+   "frames": 16
+  },
+  {
+   "file": "bb02_tug.mp4",
+   "t0": 0.5333,
+   "t1": 1.2,
+   "frames": 20
+  },
+  {
+   "file": "bb03_smirk.mp4",
+   "t0": 1.2,
+   "t1": 1.7,
+   "frames": 15
+  },
+  {
+   "file": "bb04_shock.mp4",
+   "t0": 1.7,
+   "t1": 2.4333,
+   "frames": 22
+  },
+  {
+   "file": "bb05_bad.mp4",
+   "t0": 2.4333,
+   "t1": 3.4,
+   "frames": 29
+  },
+  {
+   "file": "bb06_prove.mp4",
+   "t0": 3.4,
+   "t1": 4.8,
+   "frames": 42
+  },
+  {
+   "file": "bb08_jab1.mp4",
+   "t0": 4.8,
+   "t1": 5.5333,
+   "frames": 22
+  },
+  {
+   "file": "bb09_jab2.mp4",
+   "t0": 5.5333,
+   "t1": 6.4333,
+   "frames": 27
+  },
+  {
+   "file": "bb10_screens.mp4",
+   "t0": 6.4333,
+   "t1": 7.9667,
+   "frames": 46
+  },
+  {
+   "file": "bb11_meters.mp4",
+   "t0": 7.9667,
+   "t1": 9.0333,
+   "frames": 32
+  },
+  {
+   "file": "bb12_loser.mp4",
+   "t0": 9.0333,
+   "t1": 9.8333,
+   "frames": 24
+  },
+  {
+   "file": "bb13_deleted.mp4",
+   "t0": 9.8333,
+   "t1": 10.4667,
+   "frames": 19
+  },
+  {
+   "file": "bb14_buttons.mp4",
+   "t0": 10.4667,
+   "t1": 11.3333,
+   "frames": 26
+  },
+  {
+   "file": "bb15_comment.mp4",
+   "t0": 11.3333,
+   "t1": 12.4,
+   "frames": 32
+  },
+  {
+   "file": "bb16_go.mp4",
+   "t0": 12.4,
+   "t1": 13.4667,
+   "frames": 32
+  }
+ ]
+}

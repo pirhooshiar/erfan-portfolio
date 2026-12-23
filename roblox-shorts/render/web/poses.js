@@ -146,6 +146,17 @@ export const POSES = {
   cheek_scream:{ LeftArm: [-140, 0, -21], RightArm: [-140, 0, 21], LeftLeg: [-3, 0, 7], RightLeg: [3, 0, -7], Torso: [-6, 0, 0],
                 busy: ['LeftArm', 'RightArm'],
                 osc: [{ joint: 'Torso', axis: 2, amp: 1.2, hz: 9 }, { joint: 'LeftArm', axis: 2, amp: 1.5, hz: 9 }, { joint: 'RightArm', axis: 2, amp: -1.5, hz: 9 }] },
+  // Boys vs Girls battle (shots/bvg_*): big "this one's for you" arms, tug-of-war pull (lean back, both hands on the rope
+  // out in front), one-hand button slams (right / left), both fists pumping at the end
+  arms_wide:  { LeftArm: [-34, 0, 66], RightArm: [-34, 0, -66], LeftLeg: [-3, 0, 7], RightLeg: [3, 0, -7], Torso: [-6, 0, 0],
+                osc: [{ joint: 'LeftArm', axis: 2, amp: 5, hz: 2.0 }, { joint: 'RightArm', axis: 2, amp: -5, hz: 2.0 }] },
+  tug_pull:   { LeftArm: [-78, 0, -16], RightArm: [-78, 0, 16], LeftLeg: [-26, 0, 4], RightLeg: [18, 0, -4], Torso: [-18, 0, 0],
+                busy: ['LeftArm', 'RightArm'], osc: [{ joint: 'Torso', axis: 0, amp: 3, hz: 2.6 }] },
+  slam_r:     { LeftArm: [-20, 0, 14], RightArm: [-58, 0, 4], LeftLeg: [-3, 0, 5], RightLeg: [3, 0, -5], Torso: [16, 0, 0], busy: ['RightArm'] },
+  slam_l:     { LeftArm: [-58, 0, -4], RightArm: [-20, 0, -14], LeftLeg: [-3, 0, 5], RightLeg: [3, 0, -5], Torso: [16, 0, 0], busy: ['LeftArm'] },
+  fists_pump: { LeftArm: [-150, 0, 30], RightArm: [-150, 0, -30], LeftLeg: [-4, 0, 9], RightLeg: [4, 0, -9], Torso: [-6, 0, 0],
+                osc: [{ joint: 'LeftArm', axis: 0, amp: 16, hz: 3.0 }, { joint: 'RightArm', axis: 0, amp: 16, hz: 3.0, phase: 0.5 },
+                      { joint: 'Torso', axis: 2, amp: 3, hz: 1.5 }] },
 };
 
 export const JOINTS = ['Torso', 'LeftArm', 'RightArm', 'LeftLeg', 'RightLeg'];

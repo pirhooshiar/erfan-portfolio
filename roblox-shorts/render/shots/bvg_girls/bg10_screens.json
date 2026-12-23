@@ -1,0 +1,221 @@
+{
+ "name": "bg10_screens",
+ "duration": 1.5667,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "light": "frost_runway",
+ "ground": false,
+ "saturation": 0.12,
+ "lightScale": 1.0,
+ "props": [
+  {
+   "id": "screen_b",
+   "asset": "bvg/screen_b",
+   "pos": [
+    -3.45,
+    2.0,
+    -9.6
+   ]
+  },
+  {
+   "id": "screen_g",
+   "asset": "bvg/screen_g",
+   "pos": [
+    3.45,
+    2.0,
+    -9.6
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "hero",
+   "asset": "cast/bvg/bvg_mia",
+   "wear": {
+    "skin": "#c68b62",
+    "hair": "#1fb5a8",
+    "hairTip": "#7ff0e4",
+    "hairRough": 0.7,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#ffffff",
+     "trim": "#ff8cc8"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#6a3fc8",
+     "hem": "#5a34b0"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#f2f2f2",
+     "toe": "#ffffff",
+     "stripe": "#ff4fae",
+     "lace": "#ff4fae"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#3a2a6a",
+     "freckles": false,
+     "lashes": true
+    }
+   },
+   "pos": [
+    0.3,
+    0,
+    -3.2
+   ],
+   "rotY": -6,
+   "blink": true,
+   "idle": 0.9,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "talk_hands"
+    },
+    {
+     "t": 0.7,
+     "pose": "point_side"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "happy"
+    },
+    {
+     "t": 0.7,
+     "face": "smirk_cool"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": -4
+    }
+   ],
+   "talk": [
+    [
+     0.067,
+     0.167,
+     1
+    ],
+    [
+     0.147,
+     0.267,
+     1
+    ],
+    [
+     0.287,
+     0.387,
+     1
+    ],
+    [
+     0.427,
+     0.607,
+     1
+    ],
+    [
+     0.647,
+     0.847,
+     2
+    ],
+    [
+     0.887,
+     0.987,
+     1
+    ],
+    [
+     0.987,
+     1.087,
+     1
+    ],
+    [
+     1.107,
+     1.467,
+     1
+    ]
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "pos": [
+    -9,
+    9,
+    5
+   ],
+   "color": "#4a7bff",
+   "intensity": 70,
+   "dist": 34
+  },
+  {
+   "pos": [
+    9,
+    9,
+    5
+   ],
+   "color": "#ff4fae",
+   "intensity": 70,
+   "dist": 34
+  },
+  {
+   "pos": [
+    0,
+    12,
+    14
+   ],
+   "color": "#f2e8ff",
+   "intensity": 40,
+   "dist": 40
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     0,
+     7.2,
+     22.0
+    ],
+    "target": [
+     0,
+     6.6,
+     -6
+    ],
+    "fov": 46
+   },
+   {
+    "t": 1.567,
+    "pos": [
+     0,
+     6.6,
+     17.5
+    ],
+    "target": [
+     0,
+     6.2,
+     -6
+    ],
+    "fov": 46
+   }
+  ],
+  "handheld": 0.35,
+  "bokeh": 2,
+  "focusRange": 3.0,
+  "focus": "hero.Head"
+ },
+ "set": "bvg/arena",
+ "t_start": 7.0333,
+ "t_end": 8.6,
+ "qc": {
+  "main": "hero"
+ }
+}

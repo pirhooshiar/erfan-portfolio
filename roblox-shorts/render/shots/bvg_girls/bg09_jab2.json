@@ -1,0 +1,236 @@
+{
+ "name": "bg09_jab2",
+ "duration": 1.0333,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "light": "sky_day",
+ "ground": false,
+ "saturation": 0.2,
+ "lightScale": 1.0,
+ "props": [
+  {
+   "id": "obby",
+   "asset": "bvg/obby",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "other",
+   "asset": "cast/bvg/bvg_kai",
+   "wear": {
+    "skin": "#e9b48f",
+    "hair": "#eef0f4",
+    "hairTip": "#bcd6ff",
+    "hairRough": 0.7,
+    "acc": "#2f6bff",
+    "acc2": "#0d1430",
+    "top": {
+     "style": "tee",
+     "color": "#2f8bff",
+     "trim": "#1f6be0"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#1b2238",
+     "hem": "#161c30"
+    },
+    "shoes": {
+     "color": "#2f6bff",
+     "sole": "#f6f6fa",
+     "toe": "#4f8bff",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#2a4a8a",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -2.5,
+    1.2,
+    0
+   ],
+   "rotY": 70,
+   "blink": true,
+   "idle": 0.9,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "run"
+    },
+    {
+     "t": 0.12,
+     "pose": "jump",
+     "blend": 0.1
+    },
+    {
+     "t": 0.5,
+     "pose": "fall",
+     "blend": 0.1
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "fired_up"
+    },
+    {
+     "t": 0.42,
+     "face": "huge_shock",
+     "lift": 1
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 0
+    },
+    {
+     "t": 0.5,
+     "yaw": -20,
+     "pitch": 20
+    }
+   ],
+   "move": [
+    {
+     "t": 0,
+     "pos": [
+      -2.9,
+      1.2,
+      0
+     ]
+    },
+    {
+     "t": 0.12,
+     "pos": [
+      -2.2,
+      1.2,
+      0
+     ]
+    },
+    {
+     "t": 0.32,
+     "pos": [
+      -0.6,
+      3.3,
+      0
+     ]
+    },
+    {
+     "t": 0.5,
+     "pos": [
+      0.3,
+      1.0,
+      0.5
+     ]
+    },
+    {
+     "t": 1.0333,
+     "pos": [
+      0.5,
+      -11,
+      1.4
+     ],
+     "ease": "inQuad"
+    }
+   ],
+   "polish": {
+    "roblox": false
+   }
+  }
+ ],
+ "lights": [],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -2.0,
+     5.6,
+     15.5
+    ],
+    "target": [
+     -2.0,
+     3.8,
+     0
+    ],
+    "fov": 40
+   },
+   {
+    "t": 0.32,
+    "pos": [
+     -0.6,
+     6.4,
+     15.0
+    ],
+    "target": [
+     -0.5,
+     4.6,
+     0
+    ],
+    "fov": 40
+   },
+   {
+    "t": 0.5,
+    "pos": [
+     0.2,
+     4.6,
+     14.5
+    ],
+    "target": [
+     0.3,
+     2.6,
+     0
+    ],
+    "fov": 40
+   },
+   {
+    "t": 1.033,
+    "pos": [
+     0.6,
+     -0.5,
+     14.5
+    ],
+    "target": [
+     0.7,
+     -3.5,
+     0
+    ],
+    "fov": 44
+   }
+  ],
+  "handheld": 0.35,
+  "bokeh": 1,
+  "focusRange": 3.0,
+  "shake": [
+   {
+    "t": 0.5,
+    "amp": 0.08,
+    "dur": 0.3
+   }
+  ],
+  "focus": "other.Head"
+ },
+ "t_start": 6.0,
+ "t_end": 7.0333,
+ "qc": {
+  "main": "other",
+  "ignore": [
+   "feet_floor",
+   "feet_sink",
+   "sky_share"
+  ]
+ }
+}
