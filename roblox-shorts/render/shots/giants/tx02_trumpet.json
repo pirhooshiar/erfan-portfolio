@@ -1,0 +1,347 @@
+{
+ "name": "tx02_trumpet",
+ "duration": 1.3,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "lightest/town",
+ "light": "xmas_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 75.5,
+ "t_end": 76.5,
+ "saturation": 0.1,
+ "setStrip": "^(FPine|SPine)",
+ "lights": [
+  {
+   "pos": [
+    81.5,
+    9.0,
+    8.0
+   ],
+   "color": "#ffc878",
+   "intensity": 40,
+   "dist": 26
+  },
+  {
+   "pos": [
+    81.5,
+    9.0,
+    28.0
+   ],
+   "color": "#ffc878",
+   "intensity": 40,
+   "dist": 26
+  },
+  {
+   "pos": [
+    77.0,
+    6.0,
+    18.0
+   ],
+   "color": "#ffd8a8",
+   "intensity": 34,
+   "dist": 18
+  },
+  {
+   "pos": [
+    98.0,
+    40,
+    18.0
+   ],
+   "color": "#c8a8ff",
+   "intensity": 60,
+   "dist": 70
+  },
+  {
+   "pos": [
+    92.0,
+    30,
+    2.0
+   ],
+   "color": "#ffb8d8",
+   "intensity": 40,
+   "dist": 40
+  },
+  {
+   "pos": [
+    92.0,
+    30,
+    34.0
+   ],
+   "color": "#a8c8ff",
+   "intensity": 40,
+   "dist": 40
+  },
+  {
+   "pos": [
+    56.0,
+    10,
+    18.0
+   ],
+   "color": "#ffd08a",
+   "intensity": 30,
+   "dist": 30
+  }
+ ],
+ "props": [
+  {
+   "id": "gate",
+   "asset": "giants/gate",
+   "pos": [
+    86.0,
+    0.0,
+    18.0
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "id": "ban",
+   "asset": "giants/banner",
+   "pos": [
+    83.3,
+    13.8,
+    18.0
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "id": "lfL",
+   "asset": "giants/gate_leaf",
+   "pos": [
+    86.0,
+    0.0,
+    11.0
+   ],
+   "rot": [
+    0,
+    -12.0,
+    0
+   ]
+  },
+  {
+   "id": "lfR",
+   "asset": "giants/gate_leaf",
+   "pos": [
+    86.0,
+    0.0,
+    25.0
+   ],
+   "rot": [
+    0,
+    12.0,
+    0
+   ]
+  },
+  {
+   "id": "cal",
+   "asset": "giants/cal_dec31",
+   "pos": [
+    86.0,
+    15.65,
+    18.0
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "id": "cat",
+   "asset": "frost/cat_band",
+   "pos": [
+    85.0,
+    15.82,
+    22.6
+   ],
+   "rot": [
+    0,
+    -70,
+    0
+   ],
+   "size": 1.4
+  },
+  {
+   "id": "cathat",
+   "asset": "giants/cat_hat",
+   "pos": [
+    84.74,
+    17.95,
+    22.62
+   ],
+   "rot": [
+    0,
+    -70,
+    0
+   ],
+   "size": 1.6
+  },
+  {
+   "id": "ballot",
+   "asset": "giants/ballot_box",
+   "pos": [
+    79.0,
+    0.0,
+    5.5
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "id": "tr",
+   "asset": "giants/trumpet",
+   "pos": [
+    70.2,
+    3.4,
+    21.6
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      70.2,
+      3.4,
+      21.6
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ]
+    },
+    {
+     "t": 0.42,
+     "pos": [
+      70.2,
+      3.4,
+      21.6
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ]
+    },
+    {
+     "t": 0.82,
+     "pos": [
+      70.2,
+      0.3,
+      21.6
+     ],
+     "rot": [
+      0,
+      120,
+      80
+     ]
+    },
+    {
+     "t": 2.3,
+     "pos": [
+      70.2,
+      0.3,
+      21.6
+     ],
+     "rot": [
+      0,
+      120,
+      80
+     ]
+    }
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "x35_0",
+   "asset": "cast/crowd_07",
+   "pos": [
+    69.0,
+    0.0,
+    21.2
+   ],
+   "rotY": 90,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "hold_look"
+    },
+    {
+     "t": 0.42,
+     "pose": "recoil",
+     "blend": 0.55
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "shocked_big"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.8500000000000001
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     77.0,
+     4.0,
+     19.0
+    ],
+    "target": [
+     70.0,
+     2.6,
+     21.2
+    ],
+    "fov": 46,
+    "roll": 0
+   },
+   {
+    "t": 1.3,
+    "pos": [
+     76.06,
+     3.81,
+     19.29
+    ],
+    "target": [
+     70.0,
+     2.6,
+     21.2
+    ],
+    "fov": 46,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.05,
+  "bokeh": 0
+ },
+ "qc": {
+  "ignore": [
+   "prop_not_held"
+  ]
+ }
+}

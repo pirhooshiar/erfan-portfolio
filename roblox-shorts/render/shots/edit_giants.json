@@ -1,0 +1,1001 @@
+{
+ "name": "giants",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "lines": [
+  "In this town, at midnight on New Year's Eve, two giants knock on the town gate, and one kid has to pick which one gets in.",
+  "One of them is the New Year. The other one is a fake.",
+  "Pick the real one, and the calendar flips. Pick the fake, and it stays December thirty-first. Forever.",
+  "No birthdays. No summer. The same day, over and over.",
+  "Grandpa says one year we almost picked wrong, and the whole town had to eat leftover party snacks for a month.",
+  "And this year, the kid who picks is me.",
+  "Everybody told me what to do.",
+  "The baker said, \"Pick the nice one.\" Mr. Fig said, \"Pick the nice one.\" The mayor said, \"Pick the nice one, or you're grounded.\" He's not even my dad.",
+  "My grandpa just said, \"Look closer.\"",
+  "At five minutes to midnight, the ground shook. Boom. Boom.",
+  "The first giant was amazing. A shiny party hat. A huge smile. And a cake the size of a bus, covered in sparklers.",
+  "He even smelled like cotton candy. He waved at me, and he already knew my name.",
+  "The second giant was not amazing. He was wrapped in an old gray blanket, with the hood pulled over his face, holding a broom. He didn't say one word. He just grunted.",
+  "The whole town started chanting, \"Cake! Cake! Cake!\"",
+  "And honestly? I really wanted that cake.",
+  "I walked up to the gate with my hand on the lock.",
+  "One minute to midnight. And Grandpa's words kept bugging me. Look closer.",
+  "So I did.",
+  "The fireworks were going off, and every single person had a shadow. Except the cake giant.",
+  "His candles didn't say \"Happy New Year.\" They said twelve, thirty-one.",
+  "And under the gray blanket, the scary giant was wearing tiny socks. With little ducks on them.",
+  "Ten seconds left. The whole town was chanting \"Cake!\"",
+  "I opened the gate. For the blanket giant.",
+  "Everybody gasped. Somebody dropped a trumpet.",
+  "Three. Two. One.",
+  "The blanket fell off. And the scary giant was a baby. A giant baby, in a diaper, with a little sash that said \"New.\"",
+  "He swung his broom, and the old year swept away like dust. The calendar flipped. January first.",
+  "Then the cake giant's party hat slid off. Underneath, he was old. Wrinkly. Tired. It was the Old Year, in a costume.",
+  "He looked down at me and whispered, \"I just wanted one more day.\"",
+  "Half the town still says I should have picked the cake.",
+  "And next year, when the knocking starts, it's my turn again. Because"
+ ],
+ "voice": {
+  "segments": [
+   [
+    0.0,
+    101.799
+   ]
+  ]
+ },
+ "shots": [
+  {
+   "file": "ta01_hook.mp4",
+   "dur": 1.0667,
+   "in": "cut"
+  },
+  {
+   "file": "ta02_town.mp4",
+   "dur": 0.6666,
+   "in": "cut"
+  },
+  {
+   "file": "ta03_knock.mp4",
+   "dur": 1.5334,
+   "in": "whip"
+  },
+  {
+   "file": "ta04_kid.mp4",
+   "dur": 0.9,
+   "in": "cut"
+  },
+  {
+   "file": "ta05_which.mp4",
+   "dur": 0.9,
+   "in": "cut"
+  },
+  {
+   "file": "tb01_newyear.mp4",
+   "dur": 1.0333,
+   "in": "cut"
+  },
+  {
+   "file": "tb02_fake.mp4",
+   "dur": 0.9333,
+   "in": "cut"
+  },
+  {
+   "file": "tc01_real.mp4",
+   "dur": 1.8334,
+   "in": "cut"
+  },
+  {
+   "file": "tc02_fake.mp4",
+   "dur": 1.1666,
+   "in": "cut"
+  },
+  {
+   "file": "tc03_forever.mp4",
+   "dur": 1.5334,
+   "in": "cut"
+  },
+  {
+   "file": "td01_bday.mp4",
+   "dur": 0.7,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "td02_summer.mp4",
+   "dur": 0.5333,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "td03_same.mp4",
+   "dur": 1.6333,
+   "in": "cut"
+  },
+  {
+   "file": "te01_grandpa.mp4",
+   "dur": 0.9667,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "te02_almost.mp4",
+   "dur": 1.0333,
+   "in": "cut"
+  },
+  {
+   "file": "te03_snacks.mp4",
+   "dur": 1.6667,
+   "in": "cut"
+  },
+  {
+   "file": "te04_month.mp4",
+   "dur": 0.7333,
+   "in": "cut"
+  },
+  {
+   "file": "tf01_thisyear.mp4",
+   "dur": 0.6,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "tf02_me.mp4",
+   "dur": 1.0667,
+   "in": "cut"
+  },
+  {
+   "file": "tg01_everybody.mp4",
+   "dur": 1.2333,
+   "in": "cut"
+  },
+  {
+   "file": "th01_baker.mp4",
+   "dur": 0.6334,
+   "in": "cut"
+  },
+  {
+   "file": "th02_nice.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  },
+  {
+   "file": "th03_fig.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  },
+  {
+   "file": "th04_nice.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  },
+  {
+   "file": "th05_mayor.mp4",
+   "dur": 0.6666,
+   "in": "cut"
+  },
+  {
+   "file": "th06_nice.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  },
+  {
+   "file": "th07_grounded.mp4",
+   "dur": 0.7334,
+   "in": "cut"
+  },
+  {
+   "file": "th08_dad.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "ti01_grandpa.mp4",
+   "dur": 0.9666,
+   "in": "cut"
+  },
+  {
+   "file": "ti02_closer.mp4",
+   "dur": 0.6667,
+   "in": "cut"
+  },
+  {
+   "file": "tj01_five.mp4",
+   "dur": 1.1667,
+   "in": "cut"
+  },
+  {
+   "file": "tj02_shook.mp4",
+   "dur": 0.7333,
+   "in": "cut"
+  },
+  {
+   "file": "tj03_boom.mp4",
+   "dur": 0.8333,
+   "in": "whip"
+  },
+  {
+   "file": "tk01_first.mp4",
+   "dur": 1.3667,
+   "in": "whip"
+  },
+  {
+   "file": "tk02_hat.mp4",
+   "dur": 0.9667,
+   "in": "cut"
+  },
+  {
+   "file": "tk03_smile.mp4",
+   "dur": 0.9,
+   "in": "cut"
+  },
+  {
+   "file": "tk04_cake.mp4",
+   "dur": 1.2666,
+   "in": "cut"
+  },
+  {
+   "file": "tk05_sparklers.mp4",
+   "dur": 0.9334,
+   "in": "cut"
+  },
+  {
+   "file": "tl01_smelled.mp4",
+   "dur": 1.4666,
+   "in": "cut"
+  },
+  {
+   "file": "tl02_waved.mp4",
+   "dur": 1.0334,
+   "in": "cut"
+  },
+  {
+   "file": "tl03_name.mp4",
+   "dur": 0.9666,
+   "in": "cut"
+  },
+  {
+   "file": "tm01_second.mp4",
+   "dur": 1.5667,
+   "in": "cut"
+  },
+  {
+   "file": "tm02_blanket.mp4",
+   "dur": 1.3667,
+   "in": "cut"
+  },
+  {
+   "file": "tm03_hood.mp4",
+   "dur": 1.8333,
+   "in": "cut"
+  },
+  {
+   "file": "tm04_broom.mp4",
+   "dur": 0.7333,
+   "in": "cut"
+  },
+  {
+   "file": "tm05_word.mp4",
+   "dur": 1.1667,
+   "in": "cut"
+  },
+  {
+   "file": "tm06_grunt.mp4",
+   "dur": 0.7667,
+   "in": "cut"
+  },
+  {
+   "file": "tn01_chant.mp4",
+   "dur": 1.4666,
+   "in": "cut"
+  },
+  {
+   "file": "tn02_cake.mp4",
+   "dur": 1.2334,
+   "in": "cut"
+  },
+  {
+   "file": "to01_honest.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "to02_cake.mp4",
+   "dur": 0.6666,
+   "in": "cut"
+  },
+  {
+   "file": "tp01_walk.mp4",
+   "dur": 1.2,
+   "in": "cut"
+  },
+  {
+   "file": "tp02_lock.mp4",
+   "dur": 0.9,
+   "in": "cut"
+  },
+  {
+   "file": "tq01_minute.mp4",
+   "dur": 0.9334,
+   "in": "cut"
+  },
+  {
+   "file": "tq02_words.mp4",
+   "dur": 1.5333,
+   "in": "cut"
+  },
+  {
+   "file": "tq03_closer.mp4",
+   "dur": 0.7333,
+   "in": "cut"
+  },
+  {
+   "file": "tr01_did.mp4",
+   "dur": 0.6,
+   "in": "whip"
+  },
+  {
+   "file": "ts01_fireworks.mp4",
+   "dur": 1.2,
+   "in": "cut"
+  },
+  {
+   "file": "ts02_shadow.mp4",
+   "dur": 1.1334,
+   "in": "cut"
+  },
+  {
+   "file": "ts03_had.mp4",
+   "dur": 0.7,
+   "in": "cut"
+  },
+  {
+   "file": "ts04_except.mp4",
+   "dur": 1.0666,
+   "in": "cut"
+  },
+  {
+   "file": "tt01_candles.mp4",
+   "dur": 1.8,
+   "in": "cut"
+  },
+  {
+   "file": "tt02_1231.mp4",
+   "dur": 1.3334,
+   "in": "cut"
+  },
+  {
+   "file": "tu01_under.mp4",
+   "dur": 1.5,
+   "in": "cut"
+  },
+  {
+   "file": "tu02_socks.mp4",
+   "dur": 1.5666,
+   "in": "cut"
+  },
+  {
+   "file": "tu03_ducks.mp4",
+   "dur": 1.0334,
+   "in": "cut"
+  },
+  {
+   "file": "tv01_ten.mp4",
+   "dur": 0.9,
+   "in": "cut"
+  },
+  {
+   "file": "tv02_chant.mp4",
+   "dur": 1.5666,
+   "in": "cut"
+  },
+  {
+   "file": "tw01_opened.mp4",
+   "dur": 0.7667,
+   "in": "whip"
+  },
+  {
+   "file": "tw02_for.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "tx01_gasp.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "tx02_trumpet.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "ty01_count.mp4",
+   "dur": 1.1333,
+   "in": "cut"
+  },
+  {
+   "file": "tz01_fell.mp4",
+   "dur": 0.9,
+   "in": "whip"
+  },
+  {
+   "file": "tz02_baby.mp4",
+   "dur": 1.5334,
+   "in": "cut"
+  },
+  {
+   "file": "tz03_giantbaby.mp4",
+   "dur": 1.0666,
+   "in": "cut"
+  },
+  {
+   "file": "tz04_diaper.mp4",
+   "dur": 0.8667,
+   "in": "cut"
+  },
+  {
+   "file": "tz05_sash.mp4",
+   "dur": 1.3,
+   "in": "cut"
+  },
+  {
+   "file": "ua01_swung.mp4",
+   "dur": 0.8333,
+   "in": "whip"
+  },
+  {
+   "file": "ua02_swept.mp4",
+   "dur": 1.3,
+   "in": "cut"
+  },
+  {
+   "file": "ua03_dust.mp4",
+   "dur": 0.6334,
+   "in": "cut"
+  },
+  {
+   "file": "ua04_flipped.mp4",
+   "dur": 0.8666,
+   "in": "cut"
+  },
+  {
+   "file": "ua05_jan1.mp4",
+   "dur": 0.9667,
+   "in": "cut"
+  },
+  {
+   "file": "ub01_hat.mp4",
+   "dur": 1.4333,
+   "in": "cut"
+  },
+  {
+   "file": "ub02_slid.mp4",
+   "dur": 0.6,
+   "in": "whip"
+  },
+  {
+   "file": "ub03_old.mp4",
+   "dur": 1.1334,
+   "in": "cut"
+  },
+  {
+   "file": "ub04_wrinkly.mp4",
+   "dur": 1.0333,
+   "in": "cut"
+  },
+  {
+   "file": "ub05_costume.mp4",
+   "dur": 1.7,
+   "in": "cut"
+  },
+  {
+   "file": "uc01_looked.mp4",
+   "dur": 1.2667,
+   "in": "cut"
+  },
+  {
+   "file": "uc02_whisper.mp4",
+   "dur": 1.4666,
+   "in": "cut"
+  },
+  {
+   "file": "ud01_half.mp4",
+   "dur": 1.1334,
+   "in": "cut"
+  },
+  {
+   "file": "ud02_cake.mp4",
+   "dur": 0.9,
+   "in": "cut"
+  },
+  {
+   "file": "ue01_next.mp4",
+   "dur": 1.5,
+   "in": "cut"
+  },
+  {
+   "file": "ue02_turn.mp4",
+   "dur": 0.7666,
+   "in": "cut"
+  },
+  {
+   "file": "ue03_loop.mp4",
+   "dur": 0.9667,
+   "in": "cut"
+  }
+ ],
+ "tail": 0.0,
+ "sfx": [
+  {
+   "kind": "chime",
+   "t": 2.02,
+   "vol": 0.4
+  },
+  {
+   "kind": "click",
+   "t": 2.38,
+   "vol": 0.7
+  },
+  {
+   "kind": "click",
+   "t": 2.56,
+   "vol": 0.7
+  },
+  {
+   "kind": "click",
+   "t": 2.74,
+   "vol": 0.7
+  },
+  {
+   "kind": "ting",
+   "t": 6.82,
+   "vol": 0.4
+  },
+  {
+   "kind": "chime",
+   "t": 8.5,
+   "vol": 0.45
+  },
+  {
+   "kind": "click",
+   "t": 11.16,
+   "vol": 0.5
+  },
+  {
+   "kind": "ting",
+   "t": 11.8,
+   "vol": 0.35
+  },
+  {
+   "kind": "ting",
+   "t": 12.54,
+   "vol": 0.35
+  },
+  {
+   "kind": "click",
+   "t": 18.18,
+   "vol": 0.4
+  },
+  {
+   "kind": "ting",
+   "t": 20.26,
+   "vol": 0.4
+  },
+  {
+   "kind": "click",
+   "t": 22.72,
+   "vol": 0.45
+  },
+  {
+   "kind": "click",
+   "t": 24.32,
+   "vol": 0.45
+  },
+  {
+   "kind": "click",
+   "t": 25.78,
+   "vol": 0.45
+  },
+  {
+   "kind": "ting",
+   "t": 26.58,
+   "vol": 0.45
+  },
+  {
+   "kind": "chime",
+   "t": 29.22,
+   "vol": 0.45
+  },
+  {
+   "kind": "click",
+   "t": 31.6,
+   "vol": 0.85
+  },
+  {
+   "kind": "click",
+   "t": 32.04,
+   "vol": 0.85
+  },
+  {
+   "kind": "ting",
+   "t": 31.62,
+   "vol": 0.45
+  },
+  {
+   "kind": "ting",
+   "t": 32.06,
+   "vol": 0.45
+  },
+  {
+   "kind": "chime",
+   "t": 33.26,
+   "vol": 0.45
+  },
+  {
+   "kind": "ting",
+   "t": 37.3,
+   "vol": 0.4
+  },
+  {
+   "kind": "ting",
+   "t": 40.98,
+   "vol": 0.45
+  },
+  {
+   "kind": "click",
+   "t": 46.42,
+   "vol": 0.4
+  },
+  {
+   "kind": "click",
+   "t": 48.28,
+   "vol": 0.6
+  },
+  {
+   "kind": "click",
+   "t": 50.22,
+   "vol": 0.45
+  },
+  {
+   "kind": "click",
+   "t": 50.64,
+   "vol": 0.45
+  },
+  {
+   "kind": "click",
+   "t": 51.04,
+   "vol": 0.45
+  },
+  {
+   "kind": "click",
+   "t": 54.8,
+   "vol": 0.55
+  },
+  {
+   "kind": "chime",
+   "t": 57.88,
+   "vol": 0.4
+  },
+  {
+   "kind": "chime",
+   "t": 61.58,
+   "vol": 0.45
+  },
+  {
+   "kind": "ting",
+   "t": 62.06,
+   "vol": 0.5
+  },
+  {
+   "kind": "ting",
+   "t": 65.22,
+   "vol": 0.55
+  },
+  {
+   "kind": "ting",
+   "t": 69.7,
+   "vol": 0.55
+  },
+  {
+   "kind": "click",
+   "t": 70.36,
+   "vol": 0.5
+  },
+  {
+   "kind": "click",
+   "t": 72.92,
+   "vol": 0.7
+  },
+  {
+   "kind": "chime",
+   "t": 73.78,
+   "vol": 0.45
+  },
+  {
+   "kind": "click",
+   "t": 76.17,
+   "vol": 0.7
+  },
+  {
+   "kind": "click",
+   "t": 76.58,
+   "vol": 0.6
+  },
+  {
+   "kind": "click",
+   "t": 76.94,
+   "vol": 0.6
+  },
+  {
+   "kind": "click",
+   "t": 77.4,
+   "vol": 0.6
+  },
+  {
+   "kind": "chime",
+   "t": 78.14,
+   "vol": 0.55
+  },
+  {
+   "kind": "ting",
+   "t": 82.94,
+   "vol": 0.55
+  },
+  {
+   "kind": "click",
+   "t": 83.52,
+   "vol": 0.6
+  },
+  {
+   "kind": "chime",
+   "t": 86.68,
+   "vol": 0.55
+  },
+  {
+   "kind": "click",
+   "t": 89.4,
+   "vol": 0.55
+  },
+  {
+   "kind": "ting",
+   "t": 93.32,
+   "vol": 0.4
+  },
+  {
+   "kind": "chime",
+   "t": 96.2,
+   "vol": 0.35
+  },
+  {
+   "kind": "ting",
+   "t": 98.32,
+   "vol": 0.4
+  },
+  {
+   "kind": "click",
+   "t": 99.46,
+   "vol": 0.6
+  },
+  {
+   "kind": "click",
+   "t": 99.66,
+   "vol": 0.6
+  },
+  {
+   "kind": "click",
+   "t": 99.86,
+   "vol": 0.6
+  }
+ ],
+ "music": {
+  "volume": 0.16,
+  "start": 0
+ },
+ "captions": {
+  "y": 0.6,
+  "size": 104,
+  "colors": {
+   "GIANTS": "#ffcd40",
+   "GIANT": "#ffcd40",
+   "GIANT'S": "#ffcd40",
+   "GATE,": "#c8b8ff",
+   "GATE": "#c8b8ff",
+   "NEW": "#7affc8",
+   "YEAR'S": "#7affc8",
+   "YEAR,": "#7affc8",
+   "FAKE.": "#ff5a5a",
+   "FAKE,": "#ff5a5a",
+   "CALENDAR": "#ffcd40",
+   "FLIPS.": "#ffcd40",
+   "FLIPPED,": "#ffcd40",
+   "DECEMBER": "#ff5a5a",
+   "31ST": "#ff5a5a",
+   "FOREVER.": "#ff5a5a",
+   "BIRTHDAYS,": "#ff7ab8",
+   "SUMMER.": "#ffcd40",
+   "GRANDPA": "#ffa64a",
+   "GRANDPA'S": "#ffa64a",
+   "SNACKS": "#ff7ab8",
+   "ME.": "#7affc8",
+   "NICE": "#ff7ab8",
+   "GROUNDED.\"": "#ff5a5a",
+   "DAD.": "#ffffff",
+   "CLOSER.\"": "#8fd8ff",
+   "BOOM,": "#ff5a5a",
+   "BOOM.": "#ff5a5a",
+   "AMAZING.": "#ffcd40",
+   "HAT,": "#ffcd40",
+   "SMILE,": "#ffcd40",
+   "CAKE": "#ff7ab8",
+   "CAKE,": "#ff7ab8",
+   "CAKE.": "#ff7ab8",
+   "CAKE.\"": "#ff7ab8",
+   "BUS": "#ff7ab8",
+   "SPARKLERS.": "#ffcd40",
+   "COTTON": "#ff7ab8",
+   "CANDY.": "#ff7ab8",
+   "NAME.": "#ffcd40",
+   "GRAY": "#c8ccd6",
+   "BLANKET": "#c8ccd6",
+   "BLANKET,": "#c8ccd6",
+   "HOOD": "#c8ccd6",
+   "BROOM.": "#e0b860",
+   "BROOM,": "#e0b860",
+   "GRUNTED.": "#c8ccd6",
+   "LOCK,": "#ffcd40",
+   "MIDNIGHT,": "#c8b8ff",
+   "SHADOW,": "#8fd8ff",
+   "CANDLES": "#ffcd40",
+   "\"12:31.\"": "#ff5a5a",
+   "SOCKS": "#8fd8ff",
+   "DUCKS": "#ffcd40",
+   "TEN": "#ff5a5a",
+   "OPENED": "#7affc8",
+   "GASPED.": "#ff5a5a",
+   "TRUMPET.": "#ffcd40",
+   "BABY,": "#7affc8",
+   "BABY": "#7affc8",
+   "DIAPER": "#ffffff",
+   "SASH": "#8fd8ff",
+   "\"NEW.\"": "#7affc8",
+   "DUST.": "#c8ccd6",
+   "JANUARY": "#7affc8",
+   "1ST.": "#7affc8",
+   "OLD,": "#c8ccd6",
+   "WRINKLY,": "#c8ccd6",
+   "TIRED.": "#c8ccd6",
+   "OLD": "#c8ccd6",
+   "COSTUME.": "#ffcd40",
+   "WHISPERED,": "#8fd8ff",
+   "DAY.\"": "#ffcd40",
+   "HALF": "#ff7ab8",
+   "TURN": "#7affc8",
+   "KNOCKING": "#ff5a5a"
+  }
+ },
+ "cards": [
+  {
+   "t0": 0.0,
+   "t1": 1.08,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "WHICH ONE?",
+     "size": 116,
+     "color": "#ffcd40"
+    }
+   ]
+  },
+  {
+   "t0": 29.79,
+   "t1": 31.48,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "11:55 PM",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 31.58,
+   "t1": 32.0,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "BOOM",
+     "size": 120,
+     "color": "#ff5a5a"
+    }
+   ]
+  },
+  {
+   "t0": 32.02,
+   "t1": 32.44,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "BOOM",
+     "size": 120,
+     "color": "#ff5a5a"
+    }
+   ]
+  },
+  {
+   "t0": 55.15,
+   "t1": 56.24,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "11:59 PM",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 70.31,
+   "t1": 71.29,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "0:10",
+     "size": 120,
+     "color": "#ff5a5a"
+    }
+   ]
+  },
+  {
+   "t0": 72.82,
+   "t1": 74.53,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "\ud83c\udf82 or \ud83e\uddf9?",
+     "size": 116,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 76.55,
+   "t1": 76.91,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "3",
+     "size": 150,
+     "color": "#ff5a5a"
+    }
+   ]
+  },
+  {
+   "t0": 76.91,
+   "t1": 77.37,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "2",
+     "size": 150,
+     "color": "#ff5a5a"
+    }
+   ]
+  },
+  {
+   "t0": 77.37,
+   "t1": 77.66,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "1",
+     "size": 150,
+     "color": "#ff5a5a"
+    }
+   ]
+  }
+ ]
+}

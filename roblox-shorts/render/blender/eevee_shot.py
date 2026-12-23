@@ -1075,6 +1075,11 @@ def main():
     for o in list(bpy.data.objects):  # importer may add a camera / lights from the bake: drop them
         if o.type in ("CAMERA", "LIGHT"):
             bpy.data.objects.remove(o)
+    no_shadow = tuple(f"act_{x['id']}__" for x in shot.get("actors", []) if x.get("shadow") is False)
+    if no_shadow:  # actors flagged "shadow": false (a story clue: the one who casts no shadow)
+        for o in bpy.data.objects:
+            if o.type == "MESH" and any(m and m.name.startswith(no_shadow) for m in o.data.materials):
+                setp(o, visible_shadow=False)
     look = LOOKS.get(a.look, LOOKS["sunny_day"])
     use_tex = not a.no_textures
     if use_tex and not os.path.isdir(TEXDIR):

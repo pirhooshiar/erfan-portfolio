@@ -1,0 +1,279 @@
+{
+ "name": "te03_snacks",
+ "duration": 1.98,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "house/living",
+ "light": "night_room",
+ "ground": false,
+ "dress": false,
+ "t_start": 16.42,
+ "t_end": 18.1,
+ "saturation": 0.1,
+ "setStrip": "^(Gift|TreeSkirt)",
+ "lights": [
+  {
+   "pos": [
+    0.0,
+    9.0,
+    2.0
+   ],
+   "color": "#ffc878",
+   "intensity": 30,
+   "dist": 24
+  },
+  {
+   "pos": [
+    -5.0,
+    2.5,
+    -7.8
+   ],
+   "color": "#ff9a40",
+   "intensity": 26,
+   "dist": 12
+  },
+  {
+   "pos": [
+    5.0,
+    7.0,
+    -8.0
+   ],
+   "color": "#7a9aff",
+   "intensity": 20,
+   "dist": 16
+  },
+  {
+   "pos": [
+    10.0,
+    6.0,
+    -4.5
+   ],
+   "color": "#ffd070",
+   "intensity": 18,
+   "dist": 12
+  }
+ ],
+ "props": [
+  {
+   "id": "fire",
+   "asset": "house/fire",
+   "pos": [
+    -5.0,
+    0.3,
+    -9.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "tree",
+   "asset": "house/tree_on_a",
+   "pos": [
+    10.5,
+    0.0,
+    -5.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "lamp",
+   "asset": "house/lampshade",
+   "pos": [
+    -12.8,
+    7.1,
+    -4.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "couch",
+   "asset": "house/couch",
+   "pos": [
+    5.0,
+    0.0,
+    -7.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "tbl",
+   "asset": "giants/snack_table",
+   "pos": [
+    0.0,
+    0.0,
+    -1.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "x21_0",
+   "asset": "cast/crowd_03",
+   "pos": [
+    -2.6,
+    0,
+    1.8
+   ],
+   "rotY": 10,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "tired_hold"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "tired"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.31000000000000005
+  },
+  {
+   "id": "x21_1",
+   "asset": "cast/crowd_10",
+   "pos": [
+    2.6,
+    0,
+    1.8
+   ],
+   "rotY": -10,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "sad"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "side_eye"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.6800000000000002
+  },
+  {
+   "id": "gpa",
+   "asset": "giants/grandpa_puff",
+   "wear": {
+    "skin": "#b98058",
+    "hair": "#eeeeee",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#b8443a",
+     "trim": "#9a3a30"
+    },
+    "pants": {
+     "style": "slacks",
+     "color": "#7a6f62"
+    },
+    "shoes": {
+     "color": "#5a3a26",
+     "sole": "#2b1d14",
+     "toe": "#6b4630",
+     "stripe": "#3a281b",
+     "lace": "#3a281b"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false,
+     "glasses": false,
+     "mustache": "#f1f1f1"
+    }
+   },
+   "pos": [
+    0.0,
+    0,
+    -4.4
+   ],
+   "rotY": 0,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "tired_hold"
+    }
+   ],
+   "scale": 1.1,
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "tired"
+    },
+    {
+     "t": 1.71,
+     "face": "side_eye"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     0.0,
+     4.6,
+     14.0
+    ],
+    "target": [
+     0.0,
+     3.4,
+     0.5
+    ],
+    "fov": 48,
+    "roll": 0
+   },
+   {
+    "t": 1.98,
+    "pos": [
+     0.0,
+     4.48,
+     12.61
+    ],
+    "target": [
+     0.0,
+     3.4,
+     0.5
+    ],
+    "fov": 48,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.04,
+  "bokeh": 0
+ }
+}

@@ -1,0 +1,343 @@
+{
+ "name": "tc03_forever",
+ "duration": 1.82,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "lightest/town",
+ "light": "xmas_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 10.04,
+ "t_end": 11.56,
+ "saturation": 0.1,
+ "setStrip": "^(FPine|SPine)",
+ "lights": [
+  {
+   "pos": [
+    81.5,
+    9.0,
+    8.0
+   ],
+   "color": "#ffc878",
+   "intensity": 40,
+   "dist": 26
+  },
+  {
+   "pos": [
+    81.5,
+    9.0,
+    28.0
+   ],
+   "color": "#ffc878",
+   "intensity": 40,
+   "dist": 26
+  },
+  {
+   "pos": [
+    77.0,
+    6.0,
+    18.0
+   ],
+   "color": "#ffd8a8",
+   "intensity": 34,
+   "dist": 18
+  },
+  {
+   "pos": [
+    98.0,
+    40,
+    18.0
+   ],
+   "color": "#c8a8ff",
+   "intensity": 60,
+   "dist": 70
+  },
+  {
+   "pos": [
+    92.0,
+    30,
+    2.0
+   ],
+   "color": "#ffb8d8",
+   "intensity": 40,
+   "dist": 40
+  },
+  {
+   "pos": [
+    92.0,
+    30,
+    34.0
+   ],
+   "color": "#a8c8ff",
+   "intensity": 40,
+   "dist": 40
+  },
+  {
+   "pos": [
+    56.0,
+    10,
+    18.0
+   ],
+   "color": "#ffd08a",
+   "intensity": 30,
+   "dist": 30
+  }
+ ],
+ "props": [
+  {
+   "id": "gate",
+   "asset": "giants/gate",
+   "pos": [
+    86.0,
+    0.0,
+    18.0
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "id": "ban",
+   "asset": "giants/banner",
+   "pos": [
+    83.3,
+    13.8,
+    18.0
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "id": "lfL",
+   "asset": "giants/gate_leaf",
+   "pos": [
+    86.0,
+    0.0,
+    11.0
+   ],
+   "rot": [
+    0,
+    -90.0,
+    0
+   ]
+  },
+  {
+   "id": "lfR",
+   "asset": "giants/gate_leaf",
+   "pos": [
+    86.0,
+    0.0,
+    25.0
+   ],
+   "rot": [
+    0,
+    90.0,
+    0
+   ]
+  },
+  {
+   "id": "cal",
+   "asset": "giants/cal_dec31",
+   "pos": [
+    86.0,
+    15.65,
+    18.0
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "id": "lock",
+   "asset": "lightest/padlock",
+   "pos": [
+    85.2,
+    3.15,
+    17.45
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "id": "cat",
+   "asset": "frost/cat_band",
+   "pos": [
+    85.0,
+    15.82,
+    22.6
+   ],
+   "rot": [
+    0,
+    -70,
+    0
+   ],
+   "size": 1.4
+  },
+  {
+   "id": "cathat",
+   "asset": "giants/cat_hat",
+   "pos": [
+    84.74,
+    17.95,
+    22.62
+   ],
+   "rot": [
+    0,
+    -70,
+    0
+   ],
+   "size": 1.6
+  },
+  {
+   "id": "ballot",
+   "asset": "giants/ballot_box",
+   "pos": [
+    79.0,
+    0.0,
+    5.5
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.051,
+   "pos": [
+    104.48,
+    31.11,
+    25.33
+   ],
+   "color": "#4ad0ff",
+   "n": 46,
+   "size": 1.9500000000000002,
+   "spread": 15.0,
+   "life": 1.5
+  },
+  {
+   "t": 0.101,
+   "pos": [
+    104.48,
+    31.11,
+    25.33
+   ],
+   "color": "#ffffff",
+   "n": 12,
+   "size": 1.0499999999999998,
+   "spread": 6.0,
+   "life": 0.9
+  },
+  {
+   "t": 0.577,
+   "pos": [
+    106.03,
+    37.19,
+    9.62
+   ],
+   "color": "#7aff7a",
+   "n": 46,
+   "size": 1.9500000000000002,
+   "spread": 15.0,
+   "life": 1.5
+  },
+  {
+   "t": 0.627,
+   "pos": [
+    106.03,
+    37.19,
+    9.62
+   ],
+   "color": "#ffffff",
+   "n": 12,
+   "size": 1.0499999999999998,
+   "spread": 6.0,
+   "life": 0.9
+  },
+  {
+   "t": 1.647,
+   "pos": [
+    107.4,
+    30.33,
+    15.58
+   ],
+   "color": "#ff9a3a",
+   "n": 46,
+   "size": 1.9500000000000002,
+   "spread": 15.0,
+   "life": 1.5
+  },
+  {
+   "t": 1.697,
+   "pos": [
+    107.4,
+    30.33,
+    15.58
+   ],
+   "color": "#ffffff",
+   "n": 12,
+   "size": 1.0499999999999998,
+   "spread": 6.0,
+   "life": 0.9
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     74.0,
+     20.5,
+     18.0
+    ],
+    "target": [
+     85.6,
+     19.2,
+     18.0
+    ],
+    "fov": 44,
+    "roll": 0
+   },
+   {
+    "t": 1.82,
+    "pos": [
+     77.38,
+     20.12,
+     18.0
+    ],
+    "target": [
+     85.6,
+     19.2,
+     18.0
+    ],
+    "fov": 44,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.04,
+  "shake": [
+   {
+    "t": 1.12,
+    "amp": 0.08,
+    "dur": 0.4
+   }
+  ],
+  "bokeh": 0
+ }
+}

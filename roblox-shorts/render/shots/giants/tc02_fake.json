@@ -1,0 +1,317 @@
+{
+ "name": "tc02_fake",
+ "duration": 1.48,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "lightest/town",
+ "light": "xmas_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 8.86,
+ "t_end": 10.04,
+ "saturation": 0.1,
+ "setStrip": "^(FPine|SPine)",
+ "lights": [
+  {
+   "pos": [
+    81.5,
+    9.0,
+    8.0
+   ],
+   "color": "#ffc878",
+   "intensity": 40,
+   "dist": 26
+  },
+  {
+   "pos": [
+    81.5,
+    9.0,
+    28.0
+   ],
+   "color": "#ffc878",
+   "intensity": 40,
+   "dist": 26
+  },
+  {
+   "pos": [
+    77.0,
+    6.0,
+    18.0
+   ],
+   "color": "#ffd8a8",
+   "intensity": 34,
+   "dist": 18
+  },
+  {
+   "pos": [
+    98.0,
+    40,
+    18.0
+   ],
+   "color": "#c8a8ff",
+   "intensity": 60,
+   "dist": 70
+  },
+  {
+   "pos": [
+    92.0,
+    30,
+    2.0
+   ],
+   "color": "#ffb8d8",
+   "intensity": 40,
+   "dist": 40
+  },
+  {
+   "pos": [
+    92.0,
+    30,
+    34.0
+   ],
+   "color": "#a8c8ff",
+   "intensity": 40,
+   "dist": 40
+  },
+  {
+   "pos": [
+    56.0,
+    10,
+    18.0
+   ],
+   "color": "#ffd08a",
+   "intensity": 30,
+   "dist": 30
+  }
+ ],
+ "props": [
+  {
+   "id": "gate",
+   "asset": "giants/gate",
+   "pos": [
+    86.0,
+    0.0,
+    18.0
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "id": "ban",
+   "asset": "giants/banner",
+   "pos": [
+    83.3,
+    13.8,
+    18.0
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "id": "lfL",
+   "asset": "giants/gate_leaf",
+   "pos": [
+    86.0,
+    0.0,
+    11.0
+   ],
+   "rot": [
+    0,
+    -90.0,
+    0
+   ]
+  },
+  {
+   "id": "lfR",
+   "asset": "giants/gate_leaf",
+   "pos": [
+    86.0,
+    0.0,
+    25.0
+   ],
+   "rot": [
+    0,
+    90.0,
+    0
+   ]
+  },
+  {
+   "id": "cal",
+   "asset": "giants/cal_dec31",
+   "pos": [
+    86.0,
+    15.65,
+    18.0
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "id": "lock",
+   "asset": "lightest/padlock",
+   "pos": [
+    85.2,
+    3.15,
+    17.45
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "id": "cat",
+   "asset": "frost/cat_band",
+   "pos": [
+    85.0,
+    15.82,
+    22.6
+   ],
+   "rot": [
+    0,
+    -70,
+    0
+   ],
+   "size": 1.4
+  },
+  {
+   "id": "cathat",
+   "asset": "giants/cat_hat",
+   "pos": [
+    84.74,
+    17.95,
+    22.62
+   ],
+   "rot": [
+    0,
+    -70,
+    0
+   ],
+   "size": 1.6
+  },
+  {
+   "id": "ballot",
+   "asset": "giants/ballot_box",
+   "pos": [
+    79.0,
+    0.0,
+    5.5
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": -0.043,
+   "pos": [
+    111.55,
+    31.01,
+    22.1
+   ],
+   "color": "#ffd34d",
+   "n": 46,
+   "size": 1.9500000000000002,
+   "spread": 15.0,
+   "life": 1.5
+  },
+  {
+   "t": 0.007,
+   "pos": [
+    111.55,
+    31.01,
+    22.1
+   ],
+   "color": "#ffffff",
+   "n": 12,
+   "size": 1.0499999999999998,
+   "spread": 6.0,
+   "life": 0.9
+  },
+  {
+   "t": 0.849,
+   "pos": [
+    102.97,
+    37.99,
+    12.19
+   ],
+   "color": "#4ad0ff",
+   "n": 46,
+   "size": 1.9500000000000002,
+   "spread": 15.0,
+   "life": 1.5
+  },
+  {
+   "t": 0.899,
+   "pos": [
+    102.97,
+    37.99,
+    12.19
+   ],
+   "color": "#ffffff",
+   "n": 12,
+   "size": 1.0499999999999998,
+   "spread": 6.0,
+   "life": 0.9
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     70.0,
+     21.0,
+     20.0
+    ],
+    "target": [
+     85.6,
+     20.0,
+     18.0
+    ],
+    "fov": 46,
+    "roll": 0
+   },
+   {
+    "t": 1.48,
+    "pos": [
+     71.48,
+     20.9,
+     19.01
+    ],
+    "target": [
+     85.5,
+     20.0,
+     17.21
+    ],
+    "fov": 46,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.05,
+  "shake": [
+   {
+    "t": 0.92,
+    "amp": 0.05,
+    "dur": 0.3
+   }
+  ],
+  "bokeh": 0
+ }
+}
