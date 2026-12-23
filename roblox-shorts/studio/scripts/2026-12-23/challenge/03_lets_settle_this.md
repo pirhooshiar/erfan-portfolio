@@ -1,0 +1,33 @@
+# "Let's Settle This": who plays better, boys or girls? v1, Dec 23
+
+Owner (Dec 23): rejected 02_find_the_fake. Wants rage-bait for both sides on a very popular game, a really strong hook, "let's settle this once and for all", counting the comments and likes.
+
+**Game #1: Steal An Egg.** Highest player peak of 2026 (14M+, Roblox Replay via Beebom); 2nd on the live charts Dec 22 (Bloxism, Statroblox).
+We found no documented "boys vs girls" argument about it: the trash talk is ours, said by our characters. Say the game's name only; no logo, map, or items from the game.
+**Series:** same video, new game each time: Murder Mystery 2, RIVALS, Blox Fruits, Brookhaven.
+
+## Title
+Who's Better at Steal An Egg? Boys vs Girls 🥚 #roblox
+
+## Voiceover
+Boys are TRASH at Steal an Egg! That's what the girls said.
+And the boys said, girls can't steal ONE egg without getting caught.
+Ohhh no. Let's settle this. Once and for all!
+Comment B if boys play better. Comment G if girls play better.
+I'm counting every comment. And every like on it is another vote!
+The losers have to say it, out loud, in the next video.
+Right now, it's zero to zero... so who's better?
+
+## Picture (neon battle room, Kai + Mia, a glowing golden egg)
+1. Mia in Kai's face, pointing; red stamp-style shake on TRASH
+2. Kai laughing at her; quick cut: Mia sneaking off with an egg, alarm goes red, caught
+3. Both grab the same golden egg and pull; the egg cracks; the room lights go red
+4. Giant scoreboard 0 | 0, blue B and pink G buttons slam down
+5. Loser on a tiny stage with a mic, sweating
+6. Back to the scoreboard at 0 | 0, both turn to the camera, straight into Mia's shout (loop)
+
+## Pinned comment
+B or G? 👇 Every comment is a vote, every like on it is a vote too. Results in the next video 🥚
+
+## Honesty
+The result video must use the real count. "Zero to zero" is true when it goes up.

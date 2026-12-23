@@ -1,5 +1,7 @@
 # Challenge #2: "Find the Fake" (Boys vs Girls). Draft v1, Dec 23
 
+**REJECTED by the owner, Dec 23** ("I don't like that challenge"). Replaced by 03_lets_settle_this.md.
+
 Owner (Dec 23): stop the long stories, the challenge videos did well, wants something cooler with an anticlimactic ending.
 
 **Idea:** a "spot the fake" game in the neon battle arena. Two real rounds, then an "impossible" round 3 that everyone stares at...

@@ -32,3 +32,4 @@ marks it DONE here.
 - Owner: "stop doing these lame ass stories... we need a cooler, more, I don't know... The challenge videos did well." Then: "make the Frost Man a little bit crazier, cooler, less glitch, less hiccups... I'm excited for the final version. I just meant for future references."
 - So: finish the five stories already made (Frost Man gets ground shakes and bigger hits). NEW work = short challenge videos and wilder ideas with an anticlimactic twist, not more long sweet stories.
 - First one written: scripts/2026-12-23/challenge/02_find_the_fake.md
+- Owner rejected "Find the Fake": wants rage-bait for both sides on a hugely popular game, a strong hook, "let's settle this once and for all", counting comments + likes. Script: scripts/2026-12-23/challenge/03_lets_settle_this.md
