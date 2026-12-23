@@ -33,6 +33,7 @@ W, H, FPS, SR = 1080, 1920, 30, 44100
 FONT = "/usr/share/fonts/opentype/inter/Inter-Black.otf"
 FONT_B = "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
 Y_CAP = 0.655
+Y_CAP_FACE = 0.775  # face close-ups: the caption goes under the mouth, never over it
 PINK, BLUE = (255, 79, 174), (63, 134, 255)
 KEY = {"BATTLE": (255, 210, 58), "BAD": (255, 59, 59), "PROVE": (255, 138, 30), "WINS": (61, 255, 122), "DELETED": (255, 48, 48),
        "GIRLS": PINK, "BOYS": BLUE, "GO": (255, 210, 58)}
@@ -243,7 +244,7 @@ def main():
                         cache[key] = cap_img(txt, 150 if big else 124, col)
                     age = t - c0
                     sc = 1.0 + (0.3 if big else 0.14) * max(0.0, 1 - age / 0.09)
-                    place(fr, cache[key], W / 2, Y_CAP * H, scale=sc, rot=(3 * math.sin(age * 20) * math.exp(-age * 6) if big else 0))
+                    place(fr, cache[key], W / 2, (Y_CAP_FACE if "_prove" in s["file"] else Y_CAP) * H, scale=sc, rot=(3 * math.sin(age * 20) * math.exp(-age * 6) if big else 0))
             out = fr.convert("RGB")
             enc.stdin.write(np.asarray(out).tobytes())
             if a.contact and (fi % 12 == 6):

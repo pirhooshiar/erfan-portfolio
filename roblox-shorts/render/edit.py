@@ -331,16 +331,18 @@ def main():
     # --- captions: one word at a time with a 2-frame pop, baked into one full-frame RGBA track (concat demuxer)
     cap = E.get('captions', {})
     y_c = cap.get('y', 0.6) * H
+    y_at = cap.get('y_at', [])  # [[t0, t1, y], ...]: move captions off a face in these shots
     events = []  # (t0, t1, png)
     blank = f'{tmp}/blank.png'; Image.new('RGBA', (W, H), (0, 0, 0, 0)).save(blank)
     for j, w in enumerate(words):
         txt = clean(w['text'])
         if not txt: continue
         end = words[j + 1]['start'] if j + 1 < len(words) and words[j + 1]['start'] - w['end'] < 0.45 else w['end'] + 0.3
+        yw = next((y * H for a, b, y in y_at if a <= w['start'] < b), y_c)
         for sc, (t0, t1) in ((1.14, (w['start'], min(end, w['start'] + 2 / fps))), (1.0, (w['start'] + 2 / fps, end))):
             if t1 <= t0: continue
             wp = f'{tmp}/w{j}_{sc}.png'; cw, ch = caption_png(txt, wp, cap.get('size', 104), sc, cap.get('colors', {}).get(txt))
-            full = Image.new('RGBA', (W, H), (0, 0, 0, 0)); full.paste(Image.open(wp), ((W - cw) // 2, int(y_c - ch / 2)))
+            full = Image.new('RGBA', (W, H), (0, 0, 0, 0)); full.paste(Image.open(wp), ((W - cw) // 2, int(yw - ch / 2)))
             fp = f'{tmp}/f{j}_{sc}.png'; full.save(fp); events.append((t0, t1, fp))
     lines, t = [], 0.0
     for t0, t1, fp in events:

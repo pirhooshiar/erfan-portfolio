@@ -273,3 +273,12 @@ Every episode hides 3-5 Easter eggs that make kids pause, rewatch and comment. M
 - **Crossover**: a prop or character from another of our episodes (crown from Short King, a honey cup, the GRAAAPE teacher on a poster).
 - **Freeze-frame sign**: a sign or note readable only when paused (real font, kid-safe joke).
 Log every egg per episode in the shots folder as EASTER_EGGS.md. Never reveal them in the video. Pinned comment can hint: "Did anyone spot the cat? 👀"
+
+## Owner rule (Dec 23): zero glitches
+Every video gets this check BEFORE it is sent. No exceptions, even when rushing.
+1. `python3 render/glitch_check.py final.mp4 --sheet out.jpg`: flashes, black frames, freezes. Look at every suspect (camera shake on punch words and intended flicker are fine).
+2. `python3 render/qc_check.py render/shots/<ep> --media <rendered shots>`: fix every ERROR.
+3. Look at the finished video at 2+ frames per second (contact sheets), then zoom in on anything odd. The scripts miss looks problems.
+4. Captions never cover a mouth or eyes. Battle videos: `Y_CAP_FACE`. Stories: `captions.y_at` in the edit file.
+5. Scribe re-transcribes the final voice and it must match the script.
+Found this way on day one: caption over the mouth in close-ups (Boys vs Girls), a white frost sheet inside the fireplace that looked like a hole (House).
