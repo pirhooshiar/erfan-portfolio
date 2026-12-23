@@ -243,6 +243,8 @@ fixes the motion side automatically.
 - **Cold open on the big outcome (owner, Dec 23):** open on the craziest scene from the CLIMAX (flash-forward), then rewind to the setup. Shots 1–3 (about 0–3 s) are climax footage running under line 1 (the rule), so viewers see where it's heading and stay to find out how. Then cut (a whip or flash) back to the start.
   - Show the peak tension, NOT the answer. Don't reveal the twist or who did it (Two Giants: the kid at the lock, both giants towering, the town chanting, the countdown. Secret Role: chalk floating up and drawing a giant arrow across the street, the whole town frozen, with the target off-frame).
   - The loop still works: the last shot returns to that same climax camera.
+- **First words are always "In this town" (owner, Dec 23).** The climax cold open plays under that line; the rule line comes first, never a teaser line.
+- **Closer, busier, more alive (owner refs, Dec 23).** Most shots are chest-up or waist-up so the face AND the outfit show; face-only close-ups are for the biggest emotion only; wides are quick. The camera moves (low tracking, whip pans, slight handheld). Faces change with every beat. Fill the frame with props, warm lamps and background people. Make the rule visible as a glow or object on screen.
 
 ## Owner rule (Dec 22): voiceover approval first
 - The owner hears and approves every story's voiceover (and the one-paragraph story) BEFORE any shot is rendered. No render starts on an unapproved voiceover.
