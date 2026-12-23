@@ -313,41 +313,115 @@
    "size": 1.9
   }
  ],
+ "actors": [
+  {
+   "id": "me",
+   "asset": "cast/v2/leo",
+   "wear": {
+    "skin": "#8d5a3b",
+    "hair": "#2a180f",
+    "hairTip": null,
+    "hairRough": 0.8,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#8ad13a",
+     "string": "#f3efe6",
+     "cuff": "#79bd2f"
+    },
+    "pants": {
+     "style": "track",
+     "color": "#6c7280",
+     "trim": "#6c7280"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#f2f2f2",
+     "toe": "#ffffff",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#5a3418",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    0.6,
+    0.0,
+    17.4
+   ],
+   "rotY": 10,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": -15,
+     "pitch": 0
+    },
+    {
+     "t": 0.5,
+     "yaw": 25,
+     "pitch": -14
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "tired"
+    },
+    {
+     "t": 0.5,
+     "face": "nervous_sweat"
+    }
+   ]
+  }
+ ],
  "camera": {
   "keys": [
    {
     "t": 0,
     "pos": [
-     -2.0,
-     6.0,
-     25.0
+     -1.6,
+     2.6,
+     26.6
     ],
     "target": [
-     10.0,
-     7.0,
-     -6.0
+     2.0,
+     5.2,
+     14.0
     ],
-    "fov": 54,
+    "fov": 52,
     "roll": 0
    },
    {
     "t": 1.8,
     "pos": [
-     -1.42,
-     5.45,
-     23.51
+     -1.17,
+     2.91,
+     25.09
     ],
     "target": [
-     10.0,
-     6.4,
-     -6.0
+     2.0,
+     5.2,
+     14.0
     ],
-    "fov": 54,
+    "fov": 52,
     "roll": 0,
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.04,
+  "handheld": 0.35,
   "bokeh": 0
  },
  "cont": {

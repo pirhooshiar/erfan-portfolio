@@ -313,7 +313,7 @@
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.05,
+  "handheld": 0.28,
   "focus": "owen.Head",
   "bokeh": 0
  }

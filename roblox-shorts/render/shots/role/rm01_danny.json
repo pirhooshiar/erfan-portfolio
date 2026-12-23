@@ -289,7 +289,7 @@
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.05,
+  "handheld": 0.28,
   "focus": "danny.Head",
   "bokeh": 0
  }

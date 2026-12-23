@@ -486,7 +486,7 @@
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.04,
+  "handheld": 0.28,
   "focus": "ruby.Head",
   "bokeh": 0
  }
