@@ -1,0 +1,325 @@
+{
+ "name": "rg02_hat",
+ "duration": 1.16,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "role/town",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 21.72,
+ "t_end": 22.58,
+ "saturation": 0.1,
+ "props": [
+  {
+   "id": "d_ours",
+   "asset": "lightest/door_leaf",
+   "pos": [
+    -4.2,
+    0.2,
+    2.55
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "gdoor",
+   "asset": "role/garage_door",
+   "pos": [
+    30.5,
+    5.0,
+    2.62
+   ],
+   "rot": [
+    0.0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "piano",
+   "asset": "lightest/piano",
+   "pos": [
+    -16.9,
+    0.0,
+    30.4
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ]
+  },
+  {
+   "id": "chain",
+   "asset": "role/chain",
+   "pos": [
+    -13.5,
+    0.0,
+    31.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "rack",
+   "asset": "role/bike_rack",
+   "pos": [
+    -6.0,
+    0.08,
+    25.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "can0",
+   "asset": "role/trash_can",
+   "pos": [
+    -13.0,
+    0.08,
+    9.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "can1",
+   "asset": "role/trash_can",
+   "pos": [
+    -15.0,
+    0.08,
+    9.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "lid0",
+   "asset": "role/trash_lid",
+   "pos": [
+    -13.0,
+    1.68,
+    8.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "lid1",
+   "asset": "role/trash_lid",
+   "pos": [
+    -15.0,
+    1.68,
+    8.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "baker",
+   "asset": "cast/gus",
+   "wear": {
+    "skin": "#b58a5c",
+    "hair": "#9aa0a8",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "vest",
+     "color": "#f6f2ea",
+     "shirt": "#f6f2ea",
+     "cuff": "#e9e9e4"
+    },
+    "pants": {
+     "style": "slacks",
+     "color": "#e8e2d6"
+    },
+    "shoes": {
+     "color": "#1e1e22",
+     "sole": "#111111",
+     "toe": "#2a2a30",
+     "stripe": "#111111",
+     "lace": "#333333"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false,
+     "stubble": true,
+     "tired": true
+    }
+   },
+   "pos": [
+    -55.5,
+    0.08,
+    10.4
+   ],
+   "rotY": 20,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    },
+    {
+     "t": 0.1,
+     "pose": "point_up",
+     "blend": 0.15
+    }
+   ],
+   "scale": 1.1,
+   "props": [
+    {
+     "asset": "role/donuts",
+     "on": "Head",
+     "offset": [
+      0,
+      0.62,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "asset": "role/donut_hat",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -2.3,
+      0.2
+     ],
+     "rot": [
+      180,
+      0,
+      0
+     ]
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "smug_grin"
+    }
+   ]
+  },
+  {
+   "id": "gi",
+   "asset": "role/gi_guy",
+   "wear": {
+    "skin": "#e8b48c",
+    "hair": "#16161c",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#6b4a2e",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#f07a1e"
+    },
+    "pants": {
+     "style": "slacks",
+     "color": "#f07a1e"
+    },
+    "shoes": {
+     "color": "#2a4ab8",
+     "sole": "#1a2a6a",
+     "toe": "#2a4ab8",
+     "stripe": "#1a2a6a",
+     "lace": "#1a2a6a"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -50.8,
+    0.08,
+    10.3
+   ],
+   "rotY": -25,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "shout_fists"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "gritted"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -50.76,
+     6.64,
+     22.54
+    ],
+    "target": [
+     -54.4,
+     5.6,
+     9.8
+    ],
+    "fov": 46,
+    "roll": 0
+   },
+   {
+    "t": 1.16,
+    "pos": [
+     -51.11,
+     6.54,
+     21.29
+    ],
+    "target": [
+     -54.4,
+     5.6,
+     9.8
+    ],
+    "fov": 46,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.05,
+  "bokeh": 0
+ }
+}

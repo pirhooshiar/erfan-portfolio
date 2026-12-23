@@ -1,0 +1,516 @@
+{
+ "name": "rG02_loop",
+ "duration": 1.48,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "role/town",
+ "light": "golden_hour",
+ "ground": false,
+ "dress": false,
+ "t_start": 100.42,
+ "t_end": 101.6,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0.0,
+    22.0,
+    -4.0
+   ],
+   "color": "#ffd8a0",
+   "intensity": 40,
+   "dist": 24,
+   "accent": true
+  },
+  {
+   "pos": [
+    3.1,
+    4.4,
+    3.4
+   ],
+   "color": "#ffc23a",
+   "intensity": 10,
+   "dist": 5,
+   "accent": true
+  }
+ ],
+ "props": [
+  {
+   "id": "d_ours",
+   "asset": "lightest/door_leaf",
+   "pos": [
+    -4.2,
+    0.2,
+    2.55
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "gdoor",
+   "asset": "role/garage_door",
+   "pos": [
+    30.5,
+    5.0,
+    2.62
+   ],
+   "rot": [
+    0.0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "piano",
+   "asset": "lightest/piano",
+   "pos": [
+    -16.9,
+    0.0,
+    30.4
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ]
+  },
+  {
+   "id": "chain",
+   "asset": "role/chain",
+   "pos": [
+    -13.5,
+    0.0,
+    31.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "rack",
+   "asset": "role/bike_rack",
+   "pos": [
+    -6.0,
+    0.08,
+    25.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "can0",
+   "asset": "role/trash_can",
+   "pos": [
+    -13.0,
+    0.08,
+    9.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "can1",
+   "asset": "role/trash_can",
+   "pos": [
+    -15.0,
+    0.08,
+    9.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "lid0",
+   "asset": "role/trash_lid",
+   "pos": [
+    -13.0,
+    1.68,
+    8.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "lid1",
+   "asset": "role/trash_lid",
+   "pos": [
+    -15.0,
+    1.68,
+    8.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "hs",
+   "asset": "role/card_star",
+   "pos": [
+    -7.6,
+    12.0,
+    -10.0
+   ],
+   "rot": [
+    0,
+    14,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      -7.6,
+      12.0,
+      -10.0
+     ],
+     "rot": [
+      0,
+      14,
+      0
+     ]
+    },
+    {
+     "t": 0.15,
+     "pos": [
+      -7.6,
+      12.0,
+      -10.0
+     ],
+     "rot": [
+      0,
+      14,
+      0
+     ]
+    },
+    {
+     "t": 1.18,
+     "pos": [
+      -7.6,
+      21.0,
+      -8.0
+     ],
+     "rot": [
+      0,
+      14,
+      0
+     ]
+    },
+    {
+     "t": 1.48,
+     "pos": [
+      -7.6,
+      21.0,
+      -8.0
+     ],
+     "rot": [
+      0,
+      14,
+      0
+     ]
+    }
+   ],
+   "size": 5.4
+  },
+  {
+   "id": "hm",
+   "asset": "role/card_mask",
+   "pos": [
+    0.0,
+    16.0,
+    -12.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0.0,
+      16.0,
+      -12.0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.25,
+     "pos": [
+      0.0,
+      16.0,
+      -12.0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1.18,
+     "pos": [
+      0.0,
+      25.0,
+      -10.0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1.48,
+     "pos": [
+      0.0,
+      25.0,
+      -10.0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "size": 7.0
+  },
+  {
+   "id": "hg",
+   "asset": "role/card_ghost",
+   "pos": [
+    7.6,
+    12.0,
+    -10.0
+   ],
+   "rot": [
+    0,
+    -14,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      7.6,
+      12.0,
+      -10.0
+     ],
+     "rot": [
+      0,
+      -14,
+      0
+     ]
+    },
+    {
+     "t": 0.35,
+     "pos": [
+      7.6,
+      12.0,
+      -10.0
+     ],
+     "rot": [
+      0,
+      -14,
+      0
+     ]
+    },
+    {
+     "t": 1.18,
+     "pos": [
+      7.6,
+      21.0,
+      -8.0
+     ],
+     "rot": [
+      0,
+      -14,
+      0
+     ]
+    },
+    {
+     "t": 1.48,
+     "pos": [
+      7.6,
+      21.0,
+      -8.0
+     ],
+     "rot": [
+      0,
+      -14,
+      0
+     ]
+    }
+   ],
+   "size": 5.4
+  }
+ ],
+ "actors": [
+  {
+   "id": "me",
+   "asset": "cast/v2/leo",
+   "wear": {
+    "skin": "#8d5a3b",
+    "hair": "#2a180f",
+    "hairTip": null,
+    "hairRough": 0.8,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#8ad13a",
+     "string": "#f3efe6",
+     "cuff": "#79bd2f"
+    },
+    "pants": {
+     "style": "track",
+     "color": "#6c7280",
+     "trim": "#6c7280"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#f2f2f2",
+     "toe": "#ffffff",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#5a3418",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    3.1,
+    0.2,
+    1.2
+   ],
+   "rotY": 0,
+   "blink": true,
+   "idle": 1.0,
+   "look": [
+    {
+     "t": 0,
+     "yaw": -10,
+     "pitch": 0
+    },
+    {
+     "t": 1.18,
+     "yaw": 0,
+     "pitch": -14
+    }
+   ],
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "squint_doubt"
+    },
+    {
+     "t": 0.77,
+     "face": "sparkle_eyes"
+    }
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.93,
+   "pos": [
+    0.0,
+    25.0,
+    -9.4
+   ],
+   "color": "#ffffff",
+   "n": 20,
+   "size": 0.3,
+   "spread": 4.0,
+   "life": 1.2
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     4.2,
+     4.6,
+     9.0
+    ],
+    "target": [
+     3.1,
+     4.2,
+     1.2
+    ],
+    "fov": 46,
+    "roll": 0
+   },
+   {
+    "t": 1.18,
+    "pos": [
+     0.0,
+     4.2,
+     32.5
+    ],
+    "target": [
+     0.0,
+     16.0,
+     -7.0
+    ],
+    "fov": 55,
+    "roll": 0,
+    "ease": "inOutSine"
+   },
+   {
+    "t": 1.48,
+    "pos": [
+     0.0,
+     4.2,
+     32.5
+    ],
+    "target": [
+     0.0,
+     16.0,
+     -7.0
+    ],
+    "fov": 55,
+    "roll": 0
+   }
+  ],
+  "handheld": 0.0,
+  "bokeh": 0
+ }
+}

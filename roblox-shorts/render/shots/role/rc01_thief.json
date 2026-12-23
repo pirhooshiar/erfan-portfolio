@@ -1,0 +1,250 @@
+{
+ "name": "rc01_thief",
+ "duration": 1.32,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "role/town",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 7.38,
+ "t_end": 8.4,
+ "saturation": 0.1,
+ "props": [
+  {
+   "id": "d_ours",
+   "asset": "lightest/door_leaf",
+   "pos": [
+    -4.2,
+    0.2,
+    2.55
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "gdoor",
+   "asset": "role/garage_door",
+   "pos": [
+    30.5,
+    5.0,
+    2.62
+   ],
+   "rot": [
+    0.0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "rack",
+   "asset": "role/bike_rack",
+   "pos": [
+    -6.0,
+    0.08,
+    25.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "can0",
+   "asset": "role/trash_can",
+   "pos": [
+    -13.0,
+    0.08,
+    9.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "can1",
+   "asset": "role/trash_can",
+   "pos": [
+    -15.0,
+    0.08,
+    9.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "lid0",
+   "asset": "role/trash_lid",
+   "pos": [
+    -13.0,
+    1.68,
+    8.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "lid1",
+   "asset": "role/trash_lid",
+   "pos": [
+    -15.0,
+    1.68,
+    8.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "x21_0",
+   "asset": "cast/crowd_03",
+   "pos": [
+    -24.0,
+    0.08,
+    10.6
+   ],
+   "rotY": 90,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "walk"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "smug_grin"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.31000000000000005,
+   "scale": 0.9,
+   "wear": {
+    "top": {
+     "style": "hoodie",
+     "color": "#1e1f26",
+     "string": "#e83a3a",
+     "cuff": "#16161c"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#2a2a34"
+    }
+   },
+   "move": [
+    {
+     "t": -1,
+     "pos": [
+      -25.0,
+      0.08,
+      10.6
+     ],
+     "rotY": 90
+    },
+    {
+     "t": 0.0,
+     "pos": [
+      -25.0,
+      0.08,
+      10.6
+     ],
+     "rotY": 90
+    },
+    {
+     "t": 1.32,
+     "pos": [
+      -19.6,
+      0.08,
+      10.6
+     ],
+     "rotY": 90
+    },
+    {
+     "t": 99,
+     "pos": [
+      -19.6,
+      0.08,
+      10.6
+     ],
+     "rotY": 90
+    }
+   ],
+   "props": [
+    {
+     "asset": "role/card_mask",
+     "on": "LeftArm",
+     "offset": [
+      0,
+      -2.15,
+      0.45
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -11.9,
+     5.14,
+     25.9
+    ],
+    "target": [
+     -21.0,
+     2.8,
+     9.0
+    ],
+    "fov": 46,
+    "roll": 0
+   },
+   {
+    "t": 1.32,
+    "pos": [
+     -13.21,
+     4.98,
+     25.14
+    ],
+    "target": [
+     -21.7,
+     2.8,
+     9.38
+    ],
+    "fov": 46,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.05,
+  "bokeh": 0
+ },
+ "cont": {
+  "break": true
+ }
+}

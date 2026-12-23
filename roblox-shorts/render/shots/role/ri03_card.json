@@ -1,0 +1,117 @@
+{
+ "name": "ri03_card",
+ "duration": 1.22,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "p1v4/room_kai",
+ "light": "golden_hour",
+ "ground": false,
+ "dress": false,
+ "t_start": 29.08,
+ "t_end": 30.0,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0.0,
+    9.0,
+    3.0
+   ],
+   "color": "#ffd8a0",
+   "intensity": 26,
+   "dist": 26
+  },
+  {
+   "pos": [
+    -4.0,
+    7.0,
+    -7.5
+   ],
+   "color": "#ffb870",
+   "intensity": 18,
+   "dist": 14
+  },
+  {
+   "pos": [
+    -3.0,
+    2.0,
+    0.4
+   ],
+   "color": "#ff4a4a",
+   "intensity": 6,
+   "dist": 4,
+   "accent": true
+  }
+ ],
+ "props": [
+  {
+   "id": "dbed",
+   "asset": "role/dog_bed",
+   "pos": [
+    -3.0,
+    0.0,
+    -1.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "mc",
+   "asset": "role/card_mask",
+   "pos": [
+    -3.0,
+    0.52,
+    -0.9
+   ],
+   "rot": [
+    -90,
+    0,
+    20
+   ],
+   "size": 0.9
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -2.12,
+     3.14,
+     1.41
+    ],
+    "target": [
+     -3.0,
+     0.5,
+     -0.9
+    ],
+    "fov": 42,
+    "roll": 0
+   },
+   {
+    "t": 1.22,
+    "pos": [
+     -2.36,
+     2.41,
+     0.78
+    ],
+    "target": [
+     -3.0,
+     0.5,
+     -0.9
+    ],
+    "fov": 42,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.03,
+  "bokeh": 0
+ }
+}

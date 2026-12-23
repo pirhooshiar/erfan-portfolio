@@ -1,0 +1,189 @@
+{
+ "name": "rb03_shh",
+ "duration": 1.36,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "p1v4/room_kai",
+ "light": "golden_hour",
+ "ground": false,
+ "dress": false,
+ "t_start": 6.32,
+ "t_end": 7.38,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0.0,
+    9.0,
+    3.0
+   ],
+   "color": "#ffd8a0",
+   "intensity": 26,
+   "dist": 26
+  },
+  {
+   "pos": [
+    -4.0,
+    7.0,
+    -7.5
+   ],
+   "color": "#ffb870",
+   "intensity": 18,
+   "dist": 14
+  }
+ ],
+ "props": [
+  {
+   "id": "dbed",
+   "asset": "role/dog_bed",
+   "pos": [
+    -3.0,
+    0.0,
+    -1.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "me",
+   "asset": "cast/v2/leo",
+   "wear": {
+    "skin": "#8d5a3b",
+    "hair": "#2a180f",
+    "hairTip": null,
+    "hairRough": 0.8,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#8ad13a",
+     "string": "#f3efe6",
+     "cuff": "#79bd2f"
+    },
+    "pants": {
+     "style": "track",
+     "color": "#6c7280",
+     "trim": "#6c7280"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#f2f2f2",
+     "toe": "#ffffff",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#5a3418",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -0.2,
+    0.0,
+    1.8
+   ],
+   "rotY": 10,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "whisper"
+    }
+   ],
+   "props": [
+    {
+     "asset": "role/card_blank",
+     "on": "LeftArm",
+     "offset": [
+      0,
+      -2.15,
+      0.4
+     ],
+     "rot": [
+      0,
+      180,
+      0
+     ]
+    }
+   ],
+   "move": [
+    {
+     "t": -1.0,
+     "pos": [
+      -0.2,
+      0.052,
+      1.8
+     ]
+    },
+    {
+     "t": 99,
+     "pos": [
+      -0.2,
+      0.052,
+      1.8
+     ]
+    }
+   ],
+   "gait": false,
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "whisper"
+    },
+    {
+     "t": 0.65,
+     "face": "side_eye"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "me.Head",
+    "off": [
+     0.0,
+     0.3,
+     0
+    ],
+    "orbit": [
+     12,
+     -1.98,
+     8.68
+    ],
+    "fov": 40
+   },
+   {
+    "t": 1.36,
+    "look": "me.Head",
+    "off": [
+     0.0,
+     0.3,
+     0
+    ],
+    "orbit": [
+     12,
+     -1.98,
+     7.279999999999999
+    ],
+    "fov": 40,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.05,
+  "focus": "me.Head",
+  "bokeh": 0
+ }
+}

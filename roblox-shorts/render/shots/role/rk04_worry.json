@@ -1,0 +1,320 @@
+{
+ "name": "rk04_worry",
+ "duration": 1.44,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "role/town",
+ "light": "golden_hour",
+ "ground": false,
+ "dress": false,
+ "t_start": 35.36,
+ "t_end": 36.5,
+ "saturation": 0.1,
+ "props": [
+  {
+   "id": "d_ours",
+   "asset": "lightest/door_leaf",
+   "pos": [
+    -4.2,
+    0.2,
+    2.55
+   ],
+   "rot": [
+    0,
+    95,
+    0
+   ]
+  },
+  {
+   "id": "gdoor",
+   "asset": "role/garage_door",
+   "pos": [
+    30.5,
+    5.0,
+    2.62
+   ],
+   "rot": [
+    0.0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "piano",
+   "asset": "lightest/piano",
+   "pos": [
+    -16.9,
+    0.0,
+    30.4
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ]
+  },
+  {
+   "id": "chain",
+   "asset": "role/chain",
+   "pos": [
+    -13.5,
+    0.0,
+    31.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "rack",
+   "asset": "role/bike_rack",
+   "pos": [
+    -6.0,
+    0.08,
+    25.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "can0",
+   "asset": "role/trash_can",
+   "pos": [
+    -13.0,
+    0.08,
+    9.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "can1",
+   "asset": "role/trash_can",
+   "pos": [
+    -15.0,
+    0.08,
+    9.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "lid0",
+   "asset": "role/trash_lid",
+   "pos": [
+    -13.0,
+    1.68,
+    8.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "lid1",
+   "asset": "role/trash_lid",
+   "pos": [
+    -15.0,
+    1.68,
+    8.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "owen",
+   "asset": "role/owen",
+   "wear": {
+    "skin": "#f0c39e",
+    "hair": "#5a3a22",
+    "hairTip": "#8a5a32",
+    "hairRough": 0.6,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#5a6070",
+     "string": "#f3efe6",
+     "cuff": "#4a505e"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#2f4a7a"
+    },
+    "shoes": {
+     "color": "#f2f2f2",
+     "sole": "#ffffff",
+     "toe": "#e8e8e8",
+     "stripe": "#e8302e",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#6a4a2a",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -0.6,
+    0.22,
+    5.8
+   ],
+   "rotY": -60,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "pockets"
+    },
+    {
+     "t": 0.3,
+     "pose": "talk_hands",
+     "blend": 0.55
+    }
+   ],
+   "props": [
+    {
+     "asset": "role/bone",
+     "on": "Torso",
+     "offset": [
+      0.28,
+      1.22,
+      -0.62
+     ],
+     "rot": [
+      0,
+      0,
+      62
+     ]
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "smile_small"
+    },
+    {
+     "t": 0.61,
+     "face": "happy"
+    }
+   ]
+  },
+  {
+   "id": "me",
+   "asset": "cast/v2/leo",
+   "wear": {
+    "skin": "#8d5a3b",
+    "hair": "#2a180f",
+    "hairTip": null,
+    "hairRough": 0.8,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#8ad13a",
+     "string": "#f3efe6",
+     "cuff": "#79bd2f"
+    },
+    "pants": {
+     "style": "track",
+     "color": "#6c7280",
+     "trim": "#6c7280"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#f2f2f2",
+     "toe": "#ffffff",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#5a3418",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -4.7,
+    0.45,
+    4.0
+   ],
+   "rotY": 60,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "sad"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "neutral"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "owen.Head",
+    "off": [
+     0.0,
+     0.3,
+     0
+    ],
+    "orbit": [
+     -55,
+     -2.05,
+     8.399999999999999
+    ],
+    "fov": 40
+   },
+   {
+    "t": 1.44,
+    "look": "owen.Head",
+    "off": [
+     0.0,
+     0.3,
+     0
+    ],
+    "orbit": [
+     -55,
+     -2.05,
+     7.419999999999999
+    ],
+    "fov": 40,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.05,
+  "focus": "owen.Head",
+  "bokeh": 0
+ }
+}

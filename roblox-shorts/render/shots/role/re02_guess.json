@@ -1,0 +1,312 @@
+{
+ "name": "re02_guess",
+ "duration": 0.9,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "role/town",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 13.38,
+ "t_end": 13.98,
+ "saturation": 0.1,
+ "props": [
+  {
+   "id": "d_ours",
+   "asset": "lightest/door_leaf",
+   "pos": [
+    -4.2,
+    0.2,
+    2.55
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "gdoor",
+   "asset": "role/garage_door",
+   "pos": [
+    30.5,
+    5.0,
+    2.62
+   ],
+   "rot": [
+    0.0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "piano",
+   "asset": "lightest/piano",
+   "pos": [
+    -16.9,
+    0.0,
+    30.4
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ]
+  },
+  {
+   "id": "chain",
+   "asset": "role/chain",
+   "pos": [
+    -13.5,
+    0.0,
+    31.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "rack",
+   "asset": "role/bike_rack",
+   "pos": [
+    -6.0,
+    0.08,
+    25.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "can0",
+   "asset": "role/trash_can",
+   "pos": [
+    -13.0,
+    0.08,
+    9.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "can1",
+   "asset": "role/trash_can",
+   "pos": [
+    -15.0,
+    0.08,
+    9.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "lid0",
+   "asset": "role/trash_lid",
+   "pos": [
+    -13.0,
+    1.68,
+    8.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "lid1",
+   "asset": "role/trash_lid",
+   "pos": [
+    -15.0,
+    1.68,
+    8.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "hk",
+   "asset": "cast/crowd_09",
+   "pos": [
+    -1.0,
+    0.0,
+    18.0
+   ],
+   "rotY": 0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "finger_up"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "fired_up"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.2699999999999996,
+   "scale": 0.95,
+   "wear": {
+    "top": {
+     "style": "tee",
+     "color": "#f2c230",
+     "trim": "#d8a820"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#2f4a7a"
+    },
+    "skin": "#c68b62"
+   },
+   "glow": 0.35
+  },
+  {
+   "id": "tk",
+   "asset": "cast/crowd_07",
+   "pos": [
+    3.8,
+    0.0,
+    15.6
+   ],
+   "rotY": -60,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cross_arms"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "smug_grin"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.75,
+   "props": [
+    {
+     "asset": "role/balloon",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "scale": 0.9,
+   "wear": {
+    "top": {
+     "style": "hoodie",
+     "color": "#1e1f26",
+     "string": "#e83a3a",
+     "cuff": "#16161c"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#2a2a34"
+    }
+   }
+  },
+  {
+   "id": "wk",
+   "asset": "cast/crowd_05",
+   "pos": [
+    -5.8,
+    0.0,
+    15.6
+   ],
+   "rotY": 50,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "hands_hips"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "happy"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.23000000000000043,
+   "scale": 0.9,
+   "wear": {
+    "top": {
+     "style": "tee",
+     "color": "#5fbf6a"
+    },
+    "pants": {
+     "style": "cargo",
+     "color": "#e9c98a"
+    }
+   }
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -1.0,
+     6.0,
+     34.0
+    ],
+    "target": [
+     -1.0,
+     3.6,
+     16.4
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 0.9,
+    "pos": [
+     -1.0,
+     5.84,
+     32.81
+    ],
+    "target": [
+     -1.0,
+     3.6,
+     16.4
+    ],
+    "fov": 50,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.05,
+  "bokeh": 0
+ }
+}

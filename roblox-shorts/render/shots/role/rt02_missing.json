@@ -1,0 +1,353 @@
+{
+ "name": "rt02_missing",
+ "duration": 1.4,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "role/town",
+ "light": "sky_dusk",
+ "ground": false,
+ "dress": false,
+ "t_start": 61.14,
+ "t_end": 62.24,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    9.5,
+    8.4,
+    9.6
+   ],
+   "color": "#ffd08a",
+   "intensity": 16,
+   "dist": 18
+  },
+  {
+   "pos": [
+    -9.5,
+    8.4,
+    9.6
+   ],
+   "color": "#ffd08a",
+   "intensity": 16,
+   "dist": 18
+  }
+ ],
+ "props": [
+  {
+   "id": "d_ours",
+   "asset": "lightest/door_leaf",
+   "pos": [
+    -4.2,
+    0.2,
+    2.55
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "gdoor",
+   "asset": "role/garage_door",
+   "pos": [
+    30.5,
+    5.0,
+    2.62
+   ],
+   "rot": [
+    0.0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "piano",
+   "asset": "lightest/piano",
+   "pos": [
+    -16.9,
+    0.0,
+    30.4
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ]
+  },
+  {
+   "id": "chain",
+   "asset": "role/chain",
+   "pos": [
+    -13.5,
+    0.0,
+    31.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "rack",
+   "asset": "role/bike_rack",
+   "pos": [
+    -6.0,
+    0.08,
+    25.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "can0",
+   "asset": "role/trash_can",
+   "pos": [
+    -13.0,
+    0.08,
+    9.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "can1",
+   "asset": "role/trash_can",
+   "pos": [
+    -15.0,
+    0.08,
+    9.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "lid0",
+   "asset": "role/trash_lid",
+   "pos": [
+    -13.0,
+    1.68,
+    8.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "lid1",
+   "asset": "role/trash_lid",
+   "pos": [
+    -15.0,
+    1.68,
+    8.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "ar0",
+   "asset": "role/arrow",
+   "pos": [
+    -46.0,
+    0.09,
+    10.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1.9
+  },
+  {
+   "id": "ar1",
+   "asset": "role/arrow",
+   "pos": [
+    -36.0,
+    0.09,
+    10.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1.9
+  },
+  {
+   "id": "ar2",
+   "asset": "role/arrow",
+   "pos": [
+    -26.0,
+    0.09,
+    10.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1.9
+  },
+  {
+   "id": "ar3",
+   "asset": "role/arrow",
+   "pos": [
+    -16.0,
+    0.09,
+    10.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1.9
+  },
+  {
+   "id": "ar4",
+   "asset": "role/arrow",
+   "pos": [
+    -6.0,
+    0.09,
+    10.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1.9
+  },
+  {
+   "id": "ar5",
+   "asset": "role/arrow",
+   "pos": [
+    4.0,
+    0.09,
+    10.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1.9
+  },
+  {
+   "id": "ar6",
+   "asset": "role/arrow",
+   "pos": [
+    13.0,
+    0.09,
+    10.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1.9
+  },
+  {
+   "id": "ar7",
+   "asset": "role/arrow",
+   "pos": [
+    22.0,
+    0.09,
+    10.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1.9
+  },
+  {
+   "id": "ard0",
+   "asset": "role/arrow",
+   "pos": [
+    30.5,
+    0.09,
+    9.6
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "size": 1.9
+  },
+  {
+   "id": "ard1",
+   "asset": "role/arrow",
+   "pos": [
+    30.5,
+    0.09,
+    5.0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "size": 1.9
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -15.95,
+     4.9,
+     17.6
+    ],
+    "target": [
+     -20.5,
+     3.6,
+     2.0
+    ],
+    "fov": 46,
+    "roll": 0
+   },
+   {
+    "t": 1.4,
+    "pos": [
+     -16.38,
+     4.77,
+     16.11
+    ],
+    "target": [
+     -20.5,
+     3.6,
+     2.0
+    ],
+    "fov": 46,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.04,
+  "bokeh": 0
+ }
+}

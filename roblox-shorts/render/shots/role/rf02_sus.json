@@ -1,0 +1,391 @@
+{
+ "name": "rf02_sus",
+ "duration": 1.5,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "role/town",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 19.6,
+ "t_end": 20.8,
+ "saturation": 0.1,
+ "props": [
+  {
+   "id": "d_ours",
+   "asset": "lightest/door_leaf",
+   "pos": [
+    -4.2,
+    0.2,
+    2.55
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "gdoor",
+   "asset": "role/garage_door",
+   "pos": [
+    30.5,
+    5.0,
+    2.62
+   ],
+   "rot": [
+    0.0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "piano",
+   "asset": "lightest/piano",
+   "pos": [
+    -16.9,
+    0.0,
+    30.4
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ]
+  },
+  {
+   "id": "chain",
+   "asset": "role/chain",
+   "pos": [
+    -13.5,
+    0.0,
+    31.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "rack",
+   "asset": "role/bike_rack",
+   "pos": [
+    -6.0,
+    0.08,
+    25.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "can0",
+   "asset": "role/trash_can",
+   "pos": [
+    -13.0,
+    0.08,
+    9.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "can1",
+   "asset": "role/trash_can",
+   "pos": [
+    -15.0,
+    0.08,
+    9.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "lid1",
+   "asset": "role/trash_lid",
+   "pos": [
+    -15.0,
+    1.68,
+    8.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "lid0x",
+   "asset": "role/trash_lid",
+   "pos": [
+    -13.0,
+    1.68,
+    8.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      -13.0,
+      1.68,
+      8.8
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.5,
+     "pos": [
+      -13.0,
+      1.68,
+      8.8
+     ],
+     "rot": [
+      -70,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1.5,
+     "pos": [
+      -13.0,
+      1.68,
+      8.8
+     ],
+     "rot": [
+      -75,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "x32_0",
+   "asset": "cast/crowd_04",
+   "pos": [
+    -4.0,
+    0.0,
+    16.0
+   ],
+   "rotY": 60,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cross_arms"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "side_eye"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.52
+  },
+  {
+   "id": "x32_1",
+   "asset": "cast/crowd_12",
+   "pos": [
+    0.4,
+    0.0,
+    17.0
+   ],
+   "rotY": -70,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "hands_hips"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "squint_doubt"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.8900000000000001
+  },
+  {
+   "id": "x32_2",
+   "asset": "cast/crowd_08",
+   "pos": [
+    -6.2,
+    0.08,
+    10.5
+   ],
+   "rotY": 40,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cross_arms"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "side_eye"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.2599999999999998
+  },
+  {
+   "id": "x32_3",
+   "asset": "cast/crowd_05",
+   "pos": [
+    5.0,
+    0.08,
+    10.6
+   ],
+   "rotY": -40,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "look_around"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "skeptical"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.6299999999999999
+  },
+  {
+   "id": "sponge",
+   "asset": "role/sponge_guy",
+   "wear": {
+    "skin": "#d9a27a",
+    "hair": "#4a2c1a",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#6b4a2e",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#ffffff"
+    },
+    "pants": {
+     "style": "slacks",
+     "color": "#8a5a2a"
+    },
+    "shoes": {
+     "color": "#1e1e22",
+     "sole": "#111111",
+     "toe": "#2a2a30",
+     "stripe": "#111111",
+     "lace": "#333333"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -11.0,
+    0.08,
+    11.2
+   ],
+   "rotY": -160,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "point"
+    }
+   ],
+   "props": [
+    {
+     "asset": "role/magnifier",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "rot": [
+      -70,
+      0,
+      0
+     ]
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "squint_doubt"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -1.82,
+     6.0,
+     32.5
+    ],
+    "target": [
+     -2.6,
+     3.4,
+     13.0
+    ],
+    "fov": 48,
+    "roll": 0
+   },
+   {
+    "t": 1.5,
+    "pos": [
+     -1.28,
+     5.79,
+     30.93
+    ],
+    "target": [
+     -2.01,
+     3.4,
+     12.98
+    ],
+    "fov": 48,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.05,
+  "bokeh": 0
+ }
+}

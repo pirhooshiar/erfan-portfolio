@@ -1,0 +1,194 @@
+{
+ "name": "rh04_hero",
+ "duration": 0.9,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "p1v4/room_kai",
+ "light": "golden_hour",
+ "ground": false,
+ "dress": false,
+ "t_start": 26.88,
+ "t_end": 27.48,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0.0,
+    9.0,
+    3.0
+   ],
+   "color": "#ffd8a0",
+   "intensity": 26,
+   "dist": 26
+  },
+  {
+   "pos": [
+    -4.0,
+    7.0,
+    -7.5
+   ],
+   "color": "#ffb870",
+   "intensity": 18,
+   "dist": 14
+  }
+ ],
+ "props": [
+  {
+   "id": "dbed",
+   "asset": "role/dog_bed",
+   "pos": [
+    -3.0,
+    0.0,
+    -1.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "me",
+   "asset": "cast/v2/leo",
+   "wear": {
+    "skin": "#8d5a3b",
+    "hair": "#2a180f",
+    "hairTip": null,
+    "hairRough": 0.8,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#8ad13a",
+     "string": "#f3efe6",
+     "cuff": "#79bd2f"
+    },
+    "pants": {
+     "style": "track",
+     "color": "#6c7280",
+     "trim": "#6c7280"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#f2f2f2",
+     "toe": "#ffffff",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#5a3418",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -0.2,
+    0.0,
+    1.8
+   ],
+   "rotY": 10,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "hold_look"
+    },
+    {
+     "t": 0.1,
+     "pose": "fist_up",
+     "blend": 0.15
+    }
+   ],
+   "glow": 0.5,
+   "halo": 1,
+   "props": [
+    {
+     "asset": "role/card_star",
+     "on": "LeftArm",
+     "offset": [
+      0,
+      -2.15,
+      0.45
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "fired_up"
+    }
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.15,
+   "pos": [
+    1.2,
+    5.0,
+    -1.0
+   ],
+   "color": "#ffd34d",
+   "n": 40,
+   "size": 0.2,
+   "spread": 2.6,
+   "life": 1.0
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     0.24,
+     3.32,
+     13.02
+    ],
+    "target": [
+     -0.2,
+     4.2,
+     1.8
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 0.9,
+    "pos": [
+     0.18,
+     3.44,
+     11.49
+    ],
+    "target": [
+     -0.2,
+     4.2,
+     1.8
+    ],
+    "fov": 50,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.06,
+  "shake": [
+   {
+    "t": 0.15,
+    "amp": 0.1,
+    "dur": 0.3
+   }
+  ],
+  "bokeh": 0
+ }
+}

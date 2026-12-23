@@ -1,0 +1,252 @@
+{
+ "name": "ro02_always",
+ "duration": 1.56,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "colors/classroom",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 47.52,
+ "t_end": 48.78,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    10.0,
+    0.0
+   ],
+   "color": "#fff0d0",
+   "intensity": 12,
+   "dist": 26
+  }
+ ],
+ "props": [
+  {
+   "id": "board",
+   "asset": "role/board_text",
+   "pos": [
+    -5.75,
+    5.9,
+    -13.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "x41_0",
+   "asset": "cast/crowd_03",
+   "pos": [
+    -8.0,
+    0.0,
+    -1.0
+   ],
+   "rotY": 129.8,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "point"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "skeptical"
+    },
+    {
+     "t": 0.891,
+     "face": "smug_grin"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.5099999999999998,
+   "scale": 0.9
+  },
+  {
+   "id": "x41_1",
+   "asset": "cast/crowd_10",
+   "pos": [
+    -2.0,
+    0.0,
+    -1.0
+   ],
+   "rotY": -129.8,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "point"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "skeptical"
+    },
+    {
+     "t": 0.667,
+     "face": "smug_grin"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.8799999999999999,
+   "scale": 0.9
+  },
+  {
+   "id": "x41_2",
+   "asset": "cast/crowd_07",
+   "pos": [
+    -8.0,
+    0.0,
+    5.4
+   ],
+   "rotY": 161.4,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "whisper"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "skeptical"
+    },
+    {
+     "t": 0.929,
+     "face": "smug_grin"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.25,
+   "scale": 0.9,
+   "move": [
+    {
+     "t": -1.0,
+     "pos": [
+      -8.0,
+      0.052,
+      5.4
+     ]
+    },
+    {
+     "t": 99,
+     "pos": [
+      -8.0,
+      0.052,
+      5.4
+     ]
+    }
+   ],
+   "gait": false
+  },
+  {
+   "id": "x41_3",
+   "asset": "cast/crowd_04",
+   "pos": [
+    -2.0,
+    0.0,
+    5.4
+   ],
+   "rotY": -161.4,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "point"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "skeptical"
+    },
+    {
+     "t": 1.063,
+     "face": "smug_grin"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.6199999999999992,
+   "scale": 0.9
+  },
+  {
+   "id": "x41_4",
+   "asset": "cast/crowd_12",
+   "pos": [
+    4.0,
+    0.0,
+    5.4
+   ],
+   "rotY": -134.7,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cross_arms"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "skeptical"
+    },
+    {
+     "t": 0.926,
+     "face": "smug_grin"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.9900000000000002,
+   "scale": 0.9
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     6.2,
+     7.6,
+     -12.37
+    ],
+    "target": [
+     -3.0,
+     3.0,
+     2.0
+    ],
+    "fov": 52,
+    "roll": 0
+   },
+   {
+    "t": 1.56,
+    "pos": [
+     5.49,
+     7.24,
+     -11.25
+    ],
+    "target": [
+     -3.0,
+     3.0,
+     2.0
+    ],
+    "fov": 52,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.05,
+  "bokeh": 0
+ }
+}

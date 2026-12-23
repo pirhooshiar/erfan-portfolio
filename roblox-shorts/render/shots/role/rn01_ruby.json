@@ -1,0 +1,147 @@
+{
+ "name": "rn01_ruby",
+ "duration": 1.64,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "colors/classroom",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 43.14,
+ "t_end": 44.48,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0,
+    10.0,
+    0.0
+   ],
+   "color": "#fff0d0",
+   "intensity": 12,
+   "dist": 26
+  }
+ ],
+ "props": [
+  {
+   "id": "board",
+   "asset": "role/board_text",
+   "pos": [
+    -5.75,
+    5.9,
+    -13.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "ruby",
+   "asset": "cast/v2/mia",
+   "wear": {
+    "skin": "#c68b62",
+    "hair": "#8a2a1e",
+    "hairTip": "#d0583a",
+    "hairRough": 0.7,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#8b5cf6",
+     "trim": "#7446e0"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#5a5872",
+     "hem": "#535068"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#f2f2f2",
+     "toe": "#ffffff",
+     "stripe": "#1fb5a8",
+     "lace": "#1fb5a8"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#3a2a6a",
+     "freckles": false,
+     "lashes": true
+    }
+   },
+   "pos": [
+    -1.0,
+    0.0,
+    -10.6
+   ],
+   "rotY": 15,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    },
+    {
+     "t": 0.3,
+     "pose": "wave",
+     "blend": 0.55
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "blush_shy"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "ruby.Head",
+    "off": [
+     0.0,
+     -0.5,
+     0
+    ],
+    "orbit": [
+     15,
+     2.27,
+     12.6
+    ],
+    "fov": 42
+   },
+   {
+    "t": 1.64,
+    "look": "ruby.Head",
+    "off": [
+     0.0,
+     -0.5,
+     0
+    ],
+    "orbit": [
+     15,
+     2.27,
+     10.92
+    ],
+    "fov": 42,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.05,
+  "focus": "ruby.Head",
+  "bokeh": 0
+ },
+ "cont": {
+  "break": true
+ }
+}

@@ -1,0 +1,867 @@
+{
+ "name": "role",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "lines": [
+  "In this town, every morning, three kids wake up with a secret role: the Hero, the Thief, or the Ghost.",
+  "You find out from a card under your pillow, and you can't tell anybody.",
+  "The Thief has to steal one thing before sunset.",
+  "The Ghost turns invisible all day, and can't say a single word.",
+  "And the Hero gets one guess. Point at the Thief, and the stolen thing comes back. Point at the wrong kid, and it's gone forever.",
+  "Everybody else gets a blank card, and acts suspicious anyway.",
+  "The baker hides his donuts in his hat. Mr. Fig chained his piano to a tree.",
+  "This morning, I flipped my card. A gold star. Hero.",
+  "Then I looked at my dog's bed. Empty. Just a black card with a little mask on it.",
+  "The Thief took my dog, Noodle.",
+  "I ran outside, and my best friend Owen was already on my steps.",
+  "He said, \"Don't worry, man. We'll find Noodle.\"",
+  "So we searched the whole town.",
+  "Suspect number one: Danny. He was covered in dog hair. But Danny has six dogs. They're all named Danny.",
+  "Suspect number two: Ruby, the new girl. She didn't show up to school at all.",
+  "Everybody said, \"It's Ruby. The new kid is always the Thief.\"",
+  "And all day, weird stuff kept happening to me.",
+  "My sleeve kept getting tugged. Chalk arrows showed up on the sidewalk. Something invisible kept poking me in the back.",
+  "Owen said, \"Ignore it. That's just the Ghost messing with you.\"",
+  "Then the sun started going down.",
+  "Danny's six dogs were barking. Ruby was still missing. Owen kept glancing at his house.",
+  "One guess. I raised my finger at Danny.",
+  "And a piece of chalk floated up off the ground, all by itself, and drew one giant arrow.",
+  "Right at Owen.",
+  "Owen laughed. \"See? The Ghost is messing with you.\"",
+  "And that's when it hit me.",
+  "I never told Owen the Thief took Noodle.",
+  "I looked at my best friend. And I pointed.",
+  "\"Owen. You're the Thief.\"",
+  "The whole street went silent.",
+  "Then, from inside Owen's hood, something went squeak.",
+  "Noodle's squeaky bone fell out. And from Owen's garage, barking.",
+  "Noodle came flying out and knocked me flat.",
+  "And right as the sun went down, Ruby popped up next to me, holding the chalk. She'd been the Ghost all day. Poking me. Helping me.",
+  "Owen just shrugged. \"I had to steal something. At least I didn't steal from a stranger.\"",
+  "Ruby says I should never trust him again. I still haven't decided.",
+  "But I check his hood every single morning. Because"
+ ],
+ "voice": {
+  "segments": [
+   [
+    0.0,
+    101.6
+   ]
+  ]
+ },
+ "shots": [
+  {
+   "file": "ra01_hook.mp4",
+   "dur": 1.1667,
+   "in": "cut"
+  },
+  {
+   "file": "ra02_flash.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "ra03_face.mp4",
+   "dur": 0.6666,
+   "in": "cut"
+  },
+  {
+   "file": "ra05_hero.mp4",
+   "dur": 0.5667,
+   "in": "whip"
+  },
+  {
+   "file": "ra06_thief.mp4",
+   "dur": 0.6667,
+   "in": "cut"
+  },
+  {
+   "file": "ra07_ghost.mp4",
+   "dur": 0.5333,
+   "in": "cut"
+  },
+  {
+   "file": "rb01_card.mp4",
+   "dur": 1.0333,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "rb02_pillow.mp4",
+   "dur": 0.7,
+   "in": "cut"
+  },
+  {
+   "file": "rb03_shh.mp4",
+   "dur": 1.0334,
+   "in": "cut"
+  },
+  {
+   "file": "rc01_thief.mp4",
+   "dur": 1.0333,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "rc02_sunset.mp4",
+   "dur": 1.2667,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "rd01_ghost.mp4",
+   "dur": 1.5333,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "rd02_word.mp4",
+   "dur": 1.3333,
+   "in": "cut"
+  },
+  {
+   "file": "re01_hero.mp4",
+   "dur": 0.8334,
+   "in": "cut"
+  },
+  {
+   "file": "re02_guess.mp4",
+   "dur": 0.6,
+   "in": "cut"
+  },
+  {
+   "file": "re03_point.mp4",
+   "dur": 0.7666,
+   "in": "cut"
+  },
+  {
+   "file": "re04_back.mp4",
+   "dur": 1.4334,
+   "in": "cut"
+  },
+  {
+   "file": "re05_wrong.mp4",
+   "dur": 1.0666,
+   "in": "cut"
+  },
+  {
+   "file": "re06_gone.mp4",
+   "dur": 0.9334,
+   "in": "cut"
+  },
+  {
+   "file": "rf01_blank.mp4",
+   "dur": 1.4333,
+   "in": "cut"
+  },
+  {
+   "file": "rf02_sus.mp4",
+   "dur": 1.2,
+   "in": "cut"
+  },
+  {
+   "file": "rg01_baker.mp4",
+   "dur": 0.9333,
+   "in": "cut"
+  },
+  {
+   "file": "rg02_hat.mp4",
+   "dur": 0.8334,
+   "in": "cut"
+  },
+  {
+   "file": "rg03_fig.mp4",
+   "dur": 0.9666,
+   "in": "cut"
+  },
+  {
+   "file": "rg04_tree.mp4",
+   "dur": 0.9334,
+   "in": "cut"
+  },
+  {
+   "file": "rh01_morning.mp4",
+   "dur": 0.6,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "rh02_flip.mp4",
+   "dur": 0.8666,
+   "in": "cut"
+  },
+  {
+   "file": "rh03_star.mp4",
+   "dur": 0.9334,
+   "in": "cut"
+  },
+  {
+   "file": "rh04_hero.mp4",
+   "dur": 0.6,
+   "in": "cut"
+  },
+  {
+   "file": "ri01_look.mp4",
+   "dur": 0.8666,
+   "in": "cut"
+  },
+  {
+   "file": "ri02_bed.mp4",
+   "dur": 0.7334,
+   "in": "cut"
+  },
+  {
+   "file": "ri03_card.mp4",
+   "dur": 0.9333,
+   "in": "cut"
+  },
+  {
+   "file": "ri04_shock.mp4",
+   "dur": 0.7667,
+   "in": "cut"
+  },
+  {
+   "file": "rj01_took.mp4",
+   "dur": 0.7,
+   "in": "cut"
+  },
+  {
+   "file": "rj02_noodle.mp4",
+   "dur": 0.8666,
+   "in": "cut"
+  },
+  {
+   "file": "rk01_ran.mp4",
+   "dur": 0.9,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "rk02_owen.mp4",
+   "dur": 0.9334,
+   "in": "cut"
+  },
+  {
+   "file": "rk03_steps.mp4",
+   "dur": 1.2,
+   "in": "cut"
+  },
+  {
+   "file": "rk04_worry.mp4",
+   "dur": 1.1333,
+   "in": "cut"
+  },
+  {
+   "file": "rk05_find.mp4",
+   "dur": 0.7333,
+   "in": "cut"
+  },
+  {
+   "file": "rl01_search.mp4",
+   "dur": 1.2334,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "rm01_danny.mp4",
+   "dur": 1.3333,
+   "in": "cut"
+  },
+  {
+   "file": "rm02_hair.mp4",
+   "dur": 1.1333,
+   "in": "cut"
+  },
+  {
+   "file": "rm03_six.mp4",
+   "dur": 1.2,
+   "in": "cut"
+  },
+  {
+   "file": "rm04_named.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "rn01_ruby.mp4",
+   "dur": 1.3334,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "rn02_new.mp4",
+   "dur": 0.6,
+   "in": "cut"
+  },
+  {
+   "file": "rn03_desk.mp4",
+   "dur": 1.2333,
+   "in": "cut"
+  },
+  {
+   "file": "ro01_everybody.mp4",
+   "dur": 1.2333,
+   "in": "cut"
+  },
+  {
+   "file": "ro02_always.mp4",
+   "dur": 1.2334,
+   "in": "cut"
+  },
+  {
+   "file": "rp01_weird.mp4",
+   "dur": 1.3666,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "rp02_me.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  },
+  {
+   "file": "rq01_sleeve.mp4",
+   "dur": 1.3334,
+   "in": "cut"
+  },
+  {
+   "file": "rq02_arrows.mp4",
+   "dur": 0.9333,
+   "in": "cut"
+  },
+  {
+   "file": "rq03_garage.mp4",
+   "dur": 0.7333,
+   "in": "cut"
+  },
+  {
+   "file": "rq04_poke.mp4",
+   "dur": 0.9,
+   "in": "cut"
+  },
+  {
+   "file": "rq05_back.mp4",
+   "dur": 0.9,
+   "in": "cut"
+  },
+  {
+   "file": "rr01_ignore.mp4",
+   "dur": 1.1334,
+   "in": "cut"
+  },
+  {
+   "file": "rr02_ghost.mp4",
+   "dur": 1.3,
+   "in": "cut"
+  },
+  {
+   "file": "rs01_sun.mp4",
+   "dur": 1.5,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "rt01_bark.mp4",
+   "dur": 1.4666,
+   "in": "cut"
+  },
+  {
+   "file": "rt02_missing.mp4",
+   "dur": 1.1,
+   "in": "cut"
+  },
+  {
+   "file": "rt03_glance.mp4",
+   "dur": 0.8334,
+   "in": "cut"
+  },
+  {
+   "file": "rt04_house.mp4",
+   "dur": 0.7,
+   "in": "cut"
+  },
+  {
+   "file": "ru01_one.mp4",
+   "dur": 0.5666,
+   "in": "cut"
+  },
+  {
+   "file": "ru02_raise.mp4",
+   "dur": 1.1334,
+   "in": "cut"
+  },
+  {
+   "file": "rv01_chalk.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  },
+  {
+   "file": "rv01b_float.mp4",
+   "dur": 1.2,
+   "in": "cut"
+  },
+  {
+   "file": "rv02_itself.mp4",
+   "dur": 0.6666,
+   "in": "cut"
+  },
+  {
+   "file": "rv03_drew.mp4",
+   "dur": 1.6,
+   "in": "cut"
+  },
+  {
+   "file": "rv04_owen.mp4",
+   "dur": 0.7,
+   "in": "cut"
+  },
+  {
+   "file": "rw01_laugh.mp4",
+   "dur": 1.1,
+   "in": "cut"
+  },
+  {
+   "file": "rw02_see.mp4",
+   "dur": 1.3334,
+   "in": "cut"
+  },
+  {
+   "file": "rx01_hit.mp4",
+   "dur": 0.9666,
+   "in": "cut"
+  },
+  {
+   "file": "rx02_never.mp4",
+   "dur": 0.7334,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "rx03_told.mp4",
+   "dur": 0.9,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "ry01_looked.mp4",
+   "dur": 1.1,
+   "in": "cut"
+  },
+  {
+   "file": "ry02_pointed.mp4",
+   "dur": 0.6666,
+   "in": "cut"
+  },
+  {
+   "file": "ry03_thief.mp4",
+   "dur": 1.0667,
+   "in": "whip"
+  },
+  {
+   "file": "rz01_silent.mp4",
+   "dur": 1.2667,
+   "in": "cut"
+  },
+  {
+   "file": "rA01_hood.mp4",
+   "dur": 1.6,
+   "in": "cut"
+  },
+  {
+   "file": "rA02_squeak.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "rB01_bone.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  },
+  {
+   "file": "rB02_fell.mp4",
+   "dur": 0.8333,
+   "in": "cut"
+  },
+  {
+   "file": "rB03_turn.mp4",
+   "dur": 0.5667,
+   "in": "cut"
+  },
+  {
+   "file": "rB04_garage.mp4",
+   "dur": 1.3333,
+   "in": "cut"
+  },
+  {
+   "file": "rC01_flying.mp4",
+   "dur": 1.0667,
+   "in": "cut"
+  },
+  {
+   "file": "rC02_flat.mp4",
+   "dur": 0.8,
+   "in": "whip"
+  },
+  {
+   "file": "rD01_sundown.mp4",
+   "dur": 1.3666,
+   "in": "cut"
+  },
+  {
+   "file": "rD02_pop.mp4",
+   "dur": 1.2334,
+   "in": "cut"
+  },
+  {
+   "file": "rD03_chalk.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  },
+  {
+   "file": "rD04_ghost.mp4",
+   "dur": 1.4666,
+   "in": "cut"
+  },
+  {
+   "file": "rD05_poke.mp4",
+   "dur": 1.1667,
+   "in": "cut"
+  },
+  {
+   "file": "rE01_shrug.mp4",
+   "dur": 0.8667,
+   "in": "cut"
+  },
+  {
+   "file": "rE02_had.mp4",
+   "dur": 0.9666,
+   "in": "cut"
+  },
+  {
+   "file": "rE03_least.mp4",
+   "dur": 1.4334,
+   "in": "cut"
+  },
+  {
+   "file": "rF01_ruby.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "rF02_him.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  },
+  {
+   "file": "rF03_decided.mp4",
+   "dur": 0.9666,
+   "in": "cut"
+  },
+  {
+   "file": "rG01_check.mp4",
+   "dur": 0.8,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "rG02_loop.mp4",
+   "dur": 1.1667,
+   "in": "cut"
+  }
+ ],
+ "tail": 0.0,
+ "sfx": [
+  {
+   "kind": "chime",
+   "t": 0.05,
+   "vol": 0.4
+  },
+  {
+   "kind": "click",
+   "t": 1.46,
+   "vol": 0.3
+  },
+  {
+   "kind": "click",
+   "t": 1.66,
+   "vol": 0.3
+  },
+  {
+   "kind": "click",
+   "t": 1.86,
+   "vol": 0.3
+  },
+  {
+   "kind": "click",
+   "t": 2.06,
+   "vol": 0.3
+  },
+  {
+   "kind": "ting",
+   "t": 3.17,
+   "vol": 0.4
+  },
+  {
+   "kind": "ting",
+   "t": 3.77,
+   "vol": 0.4
+  },
+  {
+   "kind": "ting",
+   "t": 4.39,
+   "vol": 0.4
+  },
+  {
+   "kind": "click",
+   "t": 6.0,
+   "vol": 0.35
+  },
+  {
+   "kind": "click",
+   "t": 14.06,
+   "vol": 0.4
+  },
+  {
+   "kind": "chime",
+   "t": 15.64,
+   "vol": 0.4
+  },
+  {
+   "kind": "click",
+   "t": 17.54,
+   "vol": 0.5
+  },
+  {
+   "kind": "ting",
+   "t": 22.32,
+   "vol": 0.35
+  },
+  {
+   "kind": "click",
+   "t": 24.18,
+   "vol": 0.45
+  },
+  {
+   "kind": "chime",
+   "t": 26.12,
+   "vol": 0.5
+  },
+  {
+   "kind": "click",
+   "t": 28.8,
+   "vol": 0.45
+  },
+  {
+   "kind": "ting",
+   "t": 30.28,
+   "vol": 0.45
+  },
+  {
+   "kind": "click",
+   "t": 41.6,
+   "vol": 0.35
+  },
+  {
+   "kind": "click",
+   "t": 51.9,
+   "vol": 0.4
+  },
+  {
+   "kind": "ting",
+   "t": 52.62,
+   "vol": 0.3
+  },
+  {
+   "kind": "click",
+   "t": 54.9,
+   "vol": 0.45
+  },
+  {
+   "kind": "ting",
+   "t": 66.34,
+   "vol": 0.4
+  },
+  {
+   "kind": "click",
+   "t": 68.48,
+   "vol": 0.35
+  },
+  {
+   "kind": "click",
+   "t": 68.7,
+   "vol": 0.35
+  },
+  {
+   "kind": "click",
+   "t": 68.92,
+   "vol": 0.35
+  },
+  {
+   "kind": "click",
+   "t": 69.14,
+   "vol": 0.35
+  },
+  {
+   "kind": "click",
+   "t": 69.36,
+   "vol": 0.35
+  },
+  {
+   "kind": "chime",
+   "t": 73.46,
+   "vol": 0.5
+  },
+  {
+   "kind": "click",
+   "t": 78.17,
+   "vol": 0.8
+  },
+  {
+   "kind": "ting",
+   "t": 78.19,
+   "vol": 0.45
+  },
+  {
+   "kind": "ting",
+   "t": 81.76,
+   "vol": 0.6
+  },
+  {
+   "kind": "click",
+   "t": 83.4,
+   "vol": 0.5
+  },
+  {
+   "kind": "click",
+   "t": 85.2,
+   "vol": 0.5
+  },
+  {
+   "kind": "click",
+   "t": 86.84,
+   "vol": 0.85
+  },
+  {
+   "kind": "chime",
+   "t": 89.32,
+   "vol": 0.5
+  },
+  {
+   "kind": "ting",
+   "t": 94.14,
+   "vol": 0.4
+  },
+  {
+   "kind": "chime",
+   "t": 101.24,
+   "vol": 0.4
+  }
+ ],
+ "music": {
+  "volume": 0.16,
+  "start": 0
+ },
+ "captions": {
+  "y": 0.6,
+  "size": 104,
+  "colors": {
+   "HERO": "#ffcd40",
+   "HERO,": "#ffcd40",
+   "HERO.": "#ffcd40",
+   "STAR.": "#ffcd40",
+   "GOLD": "#ffcd40",
+   "THIEF": "#ff5a5a",
+   "THIEF,": "#ff5a5a",
+   "THIEF.": "#ff5a5a",
+   "THIEF.\"": "#ff5a5a",
+   "STEAL": "#ff5a5a",
+   "STOLE": "#ff5a5a",
+   "MASK": "#ff5a5a",
+   "BLACK": "#ff5a5a",
+   "GHOST": "#9ae8ff",
+   "GHOST,": "#9ae8ff",
+   "GHOST.": "#9ae8ff",
+   "INVISIBLE": "#9ae8ff",
+   "CHALK": "#9ae8ff",
+   "ARROW.": "#9ae8ff",
+   "ARROWS": "#9ae8ff",
+   "NOODLE.": "#ff9a3a",
+   "NOODLE.\"": "#ff9a3a",
+   "NOODLE'S": "#ff9a3a",
+   "NOODLE": "#ff9a3a",
+   "DOG,": "#ff9a3a",
+   "BONE": "#ff9a3a",
+   "SQUEAK.": "#ff9a3a",
+   "OWEN": "#7affc8",
+   "OWEN.": "#7affc8",
+   "\"OWEN.": "#7affc8",
+   "OWEN'S": "#7affc8",
+   "RUBY": "#ff9ad0",
+   "RUBY.": "#ff9ad0",
+   "RUBY,": "#ff9ad0",
+   "DANNY.": "#c8b8ff",
+   "DANNY": "#c8b8ff",
+   "DANNY'S": "#c8b8ff",
+   "SUNSET.": "#ff9a3a",
+   "GUESS.": "#ffcd40",
+   "GUESS": "#ffcd40",
+   "FOREVER.": "#ff5a5a",
+   "HOOD": "#7affc8",
+   "GARAGE,": "#7affc8",
+   "SECRET": "#ffcd40"
+  }
+ },
+ "cards": [
+  {
+   "t0": 0.0,
+   "t1": 1.16,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "WHO?",
+     "size": 130,
+     "color": "#ff5a5a"
+    }
+   ]
+  },
+  {
+   "t0": 38.51,
+   "t1": 39.78,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "SUSPECT #1",
+     "size": 100,
+     "color": "#c8b8ff"
+    }
+   ]
+  },
+  {
+   "t0": 43.17,
+   "t1": 44.46,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "SUSPECT #2",
+     "size": 100,
+     "color": "#ff9ad0"
+    }
+   ]
+  },
+  {
+   "t0": 94.04,
+   "t1": 95.42,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "Forgive Owen? \ud83e\udd1d or \ud83d\udeab",
+     "size": 96,
+     "color": "#ffffff"
+    }
+   ]
+  }
+ ]
+}
