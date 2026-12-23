@@ -25,6 +25,13 @@ export const LOOKS = {
     rim: { color: '#ffe0b0', intensity: 2.4, dir: [0.55, 0.45, -0.7] },
     hemi: { sky: '#cfe3ff', ground: '#c9a27a', intensity: 0.6 }, env: 0.38, fill: 0.55,
   },
+  city_day: { // rich daytime city: lower exposure and side sun, so walls and paving keep their colour and shadows show the detail
+    sky: { top: '#1f6fd6', hor: '#8fc4f0', sun: '#fff3d6', cloud: '#f4f8ff', shadow: '#a9bdd8' }, sunDisk: [0.2, 0.9, 0.4],
+    fog: ['#a8c8e8', 90, 420], exposure: 0.62,
+    sun: { color: '#fff0dc', intensity: 3.6, dir: [-0.75, 0.62, 0.42] },
+    rim: { color: '#ffe0b0', intensity: 1.4, dir: [0.55, 0.45, -0.7] },
+    hemi: { sky: '#b8d4ff', ground: '#a88a6a', intensity: 0.45 }, env: 0.28, fill: 0.3,
+  },
   rain_night: { // Greywick (city kit): night sky, fog, wet streets, rain come from web/city.js + assets/greywick.layout.json
     city: 'greywick', sky: null, fog: ['#1a1c2e', 30, 300], exposure: 1.15,
     sun: { color: '#9fb4ff', intensity: 0.9, dir: [-0.35, 0.8, 0.45] },          // moonlight (casts the shadows)

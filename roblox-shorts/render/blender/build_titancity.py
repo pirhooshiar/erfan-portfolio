@@ -66,11 +66,11 @@ def rot(v, rx, ry, rz):
 
 
 PAL = {k: (v[0], v[1] if len(v) > 1 else .8, v[2] if len(v) > 2 else 0) for k, v in {
-    "wbrick0": ("#c96a4a",), "wbrick1": ("#d8a35c",), "wbrick2": ("#a5604e",), "cbrick0": ("#c96a4a",), "cbrick1": ("#d8a35c",), "cbrick2": ("#8f5a4c",), "cplas0": ("#f0dcb4",), "cplas1": ("#7fc0c4",), "cplas2": ("#e8b0a0",), "cplas3": ("#f3efe4",), "cplas4": ("#a8c890",),
-    "cstone": ("#cfc6b6",), "cstoned": ("#9f988c",), "ctrim": ("#fbf6ea", .6), "cwood": ("#8a5a36",), "cwoodd": ("#5c3b26",), "cglass": ("#5d9ec4", .15), "cglow": ("#ffd98a", .4, 1.2), "cdark": ("#2d3340", .6),
-    "croofa": ("#d86a3a",), "croofb": ("#c25730",), "croofc": ("#e07f4a",), "croofd": ("#3f8088",), "croofe": ("#4e96a0",), "cred": ("#e0473c", .6), "cwhite": ("#fbf8f0", .6), "cblue": ("#3f7fe0", .6), "cyel": ("#f6bf3a", .6), "cteal": ("#2fb5a5", .6), "cpurp": ("#8a62d8", .6),
-    "cleaf0": ("#5fae3c",), "cleaf1": ("#82c84a",), "cleaf2": ("#3f8a3a",), "cmap0": ("#f2953a",), "cmap1": ("#f7b84a",), "cpave": ("#e2d5bd",), "cpaved": ("#cdbd9f",), "cpavel": ("#efe6d4",), "croad": ("#7d8290",), "cmount": ("#7f9cc4",), "cmountd": ("#6a86b2",), "csnow": ("#f7fbff",), "chill": ("#7cbb5a",), "chilld": ("#66a64c",),
-    "cfara": ("#a9c4dc",), "cfarb": ("#c4d3e4",), "cfarc": ("#e4cdb8",), "ctire": ("#22252c", .7), "cgold": ("#f0b030", .35), "cmetal": ("#8b97a6", .4)}.items()}
+    "wbrick0": ("#c96a4a",), "wbrick1": ("#d8a35c",), "wbrick2": ("#a5604e",), "cbrick0": ("#c96a4a",), "cbrick1": ("#d8a35c",), "cbrick2": ("#8f5a4c",), "cplas0": ("#e6c78c",), "cplas1": ("#7fc0c4",), "cplas2": ("#e8b0a0",), "cplas3": ("#e6dcc4",), "cplas4": ("#a8c890",),
+    "cstone": ("#b8ab95",), "cstoned": ("#857d70",), "ctrim": ("#efe4cc", .6), "cwood": ("#8a5a36",), "cwoodd": ("#5c3b26",), "cglass": ("#5d9ec4", .15), "cglow": ("#ffd98a", .4, 1.2), "cdark": ("#2d3340", .6),
+    "croofa": ("#d86a3a",), "croofb": ("#c25730",), "croofc": ("#e07f4a",), "croofd": ("#3f8088",), "croofe": ("#4e96a0",), "cred": ("#e0473c", .6), "cwhite": ("#f3ecdc", .6), "cblue": ("#3f7fe0", .6), "cyel": ("#f6bf3a", .6), "cteal": ("#2fb5a5", .6), "cpurp": ("#8a62d8", .6),
+    "cleaf0": ("#5fae3c",), "cleaf1": ("#82c84a",), "cleaf2": ("#3f8a3a",), "cmap0": ("#f2953a",), "cmap1": ("#f7b84a",), "cpave": ("#c9b594",), "cpaved": ("#a8916f",), "cpavel": ("#dccaa8",), "croad": ("#5f6675",), "cmount": ("#7f9cc4",), "cmountd": ("#6a86b2",), "csnow": ("#f7fbff",), "chill": ("#7cbb5a",), "chilld": ("#66a64c",),
+    "cfara": ("#7fa6cc",), "cfarb": ("#93b0d0",), "cfarc": ("#d0a888",), "ctire": ("#22252c", .7), "cgold": ("#f0b030", .35), "cmetal": ("#8b97a6", .4)}.items()}
 FL = ("cred", "cyel", "cwhite", "cpurp")
 
 

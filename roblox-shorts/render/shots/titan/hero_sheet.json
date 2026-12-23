@@ -7,7 +7,7 @@
   1920
  ],
  "set": "titan/city",
- "light": "sunny_day",
+ "light": "city_day",
  "ground": false,
  "dress": false,
  "saturation": 0.14,

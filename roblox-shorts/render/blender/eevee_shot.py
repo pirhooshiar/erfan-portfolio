@@ -326,6 +326,11 @@ LOOKS = {  # mirrors web/scene.js LOOKS.sunny_day (Three.js directions)
                   "rim_dir": [0.55, 0.45, -0.7], "rim_col": "#ffe0b0", "rim_w": 1.6,
                   "fog": "#f1e4cf", "fog_range": [120, 420], "cloud": "#ffffff", "cloud_shadow": "#b9c9de", "cloud_k": 1.6,
                   "sky_top": "#2f7fe0", "sky_hor": "#bfe0fb", "sky_k": 1.0, "amb_neutral": 0.55, "amb_col": "#e8e2d8"},
+    # dense city: lower side sun and less fill, so every window, balcony and slab gets a shadow; cool, deeper distance
+    "city_day": {"sun_dir": [-0.75, 0.62, 0.42], "sun_col": "#ffe9cc", "sun_w": 4.0, "sky_w": 0.3,
+                 "rim_dir": [0.55, 0.45, -0.7], "rim_col": "#ffe0b0", "rim_w": 1.2,
+                 "fog": "#a8c8e8", "fog_range": [110, 480], "cloud": "#ffffff", "cloud_shadow": "#a9bdd8", "cloud_k": 1.5,
+                 "sky_top": "#1f6fd6", "sky_hor": "#8fc4f0", "sky_k": 1.0, "amb_neutral": 0.34, "amb_col": "#dde4f0", "exposure": -0.08},
     # the Big Freeze (web/scene.js LOOKS.snow_day): ice-blue sky, cool white sun (Three 3.4 vs 3.9 sunny), pale haze;
     # a touch less exposure so snow stays white (not clipped) and never goes grey: ground is a bright snow field
     "snow_day": {"sun_dir": [-0.5, 0.8, 0.55], "sun_col": "#eef5ff", "sun_w": 3.7, "sky_w": 0.32,
