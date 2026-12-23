@@ -25,7 +25,7 @@ Owen's house (x 19): door x 16.5. Driveway x 27.2..33.8 from the garage to the r
 
 Props (assets/role/<prop>.glb), Three coords, face +z, origin on the ground under the middle unless noted:
   card_star, card_mask, card_ghost, card_blank: the role cards, 1.0 x 1.4 x 0.06, origin at the centre, front = +z
-               (gold star / black card with a little white mask / see-through glowing frame / plain white), the shared
+               (gold star / black card, red glowing rim + a big black eye-mask with glowing red eye holes / see-through glowing frame / plain white), the shared
                back (-z) is navy with a gold border and diamonds. Big hook versions = the same prop at "size" 7-8.
   arrow        a chalk arrow on the sidewalk (3.4 long, points +x), flat, origin at its centre (y 0 = on the surface).
   arrow_seg    one chalk stroke 1.0 long x 0.6 wide (the giant arrow is drawn from these, size 2.4), points +x.
@@ -63,6 +63,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "cast"))
 import bpy  # noqa: E402,F401
+import bmesh  # noqa: E402
 import r6  # noqa: E402
 from r6 import empty, mat, sphere, torus  # noqa: E402
 import build_p1v4 as bp  # noqa: E402  (town kit)
@@ -273,28 +274,56 @@ def card_back(root, w=1.0, h=1.4, th=0.06):
 def props(only=None):
     def card_star(root):
         card_back(root)
-        B("CardFront", (1.0, 1.4, 0.03), (0, 0, 0.015), M("card_gold", "#f6c64a", 0.3, 0.4, emit="#ffb820", es=0.9), root, bevel=0.0)
+        B("CardFront", (1.0, 1.4, 0.03), (0, 0, 0.015), M("card_gold", "#e8960a", 0.3, 0.5, emit="#ff9000", es=0.4), root, bevel=0.0)
         for sx in (-1, 1):
             B(f"CfEdgeV{sx}", (0.06, 1.28, 0.02), (sx * 0.4, 0, 0.04), M("card_white", "#fff6dc", 0.4, emit="#ffe6a0", es=1.2), root, bevel=0.0)
-        bl.star("CardStar", 0.36, 0.15, 0.08, T(0, 0, 0.06), M("star_glow", "#fff2b0", 0.3, emit="#ffe070", es=3.0), root)
+        bl.star("CardStar", 0.36, 0.15, 0.08, T(0, 0, 0.06), M("star_glow", "#ffe070", 0.3, emit="#ffd040", es=2.0), root)
 
     def card_mask(root):
+        """Black card, hot red glowing rim, a big black domino eye-mask (pointed wings, two slanted eye holes that glow
+        red, side ties) on a red glow plate in the same shape, so it reads as a MASK at any size (not sunglasses)."""
         card_back(root)
-        B("CardFront", (1.0, 1.4, 0.03), (0, 0, 0.015), M("card_black", "#16161c", 0.35), root, bevel=0.0)
+        B("CardFront", (1.0, 1.4, 0.03), (0, 0, 0.015), M("card_blackm", "#121216", 0.9), root, bevel=0.0)
+        red = M("card_redglow", "#ff1a0a", 0.3, emit="#ff1a0a", es=0.5)   # <= 0.5: look2 keeps it a solid red glow (no neon haze over the card)
         for sx in (-1, 1):
-            B(f"CfEdgeV{sx}", (0.05, 1.28, 0.02), (sx * 0.42, 0, 0.04), M("card_red", "#e83a3a", 0.4, emit="#c82020", es=0.8), root, bevel=0.0)
+            B(f"CfEdgeV{sx}", (0.07, 1.32, 0.03), (sx * 0.43, 0, 0.045), red, root, bevel=0.0)
         for sy in (-1, 1):
-            B(f"CfEdgeH{sy}", (0.84, 0.05, 0.02), (0, sy * 0.62, 0.04), M("card_red", "#e83a3a", 0.4, emit="#c82020", es=0.8), root, bevel=0.0)
-        mk = M("mask_white", "#f4f4f6", 0.4, emit="#ffffff", es=0.7)
-        sphere("MaskL", 0.2, T(-0.17, 0.05, 0.05), mk, root, scale=(1.25, 0.25, 0.85), segs=12)
-        sphere("MaskR", 0.2, T(0.17, 0.05, 0.05), mk, root, scale=(1.25, 0.25, 0.85), segs=12)
-        B("MaskBridge", (0.14, 0.1, 0.04), (0, 0.1, 0.05), mk, root, bevel=0.02)
+            B(f"CfEdgeH{sy}", (0.86, 0.07, 0.03), (0, sy * 0.63, 0.045), red, root, bevel=0.0)
+        half = [(0.0, 0.11), (0.1, 0.17), (0.24, 0.19), (0.34, 0.17), (0.41, 0.24), (0.45, 0.12), (0.42, 0.0), (0.34, -0.1),
+                (0.21, -0.14), (0.09, -0.1), (0.0, -0.03)]
+        outline = half + [(-x, y) for x, y in reversed(half[1:-1])]
+        def flat(nm, pts, z0, z1, m, sc=1.0, dy=0.0):
+            bm = bmesh.new()
+            a = [bm.verts.new((x * sc, -z0, y * sc + dy)) for x, y in pts]
+            b = [bm.verts.new((x * sc, -z1, y * sc + dy)) for x, y in pts]
+            bm.faces.new(a)
+            bm.faces.new(b[::-1])
+            n = len(pts)
+            for i in range(n):
+                j = (i + 1) % n
+                bm.faces.new((a[i], a[j], b[j], b[i]))
+            bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+            ob = r6._obj(nm, bm, m, None, bevel=0, smooth=False)
+            r6._parent_keep(ob, root)
+            return ob
+        # left/right halves are convex-ish fans: split the outline into two polygons at x = 0 so faces stay valid
+        right = [(0.0, 0.11)] + half[1:-1] + [(0.0, -0.03)]
+        left = [(-x, y) for x, y in reversed(right)]
+        for sd, poly in (("R", right), ("L", left)):
+            flat(f"MaskGlow{sd}", poly, 0.035, 0.045, red, sc=1.18, dy=0.06)
+            flat(f"MaskBody{sd}", poly, 0.05, 0.09, M("mask_black", "#0a0a0d", 0.85), sc=1.05, dy=0.06)
+        eye = [(0.07, 0.07), (0.15, 0.11), (0.27, 0.1), (0.33, 0.05), (0.26, 0.0), (0.13, 0.01)]
+        eyem = M("mask_eyeglow", "#ff3010", 0.3, emit="#ff3010", es=1.0)
+        flat("MaskEyeR", eye, 0.092, 0.1, eyem, sc=1.05, dy=0.06)
+        flat("MaskEyeL", [(-x, y) for x, y in reversed(eye)], 0.092, 0.1, eyem, sc=1.05, dy=0.06)
         for sx in (-1, 1):
-            sphere(f"MaskEye{sx}", 0.07, T(sx * 0.17, 0.06, 0.08), M("ink", "#1b1c22", 0.6), root, scale=(1.3, 0.3, 0.8), segs=10)
-            B(f"MaskTie{sx}", (0.18, 0.04, 0.03), (sx * 0.42, 0.06, 0.05), mk, root, bevel=0.0, rot=(0, 0, sx * 12))
+            B(f"MaskTie{sx}", (0.1, 0.035, 0.02), (sx * 0.49, 0.15, 0.06), M("mask_black", "#0a0a0d", 0.85), root, bevel=0.0, rot=(0, 0, sx * -30))
+            B(f"MaskTieB{sx}", (0.035, 0.18, 0.02), (sx * 0.47, 0.02, 0.06), M("mask_black", "#0a0a0d", 0.85), root, bevel=0.0, rot=(0, 0, sx * 12))
+        B("MaskHalo", (0.84, 0.62, 0.01), (0, 0.1, 0.032), M("card_halo", "#3a0606", 0.7, emit="#a01008", es=0.35), root, bevel=0.0)
+        B("MaskQ", (0.1, 0.1, 0.02), (0, -0.4, 0.045), red, root, bevel=0.0, rot=(0, 0, 45))
 
     def card_ghost(root):
-        glow = M("ghost_glow", "#cff4ff", 0.2, emit="#9ae8ff", es=2.4)
+        glow = M("ghost_glow", "#cff4ff", 0.2, emit="#9ae8ff", es=4.0)
         th = 0.06
         for sx in (-1, 1):
             B(f"GhV{sx}", (0.09, 1.4, th), (sx * 0.455, 0, 0), glow, root, bevel=0.0)

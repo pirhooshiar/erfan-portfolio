@@ -301,7 +301,41 @@ BAKER_AT = (-55.5, 0.08, 10.4)
 DANNY_YARD = (-39.0, 0.0, 5.0)
 # the climax (on the road at sunset): me, Owen, Danny + dogs, the giant arrow between me and Owen
 ME_C, OWEN_C, DANNY_C = (0.0, 0.0, 17.4), (8.2, 0.0, 15.4), (-7.4, 0.0, 15.6)
-ARROW_Z = 16.4
+ARROW_Z = 15.6
+# the GIANT chalk arrow (main session, Dec 23: bigger, one long arrow sweeping across the street): four wide strokes + head,
+# from beside Danny past my feet to just short of Owen; flash-forward and climax share it exactly.
+ARROW_S = 2.3
+GSEGS = [(-4.6 + k * 2.3, ARROW_Z) for k in range(4)]
+GHEAD = (GSEGS[-1][0] + 0.52 * ARROW_S, 0.06, ARROW_Z)
+
+
+def arrow_times(T, t0=0.12, step=0.28):
+    n = len(GSEGS) + 1
+    step = min(step, (T - 0.35 - t0) / (n - 1))
+    return [round(t0 + k * step, 3) for k in range(n)]
+
+
+def giant_arrow(td=None):
+    out = []
+    for k, (x, z) in enumerate(GSEGS):
+        pos = (x, 0.06, z)
+        out.append(P(f'gs{k}', 'role/arrow_seg', pos, size=ARROW_S) if td is None else keyed(f'gs{k}', 'role/arrow_seg', hidden_until(td[k], pos), size=ARROW_S))
+    out.append(P('gh', 'role/arrow_head', GHEAD, size=ARROW_S) if td is None else keyed('gh', 'role/arrow_head', hidden_until(td[-1], GHEAD), size=ARROW_S))
+    return out
+
+
+def arrow_chalk(td, T, start):
+    """The floating chalk: from start down to the tail, then along each stroke as it appears, off past the tip."""
+    ck = [(0, start[0], start[1]), (max(0.06, td[0] - 0.06), (GSEGS[0][0] - 1.0, 0.4, ARROW_Z), (0, 0, 40))]
+    for k, t in enumerate(td):
+        x = GSEGS[k][0] + 1.0 if k < len(GSEGS) else GHEAD[0] + 2.3
+        ck.append((t + 0.1, (x, 0.4, ARROW_Z), (0, 0, 40)))
+    ck.append((T, (GHEAD[0] + 2.6, 0.5, ARROW_Z + 0.4), (0, 0, 40)))
+    return ck
+
+
+def arrow_dust(td):
+    return [chalkdust(t + 0.08, ((GSEGS[k][0] if k < len(GSEGS) else GHEAD[0] + 1.0), 0.2, ARROW_Z)) for k, t in enumerate(td)]
 SIDEWALK_ARROWS = [(-46.0, 10.5), (-36.0, 10.5), (-26.0, 10.5), (-16.0, 10.5), (-6.0, 10.6), (4.0, 10.5), (13.0, 10.6), (22.0, 10.5)]
 ROOM_L = [dict(pos=[0.0, 9.0, 3.0], color='#ffd8a0', intensity=26, dist=26), dict(pos=[-4.0, 7.0, -7.5], color='#ffb870', intensity=18, dist=14)]
 SCH_L = [dict(pos=[0, 10.0, 0.0], color='#fff0d0', intensity=12, dist=26)]
@@ -443,11 +477,26 @@ def kid(i, pos, rotY=0, seed=0, **kw):
 
 
 # ------------------------------------------------------------------ the shots
-HOOK_EYE, HOOK_TGT = (0.0, 4.2, 32.5), (0.0, 16.0, -7.0)
-HOOK_PUSH = 5.0
-HOOK_CARDS = [card('hs', 'star', (-7.6, 21.0, -8.0), (0, 14, 0), size=5.4), card('hm', 'mask', (0.0, 25.0, -10.0), (0, 0, 0), size=7.0),
-              card('hg', 'ghost', (7.6, 21.0, -8.0), (0, -14, 0), size=5.4)]
-HOOK_GLOW = [dict(pos=[0.0, 22.0, -4.0], color='#ffd8a0', intensity=40, dist=24, accent=True)]
+# HOOK v2 (main session, Dec 23): LOW + CLOSE under our window, looking up: three HUGE glowing cards fill the top half,
+# floating in front of our gable (tilted), my face BIG in the window in the lower third, gold from the star card;
+# push-in on the mask card. (From this close the gable fills the width: no room for neighbours' rooftops.)
+HOOK_EYE, HOOK_TGT = (4.0, 2.3, 13.0), (3.0, 12.0, -4.0)
+HOOK_FOV = 64
+HOOK_EYE2, HOOK_TGT2 = (3.6, 3.0, 11.4), (2.9, 12.8, -4.0)   # end of the push: in toward the mask card, still holding my face
+HOOK_CARDS = [card('hs', 'star', (1.3, 7.6, 6.1), (20, 30, 10), size=2.0), card('hm', 'mask', (3.6, 8.0, 7.2), (24, 0, -5), size=2.3),
+              card('hg', 'ghost', (5.8, 7.6, 5.9), (20, -30, -9), size=2.0)]
+HOOK_GLOW = [dict(pos=[1.8, 6.6, 7.2], color='#ffc23a', intensity=8, dist=4.5, accent=True),
+             dict(pos=[5.4, 6.6, 7.0], color='#aeeaff', intensity=6, dist=3.5, accent=True)]
+HOOK_FACE = dict(pos=[2.7, 5.0, 3.4], color='#ffa418', intensity=20, dist=4.0, accent=True)   # the star card's gold on my face
+
+
+def hook_cam(T):
+    return [cam(0, HOOK_EYE, HOOK_TGT, HOOK_FOV), cam(T, HOOK_EYE2, HOOK_TGT2, HOOK_FOV, ease='inOutSine')]
+
+
+def ghost_shimmer(T, step=0.22):
+    p = HOOK_CARDS[2]['pos']
+    return [sparkle(0.05 + k * step, (p[0], p[1], p[2] + 0.3), '#bff0ff', 8, 0.09, 1.4, 0.5) for k in range(int(T / step) + 1)]
 
 
 def hook_cards(T, rise=None):
@@ -462,7 +511,7 @@ def hook_cards(T, rise=None):
             ks.append((rise[1], p, r))
         else:
             ks.append((0, p, r))
-        ks.append((T + 1.0, (p[0], p[1] + 0.25, p[2]), (r[0], r[1] + 3, r[2])))
+        ks.append((T + 1.0, (p[0], p[1] + 0.18, p[2]), (r[0], r[1] + 3, r[2] + (2 if k != 1 else 0))))
         out.append(keyed(cd['id'], cd['asset'], ks, size=cd['size']))
     return out
 
@@ -471,37 +520,32 @@ def build():
     SHOTS.clear()
 
     # ================= 0: HOOK FRAME: dawn over the town, three huge glowing cards over the rooftops, my face lit gold in our window
-    d = shot('ra01_hook', TOWN, DAWN, lights=HOOK_GLOW + [GOLD_FACE], pitch_ok=True, wide=1.0)
+    d = shot('ra01_hook', TOWN, DAWN, lights=HOOK_GLOW + [HOOK_FACE], pitch_ok=True, wide=1.0)
     T = d['T']
     d['props'] = street() + hook_cards(T)
-    d['actors'] = [me(WIN_IN, 0, look=[dict(t=0, yaw=0, pitch=-14)])]
-    d['bursts'] = [glowburst(-0.2, (0.0, 25.0, -9.4), '#ffffff', 24, 4.0, 0.3, 1.4), glowburst(0.1, (-7.6, 21.0, -7.6), '#ffd34d', 16, 2.4),
-                   glowburst(0.25, (7.6, 21.0, -7.6), '#bff0ff', 16, 2.4)]
-    d['camera'] = dict(keys=push(T, HOOK_EYE, HOOK_TGT, 55, d=HOOK_PUSH), handheld=0.03)
-    d['dirs'] = {'me': '0>sparkle_eyes'}
+    d['actors'] = [me(WIN_IN, 0, look=[dict(t=0, yaw=-6, pitch=-22)])]
+    m, st, gh = (c['pos'] for c in (HOOK_CARDS[1], HOOK_CARDS[0], HOOK_CARDS[2]))
+    d['bursts'] = [glowburst(-0.2, (m[0], m[1], m[2] + 0.4), '#ff5a4a', 26, 1.8, 0.14, 1.4), glowburst(0.05, (st[0], st[1], st[2] + 0.3), '#ffd34d', 18, 1.3, 0.12),
+                   glowburst(0.2, (gh[0], gh[1], gh[2] + 0.3), '#bff0ff', 18, 1.3, 0.12)] + ghost_shimmer(T)
+    d['camera'] = dict(keys=hook_cam(T), handheld=0.02)
+    d['dirs'] = {'me': '0>gasp'}
 
     # ===== COLD OPEN (owner, Dec 23): flash-forward to the climax under line 1, target off-frame (never Owen, never the garage)
     # 2. sunset: a piece of chalk floats up by itself and draws one giant arrow across the street; the whole town frozen, staring
     d = shot('ra02_flash', TOWN, DUSK, lights=DUSK_L, pitch_ok=True, wide=1.0, cont={'break': True})
     T = d['T']
-    fsegs = [(2.0 + k * 1.5, ARROW_Z) for k in range(2)]
-    ftd = [0.15 + k * 0.25 for k in range(3)]
-    arr = [keyed(f'gs{k}', 'role/arrow_seg', hidden_until(ftd[k], (x, 0.06, z)), size=1.45) for k, (x, z) in enumerate(fsegs)]
-    arr.append(keyed('gh', 'role/arrow_head', hidden_until(ftd[2], (fsegs[-1][0] + 0.75, 0.06, ARROW_Z)), size=1.45))
-    ck = [(0, (1.0, 2.6, 18.6), (0, 80, 70)), (0.1, (1.3, 0.4, ARROW_Z), (0, 0, 40))]
-    ck += [(ftd[k] + 0.18, (fsegs[min(k, 1)][0] + (0.75 if k < 2 else 2.3), 0.4, ARROW_Z), (0, 0, 40)) for k in range(3)]
-    ck.append((T, (fsegs[-1][0] + 2.5, 0.5, ARROW_Z + 0.3), (0, 0, 40)))
-    d['props'] = street(arrows_=True) + arr + [keyed('ck', 'role/chalk', ck, size=2.0)]
+    ftd = arrow_times(T, t0=0.1, step=0.13)
+    d['props'] = street(arrows_=True) + giant_arrow(ftd) + [keyed('ck', 'role/chalk', arrow_chalk(ftd, T, ((-5.0, 2.6, 18.2), (0, 80, 70))), size=2.4)]
     d['actors'] = [me(ME_C, 80, poses=[dict(t=0, pose='recoil')], look=[dict(t=0, yaw=0, pitch=25)])]
     d['crowd'] = [crowd(51, 8, (-14, 9.6, 24, 11.4), (4, 16), ['stand', 'cross_arms', 'hold_look'], ['shocked', 'confused'], avoid=[(-9.5, 9.6, 1.6), (9.5, 9.6, 1.6), (11.5, 10.4, 2.4)], pitch=-4)]   # the climax crowd, frozen
-    d['bursts'] = [chalkdust(t + 0.08, (fsegs[min(k, 1)][0] + 0.75, 0.2, ARROW_Z)) for k, t in enumerate(ftd)]
-    d['camera'] = dict(keys=push(T, (3.4, 16.0, 30.0), (2.4, 0.0, 15.4), 52, d=1.6), handheld=0.04)
+    d['bursts'] = arrow_dust(ftd)
+    d['camera'] = dict(keys=push(T, (-13.0, 27.0, 24.0), (2.5, 0.0, 15.2), 50, d=1.6), handheld=0.04)   # from behind the tail: the arrow sweeps up the frame, its target off the top
     d['dirs'] = {'me': '0>huge_shock'}
 
     # 3. push-in on my stunned face (sunset; looking off-frame at whatever the arrow points to)
     d = shot('ra03_face', TOWN, DUSK, lights=DUSK_L, close=True, cont={'break': True})
     T = d['T']
-    d['props'] = street(arrows_=True) + [P(f'gs{k}', 'role/arrow_seg', (x, 0.06, z), size=1.45) for k, (x, z) in enumerate(fsegs)]
+    d['props'] = street(arrows_=True) + giant_arrow()
     d['actors'] = [me(ME_C, 80, poses=[dict(t=0, pose='recoil')], look=[dict(t=0, yaw=0, pitch=0)])]
     d['camera'] = dict(keys=CU('me', T, 55, dist=6.4, push_=2.4), handheld=0.03, focus='me.Head')
     d['dirs'] = {'me': '0>huge_shock'}
@@ -1084,29 +1128,13 @@ def build():
     d['camera'] = dict(keys=CU('me', T, -80, dist=6.4, push_=0.7), handheld=0.05, focus='me.Head')
     d['dirs'] = {'me': '0>huge_shock'}
 
-    segs = [(2.0 + k * 1.5, ARROW_Z) for k in range(2)]
-    tdraw = [0.15 + k * 0.28 for k in range(len(segs) + 1)]
-    NS = len(segs)
-
-    def giant_arrow(T, drawn=False):
-        out = []
-        for k, (x, z) in enumerate(segs):
-            pos = (x, 0.06, z)
-            out.append(P(f'gs{k}', 'role/arrow_seg', pos, size=1.45) if drawn else keyed(f'gs{k}', 'role/arrow_seg', hidden_until(tdraw[k], pos), size=1.45))
-        hp = (segs[-1][0] + 0.75, 0.06, ARROW_Z)
-        out.append(P('gh', 'role/arrow_head', hp, size=1.45) if drawn else keyed('gh', 'role/arrow_head', hidden_until(tdraw[NS], hp), size=1.45))
-        return out
-
     d = shot('rv03_drew', TOWN, DUSK, lights=DUSK_L, pitch_ok=True)
     T = d['T']
     a_, p_, c_ = climax(me_kw=dict(poses=[dict(t=0, pose='recoil')]), owen_kw=dict(poses=[dict(t=0, pose='pockets')]))
     d['actors'], d['crowd'] = a_, c_
-    ck = [(0, (CH0[0], 3.9, CH0[2]), (0, 120, 70)), (0.12, (1.3, 0.4, ARROW_Z), (0, 0, 40))]
-    for k in range(NS + 1):
-        ck.append((tdraw[k] + 0.2, (segs[min(k, NS - 1)][0] + (0.75 if k < NS else 2.3), 0.4, ARROW_Z), (0, 0, 40)))
-    ck.append((T, (segs[-1][0] + 2.4, 0.5, ARROW_Z + 0.4), (0, 0, 40)))
-    d['props'] = p_ + giant_arrow(T) + [keyed('ck', 'role/chalk', ck)]
-    d['bursts'] = [chalkdust(t + 0.1, (segs[min(k, NS - 1)][0] + 0.75, 0.2, ARROW_Z)) for k, t in enumerate(tdraw)]
+    td = arrow_times(T)
+    d['props'] = p_ + giant_arrow(td) + [keyed('ck', 'role/chalk', arrow_chalk(td, T, ((CH0[0], 3.9, CH0[2]), (0, 120, 70))))]
+    d['bursts'] = arrow_dust(td)
     d['camera'] = dict(keys=push(T, (3.8, 9.0, 27.0), (3.8, 0.6, 16.0), 50, d=1.4), handheld=0.04)
     d['dirs'] = {'me': '0>huge_shock', 'owen': '0>sweat_nervous', 'danny': '0>huge_shock'}
 
@@ -1114,7 +1142,7 @@ def build():
     T = d['T']
     a_, p_, c_ = climax(owen_kw=dict(poses=[dict(t=0, pose='pockets'), dict(t=0.15, pose='recoil', fast=True)]))
     d['actors'], d['crowd'] = a_, c_
-    d['props'] = p_ + giant_arrow(T, drawn=True) + [P('ck', 'role/chalk', (segs[-1][0] + 2.4, 0.5, ARROW_Z + 0.4), (0, 0, 40))]
+    d['props'] = p_ + giant_arrow() + [P('ck', 'role/chalk', (GHEAD[0] + 2.6, 0.5, ARROW_Z + 0.4), (0, 0, 40))]
     d['camera'] = dict(keys=push(T, (3.6, 2.6, 21.0), (6.8, 3.0, 15.4), 46, d=1.2), handheld=0.05)
     d['dirs'] = {'owen': '0>huge_shock'}
 
@@ -1123,7 +1151,7 @@ def build():
     T = d['T']
     a_, p_, c_ = climax(owen_kw=dict(poses=[dict(t=0, pose='recoil'), dict(t=0.2, pose='shrug')]))
     d['actors'], d['crowd'] = a_, c_
-    d['props'] = p_ + giant_arrow(T, drawn=True)
+    d['props'] = p_ + giant_arrow()
     d['camera'] = dict(keys=CU('owen', T, -65, dist=6.4, push_=0.6), handheld=0.05, focus='owen.Head')
     d['dirs'] = {'owen': '0>sweat_nervous, laughed>squint_laugh'}
 
@@ -1131,7 +1159,7 @@ def build():
     T = d['T']
     a_, p_, c_ = climax(owen_kw=dict(poses=[dict(t=0, pose='talk_hands')]))
     d['actors'], d['crowd'] = a_, c_
-    d['props'] = p_ + giant_arrow(T, drawn=True)
+    d['props'] = p_ + giant_arrow()
     d['camera'] = dict(keys=CU('owen', T, -70, dist=4.0, push_=0.4), handheld=0.05, focus='owen.Head')
     d['dirs'] = {'owen': '0>squint_laugh, messing>sweat_nervous'}
 
@@ -1140,7 +1168,7 @@ def build():
     T = d['T']
     a_, p_, c_ = climax()
     d['actors'], d['crowd'] = a_, c_
-    d['props'] = p_ + giant_arrow(T, drawn=True)
+    d['props'] = p_ + giant_arrow()
     d['actors'][0]['rotY'] = -60
     d['camera'] = dict(keys=CU('me', T, -50, dist=7.0, push_=2.4), handheld=0.03, focus='me.Head')
     d['dirs'] = {'me': '0>skeptical, hit>huge_shock'}
@@ -1156,7 +1184,7 @@ def build():
     T = d['T']
     a_, p_, c_ = climax()
     d['actors'], d['crowd'] = a_, c_
-    d['props'] = p_ + giant_arrow(T, drawn=True)
+    d['props'] = p_ + giant_arrow()
     d['actors'][0]['rotY'] = -70
     d['camera'] = dict(keys=CU('me', T, -60, dist=5.4, push_=1.0), handheld=0.03, focus='me.Head')
     d['dirs'] = {'me': '0>huge_shock, noodle>rage'}
@@ -1167,7 +1195,7 @@ def build():
     a_, p_, c_ = climax(me_kw=dict(poses=[dict(t=0, pose='stand')]))
     d['actors'], d['crowd'] = a_, c_
     d['actors'][0]['rotY'] = 90
-    d['props'] = p_ + giant_arrow(T, drawn=True)
+    d['props'] = p_ + giant_arrow()
     d['camera'] = dict(keys=push(T, (-2.6, 5.0, 19.4), (7.6, 3.8, 15.4), 40, d=1.6), handheld=0.04)
     d['dirs'] = {'owen': '0>smile_small, friend>sweat_nervous'}
     d['qc_ignore'] = ['back_of_head_fg']
@@ -1177,7 +1205,7 @@ def build():
     a_, p_, c_ = climax(me_kw=dict(poses=[dict(t=0, pose='stand'), dict(t=0.15, pose='point', fast=True)]))
     d['actors'], d['crowd'] = a_, c_
     d['actors'][0]['rotY'] = 90
-    d['props'] = p_ + giant_arrow(T, drawn=True)
+    d['props'] = p_ + giant_arrow()
     d['camera'] = dict(keys=push(T, (3.8, 4.4, 27.0), (3.8, 3.4, 16.4), 48, d=1.0), handheld=0.04)
     d['dirs'] = {'me': '0>determined', 'owen': '0>sweat_nervous'}
 
@@ -1186,7 +1214,7 @@ def build():
     a_, p_, c_ = climax(me_kw=dict(poses=[dict(t=0, pose='point')]))
     d['actors'], d['crowd'] = a_, c_
     d['actors'][0]['rotY'] = 70
-    d['props'] = p_ + giant_arrow(T, drawn=True)
+    d['props'] = p_ + giant_arrow()
     d['camera'] = dict(keys=CU('me', T, 55, dist=5.8, push_=1.2), handheld=0.05, focus='me.Head', shake=[dict(t=0.05, amp=0.3, dur=0.4), dict(t=R(d, 'thief', 28), amp=0.2, dur=0.3)])
     d['dirs'] = {'me': '0>rage'}
 
@@ -1196,7 +1224,7 @@ def build():
     a_, p_, c_ = climax(me_kw=dict(poses=[dict(t=0, pose='point')]), owen_kw=dict(poses=[dict(t=0, pose='recoil')]))
     d['actors'], d['crowd'] = a_, c_
     d['actors'][0]['rotY'] = 90
-    d['props'] = p_ + giant_arrow(T, drawn=True)
+    d['props'] = p_ + giant_arrow()
     d['camera'] = dict(keys=push(T, (0.0, 14.0, 36.0), (0.0, 1.0, 15.0), 52, d=1.2), handheld=0.02)
     d['dirs'] = {'me': '0>rage', 'owen': '0>huge_shock', 'danny': '0>gasp'}
 
@@ -1206,7 +1234,7 @@ def build():
     a_, p_, c_ = climax(owen_kw=dict(poses=[dict(t=0, pose='recoil'), dict(t=0.4, pose='pockets')]))
     d['actors'], d['crowd'] = a_, c_
     d['actors'][1]['rotY'] = -150
-    d['props'] = p_ + giant_arrow(T, drawn=True)
+    d['props'] = p_ + giant_arrow()
     d['camera'] = dict(keys=push(T, (11.4, 5.8, 10.2), (7.6, 4.6, 15.2), 44, d=2.0), handheld=0.03)
     d['dirs'] = {'owen': '0>sweat_nervous'}
     d['qc_ignore'] = ['face_back']
@@ -1217,7 +1245,7 @@ def build():
     d['actors'], d['crowd'] = a_, c_
     d['actors'][1]['rotY'] = -120
     d['actors'][1]['props'] = [dict(BONE_TIP, rot=[0, 0, 50])]
-    d['props'] = p_ + giant_arrow(T, drawn=True)
+    d['props'] = p_ + giant_arrow()
     d['bursts'] = [sparkle(R(d, 'squeak', 30), (8.2, 5.4, 15.8), '#ff6a6a', 12, 0.12, 0.6, 0.6)]
     d['camera'] = dict(keys=CU('owen', T, -60, dist=6.4, push_=0.8, dy=0.0), handheld=0.04, focus='owen.Head', shake=[dict(t=R(d, 'squeak', 30), amp=0.08, dur=0.25)])
     d['dirs'] = {'owen': '0>sweat_nervous, squeak>huge_shock'}
@@ -1229,7 +1257,7 @@ def build():
     a_, p_, c_ = climax(owen_kw=dict(poses=[dict(t=0, pose='pockets')]))
     d['actors'], d['crowd'] = a_, c_
     d['actors'][1]['rotY'] = -110
-    d['props'] = p_ + giant_arrow(T, drawn=True)
+    d['props'] = p_ + giant_arrow()
     d['camera'] = dict(keys=CU('owen', T, -60, dist=5.6, push_=0.8), handheld=0.04, focus='owen.Head')
     d['dirs'] = {'owen': '0>huge_shock'}
 
@@ -1238,7 +1266,7 @@ def build():
     a_, p_, c_ = climax(owen_kw=dict(bone=False, poses=[dict(t=0, pose='pockets'), dict(t=0.3, pose='recoil')]))
     d['actors'], d['crowd'] = a_, c_
     d['actors'][1]['rotY'] = -110
-    d['props'] = p_ + giant_arrow(T, drawn=True) + [keyed('bn', 'role/bone', [(0, BONE_TOP, (0, 0, 60)), (0.08, (BONE_TOP[0] + 0.3, BONE_TOP[1] + 0.3, BONE_TOP[2] + 0.4), (0, 0, 90)),
+    d['props'] = p_ + giant_arrow() + [keyed('bn', 'role/bone', [(0, BONE_TOP, (0, 0, 60)), (0.08, (BONE_TOP[0] + 0.3, BONE_TOP[1] + 0.3, BONE_TOP[2] + 0.4), (0, 0, 90)),
                                                                               (0.42, (6.8, 0.18, 17.6), (0, 30, 180)), (0.55, (6.5, 0.6, 18.0), (0, 40, 200)),
                                                                               (0.7, (6.2, 0.18, 18.3), (0, 50, 180)), (T, (6.2, 0.18, 18.3), (0, 50, 180))])]
     d['camera'] = dict(keys=push(T, (3.4, 3.2, 24.0), (6.6, 2.0, 16.6), 46, d=1.0), handheld=0.04)
@@ -1252,7 +1280,7 @@ def build():
     for a in d['actors']:
         a['look'] = [dict(t=0, yaw=0, pitch=0), dict(t=0.25, yaw=-60, pitch=0)]
     d['actors'][0]['rotY'] = 60
-    d['props'] = p_ + giant_arrow(T, drawn=True) + [BONE_DOWN]
+    d['props'] = p_ + giant_arrow() + [BONE_DOWN]
     d['camera'] = dict(keys=push(T, (-1.2, 4.6, 27.0), (0.8, 3.4, 15.8), 50, d=1.0), handheld=0.04)
     d['dirs'] = {'me': '0>huge_shock', 'owen': '0>sweat_nervous', 'danny': '0>huge_shock'}
     d['qc_ignore'] = ['face_back']
@@ -1281,7 +1309,7 @@ def build():
     pv = pivot('pv', [(0, MEF, (0, 0, 0)), (0.12, MEF, (0, 0, 0)), (0.45, MEF, (-82, 0, 0)), (T, MEF, (-80, 0, 0))])
     mm = me((0.0, 0.0, 0.0), 0, poses=[dict(t=0, pose='stand'), dict(t=0.1, pose='recoil', fast=True)], parent='pv')
     d['actors'] = [mm] + a_[1:]
-    d['props'] = p_ + giant_arrow(T, drawn=True) + [BONE_DOWN, pv,
+    d['props'] = p_ + giant_arrow() + [BONE_DOWN, pv,
                                                      keyed('nd', 'role/noodle', [(0, (9.0, 3.6, 18.8), (-10, -80, 0)), (0.12, (2.6, 2.6, 17.6), (-20, -90, 0)),
                                                                                  (0.45, (0.2, 1.6, 16.6), (0, -100, 0)), (T, (0.2, 1.5, 16.4), (0, -110, 0))], bob=dict(amp=0.06, hz=3.0))]
     d['bursts'] = [sparkle(0.42, (0.0, 0.6, 16.6), '#ffffff', 24, 0.16, 2.0, 0.7), glowburst(0.5, (0.0, 2.0, 16.6), '#ff9ad0', 14, 1.6, 0.2)]
@@ -1304,7 +1332,7 @@ def build():
     a_, p_, c_ = climax(owen_kw=dict(bone=False))
     m_, extra_p = lying(T)
     d['actors'], d['crowd'] = [m_] + a_[1:], c_
-    d['props'] = p_ + giant_arrow(T, drawn=True) + [BONE_DOWN] + extra_p
+    d['props'] = p_ + giant_arrow() + [BONE_DOWN] + extra_p
     d['camera'] = dict(keys=push(T, (-3.0, 5.6, 30.0), (3.0, 4.0, 8.0), 52, d=1.2, rise=-0.5), handheld=0.04)
     d['dirs'] = {'me': '0>squint_laugh', 'owen': '0>sweat_nervous'}
     d['qc_ignore'] = ['face_back', 'actor_in_geometry', 'face_tiny']
@@ -1317,7 +1345,7 @@ def build():
     rb['move'] = [dict(t=-1, pos=[RUBY_AT[0], -30.0, RUBY_AT[2]], rotY=-60), dict(t=0.18, pos=[RUBY_AT[0], -30.0, RUBY_AT[2]], rotY=-60),
                   dict(t=0.2, pos=list(RUBY_AT), rotY=-60, cut=True), dict(t=99, pos=list(RUBY_AT), rotY=-60)]
     d['actors'], d['crowd'] = [m_, rb] + a_[1:], c_
-    d['props'] = p_ + giant_arrow(T, drawn=True) + [BONE_DOWN] + extra_p
+    d['props'] = p_ + giant_arrow() + [BONE_DOWN] + extra_p
     d['bursts'] = [glowburst(0.2, (RUBY_AT[0], 2.4, RUBY_AT[2]), '#bff0ff', 50, 2.6, 0.22, 1.2), glowburst(0.22, (RUBY_AT[0], 2.4, RUBY_AT[2]), '#ffffff', 20, 1.4, 0.3, 0.8)]
     d['camera'] = dict(keys=push(T, (1.6, 4.4, 27.0), (2.0, 2.6, 17.6), 46, d=1.2), handheld=0.04, shake=[dict(t=0.2, amp=0.12, dur=0.3)])
     d['dirs'] = {'me': '0>squint_laugh, popped>huge_shock', 'ruby': '0>sparkle_eyes'}
@@ -1326,7 +1354,7 @@ def build():
     d = shot('rD03_chalk', TOWN, DUSK, lights=DUSK_L, close=True)
     T = d['T']
     d['actors'] = [ruby(RUBY_AT, -40, poses=[dict(t=0, pose='hold_look')], props=[dict(CHALK_HAND)])]
-    d['props'] = street(arrows_=True) + giant_arrow(T, drawn=True)
+    d['props'] = street(arrows_=True) + giant_arrow()
     d['camera'] = dict(keys=CU('ruby', T, -30, dist=5.6, push_=0.7), handheld=0.04, focus='ruby.Head')
     d['dirs'] = {'ruby': '0>smirk_cool'}
 
@@ -1334,7 +1362,7 @@ def build():
     T = d['T']
     rb = ruby(RUBY_AT, -30, poses=[dict(t=0, pose='hold_look')], props=[dict(asset='role/card_ghost', on='RightArm', offset=[0, -2.15, 0.45], rot=[0, 0, 0])])
     d['actors'] = [rb, me((-1.0, 0.0, 18.4), 70, poses=[dict(t=0, pose='stand')])]
-    d['props'] = street(arrows_=True) + giant_arrow(T, drawn=True) + [P('nd', 'role/noodle', (-1.8, 0.0, 20.6), (0, 60, 0))]
+    d['props'] = street(arrows_=True) + giant_arrow() + [P('nd', 'role/noodle', (-1.8, 0.0, 20.6), (0, 60, 0))]
     d['bursts'] = [glowburst(0.1, (RUBY_AT[0] - 0.6, 3.4, RUBY_AT[2] + 0.6), '#bff0ff', 20, 1.0, 0.12)]
     d['camera'] = dict(keys=push(T, (1.6, 4.6, 27.0), (2.4, 3.6, 18.8), 46, d=1.0), handheld=0.04)
     d['dirs'] = {'ruby': '0>smirk_cool, ghost>happy', 'me': '0>starry'}
@@ -1343,7 +1371,7 @@ def build():
     T = d['T']
     rb = ruby((3.6, 0.0, 14.6), 30, poses=[dict(t=0, pose='stand'), dict(t=0.15, pose='point', fast=True), dict(t=0.6, pose='happy_bounce')])
     d['actors'] = [rb, me((0.0, 0.0, 17.8), 150, poses=[dict(t=0, pose='stand'), dict(t=0.25, pose='recoil', fast=True), dict(t=0.6, pose='cheer')])]
-    d['props'] = street(arrows_=True) + giant_arrow(T, drawn=True) + [P('nd', 'role/noodle', (-2.0, 0.0, 19.8), (0, 60, 0))]
+    d['props'] = street(arrows_=True) + giant_arrow() + [P('nd', 'role/noodle', (-2.0, 0.0, 19.8), (0, 60, 0))]
     d['camera'] = dict(keys=push(T, (5.6, 4.6, 25.0), (1.4, 3.2, 16.4), 46, d=1.0), handheld=0.05)
     d['dirs'] = {'ruby': '0>squint_laugh', 'me': '0>huge_shock, helping>big_laugh'}
 
@@ -1351,21 +1379,21 @@ def build():
     d = shot('rE01_shrug', TOWN, DUSK, lights=DUSK_L, close=True)
     T = d['T']
     d['actors'] = [owen(OWEN_C, -90, bone=False, poses=[dict(t=0, pose='stand'), dict(t=0.15, pose='shrug')])]
-    d['props'] = street(arrows_=True) + giant_arrow(T, drawn=True)
+    d['props'] = street(arrows_=True) + giant_arrow()
     d['camera'] = dict(keys=MS('owen', T, -65, dist=8.6, push_=0.8), handheld=0.04, focus='owen.Head')
     d['dirs'] = {'owen': '0>sweat_nervous, shrugged>blush_shy'}
 
     d = shot('rE02_had', TOWN, DUSK, lights=DUSK_L, close=True, talk=True, say=[('owen', 34, 'i', 34, 'something')])
     T = d['T']
     d['actors'] = [owen(OWEN_C, -90, bone=False, poses=[dict(t=0, pose='shrug'), dict(t=0.4, pose='talk_hands')])]
-    d['props'] = street(arrows_=True) + giant_arrow(T, drawn=True)
+    d['props'] = street(arrows_=True) + giant_arrow()
     d['camera'] = dict(keys=CU('owen', T, -70, dist=5.6, push_=0.6), handheld=0.04, focus='owen.Head')
     d['dirs'] = {'owen': '0>blush_shy, steal>chill_smirk'}
 
     d = shot('rE03_least', TOWN, DUSK, lights=DUSK_L, close=True)
     T = d['T']
     d['actors'] = [owen(OWEN_C, -80, bone=False, poses=[dict(t=0, pose='hold_look')], props=[dict(asset='role/card_mask', on='RightArm', offset=[0, -2.15, 0.45], rot=[0, 0, 0])])]
-    d['props'] = street(arrows_=True) + giant_arrow(T, drawn=True)
+    d['props'] = street(arrows_=True) + giant_arrow()
     d['camera'] = dict(keys=CU('owen', T, -60, dist=6.0, push_=0.8), handheld=0.04, focus='owen.Head')
     d['dirs'] = {'owen': '0>chill_smirk, stranger>smile_small'}
 
@@ -1373,14 +1401,14 @@ def build():
     d = shot('rF01_ruby', TOWN, DUSK, lights=DUSK_L, close=True)
     T = d['T']
     d['actors'] = [ruby(RUBY_AT, 80, poses=[dict(t=0, pose='cross_arms')], look=[dict(t=0, yaw=10, pitch=0)])]
-    d['props'] = street(arrows_=True) + giant_arrow(T, drawn=True)
+    d['props'] = street(arrows_=True) + giant_arrow()
     d['camera'] = dict(keys=CU('ruby', T, 60, dist=6.0, push_=0.6), handheld=0.04, focus='ruby.Head')
     d['dirs'] = {'ruby': '0>side_eye'}
 
     d = shot('rF02_him', TOWN, DUSK, lights=DUSK_L, close=True)
     T = d['T']
     d['actors'] = [owen(OWEN_C, -90, bone=False, poses=[dict(t=0, pose='pockets')])]
-    d['props'] = street(arrows_=True) + giant_arrow(T, drawn=True)
+    d['props'] = street(arrows_=True) + giant_arrow()
     d['camera'] = dict(keys=CU('owen', T, -65, dist=6.2, push_=0.5), handheld=0.04, focus='owen.Head')
     d['dirs'] = {'owen': '0>blush_shy'}
 
@@ -1388,7 +1416,7 @@ def build():
     T = d['T']
     d['actors'] = [me((3.6, 0.0, 20.2), 0, poses=[dict(t=0, pose='carry')], props=[dict(asset='role/noodle', on='LeftArm', offset=[-0.9, -2.0, 0.9], rot=[0, 90, 0], size=0.6)]),
                    ruby((0.0, 0.0, 15.4), 30, poses=[dict(t=0, pose='cross_arms')]), owen((7.6, 0.0, 15.4), -30, bone=False, poses=[dict(t=0, pose='pockets')])]
-    d['props'] = street(arrows_=True) + giant_arrow(T, drawn=True)
+    d['props'] = street(arrows_=True) + giant_arrow()
     d['camera'] = dict(keys=push(T, (3.6, 4.6, 32.5), (3.6, 3.4, 17.6), 52, d=1.2), handheld=0.04)
     d['dirs'] = {'me': '0>skeptical, decided>confused', 'ruby': '0>side_eye', 'owen': '0>blush_shy'}
 
@@ -1400,19 +1428,20 @@ def build():
     d['camera'] = dict(keys=push(T, (-1.0, 5.0, 16.0), (-1.8, 3.8, 5.0), 52, d=1.0), handheld=0.04)
     d['dirs'] = {'me': '0>squint_doubt', 'owen': '0>sweat_nervous'}
 
-    d = shot('rG02_loop', TOWN, DAWN, lights=HOOK_GLOW + [GOLD_FACE], pitch_ok=True, wide=1.0)
+    d = shot('rG02_loop', TOWN, DAWN, lights=HOOK_GLOW + [HOOK_FACE], pitch_ok=True, wide=1.0)
     T = d['T']
     dur = d['dur']
     cards = []
     for k, cd in enumerate(HOOK_CARDS):
         p, r = cd['pos'], cd['rot']
-        low = (p[0], p[1] - 9.0, p[2] - 2.0)
+        low = (p[0], p[1] - 7.0, p[2] - 3.5)     # behind the porch roof / under the gable, they float up into the hook spots
         cards.append(keyed(cd['id'], cd['asset'], [(0, low, r), (0.15 + 0.1 * k, low, r), (dur, p, r), (T, p, r)], size=cd['size']))
     d['props'] = street() + cards
-    d['actors'] = [me(WIN_IN, 0, look=[dict(t=0, yaw=-10, pitch=0), dict(t=dur, yaw=0, pitch=-14)])]
-    d['bursts'] = [glowburst(dur - 0.25, (0.0, 25.0, -9.4), '#ffffff', 20, 4.0, 0.3, 1.2)]
-    d['camera'] = dict(keys=[cam(0, (4.2, 4.6, 9.0), (3.1, 4.2, 1.2), 46), cam(dur, HOOK_EYE, HOOK_TGT, 55, ease='inOutSine'), cam(T, HOOK_EYE, HOOK_TGT, 55)], handheld=0.0)
-    d['dirs'] = {'me': '0>squint_doubt, because>sparkle_eyes'}
+    d['actors'] = [me(WIN_IN, 0, look=[dict(t=0, yaw=-10, pitch=0), dict(t=dur, yaw=-6, pitch=-22)])]
+    m = HOOK_CARDS[1]['pos']
+    d['bursts'] = [glowburst(dur - 0.25, (m[0], m[1], m[2] + 0.4), '#ff5a4a', 20, 1.8, 0.14, 1.2)]
+    d['camera'] = dict(keys=[cam(0, (3.6, 4.8, 8.2), (3.1, 4.4, 1.2), 46), cam(dur, HOOK_EYE, HOOK_TGT, HOOK_FOV, ease='inOutSine'), cam(T, HOOK_EYE, HOOK_TGT, HOOK_FOV)], handheld=0.0)
+    d['dirs'] = {'me': '0>squint_doubt, because>gasp'}
     return SHOTS
 
 

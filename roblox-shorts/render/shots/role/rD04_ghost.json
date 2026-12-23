@@ -327,46 +327,76 @@
    "id": "gs0",
    "asset": "role/arrow_seg",
    "pos": [
-    2.0,
+    -4.6,
     0.06,
-    16.4
+    15.6
    ],
    "rot": [
     0,
     0,
     0
    ],
-   "size": 1.45
+   "size": 2.3
   },
   {
    "id": "gs1",
    "asset": "role/arrow_seg",
    "pos": [
-    3.5,
+    -2.3,
     0.06,
-    16.4
+    15.6
    ],
    "rot": [
     0,
     0,
     0
    ],
-   "size": 1.45
+   "size": 2.3
+  },
+  {
+   "id": "gs2",
+   "asset": "role/arrow_seg",
+   "pos": [
+    0.0,
+    0.06,
+    15.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "size": 2.3
+  },
+  {
+   "id": "gs3",
+   "asset": "role/arrow_seg",
+   "pos": [
+    2.3,
+    0.06,
+    15.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "size": 2.3
   },
   {
    "id": "gh",
    "asset": "role/arrow_head",
    "pos": [
-    4.25,
+    3.496,
     0.06,
-    16.4
+    15.6
    ],
    "rot": [
     0,
     0,
     0
    ],
-   "size": 1.45
+   "size": 2.3
   },
   {
    "id": "nd",
