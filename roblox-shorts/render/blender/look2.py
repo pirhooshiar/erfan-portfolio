@@ -490,14 +490,14 @@ def flame(m):
     cr = nt.nodes.new("ShaderNodeValToRGB")
     els = cr.color_ramp.elements
     els[0].position, els[0].color = 0.0, (*_srgb("#ffd25a"), 1)
-    els[1].position, els[1].color = 0.75, (*_srgb("#ff4a08"), 1)
+    els[1].position, els[1].color = 0.75, (*_srgb("#ff5a00"), 1)
     e = els.new(0.35); e.color = (*_srgb("#ff8c14"), 1)
     nt.links.new(h, cr.inputs["Fac"])
     nt.links.new(cr.outputs["Color"], b.inputs["Emission Color"])
     nt.links.new(cr.outputs["Color"], b.inputs["Base Color"])
     st = nt.nodes.new("ShaderNodeMapRange")
     st.inputs["From Min"].default_value, st.inputs["From Max"].default_value = 0.0, 1.0
-    st.inputs["To Min"].default_value, st.inputs["To Max"].default_value = 4.5, 1.2
+    st.inputs["To Min"].default_value, st.inputs["To Max"].default_value = 2.2, 0.9
     nt.links.new(h, st.inputs["Value"])
     nt.links.new(st.outputs[0], b.inputs["Emission Strength"])
     al = nt.nodes.new("ShaderNodeMapRange")

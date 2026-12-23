@@ -252,4 +252,5 @@ Opt-in cinematic look (old renders reproduce unchanged without the flag; `--qual
 - **Camera / grade**: auto depth of field on close + medium shots (focus = the shot's focus point), motion blur,
   two-stage bloom, cool-shadow / warm-highlight balance, AgX Punchy, vignette.
 - Speed knobs: `--look2-off haze,rt,gi,mb,pools,dof,rim`; `--no-motion-blur`. Measured in the 4-vCPU container
-  (software GL, no GPU): about 2.4x the `--fast` frame time at the same samples.
+  (software GL, no GPU), xj03_not_this 1080x1920, 16 samples: `--fast` ~55 s/frame, `--look2` ~155 s/frame
+  (about 2.8x).
