@@ -1,0 +1,145 @@
+{
+ "name": "ve01_fig",
+ "duration": 1.381,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "p1v4/room_kai",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 16.299,
+ "t_end": 17.38,
+ "saturation": 0.1,
+ "setStrip": "^(Bed|Footboard|Headboard|Mattress|Pillow|Blanket)",
+ "lights": [
+  {
+   "pos": [
+    -2.0,
+    8.0,
+    0.0
+   ],
+   "color": "#fff0c8",
+   "intensity": 24,
+   "dist": 20
+  }
+ ],
+ "props": [
+  {
+   "id": "pn",
+   "asset": "lightest/piano",
+   "pos": [
+    -2.0,
+    0.0,
+    -4.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "fig",
+   "asset": "cast/grandpa",
+   "wear": {
+    "skin": "#e8b896",
+    "hair": "#eeeeee",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "cardigan",
+     "color": "#7a4fb8",
+     "pattern": "knit",
+     "shirt": "#efe8da",
+     "button": "#e8d7a8",
+     "cuff": "#6a43a0"
+    },
+    "pants": {
+     "style": "slacks",
+     "color": "#7a6f62"
+    },
+    "shoes": {
+     "color": "#5a3a26",
+     "sole": "#2b1d14",
+     "toe": "#6b4630",
+     "stripe": "#3a281b",
+     "lace": "#3a281b"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false,
+     "glasses": true,
+     "mustache": "#f1f1f1"
+    }
+   },
+   "pos": [
+    2.8,
+    0,
+    -2.8
+   ],
+   "rotY": -35,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "hands_hips"
+    }
+   ],
+   "scale": 1.1,
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "grin"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     3.5,
+     5.2,
+     10.0
+    ],
+    "target": [
+     0.0,
+     3.6,
+     -3.5
+    ],
+    "fov": 48,
+    "roll": 0
+   },
+   {
+    "t": 1.381,
+    "pos": [
+     3.2,
+     5.06,
+     8.85
+    ],
+    "target": [
+     0.0,
+     3.6,
+     -3.5
+    ],
+    "fov": 48,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.05,
+  "bokeh": 0
+ },
+ "cont": {
+  "break": true
+ }
+}

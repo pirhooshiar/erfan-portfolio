@@ -1,0 +1,378 @@
+{
+ "name": "vh02_grandma",
+ "duration": 1.42,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "lightest/town",
+ "light": "xmas_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 26.8,
+ "t_end": 27.92,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -9.5,
+    8.6,
+    10.6
+   ],
+   "color": "#ffd08a",
+   "intensity": 30,
+   "dist": 20
+  },
+  {
+   "pos": [
+    9.5,
+    8.6,
+    10.6
+   ],
+   "color": "#ffd08a",
+   "intensity": 30,
+   "dist": 20
+  },
+  {
+   "pos": [
+    0.0,
+    4.2,
+    -2.5
+   ],
+   "color": "#ffb860",
+   "intensity": 26,
+   "dist": 12
+  },
+  {
+   "pos": [
+    -28.5,
+    8.6,
+    10.6
+   ],
+   "color": "#ffd08a",
+   "intensity": 30,
+   "dist": 20
+  },
+  {
+   "pos": [
+    28.5,
+    8.6,
+    10.6
+   ],
+   "color": "#ffd08a",
+   "intensity": 30,
+   "dist": 20
+  },
+  {
+   "pos": [
+    0,
+    14,
+    30
+   ],
+   "color": "#7a8aff",
+   "intensity": 26,
+   "dist": 60
+  },
+  {
+   "pos": [
+    0.6,
+    6,
+    12
+   ],
+   "color": "#ffe0b0",
+   "intensity": 24,
+   "dist": 14,
+   "accent": true
+  }
+ ],
+ "props": [
+  {
+   "id": "h_bakery",
+   "asset": "lightest/bakery",
+   "pos": [
+    -38.0,
+    0.0,
+    -3.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "h_fig",
+   "asset": "lightest/fig_house",
+   "pos": [
+    -19.0,
+    0.0,
+    -2.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "h_ours",
+   "asset": "lightest/tiny_house",
+   "pos": [
+    0.0,
+    0.0,
+    -2.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "h_milo",
+   "asset": "lightest/milo_house",
+   "pos": [
+    19.0,
+    0.0,
+    -2.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "h_mayor",
+   "asset": "lightest/mayor_house",
+   "pos": [
+    38.0,
+    0.0,
+    -3.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "d_ours",
+   "asset": "lightest/door_leaf",
+   "pos": [
+    -4.2,
+    0.2,
+    2.05
+   ],
+   "rot": [
+    0,
+    -95,
+    0
+   ]
+  },
+  {
+   "id": "mat",
+   "asset": "lightest/doormat",
+   "pos": [
+    -3.0,
+    0.03,
+    3.7
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "d_milo",
+   "asset": "lightest/door_leaf",
+   "pos": [
+    15.2,
+    0.2,
+    2.05
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "sign",
+   "asset": "lightest/bread_sign",
+   "pos": [
+    -33.0,
+    0.0,
+    10.4
+   ],
+   "rot": [
+    0,
+    -12,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "kai",
+   "asset": "cast/v2/kai",
+   "wear": {
+    "skin": "#e9b48f",
+    "hair": "#eef0f4",
+    "hairTip": "#c9d4e6",
+    "hairRough": 0.7,
+    "acc": "#f08a1e",
+    "acc2": "#17181d",
+    "top": {
+     "style": "tee",
+     "color": "#f4f4f2",
+     "trim": "#e6e6e2"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#2c313b",
+     "hem": "#2a2f38"
+    },
+    "shoes": {
+     "color": "#f08a1e",
+     "sole": "#f6f2ea",
+     "toe": "#ff9d3a",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#3a4a6a",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -1.8,
+    0,
+    6.6
+   ],
+   "rotY": 15,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    },
+    {
+     "t": 0.25,
+     "pose": "wave",
+     "blend": 0.55
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "grin"
+    }
+   ]
+  },
+  {
+   "id": "gran",
+   "asset": "cast/grandma_ines",
+   "wear": {
+    "skin": "#c68b62",
+    "hair": "#d9dde3",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "cardigan",
+     "color": "#7f9a7a",
+     "pattern": "knit",
+     "shirt": "#efe3c8",
+     "button": "#e8d7a8",
+     "cuff": "#6f8a6a"
+    },
+    "pants": {
+     "style": "slacks",
+     "color": "#6a5a4a"
+    },
+    "shoes": {
+     "color": "#5a3a26",
+     "sole": "#2b1d14",
+     "toe": "#6b4630",
+     "stripe": "#3a281b",
+     "lace": "#3a281b"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": true,
+     "glasses": true
+    }
+   },
+   "pos": [
+    3.0,
+    0,
+    6.2
+   ],
+   "rotY": -15,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "wave"
+    }
+   ],
+   "scale": 1.1,
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "smile_small"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     0.6,
+     4.6,
+     17.5
+    ],
+    "target": [
+     0.6,
+     4.2,
+     5.0
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 1.42,
+    "pos": [
+     0.6,
+     4.56,
+     16.3
+    ],
+    "target": [
+     0.6,
+     4.2,
+     5.0
+    ],
+    "fov": 50,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.05,
+  "bokeh": 0
+ },
+ "qc": {
+  "ignore": [
+   "prop_not_held"
+  ]
+ }
+}

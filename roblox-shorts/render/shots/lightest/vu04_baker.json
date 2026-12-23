@@ -1,0 +1,375 @@
+{
+ "name": "vu04_baker",
+ "duration": 1.8,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "lightest/town",
+ "light": "xmas_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 75.38,
+ "t_end": 76.88,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -9.5,
+    8.6,
+    10.6
+   ],
+   "color": "#ffd08a",
+   "intensity": 30,
+   "dist": 20
+  },
+  {
+   "pos": [
+    9.5,
+    8.6,
+    10.6
+   ],
+   "color": "#ffd08a",
+   "intensity": 30,
+   "dist": 20
+  },
+  {
+   "pos": [
+    0.0,
+    4.2,
+    -2.5
+   ],
+   "color": "#ffb860",
+   "intensity": 26,
+   "dist": 12
+  },
+  {
+   "pos": [
+    -28.5,
+    8.6,
+    10.6
+   ],
+   "color": "#ffd08a",
+   "intensity": 30,
+   "dist": 20
+  },
+  {
+   "pos": [
+    28.5,
+    8.6,
+    10.6
+   ],
+   "color": "#ffd08a",
+   "intensity": 30,
+   "dist": 20
+  },
+  {
+   "pos": [
+    0,
+    14,
+    30
+   ],
+   "color": "#7a8aff",
+   "intensity": 26,
+   "dist": 60
+  }
+ ],
+ "props": [
+  {
+   "id": "h_bakery",
+   "asset": "lightest/bakery",
+   "pos": [
+    -38.0,
+    0.0,
+    -3.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "h_fig",
+   "asset": "lightest/fig_house",
+   "pos": [
+    -19.0,
+    0.0,
+    -2.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "h_ours",
+   "asset": "lightest/tiny_house",
+   "pos": [
+    0.0,
+    0.0,
+    -2.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "h_milo",
+   "asset": "lightest/milo_house",
+   "pos": [
+    19.0,
+    0.0,
+    -2.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "h_mayor",
+   "asset": "lightest/mayor_house",
+   "pos": [
+    38.0,
+    0.0,
+    -3.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "d_ours",
+   "asset": "lightest/door_leaf",
+   "pos": [
+    -4.2,
+    0.2,
+    2.05
+   ],
+   "rot": [
+    0,
+    -100,
+    0
+   ]
+  },
+  {
+   "id": "mat",
+   "asset": "lightest/doormat",
+   "pos": [
+    -3.0,
+    0.03,
+    3.7
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "d_milo",
+   "asset": "lightest/door_leaf",
+   "pos": [
+    15.2,
+    0.2,
+    2.05
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "sign",
+   "asset": "lightest/bread_sign",
+   "pos": [
+    -33.0,
+    0.0,
+    10.4
+   ],
+   "rot": [
+    0,
+    -12,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "baker",
+   "asset": "cast/gus",
+   "wear": {
+    "skin": "#b58a5c",
+    "hair": "#9aa0a8",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "vest",
+     "color": "#f6f2ea",
+     "shirt": "#f6f2ea",
+     "cuff": "#e9e9e4"
+    },
+    "pants": {
+     "style": "slacks",
+     "color": "#e8e2d6"
+    },
+    "shoes": {
+     "color": "#1e1e22",
+     "sole": "#111111",
+     "toe": "#2a2a30",
+     "stripe": "#111111",
+     "lace": "#333333"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false,
+     "stubble": true,
+     "tired": true
+    }
+   },
+   "pos": [
+    -26.0,
+    0,
+    13.6
+   ],
+   "rotY": 90,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "run"
+    }
+   ],
+   "move": [
+    {
+     "t": -1,
+     "pos": [
+      -26.0,
+      0,
+      13.6
+     ],
+     "rotY": 90
+    },
+    {
+     "t": 0.0,
+     "pos": [
+      -26.0,
+      0,
+      13.6
+     ],
+     "rotY": 90
+    },
+    {
+     "t": 1.8,
+     "pos": [
+      -13.0,
+      0,
+      13.6
+     ],
+     "rotY": 90
+    },
+    {
+     "t": 99,
+     "pos": [
+      -13.0,
+      0,
+      13.6
+     ],
+     "rotY": 90
+    }
+   ],
+   "scale": 1.1,
+   "props": [
+    {
+     "asset": "lightest/chef_hat",
+     "on": "Head",
+     "offset": [
+      0,
+      0.75,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "size": 0.55
+    },
+    {
+     "asset": "lightest/bread_loaf",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ]
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "yell_happy"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -24.0,
+     4.4,
+     24.0
+    ],
+    "target": [
+     -23.0,
+     4.0,
+     13.6
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 1.8,
+    "pos": [
+     -12.0,
+     4.4,
+     24.0
+    ],
+    "target": [
+     -11.0,
+     4.0,
+     13.6
+    ],
+    "fov": 50,
+    "roll": 0
+   }
+  ],
+  "handheld": 0.06,
+  "focus": "baker.Head",
+  "bokeh": 0
+ },
+ "qc": {
+  "ignore": [
+   "prop_not_held"
+  ]
+ }
+}

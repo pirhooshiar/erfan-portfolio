@@ -1,0 +1,212 @@
+{
+ "name": "vx01_dropped",
+ "duration": 1.08,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "lightest/town",
+ "light": "xmas_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 86.78,
+ "t_end": 87.56,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    104,
+    22,
+    22
+   ],
+   "color": "#ffe2b8",
+   "intensity": 70,
+   "dist": 48
+  },
+  {
+   "pos": [
+    104,
+    30,
+    -40
+   ],
+   "color": "#9a8aff",
+   "intensity": 40,
+   "dist": 70
+  },
+  {
+   "pos": [
+    96,
+    6,
+    12
+   ],
+   "color": "#ffd08a",
+   "intensity": 24,
+   "dist": 18
+  }
+ ],
+ "props": [
+  {
+   "id": "hs",
+   "asset": "lightest/tiny_house",
+   "pos": [
+    104.0,
+    13.2,
+    -6.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "sc",
+   "asset": "lightest/scale",
+   "pos": [
+    104.0,
+    0.0,
+    -6.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "st",
+   "asset": "lightest/scale_top",
+   "pos": [
+    104.0,
+    13.2,
+    -6.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "nd",
+   "asset": "lightest/needle",
+   "pos": [
+    104.0,
+    6.4,
+    2.5
+   ],
+   "rot": [
+    0,
+    0,
+    121
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      104.0,
+      6.4,
+      2.5
+     ],
+     "rot": [
+      0,
+      0,
+      121
+     ]
+    },
+    {
+     "t": 0.1,
+     "pos": [
+      104.0,
+      6.4,
+      2.5
+     ],
+     "rot": [
+      0,
+      0,
+      121
+     ]
+    },
+    {
+     "t": 0.5,
+     "pos": [
+      104.0,
+      6.4,
+      2.5
+     ],
+     "rot": [
+      0,
+      0,
+      60
+     ]
+    },
+    {
+     "t": 2.08,
+     "pos": [
+      104.0,
+      6.4,
+      2.5
+     ],
+     "rot": [
+      0,
+      0,
+      55
+     ]
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     104.0,
+     8.2,
+     13.0
+    ],
+    "target": [
+     104.0,
+     6.6,
+     2.5
+    ],
+    "fov": 46,
+    "roll": 0
+   },
+   {
+    "t": 1.08,
+    "pos": [
+     104.0,
+     8.05,
+     12.01
+    ],
+    "target": [
+     104.0,
+     6.6,
+     2.5
+    ],
+    "fov": 46,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.04,
+  "shake": [
+   {
+    "t": 0.15,
+    "amp": 0.1,
+    "dur": 0.3
+   }
+  ],
+  "bokeh": 0
+ },
+ "cont": {
+  "break": true
+ },
+ "qc": {
+  "ignore": [
+   "prop_not_held"
+  ]
+ }
+}

@@ -1,0 +1,848 @@
+{
+ "name": "lightest",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "lines": [
+  "In this town, on New Year's Eve, a giant weighs every house, and the lightest one gets blown away.",
+  "He sets them on his scale, one by one, like apples at the store. The lightest house, he blows into the sky. Nobody ever sees it again.",
+  "So all December, everybody makes their house heavy.",
+  "The baker fills his basement with bread. Old bread. Bread you could build a wall with.",
+  "Mr. Fig bought a piano he can't play. He just sits on it.",
+  "The mayor's house is so heavy, the front door sank into the ground. He climbs in through the chimney.",
+  "And on the big night, everybody locks their door and hopes it isn't them.",
+  "Then there's our house. Just me and my grandma. Two rooms, one couch, and a dog named Waffles who weighs about as much as a sandwich.",
+  "Grandma never worries. She always says, \"A house is only as heavy as who's inside it.\"",
+  "This year, everyone says ours is the lightest. Kids at school started saying goodbye to me. Early.",
+  "So I tried everything.",
+  "I filled every sock I own with rocks. I filled the bathtub with soup. I even tried sitting really, really hard.",
+  "My best friend Milo gave me his bowling ball. He said, \"It's all I've got.\"",
+  "Then it was ten minutes to midnight, and the ground shook.",
+  "Boom. Boom. Boom.",
+  "The giant was walking.",
+  "He picked up the bakery. Clunk. Mr. Fig's house. Clonk. The mayor's house bent the scale.",
+  "Then his hand came down for ours.",
+  "Grandma grabbed my hand. Waffles hid in the soup.",
+  "Our house went on the scale, and the needle barely moved.",
+  "Lightest.",
+  "The giant took a deep breath, and our curtains started pulling toward the window.",
+  "And I did the only thing I could think of. I threw that window open and screamed, \"Everybody! Get in our house!\"",
+  "Nobody moved. Every door on the street stayed locked.",
+  "Then Milo's door opened. He ran in. Then his mom. Then the baker, still holding a loaf. Then Mr. Fig, pushing his piano. Then the whole street. The mayor came last, down our chimney.",
+  "We were squished so tight, I could hear everybody's heartbeat.",
+  "Grandma whispered, \"Told you. Only as heavy as who's inside.\"",
+  "The needle dropped. And dropped. And slammed to the bottom.",
+  "Our tiny house was the heaviest house in town. And every other house was empty.",
+  "The giant blew, and Mr. Fig's empty house sailed off into the fireworks. Nobody was in it.",
+  "Then the giant leaned down to our window and smiled, like he'd waited a hundred years for somebody to open their door.",
+  "Now, every New Year's Eve, the whole town squeezes into one house. Because"
+ ],
+ "voice": {
+  "segments": [
+   [
+    0.0,
+    105.482
+   ]
+  ]
+ },
+ "shots": [
+  {
+   "file": "va01_hook.mp4",
+   "dur": 0.8667,
+   "in": "cut"
+  },
+  {
+   "file": "va02_town.mp4",
+   "dur": 0.9333,
+   "in": "cut"
+  },
+  {
+   "file": "va03_weighs.mp4",
+   "dur": 1.2667,
+   "in": "cut"
+  },
+  {
+   "file": "va04_blown.mp4",
+   "dur": 1.5666,
+   "in": "cut"
+  },
+  {
+   "file": "vb01_sets.mp4",
+   "dur": 1.2,
+   "in": "cut"
+  },
+  {
+   "file": "vb02_onebyone.mp4",
+   "dur": 0.6667,
+   "in": "cut"
+  },
+  {
+   "file": "vb03_apples.mp4",
+   "dur": 0.5667,
+   "in": "cut"
+  },
+  {
+   "file": "vb04_lightest.mp4",
+   "dur": 1.3666,
+   "in": "cut"
+  },
+  {
+   "file": "vb05_blows.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "vb06_nobody.mp4",
+   "dur": 1.2334,
+   "in": "cut"
+  },
+  {
+   "file": "vc01_december.mp4",
+   "dur": 0.9666,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "vc02_heavy.mp4",
+   "dur": 1.2334,
+   "in": "cut"
+  },
+  {
+   "file": "vd01_baker.mp4",
+   "dur": 1.5666,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "vd02_old.mp4",
+   "dur": 0.7,
+   "in": "cut"
+  },
+  {
+   "file": "vd03_wall.mp4",
+   "dur": 1.1667,
+   "in": "cut"
+  },
+  {
+   "file": "ve01_fig.mp4",
+   "dur": 1.0667,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "ve02_cantplay.mp4",
+   "dur": 0.7333,
+   "in": "cut"
+  },
+  {
+   "file": "ve03_sits.mp4",
+   "dur": 1.0333,
+   "in": "cut"
+  },
+  {
+   "file": "vf01_mayor.mp4",
+   "dur": 1.1334,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "vf02_door.mp4",
+   "dur": 0.6666,
+   "in": "cut"
+  },
+  {
+   "file": "vf03_sank.mp4",
+   "dur": 0.9334,
+   "in": "cut"
+  },
+  {
+   "file": "vf04_chimney.mp4",
+   "dur": 1.2333,
+   "in": "cut"
+  },
+  {
+   "file": "vg01_bignight.mp4",
+   "dur": 0.8,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "vg02_locks.mp4",
+   "dur": 0.9667,
+   "in": "cut"
+  },
+  {
+   "file": "vg03_hopes.mp4",
+   "dur": 0.9666,
+   "in": "cut"
+  },
+  {
+   "file": "vh01_ours.mp4",
+   "dur": 0.9667,
+   "in": "cut"
+  },
+  {
+   "file": "vh02_grandma.mp4",
+   "dur": 1.1333,
+   "in": "cut"
+  },
+  {
+   "file": "vh03_rooms.mp4",
+   "dur": 0.7,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "vh04_couch.mp4",
+   "dur": 0.6,
+   "in": "cut"
+  },
+  {
+   "file": "vh05_waffles.mp4",
+   "dur": 1.4,
+   "in": "cut"
+  },
+  {
+   "file": "vh06_sandwich.mp4",
+   "dur": 1.5,
+   "in": "cut"
+  },
+  {
+   "file": "vi01_never.mp4",
+   "dur": 0.8667,
+   "in": "cut"
+  },
+  {
+   "file": "vi02_says.mp4",
+   "dur": 0.7667,
+   "in": "cut"
+  },
+  {
+   "file": "vi03_inside.mp4",
+   "dur": 1.5666,
+   "in": "cut"
+  },
+  {
+   "file": "vj01_everyone.mp4",
+   "dur": 1.2,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "vj02_ours.mp4",
+   "dur": 0.9334,
+   "in": "cut"
+  },
+  {
+   "file": "vj03_kids.mp4",
+   "dur": 1.1666,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "vj04_goodbye.mp4",
+   "dur": 1.0334,
+   "in": "cut"
+  },
+  {
+   "file": "vk01_tried.mp4",
+   "dur": 1.0333,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "vk02_socks.mp4",
+   "dur": 1.2,
+   "in": "cut"
+  },
+  {
+   "file": "vk03_rocks.mp4",
+   "dur": 0.6333,
+   "in": "cut"
+  },
+  {
+   "file": "vk04_soup.mp4",
+   "dur": 1.3334,
+   "in": "cut"
+  },
+  {
+   "file": "vk05_sitting.mp4",
+   "dur": 0.8666,
+   "in": "cut"
+  },
+  {
+   "file": "vk06_hard.mp4",
+   "dur": 1.0,
+   "in": "cut"
+  },
+  {
+   "file": "vl01_milo.mp4",
+   "dur": 0.9334,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "vl02_ball.mp4",
+   "dur": 1.0666,
+   "in": "cut"
+  },
+  {
+   "file": "vl03_allgot.mp4",
+   "dur": 1.1334,
+   "in": "cut"
+  },
+  {
+   "file": "vm01_ten.mp4",
+   "dur": 1.4,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "vm02_shook.mp4",
+   "dur": 0.7666,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "vn01_boom.mp4",
+   "dur": 1.2,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "vn02_walking.mp4",
+   "dur": 0.9334,
+   "in": "cut"
+  },
+  {
+   "file": "vo01_bakery.mp4",
+   "dur": 1.2333,
+   "in": "cut"
+  },
+  {
+   "file": "vo02_fig.mp4",
+   "dur": 1.2333,
+   "in": "cut"
+  },
+  {
+   "file": "vo03_mayor.mp4",
+   "dur": 1.3,
+   "in": "cut"
+  },
+  {
+   "file": "vp01_hand.mp4",
+   "dur": 1.6,
+   "in": "cut"
+  },
+  {
+   "file": "vp02_grab.mp4",
+   "dur": 1.2667,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "vp03_soup.mp4",
+   "dur": 1.0333,
+   "in": "cut"
+  },
+  {
+   "file": "vq01_onscale.mp4",
+   "dur": 1.1,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "vq02_barely.mp4",
+   "dur": 1.0667,
+   "in": "cut"
+  },
+  {
+   "file": "vq03_lightest.mp4",
+   "dur": 0.5333,
+   "in": "cut"
+  },
+  {
+   "file": "vr01_breath.mp4",
+   "dur": 1.1,
+   "in": "cut"
+  },
+  {
+   "file": "vr02_curtains.mp4",
+   "dur": 1.1,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "vr03_window.mp4",
+   "dur": 0.7,
+   "in": "cut"
+  },
+  {
+   "file": "vs01_only.mp4",
+   "dur": 1.4667,
+   "in": "cut"
+  },
+  {
+   "file": "vs02_threw.mp4",
+   "dur": 1.3667,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "vs03_scream.mp4",
+   "dur": 1.4666,
+   "in": "cut"
+  },
+  {
+   "file": "vt01_nobody.mp4",
+   "dur": 0.7334,
+   "in": "cut"
+  },
+  {
+   "file": "vt02_locked.mp4",
+   "dur": 1.4,
+   "in": "cut"
+  },
+  {
+   "file": "vu01_milodoor.mp4",
+   "dur": 1.1666,
+   "in": "cut"
+  },
+  {
+   "file": "vu02_ranin.mp4",
+   "dur": 0.6667,
+   "in": "cut"
+  },
+  {
+   "file": "vu03_mom.mp4",
+   "dur": 0.6667,
+   "in": "cut"
+  },
+  {
+   "file": "vu04_baker.mp4",
+   "dur": 1.5,
+   "in": "cut"
+  },
+  {
+   "file": "vu05_fig.mp4",
+   "dur": 1.6666,
+   "in": "cut"
+  },
+  {
+   "file": "vu06_street.mp4",
+   "dur": 0.8334,
+   "in": "cut"
+  },
+  {
+   "file": "vu07_mayor.mp4",
+   "dur": 1.1333,
+   "in": "cut"
+  },
+  {
+   "file": "vu08_chimney.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  },
+  {
+   "file": "vv01_squished.mp4",
+   "dur": 1.2667,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "vv02_heartbeat.mp4",
+   "dur": 1.2666,
+   "in": "cut"
+  },
+  {
+   "file": "vw01_whisper.mp4",
+   "dur": 1.4334,
+   "in": "cut"
+  },
+  {
+   "file": "vw02_inside.mp4",
+   "dur": 1.5,
+   "in": "cut"
+  },
+  {
+   "file": "vx01_dropped.mp4",
+   "dur": 0.8,
+   "in": "dissolve",
+   "frames": 6
+  },
+  {
+   "file": "vx02_dropped2.mp4",
+   "dur": 0.5666,
+   "in": "cut"
+  },
+  {
+   "file": "vx03_slam.mp4",
+   "dur": 1.0334,
+   "in": "cut"
+  },
+  {
+   "file": "vy01_ours.mp4",
+   "dur": 0.8666,
+   "in": "cut"
+  },
+  {
+   "file": "vy02_heaviest.mp4",
+   "dur": 1.1,
+   "in": "cut"
+  },
+  {
+   "file": "vy03_empty.mp4",
+   "dur": 1.2334,
+   "in": "cut"
+  },
+  {
+   "file": "vz01_blew.mp4",
+   "dur": 0.9666,
+   "in": "cut"
+  },
+  {
+   "file": "vz02_sailed.mp4",
+   "dur": 1.0334,
+   "in": "cut"
+  },
+  {
+   "file": "vz03_fireworks.mp4",
+   "dur": 1.5,
+   "in": "cut"
+  },
+  {
+   "file": "vz04_nobody.mp4",
+   "dur": 0.8,
+   "in": "cut"
+  },
+  {
+   "file": "vA01_leaned.mp4",
+   "dur": 1.6666,
+   "in": "cut"
+  },
+  {
+   "file": "vA02_smiled.mp4",
+   "dur": 0.7334,
+   "in": "cut"
+  },
+  {
+   "file": "vA03_waited.mp4",
+   "dur": 1.1666,
+   "in": "cut"
+  },
+  {
+   "file": "vA04_door.mp4",
+   "dur": 1.1667,
+   "in": "cut"
+  },
+  {
+   "file": "vB01_now.mp4",
+   "dur": 1.3667,
+   "in": "cut"
+  },
+  {
+   "file": "vB02_squeezes.mp4",
+   "dur": 1.1666,
+   "in": "cut"
+  },
+  {
+   "file": "vB03_loop.mp4",
+   "dur": 1.5334,
+   "in": "cut"
+  }
+ ],
+ "tail": 0.0,
+ "sfx": [
+  {
+   "kind": "ting",
+   "t": 1.88,
+   "vol": 0.4
+  },
+  {
+   "kind": "chime",
+   "t": 3.41,
+   "vol": 0.4
+  },
+  {
+   "kind": "click",
+   "t": 5.44,
+   "vol": 0.4
+  },
+  {
+   "kind": "ting",
+   "t": 7.76,
+   "vol": 0.4
+  },
+  {
+   "kind": "click",
+   "t": 12.62,
+   "vol": 0.4
+  },
+  {
+   "kind": "ting",
+   "t": 15.88,
+   "vol": 0.35
+  },
+  {
+   "kind": "ting",
+   "t": 17.1,
+   "vol": 0.35
+  },
+  {
+   "kind": "click",
+   "t": 18.7,
+   "vol": 0.45
+  },
+  {
+   "kind": "click",
+   "t": 21.0,
+   "vol": 0.5
+  },
+  {
+   "kind": "click",
+   "t": 24.39,
+   "vol": 0.45
+  },
+  {
+   "kind": "click",
+   "t": 24.69,
+   "vol": 0.45
+  },
+  {
+   "kind": "click",
+   "t": 24.99,
+   "vol": 0.45
+  },
+  {
+   "kind": "ting",
+   "t": 30.18,
+   "vol": 0.35
+  },
+  {
+   "kind": "chime",
+   "t": 34.94,
+   "vol": 0.35
+  },
+  {
+   "kind": "click",
+   "t": 42.12,
+   "vol": 0.4
+  },
+  {
+   "kind": "click",
+   "t": 45.4,
+   "vol": 0.45
+  },
+  {
+   "kind": "ting",
+   "t": 48.66,
+   "vol": 0.35
+  },
+  {
+   "kind": "chime",
+   "t": 49.28,
+   "vol": 0.4
+  },
+  {
+   "kind": "click",
+   "t": 51.12,
+   "vol": 0.8
+  },
+  {
+   "kind": "click",
+   "t": 51.54,
+   "vol": 0.8
+  },
+  {
+   "kind": "click",
+   "t": 51.94,
+   "vol": 0.8
+  },
+  {
+   "kind": "click",
+   "t": 54.16,
+   "vol": 0.75
+  },
+  {
+   "kind": "click",
+   "t": 55.32,
+   "vol": 0.75
+  },
+  {
+   "kind": "click",
+   "t": 56.32,
+   "vol": 0.8
+  },
+  {
+   "kind": "click",
+   "t": 61.72,
+   "vol": 0.5
+  },
+  {
+   "kind": "chime",
+   "t": 63.14,
+   "vol": 0.5
+  },
+  {
+   "kind": "click",
+   "t": 68.18,
+   "vol": 0.6
+  },
+  {
+   "kind": "click",
+   "t": 73.76,
+   "vol": 0.5
+  },
+  {
+   "kind": "ting",
+   "t": 83.44,
+   "vol": 0.35
+  },
+  {
+   "kind": "click",
+   "t": 87.22,
+   "vol": 0.5
+  },
+  {
+   "kind": "click",
+   "t": 87.78,
+   "vol": 0.6
+  },
+  {
+   "kind": "click",
+   "t": 88.46,
+   "vol": 0.85
+  },
+  {
+   "kind": "chime",
+   "t": 90.12,
+   "vol": 0.55
+  },
+  {
+   "kind": "chime",
+   "t": 95.26,
+   "vol": 0.45
+  },
+  {
+   "kind": "ting",
+   "t": 98.6,
+   "vol": 0.45
+  },
+  {
+   "kind": "chime",
+   "t": 104.5,
+   "vol": 0.45
+  }
+ ],
+ "music": {
+  "volume": 0.16,
+  "start": 0
+ },
+ "captions": {
+  "y": 0.6,
+  "size": 104,
+  "colors": {
+   "GIANT": "#ffcd40",
+   "LIGHTEST": "#ff5a5a",
+   "HEAVY": "#7affc8",
+   "HEAVY,": "#7affc8",
+   "HEAVIEST": "#7affc8",
+   "BLOWN": "#8fd8ff",
+   "BLOWS": "#8fd8ff",
+   "BLEW,": "#8fd8ff",
+   "SCALE,": "#ffcd40",
+   "SCALE.": "#ffcd40",
+   "SCALE": "#ffcd40",
+   "BREAD.": "#ff9a3a",
+   "BREAD": "#ff9a3a",
+   "PIANO": "#c8b8ff",
+   "CHIMNEY.": "#ff9a3a",
+   "LOCKS": "#ff6a5a",
+   "LOCKED.": "#ff6a5a",
+   "WAFFLES": "#ffcd40",
+   "GRANDMA": "#ff9ad0",
+   "MILO": "#8fd8ff",
+   "MILO'S": "#8fd8ff",
+   "ROCKS.": "#ff9a3a",
+   "SOUP.": "#ff9a3a",
+   "BOOM.": "#ff6a5a",
+   "CLUNK.": "#ffcd40",
+   "CLONK.": "#ffcd40",
+   "EVERYBODY!": "#7affc8",
+   "OPEN": "#7affc8",
+   "OPEN.": "#7affc8",
+   "INSIDE": "#ff9ad0",
+   "INSIDE.": "#ff9ad0",
+   "FIREWORKS.": "#ffcd40",
+   "MIDNIGHT,": "#c8b8ff",
+   "EMPTY.": "#ff6a5a",
+   "SMILED,": "#ffcd40",
+   "DOOR": "#7affc8",
+   "DOOR.": "#7affc8"
+  }
+ },
+ "cards": [
+  {
+   "t0": 0.0,
+   "t1": 0.86,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "LIGHTEST?",
+     "size": 110,
+     "color": "#ff5a5a"
+    }
+   ]
+  },
+  {
+   "t0": 49.23,
+   "t1": 51.08,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "11:50 PM",
+     "size": 92,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "t0": 63.09,
+   "t1": 63.84,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "LIGHTEST",
+     "size": 110,
+     "color": "#ff5a5a"
+    }
+   ]
+  },
+  {
+   "t0": 90.07,
+   "t1": 91.1,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "HEAVIEST",
+     "size": 110,
+     "color": "#7affc8"
+    }
+   ]
+  },
+  {
+   "t0": 99.09,
+   "t1": 101.36,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "\ud83d\udeaa or \ud83d\udd12?",
+     "size": 110,
+     "color": "#ffffff"
+    }
+   ]
+  }
+ ]
+}

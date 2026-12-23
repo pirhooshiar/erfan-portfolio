@@ -1,0 +1,478 @@
+{
+ "name": "vn01_boom",
+ "duration": 1.5,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "lightest/town",
+ "light": "xmas_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 51.04,
+ "t_end": 52.24,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -9.5,
+    8.6,
+    10.6
+   ],
+   "color": "#ffd08a",
+   "intensity": 30,
+   "dist": 20
+  },
+  {
+   "pos": [
+    9.5,
+    8.6,
+    10.6
+   ],
+   "color": "#ffd08a",
+   "intensity": 30,
+   "dist": 20
+  },
+  {
+   "pos": [
+    0.0,
+    4.2,
+    -2.5
+   ],
+   "color": "#ffb860",
+   "intensity": 26,
+   "dist": 12
+  },
+  {
+   "pos": [
+    -28.5,
+    8.6,
+    10.6
+   ],
+   "color": "#ffd08a",
+   "intensity": 30,
+   "dist": 20
+  },
+  {
+   "pos": [
+    28.5,
+    8.6,
+    10.6
+   ],
+   "color": "#ffd08a",
+   "intensity": 30,
+   "dist": 20
+  },
+  {
+   "pos": [
+    0,
+    14,
+    30
+   ],
+   "color": "#7a8aff",
+   "intensity": 26,
+   "dist": 60
+  }
+ ],
+ "props": [
+  {
+   "id": "h_bakery",
+   "asset": "lightest/bakery",
+   "pos": [
+    -38.0,
+    0.0,
+    -3.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "h_fig",
+   "asset": "lightest/fig_house",
+   "pos": [
+    -19.0,
+    0.0,
+    -2.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "h_ours",
+   "asset": "lightest/tiny_house",
+   "pos": [
+    0.0,
+    0.0,
+    -2.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "h_milo",
+   "asset": "lightest/milo_house",
+   "pos": [
+    19.0,
+    0.0,
+    -2.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "h_mayor",
+   "asset": "lightest/mayor_house",
+   "pos": [
+    38.0,
+    0.0,
+    -3.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "d_ours",
+   "asset": "lightest/door_leaf",
+   "pos": [
+    -4.2,
+    0.2,
+    2.05
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "mat",
+   "asset": "lightest/doormat",
+   "pos": [
+    -3.0,
+    0.03,
+    3.7
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "d_milo",
+   "asset": "lightest/door_leaf",
+   "pos": [
+    15.2,
+    0.2,
+    2.05
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "lk_f",
+   "asset": "lightest/padlock",
+   "pos": [
+    -20.6,
+    2.7,
+    2.35
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "lk_m",
+   "asset": "lightest/padlock",
+   "pos": [
+    17.0,
+    2.7,
+    2.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "lk_b",
+   "asset": "lightest/padlock",
+   "pos": [
+    -40.8,
+    2.7,
+    2.35
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "lk_y",
+   "asset": "lightest/padlock",
+   "pos": [
+    38.9,
+    0.75,
+    2.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "sign",
+   "asset": "lightest/bread_sign",
+   "pos": [
+    -33.0,
+    0.0,
+    10.4
+   ],
+   "rot": [
+    0,
+    -12,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "giant",
+   "asset": "cast/otto",
+   "wear": {
+    "skin": "#c68b62",
+    "hair": "#2a2230",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#33417a",
+     "string": "#e6e8ec",
+     "cuff": "#28335f"
+    },
+    "pants": {
+     "style": "cargo",
+     "color": "#2a2a36"
+    },
+    "shoes": {
+     "color": "#2a2d34",
+     "sole": "#e8e6e0",
+     "toe": "#363a42",
+     "stripe": "#3fae49",
+     "lace": "#d0d0d0"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    2.0,
+    0.0,
+    -78.0
+   ],
+   "rotY": 0,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "walk"
+    }
+   ],
+   "move": [
+    {
+     "t": -1,
+     "pos": [
+      2.0,
+      0.0,
+      -78.0
+     ],
+     "rotY": 0
+    },
+    {
+     "t": -0.26999999999999996,
+     "pos": [
+      2.0,
+      0.0,
+      -78.0
+     ],
+     "rotY": 0
+    },
+    {
+     "t": 0.08,
+     "pos": [
+      2.0,
+      0.0,
+      -73.0
+     ],
+     "rotY": 0
+    },
+    {
+     "t": 0.5,
+     "pos": [
+      2.0,
+      0.0,
+      -68.0
+     ],
+     "rotY": 0
+    },
+    {
+     "t": 0.9,
+     "pos": [
+      2.0,
+      0.0,
+      -63.0
+     ],
+     "rotY": 0
+    },
+    {
+     "t": 99,
+     "pos": [
+      2.0,
+      0.0,
+      -63.0
+     ],
+     "rotY": 0
+    }
+   ],
+   "scale": 9.0,
+   "hairMotion": false,
+   "faces": [
+    {
+     "t": 0,
+     "face": "neutral"
+    }
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": 0.1,
+   "pos": [
+    8.0,
+    1.0,
+    -69.0
+   ],
+   "color": "#eef4fb",
+   "n": 30,
+   "size": 1.8,
+   "spread": 8.0,
+   "life": 1.0
+  },
+  {
+   "t": 0.52,
+   "pos": [
+    -4.0,
+    1.0,
+    -64.0
+   ],
+   "color": "#eef4fb",
+   "n": 30,
+   "size": 1.8,
+   "spread": 8.0,
+   "life": 1.0
+  },
+  {
+   "t": 0.92,
+   "pos": [
+    8.0,
+    1.0,
+    -59.0
+   ],
+   "color": "#eef4fb",
+   "n": 30,
+   "size": 1.8,
+   "spread": 8.0,
+   "life": 1.0
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     8.0,
+     20.0,
+     30.0
+    ],
+    "target": [
+     3.0,
+     4.0,
+     -58.0
+    ],
+    "fov": 40,
+    "roll": 0
+   },
+   {
+    "t": 1.5,
+    "pos": [
+     7.97,
+     19.89,
+     29.41
+    ],
+    "target": [
+     3.0,
+     4.0,
+     -58.0
+    ],
+    "fov": 40,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.05,
+  "shake": [
+   {
+    "t": 0.08,
+    "amp": 0.4,
+    "dur": 0.3
+   },
+   {
+    "t": 0.5,
+    "amp": 0.4,
+    "dur": 0.3
+   },
+   {
+    "t": 0.9,
+    "amp": 0.4,
+    "dur": 0.3
+   }
+  ],
+  "bokeh": 0
+ },
+ "cont": {
+  "break": true
+ },
+ "qc": {
+  "ignore": [
+   "prop_not_held"
+  ]
+ }
+}

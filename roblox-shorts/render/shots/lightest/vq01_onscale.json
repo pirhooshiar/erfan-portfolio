@@ -1,0 +1,395 @@
+{
+ "name": "vq01_onscale",
+ "duration": 1.4,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "lightest/town",
+ "light": "xmas_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 60.84,
+ "t_end": 61.94,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    104,
+    22,
+    22
+   ],
+   "color": "#ffe2b8",
+   "intensity": 70,
+   "dist": 48
+  },
+  {
+   "pos": [
+    104,
+    30,
+    -40
+   ],
+   "color": "#9a8aff",
+   "intensity": 40,
+   "dist": 70
+  },
+  {
+   "pos": [
+    96,
+    6,
+    12
+   ],
+   "color": "#ffd08a",
+   "intensity": 24,
+   "dist": 18
+  },
+  {
+   "pos": [
+    104.0,
+    17.6,
+    -5.0
+   ],
+   "color": "#ffb860",
+   "intensity": 22,
+   "dist": 9,
+   "accent": true
+  }
+ ],
+ "props": [
+  {
+   "id": "hs",
+   "asset": "lightest/tiny_house",
+   "pos": [
+    104.0,
+    24.0,
+    -6.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0.0,
+     "pos": [
+      104.0,
+      24.0,
+      -6.0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.88,
+     "pos": [
+      104.0,
+      13.2,
+      -6.0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 3.4,
+     "pos": [
+      104.0,
+      13.2,
+      -6.0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gl",
+   "asset": "lightest/giant_arm",
+   "pos": [
+    95.51,
+    28.2,
+    -6.0
+   ],
+   "rot": [
+    0,
+    0,
+    6
+   ],
+   "keys": [
+    {
+     "t": 0.0,
+     "pos": [
+      95.51,
+      28.2,
+      -6.0
+     ],
+     "rot": [
+      0,
+      0,
+      6
+     ]
+    },
+    {
+     "t": 0.88,
+     "pos": [
+      95.51,
+      17.4,
+      -6.0
+     ],
+     "rot": [
+      0,
+      0,
+      6
+     ]
+    },
+    {
+     "t": 3.4,
+     "pos": [
+      95.51,
+      17.4,
+      -6.0
+     ],
+     "rot": [
+      0,
+      0,
+      6
+     ]
+    }
+   ],
+   "size": 0.62
+  },
+  {
+   "id": "gr",
+   "asset": "lightest/giant_arm",
+   "pos": [
+    112.49,
+    28.2,
+    -6.0
+   ],
+   "rot": [
+    0,
+    0,
+    -6
+   ],
+   "keys": [
+    {
+     "t": 0.0,
+     "pos": [
+      112.49,
+      28.2,
+      -6.0
+     ],
+     "rot": [
+      0,
+      0,
+      -6
+     ]
+    },
+    {
+     "t": 0.88,
+     "pos": [
+      112.49,
+      17.4,
+      -6.0
+     ],
+     "rot": [
+      0,
+      0,
+      -6
+     ]
+    },
+    {
+     "t": 3.4,
+     "pos": [
+      112.49,
+      17.4,
+      -6.0
+     ],
+     "rot": [
+      0,
+      0,
+      -6
+     ]
+    }
+   ],
+   "size": 0.62
+  },
+  {
+   "id": "sc",
+   "asset": "lightest/scale",
+   "pos": [
+    104.0,
+    0.0,
+    -6.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "st",
+   "asset": "lightest/scale_top",
+   "pos": [
+    104.0,
+    13.2,
+    -6.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "nd",
+   "asset": "lightest/needle",
+   "pos": [
+    104.0,
+    6.4,
+    2.5
+   ],
+   "rot": [
+    0,
+    0,
+    135
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      104.0,
+      6.4,
+      2.5
+     ],
+     "rot": [
+      0,
+      0,
+      135
+     ]
+    }
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "kai",
+   "asset": "cast/v2/kai",
+   "wear": {
+    "skin": "#e9b48f",
+    "hair": "#eef0f4",
+    "hairTip": "#c9d4e6",
+    "hairRough": 0.7,
+    "acc": "#f08a1e",
+    "acc2": "#17181d",
+    "top": {
+     "style": "tee",
+     "color": "#f4f4f2",
+     "trim": "#e6e6e2"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#2c313b",
+     "hem": "#2a2f38"
+    },
+    "shoes": {
+     "color": "#f08a1e",
+     "sole": "#f6f2ea",
+     "toe": "#ff9d3a",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#3a4a6a",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    2.8,
+    0.2,
+    2.6
+   ],
+   "rotY": 0,
+   "blink": true,
+   "idle": 1.0,
+   "parent": "hs",
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": -15
+    }
+   ],
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "scared"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     86.0,
+     12.0,
+     16.0
+    ],
+    "target": [
+     104.0,
+     16.5,
+     -6.0
+    ],
+    "fov": 52,
+    "roll": 0
+   },
+   {
+    "t": 1.4,
+    "pos": [
+     86.88,
+     12.22,
+     14.93
+    ],
+    "target": [
+     104.0,
+     16.5,
+     -6.0
+    ],
+    "fov": 52,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.06,
+  "bokeh": 0
+ },
+ "cont": {
+  "break": true
+ },
+ "qc": {
+  "ignore": [
+   "prop_not_held"
+  ]
+ }
+}

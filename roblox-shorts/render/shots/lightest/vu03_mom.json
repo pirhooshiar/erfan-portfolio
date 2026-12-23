@@ -1,0 +1,363 @@
+{
+ "name": "vu03_mom",
+ "duration": 0.98,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "lightest/town",
+ "light": "xmas_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 74.7,
+ "t_end": 75.38,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -9.5,
+    8.6,
+    10.6
+   ],
+   "color": "#ffd08a",
+   "intensity": 30,
+   "dist": 20
+  },
+  {
+   "pos": [
+    9.5,
+    8.6,
+    10.6
+   ],
+   "color": "#ffd08a",
+   "intensity": 30,
+   "dist": 20
+  },
+  {
+   "pos": [
+    0.0,
+    4.2,
+    -2.5
+   ],
+   "color": "#ffb860",
+   "intensity": 26,
+   "dist": 12
+  },
+  {
+   "pos": [
+    -28.5,
+    8.6,
+    10.6
+   ],
+   "color": "#ffd08a",
+   "intensity": 30,
+   "dist": 20
+  },
+  {
+   "pos": [
+    28.5,
+    8.6,
+    10.6
+   ],
+   "color": "#ffd08a",
+   "intensity": 30,
+   "dist": 20
+  },
+  {
+   "pos": [
+    0,
+    14,
+    30
+   ],
+   "color": "#7a8aff",
+   "intensity": 26,
+   "dist": 60
+  }
+ ],
+ "props": [
+  {
+   "id": "h_bakery",
+   "asset": "lightest/bakery",
+   "pos": [
+    -38.0,
+    0.0,
+    -3.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "h_fig",
+   "asset": "lightest/fig_house",
+   "pos": [
+    -19.0,
+    0.0,
+    -2.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "h_ours",
+   "asset": "lightest/tiny_house",
+   "pos": [
+    0.0,
+    0.0,
+    -2.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "h_milo",
+   "asset": "lightest/milo_house",
+   "pos": [
+    19.0,
+    0.0,
+    -2.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "h_mayor",
+   "asset": "lightest/mayor_house",
+   "pos": [
+    38.0,
+    0.0,
+    -3.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "d_ours",
+   "asset": "lightest/door_leaf",
+   "pos": [
+    -4.2,
+    0.2,
+    2.05
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "mat",
+   "asset": "lightest/doormat",
+   "pos": [
+    -3.0,
+    0.03,
+    3.7
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "d_milo",
+   "asset": "lightest/door_leaf",
+   "pos": [
+    15.2,
+    0.2,
+    2.05
+   ],
+   "rot": [
+    0,
+    -100,
+    0
+   ]
+  },
+  {
+   "id": "sign",
+   "asset": "lightest/bread_sign",
+   "pos": [
+    -33.0,
+    0.0,
+    10.4
+   ],
+   "rot": [
+    0,
+    -12,
+    0
+   ]
+  },
+  {
+   "id": "crown",
+   "asset": "king/crown",
+   "pos": [
+    21.0,
+    2.78,
+    2.9
+   ],
+   "rot": [
+    0,
+    -15,
+    0
+   ],
+   "size": 1.3
+  }
+ ],
+ "actors": [
+  {
+   "id": "mom",
+   "asset": "cast/mia_mom",
+   "wear": {
+    "skin": "#c68b62",
+    "hair": "#3a2418",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "cardigan",
+     "color": "#c8704a",
+     "pattern": "knit",
+     "shirt": "#f4ead8",
+     "button": "#f0d8a8",
+     "cuff": "#b0603e"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3f4a63"
+    },
+    "shoes": {
+     "color": "#6b4630",
+     "sole": "#2b1d14",
+     "toe": "#7a5238",
+     "stripe": "#3a281b",
+     "lace": "#3a281b"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": true,
+     "tired": false
+    }
+   },
+   "pos": [
+    16.4,
+    0,
+    3.6
+   ],
+   "rotY": 0,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "run"
+    }
+   ],
+   "move": [
+    {
+     "t": -1,
+     "pos": [
+      16.4,
+      0,
+      3.6
+     ],
+     "rotY": 0
+    },
+    {
+     "t": 0.0,
+     "pos": [
+      16.4,
+      0,
+      3.6
+     ],
+     "rotY": 0
+    },
+    {
+     "t": 1.28,
+     "pos": [
+      16.4,
+      0,
+      11.4
+     ],
+     "rotY": 0
+    },
+    {
+     "t": 99,
+     "pos": [
+      16.4,
+      0,
+      11.4
+     ],
+     "rotY": 0
+    }
+   ],
+   "scale": 1.1,
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "determined"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     8.0,
+     5.0,
+     21.0
+    ],
+    "target": [
+     16.0,
+     3.8,
+     6.0
+    ],
+    "fov": 50,
+    "roll": 0
+   },
+   {
+    "t": 0.98,
+    "pos": [
+     8.38,
+     4.94,
+     20.3
+    ],
+    "target": [
+     16.0,
+     3.8,
+     6.0
+    ],
+    "fov": 50,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.06,
+  "bokeh": 0
+ },
+ "qc": {
+  "ignore": [
+   "foot_float",
+   "foot_sink",
+   "foot_slide",
+   "prop_not_held"
+  ]
+ }
+}

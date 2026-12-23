@@ -1,0 +1,198 @@
+{
+ "name": "vf02_door",
+ "duration": 0.94,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "lightest/town",
+ "light": "snow_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 20.28,
+ "t_end": 20.92,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0.0,
+    4.2,
+    -2.5
+   ],
+   "color": "#ffb860",
+   "intensity": 14,
+   "dist": 10
+  }
+ ],
+ "props": [
+  {
+   "id": "h_bakery",
+   "asset": "lightest/bakery",
+   "pos": [
+    -38.0,
+    0.0,
+    -3.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "h_fig",
+   "asset": "lightest/fig_house",
+   "pos": [
+    -19.0,
+    0.0,
+    -2.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "h_ours",
+   "asset": "lightest/tiny_house",
+   "pos": [
+    0.0,
+    0.0,
+    -2.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "h_milo",
+   "asset": "lightest/milo_house",
+   "pos": [
+    19.0,
+    0.0,
+    -2.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "h_mayor",
+   "asset": "lightest/mayor_house",
+   "pos": [
+    38.0,
+    0.0,
+    -3.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "d_ours",
+   "asset": "lightest/door_leaf",
+   "pos": [
+    -4.2,
+    0.2,
+    2.05
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "mat",
+   "asset": "lightest/doormat",
+   "pos": [
+    -3.0,
+    0.03,
+    3.7
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "d_milo",
+   "asset": "lightest/door_leaf",
+   "pos": [
+    15.2,
+    0.2,
+    2.05
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "sign",
+   "asset": "lightest/bread_sign",
+   "pos": [
+    -33.0,
+    0.0,
+    10.4
+   ],
+   "rot": [
+    0,
+    -12,
+    0
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     39.0,
+     4.0,
+     7.0
+    ],
+    "target": [
+     38.6,
+     1.2,
+     1.8
+    ],
+    "fov": 46,
+    "roll": 0
+   },
+   {
+    "t": 0.94,
+    "pos": [
+     38.93,
+     3.53,
+     6.12
+    ],
+    "target": [
+     38.6,
+     1.2,
+     1.8
+    ],
+    "fov": 46,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.04,
+  "bokeh": 0
+ },
+ "qc": {
+  "ignore": [
+   "prop_not_held"
+  ]
+ }
+}

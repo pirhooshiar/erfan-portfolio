@@ -1,0 +1,419 @@
+{
+ "name": "vs03_scream",
+ "duration": 1.78,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "lightest/town",
+ "light": "xmas_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 69.26,
+ "t_end": 70.74,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -9.5,
+    8.6,
+    10.6
+   ],
+   "color": "#ffd08a",
+   "intensity": 30,
+   "dist": 20
+  },
+  {
+   "pos": [
+    9.5,
+    8.6,
+    10.6
+   ],
+   "color": "#ffd08a",
+   "intensity": 30,
+   "dist": 20
+  },
+  {
+   "pos": [
+    0.0,
+    4.2,
+    -2.5
+   ],
+   "color": "#ffb860",
+   "intensity": 26,
+   "dist": 12
+  },
+  {
+   "pos": [
+    -28.5,
+    8.6,
+    10.6
+   ],
+   "color": "#ffd08a",
+   "intensity": 30,
+   "dist": 20
+  },
+  {
+   "pos": [
+    28.5,
+    8.6,
+    10.6
+   ],
+   "color": "#ffd08a",
+   "intensity": 30,
+   "dist": 20
+  },
+  {
+   "pos": [
+    0,
+    14,
+    30
+   ],
+   "color": "#7a8aff",
+   "intensity": 26,
+   "dist": 60
+  },
+  {
+   "pos": [
+    2.8,
+    5.0,
+    5.0
+   ],
+   "color": "#ffd8a0",
+   "intensity": 20,
+   "dist": 8,
+   "accent": true
+  }
+ ],
+ "props": [
+  {
+   "id": "h_bakery",
+   "asset": "lightest/bakery",
+   "pos": [
+    -38.0,
+    0.0,
+    -3.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "h_fig",
+   "asset": "lightest/fig_house",
+   "pos": [
+    -19.0,
+    0.0,
+    -2.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "h_ours",
+   "asset": "lightest/tiny_house",
+   "pos": [
+    0.0,
+    0.0,
+    -2.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "h_milo",
+   "asset": "lightest/milo_house",
+   "pos": [
+    19.0,
+    0.0,
+    -2.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "h_mayor",
+   "asset": "lightest/mayor_house",
+   "pos": [
+    38.0,
+    0.0,
+    -3.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "d_ours",
+   "asset": "lightest/door_leaf",
+   "pos": [
+    -4.2,
+    0.2,
+    2.05
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "wl",
+   "asset": "lightest/win_leaf",
+   "pos": [
+    1.2,
+    2.6,
+    2.05
+   ],
+   "rot": [
+    0,
+    -100,
+    0
+   ]
+  },
+  {
+   "id": "wr",
+   "asset": "lightest/win_leaf",
+   "pos": [
+    4.4,
+    2.6,
+    2.05
+   ],
+   "rot": [
+    0,
+    280,
+    0
+   ]
+  },
+  {
+   "id": "mat",
+   "asset": "lightest/doormat",
+   "pos": [
+    -3.0,
+    0.03,
+    3.7
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "d_milo",
+   "asset": "lightest/door_leaf",
+   "pos": [
+    15.2,
+    0.2,
+    2.05
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "lk_f",
+   "asset": "lightest/padlock",
+   "pos": [
+    -20.6,
+    2.7,
+    2.35
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "lk_m",
+   "asset": "lightest/padlock",
+   "pos": [
+    17.0,
+    2.7,
+    2.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "sign",
+   "asset": "lightest/bread_sign",
+   "pos": [
+    -33.0,
+    0.0,
+    10.4
+   ],
+   "rot": [
+    0,
+    -12,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "kai",
+   "asset": "cast/v2/kai",
+   "wear": {
+    "skin": "#e9b48f",
+    "hair": "#eef0f4",
+    "hairTip": "#c9d4e6",
+    "hairRough": 0.7,
+    "acc": "#f08a1e",
+    "acc2": "#17181d",
+    "top": {
+     "style": "tee",
+     "color": "#f4f4f2",
+     "trim": "#e6e6e2"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#2c313b",
+     "hem": "#2a2f38"
+    },
+    "shoes": {
+     "color": "#f08a1e",
+     "sole": "#f6f2ea",
+     "toe": "#ff9d3a",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#3a4a6a",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    2.8,
+    0.2,
+    0.15
+   ],
+   "rotY": 0,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "shout"
+    }
+   ],
+   "move": [
+    {
+     "t": -1.0,
+     "pos": [
+      2.8,
+      0.253,
+      0.15
+     ]
+    },
+    {
+     "t": 99,
+     "pos": [
+      2.8,
+      0.253,
+      0.15
+     ]
+    }
+   ],
+   "gait": false,
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "shouting"
+    }
+   ],
+   "talk": [
+    [
+     0.08,
+     0.58,
+     5
+    ],
+    [
+     0.68,
+     0.78,
+     1
+    ],
+    [
+     0.84,
+     0.92,
+     1
+    ],
+    [
+     0.96,
+     1.06,
+     1
+    ],
+    [
+     1.12,
+     1.42,
+     1
+    ]
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "kai.Head",
+    "off": [
+     0.0,
+     0.3,
+     0
+    ],
+    "orbit": [
+     12,
+     -3.07,
+     5.6
+    ],
+    "fov": 40
+   },
+   {
+    "t": 1.78,
+    "look": "kai.Head",
+    "off": [
+     0.0,
+     0.3,
+     0
+    ],
+    "orbit": [
+     12,
+     -3.07,
+     4.3999999999999995
+    ],
+    "fov": 40,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.08,
+  "focus": "kai.Head",
+  "bokeh": 0
+ },
+ "qc": {
+  "ignore": [
+   "prop_not_held"
+  ]
+ }
+}

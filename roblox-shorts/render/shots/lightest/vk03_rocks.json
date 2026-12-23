@@ -1,0 +1,372 @@
+{
+ "name": "vk03_rocks",
+ "duration": 0.94,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "house/living",
+ "light": "night_room",
+ "ground": false,
+ "dress": false,
+ "t_start": 41.9,
+ "t_end": 42.54,
+ "saturation": 0.1,
+ "setStrip": "^(Gift|TreeSkirt)",
+ "lights": [
+  {
+   "pos": [
+    0.0,
+    9.0,
+    2.0
+   ],
+   "color": "#ffc878",
+   "intensity": 30,
+   "dist": 24
+  },
+  {
+   "pos": [
+    -5.0,
+    2.5,
+    -7.8
+   ],
+   "color": "#ff9a40",
+   "intensity": 26,
+   "dist": 12
+  },
+  {
+   "pos": [
+    5.0,
+    7.0,
+    -8.0
+   ],
+   "color": "#7a9aff",
+   "intensity": 20,
+   "dist": 16
+  },
+  {
+   "pos": [
+    10.0,
+    6.0,
+    -4.5
+   ],
+   "color": "#ffd070",
+   "intensity": 18,
+   "dist": 12
+  }
+ ],
+ "props": [
+  {
+   "id": "fire",
+   "asset": "house/fire",
+   "pos": [
+    -5.0,
+    0.3,
+    -9.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "tree",
+   "asset": "house/tree_on_a",
+   "pos": [
+    10.5,
+    0.0,
+    -5.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "lamp",
+   "asset": "house/lampshade",
+   "pos": [
+    -12.8,
+    7.1,
+    -4.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "couch",
+   "asset": "house/couch",
+   "pos": [
+    5.0,
+    0.0,
+    -7.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "sk0",
+   "asset": "lightest/rock_sock",
+   "pos": [
+    -1.5,
+    0.0,
+    4.0
+   ],
+   "rot": [
+    0,
+    30,
+    0
+   ]
+  },
+  {
+   "id": "sk1",
+   "asset": "lightest/rock_sock",
+   "pos": [
+    0.2,
+    0.0,
+    5.2
+   ],
+   "rot": [
+    0,
+    -50,
+    0
+   ]
+  },
+  {
+   "id": "sk2",
+   "asset": "lightest/rock_sock",
+   "pos": [
+    -1.2,
+    0.0,
+    6.2
+   ],
+   "rot": [
+    0,
+    80,
+    0
+   ]
+  },
+  {
+   "id": "sk3",
+   "asset": "lightest/rock_sock",
+   "pos": [
+    5.8,
+    0.0,
+    3.0
+   ],
+   "rot": [
+    0,
+    -20,
+    0
+   ]
+  },
+  {
+   "id": "sk4",
+   "asset": "lightest/rock_sock",
+   "pos": [
+    -0.4,
+    0.0,
+    2.6
+   ],
+   "rot": [
+    0,
+    110,
+    0
+   ]
+  },
+  {
+   "id": "sk5",
+   "asset": "lightest/rock_sock",
+   "pos": [
+    6.2,
+    0.0,
+    5.6
+   ],
+   "rot": [
+    0,
+    10,
+    0
+   ]
+  },
+  {
+   "id": "sk6",
+   "asset": "lightest/rock_sock",
+   "pos": [
+    1.8,
+    0.0,
+    6.0
+   ],
+   "rot": [
+    0,
+    60,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "kai",
+   "asset": "cast/v2/kai",
+   "wear": {
+    "skin": "#e9b48f",
+    "hair": "#eef0f4",
+    "hairTip": "#c9d4e6",
+    "hairRough": 0.7,
+    "acc": "#f08a1e",
+    "acc2": "#17181d",
+    "top": {
+     "style": "tee",
+     "color": "#f4f4f2",
+     "trim": "#e6e6e2"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#2c313b",
+     "hem": "#2a2f38"
+    },
+    "shoes": {
+     "color": "#f08a1e",
+     "sole": "#f6f2ea",
+     "toe": "#ff9d3a",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#3a4a6a",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    2.6,
+    0,
+    3.6
+   ],
+   "rotY": 5,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "carry"
+    },
+    {
+     "t": 0.3,
+     "pose": "shrug_sad",
+     "blend": 0.55
+    }
+   ],
+   "props": [
+    {
+     "asset": "lightest/rock_sock",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -2.1,
+      0.6
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 25
+    }
+   ],
+   "move": [
+    {
+     "t": -1.0,
+     "pos": [
+      2.6,
+      0.071,
+      3.6
+     ]
+    },
+    {
+     "t": -0.25,
+     "pos": [
+      2.6,
+      0.071,
+      3.6
+     ]
+    },
+    {
+     "t": 0.3,
+     "pos": [
+      2.6,
+      0.059,
+      3.6
+     ]
+    },
+    {
+     "t": 99,
+     "pos": [
+      2.6,
+      0.059,
+      3.6
+     ]
+    }
+   ],
+   "gait": false,
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "gritted"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     3.0,
+     2.0,
+     11.0
+    ],
+    "target": [
+     2.8,
+     2.4,
+     4.0
+    ],
+    "fov": 46,
+    "roll": 0
+   },
+   {
+    "t": 0.94,
+    "pos": [
+     2.97,
+     2.06,
+     10.0
+    ],
+    "target": [
+     2.8,
+     2.4,
+     4.0
+    ],
+    "fov": 46,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.05,
+  "bokeh": 0
+ }
+}

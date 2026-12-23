@@ -1,0 +1,272 @@
+{
+ "name": "vj01_everyone",
+ "duration": 1.5,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "lightest/town",
+ "light": "snow_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 35.34,
+ "t_end": 36.54,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0.0,
+    4.2,
+    -2.5
+   ],
+   "color": "#ffb860",
+   "intensity": 14,
+   "dist": 10
+  }
+ ],
+ "props": [
+  {
+   "id": "h_bakery",
+   "asset": "lightest/bakery",
+   "pos": [
+    -38.0,
+    0.0,
+    -3.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "h_fig",
+   "asset": "lightest/fig_house",
+   "pos": [
+    -19.0,
+    0.0,
+    -2.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "h_ours",
+   "asset": "lightest/tiny_house",
+   "pos": [
+    0.0,
+    0.0,
+    -2.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "h_milo",
+   "asset": "lightest/milo_house",
+   "pos": [
+    19.0,
+    0.0,
+    -2.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "h_mayor",
+   "asset": "lightest/mayor_house",
+   "pos": [
+    38.0,
+    0.0,
+    -3.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "d_ours",
+   "asset": "lightest/door_leaf",
+   "pos": [
+    -4.2,
+    0.2,
+    2.05
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "mat",
+   "asset": "lightest/doormat",
+   "pos": [
+    -3.0,
+    0.03,
+    3.7
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "d_milo",
+   "asset": "lightest/door_leaf",
+   "pos": [
+    15.2,
+    0.2,
+    2.05
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "sign",
+   "asset": "lightest/bread_sign",
+   "pos": [
+    -33.0,
+    0.0,
+    10.4
+   ],
+   "rot": [
+    0,
+    -12,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "x14_0",
+   "asset": "cast/crowd_06",
+   "pos": [
+    -2.4,
+    0,
+    17.4
+   ],
+   "rotY": 35,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "whisper"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "side_eye"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.54,
+   "move": [
+    {
+     "t": -1.0,
+     "pos": [
+      -2.4,
+      0.052,
+      17.4
+     ]
+    },
+    {
+     "t": 99,
+     "pos": [
+      -2.4,
+      0.052,
+      17.4
+     ]
+    }
+   ],
+   "gait": false
+  },
+  {
+   "id": "x14_1",
+   "asset": "cast/crowd_03",
+   "pos": [
+    2.4,
+    0,
+    16.8
+   ],
+   "rotY": -30,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cross_arms"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "smug_grin"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.9100000000000001
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     0.0,
+     5.4,
+     30.0
+    ],
+    "target": [
+     0.0,
+     4.6,
+     4.0
+    ],
+    "fov": 52,
+    "roll": 0
+   },
+   {
+    "t": 1.5,
+    "pos": [
+     0.0,
+     5.35,
+     28.4
+    ],
+    "target": [
+     0.0,
+     4.6,
+     4.0
+    ],
+    "fov": 52,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.05,
+  "bokeh": 0
+ },
+ "cont": {
+  "break": true
+ },
+ "qc": {
+  "ignore": [
+   "prop_not_held"
+  ]
+ }
+}

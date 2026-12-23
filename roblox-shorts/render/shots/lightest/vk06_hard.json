@@ -1,0 +1,233 @@
+{
+ "name": "vk06_hard",
+ "duration": 1.32,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "house/living",
+ "light": "night_room",
+ "ground": false,
+ "dress": false,
+ "t_start": 44.72,
+ "t_end": 45.74,
+ "saturation": 0.1,
+ "setStrip": "^(Gift|TreeSkirt)",
+ "lights": [
+  {
+   "pos": [
+    0.0,
+    9.0,
+    2.0
+   ],
+   "color": "#ffc878",
+   "intensity": 30,
+   "dist": 24
+  },
+  {
+   "pos": [
+    -5.0,
+    2.5,
+    -7.8
+   ],
+   "color": "#ff9a40",
+   "intensity": 26,
+   "dist": 12
+  },
+  {
+   "pos": [
+    5.0,
+    7.0,
+    -8.0
+   ],
+   "color": "#7a9aff",
+   "intensity": 20,
+   "dist": 16
+  },
+  {
+   "pos": [
+    10.0,
+    6.0,
+    -4.5
+   ],
+   "color": "#ffd070",
+   "intensity": 18,
+   "dist": 12
+  }
+ ],
+ "props": [
+  {
+   "id": "fire",
+   "asset": "house/fire",
+   "pos": [
+    -5.0,
+    0.3,
+    -9.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "tree",
+   "asset": "house/tree_on_a",
+   "pos": [
+    10.5,
+    0.0,
+    -5.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "lamp",
+   "asset": "house/lampshade",
+   "pos": [
+    -12.8,
+    7.1,
+    -4.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "couch",
+   "asset": "house/couch",
+   "pos": [
+    5.0,
+    0.0,
+    -7.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "kai",
+   "asset": "cast/v2/kai",
+   "wear": {
+    "skin": "#e9b48f",
+    "hair": "#eef0f4",
+    "hairTip": "#c9d4e6",
+    "hairRough": 0.7,
+    "acc": "#f08a1e",
+    "acc2": "#17181d",
+    "top": {
+     "style": "tee",
+     "color": "#f4f4f2",
+     "trim": "#e6e6e2"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#2c313b",
+     "hem": "#2a2f38"
+    },
+    "shoes": {
+     "color": "#f08a1e",
+     "sole": "#f6f2ea",
+     "toe": "#ff9d3a",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#3a4a6a",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    6.6,
+    0.55,
+    -6.9
+   ],
+   "rotY": 0,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "sit"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "gritted"
+    },
+    {
+     "t": 0.63,
+     "face": "sweat_nervous"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "kai.Head",
+    "off": [
+     0.0,
+     0.3,
+     0
+    ],
+    "orbit": [
+     0,
+     -3.3,
+     5.2
+    ],
+    "fov": 40
+   },
+   {
+    "t": 1.32,
+    "look": "kai.Head",
+    "off": [
+     0.0,
+     0.3,
+     0
+    ],
+    "orbit": [
+     0,
+     -3.3,
+     3.8000000000000003
+    ],
+    "fov": 40,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.08,
+  "focus": "kai.Head",
+  "shake": [
+   {
+    "t": 0.1,
+    "amp": 0.1,
+    "dur": 0.3
+   },
+   {
+    "t": 0.44,
+    "amp": 0.14,
+    "dur": 0.35
+   },
+   {
+    "t": 0.68,
+    "amp": 0.18,
+    "dur": 0.4
+   }
+  ],
+  "bokeh": 0
+ }
+}

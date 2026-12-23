@@ -1,0 +1,325 @@
+{
+ "name": "vc02_heavy",
+ "duration": 1.54,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "lightest/town",
+ "light": "snow_day",
+ "ground": false,
+ "dress": false,
+ "t_start": 11.62,
+ "t_end": 12.86,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    0.0,
+    4.2,
+    -2.5
+   ],
+   "color": "#ffb860",
+   "intensity": 14,
+   "dist": 10
+  }
+ ],
+ "props": [
+  {
+   "id": "h_bakery",
+   "asset": "lightest/bakery",
+   "pos": [
+    -38.0,
+    0.0,
+    -3.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "h_fig",
+   "asset": "lightest/fig_house",
+   "pos": [
+    -19.0,
+    0.0,
+    -2.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "h_ours",
+   "asset": "lightest/tiny_house",
+   "pos": [
+    0.0,
+    0.0,
+    -2.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "h_milo",
+   "asset": "lightest/milo_house",
+   "pos": [
+    19.0,
+    0.0,
+    -2.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "h_mayor",
+   "asset": "lightest/mayor_house",
+   "pos": [
+    38.0,
+    0.0,
+    -3.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "d_ours",
+   "asset": "lightest/door_leaf",
+   "pos": [
+    -4.2,
+    0.2,
+    2.05
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "mat",
+   "asset": "lightest/doormat",
+   "pos": [
+    -3.0,
+    0.03,
+    3.7
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "d_milo",
+   "asset": "lightest/door_leaf",
+   "pos": [
+    15.2,
+    0.2,
+    2.05
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "sign",
+   "asset": "lightest/bread_sign",
+   "pos": [
+    -33.0,
+    0.0,
+    10.4
+   ],
+   "rot": [
+    0,
+    -12,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "baker",
+   "asset": "cast/gus",
+   "wear": {
+    "skin": "#b58a5c",
+    "hair": "#9aa0a8",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "vest",
+     "color": "#f6f2ea",
+     "shirt": "#f6f2ea",
+     "cuff": "#e9e9e4"
+    },
+    "pants": {
+     "style": "slacks",
+     "color": "#e8e2d6"
+    },
+    "shoes": {
+     "color": "#1e1e22",
+     "sole": "#111111",
+     "toe": "#2a2a30",
+     "stripe": "#111111",
+     "lace": "#333333"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false,
+     "stubble": true,
+     "tired": true
+    }
+   },
+   "pos": [
+    -36.4,
+    0,
+    11.6
+   ],
+   "rotY": -130,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "walk"
+    }
+   ],
+   "move": [
+    {
+     "t": -1,
+     "pos": [
+      -36.4,
+      0,
+      11.6
+     ],
+     "rotY": -130
+    },
+    {
+     "t": 0.0,
+     "pos": [
+      -36.4,
+      0,
+      11.6
+     ],
+     "rotY": -130
+    },
+    {
+     "t": 2.14,
+     "pos": [
+      -38.0,
+      0,
+      5.4
+     ],
+     "rotY": -130
+    },
+    {
+     "t": 99,
+     "pos": [
+      -38.0,
+      0,
+      5.4
+     ],
+     "rotY": -130
+    }
+   ],
+   "scale": 1.1,
+   "props": [
+    {
+     "asset": "lightest/chef_hat",
+     "on": "Head",
+     "offset": [
+      0,
+      0.75,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "size": 0.55
+    },
+    {
+     "asset": "lightest/bread_loaf",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ]
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "determined_grin"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -33.2,
+     3.4,
+     18.2
+    ],
+    "target": [
+     -34.6,
+     2.2,
+     9.4
+    ],
+    "fov": 46,
+    "roll": 0
+   },
+   {
+    "t": 1.54,
+    "pos": [
+     -33.36,
+     3.27,
+     17.22
+    ],
+    "target": [
+     -34.6,
+     2.2,
+     9.4
+    ],
+    "fov": 46,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.04,
+  "bokeh": 0
+ },
+ "qc": {
+  "ignore": [
+   "prop_not_held"
+  ]
+ }
+}

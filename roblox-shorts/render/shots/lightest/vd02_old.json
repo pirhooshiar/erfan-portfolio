@@ -1,0 +1,189 @@
+{
+ "name": "vd02_old",
+ "duration": 0.98,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "ggd/room",
+ "light": "lair",
+ "ground": false,
+ "dress": false,
+ "t_start": 14.44,
+ "t_end": 15.12,
+ "saturation": 0.1,
+ "setStrip": "^(Bed|Footboard|Headboard|Mattress|Pillow|Blanket)",
+ "lights": [
+  {
+   "pos": [
+    0.0,
+    8.0,
+    2.0
+   ],
+   "color": "#ffc070",
+   "intensity": 30,
+   "dist": 20
+  },
+  {
+   "pos": [
+    -3.0,
+    4.0,
+    -4.0
+   ],
+   "color": "#ffd8a0",
+   "intensity": 18,
+   "dist": 12
+  }
+ ],
+ "props": [
+  {
+   "id": "bw",
+   "asset": "lightest/bread_wall",
+   "pos": [
+    0.0,
+    0.1,
+    -5.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "baker",
+   "asset": "cast/gus",
+   "wear": {
+    "skin": "#b58a5c",
+    "hair": "#9aa0a8",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "vest",
+     "color": "#f6f2ea",
+     "shirt": "#f6f2ea",
+     "cuff": "#e9e9e4"
+    },
+    "pants": {
+     "style": "slacks",
+     "color": "#e8e2d6"
+    },
+    "shoes": {
+     "color": "#1e1e22",
+     "sole": "#111111",
+     "toe": "#2a2a30",
+     "stripe": "#111111",
+     "lace": "#333333"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false,
+     "stubble": true,
+     "tired": true
+    }
+   },
+   "pos": [
+    3.6,
+    0.1,
+    -1.8
+   ],
+   "rotY": -20,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "hold_look"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 10,
+     "pitch": 20
+    }
+   ],
+   "scale": 1.1,
+   "props": [
+    {
+     "asset": "lightest/chef_hat",
+     "on": "Head",
+     "offset": [
+      0,
+      0.75,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "size": 0.55
+    },
+    {
+     "asset": "lightest/bread_loaf",
+     "on": "RightArm",
+     "offset": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ]
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "skeptical"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "look": "baker.Head",
+    "off": [
+     0.0,
+     0.33,
+     0.0
+    ],
+    "orbit": [
+     0,
+     -2.86,
+     6.6
+    ],
+    "fov": 40
+   },
+   {
+    "t": 0.98,
+    "look": "baker.Head",
+    "off": [
+     0.0,
+     0.33,
+     0.0
+    ],
+    "orbit": [
+     0,
+     -2.86,
+     5.72
+    ],
+    "fov": 40,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.06,
+  "focus": "baker.Head",
+  "bokeh": 0
+ }
+}

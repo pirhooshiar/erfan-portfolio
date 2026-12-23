@@ -1,0 +1,487 @@
+{
+ "name": "vg01_bignight",
+ "duration": 1.1,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "lightest/town",
+ "light": "xmas_night",
+ "ground": false,
+ "dress": false,
+ "t_start": 23.1,
+ "t_end": 23.9,
+ "saturation": 0.1,
+ "lights": [
+  {
+   "pos": [
+    -9.5,
+    8.6,
+    10.6
+   ],
+   "color": "#ffd08a",
+   "intensity": 30,
+   "dist": 20
+  },
+  {
+   "pos": [
+    9.5,
+    8.6,
+    10.6
+   ],
+   "color": "#ffd08a",
+   "intensity": 30,
+   "dist": 20
+  },
+  {
+   "pos": [
+    0.0,
+    4.2,
+    -2.5
+   ],
+   "color": "#ffb860",
+   "intensity": 26,
+   "dist": 12
+  },
+  {
+   "pos": [
+    -28.5,
+    8.6,
+    10.6
+   ],
+   "color": "#ffd08a",
+   "intensity": 30,
+   "dist": 20
+  },
+  {
+   "pos": [
+    28.5,
+    8.6,
+    10.6
+   ],
+   "color": "#ffd08a",
+   "intensity": 30,
+   "dist": 20
+  },
+  {
+   "pos": [
+    0,
+    14,
+    30
+   ],
+   "color": "#7a8aff",
+   "intensity": 26,
+   "dist": 60
+  }
+ ],
+ "props": [
+  {
+   "id": "h_bakery",
+   "asset": "lightest/bakery",
+   "pos": [
+    -38.0,
+    0.0,
+    -3.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "h_fig",
+   "asset": "lightest/fig_house",
+   "pos": [
+    -19.0,
+    0.0,
+    -2.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "h_ours",
+   "asset": "lightest/tiny_house",
+   "pos": [
+    0.0,
+    0.0,
+    -2.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "h_milo",
+   "asset": "lightest/milo_house",
+   "pos": [
+    19.0,
+    0.0,
+    -2.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "h_mayor",
+   "asset": "lightest/mayor_house",
+   "pos": [
+    38.0,
+    0.0,
+    -3.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "d_ours",
+   "asset": "lightest/door_leaf",
+   "pos": [
+    -4.2,
+    0.2,
+    2.05
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "mat",
+   "asset": "lightest/doormat",
+   "pos": [
+    -3.0,
+    0.03,
+    3.7
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "d_milo",
+   "asset": "lightest/door_leaf",
+   "pos": [
+    15.2,
+    0.2,
+    2.05
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "lk_b",
+   "asset": "lightest/padlock",
+   "pos": [
+    -40.8,
+    2.7,
+    2.35
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "lk_y",
+   "asset": "lightest/padlock",
+   "pos": [
+    38.9,
+    0.75,
+    2.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "sign",
+   "asset": "lightest/bread_sign",
+   "pos": [
+    -33.0,
+    0.0,
+    10.4
+   ],
+   "rot": [
+    0,
+    -12,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "x11_0",
+   "asset": "cast/crowd_03",
+   "pos": [
+    -14,
+    0,
+    13.5
+   ],
+   "rotY": -130,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "run"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "nervous_sweat"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.20999999999999996,
+   "move": [
+    {
+     "t": -1,
+     "pos": [
+      -14,
+      0,
+      13.5
+     ],
+     "rotY": -130
+    },
+    {
+     "t": 0.0,
+     "pos": [
+      -14,
+      0,
+      13.5
+     ],
+     "rotY": -130
+    },
+    {
+     "t": 1.5,
+     "pos": [
+      -19.0,
+      0,
+      9.0
+     ],
+     "rotY": -130
+    },
+    {
+     "t": 99,
+     "pos": [
+      -19.0,
+      0,
+      9.0
+     ],
+     "rotY": -130
+    }
+   ]
+  },
+  {
+   "id": "x11_1",
+   "asset": "cast/crowd_10",
+   "pos": [
+    6.5,
+    0,
+    14.0
+   ],
+   "rotY": 110,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "run"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "nervous_sweat"
+    }
+   ],
+   "blink": true,
+   "idle": 1.0,
+   "phase": 0.5800000000000001,
+   "move": [
+    {
+     "t": -1,
+     "pos": [
+      6.5,
+      0,
+      14.0
+     ],
+     "rotY": 110
+    },
+    {
+     "t": 0.0,
+     "pos": [
+      6.5,
+      0,
+      14.0
+     ],
+     "rotY": 110
+    },
+    {
+     "t": 1.5,
+     "pos": [
+      13.5,
+      0,
+      11.5
+     ],
+     "rotY": 110
+    },
+    {
+     "t": 99,
+     "pos": [
+      13.5,
+      0,
+      11.5
+     ],
+     "rotY": 110
+    }
+   ]
+  }
+ ],
+ "bursts": [
+  {
+   "t": -0.117,
+   "pos": [
+    -19.36,
+    39.81,
+    -45.13
+   ],
+   "color": "#ff4a6a",
+   "n": 46,
+   "size": 1.9500000000000002,
+   "spread": 15.0,
+   "life": 1.5
+  },
+  {
+   "t": -0.067,
+   "pos": [
+    -19.36,
+    39.81,
+    -45.13
+   ],
+   "color": "#ffffff",
+   "n": 12,
+   "size": 1.0499999999999998,
+   "spread": 6.0,
+   "life": 0.9
+  },
+  {
+   "t": 0.304,
+   "pos": [
+    -9.91,
+    32.7,
+    -39.91
+   ],
+   "color": "#ffd34d",
+   "n": 46,
+   "size": 1.9500000000000002,
+   "spread": 15.0,
+   "life": 1.5
+  },
+  {
+   "t": 0.354,
+   "pos": [
+    -9.91,
+    32.7,
+    -39.91
+   ],
+   "color": "#ffffff",
+   "n": 12,
+   "size": 1.0499999999999998,
+   "spread": 6.0,
+   "life": 0.9
+  },
+  {
+   "t": 0.543,
+   "pos": [
+    -6.92,
+    32.84,
+    -44.91
+   ],
+   "color": "#4ad0ff",
+   "n": 46,
+   "size": 1.9500000000000002,
+   "spread": 15.0,
+   "life": 1.5
+  },
+  {
+   "t": 0.593,
+   "pos": [
+    -6.92,
+    32.84,
+    -44.91
+   ],
+   "color": "#ffffff",
+   "n": 12,
+   "size": 1.0499999999999998,
+   "spread": 6.0,
+   "life": 0.9
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -4.0,
+     6.5,
+     30.0
+    ],
+    "target": [
+     0.0,
+     7.0,
+     0.0
+    ],
+    "fov": 52,
+    "roll": 0
+   },
+   {
+    "t": 1.1,
+    "pos": [
+     -3.76,
+     6.53,
+     28.22
+    ],
+    "target": [
+     0.0,
+     7.0,
+     0.0
+    ],
+    "fov": 52,
+    "roll": 0,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.06,
+  "bokeh": 0
+ },
+ "cont": {
+  "break": true
+ },
+ "qc": {
+  "ignore": [
+   "prop_not_held"
+  ]
+ }
+}

@@ -1,0 +1,3822 @@
+{
+"words": [
+{
+"text": "In",
+"start": 0.06,
+"end": 0.12,
+"type": "word",
+"logprob": 0.0,
+"line": 0
+},
+{
+"text": "this",
+"start": 0.16,
+"end": 0.3,
+"type": "word",
+"logprob": 0.0,
+"line": 0
+},
+{
+"text": "town,",
+"start": 0.34,
+"end": 0.66,
+"type": "word",
+"logprob": 0.0,
+"line": 0
+},
+{
+"text": "on",
+"start": 0.82,
+"end": 0.9,
+"type": "word",
+"logprob": 0.0,
+"line": 0
+},
+{
+"text": "New",
+"start": 0.94,
+"end": 1.04,
+"type": "word",
+"logprob": 0.0,
+"line": 0
+},
+{
+"text": "Year's",
+"start": 1.08,
+"end": 1.3,
+"type": "word",
+"logprob": 0.0,
+"line": 0
+},
+{
+"text": "Eve,",
+"start": 1.36,
+"end": 1.6,
+"type": "word",
+"logprob": 0.0,
+"line": 0
+},
+{
+"text": "a",
+"start": 1.74,
+"end": 1.78,
+"type": "word",
+"logprob": 0.0,
+"line": 0
+},
+{
+"text": "giant",
+"start": 1.88,
+"end": 2.18,
+"type": "word",
+"logprob": 0.0,
+"line": 0
+},
+{
+"text": "weighs",
+"start": 2.24,
+"end": 2.46,
+"type": "word",
+"logprob": 0.0,
+"line": 0
+},
+{
+"text": "every",
+"start": 2.52,
+"end": 2.68,
+"type": "word",
+"logprob": 0.0,
+"line": 0
+},
+{
+"text": "house,",
+"start": 2.74,
+"end": 3.04,
+"type": "word",
+"logprob": 0.0,
+"line": 0
+},
+{
+"text": "and",
+"start": 3.16,
+"end": 3.22,
+"type": "word",
+"logprob": 0.0,
+"line": 0
+},
+{
+"text": "the",
+"start": 3.24,
+"end": 3.3,
+"type": "word",
+"logprob": 0.0,
+"line": 0
+},
+{
+"text": "lightest",
+"start": 3.36,
+"end": 3.64,
+"type": "word",
+"logprob": 0.0,
+"line": 0
+},
+{
+"text": "one",
+"start": 3.72,
+"end": 3.86,
+"type": "word",
+"logprob": 0.0,
+"line": 0
+},
+{
+"text": "gets",
+"start": 3.92,
+"end": 4.08,
+"type": "word",
+"logprob": 0.0,
+"line": 0
+},
+{
+"text": "blown",
+"start": 4.12,
+"end": 4.3,
+"type": "word",
+"logprob": 0.0,
+"line": 0
+},
+{
+"text": "away.",
+"start": 4.34,
+"end": 4.62,
+"type": "word",
+"logprob": 0.0,
+"line": 0
+},
+{
+"text": "He",
+"start": 4.72,
+"end": 4.8,
+"type": "word",
+"logprob": 0.0,
+"line": 1
+},
+{
+"text": "sets",
+"start": 4.84,
+"end": 5.0,
+"type": "word",
+"logprob": 0.0,
+"line": 1
+},
+{
+"text": "them",
+"start": 5.04,
+"end": 5.14,
+"type": "word",
+"logprob": 0.0,
+"line": 1
+},
+{
+"text": "on",
+"start": 5.18,
+"end": 5.24,
+"type": "word",
+"logprob": 0.0,
+"line": 1
+},
+{
+"text": "his",
+"start": 5.26,
+"end": 5.36,
+"type": "word",
+"logprob": 0.0,
+"line": 1
+},
+{
+"text": "scale",
+"start": 5.44,
+"end": 5.76,
+"type": "word",
+"logprob": 0.0,
+"line": 1
+},
+{
+"text": "one",
+"start": 5.9,
+"end": 6.02,
+"type": "word",
+"logprob": -0.13,
+"line": 1
+},
+{
+"text": "by",
+"start": 6.06,
+"end": 6.2,
+"type": "word",
+"logprob": 0.0,
+"line": 1
+},
+{
+"text": "one,",
+"start": 6.3,
+"end": 6.44,
+"type": "word",
+"logprob": 0.0,
+"line": 1
+},
+{
+"text": "like",
+"start": 6.58,
+"end": 6.72,
+"type": "word",
+"logprob": 0.0,
+"line": 1
+},
+{
+"text": "apples",
+"start": 6.78,
+"end": 7.02,
+"type": "word",
+"logprob": 0.0,
+"line": 1
+},
+{
+"text": "at",
+"start": 7.06,
+"end": 7.12,
+"type": "word",
+"logprob": 0.0,
+"line": 1
+},
+{
+"text": "the",
+"start": 7.16,
+"end": 7.2,
+"type": "word",
+"logprob": 0.0,
+"line": 1
+},
+{
+"text": "store.",
+"start": 7.26,
+"end": 7.56,
+"type": "word",
+"logprob": 0.0,
+"line": 1
+},
+{
+"text": "The",
+"start": 7.66,
+"end": 7.72,
+"type": "word",
+"logprob": 0.0,
+"line": 1
+},
+{
+"text": "lightest",
+"start": 7.76,
+"end": 8.06,
+"type": "word",
+"logprob": 0.0,
+"line": 1
+},
+{
+"text": "house,",
+"start": 8.1,
+"end": 8.38,
+"type": "word",
+"logprob": 0.0,
+"line": 1
+},
+{
+"text": "he",
+"start": 8.5,
+"end": 8.58,
+"type": "word",
+"logprob": 0.0,
+"line": 1
+},
+{
+"text": "blows",
+"start": 8.62,
+"end": 8.86,
+"type": "word",
+"logprob": 0.0,
+"line": 1
+},
+{
+"text": "into",
+"start": 8.88,
+"end": 9.02,
+"type": "word",
+"logprob": 0.0,
+"line": 1
+},
+{
+"text": "the",
+"start": 9.04,
+"end": 9.1,
+"type": "word",
+"logprob": 0.0,
+"line": 1
+},
+{
+"text": "sky.",
+"start": 9.16,
+"end": 9.46,
+"type": "word",
+"logprob": 0.0,
+"line": 1
+},
+{
+"text": "Nobody",
+"start": 9.52,
+"end": 9.76,
+"type": "word",
+"logprob": 0.0,
+"line": 1
+},
+{
+"text": "ever",
+"start": 9.82,
+"end": 9.94,
+"type": "word",
+"logprob": 0.0,
+"line": 1
+},
+{
+"text": "sees",
+"start": 10.02,
+"end": 10.16,
+"type": "word",
+"logprob": 0.0,
+"line": 1
+},
+{
+"text": "it",
+"start": 10.18,
+"end": 10.24,
+"type": "word",
+"logprob": 0.0,
+"line": 1
+},
+{
+"text": "again.",
+"start": 10.28,
+"end": 10.6,
+"type": "word",
+"logprob": 0.0,
+"line": 1
+},
+{
+"text": "So",
+"start": 10.76,
+"end": 10.88,
+"type": "word",
+"logprob": 0.0,
+"line": 2
+},
+{
+"text": "all",
+"start": 10.96,
+"end": 11.06,
+"type": "word",
+"logprob": -0.02,
+"line": 2
+},
+{
+"text": "December,",
+"start": 11.1,
+"end": 11.5,
+"type": "word",
+"logprob": 0.0,
+"line": 2
+},
+{
+"text": "everybody",
+"start": 11.7,
+"end": 12.02,
+"type": "word",
+"logprob": 0.0,
+"line": 2
+},
+{
+"text": "makes",
+"start": 12.06,
+"end": 12.22,
+"type": "word",
+"logprob": 0.0,
+"line": 2
+},
+{
+"text": "their",
+"start": 12.26,
+"end": 12.36,
+"type": "word",
+"logprob": 0.0,
+"line": 2
+},
+{
+"text": "house",
+"start": 12.4,
+"end": 12.58,
+"type": "word",
+"logprob": 0.0,
+"line": 2
+},
+{
+"text": "heavy.",
+"start": 12.62,
+"end": 12.86,
+"type": "word",
+"logprob": 0.0,
+"line": 2
+},
+{
+"text": "The",
+"start": 12.94,
+"end": 13.0,
+"type": "word",
+"logprob": 0.0,
+"line": 3
+},
+{
+"text": "baker",
+"start": 13.04,
+"end": 13.24,
+"type": "word",
+"logprob": 0.0,
+"line": 3
+},
+{
+"text": "fills",
+"start": 13.3,
+"end": 13.48,
+"type": "word",
+"logprob": 0.0,
+"line": 3
+},
+{
+"text": "his",
+"start": 13.5,
+"end": 13.6,
+"type": "word",
+"logprob": 0.0,
+"line": 3
+},
+{
+"text": "basement",
+"start": 13.64,
+"end": 13.92,
+"type": "word",
+"logprob": 0.0,
+"line": 3
+},
+{
+"text": "with",
+"start": 13.96,
+"end": 14.06,
+"type": "word",
+"logprob": 0.0,
+"line": 3
+},
+{
+"text": "bread,",
+"start": 14.1,
+"end": 14.36,
+"type": "word",
+"logprob": 0.0,
+"line": 3
+},
+{
+"text": "old",
+"start": 14.52,
+"end": 14.7,
+"type": "word",
+"logprob": 0.0,
+"line": 3
+},
+{
+"text": "bread,",
+"start": 14.76,
+"end": 15.04,
+"type": "word",
+"logprob": 0.0,
+"line": 3
+},
+{
+"text": "bread",
+"start": 15.2,
+"end": 15.38,
+"type": "word",
+"logprob": 0.0,
+"line": 3
+},
+{
+"text": "you",
+"start": 15.42,
+"end": 15.46,
+"type": "word",
+"logprob": 0.0,
+"line": 3
+},
+{
+"text": "could",
+"start": 15.48,
+"end": 15.58,
+"type": "word",
+"logprob": 0.0,
+"line": 3
+},
+{
+"text": "build",
+"start": 15.62,
+"end": 15.76,
+"type": "word",
+"logprob": 0.0,
+"line": 3
+},
+{
+"text": "a",
+"start": 15.8,
+"end": 15.84,
+"type": "word",
+"logprob": 0.0,
+"line": 3
+},
+{
+"text": "wall",
+"start": 15.88,
+"end": 16.079,
+"type": "word",
+"logprob": 0.0,
+"line": 3
+},
+{
+"text": "with.",
+"start": 16.12,
+"end": 16.3,
+"type": "word",
+"logprob": 0.0,
+"line": 3
+},
+{
+"text": "Mr.",
+"start": 16.379,
+"end": 16.42,
+"type": "word",
+"logprob": 0.0,
+"line": 4
+},
+{
+"text": "Fig",
+"start": 16.64,
+"end": 16.82,
+"type": "word",
+"logprob": 0.0,
+"line": 4
+},
+{
+"text": "bought",
+"start": 16.88,
+"end": 17.0,
+"type": "word",
+"logprob": 0.0,
+"line": 4
+},
+{
+"text": "a",
+"start": 17.02,
+"end": 17.06,
+"type": "word",
+"logprob": 0.0,
+"line": 4
+},
+{
+"text": "piano",
+"start": 17.1,
+"end": 17.42,
+"type": "word",
+"logprob": 0.0,
+"line": 4
+},
+{
+"text": "he",
+"start": 17.46,
+"end": 17.56,
+"type": "word",
+"logprob": 0.0,
+"line": 4
+},
+{
+"text": "can't",
+"start": 17.6,
+"end": 17.78,
+"type": "word",
+"logprob": 0.0,
+"line": 4
+},
+{
+"text": "play.",
+"start": 17.82,
+"end": 18.08,
+"type": "word",
+"logprob": -0.01,
+"line": 4
+},
+{
+"text": "He",
+"start": 18.18,
+"end": 18.28,
+"type": "word",
+"logprob": 0.0,
+"line": 4
+},
+{
+"text": "just",
+"start": 18.36,
+"end": 18.62,
+"type": "word",
+"logprob": 0.0,
+"line": 4
+},
+{
+"text": "sits",
+"start": 18.7,
+"end": 18.9,
+"type": "word",
+"logprob": 0.0,
+"line": 4
+},
+{
+"text": "on",
+"start": 18.96,
+"end": 19.04,
+"type": "word",
+"logprob": 0.0,
+"line": 4
+},
+{
+"text": "it.",
+"start": 19.06,
+"end": 19.16,
+"type": "word",
+"logprob": 0.0,
+"line": 4
+},
+{
+"text": "The",
+"start": 19.2,
+"end": 19.26,
+"type": "word",
+"logprob": 0.0,
+"line": 5
+},
+{
+"text": "mayor's",
+"start": 19.3,
+"end": 19.54,
+"type": "word",
+"logprob": 0.0,
+"line": 5
+},
+{
+"text": "house",
+"start": 19.58,
+"end": 19.74,
+"type": "word",
+"logprob": 0.0,
+"line": 5
+},
+{
+"text": "is",
+"start": 19.78,
+"end": 19.86,
+"type": "word",
+"logprob": 0.0,
+"line": 5
+},
+{
+"text": "so",
+"start": 19.9,
+"end": 20.04,
+"type": "word",
+"logprob": 0.0,
+"line": 5
+},
+{
+"text": "heavy,",
+"start": 20.1,
+"end": 20.3,
+"type": "word",
+"logprob": 0.0,
+"line": 5
+},
+{
+"text": "the",
+"start": 20.36,
+"end": 20.44,
+"type": "word",
+"logprob": 0.0,
+"line": 5
+},
+{
+"text": "front",
+"start": 20.48,
+"end": 20.64,
+"type": "word",
+"logprob": 0.0,
+"line": 5
+},
+{
+"text": "door",
+"start": 20.7,
+"end": 20.88,
+"type": "word",
+"logprob": 0.0,
+"line": 5
+},
+{
+"text": "sank",
+"start": 21.0,
+"end": 21.2,
+"type": "word",
+"logprob": 0.0,
+"line": 5
+},
+{
+"text": "into",
+"start": 21.24,
+"end": 21.38,
+"type": "word",
+"logprob": 0.0,
+"line": 5
+},
+{
+"text": "the",
+"start": 21.42,
+"end": 21.46,
+"type": "word",
+"logprob": 0.0,
+"line": 5
+},
+{
+"text": "ground.",
+"start": 21.52,
+"end": 21.86,
+"type": "word",
+"logprob": 0.0,
+"line": 5
+},
+{
+"text": "He",
+"start": 21.96,
+"end": 22.02,
+"type": "word",
+"logprob": 0.0,
+"line": 5
+},
+{
+"text": "climbs",
+"start": 22.06,
+"end": 22.34,
+"type": "word",
+"logprob": 0.0,
+"line": 5
+},
+{
+"text": "in",
+"start": 22.4,
+"end": 22.48,
+"type": "word",
+"logprob": 0.0,
+"line": 5
+},
+{
+"text": "through",
+"start": 22.5,
+"end": 22.62,
+"type": "word",
+"logprob": 0.0,
+"line": 5
+},
+{
+"text": "the",
+"start": 22.66,
+"end": 22.74,
+"type": "word",
+"logprob": 0.0,
+"line": 5
+},
+{
+"text": "chimney,",
+"start": 22.78,
+"end": 23.06,
+"type": "word",
+"logprob": -0.08,
+"line": 5
+},
+{
+"text": "and",
+"start": 23.18,
+"end": 23.26,
+"type": "word",
+"logprob": 0.0,
+"line": 6
+},
+{
+"text": "on",
+"start": 23.32,
+"end": 23.4,
+"type": "word",
+"logprob": 0.0,
+"line": 6
+},
+{
+"text": "the",
+"start": 23.42,
+"end": 23.48,
+"type": "word",
+"logprob": 0.0,
+"line": 6
+},
+{
+"text": "big",
+"start": 23.54,
+"end": 23.68,
+"type": "word",
+"logprob": 0.0,
+"line": 6
+},
+{
+"text": "night,",
+"start": 23.72,
+"end": 23.9,
+"type": "word",
+"logprob": 0.0,
+"line": 6
+},
+{
+"text": "everybody",
+"start": 23.98,
+"end": 24.3,
+"type": "word",
+"logprob": 0.0,
+"line": 6
+},
+{
+"text": "locks",
+"start": 24.34,
+"end": 24.52,
+"type": "word",
+"logprob": 0.0,
+"line": 6
+},
+{
+"text": "their",
+"start": 24.56,
+"end": 24.7,
+"type": "word",
+"logprob": 0.0,
+"line": 6
+},
+{
+"text": "door",
+"start": 24.74,
+"end": 24.94,
+"type": "word",
+"logprob": 0.0,
+"line": 6
+},
+{
+"text": "and",
+"start": 24.96,
+"end": 25.04,
+"type": "word",
+"logprob": 0.0,
+"line": 6
+},
+{
+"text": "hopes",
+"start": 25.08,
+"end": 25.24,
+"type": "word",
+"logprob": 0.0,
+"line": 6
+},
+{
+"text": "it",
+"start": 25.28,
+"end": 25.34,
+"type": "word",
+"logprob": 0.0,
+"line": 6
+},
+{
+"text": "isn't",
+"start": 25.38,
+"end": 25.56,
+"type": "word",
+"logprob": 0.0,
+"line": 6
+},
+{
+"text": "them.",
+"start": 25.6,
+"end": 25.82,
+"type": "word",
+"logprob": 0.0,
+"line": 6
+},
+{
+"text": "Then",
+"start": 25.92,
+"end": 26.02,
+"type": "word",
+"logprob": 0.0,
+"line": 7
+},
+{
+"text": "there's",
+"start": 26.06,
+"end": 26.2,
+"type": "word",
+"logprob": 0.0,
+"line": 7
+},
+{
+"text": "our",
+"start": 26.24,
+"end": 26.34,
+"type": "word",
+"logprob": 0.0,
+"line": 7
+},
+{
+"text": "house,",
+"start": 26.4,
+"end": 26.7,
+"type": "word",
+"logprob": 0.0,
+"line": 7
+},
+{
+"text": "just",
+"start": 26.88,
+"end": 27.02,
+"type": "word",
+"logprob": 0.0,
+"line": 7
+},
+{
+"text": "me",
+"start": 27.08,
+"end": 27.2,
+"type": "word",
+"logprob": 0.0,
+"line": 7
+},
+{
+"text": "and",
+"start": 27.24,
+"end": 27.3,
+"type": "word",
+"logprob": 0.0,
+"line": 7
+},
+{
+"text": "my",
+"start": 27.34,
+"end": 27.46,
+"type": "word",
+"logprob": 0.0,
+"line": 7
+},
+{
+"text": "grandma,",
+"start": 27.5,
+"end": 27.88,
+"type": "word",
+"logprob": -0.07,
+"line": 7
+},
+{
+"text": "two",
+"start": 28.0,
+"end": 28.12,
+"type": "word",
+"logprob": 0.0,
+"line": 7
+},
+{
+"text": "rooms,",
+"start": 28.18,
+"end": 28.5,
+"type": "word",
+"logprob": 0.0,
+"line": 7
+},
+{
+"text": "one",
+"start": 28.7,
+"end": 28.8,
+"type": "word",
+"logprob": 0.0,
+"line": 7
+},
+{
+"text": "couch,",
+"start": 28.9,
+"end": 29.18,
+"type": "word",
+"logprob": 0.0,
+"line": 7
+},
+{
+"text": "and",
+"start": 29.32,
+"end": 29.4,
+"type": "word",
+"logprob": 0.0,
+"line": 7
+},
+{
+"text": "a",
+"start": 29.44,
+"end": 29.48,
+"type": "word",
+"logprob": 0.0,
+"line": 7
+},
+{
+"text": "dog",
+"start": 29.54,
+"end": 29.82,
+"type": "word",
+"logprob": 0.0,
+"line": 7
+},
+{
+"text": "named",
+"start": 29.88,
+"end": 30.12,
+"type": "word",
+"logprob": 0.0,
+"line": 7
+},
+{
+"text": "Waffles,",
+"start": 30.18,
+"end": 30.6,
+"type": "word",
+"logprob": 0.0,
+"line": 7
+},
+{
+"text": "who",
+"start": 30.7,
+"end": 30.8,
+"type": "word",
+"logprob": 0.0,
+"line": 7
+},
+{
+"text": "weighs",
+"start": 30.82,
+"end": 31.0,
+"type": "word",
+"logprob": 0.0,
+"line": 7
+},
+{
+"text": "about",
+"start": 31.06,
+"end": 31.22,
+"type": "word",
+"logprob": 0.0,
+"line": 7
+},
+{
+"text": "as",
+"start": 31.26,
+"end": 31.32,
+"type": "word",
+"logprob": 0.0,
+"line": 7
+},
+{
+"text": "much",
+"start": 31.36,
+"end": 31.48,
+"type": "word",
+"logprob": 0.0,
+"line": 7
+},
+{
+"text": "as",
+"start": 31.52,
+"end": 31.58,
+"type": "word",
+"logprob": 0.0,
+"line": 7
+},
+{
+"text": "a",
+"start": 31.62,
+"end": 31.66,
+"type": "word",
+"logprob": 0.0,
+"line": 7
+},
+{
+"text": "sandwich.",
+"start": 31.7,
+"end": 32.08,
+"type": "word",
+"logprob": 0.0,
+"line": 7
+},
+{
+"text": "Grandma",
+"start": 32.2,
+"end": 32.42,
+"type": "word",
+"logprob": 0.0,
+"line": 8
+},
+{
+"text": "never",
+"start": 32.46,
+"end": 32.619,
+"type": "word",
+"logprob": 0.0,
+"line": 8
+},
+{
+"text": "worries.",
+"start": 32.659,
+"end": 32.96,
+"type": "word",
+"logprob": 0.0,
+"line": 8
+},
+{
+"text": "She",
+"start": 33.08,
+"end": 33.16,
+"type": "word",
+"logprob": 0.0,
+"line": 8
+},
+{
+"text": "always",
+"start": 33.2,
+"end": 33.38,
+"type": "word",
+"logprob": 0.0,
+"line": 8
+},
+{
+"text": "says,",
+"start": 33.44,
+"end": 33.64,
+"type": "word",
+"logprob": 0.0,
+"line": 8
+},
+{
+"text": "\"A",
+"start": 33.76,
+"end": 33.82,
+"type": "word",
+"logprob": 0.0,
+"line": 8
+},
+{
+"text": "house",
+"start": 33.86,
+"end": 34.02,
+"type": "word",
+"logprob": 0.0,
+"line": 8
+},
+{
+"text": "is",
+"start": 34.06,
+"end": 34.14,
+"type": "word",
+"logprob": 0.0,
+"line": 8
+},
+{
+"text": "only",
+"start": 34.18,
+"end": 34.32,
+"type": "word",
+"logprob": 0.0,
+"line": 8
+},
+{
+"text": "as",
+"start": 34.36,
+"end": 34.42,
+"type": "word",
+"logprob": 0.0,
+"line": 8
+},
+{
+"text": "heavy",
+"start": 34.46,
+"end": 34.64,
+"type": "word",
+"logprob": 0.0,
+"line": 8
+},
+{
+"text": "as",
+"start": 34.68,
+"end": 34.74,
+"type": "word",
+"logprob": 0.0,
+"line": 8
+},
+{
+"text": "who's",
+"start": 34.76,
+"end": 34.9,
+"type": "word",
+"logprob": 0.0,
+"line": 8
+},
+{
+"text": "inside",
+"start": 34.94,
+"end": 35.24,
+"type": "word",
+"logprob": 0.0,
+"line": 8
+},
+{
+"text": "it.\"",
+"start": 35.26,
+"end": 35.34,
+"type": "word",
+"logprob": 0.0,
+"line": 8
+},
+{
+"text": "This",
+"start": 35.42,
+"end": 35.56,
+"type": "word",
+"logprob": 0.0,
+"line": 9
+},
+{
+"text": "year,",
+"start": 35.6,
+"end": 35.76,
+"type": "word",
+"logprob": 0.0,
+"line": 9
+},
+{
+"text": "everyone",
+"start": 35.98,
+"end": 36.24,
+"type": "word",
+"logprob": 0.0,
+"line": 9
+},
+{
+"text": "says",
+"start": 36.32,
+"end": 36.52,
+"type": "word",
+"logprob": 0.0,
+"line": 9
+},
+{
+"text": "ours",
+"start": 36.62,
+"end": 36.84,
+"type": "word",
+"logprob": 0.0,
+"line": 9
+},
+{
+"text": "is",
+"start": 36.88,
+"end": 36.96,
+"type": "word",
+"logprob": 0.0,
+"line": 9
+},
+{
+"text": "the",
+"start": 37.0,
+"end": 37.06,
+"type": "word",
+"logprob": 0.0,
+"line": 9
+},
+{
+"text": "lightest.",
+"start": 37.1,
+"end": 37.46,
+"type": "word",
+"logprob": 0.0,
+"line": 9
+},
+{
+"text": "Kids",
+"start": 37.56,
+"end": 37.72,
+"type": "word",
+"logprob": 0.0,
+"line": 9
+},
+{
+"text": "at",
+"start": 37.76,
+"end": 37.84,
+"type": "word",
+"logprob": 0.0,
+"line": 9
+},
+{
+"text": "school",
+"start": 37.88,
+"end": 38.1,
+"type": "word",
+"logprob": 0.0,
+"line": 9
+},
+{
+"text": "started",
+"start": 38.18,
+"end": 38.44,
+"type": "word",
+"logprob": 0.0,
+"line": 9
+},
+{
+"text": "saying",
+"start": 38.5,
+"end": 38.68,
+"type": "word",
+"logprob": 0.0,
+"line": 9
+},
+{
+"text": "goodbye",
+"start": 38.72,
+"end": 39.0,
+"type": "word",
+"logprob": 0.0,
+"line": 9
+},
+{
+"text": "to",
+"start": 39.04,
+"end": 39.08,
+"type": "word",
+"logprob": 0.0,
+"line": 9
+},
+{
+"text": "me",
+"start": 39.14,
+"end": 39.28,
+"type": "word",
+"logprob": 0.0,
+"line": 9
+},
+{
+"text": "early,",
+"start": 39.36,
+"end": 39.64,
+"type": "word",
+"logprob": -0.05,
+"line": 9
+},
+{
+"text": "so",
+"start": 39.76,
+"end": 39.84,
+"type": "word",
+"logprob": 0.0,
+"line": 10
+},
+{
+"text": "I",
+"start": 39.9,
+"end": 39.96,
+"type": "word",
+"logprob": 0.0,
+"line": 10
+},
+{
+"text": "tried",
+"start": 40.0,
+"end": 40.22,
+"type": "word",
+"logprob": 0.0,
+"line": 10
+},
+{
+"text": "everything.",
+"start": 40.28,
+"end": 40.62,
+"type": "word",
+"logprob": 0.0,
+"line": 10
+},
+{
+"text": "I",
+"start": 40.78,
+"end": 40.82,
+"type": "word",
+"logprob": 0.0,
+"line": 11
+},
+{
+"text": "filled",
+"start": 40.88,
+"end": 41.06,
+"type": "word",
+"logprob": 0.0,
+"line": 11
+},
+{
+"text": "every",
+"start": 41.14,
+"end": 41.34,
+"type": "word",
+"logprob": 0.0,
+"line": 11
+},
+{
+"text": "sock",
+"start": 41.46,
+"end": 41.64,
+"type": "word",
+"logprob": 0.0,
+"line": 11
+},
+{
+"text": "I",
+"start": 41.72,
+"end": 41.76,
+"type": "word",
+"logprob": 0.0,
+"line": 11
+},
+{
+"text": "own",
+"start": 41.82,
+"end": 41.94,
+"type": "word",
+"logprob": 0.0,
+"line": 11
+},
+{
+"text": "with",
+"start": 41.98,
+"end": 42.08,
+"type": "word",
+"logprob": 0.0,
+"line": 11
+},
+{
+"text": "rocks.",
+"start": 42.12,
+"end": 42.44,
+"type": "word",
+"logprob": 0.0,
+"line": 11
+},
+{
+"text": "I",
+"start": 42.62,
+"end": 42.66,
+"type": "word",
+"logprob": 0.0,
+"line": 11
+},
+{
+"text": "filled",
+"start": 42.7,
+"end": 42.84,
+"type": "word",
+"logprob": 0.0,
+"line": 11
+},
+{
+"text": "the",
+"start": 42.88,
+"end": 42.94,
+"type": "word",
+"logprob": 0.0,
+"line": 11
+},
+{
+"text": "bathtub",
+"start": 43.0,
+"end": 43.38,
+"type": "word",
+"logprob": 0.0,
+"line": 11
+},
+{
+"text": "with",
+"start": 43.42,
+"end": 43.54,
+"type": "word",
+"logprob": 0.0,
+"line": 11
+},
+{
+"text": "soup.",
+"start": 43.62,
+"end": 43.82,
+"type": "word",
+"logprob": 0.0,
+"line": 11
+},
+{
+"text": "I",
+"start": 43.94,
+"end": 43.98,
+"type": "word",
+"logprob": 0.0,
+"line": 11
+},
+{
+"text": "even",
+"start": 44.04,
+"end": 44.18,
+"type": "word",
+"logprob": 0.0,
+"line": 11
+},
+{
+"text": "tried",
+"start": 44.22,
+"end": 44.44,
+"type": "word",
+"logprob": 0.0,
+"line": 11
+},
+{
+"text": "sitting",
+"start": 44.5,
+"end": 44.74,
+"type": "word",
+"logprob": 0.0,
+"line": 11
+},
+{
+"text": "really,",
+"start": 44.8,
+"end": 45.04,
+"type": "word",
+"logprob": 0.0,
+"line": 11
+},
+{
+"text": "really",
+"start": 45.16,
+"end": 45.36,
+"type": "word",
+"logprob": 0.0,
+"line": 11
+},
+{
+"text": "hard.",
+"start": 45.4,
+"end": 45.72,
+"type": "word",
+"logprob": 0.0,
+"line": 11
+},
+{
+"text": "My",
+"start": 45.82,
+"end": 45.92,
+"type": "word",
+"logprob": 0.0,
+"line": 12
+},
+{
+"text": "best",
+"start": 45.98,
+"end": 46.12,
+"type": "word",
+"logprob": 0.0,
+"line": 12
+},
+{
+"text": "friend,",
+"start": 46.16,
+"end": 46.32,
+"type": "word",
+"logprob": -0.04,
+"line": 12
+},
+{
+"text": "Milo,",
+"start": 46.4,
+"end": 46.66,
+"type": "word",
+"logprob": 0.0,
+"line": 12
+},
+{
+"text": "gave",
+"start": 46.74,
+"end": 46.88,
+"type": "word",
+"logprob": 0.0,
+"line": 12
+},
+{
+"text": "me",
+"start": 46.9,
+"end": 46.98,
+"type": "word",
+"logprob": 0.0,
+"line": 12
+},
+{
+"text": "his",
+"start": 47.02,
+"end": 47.12,
+"type": "word",
+"logprob": 0.0,
+"line": 12
+},
+{
+"text": "bowling",
+"start": 47.18,
+"end": 47.42,
+"type": "word",
+"logprob": 0.0,
+"line": 12
+},
+{
+"text": "ball.",
+"start": 47.48,
+"end": 47.7,
+"type": "word",
+"logprob": 0.0,
+"line": 12
+},
+{
+"text": "He",
+"start": 47.8,
+"end": 47.86,
+"type": "word",
+"logprob": 0.0,
+"line": 12
+},
+{
+"text": "said,",
+"start": 47.92,
+"end": 48.1,
+"type": "word",
+"logprob": 0.0,
+"line": 12
+},
+{
+"text": "\"It's",
+"start": 48.2,
+"end": 48.34,
+"type": "word",
+"logprob": 0.0,
+"line": 12
+},
+{
+"text": "all",
+"start": 48.38,
+"end": 48.46,
+"type": "word",
+"logprob": 0.0,
+"line": 12
+},
+{
+"text": "I've",
+"start": 48.52,
+"end": 48.62,
+"type": "word",
+"logprob": 0.0,
+"line": 12
+},
+{
+"text": "got.\"",
+"start": 48.66,
+"end": 48.86,
+"type": "word",
+"logprob": 0.0,
+"line": 12
+},
+{
+"text": "Then",
+"start": 48.94,
+"end": 49.02,
+"type": "word",
+"logprob": 0.0,
+"line": 13
+},
+{
+"text": "it",
+"start": 49.06,
+"end": 49.1,
+"type": "word",
+"logprob": 0.0,
+"line": 13
+},
+{
+"text": "was",
+"start": 49.14,
+"end": 49.22,
+"type": "word",
+"logprob": 0.0,
+"line": 13
+},
+{
+"text": "ten",
+"start": 49.28,
+"end": 49.46,
+"type": "word",
+"logprob": 0.0,
+"line": 13
+},
+{
+"text": "minutes",
+"start": 49.5,
+"end": 49.74,
+"type": "word",
+"logprob": 0.0,
+"line": 13
+},
+{
+"text": "to",
+"start": 49.78,
+"end": 49.84,
+"type": "word",
+"logprob": 0.0,
+"line": 13
+},
+{
+"text": "midnight,",
+"start": 49.9,
+"end": 50.26,
+"type": "word",
+"logprob": 0.0,
+"line": 13
+},
+{
+"text": "and",
+"start": 50.36,
+"end": 50.42,
+"type": "word",
+"logprob": 0.0,
+"line": 13
+},
+{
+"text": "the",
+"start": 50.44,
+"end": 50.5,
+"type": "word",
+"logprob": 0.0,
+"line": 13
+},
+{
+"text": "ground",
+"start": 50.54,
+"end": 50.8,
+"type": "word",
+"logprob": 0.0,
+"line": 13
+},
+{
+"text": "shook.",
+"start": 50.88,
+"end": 51.06,
+"type": "word",
+"logprob": 0.0,
+"line": 13
+},
+{
+"text": "Boom,",
+"start": 51.12,
+"end": 51.4,
+"type": "word",
+"logprob": 0.0,
+"line": 14
+},
+{
+"text": "boom,",
+"start": 51.54,
+"end": 51.8,
+"type": "word",
+"logprob": 0.0,
+"line": 14
+},
+{
+"text": "boom.",
+"start": 51.94,
+"end": 52.24,
+"type": "word",
+"logprob": 0.0,
+"line": 14
+},
+{
+"text": "The",
+"start": 52.32,
+"end": 52.4,
+"type": "word",
+"logprob": 0.0,
+"line": 15
+},
+{
+"text": "giant",
+"start": 52.44,
+"end": 52.68,
+"type": "word",
+"logprob": 0.0,
+"line": 15
+},
+{
+"text": "was",
+"start": 52.72,
+"end": 52.82,
+"type": "word",
+"logprob": 0.0,
+"line": 15
+},
+{
+"text": "walking.",
+"start": 52.86,
+"end": 53.14,
+"type": "word",
+"logprob": 0.0,
+"line": 15
+},
+{
+"text": "He",
+"start": 53.24,
+"end": 53.32,
+"type": "word",
+"logprob": 0.0,
+"line": 16
+},
+{
+"text": "picked",
+"start": 53.36,
+"end": 53.5,
+"type": "word",
+"logprob": 0.0,
+"line": 16
+},
+{
+"text": "up",
+"start": 53.54,
+"end": 53.6,
+"type": "word",
+"logprob": 0.0,
+"line": 16
+},
+{
+"text": "the",
+"start": 53.64,
+"end": 53.7,
+"type": "word",
+"logprob": 0.0,
+"line": 16
+},
+{
+"text": "bakery,",
+"start": 53.74,
+"end": 54.04,
+"type": "word",
+"logprob": 0.0,
+"line": 16
+},
+{
+"text": "clunk.",
+"start": 54.16,
+"end": 54.38,
+"type": "word",
+"logprob": 0.0,
+"line": 16
+},
+{
+"text": "Mr.",
+"start": 54.48,
+"end": 54.54,
+"type": "word",
+"logprob": 0.0,
+"line": 16
+},
+{
+"text": "Fig's",
+"start": 54.74,
+"end": 54.94,
+"type": "word",
+"logprob": 0.0,
+"line": 16
+},
+{
+"text": "house,",
+"start": 54.98,
+"end": 55.2,
+"type": "word",
+"logprob": 0.0,
+"line": 16
+},
+{
+"text": "Clonk.",
+"start": 55.32,
+"end": 55.6,
+"type": "word",
+"logprob": -0.04,
+"line": 16
+},
+{
+"text": "The",
+"start": 55.7,
+"end": 55.76,
+"type": "word",
+"logprob": 0.0,
+"line": 16
+},
+{
+"text": "mayor's",
+"start": 55.8,
+"end": 56.04,
+"type": "word",
+"logprob": 0.0,
+"line": 16
+},
+{
+"text": "house",
+"start": 56.08,
+"end": 56.26,
+"type": "word",
+"logprob": 0.0,
+"line": 16
+},
+{
+"text": "bent",
+"start": 56.32,
+"end": 56.46,
+"type": "word",
+"logprob": 0.0,
+"line": 16
+},
+{
+"text": "the",
+"start": 56.5,
+"end": 56.58,
+"type": "word",
+"logprob": 0.0,
+"line": 16
+},
+{
+"text": "scale.",
+"start": 56.64,
+"end": 56.94,
+"type": "word",
+"logprob": -0.03,
+"line": 16
+},
+{
+"text": "Then",
+"start": 57.02,
+"end": 57.1,
+"type": "word",
+"logprob": 0.0,
+"line": 17
+},
+{
+"text": "his",
+"start": 57.12,
+"end": 57.22,
+"type": "word",
+"logprob": 0.0,
+"line": 17
+},
+{
+"text": "hand",
+"start": 57.28,
+"end": 57.54,
+"type": "word",
+"logprob": 0.0,
+"line": 17
+},
+{
+"text": "came",
+"start": 57.6,
+"end": 57.74,
+"type": "word",
+"logprob": 0.0,
+"line": 17
+},
+{
+"text": "down",
+"start": 57.8,
+"end": 57.98,
+"type": "word",
+"logprob": 0.0,
+"line": 17
+},
+{
+"text": "for",
+"start": 58.0,
+"end": 58.1,
+"type": "word",
+"logprob": 0.0,
+"line": 17
+},
+{
+"text": "ours.",
+"start": 58.22,
+"end": 58.5,
+"type": "word",
+"logprob": -0.02,
+"line": 17
+},
+{
+"text": "Grandma",
+"start": 58.6,
+"end": 58.94,
+"type": "word",
+"logprob": 0.0,
+"line": 18
+},
+{
+"text": "grabbed",
+"start": 59.0,
+"end": 59.24,
+"type": "word",
+"logprob": 0.0,
+"line": 18
+},
+{
+"text": "my",
+"start": 59.3,
+"end": 59.42,
+"type": "word",
+"logprob": 0.0,
+"line": 18
+},
+{
+"text": "hand.",
+"start": 59.48,
+"end": 59.76,
+"type": "word",
+"logprob": 0.0,
+"line": 18
+},
+{
+"text": "Waffles",
+"start": 59.88,
+"end": 60.18,
+"type": "word",
+"logprob": 0.0,
+"line": 18
+},
+{
+"text": "hid",
+"start": 60.22,
+"end": 60.32,
+"type": "word",
+"logprob": 0.0,
+"line": 18
+},
+{
+"text": "in",
+"start": 60.36,
+"end": 60.42,
+"type": "word",
+"logprob": 0.0,
+"line": 18
+},
+{
+"text": "the",
+"start": 60.44,
+"end": 60.52,
+"type": "word",
+"logprob": 0.0,
+"line": 18
+},
+{
+"text": "soup.",
+"start": 60.58,
+"end": 60.76,
+"type": "word",
+"logprob": 0.0,
+"line": 18
+},
+{
+"text": "Our",
+"start": 60.92,
+"end": 61.04,
+"type": "word",
+"logprob": 0.0,
+"line": 19
+},
+{
+"text": "house",
+"start": 61.08,
+"end": 61.28,
+"type": "word",
+"logprob": 0.0,
+"line": 19
+},
+{
+"text": "went",
+"start": 61.32,
+"end": 61.44,
+"type": "word",
+"logprob": 0.0,
+"line": 19
+},
+{
+"text": "on",
+"start": 61.48,
+"end": 61.56,
+"type": "word",
+"logprob": 0.0,
+"line": 19
+},
+{
+"text": "the",
+"start": 61.58,
+"end": 61.66,
+"type": "word",
+"logprob": 0.0,
+"line": 19
+},
+{
+"text": "scale,",
+"start": 61.72,
+"end": 61.96,
+"type": "word",
+"logprob": 0.0,
+"line": 19
+},
+{
+"text": "and",
+"start": 62.02,
+"end": 62.08,
+"type": "word",
+"logprob": 0.0,
+"line": 19
+},
+{
+"text": "the",
+"start": 62.12,
+"end": 62.18,
+"type": "word",
+"logprob": 0.0,
+"line": 19
+},
+{
+"text": "needle",
+"start": 62.22,
+"end": 62.44,
+"type": "word",
+"logprob": 0.0,
+"line": 19
+},
+{
+"text": "barely",
+"start": 62.48,
+"end": 62.74,
+"type": "word",
+"logprob": 0.0,
+"line": 19
+},
+{
+"text": "moved.",
+"start": 62.8,
+"end": 63.06,
+"type": "word",
+"logprob": -0.01,
+"line": 19
+},
+{
+"text": "Lightest.",
+"start": 63.14,
+"end": 63.52,
+"type": "word",
+"logprob": 0.0,
+"line": 20
+},
+{
+"text": "The",
+"start": 63.62,
+"end": 63.68,
+"type": "word",
+"logprob": 0.0,
+"line": 21
+},
+{
+"text": "giant",
+"start": 63.74,
+"end": 64.0,
+"type": "word",
+"logprob": 0.0,
+"line": 21
+},
+{
+"text": "took",
+"start": 64.019,
+"end": 64.12,
+"type": "word",
+"logprob": 0.0,
+"line": 21
+},
+{
+"text": "a",
+"start": 64.14,
+"end": 64.18,
+"type": "word",
+"logprob": 0.0,
+"line": 21
+},
+{
+"text": "deep",
+"start": 64.22,
+"end": 64.36,
+"type": "word",
+"logprob": 0.0,
+"line": 21
+},
+{
+"text": "breath,",
+"start": 64.4,
+"end": 64.62,
+"type": "word",
+"logprob": 0.0,
+"line": 21
+},
+{
+"text": "and",
+"start": 64.7,
+"end": 64.76,
+"type": "word",
+"logprob": 0.0,
+"line": 21
+},
+{
+"text": "our",
+"start": 64.8,
+"end": 64.9,
+"type": "word",
+"logprob": 0.0,
+"line": 21
+},
+{
+"text": "curtains",
+"start": 64.94,
+"end": 65.22,
+"type": "word",
+"logprob": 0.0,
+"line": 21
+},
+{
+"text": "started",
+"start": 65.26,
+"end": 65.5,
+"type": "word",
+"logprob": 0.0,
+"line": 21
+},
+{
+"text": "pulling",
+"start": 65.54,
+"end": 65.78,
+"type": "word",
+"logprob": 0.0,
+"line": 21
+},
+{
+"text": "toward",
+"start": 65.82,
+"end": 65.98,
+"type": "word",
+"logprob": 0.0,
+"line": 21
+},
+{
+"text": "the",
+"start": 66.0,
+"end": 66.06,
+"type": "word",
+"logprob": 0.0,
+"line": 21
+},
+{
+"text": "window,",
+"start": 66.1,
+"end": 66.4,
+"type": "word",
+"logprob": -0.03,
+"line": 21
+},
+{
+"text": "and",
+"start": 66.52,
+"end": 66.58,
+"type": "word",
+"logprob": 0.0,
+"line": 22
+},
+{
+"text": "I",
+"start": 66.66,
+"end": 66.7,
+"type": "word",
+"logprob": 0.0,
+"line": 22
+},
+{
+"text": "did",
+"start": 66.72,
+"end": 66.82,
+"type": "word",
+"logprob": 0.0,
+"line": 22
+},
+{
+"text": "the",
+"start": 66.86,
+"end": 66.92,
+"type": "word",
+"logprob": 0.0,
+"line": 22
+},
+{
+"text": "only",
+"start": 66.98,
+"end": 67.12,
+"type": "word",
+"logprob": 0.0,
+"line": 22
+},
+{
+"text": "thing",
+"start": 67.16,
+"end": 67.26,
+"type": "word",
+"logprob": 0.0,
+"line": 22
+},
+{
+"text": "I",
+"start": 67.32,
+"end": 67.36,
+"type": "word",
+"logprob": 0.0,
+"line": 22
+},
+{
+"text": "could",
+"start": 67.38,
+"end": 67.48,
+"type": "word",
+"logprob": 0.0,
+"line": 22
+},
+{
+"text": "think",
+"start": 67.52,
+"end": 67.68,
+"type": "word",
+"logprob": 0.0,
+"line": 22
+},
+{
+"text": "of.",
+"start": 67.76,
+"end": 67.88,
+"type": "word",
+"logprob": 0.0,
+"line": 22
+},
+{
+"text": "I",
+"start": 67.98,
+"end": 68.04,
+"type": "word",
+"logprob": 0.0,
+"line": 22
+},
+{
+"text": "threw",
+"start": 68.08,
+"end": 68.24,
+"type": "word",
+"logprob": 0.0,
+"line": 22
+},
+{
+"text": "that",
+"start": 68.3,
+"end": 68.4,
+"type": "word",
+"logprob": 0.0,
+"line": 22
+},
+{
+"text": "window",
+"start": 68.44,
+"end": 68.66,
+"type": "word",
+"logprob": 0.0,
+"line": 22
+},
+{
+"text": "open",
+"start": 68.72,
+"end": 68.88,
+"type": "word",
+"logprob": 0.0,
+"line": 22
+},
+{
+"text": "and",
+"start": 68.9,
+"end": 68.98,
+"type": "word",
+"logprob": 0.0,
+"line": 22
+},
+{
+"text": "screamed,",
+"start": 69.04,
+"end": 69.26,
+"type": "word",
+"logprob": 0.0,
+"line": 22
+},
+{
+"text": "\"Everybody,",
+"start": 69.34,
+"end": 69.84,
+"type": "word",
+"logprob": 0.0,
+"line": 22
+},
+{
+"text": "get",
+"start": 69.94,
+"end": 70.04,
+"type": "word",
+"logprob": 0.0,
+"line": 22
+},
+{
+"text": "in",
+"start": 70.1,
+"end": 70.16,
+"type": "word",
+"logprob": 0.0,
+"line": 22
+},
+{
+"text": "our",
+"start": 70.22,
+"end": 70.32,
+"type": "word",
+"logprob": 0.0,
+"line": 22
+},
+{
+"text": "house!\"",
+"start": 70.38,
+"end": 70.68,
+"type": "word",
+"logprob": -0.05,
+"line": 22
+},
+{
+"text": "Nobody",
+"start": 70.82,
+"end": 71.08,
+"type": "word",
+"logprob": 0.0,
+"line": 23
+},
+{
+"text": "moved.",
+"start": 71.16,
+"end": 71.42,
+"type": "word",
+"logprob": 0.0,
+"line": 23
+},
+{
+"text": "Every",
+"start": 71.56,
+"end": 71.7,
+"type": "word",
+"logprob": 0.0,
+"line": 23
+},
+{
+"text": "door",
+"start": 71.78,
+"end": 71.92,
+"type": "word",
+"logprob": 0.0,
+"line": 23
+},
+{
+"text": "on",
+"start": 71.96,
+"end": 72.0,
+"type": "word",
+"logprob": 0.0,
+"line": 23
+},
+{
+"text": "the",
+"start": 72.04,
+"end": 72.1,
+"type": "word",
+"logprob": 0.0,
+"line": 23
+},
+{
+"text": "street",
+"start": 72.14,
+"end": 72.32,
+"type": "word",
+"logprob": 0.0,
+"line": 23
+},
+{
+"text": "stayed",
+"start": 72.38,
+"end": 72.54,
+"type": "word",
+"logprob": 0.0,
+"line": 23
+},
+{
+"text": "locked.",
+"start": 72.6,
+"end": 72.86,
+"type": "word",
+"logprob": 0.0,
+"line": 23
+},
+{
+"text": "Then",
+"start": 72.96,
+"end": 73.08,
+"type": "word",
+"logprob": 0.0,
+"line": 24
+},
+{
+"text": "Milo's",
+"start": 73.12,
+"end": 73.48,
+"type": "word",
+"logprob": 0.0,
+"line": 24
+},
+{
+"text": "door",
+"start": 73.52,
+"end": 73.68,
+"type": "word",
+"logprob": 0.0,
+"line": 24
+},
+{
+"text": "opened.",
+"start": 73.76,
+"end": 74.02,
+"type": "word",
+"logprob": 0.0,
+"line": 24
+},
+{
+"text": "He",
+"start": 74.1,
+"end": 74.2,
+"type": "word",
+"logprob": 0.0,
+"line": 24
+},
+{
+"text": "ran",
+"start": 74.26,
+"end": 74.44,
+"type": "word",
+"logprob": 0.0,
+"line": 24
+},
+{
+"text": "in.",
+"start": 74.52,
+"end": 74.66,
+"type": "word",
+"logprob": -0.17,
+"line": 24
+},
+{
+"text": "Then",
+"start": 74.78,
+"end": 74.86,
+"type": "word",
+"logprob": 0.0,
+"line": 24
+},
+{
+"text": "his",
+"start": 74.9,
+"end": 75.0,
+"type": "word",
+"logprob": 0.0,
+"line": 24
+},
+{
+"text": "mom,",
+"start": 75.06,
+"end": 75.32,
+"type": "word",
+"logprob": -0.01,
+"line": 24
+},
+{
+"text": "then",
+"start": 75.46,
+"end": 75.58,
+"type": "word",
+"logprob": 0.0,
+"line": 24
+},
+{
+"text": "the",
+"start": 75.6,
+"end": 75.68,
+"type": "word",
+"logprob": 0.0,
+"line": 24
+},
+{
+"text": "baker,",
+"start": 75.72,
+"end": 75.96,
+"type": "word",
+"logprob": 0.0,
+"line": 24
+},
+{
+"text": "still",
+"start": 76.14,
+"end": 76.3,
+"type": "word",
+"logprob": 0.0,
+"line": 24
+},
+{
+"text": "holding",
+"start": 76.32,
+"end": 76.54,
+"type": "word",
+"logprob": 0.0,
+"line": 24
+},
+{
+"text": "a",
+"start": 76.56,
+"end": 76.6,
+"type": "word",
+"logprob": 0.0,
+"line": 24
+},
+{
+"text": "loaf,",
+"start": 76.66,
+"end": 76.88,
+"type": "word",
+"logprob": -0.06,
+"line": 24
+},
+{
+"text": "then",
+"start": 76.96,
+"end": 77.06,
+"type": "word",
+"logprob": 0.0,
+"line": 24
+},
+{
+"text": "Mr.",
+"start": 77.1,
+"end": 77.3,
+"type": "word",
+"logprob": 0.0,
+"line": 24
+},
+{
+"text": "Fig,",
+"start": 77.38,
+"end": 77.62,
+"type": "word",
+"logprob": -0.13,
+"line": 24
+},
+{
+"text": "pushing",
+"start": 77.7,
+"end": 77.94,
+"type": "word",
+"logprob": 0.0,
+"line": 24
+},
+{
+"text": "his",
+"start": 77.96,
+"end": 78.06,
+"type": "word",
+"logprob": 0.0,
+"line": 24
+},
+{
+"text": "piano,",
+"start": 78.1,
+"end": 78.46,
+"type": "word",
+"logprob": 0.0,
+"line": 24
+},
+{
+"text": "then",
+"start": 78.6,
+"end": 78.68,
+"type": "word",
+"logprob": 0.0,
+"line": 24
+},
+{
+"text": "the",
+"start": 78.72,
+"end": 78.78,
+"type": "word",
+"logprob": 0.0,
+"line": 24
+},
+{
+"text": "whole",
+"start": 78.82,
+"end": 78.98,
+"type": "word",
+"logprob": 0.0,
+"line": 24
+},
+{
+"text": "street.",
+"start": 79.08,
+"end": 79.36,
+"type": "word",
+"logprob": 0.0,
+"line": 24
+},
+{
+"text": "The",
+"start": 79.46,
+"end": 79.52,
+"type": "word",
+"logprob": 0.0,
+"line": 24
+},
+{
+"text": "mayor",
+"start": 79.56,
+"end": 79.78,
+"type": "word",
+"logprob": 0.0,
+"line": 24
+},
+{
+"text": "came",
+"start": 79.86,
+"end": 80.06,
+"type": "word",
+"logprob": 0.0,
+"line": 24
+},
+{
+"text": "last,",
+"start": 80.12,
+"end": 80.4,
+"type": "word",
+"logprob": -0.01,
+"line": 24
+},
+{
+"text": "down",
+"start": 80.58,
+"end": 80.78,
+"type": "word",
+"logprob": 0.0,
+"line": 24
+},
+{
+"text": "our",
+"start": 80.82,
+"end": 80.92,
+"type": "word",
+"logprob": 0.0,
+"line": 24
+},
+{
+"text": "chimney.",
+"start": 80.98,
+"end": 81.26,
+"type": "word",
+"logprob": 0.0,
+"line": 24
+},
+{
+"text": "We",
+"start": 81.38,
+"end": 81.44,
+"type": "word",
+"logprob": 0.0,
+"line": 25
+},
+{
+"text": "were",
+"start": 81.46,
+"end": 81.58,
+"type": "word",
+"logprob": 0.0,
+"line": 25
+},
+{
+"text": "squished",
+"start": 81.62,
+"end": 81.9,
+"type": "word",
+"logprob": 0.0,
+"line": 25
+},
+{
+"text": "so",
+"start": 82.06,
+"end": 82.2,
+"type": "word",
+"logprob": 0.0,
+"line": 25
+},
+{
+"text": "tight,",
+"start": 82.24,
+"end": 82.46,
+"type": "word",
+"logprob": 0.0,
+"line": 25
+},
+{
+"text": "I",
+"start": 82.64,
+"end": 82.68,
+"type": "word",
+"logprob": 0.0,
+"line": 25
+},
+{
+"text": "could",
+"start": 82.7,
+"end": 82.8,
+"type": "word",
+"logprob": 0.0,
+"line": 25
+},
+{
+"text": "hear",
+"start": 82.84,
+"end": 82.98,
+"type": "word",
+"logprob": 0.0,
+"line": 25
+},
+{
+"text": "everybody's",
+"start": 83.04,
+"end": 83.42,
+"type": "word",
+"logprob": 0.0,
+"line": 25
+},
+{
+"text": "heartbeat.",
+"start": 83.44,
+"end": 83.82,
+"type": "word",
+"logprob": 0.0,
+"line": 25
+},
+{
+"text": "Grandma",
+"start": 83.92,
+"end": 84.28,
+"type": "word",
+"logprob": 0.0,
+"line": 26
+},
+{
+"text": "whispered,",
+"start": 84.32,
+"end": 84.66,
+"type": "word",
+"logprob": 0.0,
+"line": 26
+},
+{
+"text": "\"Told",
+"start": 84.76,
+"end": 85.04,
+"type": "word",
+"logprob": 0.0,
+"line": 26
+},
+{
+"text": "you,",
+"start": 85.1,
+"end": 85.2,
+"type": "word",
+"logprob": -0.03,
+"line": 26
+},
+{
+"text": "only",
+"start": 85.36,
+"end": 85.54,
+"type": "word",
+"logprob": 0.0,
+"line": 26
+},
+{
+"text": "as",
+"start": 85.58,
+"end": 85.66,
+"type": "word",
+"logprob": 0.0,
+"line": 26
+},
+{
+"text": "heavy",
+"start": 85.7,
+"end": 85.9,
+"type": "word",
+"logprob": 0.0,
+"line": 26
+},
+{
+"text": "as",
+"start": 85.94,
+"end": 86.0,
+"type": "word",
+"logprob": 0.0,
+"line": 26
+},
+{
+"text": "who's",
+"start": 86.04,
+"end": 86.22,
+"type": "word",
+"logprob": 0.0,
+"line": 26
+},
+{
+"text": "inside.\"",
+"start": 86.28,
+"end": 86.76,
+"type": "word",
+"logprob": 0.0,
+"line": 26
+},
+{
+"text": "The",
+"start": 86.86,
+"end": 86.92,
+"type": "word",
+"logprob": 0.0,
+"line": 27
+},
+{
+"text": "needle",
+"start": 86.96,
+"end": 87.16,
+"type": "word",
+"logprob": 0.0,
+"line": 27
+},
+{
+"text": "dropped",
+"start": 87.22,
+"end": 87.6,
+"type": "word",
+"logprob": 0.0,
+"line": 27
+},
+{
+"text": "and",
+"start": 87.64,
+"end": 87.72,
+"type": "word",
+"logprob": -0.16,
+"line": 27
+},
+{
+"text": "dropped",
+"start": 87.78,
+"end": 88.16,
+"type": "word",
+"logprob": 0.0,
+"line": 27
+},
+{
+"text": "and",
+"start": 88.2,
+"end": 88.3,
+"type": "word",
+"logprob": -0.18,
+"line": 27
+},
+{
+"text": "slammed",
+"start": 88.38,
+"end": 88.66,
+"type": "word",
+"logprob": 0.0,
+"line": 27
+},
+{
+"text": "to",
+"start": 88.7,
+"end": 88.74,
+"type": "word",
+"logprob": 0.0,
+"line": 27
+},
+{
+"text": "the",
+"start": 88.76,
+"end": 88.82,
+"type": "word",
+"logprob": 0.0,
+"line": 27
+},
+{
+"text": "bottom.",
+"start": 88.86,
+"end": 89.14,
+"type": "word",
+"logprob": 0.0,
+"line": 27
+},
+{
+"text": "Our",
+"start": 89.24,
+"end": 89.32,
+"type": "word",
+"logprob": 0.0,
+"line": 28
+},
+{
+"text": "tiny",
+"start": 89.38,
+"end": 89.62,
+"type": "word",
+"logprob": 0.0,
+"line": 28
+},
+{
+"text": "house",
+"start": 89.68,
+"end": 89.88,
+"type": "word",
+"logprob": 0.0,
+"line": 28
+},
+{
+"text": "was",
+"start": 89.92,
+"end": 90.0,
+"type": "word",
+"logprob": 0.0,
+"line": 28
+},
+{
+"text": "the",
+"start": 90.02,
+"end": 90.08,
+"type": "word",
+"logprob": 0.0,
+"line": 28
+},
+{
+"text": "heaviest",
+"start": 90.12,
+"end": 90.4,
+"type": "word",
+"logprob": 0.0,
+"line": 28
+},
+{
+"text": "house",
+"start": 90.44,
+"end": 90.62,
+"type": "word",
+"logprob": 0.0,
+"line": 28
+},
+{
+"text": "in",
+"start": 90.66,
+"end": 90.74,
+"type": "word",
+"logprob": 0.0,
+"line": 28
+},
+{
+"text": "town,",
+"start": 90.78,
+"end": 91.08,
+"type": "word",
+"logprob": 0.0,
+"line": 28
+},
+{
+"text": "and",
+"start": 91.2,
+"end": 91.28,
+"type": "word",
+"logprob": 0.0,
+"line": 28
+},
+{
+"text": "every",
+"start": 91.34,
+"end": 91.5,
+"type": "word",
+"logprob": 0.0,
+"line": 28
+},
+{
+"text": "other",
+"start": 91.56,
+"end": 91.68,
+"type": "word",
+"logprob": 0.0,
+"line": 28
+},
+{
+"text": "house",
+"start": 91.74,
+"end": 91.92,
+"type": "word",
+"logprob": 0.0,
+"line": 28
+},
+{
+"text": "was",
+"start": 91.96,
+"end": 92.06,
+"type": "word",
+"logprob": 0.0,
+"line": 28
+},
+{
+"text": "empty.",
+"start": 92.1,
+"end": 92.34,
+"type": "word",
+"logprob": 0.0,
+"line": 28
+},
+{
+"text": "The",
+"start": 92.44,
+"end": 92.5,
+"type": "word",
+"logprob": 0.0,
+"line": 29
+},
+{
+"text": "giant",
+"start": 92.56,
+"end": 92.84,
+"type": "word",
+"logprob": 0.0,
+"line": 29
+},
+{
+"text": "blew,",
+"start": 92.92,
+"end": 93.18,
+"type": "word",
+"logprob": 0.0,
+"line": 29
+},
+{
+"text": "and",
+"start": 93.3,
+"end": 93.38,
+"type": "word",
+"logprob": 0.0,
+"line": 29
+},
+{
+"text": "Mr.",
+"start": 93.42,
+"end": 93.48,
+"type": "word",
+"logprob": 0.0,
+"line": 29
+},
+{
+"text": "Fig's",
+"start": 93.7,
+"end": 93.92,
+"type": "word",
+"logprob": 0.0,
+"line": 29
+},
+{
+"text": "empty",
+"start": 93.96,
+"end": 94.14,
+"type": "word",
+"logprob": 0.0,
+"line": 29
+},
+{
+"text": "house",
+"start": 94.2,
+"end": 94.4,
+"type": "word",
+"logprob": 0.0,
+"line": 29
+},
+{
+"text": "sailed",
+"start": 94.46,
+"end": 94.74,
+"type": "word",
+"logprob": 0.0,
+"line": 29
+},
+{
+"text": "off",
+"start": 94.8,
+"end": 94.96,
+"type": "word",
+"logprob": 0.0,
+"line": 29
+},
+{
+"text": "into",
+"start": 94.98,
+"end": 95.12,
+"type": "word",
+"logprob": 0.0,
+"line": 29
+},
+{
+"text": "the",
+"start": 95.16,
+"end": 95.22,
+"type": "word",
+"logprob": 0.0,
+"line": 29
+},
+{
+"text": "fireworks.",
+"start": 95.26,
+"end": 95.78,
+"type": "word",
+"logprob": 0.0,
+"line": 29
+},
+{
+"text": "Nobody",
+"start": 95.94,
+"end": 96.28,
+"type": "word",
+"logprob": 0.0,
+"line": 29
+},
+{
+"text": "was",
+"start": 96.32,
+"end": 96.42,
+"type": "word",
+"logprob": 0.0,
+"line": 29
+},
+{
+"text": "in",
+"start": 96.46,
+"end": 96.52,
+"type": "word",
+"logprob": 0.0,
+"line": 29
+},
+{
+"text": "it.",
+"start": 96.56,
+"end": 96.66,
+"type": "word",
+"logprob": 0.0,
+"line": 29
+},
+{
+"text": "Then",
+"start": 96.76,
+"end": 96.86,
+"type": "word",
+"logprob": 0.0,
+"line": 30
+},
+{
+"text": "the",
+"start": 96.88,
+"end": 96.96,
+"type": "word",
+"logprob": 0.0,
+"line": 30
+},
+{
+"text": "giant",
+"start": 97.0,
+"end": 97.28,
+"type": "word",
+"logprob": 0.0,
+"line": 30
+},
+{
+"text": "leaned",
+"start": 97.32,
+"end": 97.52,
+"type": "word",
+"logprob": 0.0,
+"line": 30
+},
+{
+"text": "down",
+"start": 97.56,
+"end": 97.74,
+"type": "word",
+"logprob": 0.0,
+"line": 30
+},
+{
+"text": "to",
+"start": 97.78,
+"end": 97.86,
+"type": "word",
+"logprob": 0.0,
+"line": 30
+},
+{
+"text": "our",
+"start": 97.9,
+"end": 98.0,
+"type": "word",
+"logprob": 0.0,
+"line": 30
+},
+{
+"text": "window",
+"start": 98.04,
+"end": 98.36,
+"type": "word",
+"logprob": 0.0,
+"line": 30
+},
+{
+"text": "and",
+"start": 98.4,
+"end": 98.52,
+"type": "word",
+"logprob": 0.0,
+"line": 30
+},
+{
+"text": "smiled,",
+"start": 98.6,
+"end": 99.02,
+"type": "word",
+"logprob": 0.0,
+"line": 30
+},
+{
+"text": "like",
+"start": 99.14,
+"end": 99.26,
+"type": "word",
+"logprob": 0.0,
+"line": 30
+},
+{
+"text": "he'd",
+"start": 99.28,
+"end": 99.38,
+"type": "word",
+"logprob": 0.0,
+"line": 30
+},
+{
+"text": "waited",
+"start": 99.42,
+"end": 99.6,
+"type": "word",
+"logprob": 0.0,
+"line": 30
+},
+{
+"text": "a",
+"start": 99.64,
+"end": 99.68,
+"type": "word",
+"logprob": -0.25,
+"line": 30
+},
+{
+"text": "hundred",
+"start": 99.72,
+"end": 100.0,
+"type": "word",
+"logprob": -0.01,
+"line": 30
+},
+{
+"text": "years",
+"start": 100.06,
+"end": 100.3,
+"type": "word",
+"logprob": 0.0,
+"line": 30
+},
+{
+"text": "for",
+"start": 100.32,
+"end": 100.4,
+"type": "word",
+"logprob": 0.0,
+"line": 30
+},
+{
+"text": "somebody",
+"start": 100.44,
+"end": 100.66,
+"type": "word",
+"logprob": 0.0,
+"line": 30
+},
+{
+"text": "to",
+"start": 100.68,
+"end": 100.74,
+"type": "word",
+"logprob": 0.0,
+"line": 30
+},
+{
+"text": "open",
+"start": 100.8,
+"end": 100.92,
+"type": "word",
+"logprob": 0.0,
+"line": 30
+},
+{
+"text": "their",
+"start": 100.96,
+"end": 101.08,
+"type": "word",
+"logprob": 0.0,
+"line": 30
+},
+{
+"text": "door.",
+"start": 101.12,
+"end": 101.34,
+"type": "word",
+"logprob": 0.0,
+"line": 30
+},
+{
+"text": "Now,",
+"start": 101.48,
+"end": 101.7,
+"type": "word",
+"logprob": 0.0,
+"line": 31
+},
+{
+"text": "every",
+"start": 101.9,
+"end": 102.08,
+"type": "word",
+"logprob": 0.0,
+"line": 31
+},
+{
+"text": "New",
+"start": 102.14,
+"end": 102.24,
+"type": "word",
+"logprob": 0.0,
+"line": 31
+},
+{
+"text": "Year's",
+"start": 102.28,
+"end": 102.48,
+"type": "word",
+"logprob": 0.0,
+"line": 31
+},
+{
+"text": "Eve,",
+"start": 102.56,
+"end": 102.72,
+"type": "word",
+"logprob": 0.0,
+"line": 31
+},
+{
+"text": "the",
+"start": 102.84,
+"end": 102.92,
+"type": "word",
+"logprob": 0.0,
+"line": 31
+},
+{
+"text": "whole",
+"start": 102.96,
+"end": 103.16,
+"type": "word",
+"logprob": 0.0,
+"line": 31
+},
+{
+"text": "town",
+"start": 103.22,
+"end": 103.58,
+"type": "word",
+"logprob": 0.0,
+"line": 31
+},
+{
+"text": "squeezes",
+"start": 103.66,
+"end": 104.06,
+"type": "word",
+"logprob": 0.0,
+"line": 31
+},
+{
+"text": "into",
+"start": 104.1,
+"end": 104.28,
+"type": "word",
+"logprob": 0.0,
+"line": 31
+},
+{
+"text": "one",
+"start": 104.32,
+"end": 104.44,
+"type": "word",
+"logprob": 0.0,
+"line": 31
+},
+{
+"text": "house",
+"start": 104.5,
+"end": 104.8,
+"type": "word",
+"logprob": 0.0,
+"line": 31
+},
+{
+"text": "because...",
+"start": 104.92,
+"end": 105.34,
+"type": "word",
+"logprob": -0.42,
+"line": 31
+}
+],
+"lines": [
+{
+"line": 0,
+"text": "In this town, on New Year's Eve, a giant weighs every house, and the lightest one gets blown away.",
+"start": 0.06,
+"end": 4.62
+},
+{
+"line": 1,
+"text": "He sets them on his scale, one by one, like apples at the store. The lightest house, he blows into the sky. Nobody ever sees it again.",
+"start": 4.72,
+"end": 10.6
+},
+{
+"line": 2,
+"text": "So all December, everybody makes their house heavy.",
+"start": 10.76,
+"end": 12.86
+},
+{
+"line": 3,
+"text": "The baker fills his basement with bread. Old bread. Bread you could build a wall with.",
+"start": 12.94,
+"end": 16.3
+},
+{
+"line": 4,
+"text": "Mr. Fig bought a piano he can't play. He just sits on it.",
+"start": 16.379,
+"end": 19.16
+},
+{
+"line": 5,
+"text": "The mayor's house is so heavy, the front door sank into the ground. He climbs in through the chimney.",
+"start": 19.2,
+"end": 23.06
+},
+{
+"line": 6,
+"text": "And on the big night, everybody locks their door and hopes it isn't them.",
+"start": 23.18,
+"end": 25.82
+},
+{
+"line": 7,
+"text": "Then there's our house. Just me and my grandma. Two rooms, one couch, and a dog named Waffles who weighs about as much as a sandwich.",
+"start": 25.92,
+"end": 32.08
+},
+{
+"line": 8,
+"text": "Grandma never worries. She always says, \"A house is only as heavy as who's inside it.\"",
+"start": 32.2,
+"end": 35.34
+},
+{
+"line": 9,
+"text": "This year, everyone says ours is the lightest. Kids at school started saying goodbye to me. Early.",
+"start": 35.42,
+"end": 39.64
+},
+{
+"line": 10,
+"text": "So I tried everything.",
+"start": 39.76,
+"end": 40.62
+},
+{
+"line": 11,
+"text": "I filled every sock I own with rocks. I filled the bathtub with soup. I even tried sitting really, really hard.",
+"start": 40.78,
+"end": 45.72
+},
+{
+"line": 12,
+"text": "My best friend Milo gave me his bowling ball. He said, \"It's all I've got.\"",
+"start": 45.82,
+"end": 48.86
+},
+{
+"line": 13,
+"text": "Then it was ten minutes to midnight, and the ground shook.",
+"start": 48.94,
+"end": 51.06
+},
+{
+"line": 14,
+"text": "Boom. Boom. Boom.",
+"start": 51.12,
+"end": 52.24
+},
+{
+"line": 15,
+"text": "The giant was walking.",
+"start": 52.32,
+"end": 53.14
+},
+{
+"line": 16,
+"text": "He picked up the bakery. Clunk. Mr. Fig's house. Clonk. The mayor's house bent the scale.",
+"start": 53.24,
+"end": 56.94
+},
+{
+"line": 17,
+"text": "Then his hand came down for ours.",
+"start": 57.02,
+"end": 58.5
+},
+{
+"line": 18,
+"text": "Grandma grabbed my hand. Waffles hid in the soup.",
+"start": 58.6,
+"end": 60.76
+},
+{
+"line": 19,
+"text": "Our house went on the scale, and the needle barely moved.",
+"start": 60.92,
+"end": 63.06
+},
+{
+"line": 20,
+"text": "Lightest.",
+"start": 63.14,
+"end": 63.52
+},
+{
+"line": 21,
+"text": "The giant took a deep breath, and our curtains started pulling toward the window.",
+"start": 63.62,
+"end": 66.4
+},
+{
+"line": 22,
+"text": "And I did the only thing I could think of. I threw that window open and screamed, \"Everybody! Get in our house!\"",
+"start": 66.52,
+"end": 70.68
+},
+{
+"line": 23,
+"text": "Nobody moved. Every door on the street stayed locked.",
+"start": 70.82,
+"end": 72.86
+},
+{
+"line": 24,
+"text": "Then Milo's door opened. He ran in. Then his mom. Then the baker, still holding a loaf. Then Mr. Fig, pushing his piano. Then the whole street. The mayor came last, down our chimney.",
+"start": 72.96,
+"end": 81.26
+},
+{
+"line": 25,
+"text": "We were squished so tight, I could hear everybody's heartbeat.",
+"start": 81.38,
+"end": 83.82
+},
+{
+"line": 26,
+"text": "Grandma whispered, \"Told you. Only as heavy as who's inside.\"",
+"start": 83.92,
+"end": 86.76
+},
+{
+"line": 27,
+"text": "The needle dropped. And dropped. And slammed to the bottom.",
+"start": 86.86,
+"end": 89.14
+},
+{
+"line": 28,
+"text": "Our tiny house was the heaviest house in town. And every other house was empty.",
+"start": 89.24,
+"end": 92.34
+},
+{
+"line": 29,
+"text": "The giant blew, and Mr. Fig's empty house sailed off into the fireworks. Nobody was in it.",
+"start": 92.44,
+"end": 96.66
+},
+{
+"line": 30,
+"text": "Then the giant leaned down to our window and smiled, like he'd waited a hundred years for somebody to open their door.",
+"start": 96.76,
+"end": 101.34
+},
+{
+"line": 31,
+"text": "Now, every New Year's Eve, the whole town squeezes into one house. Because",
+"start": 101.48,
+"end": 105.34
+}
+]
+}
