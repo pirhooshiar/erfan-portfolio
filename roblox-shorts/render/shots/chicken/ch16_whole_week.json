@@ -18,7 +18,7 @@
    "hold": "theo.Head",
    "grip": [
     0,
-    0.9,
+    0.96,
     0
    ],
    "gripRot": [
@@ -120,7 +120,7 @@
    "hold": "nova.Head",
    "grip": [
     0,
-    0.9,
+    0.96,
     0
    ],
    "gripRot": [
@@ -222,7 +222,7 @@
    "hold": "zack.Head",
    "grip": [
     0,
-    0.9,
+    0.96,
     0
    ],
    "gripRot": [
@@ -324,7 +324,7 @@
    "hold": "leo.Head",
    "grip": [
     0,
-    0.9,
+    0.96,
     0
    ],
    "gripRot": [
@@ -426,7 +426,7 @@
    "hold": "nova_royal.Head",
    "grip": [
     0,
-    0.9,
+    0.96,
     0
    ],
    "gripRot": [

@@ -14,7 +14,7 @@ CUTS = [("ch01_boy_chicken", 0, None), ("ch02_girl_chicken", 3, None), ("ch03_bo
         ("ch11_g", 33, "sa11"), ("ch12_like", 39, "sa13"), ("ch13_losers", 44, None), ("ch14_chickens", 47, None), ("ch15_every_video", 48, None),
         ("ch16_whole_week", 51, None), ("ch17_zero", 55, "sa16"), ("ch18_feathers", 61, None)]
 WORDS = {"sa06": {23: 13}, "sa10": {34: 28}, "sa11": {40: 34}, "sa16": {72: 58, 74: 60}}  # old word index -> new word index
-PARTS = (("chk_hood", "Head", [0, 0.9, 0], 1.16), ("chk_body", "Torso", [0, 0, 0], 1.04), ("chk_wing", "LeftArm", [0, 0, 0], 1), ("chk_wing", "RightArm", [0, 0, 0], 1),
+PARTS = (("chk_hood", "Head", [0, 0.96, 0], 1.16), ("chk_body", "Torso", [0, 0, 0], 1.04), ("chk_wing", "LeftArm", [0, 0, 0], 1), ("chk_wing", "RightArm", [0, 0, 0], 1),
          ("chk_leg", "LeftLeg", [0, -0.22, 0], 1), ("chk_leg", "RightLeg", [0, -0.22, 0], 1))
 def suit(a): return [{"id": f"{a}_{n}{i}", "asset": f"bvg/{n}", "free": True, "hold": f"{a}.{p}", "grip": g, "gripRot": [0, 0, 0], "size": z} for i, (n, p, g, z) in enumerate(PARTS)]
 def puff(t, pos, n=60, sp=7, life=1.0): return {"t": t, "pos": pos, "color": "#ffffff", "n": n, "size": 0.42, "spread": sp, "life": life}

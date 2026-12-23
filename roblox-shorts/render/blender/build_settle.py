@@ -85,43 +85,45 @@ def _feather():
 
 def chk_hood(root):  # origin = head centre, front = -Y: a chicken head worn as a hat, face stays open
     w, r, b, e = _feather()
-    sphere("Dome", 1.02, (0, 0.12, 0.62), w, root, scale=(1, 0.98, 0.86), segs=36)
+    sphere("Dome", 1.08, (0, 0.02, 0.76), w, root, scale=(1.06, 1.24, 0.84), segs=36)
     for x in (-1, 1):
         sphere(f"Cheek{x}", 0.42, (x * 0.84, 0.2, -0.1), w, root, scale=(0.5, 1.3, 1.6), segs=20)
-        sphere(f"White{x}", 0.24, (x * 0.42, -0.76, 0.98), M("chkeyew", "#ffffff", 0.2), root, scale=(1, 0.6, 1.1), segs=20)
-        sphere(f"Pupil{x}", 0.12, (x * 0.38, -0.9, 0.97), e, root, scale=(1, 0.5, 1.1), segs=16)
+        sphere(f"White{x}", 0.24, (x * 0.42, -1.13, 1.1), M("chkeyew", "#ffffff", 0.2), root, scale=(1, 0.6, 1.1), segs=20)
+        sphere(f"Pupil{x}", 0.12, (x * 0.38, -1.29, 1.09), e, root, scale=(1, 0.5, 1.1), segs=16)
     sphere("Back", 0.95, (0, 0.55, 0.05), w, root, scale=(0.95, 0.55, 1.1), segs=28)
-    for k, (y, z, q) in enumerate(((-0.42, 1.52, 0.27), (0.0, 1.68, 0.34), (0.45, 1.56, 0.28))):
+    for k, (y, z, q) in enumerate(((-0.42, 1.62, 0.27), (0.0, 1.78, 0.34), (0.45, 1.66, 0.28))):
         sphere(f"Comb{k}", q, (0, y, z), r, root, scale=(0.5, 1, 1.25), segs=20)
-    sphere("BeakT", 0.3, (0, -1.0, 0.68), b, root, scale=(0.95, 1.35, 0.42), segs=20)
-    sphere("BeakB", 0.24, (0, -0.95, 0.54), b, root, scale=(0.9, 1.1, 0.35), segs=20)
+    sphere("BeakT", 0.3, (0, -1.34, 0.86), b, root, scale=(0.95, 1.35, 0.42), segs=20)
+    sphere("BeakB", 0.24, (0, -1.28, 0.72), b, root, scale=(0.9, 1.1, 0.35), segs=20)
 
 
 def chk_body(root):  # origin = torso centre: round feather suit, bib and tail
     w, r, b, e = _feather()
-    sphere("Belly", 1.22, (0, -0.02, -0.18), w, root, scale=(1.0, 0.88, 1.06), segs=36)
+    sphere("Belly", 1.22, (0, -0.12, -0.18), w, root, scale=(1.0, 0.98, 1.0), segs=36)
+    box("Core", (2.3, 1.62, 2.3), (0, 0, 0), w, root, bevel=0.3)
     for k, a in enumerate((-32, 0, 32)):
         import math
         sphere(f"Tail{k}", 0.42, (0.55 * math.sin(math.radians(a)), 1.2, 0.35 + 0.3 * math.cos(math.radians(a))), w, root, scale=(0.5, 0.75, 1.5), segs=18)
     for k in range(9):
         x = -0.8 + 0.2 * k
-        sphere(f"Ruff{k}", 0.24, (x, -0.62 - 0.22 * (1 - x * x), 0.72), w, root, scale=(1, 0.7, 1), segs=14)
-    sphere("Wattle", 0.17, (0, -1.02, 0.62), r, root, scale=(0.8, 0.6, 1.4), segs=16)
+        sphere(f"Ruff{k}", 0.24, (x, -0.8 - 0.2 * (1 - x * x), 0.86), w, root, scale=(1, 0.7, 1), segs=14)
+    sphere("Wattle", 0.17, (0, -1.24, 0.72), r, root, scale=(0.8, 0.6, 1.4), segs=16)
 
 
 def chk_wing(root):  # origin = arm centre
     w, r, b, e = _feather()
     sphere("Wing", 0.9, (0, 0, -0.45), w, root, scale=(0.9, 0.98, 1.6), segs=28)
+    box("Sleeve", (1.3, 1.36, 2.3), (0, 0, -0.5), w, root, bevel=0.3)
     for k, x in enumerate((-0.4, 0, 0.4)):
         sphere(f"Tip{k}", 0.3, (x, 0, -1.72), w, root, scale=(0.85, 1.5, 1.2), segs=16)
 
 
 def chk_leg(root):  # origin = leg centre: orange leg and a three-toed foot
     w, r, b, e = _feather()
-    sphere("Thigh", 0.8, (0, 0, 0.05), w, root, scale=(0.82, 1, 0.8), segs=24)
-    box("Shin", (1.08, 1.12, 1.5), (0, 0, -0.62), b, root, bevel=0.2)
+    box("Thigh", (1.14, 1.34, 0.75), (0, 0, 0.1), w, root, bevel=0.28)
+    box("Shin", (1.16, 1.3, 1.9), (0, 0, -0.62), b, root, bevel=0.16)
     for k, x in enumerate((-0.42, 0, 0.42)):
-        sphere(f"Toe{k}", 0.3, (x, -0.55, -1.32), b, root, scale=(0.85, 2.3, 0.75), segs=18)
+        sphere(f"Toe{k}", 0.3, (x, -0.5, -1.42), b, root, scale=(0.95, 2.6, 0.95), segs=18)
 
 
 def loser(root):  # round stage + LOSER sign behind

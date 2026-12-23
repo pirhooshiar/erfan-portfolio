@@ -10,6 +10,7 @@ FPS = 60
 GOLD, RED, GREEN = (255, 210, 58), (255, 59, 59), (61, 255, 122)
 KEY = {"LOSERS": RED, "CHICKENS": GOLD, "TRASH": RED, "CAUGHT": RED, "STEAL": GOLD, "AN": GOLD, "EGG": GOLD, "SETTLE": GOLD, "BOYS": BLUE, "GIRLS": PINK, "B": BLUE, "G": PINK, "EVERY": GREEN,
        "ANOTHER": GREEN, "VOTE": GREEN, "WHOLE": GOLD, "WEEK": GOLD, "ZERO": GOLD, "FEATHERS": GOLD}
+CROP = {"ch01": (1.08, .47, .54), "ch02": (1.08, .47, .54), "ch15": (1.26, .4, .38), "ch16": (1.18, .5, .56)}  # zoom, centre x, centre y
 PUNCH = {"CHICKENS": .12, "TRASH": .1, "CAUGHT": .12, "SETTLE": .08, "B": .1, "G": .1, "VOTE": .08, "LOSERS": .08, "WEEK": .1, "ZERO": .08, "FEATHERS": .1}
 Y = {"ch01": .83, "ch02": .83, "ch03": .74, "ch04": .82, "ch05": .84, "ch06": .86, "ch07": .82, "ch08": .85, "ch09": .80, "ch10": .575, "ch11": .575, "ch12": .60, "ch13": .83, "ch14": .82, "ch15": .86, "ch16": .84, "ch17": .74, "ch18": .84}
 ap = argparse.ArgumentParser()
@@ -41,8 +42,9 @@ for s in ed:
         for c0, _, x, i in caps:
             u = t - c0
             if x in PUNCH and 0 <= u < .6: z = max(z, 1 + PUNCH[x] * math.exp(-u * 7) * min(1, u / .05 if i else 1))
+        q, cx, cy = CROP.get(s["file"][:4], (1.0, .5, .5)); z *= q
         if z > 1.001:
-            cw, ch = W / z, H / z; im = im.resize((W, H), Image.BICUBIC, box=((W - cw) / 2, (H - ch) / 2, (W + cw) / 2, (H + ch) / 2))
+            cw, ch = W / z, H / z; x0, y0 = min(max(0, cx * W - cw / 2), W - cw), min(max(0, cy * H - ch / 2), H - ch); im = im.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + cw, y0 + ch))
         fr = im.convert("RGBA")
         for b0, b1, bx, by, side, rot, sc in bub:
             if b0 <= t < b1:
