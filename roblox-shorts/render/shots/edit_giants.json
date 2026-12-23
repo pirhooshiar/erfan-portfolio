@@ -49,26 +49,31 @@
  "shots": [
   {
    "file": "ta01_hook.mp4",
-   "dur": 1.0667,
+   "dur": 0.9667,
    "in": "cut"
   },
   {
-   "file": "ta02_town.mp4",
-   "dur": 0.6666,
+   "file": "ta02_ffchant.mp4",
+   "dur": 0.5,
    "in": "cut"
   },
   {
-   "file": "ta03_knock.mp4",
-   "dur": 1.5334,
+   "file": "ta03_fflock.mp4",
+   "dur": 0.8333,
+   "in": "cut"
+  },
+  {
+   "file": "ta04_knock.mp4",
+   "dur": 0.9667,
    "in": "whip"
   },
   {
-   "file": "ta04_kid.mp4",
+   "file": "ta05_kid.mp4",
    "dur": 0.9,
    "in": "cut"
   },
   {
-   "file": "ta05_which.mp4",
+   "file": "ta06_which.mp4",
    "dur": 0.9,
    "in": "cut"
   },
@@ -879,13 +884,25 @@
  "cards": [
   {
    "t0": 0.0,
-   "t1": 1.08,
+   "t1": 0.96,
    "y": 0.16,
    "lines": [
     {
      "text": "WHICH ONE?",
      "size": 116,
      "color": "#ffcd40"
+    }
+   ]
+  },
+  {
+   "t0": 1.52,
+   "t1": 2.26,
+   "y": 0.16,
+   "lines": [
+    {
+     "text": "0:10",
+     "size": 120,
+     "color": "#ff5a5a"
     }
    ]
   },

@@ -60,7 +60,9 @@ def c(word, line, k=0, dt=-0.08):
 
 CUTS = [
     # 0: hook frame; the town at midnight on New Year's Eve; two giants knock on the town gate; one kid picks
-    ('ta01_hook', 0.0), ('ta02_town', c('new', 0)), ('ta03_knock', c('two', 0)), ('ta04_kid', c('and', 0)), ('ta05_which', c('which', 0)),
+    # cold open (owner rule, Dec 23): three flash-forward shots from the climax under line 0, then a whip back on "knock"
+    ('ta01_hook', 0.0), ('ta02_ffchant', c('on', 0)), ('ta03_fflock', c('eve', 0)), ('ta04_knock', c('knock', 0)),
+    ('ta05_kid', c('and', 0)), ('ta06_which', c('which', 0)),
     # 1: one of them is the New Year, the other one is a fake
     ('tb01_newyear', c('one', 1)), ('tb02_fake', c('the', 1, 1)),
     # 2: pick the real one, the calendar flips; pick the fake, December 31st forever
@@ -306,18 +308,18 @@ SKY_IN = g(0, 40, 50)               # fireworks over the town (seen from outside
 
 
 def gate_props(cal='dec', leaves=0.0, lock=True, cat=True, ballot=True, extra=()):
-    out = [P('gate', 'giants/gate', g(0, 0), (0, -90, 0)), P('ban', 'giants/banner', g(0, 2.7, 13.8), (0, -90, 0))]
+    out = [P('gate', 'giants/gate', g(0, 0), (0, -90, 0)), P('ban', 'giants/banner', g(0, 2.7, 20.3), (0, -90, 0))]
     if isinstance(leaves, list):        # keyed opening: [(t, angle)]
         out.append(keyed('lfL', 'giants/gate_leaf', [(t, g(-7, 0), (0, -90 + a, 0)) for t, a in leaves]))
         out.append(keyed('lfR', 'giants/gate_leaf', [(t, g(7, 0), (0, 90 - a, 0)) for t, a in leaves]))
     else:
         out += [P('lfL', 'giants/gate_leaf', g(-7, 0), (0, -90 + leaves, 0)), P('lfR', 'giants/gate_leaf', g(7, 0), (0, 90 - leaves, 0))]
     if cal:
-        out.append(P('cal', 'giants/cal_dec31' if cal == 'dec' else 'giants/cal_jan1', g(0, 0, 15.65), (0, -90, 0)))
+        out.append(P('cal', 'giants/cal_dec31' if cal == 'dec' else 'giants/cal_jan1', g(0, 0, 22.15), (0, -90, 0)))
     if lock:
         out.append(P('lock', 'lightest/padlock', LOCK, (0, -90, 0)))
     if cat:
-        out += [P('cat', 'frost/cat_band', g(4.6, 1.0, 15.82), (0, -70, 0), size=1.4), P('cathat', 'giants/cat_hat', g(4.62, 1.26, 17.95), (0, -70, 0), size=1.6)]
+        out += [P('cat', 'frost/cat_band', g(4.6, 1.0, 22.32), (0, -70, 0), size=1.4), P('cathat', 'giants/cat_hat', g(4.62, 1.26, 24.45), (0, -70, 0), size=1.6)]
     if ballot:
         out.append(P('ballot', 'giants/ballot_box', g(-12.5, 7.0), (0, -90, 0)))
     out.extend(extra)
@@ -454,16 +456,45 @@ def candles_world(pos=CG0, tip=True):
     return [(round(pos[0] - 1.45 * GS, 2), y, round(pos[2] + du * GS, 2)) for du in (-0.62, -0.3, 0.3, 0.62)]
 
 
-HOOK_EYE, HOOK_TGT = g(-1.0, 54.0, 11.0), g(0.0, -10.0, 16.0)
-HOOK_PUSH = 2.6
+# the hook (and the loop's last frame): low, behind the kid's shoulder at the lock, both giants towering over the gate
+KID_HOOK = g(-1.6, 2.7)
+CG_HOOK, BG_HOOK = g(-8.0, -22.0), g(8.5, -23.0)
+HOOK_EYE, HOOK_TGT = g(-3.6, 9.0, 3.8), g(1.0, -22.0, 21.5)
+HOOK_FOV = 55
+CG_ROT, BG_ROT = 0, 0
+HOOK_PUSH = 1.2
 STRIP = '^(FPine|SPine)'
+HOOK_L = [dict(pos=list(g(-9.0, -8.0, 30.0)), color='#ffb8e0', intensity=160, dist=40), dict(pos=list(g(9.0, -12.0, 30.0)), color='#a8d0ff', intensity=160, dist=40),
+          dict(pos=list(g(0.0, -6.0, 14.0)), color='#ffd8a0', intensity=90, dist=30), dict(pos=list(g(-1.5, 5.0, 6.0)), color='#ffc878', intensity=30, dist=10)]
+
+
+def kid_hook(**kw):
+    kw.setdefault('poses', [dict(t=0, pose='point')])
+    kw.setdefault('look', [dict(t=0, yaw=0, pitch=22)])
+    return kid(KID_HOOK, TO_GATE, **kw)
+
+
+CAKE_UP = dict(asset='giants/cake', on='Torso', offset=[2.6, 2.4, -1.1], rot=[0, 0, 0])   # the cake held up beside his head
+
+
+def hook_giants():
+    cg = cake_giant(CG_HOOK, face_to(CG_HOOK, KID_HOOK, CG_ROT), poses=[dict(t=0, pose='cheer')])
+    cg['props'] = [CAKE_UP, HAT]
+    return [cg, blanket_giant(BG_HOOK, face_to(BG_HOOK, KID_HOOK, BG_ROT))]
 
 
 def hook_shot(d, T, loop=False):
     d['props'] = gate_props()
-    d['actors'] = giants() + [kid(KID_LOCK, 180, poses=[dict(t=0, pose='point_side')], look=[dict(t=0, yaw=25, pitch=8)])]
-    d['bursts'] = fireworks(T + 1.0, SKY, seed=1, n=3, span=(26, 8), big=2.0, t0=-0.4)
+    d['lights'] = GATE_L + HOOK_L
+    d['actors'] = hook_giants() + [kid_hook()]
+    d['bursts'] = fireworks(T + 1.0, g(0, -40, 46), seed=1, n=4, span=(22, 8), big=2.2, t0=-0.4) + hook_sparklers(T)
     d['dirs'] = {'zack': '0>nervous_sweat', 'cg': '0>grin', 'bg': '0>neutral'}
+
+
+def hook_sparklers(T):
+    """Sparkler showers on the raised cake (hook pose)."""
+    tips = [g(u, -17.0, 31.0) for u in (-5.0, -2.5, 0.0, 2.5)]
+    return [sparkle_burst(0.12 * j + 0.05 * k, p, n=10, size=0.35, spread=2.0) for j in range(int(T / 0.12) + 2) for k, p in enumerate(tips)]
 
 
 # ------------------------------------------------------------------ the people in the street (gate frame)
@@ -522,19 +553,34 @@ def build():
     d = shot('ta01_hook', TOWN, NIGHT, **G)
     T = d['T']
     hook_shot(d, T)
-    d['camera'] = dict(keys=push(T, HOOK_EYE, HOOK_TGT, 52, d=HOOK_PUSH), handheld=0.03)
+    d['camera'] = dict(keys=push(T, HOOK_EYE, HOOK_TGT, HOOK_FOV, d=HOOK_PUSH, rise=0.3), handheld=0.03)
 
-    # the town at midnight on New Year's Eve (the street + the gate at the end, fireworks)
-    d = shot('ta02_town', TOWN, NIGHT, **G)
+    # FLASH-FORWARD 2: the whole town chanting "Cake!" under the fireworks (from the gate, looking into the street)
+    d = shot('ta02_ffchant', TOWN, NIGHT, **G)
     T = d['T']
     d['props'] = gate_props()
-    d['actors'] = eggs() + townsfolk(skip=('kid',))
-    d['crowd'] = [plaza_crowd(5, 14, poses=('stand', 'look_up', 'clap', 'cheer'), faces=('happy', 'awe', 'cheering'))]
-    d['bursts'] = town_bursts(T, 2, n=4, big=2.2)
-    d['camera'] = dict(keys=push(T, g(-3.0, 62.0, 16.0), g(0.0, 0.0, 12.0), 50, d=3.0, rise=-0.6), handheld=0.04)
+    d['actors'] = eggs() + townsfolk(skip=('kid', 'gpa'), baker={'poses': [dict(t=0, pose='cheer')]}, fig={'poses': [dict(t=0, pose='cheer_one')]},
+                                     mayor={'poses': [dict(t=0, pose='cheer')]})
+    d['crowd'] = [plaza_crowd(5, 16, faces=('cheering', 'yell_happy'), poses=('cheer', 'cheer_one'))]
+    d['bursts'] = fireworks(T + 0.4, g(0, 30, 34), seed=40, n=4, span=(16, 6), big=2.4, t0=-0.3)
+    d['camera'] = dict(keys=push(T, g(2.5, 3.0, 4.2), g(-0.5, 22.0, 7.5), 58, d=1.4, side=-0.6), handheld=0.07,
+                       shake=[dict(t=0.15, amp=0.05, dur=0.2), dict(t=0.45, amp=0.05, dur=0.2)])
+    d['dirs'] = {'baker': '0>yell_happy', 'fig': '0>cheering', 'mayor': '0>yell_happy', 'gi': '0>determined', 'ice': '0>cheering'}
+
+    # FLASH-FORWARD 3: 0:10 on the clock: the kid's hand turns the lock (close, the giants' glow behind the bars)
+    d = shot('ta03_fflock', TOWN, NIGHT, close=True, lights=GATE_L + HOOK_L, pitch_ok=True, setStrip=STRIP)
+    T = d['T']
+    d['props'] = [p for p in gate_props(lock=False)] + [keyed('lock', 'lightest/padlock', [(0, LOCK, (0, -90, 0)), (0.25, LOCK, (0, -90, 0)),
+                                                                                           (0.6, LOCK, (40, -90, 0)), (T + 1, LOCK, (40, -90, 0))])]
+    d['actors'] = hook_giants() + [kid_hook(poses=[dict(t=0, pose='offer')], look=[dict(t=0, yaw=0, pitch=-8)])]
+    d['bursts'] = fireworks(T + 0.4, g(0, -40, 46), seed=41, n=2, span=(14, 6), big=2.0, t0=-0.3) + [sparkle(0.6, LOCK, '#ffd34d', n=14, size=0.12, spread=0.6)]
+    d['camera'] = dict(keys=push(T, g(1.8, 3.6, 4.6), (LOCK[0], LOCK[1] + 0.4, LOCK[2]), 44, d=0.6), handheld=0.05,
+                       shake=[dict(t=0.6, amp=0.04, dur=0.2)])
+    d['qc_ignore'] = ['actor_in_geometry', 'face_offscreen', 'face_back']
+    d['dirs'] = {'zack': '0>determined'}
 
     # two giants knock on the town gate (fists on the towers, the leaves rattle, shake)
-    d = shot('ta03_knock', TOWN, NIGHT, **G)
+    d = shot('ta04_knock', TOWN, NIGHT, **G)
     T = d['T']
     kt = [R(d, 'knock', 0) + 0.18 * k for k in range(3)]
     rattle = [(0, 0.0)] + [(t + dt, a) for t in kt for dt, a in ((0.0, 0.0), (0.05, 3.0), (0.12, -1.5), (0.18, 0.0))]
@@ -547,7 +593,7 @@ def build():
     d['dirs'] = {'cg': '0>grin', 'bg': '0>neutral'}
 
     # one kid has to pick (the kid at the lock, looking up; push-in)
-    d = shot('ta04_kid', TOWN, NIGHT, close=True, **G)
+    d = shot('ta05_kid', TOWN, NIGHT, close=True, **G)
     T = d['T']
     d['props'] = gate_props()
     d['actors'] = giants() + [kid(KID_LOCK, 180, poses=[dict(t=0, pose='point_side')], look=[dict(t=0, yaw=20, pitch=14)])]
@@ -556,7 +602,7 @@ def build():
     d['dirs'] = {'zack': '0>nervous_sweat, pick>gasp'}
 
     # which one gets in (whip from one giant to the other: the cake giant, then the blanket giant)
-    d = shot('ta05_which', TOWN, NIGHT, **G)
+    d = shot('ta06_which', TOWN, NIGHT, **G)
     T = d['T']
     d['props'] = gate_props()
     d['actors'] = giants() + [kid(KID_LOCK, 180, poses=[dict(t=0, pose='point_side')], look=[dict(t=0, yaw=-30, pitch=20), dict(t=0.4, yaw=30, pitch=20)])]
@@ -583,29 +629,29 @@ def build():
     d['dirs'] = {'cg': '0>grin, fake>smug_grin'}
 
     # ================= 2: pick the real one, the calendar flips; pick the fake, it stays December 31st forever
-    CALC = g(0, 0.4, 20.0)
+    CALC = g(0, 0.4, 26.5)
     d = shot('tc01_real', TOWN, NIGHT, close=True, **G)
     T = d['T']
     tf = R(d, 'flips', 2)
-    page = keyed('pg', 'giants/cal_page', [(0, g(0, 0.16, 25.05), (0, 0, 0)), (tf - 0.05, g(0, 0.16, 25.05), (0, 0, 0)),
-                                             (tf + 0.35, g(0, 0.16, 25.05), (0, 0, -175)), (tf + 0.55, g(0, 0.16, 25.05), (0, 0, -175)),
+    page = keyed('pg', 'giants/cal_page', [(0, g(0, 0.16, 31.55), (0, 0, 0)), (tf - 0.05, g(0, 0.16, 31.55), (0, 0, 0)),
+                                             (tf + 0.35, g(0, 0.16, 31.55), (0, 0, -175)), (tf + 0.55, g(0, 0.16, 31.55), (0, 0, -175)),
                                              (tf + 0.56, g(0, 0.16, -40.0), (0, 0, -175)), (T + 1, g(0, 0.16, -40.0), (0, 0, -175))])
     d['props'] = gate_props(cal='jan') + [page]
-    d['bursts'] = [gold(tf + 0.1, g(0, 1.5, 21.0), n=30, spread=4.0), *fireworks(T + 0.5, g(0, -20, 34), seed=7, n=2, span=(10, 4), big=1.5)]
-    d['camera'] = dict(keys=push(T, g(-1.0, 17.0, 19.5), CALC, 46, d=2.2), handheld=0.04)
+    d['bursts'] = [gold(tf + 0.1, g(0, 1.5, 27.5), n=30, spread=4.0), *fireworks(T + 0.5, g(0, -20, 34), seed=7, n=2, span=(10, 4), big=1.5)]
+    d['camera'] = dict(keys=push(T, g(-1.0, 17.0, 26.0), CALC, 46, d=2.2), handheld=0.04)
 
     d = shot('tc02_fake', TOWN, NIGHT, close=True, **G)
     T = d['T']
     d['props'] = gate_props()
     d['bursts'] = fireworks(T + 0.5, g(0, -20, 34), seed=8, n=2, span=(10, 4), big=1.5)
-    d['camera'] = dict(keys=push(T, g(2.0, 16.0, 21.0), CALC, 46, d=1.6, side=-0.8), handheld=0.05,
+    d['camera'] = dict(keys=push(T, g(2.0, 16.0, 27.5), CALC, 46, d=1.6, side=-0.8), handheld=0.05,
                        shake=[dict(t=round(R(d, 'stays', 2), 3), amp=0.05, dur=0.3)])
 
     d = shot('tc03_forever', TOWN, NIGHT, close=True, **G)
     T = d['T']
     d['props'] = gate_props()
     d['bursts'] = fireworks(T + 0.5, g(0, -20, 34), seed=9, n=3, span=(10, 4), big=1.5)
-    d['camera'] = dict(keys=push(T, g(0.0, 12.0, 20.5), g(0, 0.4, 19.2), 44, d=3.4), handheld=0.04,
+    d['camera'] = dict(keys=push(T, g(0.0, 12.0, 27.0), g(0, 0.4, 25.7), 44, d=3.4), handheld=0.04,
                        shake=[dict(t=round(R(d, 'forever', 2), 3), amp=0.08, dur=0.4)])
 
     # ================= 3: no birthdays (living room), no summer (beach ball in the snow), the same day over and over
@@ -1220,12 +1266,12 @@ def build():
     d = shot('ua04_flipped', TOWN, NIGHT, close=True, **G)
     T = d['T']
     tf = R(d, 'flipped', 26) - 0.1
-    page = keyed('pg', 'giants/cal_page', [(0, g(0, 0.16, 25.05), (0, 0, 0)), (tf, g(0, 0.16, 25.05), (0, 0, 0)),
-                                             (tf + 0.35, g(0, 0.16, 25.05), (0, 0, -175)), (tf + 0.55, g(0, 0.16, 25.05), (0, 0, -175)),
+    page = keyed('pg', 'giants/cal_page', [(0, g(0, 0.16, 31.55), (0, 0, 0)), (tf, g(0, 0.16, 31.55), (0, 0, 0)),
+                                             (tf + 0.35, g(0, 0.16, 31.55), (0, 0, -175)), (tf + 0.55, g(0, 0.16, 31.55), (0, 0, -175)),
                                              (tf + 0.56, g(0, 0.16, -40.0), (0, 0, -175)), (T + 1, g(0, 0.16, -40.0), (0, 0, -175))])
     d['props'] = gate_props(cal='jan', leaves=78.0, lock=False) + [page]
-    d['bursts'] = [gold(tf + 0.15, g(0, 1.5, 21.0), n=40, spread=5.0)] + fireworks(T + 0.4, g(0, -20, 34), seed=26, n=2, span=(10, 4), big=1.6)
-    d['camera'] = dict(keys=push(T, g(-1.0, 17.0, 19.5), CALC, 46, d=2.0), handheld=0.04)
+    d['bursts'] = [gold(tf + 0.15, g(0, 1.5, 27.5), n=40, spread=5.0)] + fireworks(T + 0.4, g(0, -20, 34), seed=26, n=2, span=(10, 4), big=1.6)
+    d['camera'] = dict(keys=push(T, g(-1.0, 17.0, 26.0), CALC, 46, d=2.0), handheld=0.04)
 
     d = shot('ua05_jan1', TOWN, NIGHT, **G)
     T = d['T']
@@ -1337,8 +1383,8 @@ def build():
     T = d['T']
     dur = d['dur']
     hook_shot(d, T, loop=True)
-    h0 = cam(0, HOOK_EYE, HOOK_TGT, 52)
-    d['camera'] = dict(keys=[cam(0, (HOOK_EYE[0] - 10.0, HOOK_EYE[1] + 2.0, HOOK_EYE[2] + 14.0), (HOOK_TGT[0], HOOK_TGT[1] - 2.0, HOOK_TGT[2] + 6.0), 52),
+    h0 = cam(0, HOOK_EYE, HOOK_TGT, HOOK_FOV)
+    d['camera'] = dict(keys=[cam(0, (HOOK_EYE[0] - 8.0, HOOK_EYE[1] + 6.0, HOOK_EYE[2] + 8.0), (HOOK_TGT[0], HOOK_TGT[1] + 4.0, HOOK_TGT[2] + 4.0), HOOK_FOV),
                              dict(h0, t=round(dur, 3), ease='inOutSine'), dict(h0, t=round(T, 3))], handheld=0.03)
     return SHOTS
 
@@ -1652,7 +1698,7 @@ KEYWORDS = {'GIANTS': GOLDC, 'GIANT': GOLDC, "GIANT'S": GOLDC, 'GATE,': '#c8b8ff
             'SOCKS': BLUE, 'DUCKS': GOLDC, 'TEN': RED, 'OPENED': GREEN, 'GASPED.': RED, 'TRUMPET.': GOLDC, 'BABY,': GREEN, 'BABY': GREEN,
             'DIAPER': '#ffffff', 'SASH': BLUE, '"NEW."': GREEN, 'DUST.': GRAY, 'JANUARY': GREEN, '1ST.': GREEN, 'OLD,': GRAY, 'WRINKLY,': GRAY,
             'TIRED.': GRAY, 'OLD': GRAY, 'COSTUME.': GOLDC, 'WHISPERED,': BLUE, 'DAY."': GOLDC, 'HALF': PINK, 'TURN': GREEN, 'KNOCKING': RED}
-WHIP_IN = {'ta03_knock', 'tj03_boom', 'tk01_first', 'tw01_opened', 'tz01_fell', 'ua01_swung', 'ub02_slid', 'tr01_did'}
+WHIP_IN = {'ta04_knock', 'tj03_boom', 'tk01_first', 'tw01_opened', 'tz01_fell', 'ua01_swung', 'ub02_slid', 'tr01_did'}
 
 
 def write_edit(rows, sets):
@@ -1700,7 +1746,8 @@ def write_edit(rows, sets):
            dict(kind='ting', t=ws_('cake', 29), vol=0.4),
            *[dict(kind='click', t=round(ws_('knocking', 30) + 0.2 * k, 3), vol=0.6) for k in range(3)]]
     lab = lambda t0, t1, txt, col='#ffffff', size=92: dict(t0=round(t0, 2), t1=round(t1, 2), y=0.16, lines=[dict(text=txt, size=size, color=col)])  # noqa: E731
-    cards = [lab(0.0, TIMES['ta02_town'][0], 'WHICH ONE?', GOLDC, 116),          # the hook frame card
+    cards = [lab(0.0, TIMES['ta02_ffchant'][0], 'WHICH ONE?', GOLDC, 116),
+             lab(TIMES['ta03_fflock'][0] + 0.04, TIMES['ta04_knock'][0] - 0.04, '0:10', RED, 120),   # flash-forward countdown          # the hook frame card
              lab(ws_('five', 9, dt=-0.05), ws_('shook', 9, dt=0.2), '11:55 PM'),
              *[lab(t - 0.02, t + 0.4, 'BOOM', RED, 120) for t in booms],
              lab(ws_('one', 16, dt=-0.05), ws_('and', 16, dt=0.1), '11:59 PM'),

@@ -13,9 +13,9 @@ our living room is house/living, Grandpa is Frost Man's Grandpa wearing Kai's bl
 
 Props (assets/giants/<prop>.glb), Three.js coordinates, face +z, origin on the ground under the middle unless noted:
   gate        the town wall + gateway, built facing +z (the town side); place it with rot y -90 so it faces -x (the
-              town). Wall along x (-70..70), 4 thick (z -2..2), 8 tall with crenels; gateway opening x -7..7, 12 tall;
-              two towers (x +-7..+-13) to y 15.4 with lanterns; the arch beam y 12.1..15.5. Snow on the tops.
-  gate_leaf   one iron-bar gate leaf 7 wide x 11.6 tall; origin at the hinge foot, the leaf runs toward +x. The latch
+              town). Wall along x (-70..70), 4 thick (z -2..2), 8 tall with crenels; gateway opening x -7..7, 18.6 tall;
+              two towers (x +-7..+-13) to y 16.6 with lanterns; slim posts carry the arch beam y 18.6..22. Snow on the tops.
+  gate_leaf   one iron-bar gate leaf 7 wide x 7.5 tall (the giants show over it); origin at the hinge foot, the leaf runs toward +x. The latch
               plate is on its free end at y 3.2 (the lock sits there, on the +z face).
   banner      the freeze-frame sign: red cloth 15 x 4.6 with a gold rim, "WELCOME NEW YEAR!" / "(THE REAL ONE THIS
               TIME)" + small print "Gate closes at 12:00. No cake refunds."; origin at its middle, facing +z.
@@ -112,11 +112,14 @@ def gate(root):
             B(f"LanternGlow{sx}{fz}", (0.8, 1.2, 0.95), (tx, 9.0, fz + (0.5 if fz > 0 else -0.5)), BULB(), root, bevel=0.04)
         for k in range(3):                  # tower stone courses
             B(f"TCourse{sx}_{k}", (2.2, 1.0, 0.12), (tx + (-1.2 if k % 2 else 1.2), 2.5 + k * 3.8, 3.02), st2, root, bevel=0.03)
+    # slim posts carry the high arch beam above the tower tops (the giants' faces show under it)
+    for sx in (-1, 1):
+        B(f"ArchPost{sx}", (1.2, 3.4, 3.6), (sx * 7.6, 17.3, 0), st, root, bevel=0.08)
     # the arch beam over the gateway (the banner hangs on its town face, the calendar stands on top)
-    B("ArchBeam", (14.0, 3.4, 5.0), (0, 13.8, 0), st, root, bevel=0.12)
-    B("ArchSnow", (14.4, 0.35, 5.2), (0, 15.65, 0), sn, root, bevel=0.15)
+    B("ArchBeam", (14.0, 3.4, 5.0), (0, 20.3, 0), st, root, bevel=0.12)
+    B("ArchSnow", (14.4, 0.35, 5.2), (0, 22.15, 0), sn, root, bevel=0.15)
     for k in range(7):                      # voussoir blocks under the beam
-        B(f"Vous{k}", (1.9, 0.6, 5.1), (-6 + k * 2, 11.95, 0), st2, root, bevel=0.06)
+        B(f"Vous{k}", (1.9, 0.6, 5.1), (-6 + k * 2, 18.45, 0), st2, root, bevel=0.06)
     # string lights draped along the wall top on the town side
     for sx in (-1, 1):
         for k in range(24):
@@ -129,17 +132,17 @@ def gate(root):
 
 def gate_leaf(root):
     ir = IRON()
-    B("LeafFrameT", (7.0, 0.5, 0.5), (3.5, 11.3, 0), ir, root, bevel=0.06)
+    B("LeafFrameT", (7.0, 0.5, 0.5), (3.5, 7.2, 0), ir, root, bevel=0.06)
     B("LeafFrameB", (7.0, 0.5, 0.5), (3.5, 0.35, 0), ir, root, bevel=0.06)
-    B("LeafFrameM", (7.0, 0.4, 0.4), (3.5, 5.6, 0), ir, root, bevel=0.05)
-    B("LeafHinge", (0.6, 11.6, 0.6), (0.3, 5.8, 0), ir, root, bevel=0.06)
-    B("LeafEdge", (0.5, 11.6, 0.5), (6.75, 5.8, 0), ir, root, bevel=0.06)
+    B("LeafFrameM", (7.0, 0.4, 0.4), (3.5, 4.4, 0), ir, root, bevel=0.05)
+    B("LeafHinge", (0.6, 7.5, 0.6), (0.3, 3.75, 0), ir, root, bevel=0.06)
+    B("LeafEdge", (0.5, 7.5, 0.5), (6.75, 3.75, 0), ir, root, bevel=0.06)
     for k in range(6):
         x = 1.2 + k * 0.95
-        B(f"Bar{k}", (0.22, 11.0, 0.22), (x, 5.8, 0), ir, root, bevel=0.04)
-        C(f"Spike{k}", 0.2, 0.7, (x, 11.9, 0), GOLD(), root, segs=8, bevel=0.0, r2=0.02)
+        B(f"Bar{k}", (0.22, 7.0, 0.22), (x, 3.75, 0), ir, root, bevel=0.04)
+        C(f"Spike{k}", 0.2, 0.7, (x, 7.8, 0), GOLD(), root, segs=8, bevel=0.0, r2=0.02)
     for k in range(3):                      # gold scroll rings in the middle band
-        torus(f"Scroll{k}", 0.55, 0.08, T(1.6 + k * 2.0, 5.6, 0), GOLD(), root, rot=(90, 0, 0), segs=(18, 6))
+        torus(f"Scroll{k}", 0.55, 0.08, T(1.6 + k * 2.0, 5.8, 0), GOLD(), root, rot=(90, 0, 0), segs=(18, 6))
     B("LatchPlate", (0.9, 1.4, 0.3), (6.4, 3.2, 0.32), GOLD(), root, bevel=0.06)
     B("LatchBar", (1.6, 0.25, 0.25), (6.9, 3.2, 0.5), M("steel", "#b8bcc6", 0.3, 0.9), root, bevel=0.04)
 
@@ -379,30 +382,52 @@ def register_garments():
     HZ = castlib.HZ
 
     def g_blanket(P, a):
-        """An old gray blanket wrapped round the whole body down to the ankles (the duck socks peek out under the hem)."""
-        c, d = fixed("blanket_gray", a.get("color", "#8a8d96"), 0.95), fixed("blanket_gray_d", "#6c6f78", 0.95)
+        """An old gray blanket wrapped round the whole body: soft vertical folds, a darker stitched border, mended patches,
+        and a draped, scalloped hem that stops above the ankles so the duck socks peek out underneath."""
+        c, d = fixed("blanket_gray", a.get("color", "#8a8d96"), 0.95), fixed("blanket_gray_d", "#62656e", 0.95)
+        pt = fixed("blanket_patch", "#7a7464", 0.95)
         t = P["torso"]
-        sculpt("BlanketBody", [("box", (2.5, 1.5, 2.3), (0, 0.02, 3.0), None), ("ball", (2.7, 1.7, 0.9), (0, 0.0, 3.85), None)], c, t,
-               voxel=0.05, smooth=6, decimate=0.5)
+        folds = [("ball", (0.24, 0.3, 1.7), (x, -0.74, 2.9 + dz), None) for x, dz in ((-0.85, 0.1), (-0.3, -0.1), (0.3, 0.05), (0.85, -0.05))]
+        sculpt("BlanketBody", [("box", (2.5, 1.5, 2.3), (0, 0.02, 3.0), None), ("ball", (2.8, 1.75, 0.95), (0, 0.0, 3.85), None),
+                               ("ball", (2.6, 1.0, 1.6), (0, 0.55, 3.2), None)] + folds, c, t, voxel=0.05, smooth=6, decimate=0.5)
+        rb("BlanketBorderT", (2.7, 0.12, 0.2), (0, -0.82, 2.05), d, t, bevel=0.05)
         for side, x in (("Left", 1.5), ("Right", -1.5)):
             arm = P[side + "Arm"]
-            rb(f"{side}BlanketSleeve", (1.3, 1.3, 1.5), (x, 0, 3.05), c, arm, bevel=0.3)
+            sculpt(f"{side}BlanketSleeve", [("box", (1.3, 1.3, 1.5), (x, 0, 3.05), None), ("ball", (1.45, 1.45, 0.7), (x, 0.0, 2.45), None)],
+                   c, arm, voxel=0.05, smooth=6, decimate=0.5)
+            rb(f"{side}SleeveCuff", (1.5, 1.5, 0.16), (x, 0.0, 2.18), d, arm, bevel=0.06)
             leg = P[side + "Leg"]
-            rb(f"{side}BlanketSkirt", (1.32, 1.4, 1.35), (x / 3, 0.02, 1.36), c, leg, bevel=0.25)
-        for k, (x, z) in enumerate(((0.5, 3.2), (-0.6, 2.4), (0.2, 1.6))):
-            rb(f"BlanketPatch{k}", (0.6, 0.05, 0.5), (x, -0.78, z), d, t if z > 2.0 else P["LeftLeg"], bevel=0.04)
-        rb("BlanketFold", (2.4, 0.2, 0.25), (0, -0.78, 2.3), d, t, bevel=0.08, rot=(0, 8, 0))
+            lx = x / 3
+            hem = [("box", (1.34, 1.42, 1.2), (lx, 0.02, 1.45), None)]
+            for hx, hy, dz in ((-0.45, -0.66, 0.0), (0.0, -0.7, -0.12), (0.45, -0.66, 0.02), (0.64, 0.0, -0.08), (-0.64, 0.0, 0.0),
+                               (0.45, 0.66, -0.05), (-0.45, 0.66, 0.02)):
+                hem.append(("ball", (0.62, 0.42, 0.5), (lx + hx, hy, 0.86 + dz), None))
+            sculpt(f"{side}BlanketSkirt", hem, c, leg, voxel=0.05, smooth=6, decimate=0.5)
+            rb(f"{side}HemBorder", (1.46, 1.54, 0.14), (lx, 0.02, 1.02), d, leg, bevel=0.05)
+        for k, (x, z) in enumerate(((0.55, 3.3), (-0.6, 2.45))):
+            rb(f"BlanketPatch{k}", (0.6, 0.05, 0.5), (x, -0.8, z), pt, t, bevel=0.04)
+        rb("BlanketPatch2", (0.5, 0.05, 0.42), (0.2, -0.76, 1.6), pt, P["LeftLeg"], bevel=0.04)
 
     def a_blanket_hood(P, a):
-        """The hood pulled right over the face: a soft gray shell round the head, its brim drooping forward, draping onto
-        the shoulders; the face is a dark oval shadow (no face shows)."""
+        """The old blanket pulled up over the head like a hood: soft folds over the crown, a thick rolled edge round a dark
+        face opening with two small glowing eyes, and the cloth draping down over the shoulders and back."""
         h = P["head"]
         c = fixed("blanket_gray", "#8a8d96", 0.95)
-        dark = fixed("hood_dark", "#24242c", 0.95)
-        sculpt("BHood", [("ball", (2.1, 2.15, 2.2), (0, 0.1, HZ + 0.05), None), ("ball", (1.5, 1.3, 1.0), (0, -0.45, HZ + 0.95), None),
-                         ("ball", (0.8, 0.9, 0.8), (0, -0.85, HZ + 1.2), None), ("ball", (1.1, 1.0, 1.4), (0, 0.75, HZ + 0.6), None),
-                         ("ball", (2.9, 2.1, 1.1), (0, 0.15, HZ - 0.8), None)], c, h, voxel=0.04, smooth=10, decimate=0.5)
-        sculpt("BHoodHollow", [("ball", (1.0, 0.45, 1.0), (0, -0.98, HZ - 0.12), None)], dark, h, voxel=0.03, smooth=6, decimate=0.6)
+        d = fixed("blanket_gray_d", "#62656e", 0.95)
+        dark = fixed("hood_dark", "#15151b", 0.95)
+        folds = [("ball", (0.22, 1.5, 0.3), (x, 0.0, HZ + 1.1 - abs(x) * 0.25), None) for x in (-0.55, 0.0, 0.55)]
+        sculpt("BHood", [("ball", (2.15, 2.15, 2.15), (0, 0.12, HZ + 0.08), None), ("ball", (1.7, 1.2, 0.9), (0, -0.35, HZ + 0.92), None),
+                         ("ball", (2.9, 2.2, 1.2), (0, 0.2, HZ - 0.8), None), ("ball", (2.2, 1.0, 1.9), (0, 0.85, HZ - 0.6), None)] + folds,
+               c, h, voxel=0.04, smooth=10, decimate=0.5)
+        ring = []
+        for k in range(14):
+            ang = 2 * math.pi * k / 14
+            ring.append(("ball", (0.34, 0.36, 0.34), (0.66 * math.cos(ang), -1.0, HZ - 0.1 + 0.68 * math.sin(ang)), None))
+        sculpt("BHoodEdge", ring, d, h, voxel=0.03, smooth=6, decimate=0.6)
+        sculpt("BHoodHollow", [("ball", (1.12, 0.5, 1.16), (0, -0.97, HZ - 0.1), None)], dark, h, voxel=0.03, smooth=6, decimate=0.6)
+        eye = M("hood_eye_glow", "#fff1b8", 0.4, emit="#ffe48a", es=4.0)
+        for sx in (-1, 1):
+            sculpt(f"BHoodEye{sx}", [("ball", (0.2, 0.08, 0.13), (sx * 0.24, -1.16, HZ + 0.02), None)], eye, h, voxel=0.015, smooth=4, decimate=0.8)
 
     def g_duck_socks(P, a):
         """Pale blue socks with a little yellow duck on the outside of each ankle (orange beak)."""
