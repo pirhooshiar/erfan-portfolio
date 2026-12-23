@@ -186,10 +186,19 @@ def on(who, T, yaw, dist=5.6, fov=40, dy=-0.6, push_=0.6, yaw2=None, pitch=None,
             dict(t=round(T, 3), look=f'{who}.Head', off=[ox, dy, 0], orbit=[yaw if yaw2 is None else yaw2, p, dist - push_], fov=fov, ease='inOutSine')]
 
 
+def arc(yaw, kw):
+    """Style pass (owner, Dec 23: the camera moves): a medium / close shot drifts 12 deg round the face while it pushes in."""
+    kw.setdefault('yaw2', yaw - 12 if yaw >= 0 else yaw + 12)
+
+
 def CU(who, T, yaw, **kw):
     kw.setdefault('dist', 5.4)
+    if kw['dist'] >= 5.0:      # style pass (Dec 23): chest-up, so the outfit shows too (tighter = the biggest emotions)
+        kw['dist'] += 0.7
+        kw.setdefault('dy', -0.25)
     kw.setdefault('dy', 0.3)
     kw.setdefault('push_', 0.5)
+    arc(yaw, kw)
     return on(who, T, yaw, **kw)
 
 
@@ -198,6 +207,7 @@ def MS(who, T, yaw, **kw):
     kw.setdefault('dy', -0.7)
     kw.setdefault('fov', 42)
     kw.setdefault('push_', 0.9)
+    arc(yaw, kw)
     return on(who, T, yaw, **kw)
 
 
@@ -221,6 +231,7 @@ def pitch_of(k):
 
 
 SHOTS = []
+LOCKED = ('wa01_hook', 'wq03_rule', 'wl04_eyes')   # the hook camera (and its loop) and the eye insert stay calm
 
 
 def shot(name, set_, light, close=False, **kw):
@@ -543,6 +554,8 @@ def finish(d):
         p = pitch_of(k)
         if abs(p) > 5.01 and not d.get('pitch_ok'):
             print(f"   ! PITCH {d['name']}: camera pitch {p:.1f} deg outside +-5")
+    if s['name'] not in LOCKED:
+        s['camera']['handheld'] = max(s['camera'].get('handheld', 0), 0.8 if d.get('actors') else 0.5)
     s['camera'].setdefault('bokeh', 0)
     if d.get('cont'):
         s['cont'] = d['cont']
@@ -748,7 +761,7 @@ def build():
     d['actors'] = [extra(0, pS, 200, pose='cower', face='scared', seed=5)]
     d['props'] = [snow(d['T'], -3, 10, 60)]
     d['bursts'] = [breath(0.2, [pS[0], pS[1] + 4.8, pS[2] - 0.8]), breath(0.7, [pS[0], pS[1] + 4.8, pS[2] - 0.8])]
-    d['camera'] = dict(keys=MS('x5_0', d['T'], 200, dist=10.0, push_=1.4), handheld=0.12, shake=[dict(t=0.1, amp=0.05, dur=0.8)])
+    d['camera'] = dict(keys=MS('x5_0', d['T'], 200, dist=8.8, push_=1.4), handheld=0.12, shake=[dict(t=0.1, amp=0.05, dur=0.8)])
     d['dirs'] = {'x5_0': '0>sweat_nervous, hears>huge_shock'}
 
     d = shot('wa06_solid', ST, 'frost_night', lights=FRZ)
@@ -768,17 +781,18 @@ def build():
     # ================= 2: nobody has seen him in fifty years; but everybody wears their biggest jacket
     d = shot('wb01_nobody', ST, 'snow_day', lights=ST_DAY, pitch_ok=True, cont={'break': True})
     d['actors'] = [extra(i, at(x, z), r, pose='walk', seed=2, move=walkto(at(x, z), at(x, z + dz), 0, d['T'], r))
-                   for i, (x, z, dz, r) in enumerate(((-4.0, 30, 3.0, 0), (4.0, 46, -3.0, 180), (-2.0, 60, 3.0, 0)))]
+                   for i, (x, z, dz, r) in enumerate(((-0.2, 25, -3.0, 180), (3.6, 38, -3.0, 180), (-4.0, 52, 3.0, 0)))]
     d['props'] = [snow(d['T'], 0, 20, 40)]
-    d['camera'] = dict(keys=push(d['T'], at(3, 6, 8), at(0, 240, 20), 50, d=4.0), handheld=0.06)
+    d['camera'] = dict(keys=push(d['T'], at(2.0, 9, 4.4), at(-1.0, 60, 6.0), 50, d=1.4), handheld=0.9)
+    d['dirs'] = {'*': '0>side_eye'}
 
     d = shot('wb02_everybody', SQ, 'snow_day', lights=SQ_DAY, cont={'break': True})
-    pos_ = [(-7.0, 4.0, 20), (-2.5, 7.0, -10), (2.5, 3.0, 15), (7.0, 6.5, -20), (-4.5, 11.5, 5), (4.5, 12.0, -5)]
+    pos_ = [(-2.9, 12.0, 12), (5.0, 7.0, -14), (-6.4, 4.0, 20), (6.6, 0.5, -20), (-2.8, -0.5, 5)]
     d['actors'] = [extra(i, (x, 0, z), r, pose=('pockets', 'stand', 'look_around', 'hands_hips')[i % 4], face=('happy', 'grin', 'smile_small')[i % 3], seed=3)
                    for i, (x, z, r) in enumerate(pos_)]
-    d['actors'].append(cameo((10.0, 0, 3.6), -120, poses=[dict(t=0, pose='carry')],
+    d['actors'].append(cameo((1.5, 0, 3.0), -40, poses=[dict(t=0, pose='carry')],
                              props=[dict(asset='frost/snowball', on='RightArm', offset=[0.9, -2.2, 0.6], rot=[0, 0, 0], size=0.5)]))
-    d['camera'] = dict(keys=push(d['T'], (0, 5.0, 30), (0, 3.6, 4), 46, d=2.0), handheld=0.06)
+    d['camera'] = dict(keys=push(d['T'], (0, 4.6, 26), (0.4, 3.9, 4), 48, d=2.6), handheld=0.06)
     d['dirs'] = {'parka': '0>happy', '*': '0>happy'}
 
     d = shot('wb03_biggest', SQ, 'snow_day', lights=SQ_DAY, close=True)
@@ -791,7 +805,7 @@ def build():
     d = shot('wb04_mailman', ST, 'snow_day', lights=ST_DAY)
     d['actors'] = [mailman(mm0, 180, move=walkto(mm0, mm1, 0, d['T'] + 0.3, 180))]
     d['props'] = [snow(d['T'], -4, 20, 34)]
-    d['camera'] = dict(keys=push(d['T'], at(-1.0, 20, 4.0), at(-4.0, 36, 3.6), 48, d=1.6), handheld=0.08)
+    d['camera'] = dict(keys=on('mailman', d['T'], 158, dist=11.0, fov=44, dy=-1.1, push_=1.4, yaw2=172), handheld=1.0)
     d['dirs'] = {'mailman': '0>tired'}
 
     d = shot('wb05_arms', ST, 'snow_day', lights=ST_DAY, close=True)
@@ -809,41 +823,41 @@ def build():
     d['props'] = [P(f'bb{i}', 'frost/baby_bag', (x, 0.8, -3.8), (0, r, 0)) for i, (x, r) in enumerate(((-2.4, 8), (0.0, 0), (2.4, -8)))]
     d['props'][0]['swing'] = dict(axis='z', amp=4, hz=0.6)
     d['props'][2]['swing'] = dict(axis='z', amp=4, hz=0.7)
-    d['camera'] = dict(keys=push(d['T'], (0.0, 3.6, 6.0), (0.0, 2.6, -3.8), 44, d=1.4), handheld=0.08)
+    d['camera'] = dict(keys=push(d['T'], (1.6, 3.0, 8.4), (0.0, 2.8, -3.8), 48, d=1.8, side=-1.0), handheld=0.08)
 
     d = shot('wb08_dogs', ST, 'snow_day', lights=ST_DAY)
     dz0 = 30.0
     d['props'] = [keyed(f'dg{i}', 'frost/dog_puffer', [(0, at(x, dz0 + o), (0, 180, 0)), (d['T'] + 0.3, at(x, dz0 + o - 3.2), (0, 180, 0))], size=1.2)
-                  for i, (x, o) in enumerate(((-2.5, 0.0), (1.5, 1.5)))]
+                  for i, (x, o) in enumerate(((-1.5, 0.0), (1.7, 1.5)))]
     for p in d['props']:
         p['bob'] = dict(amp=0.12, hz=4.0)
     d['actors'] = [extra(2, at(-6.0, dz0 - 1.0), 180, pose='walk', seed=8, move=walkto(at(-6.0, dz0 - 1.0), at(-6.0, dz0 - 4.0), 0, d['T'] + 0.3, 180))]
-    d['camera'] = dict(keys=push(d['T'], at(-1.0, 18, 3.0), at(-1.5, 28, 1.6), 46, d=1.2), handheld=0.08)
+    d['camera'] = dict(keys=push(d['T'], at(0.4, 15.6, 2.4), at(0.1, 30, 2.6), 46, d=0.8), handheld=0.08)
 
     pk0 = (2.0, 0.0, 6.0)
     d = shot('wb09_pickles', ST, 'snow_day', lights=ST_DAY)
-    d['props'] = [P('pickles', 'frost/pickles', pk0, (0, -20, 0), 1.3), egg_poster((4.2, 0.0, -1.0), -20)]   # EGG: the LOST poster on a stake in our yard
+    d['props'] = [P('pickles', 'frost/pickles', pk0, (0, -20, 0), 1.3), egg_poster((4.6, 0.0, -1.0), -12)]   # EGG: the LOST poster on a stake in our yard
     d['props'][0]['bob'] = dict(amp=0.08, hz=2.0)
     d['actors'] = [kai((-1.2, 0, 5.4), 20, look=[dict(t=0, yaw=30, pitch=-15)], poses=[dict(t=0, pose='stand'), dict(t=0.6, pose='hands_hips')])]
-    d['camera'] = dict(keys=push(d['T'], (0.0, 3.2, 15.0), (0.0, 2.6, 5.0), 44, d=1.8), handheld=0.08)
-    d['dirs'] = {'kai': '0>smile_small, pickles>grin'}
+    d['camera'] = dict(keys=push(d['T'], (2.4, 3.4, 18.4), (0.7, 2.8, 5.0), 46, d=1.8), handheld=0.08)
+    d['dirs'] = {'kai': '0>smile_small, pickles>squint_laugh'}
 
     d = shot('wb10_backwards', ST, 'snow_day', lights=ST_DAY)
     d['props'] = [keyed('pickles', 'frost/pickles', [(0, pk0, (0, -20, 0)), (d['T'] + 0.3, (pk0[0] + 1.2, 0, pk0[2] - 3.2), (0, -20, 0))], size=1.3),
-                  egg_poster((4.2, 0.0, -1.0), -20)]
+                  egg_poster((4.6, 0.0, -1.0), -12)]
     d['props'][0]['bob'] = dict(amp=0.14, hz=4.5)
-    d['actors'] = [kai((-1.2, 0, 5.4), 20, look=[dict(t=0, yaw=30, pitch=-15)], poses=[dict(t=0, pose='stand'), dict(t=0.35, pose='facepalm')])]
-    d['camera'] = dict(keys=push(d['T'], (-4.0, 3.4, 14.0), (0.0, 2.6, 3.0), 46, d=1.2), handheld=0.08)
+    d['actors'] = [kai((-1.2, 0, 5.4), 20, look=[dict(t=0, yaw=22, pitch=2)], poses=[dict(t=0, pose='stand'), dict(t=0.35, pose='hands_hips')])]
+    d['camera'] = dict(keys=push(d['T'], (1.6, 3.2, 18.0), (1.5, 2.8, 4.0), 48, d=1.6), handheld=0.08)
     d['dirs'] = {'kai': '0>squint_laugh'}
 
     # ================= 5-7: the only one who never wears a jacket: Grandpa; the igloo; "Ice is warmer than you think"
     gp0 = (0.0, 0.0, 4.0)
     d = shot('wc01_only', ST, 'snow_day', lights=ST_DAY)
-    pos_ = [(-10.0, 22.0, 180), (-5.0, 26.0, 170), (5.0, 24.0, 190), (10.0, 20.0, 200)]
+    pos_ = [(-4.6, 13.0, 62), (5.6, 14.8, -62), (-8.4, 7.0, 60), (9.0, 5.0, -60)]
     d['actors'] = [extra(i, at(x, z), r, pose='pockets', face='happy', seed=6) for i, (x, z, r) in enumerate(pos_)]
-    d['actors'].append(grandpa(gp0, 0, poses=[dict(t=0, pose='walk')], move=walkto(gp0, (gp0[0], 0, gp0[2] + 3.0), 0, d['T'] + 0.3, 0)))
+    d['actors'].append(grandpa((0.4, 0.0, 12.4), 0, poses=[dict(t=0, pose='walk')], move=walkto((0.4, 0.0, 12.4), (0.4, 0.0, 14.4), 0, d['T'] + 0.3, 0)))
     d['props'] = egg_clue()     # EGG (twist clue): the giant footprints end in our yard, right by Grandpa
-    d['camera'] = dict(keys=push(d['T'], at(-2, 34, 4.0), at(-1, 12, 3.0), 50, d=2.0), handheld=0.06)
+    d['camera'] = dict(keys=push(d['T'], at(-1.4, 28.6, 5.4), at(0.4, 13, 2.9), 50, d=1.6), handheld=0.06)
     d['dirs'] = {'grandpa': '0>happy', '*': '0>skeptical'}
 
     gp1 = (0.0, 0.0, 8.6)
@@ -856,9 +870,9 @@ def build():
     gb = (IGLOO[0] + 5.4, 0, IGLOO[2] + 2.9)
     d = shot('wc03_igloo', ST, 'snow_day', lights=ST_DAY)
     d['props'] = [P('igloo', 'frost/igloo', IGLOO, (0, 0, 0)),
-                  keyed('blk', 'frost/snowball', [(0, (gb[0] - 1.6, 3.6, gb[2] - 1.2), (0, 0, 0)), (d['T'], (IGLOO[0] + 1.0, 4.2, IGLOO[2] + 0.2), (0, 0, 0))], size=0.35)]
-    d['actors'] = [grandpa(gb, -30, poses=[dict(t=0, pose='build_up')], look=[dict(t=0, yaw=-20, pitch=0)])]
-    d['camera'] = dict(keys=push(d['T'], (2.0, 4.0, 18.0), (IGLOO[0] + 2.0, 2.4, IGLOO[2]), 46, d=2.0), handheld=0.06)
+                  keyed('blk', 'frost/snowball', [(0, (gb[0] - 0.4, 3.0, gb[2] + 2.3), (0, 0, 0)), (d['T'], (gb[0] - 1.7, 3.5, gb[2] + 1.5), (0, 0, 0))], size=0.3)]
+    d['actors'] = [grandpa(gb, -6, poses=[dict(t=0, pose='offer'), dict(t=0.4, pose='carry')], look=[dict(t=0, yaw=-20, pitch=0)])]
+    d['camera'] = dict(keys=push(d['T'], (0.6, 4.0, 18.6), (IGLOO[0] + 3.6, 3.2, IGLOO[2] + 1.0), 46, d=1.8), handheld=0.06)
     d['dirs'] = {'grandpa': '0>happy, winter>grin'}
 
     # sleeps in it (night): the igloo glows faint frozen-lake blue from inside (EGG, twist clue), Grandpa's snores puff out
@@ -867,7 +881,7 @@ def build():
     d['props'] = [P('igloo', 'frost/igloo', IGLOO, (0, 0, 0))]
     d['actors'] = [grandpa((IGLOO[0], -1.43, IGLOO[2] + 7.2), 0, poses=[dict(t=0, pose='sit_hug')], look=[dict(t=0, yaw=0, pitch=-20)])]
     d['bursts'] = [breath(0.3, [IGLOO[0], 3.6, IGLOO[2] + 8.6], 6), breath(0.9, [IGLOO[0], 3.6, IGLOO[2] + 8.6], 6)]
-    d['camera'] = dict(keys=push(d['T'], (IGLOO[0] + 4.0, 4.4, IGLOO[2] + 17.0), (IGLOO[0], 2.6, IGLOO[2] + 5.0), 46, d=1.0), handheld=0.05)
+    d['camera'] = dict(keys=push(d['T'], (IGLOO[0] + 3.0, 7.2, IGLOO[2] + 16.6), (IGLOO[0], 2.6, IGLOO[2] + 6.0), 46, d=1.0), handheld=0.05)
     d['dirs'] = {'grandpa': '0>sleepy_z'}
 
     d = shot('wc05_ice', ST, 'snow_day', lights=ST_DAY, close=True, talk=True, say=[('grandpa', 6, 'ice', 6, 'think')], cont={'break': True})
@@ -878,47 +892,47 @@ def build():
 
     d = shot('wc06_nobody', ST, 'snow_day', lights=ST_DAY)
     d['props'] = [P('igloo', 'frost/igloo', IGLOO, (0, 0, 0))]
-    d['actors'] = [kai((0.0, 0, 5.4), -40, poses=[dict(t=0, pose='cross_arms')]), mailman((5.6, 0, 6.0), -40),
-                   extra(1, (-4.4, 0, 9.0), -60, pose='shrug', face='skeptical', seed=4)]
-    d['camera'] = dict(keys=push(d['T'], (5.0, 4.4, 20.0), (1.0, 4.0, 6.0), 48, d=1.4), handheld=0.08)
+    d['actors'] = [kai((-0.4, 0, 6.4), -6, poses=[dict(t=0, pose='cross_arms')], look=[dict(t=0, yaw=-22, pitch=0), dict(t=0.6, yaw=12, pitch=0)]), mailman((5.0, 0, 1.6), -20),
+                   extra(1, (-2.7, 0, 1.9), 5, pose='shrug', face='skeptical', seed=4)]
+    d['camera'] = dict(keys=push(d['T'], (0.8, 4.4, 18.8), (0.4, 3.8, 5.0), 48, d=1.6), handheld=0.08)
     d['dirs'] = {'kai': '0>skeptical', 'mailman': '0>side_eye', '*': '0>skeptical'}
 
     # ================= 8-10: Theo moves in next door (from somewhere hot); one thin jacket; "Popsicle"
     th0 = at(-10.0, 30.0)
     d = shot('wd01_newkid', ST, 'snow_day', lights=ST_DAY)
     d['actors'] = [theo(at(-4.0, 34.0), -90, poses=[dict(t=0, pose='walk')], move=walkto(at(-4.0, 34.0), th0, 0, d['T'] + 0.3, -90)),
-                   mom(at(-5.0, 42.0), -90, poses=[dict(t=0, pose='walk')], move=walkto(at(-5.0, 42.0), at(-11.0, 42.0), 0, d['T'] + 0.3, -90))]
+                   mom(at(3.0, 35.5), -90, poses=[dict(t=0, pose='walk')], move=walkto(at(3.0, 35.5), at(-3.6, 34.0), 0, d['T'] + 0.3, -90))]
     d['props'] = [snow(d['T'], -8, 20, 34)]
-    d['camera'] = dict(keys=push(d['T'], at(8.0, 40.0, 4.0), at(-10.0, 32.0, 3.0), 46, d=1.6), handheld=0.06)
+    d['camera'] = dict(keys=on('theo', d['T'], -60, dist=9.0, fov=44, dy=-1.1, push_=0.8, yaw2=-48, pitch=-2), handheld=1.0)
     d['dirs'] = {'theo': '0>happy', 'mom': '0>smile_small'}
 
     d = shot('wd02_theo', ST, 'snow_day', lights=ST_DAY, close=True)
-    d['actors'] = [theo(th0, 60, poses=[dict(t=0, pose='stand'), dict(t=0.6, pose='hug')], look=[dict(t=0, yaw=0, pitch=8)])]
+    d['actors'] = [theo(th0, 60, poses=[dict(t=0, pose='stand'), dict(t=0.6, pose='hug')], look=[dict(t=0, yaw=-6, pitch=-12)])]
     d['props'] = [snow(d['T'], th0[0], 20, th0[2])]
     d['bursts'] = [breath(0.8, [th0[0] + 0.8, th0[1] + 4.6, th0[2] + 0.4], 8)]
-    d['camera'] = dict(keys=CU('theo', d['T'], 60, dist=5.8, push_=0.9, pitch=-8), handheld=0.08, focus='theo.Head')
+    d['camera'] = dict(keys=CU('theo', d['T'], 96, dist=5.8, push_=0.9, pitch=-8), handheld=0.08, focus='theo.Head')
     d['dirs'] = {'theo': '0>awe, hot>sweat_nervous'}
 
     d = shot('wd04_thin', ST, 'snow_day', lights=ST_DAY, close=True)
-    d['actors'] = [theo(th0, 60, poses=[dict(t=0, pose='hug')]), extra(3, at(-3.0, 26.0), -130, pose='pockets', face='skeptical', seed=1)]
-    d['camera'] = dict(keys=MS('theo', d['T'], 70, dist=9.4, push_=1.8), handheld=0.1, shake=[dict(t=0.0, amp=0.03, dur=1.2)])
+    d['actors'] = [theo(th0, 60, poses=[dict(t=0, pose='hug')], look=[dict(t=0, yaw=-6, pitch=-12)]), extra(3, at(-15.0, 34.6), 100, pose='pockets', face='skeptical', seed=1)]
+    d['camera'] = dict(keys=MS('theo', d['T'], 98, dist=9.0, push_=1.8), handheld=0.1, shake=[dict(t=0.0, amp=0.03, dur=1.2)])
     d['dirs'] = {'theo': '0>teary, jacket>sweat_nervous', '*': '0>skeptical'}
 
     d = shot('wd05_beach', ST, 'snow_day', lights=ST_DAY)
-    d['actors'] = [theo(th0, 60, poses=[dict(t=0, pose='hug')]), extra(3, at(-3.0, 26.0), -130, pose='pockets', face='squint_laugh', seed=1),
-                   extra(4, at(-2.0, 33.5), -110, pose='point', face='big_laugh', seed=1)]
-    d['camera'] = dict(keys=push(d['T'], at(-16.0, 22.0, 4.0), at(-6.0, 30.0, 3.0), 50, d=1.2), handheld=0.08)
+    d['actors'] = [theo(th0, 60, poses=[dict(t=0, pose='sad')], look=[dict(t=0, yaw=-6, pitch=-8)]), extra(3, at(-12.8, 26.0), 70, pose='happy_bounce', face='squint_laugh', seed=1),
+                   extra(4, at(-12.6, 34.4), 120, pose='point', face='big_laugh', seed=1)]
+    d['camera'] = dict(keys=push(d['T'], at(2.4, 31.0, 4.2), at(-12.0, 30.2, 3.4), 48, d=1.8), handheld=0.08)
     d['dirs'] = {'theo': '0>teary', '*': '0>big_laugh'}
 
     # the school yard (the square): kids point and laugh; Kai doesn't laugh, but doesn't stop them either
     TH_S, K_S = (2.0, 0, 2.0), (-7.0, 0, 6.0)
-    kids = [((6.5, 4.0), -120, 'point'), ((9.5, 0.5), -100, 'happy_bounce'), ((-3.0, 4.5), 130, 'point')]
+    kids = [((6.4, 0.8), -80, 'point'), ((4.8, -3.8), -30, 'happy_bounce'), ((-2.6, 0.2), 80, 'point')]
 
     def yard_kids(lf='big_laugh'):
         return [extra(i, (x, 0, z), r, pose=p, face=lf, seed=7, kid_=True) for i, ((x, z), r, p) in enumerate(kids)]
     d = shot('we01_popsicle', SQ, 'snow_day', lights=SQ_DAY, cont={'break': True})
-    d['actors'] = [theo(TH_S, 20, poses=[dict(t=0, pose='hug')], look=[dict(t=0, yaw=0, pitch=12)])] + yard_kids()
-    d['camera'] = dict(keys=push(d['T'], (-3.0, 4.0, 20.0), (3.0, 3.0, 4.0), 48, d=1.8), handheld=0.08)
+    d['actors'] = [theo(TH_S, 20, poses=[dict(t=0, pose='hug')], look=[dict(t=0, yaw=-30, pitch=-6)])] + yard_kids()
+    d['camera'] = dict(keys=push(d['T'], (4.4, 3.6, 14.4), (2.4, 3.6, 2.0), 48, d=2.0), handheld=0.08)
     d['dirs'] = {'theo': '0>sad, popsicle>teary', '*': '0>big_laugh'}
 
     d = shot('we02_laugh', SQ, 'snow_day', lights=SQ_DAY, close=True)
@@ -929,7 +943,7 @@ def build():
     d = shot('we03_stop', SQ, 'snow_day', lights=SQ_DAY)
     d['actors'] = [kai(K_S, 40, poses=[dict(t=0, pose='pockets'), dict(t=0.4, pose='sad')], look=[dict(t=0, yaw=20, pitch=0), dict(t=0.4, yaw=-30, pitch=12)]),
                    theo(TH_S, 20, poses=[dict(t=0, pose='hug')])] + yard_kids()
-    d['camera'] = dict(keys=push(d['T'], (-12.0, 4.2, 18.0), (-4.0, 3.6, 5.0), 46, d=1.4), handheld=0.08)
+    d['camera'] = dict(keys=push(d['T'], (-9.8, 4.2, 17.6), (-5.0, 3.7, 5.0), 48, d=1.8), handheld=0.08)
     d['dirs'] = {'kai': '0>sad, either>teary', 'theo': '0>teary', '*': '0>squint_laugh'}
 
     # ================= 11-12: the Long Night; the coldest night; the heater broke; every light went out; the hill
@@ -944,11 +958,11 @@ def build():
     d['qc_ignore'] = ['empty_frame']
 
     HT = (8.0, 0.0, -4.0)
-    pw = [((4.0, 4.0), -110), ((12.0, 4.0), 150), ((8.0, 7.5), 180)]
+    pw = [((3.2, 2.6), 8), ((10.2, 3.6), -24)]
     d = shot('wf03_sunset', SQ, 'frost_dusk', lights=SQ_DUSK, cont={'break': True})
     d['props'] = [P('heater', 'frost/heater', HT), egg_cat((6.6, 0.0, 3.4), 160, 0.8)]   # EGG: the cat warming up at the heater
     d['actors'] = [extra(i, (x, 0, z), r, pose='offer', face='relieved', seed=9) for i, ((x, z), r) in enumerate(pw)]
-    d['camera'] = dict(keys=push(d['T'], (-4.0, 5.0, 20.0), (7.0, 5.0, -2.0), 48, d=1.4), handheld=0.06)
+    d['camera'] = dict(keys=push(d['T'], (4.0, 4.6, 20.6), (6.9, 5.2, -2.0), 50, d=1.8), handheld=0.06)
     d['dirs'] = {'*': '0>relieved'}
 
     d = shot('wf04_broke', SQ, 'frost_dusk', lights=[dict(SQ_DUSK[0]), SQ_DUSK[1]], close=True)
@@ -957,7 +971,7 @@ def build():
     d['props'] = [vanish('heater', 'frost/heater', HT, tb), appear('heater_off', 'frost/heater_off', HT, tb)]
     d['actors'] = [extra(i, (x, 0, z), r, pose='offer', face='relieved', seed=9) for i, ((x, z), r) in enumerate(pw[:2])]
     d['bursts'] = [sparkle(tb, [HT[0], 5.6, HT[2] + 3.8], '#ffb040', 40, 0.16, 1.6, 0.8), sparkle(tb + 0.1, [HT[0] + 1.2, 18.4, HT[2] - 0.6], '#6a6a7a', 20, 0.5, 1.4, 1.4)]
-    d['camera'] = dict(keys=push(d['T'], (2.0, 6.0, 15.0), (7.0, 5.0, -2.0), 46, d=1.2), handheld=0.08, shake=[dict(t=tb, amp=0.22, dur=0.5)])
+    d['camera'] = dict(keys=push(d['T'], (4.6, 4.8, 18.4), (6.6, 5.2, -2.0), 48, d=1.4), handheld=0.08, shake=[dict(t=tb, amp=0.22, dur=0.5)])
     d['dirs'] = {'*': '0>relieved, broke>huge_shock'}
 
     # every light went out (our street from the yard: the porch light and the lit windows die), then the dark hill
@@ -983,7 +997,7 @@ def build():
     d = shot('wg02_crunch', RM, 'night_room', lights=ROOM_N, close=True, cont={'break': True})
     d['actors'] = [kai((-4.0, 0, -5.6), 180, poses=[dict(t=0, pose='recoil')], look=[dict(t=0, yaw=0, pitch=-5)])]
     d['props'] = [P('rim', 'frost/frost_rim', (WIN[0], WIN[1], WIN[2] + 0.35))]
-    d['camera'] = dict(keys=CU('kai', d['T'], 160, dist=5.6, push_=0.5), handheld=0.08, shake=[dict(t=0.04, amp=0.3, dur=0.45)], focus='kai.Head')
+    d['camera'] = dict(keys=CU('kai', d['T'], 160, dist=4.9, dy=0.3, push_=0.4, yaw2=164), handheld=0.08, shake=[dict(t=0.04, amp=0.3, dur=0.45)], focus='kai.Head')
     d['dirs'] = {'kai': '0>huge_shock'}
 
     d = shot('wg03_crunch', ST, 'frost_night', lights=BLK, setStrip=BLACK, pitch_ok=True, cont={'break': True})
@@ -999,11 +1013,11 @@ def build():
     MD = (0.6, 0.8, -2.2)
     d = shot('wh01_banged', ST, 'frost_night', lights=PORCH, setStrip=BLACK)
     tbg = R(d, 'banged', 15)
-    d['actors'] = [mom(MD, 180, poses=[dict(t=0, pose='knock')], look=[dict(t=0, yaw=0, pitch=0)])]
-    d['camera'] = dict(keys=push(d['T'], (6.0, 4.4, 10.0), (0.6, 4.4, -3.0), 46, d=1.0), handheld=0.1,
+    d['actors'] = [mom(MD, 180, poses=[dict(t=0, pose='knock')], look=[dict(t=0, yaw=-34, pitch=0)])]
+    d['camera'] = dict(keys=on('mom', d['T'], 107, dist=4.8, fov=54, dy=-0.6, push_=0.2, yaw2=102), handheld=1.2,
                        shake=[dict(t=tbg, amp=0.12, dur=0.3), dict(t=tbg + 0.3, amp=0.12, dur=0.3)])
     d['dirs'] = {'mom': '0>sweat_nervous'}
-    d['qc_ignore'] = ['face_back']
+    
 
     d = shot('wh02_mom', ST, 'frost_night', lights=PORCH, setStrip=BLACK, close=True)
     d['actors'] = [mom((0.6, 0.8, -2.4), 0, poses=[dict(t=0, pose='sad')])]
@@ -1011,8 +1025,8 @@ def build():
     d['dirs'] = {'mom': '0>teary, mom>sob'}
 
     d = shot('wh03_never', ST, 'frost_night', lights=PORCH, setStrip=BLACK)
-    d['actors'] = [mom((3.2, 0.8, -2.6), -60, poses=[dict(t=0, pose='sad')]), kai((-2.0, 0.8, -3.6), 20, poses=[dict(t=0, pose='stand'), dict(t=0.4, pose='recoil')])]
-    d['camera'] = dict(keys=push(d['T'], (-1.0, 4.4, 9.0), (0.2, 4.2, -3.0), 46, d=1.0), handheld=0.08)
+    d['actors'] = [mom((2.7, 0.8, -2.2), -34, poses=[dict(t=0, pose='sad')]), kai((-2.1, 0.8, -3.2), 20, poses=[dict(t=0, pose='stand'), dict(t=0.4, pose='recoil')])]
+    d['camera'] = dict(keys=push(d['T'], (0.0, 4.6, 11.6), (0.3, 4.2, -3.0), 48, d=1.2), handheld=0.08)
     d['dirs'] = {'mom': '0>sob', 'kai': '0>shocked_big, bus>huge_shock'}
 
     BUSP = lambda: P('bus', 'frost/bus_stop', at(BUS[0], BUS[1]), (0, -90, 0))  # noqa: E731
@@ -1037,38 +1051,38 @@ def build():
     d = shot('wi02_ran', ST, 'frost_night', lights=BLK + [lt(at(-1.5, 40, 6), '#fff0c8', 30, 16)], setStrip=BLACK)
     d['actors'] = [kai(k0, 0, beam=True, flash=True, poses=[dict(t=0, pose='run')], move=walkto(k0, k1, 0.0, d['T'] + 2.0, 0))]
     d['props'] = [snow(d['T'], 0, 10, 40)]
-    d['camera'] = dict(keys=[cam(0, at(6.0, 36.0, 4.0), at(-1.5, 26.0, 3.0), 50), cam(d['T'], at(5.0, 46.0, 4.0), at(-1.5, 36.0, 3.0), 50)], handheld=0.12)
+    d['camera'] = dict(keys=on('kai', d['T'], 46, dist=10.0, fov=46, dy=-1.1, push_=1.0, yaw2=30, pitch=-3), handheld=1.4)
     d['dirs'] = {'kai': '0>fired_up'}
 
     TB = at(*THEO_B)
-    BEAM = BLK + [lt(at(THEO_B[0] - 1.0, THEO_B[1] - 1.5, 3.0), '#fff0c8', 40, 12)]
+    BEAM = BLK + [lt(at(THEO_B[0] - 5.0, THEO_B[1] - 8.0, 6.0), '#ffe2b0', 30, 22)]
 
-    def theo_sit(wrapped=False, **kw):
-        return theo((TB[0], round(TB[1] - 1.43, 3), TB[2]), 200, wrapped=wrapped, poses=[dict(t=0, pose='sit_hug')], **kw)
+    def theo_sit(wrapped=False, rot=200, **kw):
+        return theo((TB[0], round(TB[1] - 1.43, 3), TB[2]), rot, wrapped=wrapped, poses=[dict(t=0, pose='sit_hug')], **kw)
     d = shot('wi03_theo', ST, 'frost_night', lights=BEAM, setStrip=BLACK)
     d['props'] = [BUSP(), snow(d['T'], 4, 10, 200)]
     d['actors'] = [theo_sit(look=[dict(t=0, yaw=-20, pitch=-10), dict(t=0.6, yaw=0, pitch=-20)])]
-    d['camera'] = dict(keys=push(d['T'], at(-2.0, 194.0, 3.6), at(4.6, 207.0, 1.4), 46, d=1.6), handheld=0.1)
+    d['camera'] = dict(keys=on('theo', d['T'], 238, dist=10.0, fov=44, dy=-0.9, push_=2.0, yaw2=226), handheld=0.9)
     d['dirs'] = {'theo': '0>teary'}
 
     d = shot('wi03b_knees', ST, 'frost_night', lights=BEAM, setStrip=BLACK, close=True)
     d['props'] = [BUSP(), snow(d['T'], 4, 10, 200)]
-    d['actors'] = [theo_sit(look=[dict(t=0, yaw=0, pitch=10)])]
-    d['camera'] = dict(keys=CU('theo', d['T'], 200, dist=6.4, push_=0.8, dy=-0.4, pitch=-8), handheld=0.1, focus='theo.Head')
+    d['actors'] = [theo_sit(look=[dict(t=0, yaw=0, pitch=-10)])]
+    d['camera'] = dict(keys=CU('theo', d['T'], 232, dist=6.4, push_=0.8, dy=-0.4, pitch=-8), handheld=0.1, focus='theo.Head')
     d['dirs'] = {'theo': '0>teary'}
 
     d = shot('wi04_teeth', ST, 'frost_night', lights=BEAM, setStrip=BLACK, close=True)
     d['props'] = [BUSP()]
-    d['actors'] = [theo_sit(look=[dict(t=0, yaw=0, pitch=10)])]
-    d['camera'] = dict(keys=CU('theo', d['T'], 190, dist=5.0, push_=0.5, pitch=-8), handheld=0.1, shake=[dict(t=0.0, amp=0.05, dur=0.7)], focus='theo.Head')
+    d['actors'] = [theo_sit(look=[dict(t=0, yaw=0, pitch=-10)])]
+    d['camera'] = dict(keys=CU('theo', d['T'], 236, dist=4.9, push_=0.5, pitch=-8), handheld=0.1, shake=[dict(t=0.0, amp=0.05, dur=0.7)], focus='theo.Head')
     d['dirs'] = {'theo': '0>gritted'}
 
     d = shot('wi05_trying', ST, 'frost_night', lights=BEAM, setStrip=BLACK)
     d['props'] = [BUSP(), snow(d['T'], 4, 10, 200)]
-    d['actors'] = [theo_sit(look=[dict(t=0, yaw=0, pitch=-5)]),
-                   kai(at(-2.0, 196.0), 150, flash=True, beam=True, poses=[dict(t=0, pose='run')], move=walkto(at(-2.0, 196.0), at(*KAI_B), 0, 1.1, 150))]
-    d['camera'] = dict(keys=push(d['T'], at(-1.0, 190.0, 4.5), at(3.0, 206.0, 2.4), 48, d=1.2), handheld=0.1)
-    d['dirs'] = {'theo': '0>gritted, shiver>sweat_nervous', 'kai': '0>fired_up'}
+    d['actors'] = [theo_sit(look=[dict(t=0, yaw=0, pitch=-6), dict(t=0.8, yaw=26, pitch=-14)])]   # he looks up: my flashlight finds him
+    d['lights'] = BEAM + [lt(at(THEO_B[0] - 4.0, THEO_B[1] - 5.0, 4.5), '#fff0c8', 22, 14, [(0, 0.0), (0.5, 0.0), (0.9, 1.0)], accent=True)]
+    d['camera'] = dict(keys=MS('theo', d['T'], 244, dist=8.6, push_=1.8), handheld=1.0, shake=[dict(t=0.0, amp=0.05, dur=1.2)], focus='theo.Head')
+    d['dirs'] = {'theo': '0>gritted, shiver>sweat_nervous'}
 
     # ================= 19-20: Crunch. his shadow covered the whole street; I took off my jacket; "Here. Hang on to my jacket."
     KB = at(*KAI_B)
@@ -1098,8 +1112,8 @@ def build():
 
     d = shot('wj04_wrapped', ST, 'frost_night', lights=BEAM, setStrip=BLACK, hug=['kai', 'theo'])
     d['props'] = [BUSP(), SH(), FMS()]
-    d['actors'] = [kai(KS, 140, tee=True, poses=[dict(t=0, pose='pat')]), theo_sit(wrapped=True)]
-    d['camera'] = dict(keys=push(d['T'], at(0.0, 195.0, 4.0), at(3.4, 205.0, 1.8), 46, d=1.0), handheld=0.08)
+    d['actors'] = [kai(KS, 140, tee=True, poses=[dict(t=0, pose='pat')]), theo_sit(wrapped=True, rot=160, look=[dict(t=0, yaw=0, pitch=-14)])]
+    d['camera'] = dict(keys=push(d['T'], at(4.4, 193.6, 4.0), at(3.1, 205.4, 2.4), 48, d=1.2), handheld=0.08)
     d['dirs'] = {'kai': '0>smile_small', 'theo': '0>awe'}
 
     d = shot('wj05_here', ST, 'frost_night', lights=BEAM, setStrip=BLACK, close=True, talk=True, say=[('kai', 20, 'here', 20, 'jacket')])
@@ -1111,8 +1125,8 @@ def build():
     # ================= 21-22: he stopped shaking, and I started; big loud shivers, the kind you can't hide
     d = shot('wk01_stopped', ST, 'frost_night', lights=BEAM, setStrip=BLACK, close=True)
     d['props'] = [BUSP(), SH()]
-    d['actors'] = [theo_sit(wrapped=True, look=[dict(t=0, yaw=0, pitch=10)])]
-    d['camera'] = dict(keys=MS('theo', d['T'], 205, dist=8.0, push_=0.8), handheld=0.06, focus='theo.Head')
+    d['actors'] = [theo_sit(wrapped=True, look=[dict(t=0, yaw=0, pitch=-12)])]
+    d['camera'] = dict(keys=MS('theo', d['T'], 236, dist=8.0, push_=0.8), handheld=0.06, focus='theo.Head')
     d['dirs'] = {'theo': '0>relieved'}
 
     d = shot('wk02_started', ST, 'frost_night', lights=BEAM, setStrip=BLACK, close=True)
@@ -1131,8 +1145,8 @@ def build():
 
     d = shot('wk04_hide', ST, 'frost_night', lights=BEAM, setStrip=BLACK, pitch_ok=True, hug=['kai', 'theo'])
     d['props'] = [BUSP(), SH(), FMS(rot=110)]
-    d['actors'] = [kai(KS, 140, tee=True, poses=[dict(t=0, pose='cower')]), theo_sit(wrapped=True)]
-    d['camera'] = dict(keys=push(d['T'], at(-4.0, 192.0, 3.4), at(2.0, 214.0, 8.0), 52, d=1.0), handheld=0.08)
+    d['actors'] = [kai(KS, 140, tee=True, poses=[dict(t=0, pose='cower')]), theo_sit(wrapped=True, rot=165, look=[dict(t=0, yaw=0, pitch=-12)])]
+    d['camera'] = dict(keys=push(d['T'], at(1.0, 192.6, 3.0), at(3.0, 210.0, 5.2), 52, d=1.2), handheld=0.08)
     d['dirs'] = {'kai': '0>sweat_nervous', 'theo': '0>shocked_big'}
 
     # ================= 23-24: the Frost Man turned; bent down; his face right in front of mine; frozen-lake eyes; he blew
@@ -1140,13 +1154,13 @@ def build():
     tt = R(d, 'turned', 23)
     d['props'] = [BUSP(), SH(), keyed('fm', 'frost/frost_man', [(0, at(*FM_PLAZA), (0, 110, 0)), (max(0.05, tt - 0.2), at(*FM_PLAZA), (0, 110, 0)),
                                                               (tt + 0.5, at(*FM_PLAZA), (0, 200, 0)), (d['T'], at(*FM_PLAZA), (0, 196, 0))], size=FM_SIZE)]
-    d['camera'] = dict(keys=push(d['T'], at(-4.0, 194.0, 2.0), at(0, 224.0, 44.0), 50, d=2.0), handheld=0.06, shake=[dict(t=tt + 0.3, amp=0.15, dur=0.4)])
+    d['camera'] = dict(keys=push(d['T'], at(-3.0, 158.0, 6.0), at(0, 224.0, 32.0), 52, d=8.0), handheld=0.06, shake=[dict(t=tt + 0.3, amp=0.15, dur=0.4)])
 
     d = shot('wl02_bent', ST, 'frost_night', lights=BEAM, setStrip=BLACK, pitch_ok=True, hug=['kai', 'theo'])
     d['props'] = [BUSP(), SH(), keyed('fm', 'frost/frost_man', [(0, at(*FM_PLAZA), (0, 196, 0)), (d['T'] + 0.3, at(*FM_PLAZA), (-38, 196, 0))], size=FM_SIZE)]
     d['actors'] = [kai(KS, 160, tee=True, poses=[dict(t=0, pose='cower')], look=[dict(t=0, yaw=0, pitch=-35)]),
                    theo_sit(wrapped=True, look=[dict(t=0, yaw=0, pitch=-30)])]
-    d['camera'] = dict(keys=push(d['T'], at(-16.0, 194.0, 8.0), at(2.0, 214.0, 22.0), 52, d=1.6), handheld=0.06)
+    d['camera'] = dict(keys=push(d['T'], at(-38.0, 206.0, 8.0), at(0.0, 211.0, 18.0), 55, d=2.4), handheld=0.06)
     d['dirs'] = {'kai': '0>scared', 'theo': '0>huge_shock'}
 
     FHC = (KS[0] - 0.6, KS[1] + 4.6, KS[2] + 9.5)      # the giant face, right in front of mine
@@ -1154,10 +1168,9 @@ def build():
     d = shot('wl03_face', ST, 'frost_night', lights=BEAM + [FACE_L], setStrip=BLACK, close=True)
     d['props'] = [BUSP(), keyed('fh', 'frost/frost_head', [(0, (FHC[0], FHC[1] + 9.0, FHC[2] + 2.0), (0, 180, 0)), (0.9, FHC, (0, 180, 0)),
                                                           (d['T'] + 0.3, (FHC[0], FHC[1] - 0.2, FHC[2] - 0.3), (0, 180, 0))])]
-    d['actors'] = [kai(KS, 0, tee=True, poses=[dict(t=0, pose='cower')], look=[dict(t=0, yaw=0, pitch=-15), dict(t=0.9, yaw=0, pitch=0)])]
-    d['camera'] = dict(keys=push(d['T'], (KS[0] + 4.0, KS[1] + 4.2, KS[2] - 5.0), (KS[0] - 0.4, KS[1] + 4.4, KS[2] + 3.0), 50, d=0.8), handheld=0.08)
+    d['actors'] = [kai(KS, 0, tee=True, poses=[dict(t=0, pose='cower')], look=[dict(t=0, yaw=-10, pitch=-24), dict(t=0.9, yaw=-34, pitch=-2)])]
+    d['camera'] = dict(keys=push(d['T'], (KS[0] - 13.0, KS[1] + 4.2, KS[2] + 0.4), (KS[0], KS[1] + 4.0, KS[2] + 1.8), 49, d=1.4), handheld=0.08)
     d['dirs'] = {'kai': '0>scared, mine>huge_shock'}
-    d['qc_ignore'] = ['face_back']
 
     d = shot('wl04_eyes', ST, 'frost_night', lights=BLK + [FACE_L], setStrip=BLACK, close=True, pitch_ok=True)
     d['props'] = [P('fh', 'frost/frost_head', FHC, (0, 180, 0))]
@@ -1189,7 +1202,7 @@ def build():
     DMP = at(*DM)
     IN = [lt((DMP[0], DMP[1] + 4.2, DMP[2]), '#ffd8a0', 12, 10), lt((DMP[0], DMP[1] + 2.0, DMP[2] - 6.0), '#9fe4ff', 14, 14)]
     KD, TD = (DMP[0] - 1.6, DMP[1], DMP[2] - 0.6), (DMP[0] + 1.7, round(DMP[1] - 1.43, 3), DMP[2] + 0.4)
-    K2, T2 = (DMP[0] - 1.2, DMP[1], DMP[2] - 1.6), (DMP[0] + 0.5, round(DMP[1] - 1.43, 3), DMP[2] + 0.8)   # two-shots: Theo sits in front
+    K2, T2 = (DMP[0] - 1.4, DMP[1], DMP[2] - 2.2), (DMP[0] + 1.3, round(DMP[1] - 1.43, 3), DMP[2] - 1.0)   # two-shots: Theo sits in front
     DOME = lambda: P('dome', 'frost/ice_dome', DMP, (0, 0, 0), 1.25)  # noqa: E731
     d = shot('wm01_frozen', ST, 'frost_night', lights=BLK + IN, setStrip=BLACK, close=True, cont={'break': True})
     d['props'] = [DOME()]
@@ -1205,9 +1218,9 @@ def build():
 
     d = shot('wm03_inside', ST, 'frost_night', lights=BLK + IN, setStrip=BLACK, hug=['kai', 'theo'])
     d['props'] = [DOME()]
-    d['actors'] = [kai(K2, 20, tee=True, poses=[dict(t=0, pose='look_up')], look=[dict(t=0, yaw=-30, pitch=25), dict(t=0.8, yaw=30, pitch=20)]),
-                   theo(T2, 10, wrapped=True, poses=[dict(t=0, pose='sit_hug')], look=[dict(t=0, yaw=0, pitch=20)])]
-    d['camera'] = dict(keys=push(d['T'], (DMP[0] + 0.6, DMP[1] + 3.0, DMP[2] + 3.2), (DMP[0] - 0.8, DMP[1] + 3.0, DMP[2] - 1.2), 54, d=0.4), handheld=0.04)
+    d['actors'] = [kai(K2, 20, tee=True, poses=[dict(t=0, pose='look_up')], look=[dict(t=0, yaw=-30, pitch=-12), dict(t=0.8, yaw=16, pitch=-12)]),
+                   theo(T2, 10, wrapped=True, poses=[dict(t=0, pose='sit_hug')], look=[dict(t=0, yaw=-24, pitch=-14)])]
+    d['camera'] = dict(keys=push(d['T'], (DMP[0] + 0.5, DMP[1] + 3.0, DMP[2] + 3.9), (DMP[0] - 0.06, DMP[1] + 3.3, DMP[2] - 1.4), 55, d=0.3), handheld=0.04)
     d['dirs'] = {'kai': '0>awe', 'theo': '0>awe'}
 
     d = shot('wm04_igloo', ST, 'frost_night', lights=BLK + IN, setStrip=BLACK, pitch_ok=True)
@@ -1220,8 +1233,8 @@ def build():
     d = shot('wm05_warm', ST, 'frost_night', lights=BLK + IN, setStrip=BLACK, hug=['kai', 'theo'])
     d['props'] = [DOME()]
     d['actors'] = [kai(K2, 20, tee=True, poses=[dict(t=0, pose='stand'), dict(t=0.3, pose='happy_bounce')]),
-                   theo(T2, 10, wrapped=True, poses=[dict(t=0, pose='sit_hug')], look=[dict(t=0, yaw=-20, pitch=0)])]
-    d['camera'] = dict(keys=push(d['T'], (DMP[0] + 0.8, DMP[1] + 3.0, DMP[2] + 4.2), (DMP[0] - 0.8, DMP[1] + 3.0, DMP[2] - 1.2), 54, d=0.5), handheld=0.04)
+                   theo(T2, 10, wrapped=True, poses=[dict(t=0, pose='sit_hug')], look=[dict(t=0, yaw=-24, pitch=-12)])]
+    d['camera'] = dict(keys=push(d['T'], (DMP[0] + 0.6, DMP[1] + 3.0, DMP[2] + 3.9), (DMP[0], DMP[1] + 3.3, DMP[2] - 1.4), 55, d=0.5), handheld=0.04)
     d['dirs'] = {'kai': '0>grin, warm>squint_laugh', 'theo': '0>happy'}
 
     # memory insert (day, the igloo): Grandpa ("Grandpa was right")
@@ -1248,10 +1261,10 @@ def build():
     d['camera'] = dict(keys=[cam(0, at(16, 214, 26), at(0, 110, -4), 52), cam(d['T'], at(16, 210, 30), at(0, 100, -8), 52, ease='inOutSine')], handheld=0.04)
 
     MZ = DOMES[1]
-    d = shot('wn03_everyone', ST, 'frost_night', lights=BLK + dome_lights(40, 90) + [lt(at(MZ[0], MZ[1], 3.5), '#ffd8a0', 18, 8)], setStrip=BLACK)
+    d = shot('wn03_everyone', ST, 'frost_night', lights=BLK + dome_lights(40, 90) + [lt(at(MZ[0] + 1.0, MZ[1] - 2.0, 5.0), '#ffd8a0', 7, 9)], setStrip=BLACK)
     d['props'] = [dome(1, *MZ, size=1.3)]
-    d['actors'] = [mailman(at(MZ[0] - 1.0, MZ[1] + 1.0), 150, look=[dict(t=0, yaw=0, pitch=12)])]
-    d['camera'] = dict(keys=CU('mailman', d['T'], 150, dist=3.4, push_=0.3), handheld=0.04, focus='mailman.Head')
+    d['actors'] = [mailman(at(MZ[0] - 1.2, MZ[1] + 2.1), 150, look=[dict(t=0, yaw=-8, pitch=-10), dict(t=0.7, yaw=10, pitch=-6)])]
+    d['camera'] = dict(keys=on('mailman', d['T'], 150, dist=3.5, fov=55, dy=0.1, push_=0.2, yaw2=144, pitch=0), handheld=0.04, focus='mailman.Head')
     d['dirs'] = {'mailman': '0>awe, everyone>sparkle_eyes'}
 
     d = shot('wn04_fifty', ST, 'frost_night', lights=BLK + DL, setStrip=BLACK, pitch_ok=True)
@@ -1267,7 +1280,7 @@ def build():
     d = shot('wn06_saving', ST, 'frost_night', lights=BLK + DL, setStrip=BLACK, pitch_ok=True)
     d['props'] = [FMS(), DOME()] + [dome(i, x, z) for i, (x, z) in enumerate(DOMES[4:7], 4)] + [snow(d['T'], 0, 20, 200, fast=True)]
     d['bursts'] = [frost(0.1, [DMP[0], DMP[1] + 6, DMP[2]], 30, 4.0, 0.3, 1.2)]
-    d['camera'] = dict(keys=push(d['T'], at(-20.0, 150.0, 30.0), at(0, 206.0, 10.0), 52, d=3.0), handheld=0.04)
+    d['camera'] = dict(keys=push(d['T'], at(-12.0, 128.0, 30.0), at(0, 214.0, 22.0), 55, d=6.0), handheld=0.04)
 
     # ================= 29: morning: the domes melted; Theo walked out in my jacket; nobody called him Popsicle again
     d = shot('wo01_morning', ST, 'golden_hour', lights=ST_DAY, pitch_ok=True, cont={'break': True})
@@ -1280,17 +1293,17 @@ def build():
     t0_ = at(DM[0] - 0.6, DM[1] - 7.0)
     d['props'] = [BUSP(), keyed('dome', 'frost/ice_dome', [(0, at(DM[0], DM[1], -5.0), (0, 0, 0)), (d['T'] + 0.3, at(DM[0], DM[1], -7.5), (0, 0, 0))], size=1.25),
 ]
-    d['actors'] = [theo(t0_, 200, wrapped=True, poses=[dict(t=0, pose='walk')], move=walkto(t0_, TP, 0.0, d['T'] + 0.3, 200)),
-                   kai(at(DM[0] - 7.0, DM[1] - 10.5), 60, tee=True, poses=[dict(t=0, pose='stand')])]
-    d['camera'] = dict(keys=push(d['T'], at(DM[0] - 6.0, DM[1] - 22.0, 4.0), at(DM[0] - 1.8, DM[1] - 7.0, 3.6), 48, d=1.4), handheld=0.06)
+    d['actors'] = [theo(t0_, 200, wrapped=True, poses=[dict(t=0, pose='walk')], look=[dict(t=0, yaw=6, pitch=-10)], move=walkto(t0_, TP, 0.0, d['T'] + 0.3, 200)),
+                   kai(at(DM[0] + 3.8, DM[1] - 7.4), 215, tee=True, poses=[dict(t=0, pose='clap')])]
+    d['camera'] = dict(keys=on('theo', d['T'], 236, dist=10.4, fov=44, dy=-1.1, push_=1.6, yaw2=222), handheld=0.9)
     d['dirs'] = {'theo': '0>grin', 'kai': '0>happy'}
 
     d = shot('wo03_popsicle', ST, 'golden_hour', lights=ST_DAY)
-    ks_ = [((-4.4, -2.2), 60, 'cheer'), ((-4.0, 3.5), 110, 'clap'), ((4.0, -3.0), -60, 'happy_bounce')]
-    d['actors'] = [theo(TP, 180, wrapped=True, poses=[dict(t=0, pose='stand'), dict(t=0.4, pose='cheer')])] + \
+    ks_ = [((-4.9, 1.6), 150, 'cheer'), ((-3.6, 7.0), 170, 'clap'), ((5.3, 2.0), 215, 'happy_bounce')]
+    d['actors'] = [theo(TP, 180, wrapped=True, poses=[dict(t=0, pose='stand'), dict(t=0.4, pose='cheer')], look=[dict(t=0, yaw=-16, pitch=-12)])] + \
                   [extra(i, at(TP[0] + dx, TP[2] + dz), r, pose=p, face='yell_happy', seed=7, kid_=True) for i, ((dx, dz), r, p) in enumerate(ks_)] + \
-                  [cameo(at(TP[0] + 9.0, TP[2] + 6.0), -150, poses=[dict(t=0, pose='wave')])]   # EGG: the look-alike, still on his side quest
-    d['camera'] = dict(keys=push(d['T'], at(TP[0] + 1.0, TP[2] - 13.0, 4.0), at(TP[0], TP[2], 3.0), 50, d=1.4), handheld=0.06)
+                  [cameo(at(TP[0] + 4.0, TP[2] + 9.5), 185, poses=[dict(t=0, pose='wave')])]   # EGG: the look-alike, still on his side quest
+    d['camera'] = dict(keys=push(d['T'], at(TP[0] + 0.6, TP[2] - 14.5, 4.4), at(TP[0] + 0.3, TP[2], 3.4), 50, d=1.6), handheld=0.06)
     d['dirs'] = {'theo': '0>squint_laugh', '*': '0>yell_happy', 'parka': '0>happy'}
 
     # ================= 30: the Frost Man was gone; in our yard stood Grandpa: no jacket, frost in his eyebrows; he winked
@@ -1302,7 +1315,7 @@ def build():
     d = shot('wp02_yard', ST, 'golden_hour', lights=ST_DAY, cont={'break': True})
     d['props'] = [P('igloo', 'frost/igloo', IGLOO, (0, 0, 0))]
     d['actors'] = [grandpa(GPY, 0, frost=True, poses=[dict(t=0, pose='hands_hips')])]
-    d['camera'] = dict(keys=push(d['T'], (6.0, 4.4, 30.0), (2.0, 4.0, 6.0), 48, d=3.0), handheld=0.05)
+    d['camera'] = dict(keys=push(d['T'], (-0.6, 4.6, 24.0), (2.2, 4.0, 6.0), 46, d=3.4), handheld=0.05)
     d['dirs'] = {'grandpa': '0>smile_small'}
 
     d = shot('wp03_nojacket', ST, 'golden_hour', lights=ST_DAY)
@@ -1335,7 +1348,7 @@ def build():
     d = shot('wq01_footsteps', RM, 'night_room', lights=ROOM_Q, cont={'break': True})
     d['props'] = SB + [P('rim', 'frost/frost_rim', (WIN[0], WIN[1], WIN[2] + 0.35)), CROWN]
     d['actors'] = [kai(KR, 0, tee=True, flash=True, poses=[dict(t=0, pose='sit')])] + newkids()
-    d['camera'] = dict(keys=push(d['T'], (5.0, 4.0, 11.0), (4.4, 3.2, -1.5), 46, d=1.6), handheld=0.06, shake=[dict(t=R(d, 'footsteps', 31), amp=0.1, dur=0.3)])
+    d['camera'] = dict(keys=push(d['T'], (6.4, 4.2, 10.0), (4.2, 3.5, -1.5), 48, d=1.8, side=-0.8), handheld=0.06, shake=[dict(t=R(d, 'footsteps', 31), amp=0.1, dur=0.3)])
     d['dirs'] = {'kai': '0>smirk_cool', 'nk0': '0>sweat_nervous', 'nk1': '0>shocked_big'}
     d['qc_ignore'] = ['face_back']
 

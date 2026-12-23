@@ -124,7 +124,7 @@
     "orbit": [
      115,
      -0.0,
-     6.6
+     7.3
     ],
     "fov": 40
    },
@@ -137,15 +137,15 @@
      0
     ],
     "orbit": [
-     115,
+     103,
      -0.0,
-     5.8
+     6.5
     ],
     "fov": 40,
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.08,
+  "handheld": 0.8,
   "focus": "mailman.Head",
   "bokeh": 0
  }

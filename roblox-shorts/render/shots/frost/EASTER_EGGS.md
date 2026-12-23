@@ -10,10 +10,10 @@ Owner rule (LESSONS.md, Dec 22): 3-5 hidden eggs per episode. Times are in the f
    logos). He carries a giant snowball across the town square (`wb02_everybody`, 8.1-9.2 s) and is back the next
    morning, waving at Theo's cheer (`wo03_popsicle`, 92.1-93.8 s).
 3. **Running mascot: the gray cat with a bandaid on its head.** It sits on the snow warming itself at the town
-   heater, just before the heater breaks (`wf03_sunset`, 38.4-39.2 s, bottom right of the heater).
+   heater, just before the heater breaks (`wf03_sunset`, 38.4-39.2 s, on the snow in front of the heater).
 4. **Crossover.** The little gold crown from *Short King* lies on Kai's bed during the sleepover, just left of him
    (`wq01_footsteps` / `wq03_rule`, 99.1-102.9 s).
 5. **Freeze-frame sign (real font).** A poster on a stake in our yard: "LOST: ONE CARROT NOSE (picture of a carrot)
-   REWARD: HUGS" (`wb10_backwards`, 18.4-19.6 s, right of Pickles; partly in `wb09_pickles`).
+   REWARD: HUGS" (`wb10_backwards`, 18.4-19.6 s, right of Pickles).
 
 Pinned-comment hint: "Did anyone spot the cat? 👀"

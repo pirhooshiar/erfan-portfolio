@@ -104,13 +104,13 @@
     "look": "grandpa.Head",
     "off": [
      0.0,
-     0.3,
+     -0.25,
      0
     ],
     "orbit": [
      -10,
-     -3.07,
-     5.6
+     2.27,
+     6.3
     ],
     "fov": 40
    },
@@ -119,19 +119,19 @@
     "look": "grandpa.Head",
     "off": [
      0.0,
-     0.3,
+     -0.25,
      0
     ],
     "orbit": [
-     -10,
-     -3.07,
-     4.8
+     2,
+     2.27,
+     5.5
     ],
     "fov": 40,
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.06,
+  "handheld": 0.8,
   "focus": "grandpa.Head",
   "bokeh": 0
  },

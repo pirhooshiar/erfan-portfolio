@@ -123,7 +123,7 @@
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.06,
+  "handheld": 0.5,
   "bokeh": 0
  },
  "cont": {

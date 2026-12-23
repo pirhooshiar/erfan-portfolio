@@ -139,7 +139,7 @@
      0
     ],
     "orbit": [
-     5,
+     -7,
      -5.0,
      3.6000000000000005
     ],
@@ -147,7 +147,7 @@
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.04,
+  "handheld": 0.8,
   "focus": "grandpa.Head",
   "bokeh": 0
  }

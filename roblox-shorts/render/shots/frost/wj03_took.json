@@ -47,13 +47,13 @@
   },
   {
    "pos": [
-    3.6,
-    -26.76,
-    205.5
+    -0.4,
+    -23.6,
+    199.0
    ],
-   "color": "#fff0c8",
-   "intensity": 40,
-   "dist": 12
+   "color": "#ffe2b0",
+   "intensity": 30,
+   "dist": 22
   }
  ],
  "props": [
@@ -244,7 +244,7 @@
      0
     ],
     "orbit": [
-     100,
+     88,
      5.0,
      7.0
     ],
@@ -252,7 +252,7 @@
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.08,
+  "handheld": 0.8,
   "bokeh": 0
  },
  "qc": {

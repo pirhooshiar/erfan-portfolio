@@ -111,8 +111,8 @@
    "look": [
     {
      "t": 0,
-     "yaw": 0,
-     "pitch": 8
+     "yaw": -6,
+     "pitch": -12
     }
    ],
    "faces": [
@@ -149,13 +149,13 @@
     "look": "theo.Head",
     "off": [
      0.0,
-     0.3,
+     -0.25,
      0
     ],
     "orbit": [
-     60,
+     96,
      -8,
-     5.8
+     6.5
     ],
     "fov": 40
    },
@@ -164,19 +164,19 @@
     "look": "theo.Head",
     "off": [
      0.0,
-     0.3,
+     -0.25,
      0
     ],
     "orbit": [
-     60,
+     84,
      -8,
-     4.8999999999999995
+     5.6
     ],
     "fov": 40,
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.08,
+  "handheld": 0.8,
   "focus": "theo.Head",
   "bokeh": 0
  }

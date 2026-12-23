@@ -57,13 +57,13 @@
   },
   {
    "pos": [
-    3.6,
-    -26.76,
-    205.5
+    -0.4,
+    -23.6,
+    199.0
    ],
-   "color": "#fff0c8",
-   "intensity": 40,
-   "dist": 12
+   "color": "#ffe2b0",
+   "intensity": 30,
+   "dist": 22
   }
  ],
  "props": [

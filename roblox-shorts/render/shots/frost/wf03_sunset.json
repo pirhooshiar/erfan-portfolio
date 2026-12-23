@@ -98,11 +98,11 @@
     }
    },
    "pos": [
-    4.0,
+    3.2,
     0,
-    4.0
+    2.6
    ],
-   "rotY": -110,
+   "rotY": 8,
    "poses": [
     {
      "t": 0,
@@ -150,11 +150,11 @@
     }
    },
    "pos": [
-    12.0,
+    10.2,
     0,
-    4.0
+    3.6
    ],
-   "rotY": 150,
+   "rotY": -24,
    "poses": [
     {
      "t": 0,
@@ -170,63 +170,6 @@
    "blink": true,
    "idle": 1.0,
    "phase": 0.3599999999999999
-  },
-  {
-   "id": "x9_2",
-   "asset": "frost/theo_mom_puffer",
-   "wear": {
-    "skin": "#c68b62",
-    "hair": "#1d2440",
-    "hairTip": null,
-    "hairRough": 0.78,
-    "acc": "#f2f2f2",
-    "acc2": "#1b1c22",
-    "top": {
-     "style": "cardigan",
-     "color": "#9db89a",
-     "pattern": "knit",
-     "shirt": "#ffffff",
-     "button": "#e8dcc0",
-     "cuff": "#8aa687"
-    },
-    "pants": {
-     "style": "jeans",
-     "color": "#3f4a63"
-    },
-    "shoes": {
-     "color": "#6b4630",
-     "sole": "#2b1d14",
-     "toe": "#7a5238",
-     "stripe": "#3a281b",
-     "lace": "#3a281b"
-    },
-    "face": {
-     "freckles": false,
-     "lashes": true,
-     "tired": false
-    }
-   },
-   "pos": [
-    8.0,
-    0,
-    7.5
-   ],
-   "rotY": -180,
-   "poses": [
-    {
-     "t": 0,
-     "pose": "offer"
-    }
-   ],
-   "faces": [
-    {
-     "t": 0.0,
-     "face": "relieved"
-    }
-   ],
-   "blink": true,
-   "idle": 1.0,
-   "phase": 0.73
   }
  ],
  "camera": {
@@ -234,36 +177,36 @@
    {
     "t": 0,
     "pos": [
-     -4.0,
-     5.0,
-     20.0
+     4.0,
+     4.6,
+     20.6
     ],
     "target": [
-     7.0,
-     5.0,
+     6.9,
+     5.2,
      -2.0
     ],
-    "fov": 48,
+    "fov": 50,
     "roll": 0
    },
    {
     "t": 1.08,
     "pos": [
-     -3.37,
-     5.0,
-     18.75
+     4.23,
+     4.65,
+     18.82
     ],
     "target": [
-     7.0,
-     5.0,
+     6.9,
+     5.2,
      -2.0
     ],
-    "fov": 48,
+    "fov": 50,
     "roll": 0,
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.06,
+  "handheld": 0.8,
   "bokeh": 0
  },
  "cont": {

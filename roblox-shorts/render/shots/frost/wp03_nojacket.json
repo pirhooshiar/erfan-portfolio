@@ -140,7 +140,7 @@
      0
     ],
     "orbit": [
-     20,
+     8,
      4.45,
      7.6
     ],
@@ -148,7 +148,7 @@
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.05,
+  "handheld": 0.8,
   "bokeh": 0
  }
 }

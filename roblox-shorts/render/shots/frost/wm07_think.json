@@ -179,7 +179,7 @@
      0
     ],
     "orbit": [
-     70,
+     58,
      -3.58,
      4.3
     ],
@@ -187,7 +187,7 @@
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.04,
+  "handheld": 0.8,
   "focus": "kai.Head",
   "bokeh": 0
  },
