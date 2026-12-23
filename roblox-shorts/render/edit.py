@@ -306,9 +306,9 @@ def main():
             flt.append(f'[{chain}][s{i}]concat=n=2:v=1:a=0,settb=1/{fps}[c{i}]')
             Nc += s['_N']
         chain = f'c{i}'; F += s['_n']
-    if cuts:  # horizontal smear across each whip
+    if cuts:  # horizontal smear across each whip (not avgblur: it leaves a green strip on the first frame)
         en = '+'.join(f'between(t,{c - WHIP / 2 - 0.02:.3f},{c + WHIP / 2 + 0.02:.3f})' for c in cuts)
-        flt.append(f"[{chain}]avgblur=sizeX=48:sizeY=1:enable='{en}'[cb]"); chain = 'cb'
+        flt.append(f"[{chain}]gblur=sigma=26:sigmaV=0.6:enable='{en}'[cb]"); chain = 'cb'
 
     # --- punch zooms: "punch": [t | [t, strength], ...]: the picture snaps in on the beat and eases back in ~0.3 s
     if E.get('punch'):
@@ -319,8 +319,8 @@ def main():
             f0 = round(pt * fps); n, dec = (20, 0.15) if shake else (12, 0.28)
             # max(0, ...): without it exp() overflows to inf (and 0 * inf = nan) far before the punch
             z = f'{st / 2:.4f}*between(on,{f0},{f0 + n})*exp(-{dec}*max(0,on-{f0}))'; zt.append(z)
-            if shake:  # "shake" ([t, strength, 1]): the ground trembles; it never moves further than the zoom hides
-                xt.append(f'0.8*{z}*sin((on-{f0})*2.3)'); yt.append(f'0.8*{z}*cos((on-{f0})*2.9)')
+            if shake:  # "shake" ([t, strength, 1]): the ground trembles (slow enough not to look like dropped frames); it never moves further than the zoom hides
+                xt.append(f'0.8*{z}*sin((on-{f0})*1.15)'); yt.append(f'0.8*{z}*cos((on-{f0})*1.45)')
         k, dx, dy = ('(' + ('+'.join(v) or '0') + ')' for v in (zt, xt, yt))
         flt.append(f"[{chain}]perspective=x0='W*({k}+{dx})':y0='H*({k}+{dy})':x1='W*(1-{k}+{dx})':y1='H*({k}+{dy})':"
                    f"x2='W*({k}+{dx})':y2='H*(1-{k}+{dy})':x3='W*(1-{k}+{dx})':y3='H*(1-{k}+{dy})':"
