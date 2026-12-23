@@ -357,7 +357,13 @@ def main():
         txt = clean(w['text'])
         if not txt: continue
         end = words[j + 1]['start'] if j + 1 < len(words) and words[j + 1]['start'] - w['end'] < 0.45 else w['end'] + 0.3
-        yw = next((y * H for a, b, y in y_at if a <= w['start'] < b), y_c)
+        y_of = lambda t: next((y * H for a, b, y in y_at if a <= t < b), y_c)
+        yw = y_of(w['start'])
+        # a word that hangs over a cut into a shot with another caption height: end it at the cut, or (if it only just
+        # appeared) show it at the new height, so it never sits on the next shot's face
+        cut = next((q for q in sorted(q for r in y_at for q in r[:2]) if w['start'] < q < end - 1e-3 and y_of(q) != yw), None)
+        if cut is not None and cut - w['start'] >= 0.2: end = cut
+        elif cut is not None: yw = y_of(cut)
         col = cap.get('colors', {}).get(txt)
         b = cap.get('big', 1.0) if col else 1.0  # "big": key (coloured) words are drawn this much larger and pop harder
         if b > 1.0:  # a long key word may never touch the screen edges, not even at the top of its pop
