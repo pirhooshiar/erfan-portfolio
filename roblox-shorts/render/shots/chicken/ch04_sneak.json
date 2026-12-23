@@ -1,0 +1,255 @@
+{
+ "name": "ch04_sneak",
+ "duration": 1.65,
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "light": "frost_runway",
+ "ground": false,
+ "saturation": 0.12,
+ "lightScale": 1.0,
+ "props": [
+  {
+   "id": "sign",
+   "asset": "bvg/vs_sign",
+   "pos": [
+    0,
+    0,
+    -9.0
+   ]
+  },
+  {
+   "id": "fill_b",
+   "asset": "bvg/fill_b",
+   "pos": [
+    -3.9,
+    0.0,
+    -7.8
+   ]
+  },
+  {
+   "id": "fill_p",
+   "asset": "bvg/fill_p",
+   "pos": [
+    3.9,
+    0.0,
+    -7.8
+   ]
+  },
+  {
+   "id": "ped",
+   "asset": "bvg/pedestal",
+   "pos": [
+    6.6,
+    0,
+    -6.2
+   ]
+  },
+  {
+   "id": "egg",
+   "asset": "bvg/gold_egg",
+   "free": true,
+   "hold": "mia.Torso",
+   "grip": [
+    0,
+    0.3,
+    1.65
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 0.78
+  }
+ ],
+ "actors": [
+  {
+   "id": "mia",
+   "asset": "cast/bvg/bvg_mia",
+   "wear": {
+    "skin": "#c68b62",
+    "hair": "#1fb5a8",
+    "hairTip": "#7ff0e4",
+    "hairRough": 0.7,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#ffffff",
+     "trim": "#ff8cc8"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#6a3fc8",
+     "hem": "#5a34b0"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#f2f2f2",
+     "toe": "#ffffff",
+     "stripe": "#ff4fae",
+     "lace": "#ff4fae"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#3a2a6a",
+     "freckles": false,
+     "lashes": true
+    }
+   },
+   "pos": [
+    4.6,
+    0,
+    -4.4
+   ],
+   "rotY": -45.0,
+   "blink": true,
+   "idle": 0.9,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "sneak"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "sweat_nervous"
+    },
+    {
+     "t": 1.033354,
+     "face": "evil_grin"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": -4
+    },
+    {
+     "t": 0.3,
+     "yaw": 48,
+     "pitch": -4
+    },
+    {
+     "t": 0.75,
+     "yaw": 48,
+     "pitch": -4
+    },
+    {
+     "t": 0.95,
+     "yaw": 20,
+     "pitch": -4
+    }
+   ],
+   "move": [
+    {
+     "t": 0,
+     "pos": [
+      4.6,
+      0,
+      -4.4
+     ],
+     "rotY": -45.0
+    },
+    {
+     "t": 1.6667,
+     "pos": [
+      0.6,
+      0,
+      -0.4
+     ],
+     "rotY": -45.0
+    }
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "pos": [
+    -9,
+    9,
+    5
+   ],
+   "color": "#4a7bff",
+   "intensity": 70,
+   "dist": 34
+  },
+  {
+   "pos": [
+    9,
+    9,
+    5
+   ],
+   "color": "#ff4fae",
+   "intensity": 70,
+   "dist": 34
+  },
+  {
+   "pos": [
+    0,
+    12,
+    14
+   ],
+   "color": "#f2e8ff",
+   "intensity": 40,
+   "dist": 40
+  },
+  {
+   "pos": [
+    2,
+    4.5,
+    1.5
+   ],
+   "color": "#ffc040",
+   "intensity": 26,
+   "dist": 9
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     1.6,
+     4.0,
+     9.2
+    ],
+    "target": [
+     3.9,
+     3.3,
+     -3.8
+    ],
+    "fov": 42
+   },
+   {
+    "t": 1.667,
+    "pos": [
+     -0.4,
+     3.8,
+     11.6
+    ],
+    "target": [
+     0.3,
+     3.2,
+     -0.6
+    ],
+    "fov": 42
+   }
+  ],
+  "handheld": 0.35,
+  "bokeh": 1.4,
+  "focusRange": 5.0,
+  "focus": "mia.Head"
+ },
+ "set": "bvg/arena",
+ "t_start": 2.05,
+ "t_end": 3.7,
+ "qc": {
+  "main": "mia"
+ }
+}

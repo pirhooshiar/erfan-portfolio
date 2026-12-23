@@ -65,10 +65,10 @@ def build():
         elif k == "sa02":  # she has it, he face-plants
             s["props"] = arena_props([egg(hold="mia.Torso", grip=[0, 0.35, 1.75], gripRot=[0, 0, 0], size=0.85)] + sirens((-5, 0, 6), (5, 0, 6), (-5, 0, 13), (5, 0, 13), (-5, 0, 20), (5, 0, 20)))
             s["actors"] = [actor("mia", "mia", [0.8, 0, 8], 0, poses=[{"t": 0, "pose": "run_over"}], faces=[{"t": 0, "face": "squint_laugh"}],
-                                 move=[{"t": 0, "pos": [1.0, 0, 7.5]}, {"t": d, "pos": [1.0, 0, 7.5 + 10.5 * d]}], look=[{"t": 0, "yaw": -6, "pitch": -8}]),
+                                 move=[{"t": 0, "pos": [1.0, 0, 7.5]}, {"t": d, "pos": [1.0, 0, 7.5 + min(10.5 * d, 13.5)]}], look=[{"t": 0, "yaw": -6, "pitch": -8}]),
                            actor("kai", "kai", [-2.0, 0, 6.5], 0, poses=[{"t": 0, "pose": "fall"}, {"t": 0.3, "pose": "dive", "blend": 0.12}], faces=[{"t": 0, "face": "huge_shock"}],
-                                 move=[{"t": 0, "pos": [-3.0, 0.8, 6.0]}, {"t": 0.35, "pos": [-3.0, 0.0, 8.8]}, {"t": d, "pos": [-3.0, 0.0, 9.6], "stop": True}], look=[{"t": 0, "yaw": 0, "pitch": -30}])]
-            c["keys"] = [lit(0, [0.0, 3.4, 19.4], [0.0, 4.2, 7.5], 46), lit(d, [0.3, 3.4, 18.6 + 10.5 * d], [0.4, 4.2, 7.5 + 10.5 * d], 46)]
+                                 move=[{"t": 0, "pos": [-3.5, 0.8, 6.0]}, {"t": 0.35, "pos": [-3.5, 0.0, 8.8]}, {"t": d, "pos": [-3.5, 0.0, 9.6], "stop": True}], look=[{"t": 0, "yaw": 0, "pitch": -30}])]
+            c["keys"] = [lit(0, [0.0, 3.4, 19.4], [0.0, 4.2, 7.5], 46), lit(d, [0.3, 3.4, 18.6 + min(10.5 * d, 13.5)], [0.4, 4.2, 7.5 + min(10.5 * d, 13.5)], 46)]
             c["shake"] = [{"t": 0, "amp": 0.10, "dur": d}, {"t": 0.32, "amp": 0.2, "dur": 0.3}]
             s["lights"] += [red([-5, 6, 14], 0, dur=d), red([5, 6, 20], 0.5, dur=d)]; s["qc"]["ignore"] = ["feet_floor", "feet_sink"]
         elif k == "sa03":  # the girls, egg in her arms, laughing at him
@@ -117,7 +117,7 @@ def build():
         elif k == "sa08":  # the two teams charge
             s["props"] = arena_props([{"id": "ped", "asset": "bvg/pedestal", "pos": [0, 0, 0.6]}, egg(pos=[0, 3.45, 0.6])] + sirens((-11, 0, -8), (11, 0, -8)))
             s["actors"] = []
-            for j, (b, g, z) in enumerate([("kai", "mia", 1.6), ("theo", "nova", -1.2), ("zack", "mia_winter", -3.4), ("leo", "nova_royal", -5.5)]):
+            for j, (b, g, z) in enumerate([("kai", "mia", 1.6), ("theo", "nova", -1.2), ("zack", "mia_winter", -3.9), ("leo", "nova_royal", -5.7)]):
                 for who, S in ((b, -1), (g, 1)):
                     x0, x1 = 5.0 + j * 0.9, 2.6 + j * 0.9
                     s["actors"].append(actor(who, who, [S * x0, 0, z], -S * 70, poses=[{"t": 0, "pose": "run"}], faces=[{"t": 0, "face": ["fired_up", "shouting", "rage", "fired_up"][j]}], phase=round(rng.random(), 2),

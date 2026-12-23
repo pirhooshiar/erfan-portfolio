@@ -1,0 +1,96 @@
+{
+ "end": 18.2,
+ "fps": 60,
+ "shots": [
+  {
+   "file": "ch01_boy_chicken.mp4",
+   "t0": 0.0,
+   "frames": 56
+  },
+  {
+   "file": "ch02_girl_chicken.mp4",
+   "t0": 0.9333,
+   "frames": 37
+  },
+  {
+   "file": "ch03_boys_say.mp4",
+   "t0": 1.55,
+   "frames": 30
+  },
+  {
+   "file": "ch04_sneak.mp4",
+   "t0": 2.05,
+   "frames": 99
+  },
+  {
+   "file": "ch05_caught.mp4",
+   "t0": 3.7,
+   "frames": 30
+  },
+  {
+   "file": "ch06_girls_say.mp4",
+   "t0": 4.2,
+   "frames": 24
+  },
+  {
+   "file": "ch07_heist.mp4",
+   "t0": 4.6,
+   "frames": 40
+  },
+  {
+   "file": "ch08_snatch.mp4",
+   "t0": 5.2667,
+   "frames": 95
+  },
+  {
+   "file": "ch09_charge.mp4",
+   "t0": 6.85,
+   "frames": 54
+  },
+  {
+   "file": "ch10_b.mp4",
+   "t0": 7.75,
+   "frames": 71
+  },
+  {
+   "file": "ch11_g.mp4",
+   "t0": 8.9333,
+   "frames": 77
+  },
+  {
+   "file": "ch12_like.mp4",
+   "t0": 10.2167,
+   "frames": 63
+  },
+  {
+   "file": "ch13_losers.mp4",
+   "t0": 11.2667,
+   "frames": 56
+  },
+  {
+   "file": "ch14_chickens.mp4",
+   "t0": 12.2,
+   "frames": 42
+  },
+  {
+   "file": "ch15_every_video.mp4",
+   "t0": 12.9,
+   "frames": 49
+  },
+  {
+   "file": "ch16_whole_week.mp4",
+   "t0": 13.7167,
+   "frames": 56
+  },
+  {
+   "file": "ch17_zero.mp4",
+   "t0": 14.65,
+   "frames": 131
+  },
+  {
+   "file": "ch18_feathers.mp4",
+   "t0": 16.8333,
+   "frames": 82
+  }
+ ]
+}

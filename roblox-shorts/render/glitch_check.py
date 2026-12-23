@@ -11,6 +11,7 @@ import numpy as np
 from PIL import Image
 W, H = 108, 192
 ap = argparse.ArgumentParser(); ap.add_argument('video'); ap.add_argument('--sheet'); a = ap.parse_args()
+FPS = eval(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=r_frame_rate', '-of', 'csv=p=0', a.video], capture_output=True, text=True).stdout.strip() or '30')
 raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', a.video, '-vf', f'scale={W}:{H}', '-pix_fmt', 'rgb24', '-f', 'rawvideo', '-'], capture_output=True, check=True).stdout
 F = np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3).astype(np.int16); n = len(F)
 d = lambda i, j: float(np.abs(F[i] - F[j]).mean())
@@ -28,7 +29,7 @@ for i in range(n - 1):
     if run == 8: bad.append((i - 7, 'FREEZE'))
 cuts = [i + 1 for i in range(n - 1) if d1[i] > 25]
 print(f'{a.video}: {n} frames, {len(cuts)} hard cuts, {len(bad)} suspects')
-for i, k in bad: print(f'  {k} frame {i} t={i / 30:.2f}s')
+for i, k in bad: print(f'  {k} frame {i} t={i / FPS:.2f}s')
 if a.sheet and bad:
     rows = bad[:14]; o = Image.new('RGB', (5 * W * 2, len(rows) * H * 2))
     for r, (i, k) in enumerate(rows):

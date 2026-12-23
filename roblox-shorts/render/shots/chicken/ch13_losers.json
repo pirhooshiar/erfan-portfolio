@@ -1,0 +1,252 @@
+{
+ "name": "ch13_losers",
+ "duration": 0.9333,
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "light": "frost_runway",
+ "ground": false,
+ "saturation": 0.12,
+ "lightScale": 1.0,
+ "props": [
+  {
+   "id": "stage",
+   "asset": "bvg/loser_stage",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "kai",
+   "asset": "cast/bvg/bvg_kai",
+   "wear": {
+    "skin": "#e9b48f",
+    "hair": "#eef0f4",
+    "hairTip": "#bcd6ff",
+    "hairRough": 0.7,
+    "acc": "#2f6bff",
+    "acc2": "#0d1430",
+    "top": {
+     "style": "tee",
+     "color": "#2f8bff",
+     "trim": "#1f6be0"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#1b2238",
+     "hem": "#161c30"
+    },
+    "shoes": {
+     "color": "#2f6bff",
+     "sole": "#f6f6fa",
+     "toe": "#4f8bff",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#2a4a8a",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -1.8,
+    0.6,
+    0.4
+   ],
+   "rotY": 0,
+   "blink": true,
+   "idle": 0.9,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "sad"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "sweat_nervous"
+    },
+    {
+     "t": 0.353,
+     "face": "huge_shock"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 25.2,
+     "pitch": 0
+    },
+    {
+     "t": 0.353,
+     "yaw": 0,
+     "pitch": 12
+    }
+   ],
+   "phase": -1.8
+  },
+  {
+   "id": "mia",
+   "asset": "cast/bvg/bvg_mia",
+   "wear": {
+    "skin": "#c68b62",
+    "hair": "#1fb5a8",
+    "hairTip": "#7ff0e4",
+    "hairRough": 0.7,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "tee",
+     "color": "#ffffff",
+     "trim": "#ff8cc8"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#6a3fc8",
+     "hem": "#5a34b0"
+    },
+    "shoes": {
+     "color": "#ffffff",
+     "sole": "#f2f2f2",
+     "toe": "#ffffff",
+     "stripe": "#ff4fae",
+     "lace": "#ff4fae"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#3a2a6a",
+     "freckles": false,
+     "lashes": true
+    }
+   },
+   "pos": [
+    1.8,
+    0.6,
+    0.4
+   ],
+   "rotY": 0,
+   "blink": true,
+   "idle": 0.9,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "shrug_sad"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "sweat_nervous"
+    },
+    {
+     "t": 0.353,
+     "face": "huge_shock"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": -25.2,
+     "pitch": 0
+    },
+    {
+     "t": 0.353,
+     "yaw": 0,
+     "pitch": 12
+    }
+   ],
+   "phase": 1.8
+  }
+ ],
+ "lights": [
+  {
+   "pos": [
+    -9,
+    9,
+    5
+   ],
+   "color": "#4a7bff",
+   "intensity": 70,
+   "dist": 34
+  },
+  {
+   "pos": [
+    9,
+    9,
+    5
+   ],
+   "color": "#ff4fae",
+   "intensity": 70,
+   "dist": 34
+  },
+  {
+   "pos": [
+    0,
+    12,
+    14
+   ],
+   "color": "#f2e8ff",
+   "intensity": 40,
+   "dist": 40
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     0,
+     4.8,
+     19.0
+    ],
+    "target": [
+     0,
+     5.9,
+     0
+    ],
+    "fov": 42
+   },
+   {
+    "t": 0.933,
+    "pos": [
+     0,
+     4.6,
+     16.4
+    ],
+    "target": [
+     0,
+     5.8,
+     0
+    ],
+    "fov": 42
+   }
+  ],
+  "handheld": 0.35,
+  "bokeh": 1.2,
+  "focusRange": 6.0,
+  "focus": "kai.Head"
+ },
+ "set": "bvg/arena",
+ "qc": {
+  "main": "kai",
+  "ignore": [
+   "prop_overlap",
+   "body_prop",
+   "actor_in_geometry",
+   "feet_floor",
+   "feet_sink",
+   "feet_slide"
+  ]
+ },
+ "t_start": 11.2667,
+ "t_end": 12.2
+}
