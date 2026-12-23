@@ -307,8 +307,12 @@ SKY = g(0, -40, 62)                 # fireworks over the gate, behind the giants
 SKY_IN = g(0, 40, 50)               # fireworks over the town (seen from outside)
 
 
-def gate_props(cal='dec', leaves=0.0, lock=True, cat=True, ballot=True, extra=()):
-    out = [P('gate', 'giants/gate', g(0, 0), (0, -90, 0)), P('ban', 'giants/banner', g(0, 2.7, 20.3), (0, -90, 0))]
+def gate_props(cal='dec', leaves=0.0, lock=True, cat=True, ballot=True, extra=(), arch=True):
+    out = [P('gate', 'giants/gate' if arch else 'giants/gate_open', g(0, 0), (0, -90, 0))]
+    if arch:
+        out.append(P('ban', 'giants/banner', g(0, 2.7, 20.3), (0, -90, 0)))
+    else:                               # low hook camera: no arch beam, so nothing rides on it
+        cal = cat = False
     if isinstance(leaves, list):        # keyed opening: [(t, angle)]
         out.append(keyed('lfL', 'giants/gate_leaf', [(t, g(-7, 0), (0, -90 + a, 0)) for t, a in leaves]))
         out.append(keyed('lfR', 'giants/gate_leaf', [(t, g(7, 0), (0, 90 - a, 0)) for t, a in leaves]))
@@ -457,10 +461,12 @@ def candles_world(pos=CG0, tip=True):
 
 
 # the hook (and the loop's last frame): low, behind the kid's shoulder at the lock, both giants towering over the gate
-KID_HOOK = g(-1.6, 2.7)
+KID_HOOK = g(0.5, 1.9)
 CG_HOOK, BG_HOOK = g(-8.0, -22.0), g(8.5, -23.0)
-HOOK_EYE, HOOK_TGT = g(-3.6, 9.0, 3.8), g(1.0, -22.0, 21.5)
+HOOK_EYE, HOOK_TGT = g(-1.6, 7.6, 3.6), g(0.5, -22.0, 16.5)
 HOOK_FOV = 55
+HOOK_YAW = 0
+HOOK_TURN = 90
 CG_ROT, BG_ROT = 0, 0
 HOOK_PUSH = 1.2
 STRIP = '^(FPine|SPine)'
@@ -470,8 +476,8 @@ HOOK_L = [dict(pos=list(g(-9.0, -8.0, 30.0)), color='#ffb8e0', intensity=160, di
 
 def kid_hook(**kw):
     kw.setdefault('poses', [dict(t=0, pose='point')])
-    kw.setdefault('look', [dict(t=0, yaw=0, pitch=22)])
-    return kid(KID_HOOK, TO_GATE, **kw)
+    kw.setdefault('look', [dict(t=0, yaw=HOOK_YAW, pitch=16)])
+    return kid(KID_HOOK, TO_GATE + HOOK_TURN, **kw)
 
 
 CAKE_UP = dict(asset='giants/cake', on='Torso', offset=[2.6, 2.4, -1.1], rot=[0, 0, 0])   # the cake held up beside his head
@@ -484,11 +490,11 @@ def hook_giants():
 
 
 def hook_shot(d, T, loop=False):
-    d['props'] = gate_props()
+    d['props'] = gate_props(arch=False)
     d['lights'] = GATE_L + HOOK_L
-    d['actors'] = hook_giants() + [kid_hook()]
+    d['actors'] = hook_giants() + [kid_hook(poses=[dict(t=0, pose='offer')])]
     d['bursts'] = fireworks(T + 1.0, g(0, -40, 46), seed=1, n=4, span=(22, 8), big=2.2, t0=-0.4) + hook_sparklers(T)
-    d['dirs'] = {'zack': '0>nervous_sweat', 'cg': '0>grin', 'bg': '0>neutral'}
+    d['dirs'] = {'zack': '0>shocked', 'cg': '0>grin', 'bg': '0>neutral'}
 
 
 def hook_sparklers(T):
@@ -574,7 +580,7 @@ def build():
                                                                                            (0.6, LOCK, (40, -90, 0)), (T + 1, LOCK, (40, -90, 0))])]
     d['actors'] = hook_giants() + [kid_hook(poses=[dict(t=0, pose='offer')], look=[dict(t=0, yaw=0, pitch=-8)])]
     d['bursts'] = fireworks(T + 0.4, g(0, -40, 46), seed=41, n=2, span=(14, 6), big=2.0, t0=-0.3) + [sparkle(0.6, LOCK, '#ffd34d', n=14, size=0.12, spread=0.6)]
-    d['camera'] = dict(keys=push(T, g(1.8, 3.6, 4.6), (LOCK[0], LOCK[1] + 0.4, LOCK[2]), 44, d=0.6), handheld=0.05,
+    d['camera'] = dict(keys=push(T, g(-3.6, 4.8, 4.4), (LOCK[0] + 0.3, LOCK[1] + 0.6, LOCK[2] + 0.5), 44, d=0.6), handheld=0.05,
                        shake=[dict(t=0.6, amp=0.04, dur=0.2)])
     d['qc_ignore'] = ['actor_in_geometry', 'face_offscreen', 'face_back']
     d['dirs'] = {'zack': '0>determined'}

@@ -82,7 +82,7 @@ BULB = lambda: M("bulb_warm", "#ffe2a8", 0.4, emit="#ffbf62", es=3.0)  # noqa: E
 
 
 # ------------------------------------------------------------------ the gate
-def gate(root):
+def gate(root, arch=True):
     st, st2, sn = STONE(), STONE2(), SNOW()
     # the wall (with the gateway gap) + crenels + snow caps
     for sx in (-1, 1):
@@ -113,13 +113,15 @@ def gate(root):
         for k in range(3):                  # tower stone courses
             B(f"TCourse{sx}_{k}", (2.2, 1.0, 0.12), (tx + (-1.2 if k % 2 else 1.2), 2.5 + k * 3.8, 3.02), st2, root, bevel=0.03)
     # slim posts carry the high arch beam above the tower tops (the giants' faces show under it)
-    for sx in (-1, 1):
+    for sx in (-1, 1) if arch else ():
         B(f"ArchPost{sx}", (1.2, 3.4, 3.6), (sx * 7.6, 17.3, 0), st, root, bevel=0.08)
     # the arch beam over the gateway (the banner hangs on its town face, the calendar stands on top)
-    B("ArchBeam", (14.0, 3.4, 5.0), (0, 20.3, 0), st, root, bevel=0.12)
-    B("ArchSnow", (14.4, 0.35, 5.2), (0, 22.15, 0), sn, root, bevel=0.15)
-    for k in range(7):                      # voussoir blocks under the beam
+    if arch:
+        B("ArchBeam", (14.0, 3.4, 5.0), (0, 20.3, 0), st, root, bevel=0.12)
+        B("ArchSnow", (14.4, 0.35, 5.2), (0, 22.15, 0), sn, root, bevel=0.15)
+    for k in range(7 if arch else 0):                      # voussoir blocks under the beam
         B(f"Vous{k}", (1.9, 0.6, 5.1), (-6 + k * 2, 18.45, 0), st2, root, bevel=0.06)
+
     # string lights draped along the wall top on the town side
     for sx in (-1, 1):
         for k in range(24):
@@ -128,6 +130,11 @@ def gate(root):
             cols = ["#ff4a6a", "#ffd34d", "#4ad0ff", "#7aff7a"]
             c = cols[k % 4]
             sphere(f"Bulb{sx}_{k}", 0.22, T(x, y, 2.3), M("bulb_" + c[1:], c, 0.3, emit=c, es=2.5), root, segs=8)
+
+
+def gate_open(root):
+    """The gate without the arch beam (hook/loop low camera only: the beam would read as a ceiling)."""
+    gate(root, arch=False)
 
 
 def gate_leaf(root):
@@ -368,7 +375,7 @@ def beach_ball(root):
         o.rotation_euler = (0, 0, math.radians(k * 30))
 
 
-PROPS = {"gate": gate, "gate_leaf": gate_leaf, "banner": banner, "cal_dec31": cal_dec31, "cal_jan1": cal_jan1, "cal_page": cal_page,
+PROPS = {"gate": gate, "gate_open": gate_open, "gate_leaf": gate_leaf, "banner": banner, "cal_dec31": cal_dec31, "cal_jan1": cal_jan1, "cal_page": cal_page,
          "cake": cake, "hat_wig": hat_wig, "hat_free": hat_free, "broom": broom, "blanket_heap": blanket_heap, "ballot_box": ballot_box,
          "trumpet": trumpet, "cat_hat": cat_hat, "snack_table": snack_table, "bday_cake": bday_cake, "beach_ball": beach_ball}
 
