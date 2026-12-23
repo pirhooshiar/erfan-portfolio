@@ -3,7 +3,7 @@ import json, os
 H = os.path.dirname(os.path.abspath(__file__))
 Y = {
  'role': {.82: 'ra03 ra05 ra06 ra07 rb03 rc02 rh03 ri01 ri03 ri04 rj01 rj02 rk04 rk05 rn02 rp02 rq05 rr01 ru01 rv02 '
-               'rw01 rw02 rx01 rx02 rx03 ry03 rA01 rA02 rB01 rD03 rE02 rE03 rF01 rF02'},
+               'rw01 rw02 rx01 rx02 rx03 ry03 rA01 rA02 rB01 rD03 rE02 rE03 rF01 rF02 rv01', .86: 'rD01 rC02 rG02'},
  'giants': {.82: 'tc01 tc02 tc03 tf01 tk03 tk04 tl01 tl03 tq03 tr01 ts01 tz02 ub01 ub02 ub04',
             .88: 'ti02 tm03 tm05', .47: 'ta01', .5: 'ub05 uc01'},
 }
