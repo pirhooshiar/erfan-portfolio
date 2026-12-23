@@ -198,6 +198,17 @@
     {
      "t": 0.0,
      "face": "sad"
+    },
+    {
+     "t": 0.6,
+     "face": "teary"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 42,
+     "pitch": 6
     }
    ]
   }
@@ -206,38 +217,41 @@
   "keys": [
    {
     "t": 0,
-    "pos": [
-     -13.6,
-     4.6,
-     14.0
+    "look": "blokko.Head",
+    "off": [
+     0,
+     -0.8,
+     0
     ],
-    "target": [
-     -14.0,
-     4.2,
-     6.6
+    "orbit": [
+     -3,
+     0,
+     6.8
     ],
-    "fov": 46,
+    "fov": 42,
     "roll": 0
    },
    {
     "t": 1.46,
-    "pos": [
-     -13.64,
-     4.56,
-     13.2
+    "look": "blokko.Head",
+    "off": [
+     0,
+     -0.8,
+     0
     ],
-    "target": [
-     -14.0,
-     4.2,
-     6.6
+    "orbit": [
+     -11,
+     0,
+     6.0
     ],
-    "fov": 46,
+    "fov": 42,
     "roll": 0,
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.08,
-  "bokeh": 0
+  "handheld": 0.7,
+  "bokeh": 0,
+  "focus": "blokko.Head"
  },
  "polish": false
 }

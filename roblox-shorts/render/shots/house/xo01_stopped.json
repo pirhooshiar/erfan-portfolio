@@ -216,35 +216,37 @@
     "t": 0,
     "look": "blokko.Head",
     "off": [
-     0.0,
+     0,
      -0.55,
      0
     ],
     "orbit": [
-     20,
-     5.0,
-     5.6
+     32,
+     0,
+     6.0
     ],
-    "fov": 40
+    "fov": 40,
+    "roll": 0
    },
    {
     "t": 1.36,
     "look": "blokko.Head",
     "off": [
-     0.0,
+     0,
      -0.55,
      0
     ],
     "orbit": [
-     20,
-     5.0,
-     5.0
+     8,
+     0,
+     5.1
     ],
     "fov": 40,
+    "roll": 0,
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.15,
+  "handheld": 1,
   "focus": "blokko.Head",
   "bokeh": 0
  }

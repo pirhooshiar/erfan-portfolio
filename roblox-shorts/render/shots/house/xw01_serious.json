@@ -157,7 +157,7 @@
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.1,
+  "handheld": 0.8,
   "focus": "mia.Head",
   "bokeh": 0
  }

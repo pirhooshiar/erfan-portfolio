@@ -561,7 +561,7 @@
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.06,
+  "handheld": 0.6,
   "bokeh": 0
  }
 }

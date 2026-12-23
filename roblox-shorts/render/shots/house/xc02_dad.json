@@ -257,6 +257,10 @@
     {
      "t": 0.0,
      "face": "squint_doubt"
+    },
+    {
+     "t": 0.55,
+     "face": "grin"
     }
    ]
   }
@@ -267,35 +271,37 @@
     "t": 0,
     "look": "dad.Head",
     "off": [
-     0.0,
-     -1.3,
+     0,
+     -1.1,
      0
     ],
     "orbit": [
-     -20,
-     5.0,
-     11.0
+     -14,
+     -2,
+     9.0
     ],
-    "fov": 42
+    "fov": 42,
+    "roll": 0
    },
    {
     "t": 1.36,
     "look": "dad.Head",
     "off": [
-     0.0,
-     -1.3,
+     0,
+     -1.1,
      0
     ],
     "orbit": [
-     -20,
-     5.0,
-     10.0
+     -34,
+     -2,
+     7.6
     ],
     "fov": 42,
+    "roll": 0,
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.12,
+  "handheld": 0.9,
   "focus": "dad.Head",
   "bokeh": 0
  }

@@ -116,35 +116,37 @@
     "t": 0,
     "look": "mia.Head",
     "off": [
-     0.0,
-     -1.3,
+     0,
+     -0.95,
      0
     ],
     "orbit": [
-     20,
-     5.0,
-     9.5
+     34,
+     0,
+     8.4
     ],
-    "fov": 42
+    "fov": 42,
+    "roll": 0
    },
    {
     "t": 1.08,
     "look": "mia.Head",
     "off": [
-     0.0,
-     -1.3,
+     0,
+     -0.95,
      0
     ],
     "orbit": [
-     20,
-     5.0,
-     8.5
+     16,
+     0,
+     7.3
     ],
     "fov": 42,
+    "roll": 0,
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.12,
+  "handheld": 0.9,
   "focus": "mia.Head",
   "bokeh": 0
  }

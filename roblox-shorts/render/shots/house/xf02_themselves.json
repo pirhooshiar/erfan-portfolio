@@ -269,7 +269,7 @@
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.1,
+  "handheld": 0.9,
   "focus": "blokko.Head",
   "bokeh": 0
  }

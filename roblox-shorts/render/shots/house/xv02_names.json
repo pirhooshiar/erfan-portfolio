@@ -272,7 +272,11 @@
      "face": "determined"
     },
     {
-     "t": 0.71,
+     "t": 0.55,
+     "face": "fired_up"
+    },
+    {
+     "t": 1.05,
      "face": "yell_happy"
     }
    ]
@@ -284,35 +288,37 @@
     "t": 0,
     "look": "blokko.Head",
     "off": [
-     0.0,
-     -0.55,
+     0,
+     -0.5,
      0
     ],
     "orbit": [
-     20,
-     5.0,
-     5.6
+     34,
+     0,
+     6.2
     ],
-    "fov": 40
+    "fov": 40,
+    "roll": 0
    },
    {
     "t": 1.92,
     "look": "blokko.Head",
     "off": [
-     0.0,
-     -0.55,
+     0,
+     -0.5,
      0
     ],
     "orbit": [
-     20,
-     5.0,
-     5.0
+     14,
+     0,
+     5.3
     ],
     "fov": 40,
+    "roll": 0,
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.12,
+  "handheld": 1,
   "focus": "blokko.Head",
   "bokeh": 0
  }

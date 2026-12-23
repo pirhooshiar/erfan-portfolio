@@ -406,7 +406,7 @@
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.15,
+  "handheld": 1.2,
   "bokeh": 0
  },
  "polish": false

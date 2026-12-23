@@ -290,14 +290,14 @@
    {
     "t": 0,
     "pos": [
-     5.0,
-     5.6,
-     8.0
+     6.4,
+     4.8,
+     13.6
     ],
     "target": [
-     10.0,
-     5.6,
-     -5.5
+     6.5,
+     5.0,
+     -5.0
     ],
     "fov": 50,
     "roll": 0
@@ -305,21 +305,101 @@
    {
     "t": 1.48,
     "pos": [
-     5.42,
-     5.6,
-     6.87
+     5.8,
+     4.6,
+     12.6
     ],
     "target": [
-     10.0,
-     5.6,
-     -5.5
+     6.2,
+     5.0,
+     -5.0
     ],
     "fov": 50,
     "roll": 0,
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.1,
+  "handheld": 0.8,
   "bokeh": 0
- }
+ },
+ "actors": [
+  {
+   "id": "blokko",
+   "asset": "cast/blokko",
+   "wear": {
+    "skin": "#e9b98e",
+    "hair": "#6b3e22",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f2f2f2",
+    "acc2": "#1b1c22",
+    "top": {
+     "style": "hoodie",
+     "color": "#d23a2e",
+     "string": "#b82a20",
+     "cuff": "#b83026"
+    },
+    "pants": {
+     "style": "jeans",
+     "color": "#3e5f9a"
+    },
+    "shoes": {
+     "color": "#f4f4f2",
+     "sole": "#e8e6e0",
+     "toe": "#ffffff",
+     "stripe": "#e8352c",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    4.2,
+    0,
+    2.2
+   ],
+   "rotY": 10,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    },
+    {
+     "t": 0.62,
+     "pose": "recoil",
+     "blend": 0.55
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 8
+    },
+    {
+     "t": 0.6,
+     "yaw": 35,
+     "pitch": -8
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "sad"
+    },
+    {
+     "t": 0.5,
+     "face": "gasp"
+    },
+    {
+     "t": 0.95,
+     "face": "starry_eyes"
+    }
+   ]
+  }
+ ]
 }

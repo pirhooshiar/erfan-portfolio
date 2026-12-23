@@ -96,8 +96,8 @@
      "face": "tired"
     },
     {
-     "t": 1.05,
-     "face": "sleepy"
+     "t": 0.7,
+     "face": "sleepy_z"
     }
    ]
   }
@@ -108,35 +108,37 @@
     "t": 0,
     "look": "rex.Head",
     "off": [
-     0.0,
-     -1.0,
+     0,
+     -0.35,
      0
     ],
     "orbit": [
-     10,
-     5.0,
-     8.0
+     34,
+     12,
+     7.0
     ],
-    "fov": 40
+    "fov": 42,
+    "roll": 0
    },
    {
     "t": 1.84,
     "look": "rex.Head",
     "off": [
-     0.0,
-     -1.0,
+     0,
+     -0.35,
      0
     ],
     "orbit": [
-     10,
-     5.0,
-     7.0
+     20,
+     12,
+     6.0
     ],
-    "fov": 40,
+    "fov": 42,
+    "roll": 0,
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.08,
+  "handheld": 0.9,
   "focus": "rex.Head",
   "bokeh": 0
  }

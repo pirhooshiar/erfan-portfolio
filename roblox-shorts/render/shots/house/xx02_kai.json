@@ -67,6 +67,17 @@
      "v": 1.0
     }
    ]
+  },
+  {
+   "pos": [
+    -12.8,
+    1,
+    55
+   ],
+   "color": "#ffd8a0",
+   "intensity": 14,
+   "dist": 10,
+   "accent": true
   }
  ],
  "props": [
@@ -162,14 +173,14 @@
    {
     "t": 0,
     "pos": [
-     -3.0,
-     1.24,
-     59.0
+     -10.4,
+     -1.5,
+     55.5
     ],
     "target": [
-     -25.0,
-     0.24,
-     50.0
+     -20,
+     -0.9,
+     50.8
     ],
     "fov": 48,
     "roll": 0
@@ -177,21 +188,83 @@
    {
     "t": 0.96,
     "pos": [
-     -4.29,
-     1.18,
-     58.47
+     -11.6,
+     -1.5,
+     54.8
     ],
     "target": [
-     -25.0,
-     0.24,
-     50.0
+     -20,
+     -0.9,
+     51.0
     ],
     "fov": 48,
     "roll": 0,
     "ease": "inOutSine"
    }
   ],
-  "handheld": 0.1,
+  "handheld": 1,
   "bokeh": 0
- }
+ },
+ "actors": [
+  {
+   "id": "kai",
+   "asset": "cast/kai",
+   "wear": {
+    "skin": "#e9b48f",
+    "hair": "#dde1e8",
+    "hairTip": null,
+    "hairRough": 0.78,
+    "acc": "#f08a1e",
+    "acc2": "#17181d",
+    "top": {
+     "style": "zip_jacket",
+     "color": "#17181d",
+     "stripe": "#f08a1e",
+     "tee": "#f4f4f2",
+     "cuff": "#1f2026",
+     "collar": "#1d1e24"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#3a3f4a",
+     "hem": "#353a44"
+    },
+    "shoes": {
+     "color": "#f08a1e",
+     "sole": "#f6f2ea",
+     "toe": "#ff9d3a",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -18.4,
+    -5.66,
+    52.2
+   ],
+   "rotY": 78,
+   "blink": true,
+   "idle": 1.0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "cheer_one"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0.0,
+     "face": "starry_eyes"
+    },
+    {
+     "t": 0.4,
+     "face": "yell_happy"
+    }
+   ]
+  }
+ ]
 }
