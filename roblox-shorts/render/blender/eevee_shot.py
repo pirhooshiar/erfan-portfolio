@@ -265,7 +265,7 @@ def procedural(nt, vec, kind):
 SET_SURF = {  # set material name -> (kind, texture size in studs)
     "benchwood": ("wood", 3.0), "planter": ("wood", 3.0), "hay": ("wood", 4.0),
     "bld0": ("brick", 3.0), "bld1": ("brick", 3.0), "bld2": ("brick", 3.0), "bld3": ("brick", 3.0), "bld4": ("brick", 3.0),
-    "hill": ("grass", 10.0),
+    "hill": ("grass", 10.0), "wbrick0": ("brick", 3.0), "wbrick1": ("brick", 3.0), "wbrick2": ("brick", 3.0),
 }
 
 
@@ -883,7 +883,7 @@ class SpriteFX:
             pool = self.pools.get(k)
             if pool is None or used[k] >= len(pool):
                 continue
-            if cam_pos is not None and tan_half:
+            if cam_pos is not None and tan_half and len(row) < 17:
                 # a snowflake / sparkle that drifts right past the lens fills the frame for a frame or two (a white
                 # flash in the edit): skip quads closer than 0.25 or taller than 45% of the frame
                 depth = -(cam_i @ (Vector((x, -z, y)) - cam_pos)).z

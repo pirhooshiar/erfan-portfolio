@@ -10,6 +10,7 @@ import { addFaceDecal, setFace, blinkAt, visemeAt } from './faces.js';
 import { boxUV, atlas, paintTorso, paintArm, paintLeg, paintShoe, rng } from './clothes.js';
 import { WARDROBE, crowdWear, mergeWear } from './wardrobe.js';
 import { makeSparkles, makeHalo, makePuffs, patchMaterial, makeCounter, makeBurst, makeAura, makeEmbers, makeRing, makeHum } from './fx.js';
+import { makeImpact, shakesOf, applyAnim } from './impact.js';
 import { EASE, keyAt, hermite, bakeActor, gaitPose, eyeDart, noise1, polishOpts, easeKeys, smooth01 } from './motion.js';
 import { bakeHair } from './hairmotion.js';
 
@@ -223,6 +224,9 @@ export async function createStage(shot, canvas) {
   // props held by a hand: "hold": "kai.RightArm" (grip in the arm's space, like actor props), or (polish.snap) a hand
   // prop left floating at a lead's hand at t=0 is attached to that hand where it is, so it follows the grip
   const leadIds = (shot.actors || []).map((a) => a.id);
+  // suit: a worn kit (assets/hero) replaces every garment and the hair; only the head and its face stay, so nothing can poke through
+  for (const id of leadIds) if (actors[id].spec.suit) actors[id].root.traverse((o) => { if (!o.isMesh) return; let q = o, head = false; while (q) { if (q.name === 'Head') head = true; q = q.parent; } if (!head || /^(Hair|Cap|Gog|Hood|Hat|Beanie|Brim)/.test(o.name)) o.geometry = new THREE.BoxGeometry(1e-4, 1e-4, 1e-4); });
+  for (const id of leadIds) if (actors[id].spec.rigOnly) actors[id].root.traverse((o) => { if (o.isMesh) { o.geometry = new THREE.BoxGeometry(1e-4, 1e-4, 1e-4); if (Array.isArray(o.material)) o.material = o.material[0]; } }); // only the skeleton: armour parts are the whole look
   for (const id of leadIds) animateActor(actors[id], 0);
   scene.updateMatrixWorld(true);
   for (const id in props) {
@@ -251,7 +255,7 @@ export async function createStage(shot, canvas) {
   // post: DOF -> bloom -> grade -> ACES -> vignette
   const composer = new EffectComposer(renderer, { frameBufferType: THREE.HalfFloatType, multisampling: shot.msaa ?? 0 });
   composer.addPass(new RenderPass(scene, camera));
-  const cam = { ...shot.camera, keys: camKeys };
+  const cam = { ...shot.camera, keys: camKeys, shake: [...(shot.camera.shake || []), ...shakesOf(shot.impacts)] };
   const dof = new DepthOfFieldEffect(camera, { focusDistance: 8, focusRange: cam.focusRange ?? 1.1, bokehScale: cam.bokeh ?? 4, resolutionScale: 0.5 });
   dof.target = new THREE.Vector3();
   const bloom = new BloomEffect({ intensity: 0.35, luminanceThreshold: 1.1, luminanceSmoothing: 0.25, mipmapBlur: true, radius: 0.7 });
@@ -312,6 +316,7 @@ export async function createStage(shot, canvas) {
   };
 
   const bursts = (shot.bursts || []).map((b) => { const g = makeBurst(b); scene.add(g); return g; });
+  for (const h of shot.impacts || []) { const g = makeImpact(h); scene.add(g); bursts.push(g); }
   function animate(t) {
     for (const b of bursts) b.userData.update(t);
     for (const id in props) animateProp(props[id], t);
@@ -321,7 +326,7 @@ export async function createStage(shot, canvas) {
       for (const n of ['sun', 'rim', 'fill', 'hemi']) lights[n].intensity = lights.base[n] * k;
       scene.environmentIntensity = look.env * (0.35 + 0.65 * k); // reflections dim too (gold would still glare)
     }
-    for (const id in actors) animateActor(actors[id], t);
+    for (const id in actors) { animateActor(actors[id], t); if (actors[id].spec.anim) applyAnim(actors[id], t); }
     const target = cameraAt(cam, t, camera, (ref) => smoothWhere(ref, t));
     lights.fill.position.copy(camera.position).add(new THREE.Vector3(-1.5, 2, 0).applyQuaternion(camera.quaternion));
     lights.fill.target.position.copy(target);
@@ -570,9 +575,9 @@ function walkerSpecs(w, wi) {
     const wear = crowdWear((w.seed || 1) * 1000 + i + 500 * wi, w.palette);
     out.push({ id, asset: bodies[Math.floor(r() * bodies.length)], pos: [from[0], 0, from[1]], scale: 0.9 + r() * 0.16,
       path: { from, dir: [0, w.dir], speed: sp, span, offset: off }, wear, crowd: true, phase0: r(),
-      poses: [{ t: 0, pose: umb ? 'umbrella' : r() < 0.4 ? 'pockets' : 'stand' }],
+      poses: [{ t: 0, pose: umb ? 'umbrella' : w.poses ? w.poses[i % w.poses.length] : r() < 0.4 ? 'pockets' : 'stand' }],
       props: umb ? [{ asset: 'umbrella', on: 'RightArm', offset: [0, -1.0, 0.1], rot: [0, 0, 0], color: (w.umbrellaColors || ['#2d6cdf', '#2d6cdf', '#1f2a44', '#b3263a', '#2a8f86', '#5b3fa8'])[Math.floor(r() * 6)] }] : [],
-      faces: [{ t: 0, face: ['neutral', 'tired', 'smile_small', 'neutral'][Math.floor(r() * 4)] }],
+      faces: [{ t: 0, face: w.face || ['neutral', 'tired', 'smile_small', 'neutral'][Math.floor(r() * 4)] }],
       look: [{ t: 0, yaw: (r() - 0.5) * 16, pitch: umb ? -4 : 2 }], idle: 0.6, eyeGlowCrowd: w.eyeGlint });
   }
   return out;

@@ -128,7 +128,10 @@ function fxRows() {
       const sx = Math.hypot(e[0], e[1], e[2]) , sy = Math.hypot(e[4], e[5], e[6]);
       if (sx < 1e-4 || sy < 1e-4) continue;
       _v.setFromMatrixPosition(o.matrixWorld);
-      rows.push([tex, add, r4(_v.x), r4(_v.y), r4(_v.z), r4(sx), r4(sy), r4(c.r), r4(c.g), r4(c.b), r4(m.opacity)]);
+      const row = [tex, add, r4(_v.x), r4(_v.y), r4(_v.z), r4(sx), r4(sy), r4(c.r), r4(c.g), r4(c.b), r4(m.opacity)], u = o.userData; // impact.js: flat on the ground, along a direction, or spun
+      if (u.flat) row.push(1, 0, 1, 0, 0); else if (u.dir) row.push(2, r4(u.dir.x), r4(u.dir.y), r4(u.dir.z), 0); else if (u.rot) row.push(0, 0, 0, 0, r4(u.rot));
+      if (u.big) { while (row.length < 16) row.push(0); row.push(1); } // may fill the frame on purpose
+      rows.push(row);
     } else { // THREE.Points: size attenuation -> world size = size * tan(fov/2) (gl_PointSize = size * (h/2) / depth)
       const P = o.geometry.attributes.position, sz = m.sizeAttenuation ? m.size * tanH : m.size * 0.01;
       for (let i = 0; i < P.count; i++) {

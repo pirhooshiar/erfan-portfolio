@@ -1,0 +1,1009 @@
+{
+ "name": "tt1_land",
+ "duration": 1.9,
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "titan/city",
+ "light": "sunny_day",
+ "ground": false,
+ "dress": false,
+ "saturation": 0.14,
+ "props": [
+  {
+   "id": "titan_0",
+   "asset": "titan/head",
+   "free": true,
+   "hold": "titan.Head",
+   "grip": [
+    0,
+    0.58,
+    -0.05
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1.08
+  },
+  {
+   "id": "titan_1",
+   "asset": "titan/torso",
+   "free": true,
+   "hold": "titan.Torso",
+   "grip": [
+    0,
+    0,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "titan_2",
+   "asset": "titan/arm",
+   "free": true,
+   "hold": "titan.LeftArm",
+   "grip": [
+    0.3,
+    0,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "titan_3",
+   "asset": "titan/arm",
+   "free": true,
+   "hold": "titan.RightArm",
+   "grip": [
+    -0.3,
+    0,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "titan_4",
+   "asset": "titan/leg",
+   "free": true,
+   "hold": "titan.LeftLeg",
+   "grip": [
+    0.12,
+    -1,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "titan_5",
+   "asset": "titan/leg",
+   "free": true,
+   "hold": "titan.RightLeg",
+   "grip": [
+    -0.12,
+    -1,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "kai_0",
+   "asset": "hero/storm_hair",
+   "free": true,
+   "hold": "kai.Head",
+   "grip": [
+    0,
+    0.6,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "kai_1",
+   "asset": "hero/storm_torso",
+   "free": true,
+   "hold": "kai.Torso",
+   "grip": [
+    0,
+    0,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "kai_2",
+   "asset": "hero/storm_arm",
+   "free": true,
+   "hold": "kai.LeftArm",
+   "grip": [
+    0,
+    -0.45,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "kai_3",
+   "asset": "hero/storm_arm",
+   "free": true,
+   "hold": "kai.RightArm",
+   "grip": [
+    0,
+    -0.45,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "kai_4",
+   "asset": "hero/storm_leg",
+   "free": true,
+   "hold": "kai.LeftLeg",
+   "grip": [
+    0,
+    -0.9,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "kai_5",
+   "asset": "hero/storm_leg",
+   "free": true,
+   "hold": "kai.RightLeg",
+   "grip": [
+    0,
+    -0.9,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  }
+ ],
+ "actors": [
+  {
+   "id": "titan",
+   "asset": "cast/bvg/bvg_kai",
+   "wear": {
+    "skin": "#565d6b",
+    "hair": "#565d6b",
+    "hairTip": "#565d6b",
+    "hairRough": 0.7,
+    "acc": "#565d6b",
+    "acc2": "#565d6b",
+    "top": {
+     "style": "tee",
+     "color": "#565d6b",
+     "trim": "#565d6b"
+    },
+    "pants": {
+     "style": "slacks",
+     "color": "#565d6b"
+    },
+    "shoes": {
+     "color": "#565d6b",
+     "sole": "#565d6b",
+     "toe": "#565d6b",
+     "stripe": "#565d6b",
+     "lace": "#565d6b"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#2a4a8a",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    0,
+    0,
+    2.0
+   ],
+   "rotY": 0,
+   "blink": false,
+   "idle": 0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "neutral"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 0
+    }
+   ],
+   "move": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      0,
+      2.0
+     ],
+     "rotY": 0
+    }
+   ],
+   "scale": 2.3,
+   "rigOnly": true,
+   "breath": 1.2,
+   "legLen": 3,
+   "hairMotion": false,
+   "shadow": false,
+   "anim": [
+    {
+     "t": 0,
+     "ease": "io",
+     "pos": [
+      0,
+      36.3,
+      2.0
+     ],
+     "rotY": 0,
+     "Torso": [
+      -6,
+      0,
+      0
+     ],
+     "LeftArm": [
+      -150,
+      0,
+      34
+     ],
+     "RightArm": [
+      -150,
+      0,
+      -34
+     ],
+     "LeftLeg": [
+      -26,
+      0,
+      14
+     ],
+     "RightLeg": [
+      8,
+      0,
+      -14
+     ],
+     "Head": [
+      10,
+      0,
+      0
+     ],
+     "hip": 0.0
+    },
+    {
+     "t": 0.5,
+     "ease": "in",
+     "pos": [
+      0,
+      2.3,
+      2.0
+     ],
+     "rotY": 0,
+     "Torso": [
+      8,
+      0,
+      0
+     ],
+     "LeftArm": [
+      -150,
+      0,
+      34
+     ],
+     "RightArm": [
+      -150,
+      0,
+      -34
+     ],
+     "LeftLeg": [
+      -26,
+      0,
+      14
+     ],
+     "RightLeg": [
+      8,
+      0,
+      -14
+     ],
+     "Head": [
+      10,
+      0,
+      0
+     ],
+     "hip": 0.15
+    },
+    {
+     "t": 0.5700000000000001,
+     "ease": "out",
+     "pos": [
+      0,
+      2.3,
+      2.0
+     ],
+     "rotY": 0,
+     "Torso": [
+      20,
+      0,
+      0
+     ],
+     "LeftArm": [
+      -18,
+      0,
+      46
+     ],
+     "RightArm": [
+      -18,
+      0,
+      -46
+     ],
+     "LeftLeg": [
+      -14,
+      0,
+      20
+     ],
+     "RightLeg": [
+      10,
+      0,
+      -20
+     ],
+     "Head": [
+      -20,
+      0,
+      0
+     ],
+     "hip": 0.9
+    },
+    {
+     "t": 0.9199999999999999,
+     "ease": "io",
+     "pos": [
+      0,
+      2.3,
+      2.0
+     ],
+     "rotY": 0,
+     "Torso": [
+      17,
+      0,
+      0
+     ],
+     "LeftArm": [
+      -18,
+      0,
+      46
+     ],
+     "RightArm": [
+      -18,
+      0,
+      -46
+     ],
+     "LeftLeg": [
+      -14,
+      0,
+      20
+     ],
+     "RightLeg": [
+      10,
+      0,
+      -20
+     ],
+     "Head": [
+      -20,
+      0,
+      0
+     ],
+     "hip": 0.85
+    },
+    {
+     "t": 1.45,
+     "ease": "back",
+     "pos": [
+      0,
+      2.3,
+      2.0
+     ],
+     "rotY": 0,
+     "Torso": [
+      4,
+      0,
+      0
+     ],
+     "LeftArm": [
+      -6,
+      0,
+      14
+     ],
+     "RightArm": [
+      -6,
+      0,
+      -14
+     ],
+     "LeftLeg": [
+      0,
+      0,
+      9
+     ],
+     "RightLeg": [
+      0,
+      0,
+      -9
+     ],
+     "Head": [
+      14,
+      0,
+      0
+     ],
+     "hip": 0.08
+    },
+    {
+     "t": 2.2,
+     "ease": "io",
+     "pos": [
+      0,
+      2.3,
+      2.0
+     ],
+     "rotY": 0,
+     "Torso": [
+      7,
+      0,
+      0
+     ],
+     "LeftArm": [
+      -6,
+      0,
+      14
+     ],
+     "RightArm": [
+      -6,
+      0,
+      -14
+     ],
+     "LeftLeg": [
+      0,
+      0,
+      9
+     ],
+     "RightLeg": [
+      0,
+      0,
+      -9
+     ],
+     "Head": [
+      17,
+      0,
+      0
+     ],
+     "hip": 0.08
+    }
+   ]
+  },
+  {
+   "id": "kai",
+   "asset": "cast/bvg/bvg_kai",
+   "wear": {
+    "skin": "#e9b48f",
+    "hair": "#eef0f4",
+    "hairTip": "#bcd6ff",
+    "hairRough": 0.7,
+    "acc": "#2f6bff",
+    "acc2": "#0d1430",
+    "top": {
+     "style": "tee",
+     "color": "#2f8bff",
+     "trim": "#1f6be0"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#1b2238",
+     "hem": "#161c30"
+    },
+    "shoes": {
+     "color": "#2f6bff",
+     "sole": "#f6f6fa",
+     "toe": "#4f8bff",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#2a4a8a",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    -1.9,
+    0,
+    12.5
+   ],
+   "rotY": 172,
+   "blink": true,
+   "idle": 0.9,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "huge_shock"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 0
+    }
+   ],
+   "anim": [
+    {
+     "t": 0,
+     "ease": "io",
+     "pos": [
+      -1.9,
+      0,
+      12.5
+     ],
+     "rotY": 172,
+     "Torso": [
+      0,
+      0,
+      0
+     ],
+     "LeftArm": [
+      -4,
+      0,
+      6
+     ],
+     "RightArm": [
+      -4,
+      0,
+      -6
+     ],
+     "LeftLeg": [
+      0,
+      0,
+      3
+     ],
+     "RightLeg": [
+      0,
+      0,
+      -3
+     ],
+     "Head": [
+      -16,
+      0,
+      0
+     ],
+     "hip": 0
+    },
+    {
+     "t": 0.5,
+     "ease": "io",
+     "pos": [
+      -1.9,
+      0,
+      12.5
+     ],
+     "rotY": 172,
+     "Torso": [
+      0,
+      0,
+      0
+     ],
+     "LeftArm": [
+      -4,
+      0,
+      6
+     ],
+     "RightArm": [
+      -4,
+      0,
+      -6
+     ],
+     "LeftLeg": [
+      0,
+      0,
+      3
+     ],
+     "RightLeg": [
+      0,
+      0,
+      -3
+     ],
+     "Head": [
+      -6,
+      0,
+      0
+     ],
+     "hip": 0
+    },
+    {
+     "t": 0.66,
+     "ease": "out",
+     "pos": [
+      -1.9,
+      1.5,
+      13.0
+     ],
+     "rotY": 172,
+     "Torso": [
+      -8,
+      0,
+      0
+     ],
+     "LeftArm": [
+      -140,
+      0,
+      40
+     ],
+     "RightArm": [
+      -140,
+      0,
+      -40
+     ],
+     "LeftLeg": [
+      -26,
+      0,
+      8
+     ],
+     "RightLeg": [
+      14,
+      0,
+      -8
+     ],
+     "Head": [
+      -16,
+      0,
+      0
+     ],
+     "hip": 0
+    },
+    {
+     "t": 0.86,
+     "ease": "in",
+     "pos": [
+      -1.9,
+      0,
+      13.4
+     ],
+     "rotY": 172,
+     "Torso": [
+      4,
+      0,
+      0
+     ],
+     "LeftArm": [
+      -90,
+      0,
+      40
+     ],
+     "RightArm": [
+      -90,
+      0,
+      -40
+     ],
+     "LeftLeg": [
+      0,
+      0,
+      3
+     ],
+     "RightLeg": [
+      0,
+      0,
+      -3
+     ],
+     "Head": [
+      -16,
+      0,
+      0
+     ],
+     "hip": 0.1
+    },
+    {
+     "t": 0.94,
+     "ease": "out",
+     "pos": [
+      -1.9,
+      0,
+      13.4
+     ],
+     "rotY": 172,
+     "Torso": [
+      10,
+      0,
+      0
+     ],
+     "LeftArm": [
+      -50,
+      0,
+      26
+     ],
+     "RightArm": [
+      -50,
+      0,
+      -26
+     ],
+     "LeftLeg": [
+      0,
+      0,
+      3
+     ],
+     "RightLeg": [
+      0,
+      0,
+      -3
+     ],
+     "Head": [
+      -16,
+      0,
+      0
+     ],
+     "hip": 0.45
+    },
+    {
+     "t": 1.25,
+     "ease": "back",
+     "pos": [
+      -1.9,
+      0,
+      13.4
+     ],
+     "rotY": 172,
+     "Torso": [
+      -7,
+      0,
+      0
+     ],
+     "LeftArm": [
+      -4,
+      0,
+      6
+     ],
+     "RightArm": [
+      -4,
+      0,
+      -6
+     ],
+     "LeftLeg": [
+      0,
+      0,
+      3
+     ],
+     "RightLeg": [
+      0,
+      0,
+      -3
+     ],
+     "Head": [
+      -22,
+      0,
+      0
+     ],
+     "hip": 0
+    }
+   ],
+   "suit": true
+  }
+ ],
+ "walkers": [
+  {
+   "seed": 4,
+   "n": 5,
+   "x": -9.6,
+   "z": [
+    -34,
+    10
+   ],
+   "dir": -1,
+   "umbrella": 0,
+   "palette": "fair",
+   "speed": [
+    8,
+    10.5
+   ],
+   "jitter": 2.2,
+   "poses": [
+    "cheer",
+    "stand"
+   ],
+   "face": "huge_shock"
+  },
+  {
+   "seed": 5,
+   "n": 5,
+   "x": 9.6,
+   "z": [
+    -40,
+    -4
+   ],
+   "dir": -1,
+   "umbrella": 0,
+   "palette": "fair",
+   "speed": [
+    8,
+    10.5
+   ],
+   "jitter": 2.2,
+   "poses": [
+    "cheer",
+    "stand"
+   ],
+   "face": "huge_shock"
+  },
+  {
+   "seed": 6,
+   "n": 3,
+   "x": 4.6,
+   "z": [
+    -50,
+    -12
+   ],
+   "dir": -1,
+   "umbrella": 0,
+   "palette": "fair",
+   "speed": [
+    8,
+    10.5
+   ],
+   "jitter": 2.2,
+   "poses": [
+    "cheer",
+    "stand"
+   ],
+   "face": "huge_shock"
+  },
+  {
+   "seed": 7,
+   "n": 3,
+   "x": -4.6,
+   "z": [
+    -50,
+    -12
+   ],
+   "dir": -1,
+   "umbrella": 0,
+   "palette": "fair",
+   "speed": [
+    8,
+    10.5
+   ],
+   "jitter": 2.2,
+   "poses": [
+    "cheer",
+    "stand"
+   ],
+   "face": "huge_shock"
+  }
+ ],
+ "impacts": [
+  {
+   "t": 0.5,
+   "kind": "stomp",
+   "pos": [
+    0,
+    0.5,
+    3.5
+   ],
+   "size": 2.1,
+   "colors": [
+    "#b9a78c",
+    "#d3c2a4",
+    "#8f806a"
+   ],
+   "dust": "#fffaf0",
+   "seed": 3,
+   "spread": [
+    6,
+    0.3,
+    4
+   ],
+   "shake": 0.55
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     0.8,
+     2.2,
+     27
+    ],
+    "target": [
+     0,
+     7.6,
+     2
+    ],
+    "fov": 50
+   },
+   {
+    "t": 1.9,
+    "pos": [
+     0.2,
+     2.5,
+     25.4
+    ],
+    "target": [
+     0,
+     7.0,
+     2
+    ],
+    "fov": 50,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.12,
+  "bokeh": 0
+ }
+}
