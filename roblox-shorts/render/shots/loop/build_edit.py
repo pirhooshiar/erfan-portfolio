@@ -1,7 +1,9 @@
-import json, subprocess, os, re
+import json, subprocess, os, re, sys
 from PIL import Image, ImageDraw, ImageFont
 D='/tmp/claude-0/s/300375406314/scratchpad/loop/'; B=D+'build/'
-dive='/home/user/erfan-portfolio/roblox-shorts/render/out/loop/city_dive.mp4'
+# argv: [dive.mp4] [out name]  (v2: out/loop/city_dive_v2.mp4 city_loop_v2.mp4, the Blender render)
+dive=sys.argv[1] if len(sys.argv)>1 else '/home/user/erfan-portfolio/roblox-shorts/render/out/loop/city_dive.mp4'
+NAME=sys.argv[2] if len(sys.argv)>2 else 'city_loop.mp4'
 W,H=1080,1920; FPS=30; L=312/FPS
 words=json.load(open(B+'words.json'))
 font=ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Black.otf',150)
@@ -24,5 +26,5 @@ for k,(idx,t0,t1) in enumerate(flt):
     fc+=f"[{prev}][{idx}:v]overlay=0:{int(H*0.40)-150}:enable='between(t,{t0:.3f},{t1-0.001:.3f})'[v{k+1}];"; prev=f'v{k+1}'
 fc=fc.rstrip(';')
 subprocess.run(['ffmpeg','-v','error','-y','-i',B+'video6.mp4','-i',B+'mix.wav',*inputs,'-filter_complex',fc,'-map',f'[{prev}]','-map','1:a',
-  '-c:v','libx264','-preset','slow','-crf','16','-pix_fmt','yuv420p','-r','30','-c:a','aac','-b:a','192k','-t',f'{L:.4f}','-movflags','+faststart',D+'city_loop.mp4'],check=True)
+  '-c:v','libx264','-preset','slow','-crf','16','-pix_fmt','yuv420p','-r','30','-c:a','aac','-b:a','192k','-t',f'{L:.4f}','-movflags','+faststart',D+NAME],check=True)
 print('ok')

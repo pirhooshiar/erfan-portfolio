@@ -1,0 +1,265 @@
+{
+ "name": "city_loop_v2",
+ "duration": 1.7333333333333334,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "light": "sunny_day",
+ "fog": false,
+ "ground": false,
+ "saturation": 0.3,
+ "hairMotion": false,
+ "droste": {
+  "k": 140,
+  "period": 1.7333333333333334,
+  "pitch": 47,
+  "yaw": 0,
+  "dist": 185,
+  "foe": [
+   0,
+   -0.1
+  ],
+  "tAnim": 0.8,
+  "wave": 2,
+  "seed": 7,
+  "liftCrowd": 0.3,
+  "actor": "kai",
+  "sun_w": 5.5,
+  "sky_w": 0.75,
+  "look": {
+   "sun_dir": [
+    -0.75,
+    0.62,
+    0.3
+   ]
+  },
+  "haze": "#cfe2f4",
+  "haze_k": 0.45
+ },
+ "actors": [
+  {
+   "id": "kai",
+   "asset": "cast/v2/kai",
+   "wear": {
+    "skin": "#e9b48f",
+    "hair": "#eef0f4",
+    "hairTip": "#c9d4e6",
+    "hairRough": 0.7,
+    "acc": "#f08a1e",
+    "acc2": "#17181d",
+    "top": {
+     "style": "tee",
+     "color": "#f4f4f2",
+     "trim": "#e6e6e2"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#2c313b",
+     "hem": "#2a2f38"
+    },
+    "shoes": {
+     "color": "#f08a1e",
+     "sole": "#f6f2ea",
+     "toe": "#ff9d3a",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#3a4a6a",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    3.75,
+    0.3,
+    -0.2
+   ],
+   "rotY": -18,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "wave"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": -4,
+     "pitch": -22
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "happy"
+    }
+   ],
+   "blink": false,
+   "idle": 0
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     0,
+     100,
+     100
+    ],
+    "target": [
+     0,
+     0,
+     0
+    ],
+    "fov": 44
+   }
+  ],
+  "handheld": 0,
+  "bokeh": 0
+ },
+ "crowd": [
+  {
+   "seed": 3,
+   "n": 5,
+   "area": [
+    -18,
+    -60,
+    -15,
+    -20
+   ],
+   "face": [
+    0,
+    40
+   ],
+   "spacing": 3,
+   "poses": [
+    "stand",
+    "walk",
+    "wave",
+    "cross_arms"
+   ],
+   "faces": [
+    "happy"
+   ]
+  },
+  {
+   "seed": 5,
+   "n": 6,
+   "area": [
+    -50,
+    12.5,
+    -20,
+    16
+   ],
+   "face": [
+    0,
+    60
+   ],
+   "spacing": 3,
+   "poses": [
+    "stand",
+    "walk",
+    "point",
+    "cheer_one"
+   ],
+   "faces": [
+    "happy"
+   ]
+  },
+  {
+   "seed": 8,
+   "n": 5,
+   "area": [
+    5,
+    28,
+    40,
+    31.5
+   ],
+   "face": [
+    0,
+    60
+   ],
+   "spacing": 3,
+   "poses": [
+    "stand",
+    "walk",
+    "wave"
+   ],
+   "faces": [
+    "happy"
+   ]
+  },
+  {
+   "seed": 11,
+   "n": 6,
+   "area": [
+    -45,
+    -37.5,
+    30,
+    -34
+   ],
+   "face": [
+    0,
+    60
+   ],
+   "spacing": 3,
+   "poses": [
+    "stand",
+    "walk",
+    "hands_hips"
+   ],
+   "faces": [
+    "happy"
+   ]
+  },
+  {
+   "seed": 13,
+   "n": 4,
+   "area": [
+    1.5,
+    -70,
+    5,
+    -40
+   ],
+   "face": [
+    0,
+    60
+   ],
+   "spacing": 3,
+   "poses": [
+    "walk",
+    "stand"
+   ],
+   "faces": [
+    "happy"
+   ]
+  },
+  {
+   "seed": 17,
+   "n": 5,
+   "area": [
+    -45,
+    -87.5,
+    30,
+    -84
+   ],
+   "face": [
+    0,
+    60
+   ],
+   "spacing": 3,
+   "poses": [
+    "stand",
+    "walk"
+   ],
+   "faces": [
+    "happy"
+   ]
+  }
+ ]
+}
