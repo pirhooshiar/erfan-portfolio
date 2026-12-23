@@ -11,7 +11,7 @@ GOLD, RED, GREEN = (255, 210, 58), (255, 59, 59), (61, 255, 122)
 KEY = {"TRASH": RED, "CAUGHT": RED, "NO": RED, "STEAL": GOLD, "AN": GOLD, "EGG": GOLD, "SETTLE": GOLD, "ALL": GOLD, "BOYS": BLUE, "GIRLS": PINK, "B": BLUE, "G": PINK,
        "EVERY": GREEN, "ANOTHER": GREEN, "VOTE": GREEN, "LOSERS": RED, "LOUD": GOLD, "ZERO": GOLD, "WHO'S": GOLD, "BETTER": GREEN}
 PUNCH = {"TRASH": .12, "EGG": .08, "CAUGHT": .14, "NO": .1, "SETTLE": .1, "ALL": .12, "B": .12, "G": .12, "COMMENT": .06, "VOTE": .1, "LOSERS": .1, "LOUD": .1, "ZERO": .1, "BETTER": .08}
-Y = {"sa01": .80, "sa02": .84, "sa03": .80, "sa04": .72, "sa05": .80, "sa06": .82, "sa07": .74, "sa08": .74, "sa09": .74, "sa10": .56, "sa11": .56, "sa12": .74, "sa13": .60, "sa14": .74, "sa15": .74, "sa16": .74, "sa17": .74}
+Y = {"sa01": .80, "sa02": .84, "sa03": .86, "sa04": .72, "sa05": .80, "sa06": .82, "sa07": .74, "sa08": .80, "sa09": .74, "sa10": .575, "sa11": .575, "sa12": .74, "sa13": .60, "sa14": .74, "sa15": .74, "sa16": .74, "sa17": .88}
 ap = argparse.ArgumentParser()
 for k in ("shots", "voice", "music", "out", "words"): ap.add_argument("--" + k)
 a = ap.parse_args()
@@ -53,7 +53,7 @@ for s in ed:
         for c0, c1, x, i in caps:
             if c0 <= t < c1:
                 col, big = KEY.get(x, (255, 255, 255)), x in KEY; giant = x in ("B", "G") and i in (34, 40)
-                size = 260 if giant else 164 if big else 126
+                size = 200 if giant else 164 if big else 126
                 if (x, size) not in cache: cache[(x, size)] = cap_img(x, size, col)
                 g = t - c0; m = cache[(x, size)]; k = 1 + (.3 if big else .14) * max(0, 1 - g / .09); k = min(k, W * .94 / m.width)
                 place(fr, m, W / 2, y * H, scale=k, rot=3 * math.sin(g * 20) * math.exp(-g * 6) if big else 0)
