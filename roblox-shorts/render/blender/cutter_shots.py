@@ -110,7 +110,7 @@ def inwin(t, face="neutral", pose=None, dx=0, y=1.5): return act("finn", 10.55 +
 @shot("a29_weird", 33.76)
 def _(t, T): inwin(t, [(0, "neutral"), (.35, "worried+l"), (.95, "worried+r")], [(0, dict(aL=(30, 5, 0), aR=(30, 5, 0))), (.5, dict(lean=(15, 0, 0), aL=(48, 6, 0), aR=(48, 6, 0), head=(4, 0, 0)))]); cam(t, [(0, (2.6, -1.0, 10.7), (9.8, 1.5, 10.2), 40), (T, (4.0, -.4, 10.7), (9.8, 1.5, 10.3), 42)])
 @shot("a30_under", 35.30)
-def _(t, T): inwin(t, "worried", dict(aL=(40, 8, 0), aR=(40, 8, 0), head=(12, 0, 0), lean=(6, 0, 0)), dx=.4); y = 8.5 - 2.4 * min(t, 1.9); r = act("cutter", 2.2, y, 0 if t < 1.7 else 86 * ez((t - 1.7) / .4), t, walk(t, 1.15, 20, 10, 2, .06, aR=(52, 8, 0)) if t < 1.9 else dict(aR=(52, 8, 0)), "sad", live=False); carry(t, r, 6); X["rimk"] = 1.3; cam(t, [(0, (13.4, .1, 12.7), (5.5, 2.9, 5.6), 25), (T, (13.0, .4, 12.4), (5, 2.6, 5.2), 26)])
+def _(t, T): inwin(t, "worried", dict(aL=(40, 8, 0), aR=(40, 8, 0), head=(12, 0, 0), lean=(6, 0, 0)), dx=.1, y=3.3); y = 8.5 - 2.4 * min(t, 1.9); r = act("cutter", 1.6, y - .6, 0 if t < 1.7 else 86 * ez((t - 1.7) / .4), t, walk(t, 1.15, 20, 10, 2, .06, aR=(52, 8, 0)) if t < 1.9 else dict(aR=(52, 8, 0)), "sad", live=False); carry(t, r, 6); X["rimk"] = 1.3; cam(t, [(0, (12.6, -2.2, 12.6), (4.4, 3.2, 4.6), 27), (T, (12.2, -2.0, 12.2), (3.6, 3.2, 4.0), 29)])
 @shot("a31_everynight", 37.02)
 def _(t, T): r = act("cutter", 2.0, 2.4, 84, t, dict(aR=(52, 8, 0), head=(2, 0, 0)), "sad"); carry(t, r, 6, tilt=(0, 0, 84)); X["rimk"] = 1.7; inwin(t, "worried"); cam(t, [(0, (-7.0, -3.6, 1.5), (4.8, 2.2, 6.0), 24), (T, (-6.2, -2.8, 1.4), (4.8, 2.2, 6.4), 24)])
 @shot("a32_lookedup", 38.18)
@@ -119,7 +119,7 @@ def _(t, T): r = act("cutter", 2.0, 2.4, 60, t, [(0, dict(aR=(52, 8, 0), head=(1
 def _(t, T): r = act("cutter", .6, 4 + 2.5 * t, 180, t, walk(t, 1.15, 20, 10, 2, .06, aR=(52, 8, 0), head=(8, 0, 0)), "sad", live=False); carry(t, r, 6, tilt=(0, 0, 180)); X["moonat"] = (30, 560, 170); cam(t, [(0, (2.2, -5.0, 3.2), (.6, 8, 4.3), 31), (T, (2.2, -4.6, 3.2), (.5, 9, 4.3), 31)])
 # ---------------- "I figured he was counting down. Because tonight, at midnight, it's been four years."
 @shot("a34_counting", 39.90)
-def _(t, T): act("finn", 12.6, 3.6, 158, t, dict(aR=(118 + 6 * math.sin(t * 16) * (t < .8), 10, 0), head=(-4, -8, 0)), "worried", z=6); R["key"].data.energy = 1; X["rimk"] = .5; cam(t, [(0, (9.9, -1.8, 10.9), (12.0, 4.6, 10.0), 27), (T, (10.1, -1.2, 10.8), (12.0, 4.6, 10.1), 29)])
+def _(t, T): act("finn", 13.0, 2.3, 74, t, dict(aL=(100 + 4 * math.sin(t * 16) * (t < .8), -4, 0), head=(-4, 20, 0)), "worried", z=6); X["key"] = 2.4; cam(t, [(0, (9.3, 5.0, 11.3), (15.6, 3.9, 9.7), 25), (T, (9.7, 5.1, 11.2), (15.6, 4.0, 9.6), 27)])
 @shot("a35_clock", 41.26)
 def _(t, T): X["moonat"] = (120, 560, 330); hands(-.0436 - .06, -.55 - .02 * (1 - ez(t / .3))); cam(t, [(0, (-3, 48, 13), (0, 86, 26.5), 38), (T, (-1.5, 52, 15), (0, 86, 27), 38)])
 @shot("a36_four", 42.42)
@@ -191,7 +191,7 @@ def _(t, T):
 @shot("a61_shaking", 71.24, set="woods", mood="red")
 def _(t, T): c = cutstand(t, dict(aL=(60, 0, 22), aR=(56, 0, 6), lean=(6, 0, 0), head=(14, 0, 0)), 3.2, op=6 + 2 * math.sin(t * 50)); st().path([(W0 - 1.8, -6, 2.0), (W0 - 1.7, -10.5, 2.3), c.hand("L")], 1); cam(t, [(0, (W0 - .4, -9.2, 4.3), (W0, CY, 4.2), 40), (T, (W0 - .3, -9.8, 4.4), (W0, CY, 4.3), 40)])
 @shot("a62_dontlook", 72.12, set="woods", mood="woods")
-def _(t, T): c = cutstand(t, [(0, dict(aL=(60, 4, 10), head=(8, 0, 0))), (.3, dict(aL=(112, 0, 30), head=(18, 36, 0), lean=(4, 0, 26)))], .8); cam(t, [(0, (W0 - 1.2, -10.4, 4.7), (W0, CY, 4.5), 42), (T, (W0 - 1.0, -10.8, 4.7), (W0, CY, 4.5), 42)])
+def _(t, T): c = cutstand(t, [(0, dict(aL=(60, 4, 10), head=(8, 0, 0))), (.3, dict(aL=(112, 0, 30), head=(18, 36, 0), lean=(4, 0, 26)))], .8); X["key"] = 2.2; X["rimk"] = 2.2; cam(t, [(0, (W0 - 1.2, -10.4, 4.7), (W0, CY, 4.5), 42), (T, (W0 - 1.0, -10.8, 4.7), (W0, CY, 4.5), 42)])
 @shot("a63_voice", 72.82, set="woods", mood="woods")
 def _(t, T): act("finn", W0, -7, 0, t, [(0, dict(aL=(20, 8, 0), aR=(20, 8, 0), lean=(-3, 0, 0))), (.8, dict(aL=(12, 8, 0), aR=(34, 8, 0), lean=(5, 0, 0), head=(-2, 0, 5)))], [(0, "scared"), (.55, "awe"), (1.05, "worried")]); cam(t, [(0, (W0 - .5, -12.4, 4.6), (W0, -7, 4.4), 42), (T, (W0 - .4, -11.5, 4.7), (W0, -7, 4.55), 44)])
 # ---------------- how Sam became the Cutter
@@ -202,12 +202,12 @@ def _(t, T): k = back(t / .35); r = act("sam", 0, 3, 0, t, [(0, dict(aR=(40, 6, 
 @shot("a66_takejob", 76.74, mood="night")
 def _(t, T): c = act("cutter", 3.6, 4, -70, t, dict(aR=(78, 0, 4), aL=(6, 6, 0), head=(16, 0, 0), lean=(5, 0, 0)), "sad", scale=1.42); s = act("sam", -2.6, 3.2, 72, t, dict(aL=(24, 8, 0), aR=(24, 8, 0), head=(-14, 0, 0), lean=(-5, 0, 0)), "worried+u"); h = c.hand("R", 1.7); scis((h.x - .3, h.y - .3, 3.0), (0, 0, 8), 5, 1.15); X["rimk"] = 1.7; cam(t, [(0, (-1.2, -8.4, 3.4), (.4, 3.6, 4.3), 28), (T, (-.8, -7.8, 3.3), (.4, 3.6, 4.4), 29)])
 @shot("a67_orcut", 77.82, mood="night")
-def _(t, T): s = act("sam", -1.5, 6.4, 30, t, dict(aR=(64, 0, 20), aL=(74, 0, 20), lean=(-3, 0, 0)), "scared"); h = s.hand("L"); st().path([h + V((.1, -.2, .1)), (.7, 3.2, 3.5), (3.4, -1.0, 3.2)], 1); k = min(1, t / 1.0); scis((-2.7, 1.8, 3.35), (0, 90, 25), 24 - 11 * k); X["rimk"] = 1.7; cam(t, [(0, (.6, -5.6, 5.2), (-.4, 4.4, 4.0), 33), (T, (.4, -5.0, 4.9), (-.4, 4.4, 4.0), 35)])
+def _(t, T): s = act("sam", -1.5, 6.4, 30, t, dict(aR=(64, 0, 20), aL=(74, 0, 20), lean=(-3, 0, 0)), "scared"); h = s.hand("L"); st().path([h + V((.1, -.2, .1)), (.7, 3.2, 3.5), (3.4, -1.0, 3.2)], 1); k = min(1, t / 1.0); scis((-2.7, 1.8, 2.75), (0, 90, 25), 24 - 11 * k); X["rimk"] = 1.7; cam(t, [(0, (.6, -5.6, 5.2), (-.4, 4.4, 4.0), 33), (T, (.4, -5.0, 4.9), (-.4, 4.4, 4.0), 35)])
 # ---------------- "Why didn't you tell me?"
 @shot("a68_why", 79.00, set="woods", mood="woods")
 def _(t, T): act("finn", W0, -9, 0, t, dict(aL=(34, 26, 0), aR=(34, 26, 0), lean=(6, 0, 0), head=(-2, 0, -5)), "worried"); cam(t, [(0, (W0 + .6, -14.6, 4.5), (W0, -9, 4.3), 41), (T, (W0 + .5, -14.2, 4.5), (W0, -9, 4.35), 41)])
 @shot("a69_allowed", 79.84, set="woods", mood="woods")
-def _(t, T): c = cutstand(t, [(0, dict(head=(6, 30, 0), aL=(60, 0, 20))), (.7, dict(head=(12, 0, 0), aL=(112, 0, 34), lean=(5, 0, 0)))], .8); X["rimk"] = 1.6; cam(t, [(0, (W0 + 1.0, -10.0, 4.2), (W0, CY, 4.5), 41), (T, (W0 + .8, -10.4, 4.3), (W0, CY, 4.6), 43)])
+def _(t, T): c = cutstand(t, [(0, dict(head=(6, 30, 0), aL=(60, 0, 20))), (.7, dict(head=(12, 0, 0), aL=(112, 0, 34), lean=(5, 0, 0)))], .8); X["rimk"] = 1.6; X["key"] = 2.4; X["rimk"] = 2.2; cam(t, [(0, (W0 + 1.0, -10.0, 4.2), (W0, CY, 4.5), 41), (T, (W0 + .8, -10.4, 4.3), (W0, CY, 4.6), 43)])
 @shot("a70_checked", 81.34)
 def _(t, T): r = act("cutter", 3.4, 1.7, 90, t, [(0, dict(aR=(52, 8, 0), head=(-20, 0, 0))), (.4, dict(aR=(52, 8, 0), head=(-20, 0, 0), aL=(140, 14, 0))), (T, dict(aR=(52, 8, 0), head=(-20, 0, 0), aL=(140, 26, 0)))], "sad"); carry(t, r, 5, tilt=(0, 0, 90)); act("finn", 11.4, 1.5, -10, t, dict(head=(14, 0, 14)), "neutral+blink", z=5.6); X["rimk"] = 1.6; cam(t, [(0, (-5.6, -2.8, 2.6), (6.4, 1.6, 7.2), 25), (T, (-4.8, -2.4, 2.4), (6.4, 1.6, 7.5), 25)])
 # ---------------- midnight
@@ -226,7 +226,7 @@ def _(t, T):
 def _(t, T):
     c = act("cutter", W0 + 1.2, -15.2, 180, t, dict(aL=(78, 0, 6), aR=(78, 0, 6), lean=(-14 + 2 * math.sin(t * 30), 0, 0), lL=(26, 6, 0), lR=(-18, 6, 0), head=(6, 0, 0)), "cry"); st().path([(W0 - 3.6, -8.8, 3.6), (W0 - .5, -11.6, 3.15), (W0 + 4, -14.6, 3.0)], 1.15); glow(1); scis((W0 + 1.3, -13.3, 3.1), (-82, 0, 0), 25 - 6 * t / T + math.sin(t * 40)); cam(t, [(0, (W0 - 1.6, -6.6, 5.7), (W0 + .9, -14, 3.6), 30), (T, (W0 - 1.2, -7.4, 5.6), (W0 + .9, -14, 3.8), 31)], shake=.04)
 @shot("a75_cantstop", 89.56, set="woods", mood="red")
-def _(t, T): j = math.sin(t * 40); c = act("cutter", W0, -15, 180, t, dict(aL=(86 + j, 0, 8), aR=(86 - j, 0, 8), lean=(4, 0, 0), head=(-4 + j, 6 * math.sin(t * 7), 0)), "cry"); glow(1.1); scis((W0, -13.2, 2.9), (-80, 0, 0), 17 - 3 * t); cam(t, [(0, (W0 + .4, -8.2, 5.2), (W0, -15, 4.4), 41), (T, (W0 + .3, -9.0, 5.1), (W0, -15, 4.6), 41)], shake=.05, roll=3)
+def _(t, T): j = math.sin(t * 40); c = act("cutter", W0, -15, 180, t, dict(aL=(86 + j, 0, 8), aR=(86 - j, 0, 8), lean=(4, 0, 0), head=(-4 + j, 6 * math.sin(t * 7), 0)), "cry"); glow(1.1); scis((W0, -13.2, 2.9), (-80, 0, 0), 17 - 3 * t); X["key"] = 2.0; X["rimk"] = 2.2; cam(t, [(0, (W0 + .4, -8.2, 5.2), (W0, -15, 4.4), 41), (T, (W0 + .3, -9.0, 5.1), (W0, -15, 4.6), 41)], shake=.05, roll=3)
 @shot("a76_closing", 91.38, set="woods", mood="red")
 def _(t, T): a, c, m = fight(t, .1 + .45 * t / T); X["side"] = 1; cam(t, [(0, (m.x - 2.2, m.y + 4.6, m.z + 1.9), (m.x + .7, m.y, m.z), 38), (T, (m.x - 1.9, m.y + 3.9, m.z + 1.6), (m.x + .5, m.y, m.z), 41)], shake=.03)
 @shot("a77_fouryears", 92.40, set="woods", mood="red")
@@ -236,7 +236,7 @@ def _(t, T): act("finn", W0, FY, 0, t, dict(aL=(72, 0, 14), aR=(20, 14, 0), head
 @shot("a79_seenme", 94.66)
 def _(t, T): r = act("cutter", 4.2, 1.6, 90, t, dict(aR=(20, 8, 0), head=(-26, 0, 0)), "sad"); inwin(t, "neutral+r", dict(aL=(30, 6, 0), aR=(30, 6, 0))); X["rimk"] = 1.6; cam(t, [(0, (.6, .2, 4.9), (9.4, 1.5, 9.4), 25), (T, (1.2, .3, 5.0), (9.4, 1.5, 9.6), 27)])
 @shot("a80_neversaw", 95.62, set="woods", mood="red")
-def _(t, T): c = cutstand(t, dict(aL=(74, 0, 16), aR=(74, 20, 0), head=(-2, 0, 0)), 1.2, sciss=False); X["rimk"] = 1.8; cam(t, [(0, (W0, -11.0, 4.7), (W0, CY, 4.65), 42), (T, (W0, -12.0, 4.7), (W0, CY, 4.68), 44)])
+def _(t, T): c = cutstand(t, dict(aL=(74, 0, 16), aR=(74, 20, 0), head=(-2, 0, 0)), 1.2, sciss=False); X["rimk"] = 1.8; X["key"] = 2.0; X["rimk"] = 2.2; cam(t, [(0, (W0, -11.0, 4.7), (W0, CY, 4.65), 42), (T, (W0, -12.0, 4.7), (W0, CY, 4.68), 44)])
 @shot("a81_grabbed", 96.60, set="woods", mood="red")
 def _(t, T):
     k = ez(t / .5); d = ez((t - 1.12) / .3); y = -11.4 - 1.5 * k; a = act("finn", W0 - .7, y, 6, t, [(0, dict(aL=(40, 10, 0), aR=(40, 10, 0), lean=(12, 0, 0), lL=(26, 0, 0), lR=(-26, 0, 0))), (.5, dict(aL=(124, 0, 8), aR=(124, 0, 8), lean=(7, 0, 0))), (1.12, dict(aL=(126, 0, 8), aR=(126, 0, 8), lean=(5, 0, 0))), (1.45, dict(aL=(66, 6, 4), aR=(66, 6, 4), lean=(6, 0, 0)))], "determined", live=False)
@@ -262,9 +262,9 @@ def _(t, T):
     else: act("sam", W0, CY, 180, t, [(b, dict(aL=(20, 44, 0), aR=(20, 44, 0), head=(16, 0, 0))), (b + .5, dict(aL=(44, 10, 0), aR=(44, 10, 0), head=(18, 0, 0))), (T, dict(aL=(30, 10, 0), aR=(30, 10, 0), head=(0, 0, 0)))], [(0, "worried"), (.95, "smile")])
     X["rimk"] = 1.6; cam(t, [(0, (W0 - 1.5, -7.6, 3.6), (W0, CY, 3.7), 32), (T, (W0 + .6, -7.9, 3.6), (W0, CY, 3.8), 32)])
 @shot("a87_kid", 105.72, set="woods", mood="woods")
-def _(t, T): h = ez((t - .35) / .4); a = act("finn", W0 - 2.6 + .3 * h, -13, 24, t, [(0, dict(aL=(14, 8, 0), head=(0, 14, 0))), (.6, dict(aL=(64, 4, 12), head=(0, 14, 0)))], "happy"); b = act("sam", W0 + 2.6 - .3 * h, -13, -24, t, [(0, dict(aR=(14, 8, 0), head=(0, -14, 0))), (.6, dict(aR=(64, 4, 12), head=(0, -14, 0)))], [(0, "smile"), (.5, "happy")], seed=2); st().tie(a.hand("L"), b.hand("R"), .3, .03, t); cam(t, [(0, (W0, -22.4, 4.2), (W0, -13, 3.9), 34), (T, (W0, -21.4, 4.3), (W0, -13, 4.0), 34)])
+def _(t, T): h = ez((t - .35) / .4); a = act("finn", W0 - 2.8 + .3 * h, -13, 24, t, [(0, dict(aL=(14, 8, 0), head=(0, 14, 0))), (.6, dict(aL=(64, 4, 12), head=(0, 14, 0)))], "happy"); b = act("sam", W0 + 2.8 - .3 * h, -13, -24, t, [(0, dict(aR=(14, 8, 0), head=(0, -14, 0))), (.6, dict(aR=(64, 4, 12), head=(0, -14, 0)))], [(0, "smile"), (.5, "happy")], seed=2); st().tie(a.hand("L"), b.hand("R"), .3, .03, t); cam(t, [(0, (W0, -22.4, 4.2), (W0, -13, 3.9), 34), (T, (W0, -21.4, 4.3), (W0, -13, 4.0), 34)])
 # ---------------- walking home; the bike
-def home(t, fa="smile", fb="smile", ha=(0, -4, 0), hb=(0, 4, 0)): y = 24 - 2.7 * t; a = act("finn", -1.9, y, 0, t, walk(t, 1.9, 26, 18, 2, head=ha), fa, live=False); b = act("sam", 1.9, y + .2, 0, t, walk(t + .35, 1.9, 26, 18, 2, head=hb), fb, live=False); st().tie(a.hand("L"), b.hand("R"), .45, .03, t); return y
+def home(t, fa="smile", fb="smile", ha=(0, -4, 0), hb=(0, 4, 0)): y = 24 - 2.7 * t; a = act("finn", -2.4, y, 0, t, walk(t, 1.9, 26, 18, 2, head=ha), fa, live=False); b = act("sam", 2.4, y + .2, 0, t, walk(t + .35, 1.9, 26, 18, 2, head=hb), fb, live=False); st().tie(a.hand("L"), b.hand("R"), .45, .03, t); return y
 @shot("a88_home", 107.26, mood="back")
 def _(t, T): y = home(t); cam(t, [(0, (.3, y - 11.5, 3.4), (0, y, 4.3), 32), (T, (.3, y - 11, 3.4), (0, y, 4.3), 32)], linear=True)
 @shot("a89_bike", 107.92, mood="back")
@@ -282,7 +282,7 @@ def _(t, T): digm(t); X["shovel"].location = (W0 - 3.2, 1.2, 2.1); X["shovel"].r
 def _(t, T): F.COL["dig"].hide_render = False; X["side"] = 1; cam(t, [(0, (W0 + .3, -8.0, 7.6), (W0, -2.2, .1), 30), (T, (W0 + .3, -7.0, 6.2), (W0, -2.2, .1), 32)])
 # ---------------- "So if there's a friend you haven't seen in a long time, go see them, because"
 @shot("a94_friend", 113.72, mood="back")
-def _(t, T): a, b = two(t, 3.4, "smile", "happy", dict(aL=(64, 4, 12), head=(0, 14, 0)), dict(aR=(64, 4, 12), head=(0, -14, 0)), 2.3, ra=24, rb=-24); st().tie(a.hand("L"), b.hand("R"), .3, .04, t); cam(t, [(0, (-.5, -5.6, 4.3), (0, 3.4, 4.0), 36), (T, (.4, -5.1, 4.3), (0, 3.4, 4.1), 36)])
+def _(t, T): a, b = two(t, 3.4, "smile", "happy", dict(aL=(64, 4, 12), head=(0, 14, 0)), dict(aR=(64, 4, 12), head=(0, -14, 0)), 2.5, ra=24, rb=-24); st().tie(a.hand("L"), b.hand("R"), .3, .04, t); cam(t, [(0, (-.5, -5.6, 4.3), (0, 3.4, 4.0), 36), (T, (.4, -5.1, 4.3), (0, 3.4, 4.1), 36)])
 @shot("a95_goseethem", 115.12, mood="night")
 def _(t, T):
     a = act("finn", -2.4, -2, 176, t, dict(aL=(14, 8, 0), aR=(8, 5, 0)), "smile"); b = act("sam", 2.4, -2, 184, t, {}, "smile"); st().tie(a.hand("R") * .0 + a.hand("L") * 1.0, b.hand("R") * 1.0, 1.0, .02, t) if False else None; r = cutwalk(0, 30, 2.4, t, op=snip(t, .74, 2, 24)); X["rimk"] = 1.7; X["moonat"] = (-20, 560, 170); cam(t, [(0, (0, -12, 5.6), (0, 10, 4.6), 34), (T, (0, -6.5, 5.4), (0, 20, 4.4), 40)])

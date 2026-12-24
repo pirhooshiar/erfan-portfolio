@@ -35,3 +35,8 @@ Before a new call on a topic, read the earlier calls on it. Change a call only w
 - Rivals' "In This World" compilations (1.3M-2.7M views in 2-4 weeks) are ~20-22 min with plain search titles. Ours: 10:56.
 - Call: ~20 min, title "In This World Roblox Stories Compilation #N", Related-video link on every Short, Saturday 10 AM ET.
 - Prediction (check Jan 2): Week 1 gets 100-300 views in 14 days with Related-video links set; Vol 2 doubles it.
+
+## Dec 24: Story length goes up to about 2:20 (owner: "the good ones are around 2:20", big videos 2:20–2:35)
+- What we know: % viewed normally drops as a video gets longer, but total seconds watched can still go up. Measured rivals: Bloxy hits run 2:34–2:51 and so do its flops, so length alone doesn't make the hit. Our own viewers stayed about 55–61 s at best.
+- Call: the Cutter stays 1:57 (it is finished; padding hurts). New stories are written for about 2:10–2:25, with a new turn every 5–7 s. Never padded to reach the time.
+- Check 48 h after each post: average seconds watched, and % viewed against our other stories. Keep the length if seconds watched rise and % viewed stays at 50% or more. If % viewed is under 40%, go back to 1:30–1:50.

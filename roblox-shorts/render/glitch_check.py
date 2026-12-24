@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image
 W, H = 108, 192
 ap = argparse.ArgumentParser(); ap.add_argument('video'); ap.add_argument('--sheet'); a = ap.parse_args()
-FPS = eval(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=r_frame_rate', '-of', 'csv=p=0', a.video], capture_output=True, text=True).stdout.strip() or '30')
+FPS = eval((subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=r_frame_rate', '-of', 'csv=p=0', a.video], capture_output=True, text=True).stdout.strip() or '30').split(',')[0])
 raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', a.video, '-vf', f'scale={W}:{H}', '-pix_fmt', 'rgb24', '-f', 'rawvideo', '-'], capture_output=True, check=True).stdout
 F = np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3).astype(np.int16); n = len(F)
 d = lambda i, j: float(np.abs(F[i] - F[j]).mean())

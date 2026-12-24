@@ -10,7 +10,7 @@ KEY = {"CUTTER": RED, "CUTTER'S": RED, "MIDNIGHT": RED, "SCISSORS": RED, "CUTS":
        "AWAY": ICE, "DUMBEST": GOLD, "RAN": RED, "RIGHT": RED, "BEHIND": RED, "STRAIGHT": RED, "SHAKING": ICE, "VOICE": GOLD, "CLOSING": RED, "SAW": GOLD, "HOOD": GOLD, "SEE": GREEN, "STOPPED": GREEN, "DUST": ICE, "GONE": RED, "BECAUSE": RED, "FOUR": GOLD, "YEARS": GOLD}
 PUNCH = {"SNIP": .07, "BEHIND": .08, "STRAIGHT": .06, "MIDNIGHT": .06, "HOOD": .08, "STOPPED": .07, "GONE": .08, "RAN": .07}
 Y = {}
-ap = argparse.ArgumentParser(); [ap.add_argument("--" + k) for k in ("film", "voice", "words", "music", "out", "mux")]; ap.add_argument("--part", default="0/1"); ap.add_argument("--start", type=int, default=0, help="film frame number of the first frame in --film"); a = ap.parse_args()
+ap = argparse.ArgumentParser(); [ap.add_argument("--" + k) for k in ("film", "voice", "words", "music", "out", "mux", "over")]; ap.add_argument("--part", default="0/1"); ap.add_argument("--start", type=int, default=0, help="film frame number of the first frame in --film"); a = ap.parse_args()
 ws = [w for w in json.load(open(a.words))["words"] if w.get("type", "word") == "word"]; total = END / FPS; caps = []
 for k, w in enumerate(ws):
     x = "".join(c for c in w["text"] if c.isalnum() or c in "'-:").upper().strip("'"); t1 = ws[k + 1]["start"] if k + 1 < len(ws) else total
@@ -26,7 +26,7 @@ k, n = map(int, a.part.split("/")); f0, f1 = k * END // n, (k + 1) * END // n; c
 dec = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{max(0, (f0 - a.start) / FPS - .004):.4f}", "-i", a.film, "-frames:v", str(f1 - f0), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
 enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "15", "-g", "60", "-pix_fmt", "yuv420p", "-threads", "2", a.out], stdin=subprocess.PIPE); last = None
 for f in range(f0, f1):
-    b = dec.stdout.read(W * H * 3); last = b if len(b) == W * H * 3 else last; t = f / FPS; im = Image.frombytes("RGB", (W, H), last); shot = [s for u, s in T0 if u <= t + 1e-6][-1]; z = 1.0
+    b = dec.stdout.read(W * H * 3); last = b if len(b) == W * H * 3 else last; t = f / FPS; im = Image.frombytes("RGB", (W, H), last); o = f"{a.over}/f_{f:05d}.jpg"; im = Image.open(o).convert("RGB") if a.over and os.path.exists(o) else im; shot = [s for u, s in T0 if u <= t + 1e-6][-1]; z = 1.0
     if len(b) != W * H * 3: print("missing film frame", f)
     for c0, _, x in caps:
         if x in PUNCH and 0 <= t - c0 < .5: z = max(z, 1 + PUNCH[x] * math.exp(-(t - c0) * 8) * min(1, .5 + (t - c0) / .05))
