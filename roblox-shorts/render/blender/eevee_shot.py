@@ -384,11 +384,11 @@ LOOKS = {  # mirrors web/scene.js LOOKS.sunny_day (Three.js directions)
                  "sky_top": "#3a46a0", "sky_hor": "#ffb49e", "sky_k": 1.0, "amb_neutral": 0.55, "amb_col": "#f0d4d0"},
     # The Small Box (web/scene.js LOOKS of the same names): bold colour at night, never just dark. Night looks keep a
     # strong character fill (light-linked to the cast) so faces read; snow (white) carries the colour of the key.
-    "xmas_city": {"sun_dir": [-0.7, 0.66, 0.45], "sun_col": "#d4e0ff", "sun_w": 2.5, "sky_w": 0.16,
+    "xmas_city": {"sun_dir": [-0.7, 0.66, 0.45], "sun_col": "#e4ebff", "sun_w": 2.3, "sky_w": 0.16,
                   "rim_dir": [0.6, 0.4, -0.7], "rim_col": "#ffb45c", "rim_w": 1.9,
-                  "fog": "#3a4f9c", "fog_range": [70, 360], "cloud": "#3a4c98", "cloud_shadow": "#22306c", "cloud_k": 0.8,
-                  "sky_top": "#0a1c5c", "sky_hor": "#4a62c0", "sky_k": 1.0, "amb_neutral": 0.46, "amb_col": "#8098d8",
-                  "fill_w": 2.6, "fill_col": "#ffe8cc"},
+                  "fog": "#33447e", "fog_range": [80, 380], "cloud": "#3a4c98", "cloud_shadow": "#22306c", "cloud_k": 0.8,
+                  "sky_top": "#0b1846", "sky_hor": "#46589c", "sky_k": 1.0, "amb_neutral": 0.42, "amb_col": "#b4bede",
+                  "fill_w": 2.7, "fill_col": "#fff0dc"},
     "xmas_night": {"sun_dir": [-0.45, 0.8, 0.4], "sun_col": "#a8bcff", "sun_w": 1.6, "sky_w": 0.12,
                    "rim_dir": [0.5, 0.4, -0.75], "rim_col": "#ffbe62", "rim_w": 2.0,
                    "fog": "#2a2f66", "fog_range": [60, 320], "cloud": "#2a3a70", "cloud_shadow": "#1a2450", "cloud_k": 0.7,

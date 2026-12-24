@@ -2,7 +2,7 @@
 bpyenv python blender/build_hero.py -> assets/hero/<look>_{hair,torso,arm,leg}.glb. Every part's origin is the limb centre (hair: head centre); front is -y."""
 import math, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import build_titan as T, build_bvg as B, hair as H
+import build_titan as T, build_bvg as B, hair as H, hd as H2
 from build_bvg import M, glow, r6
 import bmesh
 OUT = os.path.join(HERE, "..", "assets", "hero"); os.makedirs(OUT, exist_ok=True)
@@ -41,33 +41,40 @@ def prism(nm, P, y0, y1, m, root):
 def kit(L):
     c = LOOKS[L]; n = lambda k: (f"{L}{k}", c[k]); HAIR, TIP, JK, PN, TR, PT, BT, SO = (n(k) for k in range(8)); LI = glow(f"{L}li", c[8], 2.6)
 
-    def hair(root): H.styled(root, M(HAIR[0], HAIR[1], .6), M(TIP[0], TIP[1], .36), c[9])
+    def hair(root): H.styled(root, M("hairm_" + HAIR[0], HAIR[1], .6), M("hairm_" + TIP[0], TIP[1], .36), c[9])
 
-    # Limbs keep the body's own size and never share a face plane (torso y .50, arms .47, legs .46). Every detail is a closed band or a flat plate
-    # that starts INSIDE its limb and ends .02-.05 outside it, away from the edges, so nothing can float, cross or poke out.
-    def plate(nm, P, y, d, m, root):  # flat plate on the front (y < 0) or back (y > 0), mirrored on both sides
-        for s in (-1, 1): prism(f"{nm}{s}", [(s * x, z) for x, z in P], y - .04 * (1 if y > 0 else -1), y + d * (1 if y > 0 else -1), m, root)
+    F = lambda k, r=.7: M(f"cloth_{L}{k}", c[k], r); LN = glow(f"{L}li", c[8], 3.0); ST = M("metal_zip", "#c9ced8", .3, .8); FU = M("furwhite", c[4], .9)
+    side = lambda fn: [fn(s) for s in (-1, 1)]
 
-    def torso(root):
-        shell("Coat", .885, .5, -.9, .9, JK, root, .1); shell("Hem", .9, .515, -.72, -.62, TR, root, .03); shell("Low", .893, .508, -.9, -.7, PN, root, .05)
-        ring("Neck", .74, .5, .16, .84, 1.02, PN, root); ring("NeckT", .745, .505, .1, .99, 1.05, TR, root)
-        P, W, G = M(*PN, .62), M(*TR, .5), LI
-        plate("Yoke", [(.06, .8), (.8, .8), (.8, .42), (.42, .26), (.06, .42)], -.5, .02, P, root); plate("Chest", [(.2, .34), (.44, .18), (.78, .33), (.78, .27), (.44, .12), (.2, .28)], -.5, .035, G, root)
-        plate("Pocket", [(.3, -.3), (.36, -.24), (.72, -.44), (.66, -.5)], -.5, .03, W, root); plate("Side", [(.8, .1), (.8, -.6), (.6, -.6), (.68, -.35)], -.5, .015, P, root)
-        prism("Zip", [(-.035, -.62), (.035, -.62), (.035, .84), (-.035, .84)], -.46, -.54, G, root); prism("Buckle", [(-.17, -.78), (.17, -.78), (.17, -.56), (-.17, -.56)], -.46, -.56, G, root)
-        plate("YokeB", [(0, .8), (.8, .8), (.8, .5), (0, .3)], .5, .02, P, root)
-        for k, Q in enumerate(([(-.02, .75), (.34, .75), (.06, -.08), (-.36, -.08)], [(-.08, .1), (.36, .1), (-.2, -.62)])): prism(f"Bolt{k}", [(x * .85, z * .8) for x, z in Q], .46, .545 + k * .004, LI, root)
+    def torso(root):  # quilted down jacket: knit hem, zip with teeth, flap pockets, glowing piping, fur-trimmed hood lying on the back
+        H2.puffer("Coat", F(2), root, .9, .53, -.7, .36, 3, .06, seed=3); H2.rib("Hem", F(3), root, .87, .5, -.92, -.66)
+        H2.puffer("Yoke", F(3), root, .9, .53, .25, .96, 2, .055, seed=5)
+        H2.pipe("PipeF", LN, root, [(x, -.545 - .012 * (abs(x) < .5), .3 - .0 * abs(x)) for x in [-.84 + .07 * k for k in range(25)]], .021); H2.pipe("PipeB", LN, root, [(x, .55, .3) for x in [-.84 + .07 * k for k in range(25)]], .021)
+        B.box("Placket", (.2, .09, 1.6), (0, -.525, .1), F(3), root, bevel=.03); B.box("ZipT", (.075, .05, 1.56), (0, -.57, .1), M("rubber_zip", "#15171d", .6), root, bevel=.01)
+        for k in range(37): B.box(f"Zt{k}", (.042, .03, .018), ((-1) ** k * .013, -.6, -.66 + k * .042), ST, root, bevel=.004)
+        B.box("Pull", (.05, .03, .13), (0, -.615, .72), LN, root, bevel=.012)
+        def pk(s):
+            B.box(f"Pk{s}", (.42, .08, .36), (s * .48, -.535, -.34), F(2), root, bevel=.05, rot=(0, s * 5, 0)); B.box(f"Fl{s}", (.46, .07, .15), (s * .48, -.575, -.19), F(3), root, bevel=.035, rot=(0, s * 5, 0)); r6.sphere(f"Sn{s}", .032, (s * .48, -.62, -.2), ST, root, segs=12)
+        side(pk); B.box("Badge", (.2, .03, .2), (.52, -.6, .62), F(4), root, bevel=.03); prism("BadgeB", [(-.02 + .52, .69), (.07 + .52, .69), (.01 + .52, .61), (.06 + .52, .61), (-.05 + .52, .53), (-.01 + .52, .6), (-.06 + .52, .6)], -.6, -.632, LN, root)
+        pts = [(.6 * H2.sq(math.cos(a), .55), .47 * H2.sq(math.sin(a), .55), 1.0) for a in [2 * math.pi * k / 40 for k in range(40)]]; H2.fur("Fur", FU, root, pts, .125, 4)
+        H2.puffer("Hood", F(2), root, .56, .2, .34, .98, 2, .05, seed=8, c=(0, .62)); H2.fur("FurH", FU, root, [(-.52 + .052 * k, .66 + .13 * math.sin(k / 20 * math.pi), .98 - .06 * math.sin(k / 20 * math.pi)) for k in range(21)], .09, 6, closed=False)
+        for k, Q in enumerate(([(-.02, .24), (.3, .24), (.06, -.2), (-.3, -.2)], [(-.08, -.1), (.3, -.1), (-.2, -.6)])): prism(f"Bolt{k}", Q, .5, .575 + k * .004, LN, root)
 
-    def arm(root):
-        shell("Sl", .44, .47, -.45, .9, JK, root, .1); shell("Cap", .452, .482, .5, .91, PN, root, .08); shell("Lt", .449, .479, .4, .47, LI, root, 0.0)
-        shell("Cf", .455, .485, -.5, -.36, TR, root, .04); shell("Gl", .43, .46, -.9, -.46, PT, root, .1); plate("Kn", [(.05, -.8), (.33, -.8), (.33, -.6), (.05, -.6)], -.46, .035, M(*PN, .62), root)
+    def arm(root):  # padded sleeve, knit cuff, leather glove with stitched knuckles
+        H2.puffer("Sl", F(2), root, .465, .49, -.36, .66, 3, .055, seed=11); H2.puffer("Cap", F(3), root, .47, .495, .55, .945, 1, .045, seed=12)
+        H2.pipe("Lt", LN, root, [(.452 * H2.sq(math.cos(a), .3), .478 * H2.sq(math.sin(a), .3), .6) for a in [2 * math.pi * k / 72 for k in range(72)]], .024, closed=True); H2.rib("Cf", F(3), root, .43, .455, -.53, -.33)
+        H2.tube("Gl", M("leather_gl", "#2a2c35", .5), root, lambda t, a: ((.415 - .05 * (1 - H2.sm(0, .2, t))), (.445 - .05 * (1 - H2.sm(0, .2, t)))), -.93, -.48, nz=24, e=.36); side(lambda s: B.box(f"Th{s}", (.16, .2, .3), (s * .36, -.3, -.66), M("leather_gl", "#2a2c35", .5), root, bevel=.07))
+        side(lambda s: [B.box(f"Kn{s}{k}", (.15, .06, .16), (-.27 + .18 * k, s * .45, -.77), F(3, .5), root, bevel=.03) for k in range(4)]); H2.pipe("GlS", F(4), root, [(.42 * H2.sq(math.cos(a), .34), .45 * H2.sq(math.sin(a), .34), -.6) for a in [2 * math.pi * k / 60 for k in range(60)]], .012, closed=True)
 
-    def leg(root):
-        shell("Pt", .446, .46, -.5, .9, PT, root, .06); shell("Bc", .449, .475, -.42, -.32, PN, root, .03)
-        prism("Knee", [(-.3, .28), (.3, .28), (.24, -.06), (0, -.14), (-.24, -.06)], -.42, -.49, M(*PN, .62), root); prism("KneeL", [(-.2, .16), (.2, .16), (.2, .1), (-.2, .1)], -.45, -.505, LI, root)
-        T.hull("Shoe", [(sx * .447, y, z) for sx in (-1, 1) for y, z in ((-.47, -.4), (.47, -.4), (-.68, -.62), (-.7, -.84), (.47, -.84))], BT, root, False, .08)
-        for k in range(2): B.box(f"St{k}", (.56, .1, .07), (0, -.545 - k * .1, -.47 - k * .1), M(*SO, .5), root, bevel=.02, rot=(45, 0, 0))
-        T.hull("So", [(sx * .449, y, z) for sx in (-1, 1) for y in (-.73, .49) for z in (-.9, -.8)], SO, root, False, .03); T.hull("SoL", [(sx * .451, y, z) for sx in (-1, 1) for y in (-.735, .495) for z in (-.8, -.755)], LI, root, False, 0.0)
+    def leg(root):  # cargo trousers with folds, padded high-top sneaker with laces
+        H2.cloth("Pt", F(5, .85), root, .452, .468, -.5, .94, seed=21, bunch=.5); side(lambda s: (B.box(f"Cg{s}", (.09, .5, .4), (s * .45, .02, .1), F(5, .85), root, bevel=.035), B.box(f"Cf{s}", (.1, .54, .13), (s * .46, .02, .27), F(3), root, bevel=.03), r6.sphere(f"Cs{s}", .03, (s * .515, .02, .25), ST, root, segs=10)))
+        side(lambda s: H2.pipe(f"Seam{s}", LN, root, [(s * .2, -.478, .8 - .1 * k) for k in range(5)], .014)); H2.rib("An", F(3), root, .425, .44, -.56, -.42)
+        SH, SOL = M("leather_shoe", c[6], .42), M("rubber_sole", "#f6f4ee", .6)
+        H2.loft("Shoe", SH, root, [(-.7, .3, -.82, -.66, .5), (-.64, .4, -.84, -.6, .42), (-.45, .435, -.84, -.55, .36), (-.2, .44, -.84, -.42, .33), (.1, .44, -.84, -.38, .33), (.4, .43, -.84, -.38, .36), (.5, .36, -.82, -.42, .45)]); H2.loft("Toe", F(7, .5), root, [(-.72, .27, -.81, -.7, .5), (-.66, .405, -.82, -.655, .42), (-.5, .444, -.82, -.7, .36)])
+        H2.loft("Sole", SOL, root, [(-.76, .3, -.93, -.8, .5), (-.68, .43, -.94, -.79, .4), (-.4, .462, -.94, -.79, .3), (.3, .462, -.94, -.79, .3), (.5, .42, -.94, -.79, .4), (.56, .3, -.93, -.8, .5)]); H2.loft("Out", F(7, .6), root, [(-.77, .3, -.965, -.91, .5), (-.69, .435, -.97, -.905, .4), (-.4, .468, -.97, -.905, .3), (.3, .468, -.97, -.905, .3), (.5, .425, -.97, -.905, .4), (.57, .3, -.965, -.91, .5)])
+        H2.loft("Tongue", F(3), root, [(-.56, .19, -.62, -.5, .5), (-.42, .2, -.55, -.38, .45), (-.36, .2, -.5, -.32, .45)])
+        for k in range(4): y, z = -.6 + k * .062, -.555 + k * .055; H2.pipe(f"La{k}", F(4), root, [(-.24, y + .03, z - .03), (-.12, y - .015, z + .03), (.12, y - .015 + .02, z + .035), (.24, y + .03, z - .03)], .026)
+        side(lambda s: H2.pipe(f"Bz{s}", LN, root, [(s * .452, .3, -.5), (s * .457, .02, -.7), (s * .457, .1, -.55), (s * .457, -.3, -.74)], .022)); B.box("Heel", (.3, .06, .26), (0, .5, -.6), LN, root, bevel=.02)
     return {"hair": hair, "torso": torso, "arm": arm, "leg": leg}
 
 

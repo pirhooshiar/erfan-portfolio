@@ -1,6 +1,6 @@
 {
  "name": "c31_right",
- "duration": 0.95,
+ "duration": 0.783,
  "fps": 30,
  "size": [
   1080,
@@ -363,26 +363,26 @@
    "idle": 0,
    "poses": [
     {
-     "t": 0,
+     "t": 0.0,
      "pose": "stand"
     }
    ],
    "faces": [
     {
-     "t": 0,
+     "t": 0.0,
      "face": "neutral"
     }
    ],
    "look": [
     {
-     "t": 0,
+     "t": 0.0,
      "yaw": 0,
      "pitch": 0
     }
    ],
    "move": [
     {
-     "t": 0,
+     "t": 0.0,
      "pos": [
       0,
       0,
@@ -399,7 +399,7 @@
    "shadow": false,
    "anim": [
     {
-     "t": 0,
+     "t": 0.0,
      "ease": "io",
      "pos": [
       0,
@@ -440,7 +440,7 @@
      "hip": 0.08
     },
     {
-     "t": 0.3,
+     "t": 0.2412,
      "ease": "back",
      "pos": [
       0,
@@ -481,7 +481,7 @@
      "hip": 0.08
     },
     {
-     "t": 1,
+     "t": 0.8039,
      "ease": "io",
      "pos": [
       0,
@@ -566,26 +566,26 @@
    "idle": 0,
    "poses": [
     {
-     "t": 0,
+     "t": 0.0,
      "pose": "stand"
     }
    ],
    "faces": [
     {
-     "t": 0,
+     "t": 0.0,
      "face": "neutral"
     }
    ],
    "look": [
     {
-     "t": 0,
+     "t": 0.0,
      "yaw": 0,
      "pitch": 0
     }
    ],
    "move": [
     {
-     "t": 0,
+     "t": 0.0,
      "pos": [
       -10,
       0,
@@ -602,7 +602,7 @@
    "shadow": false,
    "anim": [
     {
-     "t": 0,
+     "t": 0.0,
      "ease": "io",
      "pos": [
       -10,
@@ -687,26 +687,26 @@
    "idle": 0,
    "poses": [
     {
-     "t": 0,
+     "t": 0.0,
      "pose": "stand"
     }
    ],
    "faces": [
     {
-     "t": 0,
+     "t": 0.0,
      "face": "neutral"
     }
    ],
    "look": [
     {
-     "t": 0,
+     "t": 0.0,
      "yaw": 0,
      "pitch": 0
     }
    ],
    "move": [
     {
-     "t": 0,
+     "t": 0.0,
      "pos": [
       10,
       0,
@@ -723,7 +723,7 @@
    "shadow": false,
    "anim": [
     {
-     "t": 0,
+     "t": 0.0,
      "ease": "io",
      "pos": [
       10,
@@ -767,38 +767,11 @@
   }
  ],
  "walkers": [],
- "impacts": [
-  {
-   "kind": "gust",
-   "t": -3,
-   "dur": 20,
-   "pos": [
-    0,
-    9,
-    3.0
-   ],
-   "box": [
-    30,
-    24,
-    26
-   ],
-   "dir": [
-    0.35,
-    -1,
-    0.1
-   ],
-   "speed": 5,
-   "color": "#ffffff",
-   "n": 1,
-   "seed": 9,
-   "shake": 0,
-   "snow": true
-  }
- ],
+ "impacts": [],
  "camera": {
   "keys": [
    {
-    "t": 0,
+    "t": 0.0,
     "pos": [
      0,
      3.0,
@@ -812,7 +785,7 @@
     "fov": 58
    },
    {
-    "t": 0.9,
+    "t": 0.7235,
     "pos": [
      0,
      3.0,

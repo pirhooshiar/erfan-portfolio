@@ -27,10 +27,23 @@ def man(i, look, skin, pos, rot, face, *ks, **fw):  # anyone in town, in the sam
     pr, a = suit(i, look), kid(an(pos, rot, *(ks or ((0, "io", M.P0),))), pos, rot, [{"t": 0, "face": face}]); a = json.loads(json.dumps(a)); a["id"] = i; a["wear"]["skin"] = skin; a["wear"]["face"] = dict({"freckles": False, "lashes": False}, **fw); return pr, a
 LIVING = next(json.load(open(os.path.join(HS, f))).get("lights") for f in sorted(os.listdir(HS)) if f.endswith(".json") and json.load(open(os.path.join(HS, f)))["set"] == "house/living")
 ROOM = dict(set="house/living", light="night_room", lights=LIVING, walkers=[])
+RT = json.load(open(os.path.join(R, "shots/bvg_src/chase_retime.json")))
+def nt(t):  # shot times were written to the first read; this maps them onto the final read, word by word
+    if t <= 0: return 0
+    P_ = [[0, 0]] + RT[1:]
+    for (a, x), (b, y) in zip(P_, P_[1:]):
+        if t <= b: return x + (y - x) * (t - a) / max(1e-6, b - a)
+    return RT[-1][1]
+def scale_t(v, q):
+    if isinstance(v, dict): return {k: (round(x * q, 4) if k in ("t", "dur", "blend") and isinstance(x, (int, float)) else scale_t(x, q)) for k, x in v.items()}
+    return [scale_t(x, q) for x in v] if isinstance(v, (list, tuple)) else v
 def go(name, t0, t1, bodies, c, imp=(), props=(), fps=30, **o):  # bodies: (props, actor) pairs or plain actors
     pr, ac = list(props), []
     for b in bodies: (pr.extend(b[0]), ac.append(b[1])) if isinstance(b, tuple) else ac.append(b)
-    SH.append((name, t0, t1)); shot(name, round(t1 - t0 + .1, 3), pr, ac, c, imp, fps=fps, **o)
+    a, b = round(nt(t0) * 60) / 60, round(nt(t1) * 60) / 60; q = (b - a) / (t1 - t0); imp = [dict(scale_t(h, q), dur=h["dur"]) if "dur" in h else scale_t(h, q) for h in imp if not h.get("snow")]
+    for h in imp:
+        if h.get("follow"): z_ = h["follow"]; h["follow"] = z_ / q; h["pos"] = [h["pos"][0], h["pos"][1], h["pos"][2] + z_ - z_ / q * -h["t"]]
+    SH.append((name, a, b)); shot(name, round(b - a + .1, 3), scale_t(pr, q), scale_t(ac, q), scale_t(c, q), imp, fps=fps, **o)
 SH = []; PUNCH = dict(Torso=[16, 20, 0], LeftArm=[34, 0, 32], RightArm=[-100, 0, 4], LeftLeg=[-34, 0, 10], RightLeg=[30, 0, -10], Head=[-10, -14, 0], hip=.5); WIND = dict(Torso=[-8, -48, 0], LeftArm=[-62, 0, 18], RightArm=[46, 0, -34], LeftLeg=[-22, 0, 10], RightLeg=[20, 0, -12], Head=[4, 44, 0], hip=.42)
 def MI(p):  # mirror a pose left <-> right
     sw = {"LeftArm": "RightArm", "RightArm": "LeftArm", "LeftLeg": "RightLeg", "RightLeg": "LeftLeg"}; return {sw.get(k, k): ([v[0], -v[1], -v[2]] if isinstance(v, list) and k not in ("pos",) else v) for k, v in p.items()}
@@ -38,19 +51,19 @@ gust = lambda **k: dict(dict(kind="gust", t=-1, dur=9, pos=[0, 0, 0], box=[24, 9
 snowfall = lambda n=1: dict(kind="gust", t=-3, dur=20, pos=[0, 9, 4], box=[30, 24, 26], dir=[.35, -1, .1], speed=5, color="#ffffff", n=n, seed=9, shake=0, snow=True)
 
 
-def running(T, z0, x=0, spd=12.5, face="gasp"):
-    ST = .17; ks, d = [], []
-    for q in range(int(T / ST * 2) + 4):
-        t = q * ST / 2; s = 1 if (q // 2) % 2 == 0 else -1; z = z0 + spd * t; w = x + .3 * math.sin(t * 2.1)
-        if q % 2 == 0: k = dict(Torso=[21, 9 * s, -3 * s], LeftArm=[70 * s - 12, 0, 9], RightArm=[-70 * s - 12, 0, -9], LeftLeg=[-46 * s, 0, 1], RightLeg=[46 * s, 0, -1], Head=[-17, -8 * s, 2 * s], hip=.2); y = 0; d.append(hit(round(t, 3), [w - .45 * s, .2, z + .9], "step", .95, seed=20 + q, dustN=13, chunks=6, dir=[.35, .25, -1], shake=.05))
-        else: k = dict(Torso=[15, 0, 0], LeftArm=[-14, 0, 15], RightArm=[-14, 0, -15], LeftLeg=[10 * s, 0, 1], RightLeg=[-10 * s, 0, -1], Head=[-12, 0, 0], hip=0); y = .5
-        ks.append(K(t, "out" if q % 2 else "in", pos=[w, y, z], rotY=0, **k))
+def cyc(t, ST, z, x=0, amp=48, lean=19, y=.42):
+    """One moment of a run: everything on one smooth wave (legs fastest under the body, a real float between steps, steady forward speed)."""
+    p = math.pi * t / ST; k = math.sin(p); c2 = math.cos(p) ** 2; h = math.copysign(abs(k) ** .85, k)
+    return dict(pos=[x, y * c2, z], Torso=[lean - 3 * c2, 9 * k, -2.5 * k], LeftArm=[62 * h - 10, 0, 9], RightArm=[-62 * h - 10, 0, -9], LeftLeg=[-amp * h, 0, 1], RightLeg=[amp * h, 0, -1], Head=[4 - lean, -8 * k, 1.5 * k], hip=.12 * abs(k))
+def running(T, z0, x=0, spd=12.5, face="gasp", ST=.29):
+    n = int((T + .3) * 40); ks = [K(q / 40, "lin", rotY=0, **cyc(q / 40, ST, z0 + spd * q / 40, x + .3 * math.sin(q / 40 * 2.1))) for q in range(n)]; d = []
+    for q in range(int(T / ST) + 1): t = ST * (q + .5); d.append(hit(round(t, 3), [x - .45 * (-1) ** q, .15, z0 + spd * t + .9], "step", 1.05, seed=20 + q, dustN=16, chunks=8, dir=[.25, .3, -1], shake=.05, star=0))
     return (suit("kai", "ember"), kid(ks, [x, 0, z0], 0, [{"t": 0, "face": face}])), d
-def stride(T, x, z0, spd=17, step=.42, seed=60):
+def stride(T, x, z0, spd=17, step=.46, seed=60):
     ks, d = [], []
-    for q in range(int(T / step) + 3):
-        t = q * step; s = 1 if q % 2 else -1; ks.append((t, "slam" if q else "io", dict(pos=[x, 0, z0 + spd * t], Torso=[16, 12 * s, 0], LeftArm=[44 * s - 20, 0, 24], RightArm=[-44 * s - 20, 0, -24], LeftLeg=[-32 * s, 0, 5], RightLeg=[32 * s, 0, -5], Head=[2, -8 * s, 0], hip=.35)))
-        if q: d.append(hit(round(t, 3), [x - 2 * s, .4, z0 + spd * t + 2], "stomp", 1.7, seed=seed + q, spread=[5, .3, 4], shake=.3))
+    for q in range(int((T + .3) * 40)):
+        t = q / 40; p = math.pi * t / step; k = math.sin(p); h = math.copysign(abs(k) ** .7, k); ks.append((t, "lin", dict(pos=[x, .9 * math.cos(p) ** 2, z0 + spd * t], Torso=[16, 11 * k, 0], LeftArm=[42 * h - 20, 0, 24], RightArm=[-42 * h - 20, 0, -24], LeftLeg=[-33 * h, 0, 5], RightLeg=[33 * h, 0, -5], Head=[2, -8 * k, 0], hip=.3 * abs(k))))
+    for q in range(int(T / step) + 1): t = step * (q + .5); d.append(hit(round(t, 3), [x - 2 * (-1) ** q, .3, z0 + spd * t + 3], "stomp", 1.6, seed=seed + q, spread=[4, .3, 3], shake=.3, star=0))
     return ks, d
 
 
@@ -61,12 +74,12 @@ def build():
     # 1 hook: the chase, the house, the caught punch
     k, d = running(1.9, -7); tk, td = stride(1.9, 4.2, -27)
     go("c01_chase", 0, 1.8, [k, cold([4.2, 0, -27], 0, *tk)], cam((0, [2.6, 1.5, 2.5], [.7, 4.6, -7], 54), (1.8, [-.8, 1.3, 23.7], [.9, 4.4, 15.5], 58)), d + td + [gust(pos=[0, 0, -28], follow=12.5, n=2.4)], fps=60)
-    go("c02_house", 1.8, 2.95, [home([0, 0, -4], 6, (0, "io", dict(sit, pos=[0, SIT, -4])), (.5, "io", dict(sit, pos=[0, SIT, -4])), (.72, "back", dict(sit, pos=[0, SIT + .8, -4], Head=[-10, 0, 0], Torso=[-4, 0, 0]))), KID([0, 0, 12], 180, "gasp", *[(q * .17, "io", dict(KP(Torso=[16, 0, 0], LeftArm=[(60 if q % 2 else -80), 0, 6], RightArm=[(-80 if q % 2 else 60), 0, -6], LeftLeg=[(-44 if q % 2 else 44), 0, 0], RightLeg=[(44 if q % 2 else -44), 0, 0]), pos=[0, 0, 12 - 11.5 * min(q * .17, .72)])) for q in range(9)])], cam((0, [1.6, 2.6, 22], [0, 5.6, 0], 50), (1.2, [.8, 2.2, 15], [0, 6.0, -3], 50)), [hit(.72, [0, .3, 0], "stomp", 1.8, spread=[6, .3, 2], crack=0, star=0, shake=.4), gust(n=1.2)])
+    go("c02_house", 1.8, 2.95, [home([0, 0, -4], 6, (0, "io", dict(sit, pos=[0, SIT, -4])), (.5, "io", dict(sit, pos=[0, SIT, -4])), (.72, "back", dict(sit, pos=[0, SIT + .8, -4], Head=[-10, 0, 0], Torso=[-4, 0, 0]))), KID([0, 0, 12], 180, "gasp", *[(q / 40, "lin", cyc(q / 40, .29, 13 - 9 * q / 40 * .95)) for q in range(56)])], cam((0, [1.6, 2.6, 22], [0, 5.6, 0], 50), (1.2, [.8, 2.2, 15], [0, 6.0, -3], 50)), [hit(.72, [0, .3, 0], "stomp", 1.8, spread=[6, .3, 2], crack=0, star=0, shake=.4), gust(n=1.2)])
     F = .3
     go("c03_catch", 2.95, 3.95, [cold([6.4, 0, 0], -90, (0, "io", WIND), (F, "slam", dict(PUNCH, pos=[4.4, 0, 0])), (F + .5, "io", dict(PUNCH, pos=[4.8, 0, 0], Torso=[4, 8, 0]))), home([-5.4, 0, 0], 90, (0, "io", P(LeftArm=[-60, 0, 10], RightArm=[-40, 0, -14])), (F - .05, "out", P(Torso=[6, -10, 0], LeftArm=[-92, 0, -4], RightArm=[-20, 0, -30], hip=.3)), (F + .12, "out", P(Torso=[-6, -14, 0], LeftArm=[-86, 0, -4], RightArm=[-10, 0, -34], hip=.5, pos=[-6, 0, 0])), (1.1, "io", P(Torso=[8, -6, 0], LeftArm=[-92, 0, -4], RightArm=[20, 0, -30], hip=.3, pos=[-5.6, 0, 0])))], cam((0, [1.0, 3.0, 25], [-.4, 8.4, 0], 54), (1.1, [.4, 3.4, 22], [-.4, 8.6, 0], 54)), [hit(F, [-.6, 9.4, 1.2], "punch", 2.3, ICE, seed=5, chunks=50, shake=.6), hit(F + .03, [-6, .3, 1], "stomp", 1.4, seed=8, star=0, ring=0, shake=0)], fps=60)
     # 2 forgotten
-    car = lambda ks, i="car": {"id": i, "asset": "car", "pos": ks[0]["pos"], "rot": ks[0]["rot"], "keys": ks, "size": 1.3}
-    go("c04_car", 3.95, 5.6, [KID([-1.6, 0, 14], 180, "neutral", (0, "io", KP(RightArm=[-150, 0, -20])), (.4, "io", KP(RightArm=[-160, 0, 14])), (.8, "io", KP(RightArm=[-150, 0, -24])), (1.2, "io", KP(RightArm=[-160, 0, 14])), (1.7, "io", KP(RightArm=[-60, 0, 0])))], cam((0, [1.2, 5.4, 25], [.4, 4.2, 4], 46), (1.7, [.6, 4.8, 21.5], [.2, 4.0, 2], 46)), [snowfall()] + [hit(.12 * q, [2.0, .2, 7 - 1.9 * q], "step", 1.1, seed=q, chunks=0, dustN=6, shake=0) for q in range(13)], [car([{"t": 0, "pos": [2.0, 0, 6], "rot": [0, 180, 0]}, {"t": 1.8, "pos": [1.6, 0, -24], "rot": [0, 180, 0], "ease": "linear"}]), {"id": "egg", "asset": "bvg/gold_egg", "pos": [2.7, .1, 11.5], "rot": [0, 20, 10], "size": .6}])
+    car = lambda ks, i="car": {"id": i, "asset": "chase/car", "pos": ks[0]["pos"], "rot": ks[0]["rot"], "keys": ks, "size": 1.3}
+    go("c04_car", 3.95, 5.6, [KID([-1.6, 0, 14], 180, "neutral", (0, "io", KP(RightArm=[-150, 0, -20])), (.4, "io", KP(RightArm=[-160, 0, 14])), (.8, "io", KP(RightArm=[-150, 0, -24])), (1.2, "io", KP(RightArm=[-160, 0, 14])), (1.7, "io", KP(RightArm=[-60, 0, 0])))], cam((0, [1.2, 5.4, 25], [.4, 4.2, 4], 46), (1.7, [.6, 4.8, 21.5], [.2, 4.0, 2], 46)), [snowfall()] + [hit(.12 * q, [2.0, .2, 7 - 1.9 * q], "step", 1.1, seed=q, chunks=0, dustN=6, shake=0) for q in range(13)], [car([{"t": 0, "pos": [2.0, 0, 6], "rot": [0, 180, 0]}, {"t": 1.8, "pos": [1.6, 0, -24], "rot": [0, 180, 0], "ease": "linear"}]), {"id": "egg", "asset": "bvg/gold_egg", "pos": [2.9, .72, 11.5], "rot": [0, 20, 10], "size": .6}])
     go("c05_alone", 5.6, 7.25, [KID([0, 0, 10], 8, [{"t": 0, "face": "sad_wobble"}], (0, "io", KP(Head=[8, 0, 0])), (.7, "io", KP(Head=[14, 0, 3], Torso=[4, 0, 0])), (1.7, "io", KP(Head=[4, -6, 0])))], cam((0, [1.0, 4.4, 17.5], [0, 4.0, 10], 40), (1.7, [.5, 4.3, 16.2], [0, 4.1, 10], 38)), [snowfall(1.2)])
     # 3 the Big Cold
     go("c06_arrives", 7.25, 9.2, [cold([0, 0, -12], 0, (0, "io", P(pos=[0, 26, -14], LeftArm=[-150, 0, 34], RightArm=[-150, 0, -34], LeftLeg=[-26, 0, 14], RightLeg=[8, 0, -14])), (.42, "in", P(pos=[0, 0, -10], Torso=[8, 0, 0], LeftArm=[-120, 0, 40], RightArm=[-120, 0, -40], hip=.15)), (.5, "out", dict(M.CR, pos=[0, 0, -10])), (.95, "io", dict(M.CR, pos=[0, 0, -10], hip=.85)), (1.5, "back", P(pos=[0, 0, -10], Head=[12, 0, 0], LeftArm=[-20, 0, 34], RightArm=[-20, 0, -34]))), KID([-1.7, 0, 7], 176, "gasp", (0, "io", M.P0), (.42, "io", M.P0), (.56, "out", KP(LeftArm=[-140, 0, 40], RightArm=[-140, 0, -40], Torso=[-8, 0, 0], pos=[-1.7, 1.3, 7.4])), (.76, "in", KP(LeftArm=[-70, 0, 30], RightArm=[-70, 0, -30], hip=.2, pos=[-1.7, 0, 7.8])), (1.1, "io", KP(Head=[-14, 0, 0], pos=[-1.7, 0, 7.8])))], cam((0, [1.0, 2.0, 17], [0, 7.4, -10], 54), (1.95, [.4, 2.2, 15.4], [0, 7.8, -10], 54)), [hit(.42, [0, .5, -8], "stomp", 2.3, seed=3, spread=[6, .3, 4], shake=.6), gust(t=.42, n=2.2, speed=30)], fps=60)
@@ -138,7 +151,7 @@ def build():
     feet = B("home", "home", [-5.2, 0, -2], 20, (0, "io", P(Torso=[20, 0, 0], Head=[24, 0, 0], hip=.4)), (3, "io", P(Torso=[23, 0, 0], Head=[26, 0, 0], hip=.45)))
     go("c34_clears", 55.25, 57.85, [feet, KID([2.9, 0, 6.6], -50, "awe", (0, "io", KP(Head=[10, 0, 0])), (1.4, "io", KP(Head=[18, 0, 0], Torso=[10, 0, 0])), (2.7, "io", KP(Head=[20, 0, 6], Torso=[14, 0, 0])))], cam((0, [1.0, 4.8, 24], [.4, 5.2, 2], 50), (2.7, [1.0, 3.4, 20], [.9, 3.2, 6], 48)), [hit(-.25, [0, 2, 8], "smash", 2.6, WHITE, seed=3, chunks=30, star=0, ring=0, dustN=60, spread=[6, 2, 3], shake=0), snowfall()], [tiny])
     go("c34b_shade", 57.85, 59.2, [], cam((0, [.9, 1.9, 15.6], [.45, 1.6, 8], 40), (1.4, [.6, 1.9, 14.8], [.45, 1.7, 8], 39)), [snowfall()], [{"id": "cat", "asset": "frost/cat_band", "pos": [1.3, 0, 9.5], "rot": [0, -14, 0], "size": .42}, dict(tiny, keys=[{"t": 0, "pos": [0, 0, 8], "rot": [0, -6, 0]}, {"t": .5, "pos": [0, 0, 8], "rot": [0, 8, 3]}, {"t": 1.0, "pos": [0, 0, 8], "rot": [0, -4, -3]}, {"t": 1.5, "pos": [0, 0, 8], "rot": [0, 4, 0]}])])
-    go("c35_parents", 59.2, 60.75, [], cam((0, [-3.2, 1.7, 18.6], [.4, 4.0, -6], 50), (1.6, [-2.6, 1.7, 17.6], [.7, 3.5, 0], 48)), [snowfall(), hit(1.0, [1, .2, 6], "step", 1.6, seed=4, chunks=0, dustN=16, shake=.1)] + [hit(.1 * q, [1.0, .2, -24 + 3.0 * q], "step", 1.2, seed=q, chunks=0, dustN=6, shake=0) for q in range(10)], [car([{"t": 0, "pos": [1, 0, -26], "rot": [0, 0, 0]}, {"t": .7, "pos": [1, 0, -4], "rot": [0, 0, 0], "ease": "linear"}, {"t": 1.1, "pos": [1, 0, 2.4], "rot": [0, -14, 0]}, {"t": 1.8, "pos": [1, 0, 2.7], "rot": [0, -16, 0]}])], lights=[{"pos": [1, 3, 12], "color": "#ffe6b0", "intensity": 30, "dist": 16}])
+    go("c35_parents", 59.2, 60.75, [], cam((0, [-3.2, 1.7, 18.6], [.4, 4.0, -6], 50), (1.6, [-2.6, 1.7, 17.6], [.7, 3.5, 0], 48)), [snowfall(), hit(1.0, [1, .2, 6], "step", 1.6, seed=4, chunks=0, dustN=16, shake=.1)] + [hit(.1 * q, [1.0, .2, -24 + 3.0 * q], "step", 1.2, seed=q, chunks=0, dustN=6, shake=0) for q in range(10)], [car([{"t": 0, "pos": [1, 0, -26], "rot": [0, 0, 0]}, {"t": .7, "pos": [1, 0, -4], "rot": [0, 0, 0], "ease": "linear"}, {"t": 1.1, "pos": [1, 0, 2.4], "rot": [0, -14, 0]}, {"t": 1.8, "pos": [1, 0, 2.7], "rot": [0, -16, 0]}])], lights_=[{"pos": [1, 3, 12], "color": "#ffe6b0", "intensity": 30, "dist": 16}])
     go("c36_mom", 60.75, 62.45, [man("mom", "mom", "#e0a882", [-1.8, 0, 9.6], 8, "huge_shock", (0, "io", KP()), (.7, "io", KP()), (.9, "back", KP(LeftArm=[-150, 0, 14], RightArm=[-150, 0, -14], Head=[-6, 0, 0], Torso=[-6, 0, 0])), (1.8, "io", KP(LeftArm=[-146, 0, 12], RightArm=[-146, 0, -12], Head=[-6, 0, 0], Torso=[-6, 0, 0])), lashes=True), man("dad", "dad", "#e3a982", [2.3, 0, 6.6], -8, "confused", (0, "io", KP()), (.8, "io", KP(Head=[0, 30, 0])), (1.5, "io", KP(Head=[0, -26, 0])))], cam((0, [-.3, 4.6, 24.6], [-.2, 4.3, 9], 42), (1.7, [-.3, 4.6, 23.6], [-.2, 4.3, 9], 42)), [snowfall()])
     wave = lambda s: P(RightArm=[-160, 0, s], LeftArm=[-10, 0, 20], Head=[2, 0, 8])
     go("c37_wave", 62.45, 63.4, [home([0, 0, -9], 0, *[(q * .2, "io", wave(-36 if q % 2 else -6)) for q in range(7)]), KID([-2.8, 0, 3], 0, "yell_happy", *[(q * .18, "io", KP(RightArm=[-160, 0, (-30 if q % 2 else 0)])) for q in range(7)])], cam((0, [.4, 2.6, 21], [0, 7.4, -5], 56), (1, [.3, 2.6, 20], [0, 7.6, -5], 56)), [snowfall()])
@@ -153,3 +166,4 @@ if __name__ == "__main__":
          [big("home", [K(0, pos=[-7, 0, 0], rotY=22, **STAND)], [-7, 0, 0], 22), big("cold", [K(0, pos=[7, 0, 0], rotY=-22, **STAND)], [7, 0, 0], -22), kd], still([0, 5, 33], [0, 8.2, 0], 56))
     shot("cs_home", .5, big_parts("home", "home"), [big("home", [K(0, pos=[0, 0, 0], rotY=14, **STAND)], [0, 0, 0], 14)], still([0, 7, 22], [0, 8, 0], 56))
     build()
+    shot("cs_hero", .1, *(lambda A, B: (A[0] + B[0], [A[1], B[1]]))(man("a", "ember", "#e0a882", [-2.3, 0, 10], 14, "gasp"), man("b", "ember", "#e0a882", [2.3, 0, 10], 200, "gasp")), still([0, 4.2, 21.5], [0, 2.9, 10], 46))

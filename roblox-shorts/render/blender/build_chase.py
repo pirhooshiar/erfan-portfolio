@@ -8,6 +8,7 @@ import build_titancity as C, build_titan as T, build_bvg as B
 OUT = os.path.join(HERE, "..", "assets", "chase"); os.makedirs(OUT, exist_ok=True)
 P = lambda **k: C.PAL.update({a: (b if isinstance(b, tuple) else (b,)) + ((.8, 0) if not isinstance(b, tuple) else (.8, 0)[len(b) - 1:]) for a, b in k.items()})
 P(bred=("#ff3b30", .4, 3.2), bgrn=("#35e06a", .4, 2.6), bgold=("#ffc24a", .4, 3.4), bblu=("#3fa8ff", .4, 3.0), snowa="#c9dcfa", snowb="#b2caf0", snowc="#a0bbe8", icer="#9fb8d8", pine0="#1f5a48", pine1="#2a6e54", hglow=("#ffa62e", .4, 1.7))
+CARS = []
 BULB = ("bred", "bgold", "bgrn", "bblu")
 
 
@@ -29,17 +30,18 @@ def winter():
             for q in range(7): a = q * .9 + k; g.blob(BULB[(q + k) % 4], .15 * s, (r * .96 * math.cos(a), y + .16 * s, r * .96 * math.sin(a)), q)
         g.cyl("bgold", .5 * s, .16, (0, 7.9 * s, 0), 5, rx=90)
     def car(g, x, z, yaw, col): o_car(g, x, z, yaw, col); g.box("snowa", (1.9, .3, 2.2), (0, 2.08, -.2), ch=.14); g.box("snowa", (2.1, .2, 1.1), (0, 1.32, 1.6), ch=.09)
+    def car(g, x, z, yaw, col): CARS.append((x, z, yaw, col))
     def flags(g, p, q, sag, seed, n=13):
         g.at(); n = n * 2; Q = [tuple(a + (b - a) * k / n for a, b in zip(p, q)) for k in range(n + 1)]; Q = [(x, y - sag * 4 * (k / n) * (1 - k / n), z) for k, (x, y, z) in enumerate(Q)]
         for k in range(n):
             a, b = Q[k], Q[k + 1]; L = math.dist(a, b); c = tuple((u + v) / 2 for u, v in zip(a, b)); h = math.hypot(b[0] - a[0], b[2] - a[2]); yaw = math.degrees(math.atan2(-(b[2] - a[2]), b[0] - a[0])); g.box("cdark", (L, .06, .06), c, rz=math.degrees(math.atan2(b[1] - a[1], h)), ry=yaw if abs(yaw) > 30 else 0); g.blob(BULB[(k + seed) % 4], .2, (a[0], a[1] - .22, a[2]), k)
     def ground(g):
-        g.at(); rng = random.Random(2); g.box("snowc", (240, .4, 240), (0, -.42, -20)); q = 3.6
-        for i in range(-6, 7):  # soft snow plates, tiny height steps, so the light has something to catch
-            for j in range(-20, 11):
-                if abs(i) <= 1 and j < -3: continue
-                g.box(rng.choice(("snowa", "snowb", "snowa")), (q + .3, .4, q + .3), (i * q + rng.random() * .4, -.2 + rng.random() * .05, j * q + rng.random() * .4), ch=.18, ry=rng.random() * 14 - 7)
-        g.box("croad", (12.6, .3, 60), (0, -.17, -41)); [g.box("snowb", (1.0, .05, 60), (sx, .0, -41), ch=.02) for sx in (-3.4, -1.4, 1.4, 3.4)]
+        g.at(); rng = random.Random(2); from mathutils import noise as N
+        def hgt(x, z):  # one drifted snow field: soft waves, tyre ruts down the street, trodden plaza
+            y = .16 * N.noise((x * .11, z * .11, 0)) + .07 * N.noise((x * .4, z * .4, 3)) + .025 * N.noise((x * 1.5, z * 1.5, 7)); road = z < -11 and abs(x) < 6.3
+            if road: y = y * .35 - .06 - .07 * max(0, 1 - min(abs(abs(x) - q) for q in (1.9, 4.1)) / .42)
+            return y - .02
+        nx, nz, x0, x1, z0, z1 = 190, 330, -34, 34, -78, 42; V = [(x0 + (x1 - x0) * i / nx, 0, z0 + (z1 - z0) * j / nz) for j in range(nz + 1) for i in range(nx + 1)]; g.add("snowa", [(x, hgt(x, z), z) for x, _, z in V], [(j * (nx + 1) + i, j * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i) for j in range(nz) for i in range(nx)]); g.box("snowc", (260, .4, 260), (0, -.62, -20))
         for sx in (-1, 1):
             for k in range(22): g.blob("snowa", 1.0 + .5 * rng.random(), (sx * (6.7 + rng.random() * .4), .1, -13 - k * 2.4), k, (1, .55, 1.3), .1)
             for k in range(20): g.blob("snowa", 1.1 + .7 * rng.random(), (sx * (15.6 + rng.random() * .6), .1, 32 - k * 2.4), k + 50, (1, .6, 1.3), .1)
@@ -58,10 +60,10 @@ for v, c in LOOK.items(): P(**{v + "glow": ("#ffa62e", .4, 1.7) if v[-1] != "d" 
 
 def bulbs(g, x0, x1, y, z, n, r=.055): [g.blob(BULB[k % 4], r, (x0 + (x1 - x0) * k / n, y - .03 * (k % 2), z), k) for k in range(n + 1)]
 def win(g, x, y, z, w, h, m="hglow", yaw=0):
-    g.box("trim", (w + .16, h + .16, .1), (x, y, z), ch=.03); g.box(m, (w, h, .06), (x, y, z + .04)); g.box("trim", (.05, h, .05), (x, y, z + .075)); g.box("trim", (w, .05, .05), (x, y + .02, z + .075)); g.box("snowa", (w + .26, .09, .18), (x, y - h / 2 - .08, z + .06), ch=.03)
+    g.box("trim", (w + .16, h + .16, .1), (x, y, z), ch=.03); g.box(m, (w, h, .06), (x, y, z + .04)); g.box("trim", (.05, h, .05), (x, y, z + .075)); [g.box("cred", (w * .2, h * .98, .02), (x + q * w * .39, y, z + .055), ch=.008) for q in (-1, 1)] if h > .4 else None; g.box("trim", (w, .05, .05), (x, y + .02, z + .075)); g.box("snowa", (w + .26, .09, .18), (x, y - h / 2 - .08, z + .06), ch=.03)
 def siding(g, w, y0, y1, d, step=.24):
     k = y0 + step
-    while k < y1 - .05: g.box("dark", (w + .015, .02, d + .015), (0, k, 0)); k += step
+    while k < y1 + step * .5: q = min(step, y1 - k + step); [g.box("wall", (w + .03, q * 1.04, .05), (0, k - step + q / 2, s * (d / 2 + .012)), rx=-s * 7, ch=.012) for s in (-1, 1)]; [g.box("wall", (.05, q * 1.04, d + .03), (s * (w / 2 + .012), k - step + q / 2, 0), rz=s * 7, ch=.012) for s in (-1, 1)]; k += step
 def gable(g, w, d, y, rise, over=.16):
     """Front-facing gable: ridge runs front to back, snow on top, bulbs along both front edges."""
     run = w / 2 + over; ang = math.degrees(math.atan2(rise, run)); L = math.hypot(rise, run)
@@ -114,6 +116,30 @@ def h_leg(g):  # stone foundation, front steps for feet
     for k in range(3): g.box("cstone", (1.36, .2, 1.5 + k * .28), (0, -1.6 - k * .15, .1 + k * .14), ch=.04); g.box("snowa", (1.3, .06, .26), (0, -1.49 - k * .15, .78 + k * .28), ch=.02)
 
 
+def car_hd(root, col="#c8322c", tree=True, nm="fam"):
+    """Family wagon: smooth lofted body, real glass cabin, chrome, spoked wheels, a Christmas tree tied on the roof. Front = -y, 1 unit = 1 stud."""
+    import hd as H; M = lambda n, c, r=.5, m=0.0: r6.mat(n, c, r, m); PT = M("carpaint_" + nm, col, .3, .3); CH, GL, TI, BK = M("bvg_metal_chrome", "#dfe5ee", .18, 1), M("glass_car", "#0f1a2c", .05), M("bvg_rubber_tire", "#1a1b20", .8), M("bvg_rubber_black", "#22252d", .6)
+    HL, TL, SN = r6.mat("glow_head", "#fff0c8", .3, 0, "#fff0c8", 7), r6.mat("glow_tail", "#ff2a22", .3, 0, "#ff2a22", 3.5), M("snowa", "#e4eefc", .8); box = lambda n, z, c, m, b=.04, rot=(0, 0, 0): r6.box(n, z, c, m, root, bevel=b, rot=rot)
+    H.loft("Body", PT, root, [(-2.62, .95, .62, 1.02, .5), (-2.5, 1.12, .5, 1.16, .36), (-2.1, 1.2, .46, 1.3, .3), (-1.0, 1.24, .46, 1.42, .28), (.6, 1.25, .46, 1.46, .28), (2.0, 1.22, .46, 1.46, .28), (2.42, 1.16, .5, 1.42, .32), (2.56, 1.0, .6, 1.3, .45)])
+    H.loft("Glass", GL, root, [(-1.12, .96, 1.36, 1.44, .3), (-.42, .97, 1.36, 2.16, .3), (.4, .98, 1.36, 2.24, .3), (1.8, .97, 1.36, 2.22, .3), (2.3, .94, 1.36, 1.7, .3)]); H.loft("Roof", PT, root, [(-.5, .86, 2.1, 2.2, .4), (-.3, .95, 2.1, 2.3, .4), (.6, .97, 2.12, 2.36, .4), (1.7, .95, 2.1, 2.32, .4), (1.95, .85, 2.06, 2.2, .4)])
+    for s in (-1, 1):
+        H.pipe(f"PA{s}", PT, root, [(s * .97, -1.06, 1.4), (s * .93, -.4, 2.16)], .06); [H.pipe(f"P{s}{y}", PT, root, [(s * 1.01, y, 1.4), (s * .95, y + .02, 2.2)], .055) for y in (.55, 1.55)]; H.pipe(f"PD{s}", PT, root, [(s * .95, 2.3, 1.42), (s * .9, 1.88, 2.18)], .065)
+        H.pipe(f"Belt{s}", CH, root, [(s * 1.235, y, 1.3) for y in [-2.0 + .2 * k for k in range(22)]], .022); H.pipe(f"Sill{s}", BK, root, [(s * 1.2, y, .52) for y in (-1.0, 0, 1.0)], .09); [box(f"Hd{s}{y}", (.05, .26, .06), (s * 1.27, y, 1.18), CH, .02) for y in (.25, 1.25)]; [H.pipe(f"Dl{s}{y}", BK, root, [(s * 1.246, y, .6), (s * 1.25, y, 1.4)], .012) for y in (-.62, .5, 1.5)]
+        box(f"Mir{s}", (.26, .14, .2), (s * 1.16, -.78, 1.58), PT, .06); r6.torus(f"HLr{s}", .235, .045, (s * .74, -2.53, .93), CH, root, rot=(90, 0, 0)); r6.cyl(f"HL{s}", .22, .12, (s * .74, -2.53, .93), HL, root, bevel=.03, rot=(90, 0, 0)); box(f"TL{s}", (.4, .16, .5), (s * .8, 2.56, 1.06), TL, .06); box(f"Fog{s}", (.24, .08, .12), (s * .8, -2.64, .56), HL, .04)
+        for y in (-1.62, 1.55):
+            r6.torus(f"Arch{s}{y}", .56, .07, (s * 1.2, y, .5), BK, root, rot=(0, 90, 0)); r6.torus(f"Ti{s}{y}", .37, .15, (s * 1.03, y, .5), TI, root, rot=(0, 90, 0)); r6.cyl(f"Rim{s}{y}", .29, .2, (s * 1.06, y, .5), CH, root, bevel=.03, rot=(0, 90, 0)); r6.cyl(f"Hole{s}{y}", .235, .03, (s * 1.165, y, .5), BK, root, bevel=0, rot=(0, 90, 0)); r6.cyl(f"Cap{s}{y}", .07, .05, (s * 1.18, y, .5), CH, root, bevel=.01, rot=(0, 90, 0))
+            for k in range(5): a = k * 1.2566; H.pipe(f"Sp{s}{y}{k}", CH, root, [(s * 1.18, y, .5), (s * 1.18, y + .25 * math.cos(a), .5 + .25 * math.sin(a))], .033)
+    box("BumpF", (2.2, .22, .2), (0, -2.6, .58), CH, .08); box("BumpR", (2.2, .22, .2), (0, 2.56, .6), CH, .08); box("Grille", (.98, .1, .34), (0, -2.57, .92), BK, .04); [box(f"Gr{k}", (.94, .04, .025), (0, -2.63, .8 + k * .08), CH, .008) for k in range(4)]; box("Plate", (.56, .04, .2), (0, 2.68, .86), M("bvg_leather_plate", "#f4f0e0", .5), .02); H.pipe("Wip", BK, root, [(-.5, -1.12, 1.44), (.1, -.86, 1.7)], .018)
+    for k in range(18): a = k * .349; r6.sphere(f"Wr{k}", .085, (.24 * math.cos(a), -2.68, .92 + .24 * math.sin(a)), M("pine1", "#2a6e54", .8), root, segs=8); 
+    [r6.sphere(f"Wb{k}", .045, (.24 * math.cos(k * 1.05), -2.76, .92 + .24 * math.sin(k * 1.05)), M("cred", "#e0473c", .4), root, segs=8) for k in range(6)]; H.loft("SnHood", SN, root, [(-2.3, .7, 1.2, 1.3, .6), (-1.9, .98, 1.26, 1.41, .5), (-1.3, .95, 1.32, 1.45, .5), (-1.12, .6, 1.36, 1.42, .6)])
+    if tree:
+        [H.pipe(f"Rk{y}", CH, root, [(-.88, y, 2.28), (-.86, y, 2.46), (.86, y, 2.46), (.88, y, 2.28)], .035) for y in (0, 1.35)]; rng = random.Random(5); g = C.Geo()
+        for k in range(150):  # needles in overlapping rings, tip to the back
+            t = k / 149; r_ = .68 * (1 - t) ** .75 + .05; a = k * 2.4; g.cyl(("pine0", "pine1")[k % 2], .16 * (1 - t * .5), .55, (r_ * .72 * math.cos(a), 2.94 + r_ * .6 * math.sin(a), 1.05 - t * 3.0), 6, .01, rx=-68 - 18 * math.sin(a), rz=-40 * math.cos(a))
+        g.cyl("cwoodd", .12, .7, (0, 2.9, 1.35), 10, rx=90); g.build(root); [H.pipe(f"Rope{y}", M("cwood", "#c9a06a", .8), root, [(-.9, y, 2.3)] + [(.72 * math.cos(math.pi - a * .314), y, 2.9 + .55 * math.sin(a * .314)) for a in range(1, 10)] + [(.9, y, 2.3)], .025) for y in (-.35, .55)]
+    else: H.loft("SnRoof", SN, root, [(-.4, .7, 2.2, 2.3, .6), (-.1, .92, 2.22, 2.46, .5), (1.5, .92, 2.22, 2.46, .5), (1.85, .7, 2.16, 2.3, .6)])
+
+
 def bits(nm, root):
     g = C.Geo(); P(shade=("#f2b552", .5, 1.6), carrot="#ff8a2a", coal="#22252c")
     if nm == "roof_rip": o = G("h2"); o.at(yaw=0); s = 3.0; o2 = o.add; o.add = lambda m, V, F: o2(m, [tuple(a * s for a in v) for v in V], F); gable(o, 3.0, 2.6, 0, 1.4); g = o
@@ -151,5 +177,8 @@ if __name__ == "__main__":
         def night(root):
             C.city(root); g = C.Geo(); rng = random.Random(8)
             for k in range(230): a, e = rng.random() * 6.283, math.radians(9 + 62 * rng.random() ** 1.3); g.blob("cstar", rng.choice((.2, .26, .34, .5)), (170 * math.cos(e) * math.cos(a), 170 * math.sin(e), -20 + 170 * math.cos(e) * math.sin(a)), k)
-            g.build(root)
+            g.build(root); FP = {}
+            for n, (x, z, yaw, col) in enumerate(CARS):
+                e = r6.empty(f"PCar{n}"); car_hd(e, C.PAL[col][0], False, col); e.parent = root; e.location = (x, -z, 0); e.rotation_euler = (0, 0, math.radians(yaw)); e.scale = (.95, .95, .95)
         out("city", night)
+    if "car" in want: out("car", lambda root: car_hd(root, "#1f6fb8"))

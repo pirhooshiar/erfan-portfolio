@@ -236,7 +236,11 @@ def _paint(kind):
     return np.clip(d, 0, 1), np.clip(h, 0, 1), np.clip(r, 0, 1)
 
 
+ALIAS = {"leather": "plaster", "rubber": "concrete", "paint": "wood"}
+
+
 def texture(kind):
+    kind = ALIAS.get(kind, kind)
     """out/rbx_tex/<kind>.png: R detail, G height, B roughness (painted once, reused)."""
     os.makedirs(TEXDIR, exist_ok=True)
     path = os.path.join(TEXDIR, f"{kind}_v1.png")
@@ -281,6 +285,9 @@ KINDS = {
     "plaster": (6.0, 1.0, 0.85, 0.2, {}),
     "wallpaper": (3.0, 1.0, 0.75, 0.1, {}),
     "plastic": (6.0, 1.0, 0.35, 0.05, {"Coat Weight": 0.15, "Coat Roughness": 0.2}),
+    "leather": (1.2, 0.5, 0.45, 0.12, {"Coat Weight": 0.25, "Coat Roughness": 0.3}),
+    "rubber": (1.5, 0.5, 0.6, 0.08, {}),
+    "paint": (5.0, 0.6, 0.42, 0.12, {"Coat Weight": 0.2, "Coat Roughness": 0.25}),
     "glass": (6.0, 0.0, 0.04, 0.0, {"Coat Weight": 0.6, "Coat Roughness": 0.02}),
 }
 # (regex on the material base name without its set prefix (hs_, sb_, p4_ ...), kind). First match wins.
@@ -315,6 +322,12 @@ HAIR = re.compile(r"__Hair")
 SHOE = re.compile(r"__(LeftShoe|RightShoe|LeftSole|RightSole)$")
 
 
+CITY = [  # the dense city, house fighters, hero kits (material names "bvg_..." / "c...", "home...")
+    (r"^bvg_hairm", "strand"), (r"^bvg_cloth_|^bvg_fur|icescarf", "cloth"), (r"^bvg_leather", "leather"), (r"^bvg_rubber", "rubber"), (r"^bvg_metal", "metal"), (r"^carpaint", "carpaint"),
+    (r"^(home|h1|h2|h3|h1d|frzd)wall$", "siding"), (r"^(home|h1|h2|h3|h1d|frzd)(trim|door)$", "paint"), (r"^(home|h1|h2|h3|h1d|frzd)glow$|^cglow$|^hglow$", "pane"), (r"^cplas|^cfar|^chill", "plaster"), (r"^cstone", "slate"), (r"^croof|roof$", "shingles"), (r"^c?wood|^cwood", "wood"),
+    (r"^iceplate|^bvg_ice(plate|under|edge|tip)|^fz", "ice"), (r"^pine|^cleaf", "leaves"), (r"^croad", "snow"), (r"^cmetal|^cgold", "metal"), (r"^cmount", "slate"), (r"^cstar", None)]
+
+
 def _bsdf(m):
     return next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None) if m.node_tree else None
 
@@ -340,6 +353,9 @@ def classify(m, overrides):
         return None
     if b.startswith(("dyn_", "fx_")):
         return None
+    for rx, kind in CITY:
+        if re.search(rx, b):
+            return kind
     base = _base(b)
     for rx, kind in RULES:
         if re.search(rx, base):
@@ -543,10 +559,13 @@ def style_materials(overrides, winter_ext):
         b = _bsdf(m)
         if b is None:
             continue
+        if m.name.startswith("dyn_") and b.inputs["Base Color"].links and not b.inputs["Emission Color"].links:  # drawn faces: whites stay white at night
+            m.node_tree.links.new(b.inputs["Base Color"].links[0].from_socket, b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = .45
         kind = classify(m, overrides)
         if kind is None:
             continue
         stats[kind] = stats.get(kind, 0) + 1
+        if os.environ.get("L2DEBUG"): print("MAT", m.name, kind)
         if kind == "neon":  # Roblox Neon: the colour IS the light; a touch hotter so bloom picks it up
             es = b.inputs["Emission Strength"]
             if not es.links:
@@ -571,6 +590,22 @@ def style_materials(overrides, winter_ext):
             dim.inputs["Factor"].default_value = 1.0; dim.inputs[7].default_value = (0.25, 0.25, 0.25, 1)
             nt.links.new(cr.outputs["Color"], dim.inputs[6])
             nt.links.new(dim.outputs[2], b.inputs["Base Color"])
+        elif kind == "pane":  # window with a room behind it: brighter low down, soft per-window variation, never flat yellow
+            nt = m.node_tree; geo = nt.nodes.new("ShaderNodeNewGeometry"); sp = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(geo.outputs["Position"], sp.inputs[0])
+            nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = .22; nz.inputs["Detail"].default_value = 0; nt.links.new(geo.outputs["Position"], nz.inputs["Vector"]); cr = nt.nodes.new("ShaderNodeValToRGB"); E = cr.color_ramp.elements
+            lit = b.inputs["Emission Strength"].default_value > .5
+            E[0].position, E[1].position = .3, .7; E[0].color = (*_srgb("#ffa640" if lit else "#14224a"), 1); E[1].color = (*_srgb("#ffdc98" if lit else "#2c4478"), 1)
+            nt.links.new(nz.outputs["Fac"], cr.inputs["Fac"]); nt.links.new(cr.outputs["Color"], b.inputs["Emission Color"]); nt.links.new(cr.outputs["Color"], b.inputs["Base Color"]); b.inputs["Emission Strength"].default_value = 1.35 if lit else .05
+            _set_input(b, "Roughness", .08); _set_input(b, "Coat Weight", .8); _set_input(b, "Coat Roughness", .03)
+        elif kind == "strand":  # hair: fine strands running down the locks (bump + tone), satin sheen
+            nt = m.node_tree; tc = nt.nodes.new("ShaderNodeTexCoord"); mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (26, 26, 1.6); nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+            nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 1.0; nz.inputs["Detail"].default_value = 4; nt.links.new(mp.outputs["Vector"], nz.inputs["Vector"])
+            c0 = tuple(b.inputs["Base Color"].default_value)[:3]; mx = nt.nodes.new("ShaderNodeValToRGB"); mx.color_ramp.elements[0].position, mx.color_ramp.elements[1].position = .3, .72
+            mx.color_ramp.elements[0].color = (*[v * .55 for v in c0], 1); mx.color_ramp.elements[1].color = (*[min(1, v * 1.7 + .01) for v in c0], 1); nt.links.new(nz.outputs["Fac"], mx.inputs["Fac"]); nt.links.new(mx.outputs["Color"], b.inputs["Base Color"])
+            bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = .55; bp.inputs["Distance"].default_value = .02; nt.links.new(nz.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+            _set_input(b, "Roughness", .38); _set_input(b, "Coat Weight", .3); _set_input(b, "Coat Roughness", .3)
+        elif kind == "carpaint":
+            _set_input(b, "Metallic", .35); _set_input(b, "Roughness", .32); _set_input(b, "Coat Weight", 1.0); _set_input(b, "Coat Roughness", .04)
         elif kind == "flame":
             flame(m)
         elif kind == "mountain":
@@ -1000,8 +1035,8 @@ def compositor(scene, W, H, night):
 
 
 # ------------------------------------------------------------------ entry points
-EXTERIOR_LOOKS = ("xmas_night", "snow_day", "frost_dusk", "frost_night", "frost_storm", "frost_runway", "frost_aurora", "night_town")
-NIGHT_LOOKS = ("xmas_night", "night_town", "night_room", "frost_night", "frost_runway", "frost_aurora", "sky_storm", "lair")
+EXTERIOR_LOOKS = ("xmas_night", "xmas_city", "city_day", "snow_day", "frost_dusk", "frost_night", "frost_storm", "frost_runway", "frost_aurora", "night_town")
+NIGHT_LOOKS = ("xmas_night", "xmas_city", "night_town", "night_room", "frost_night", "frost_runway", "frost_aurora", "sky_storm", "lair")
 
 
 class Look2:
