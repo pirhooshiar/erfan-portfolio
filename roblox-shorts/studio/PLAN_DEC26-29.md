@@ -1,0 +1,75 @@
+# Plan: Dec 26 to 29 (two new videos)
+
+Owner brief (Dec 24, 5:45 pm): scratch everything queued except The Cutter. Three posts went up Dec 24 and did well (two 15 s challenges, one 58 s story); 125 subs. Pick 2 videos for Dec 26 to 29 from what is hitting now.
+
+Full research: `research/2026-12-24_whats_hitting_now.md`, `research/2026-12-24_hero_demon_parent_themes.md`, `research/2026-12-24_animation_rising.md`, `research/2026-12-24_gap_audit.md`.
+
+## What is hitting now (Dec 4 to 24, measured on public pages)
+
+- Sad dad is the fastest riser. One new channel went 0 to 7.9M views on 8 videos in 5 days; a 440-sub channel did 583K on one dad story (278x its usual). Dad beats mom (mom versions 30 to 72K).
+- Engine of the dad hits: a ritual line said early ("Good day? Best day.") comes back at the end with its meaning flipped. One late detail re-reads every earlier scene as sacrifice. Parents who fail without a reason get punished in comments.
+- Heroes only work Bloxy-style: speech + cost + moral. "Everyone has a power except me" is spent (12+ copies at 1 to 5K).
+- "Demon" by name is not rising. Monsters with a rule and a feeling are (the kind monster, the human is the real monster).
+- Christmas peaked Dec 15 to 21. New Year's is open (nothing over 35K yet). Giants are the biggest raw numbers but the most copied; lane closed.
+- Hook pattern: rule as a flat fact, one oddly specific detail, then the kid's own stake with one person and a number, all inside 10 s.
+- Pinned comments are games, not questions ("sit still while you read this").
+
+## What we are missing (gap audit of our last 8 scripts)
+
+- Stake lands late. The Cutter's first "I" is at 23 s; Perfect Dad's at 31 s. The hits put the hero's own loss inside 10 s.
+- No ritual line that returns flipped. Our twists are planted clues (good) but nothing quotable.
+- No jokes in the middle (Cutter 0:45 to 1:40 has none). The hits land a laugh every 10 s window.
+- We wind down 8 to 25 s after the payoff. Rule: end 5 s after the payoff, then the loop line.
+- Pace flipped: we are at 4.2 to 4.7 words/s, rivals 4.1 to 4.5. Slow down slightly.
+- Packaging: no person in titles, no #roblox on stories, cold open is a wide shot not the climax face.
+- Cadence: four unrelated worlds in a row. Breakouts came from 3 of one shape in a row.
+
+## Animation: what wins and what to add
+
+- Blender-polished block style is the fastest-growing lane (one 48K-sub channel did 19M, 15M, 9M, 6M in a month). AI-generated look is losing; viewers call it out. Never show AI, use it only as an assist.
+- Touches ranked by impact for our pipeline: (1) camera never stops, no frame held over 2.5 s; (2) open on the hero with the rule readable by 1.5 s; (3) music 8 to 12 dB under voice, SFX only on visible events; (4) yellow stressed word in captions, big number cards, comic stickers; (5) three light presets, one colour per place; (6) face changes on the causing word, max 2 shock faces; (7) living places with extras doing a job; (8) motion continues across cuts.
+
+## The two videos
+
+Both are sad-dad stories with a clock, posted close together (the pair rule). Both end on "because". Both 2:10 to 2:25.
+
+### Video 1 (make Dec 26, post Sat Dec 27 morning)
+**In This Town, Every Dad Gets One Lie a Year… Mine Never Used His.**
+- Rule: every dad gets exactly one lie a year; the town can tell when it is spent (a mark, a bell, something visible).
+- Three funny examples of dads spending theirs in week one.
+- Kid's stake by 10 s: "My dad has never used his. I thought it meant he was boring."
+- Ritual line, said early as a joke: "Good day?" "Best day."
+- Twist: the mark shows Dad spends his lie every single night at 9 pm, on "Best day." He has one lie a year, and he uses it on the same two words.
+- Kid's turn: spends his first lie ("I'm not tired") to walk Dad to the night shift.
+- Last line: "Tomorrow he'll ask me how my day was, and I'll say best day, and for once it won't cost either of us anything, because"
+- Moral: the boring parent is the one carrying the most.
+- Copy check: the hits agent found no "one lie a year" dad story; nearest is the "weak dad" comedy. Re-search the title on posting day.
+
+### Video 2 (make Dec 27 to 28, post Mon Dec 29 morning, rides New Year's Eve)
+**In This Town, Kids Born at Midnight on New Year's Eve Get No Birthday… I've Had One Every Year.**
+- Rule: a baby born at the stroke of midnight belongs to no year, so the town gives them no birthday. They are called Blanks. Three funny examples of what Blanks miss.
+- Kid's stake by 10 s: "I was born at midnight. I've had a party every year. I never asked why."
+- Clock: the town's New Year's countdown, the only night a birthday can be traded.
+- Twist at 11:59: Dad was born Dec 31. Twelve years ago he gave his birthday to the baby. Dad has been a Blank for 12 years and never said it.
+- Payoff: two names on the cake at 11:59.
+- Last line ends on "because".
+- Moral: the thing you never questioned was somebody's gift.
+- Copy check: no midnight-birthday dad story found; New Year's lane has nothing over 35K. Re-search on posting day.
+
+### Swap option (if the owner wants a monster instead of two dads)
+**In This Town, You Walk a Monster to School Once a Year… I Got the One Everybody Runs From.** Slowest kid gets the slow giant; its bell only rings when it runs, and it runs when he runs for the gate. Kind-monster shape, evergreen.
+
+## Build rules for both (checked before any render)
+1. Hero's own loss inside 10 s. Description = the first 3 lines.
+2. Ritual line said in the first 20 s, returned flipped at the end.
+3. A laugh in every 10 s window, including 0:45 to 1:30. At most 3 names.
+4. End 5 s after the payoff, then the "because" loop. No question, no code.
+5. Frame 1 = the climax face, flat lit, one caption word; that shot reused later.
+6. 4.0 to 4.3 words/s. Voice heard by the owner before render.
+7. Person in the title ("My Dad", "Mine"), #roblox #robloxstory on stories.
+8. Pinned comment is a game, not a question.
+
+## Posting
+- The Cutter: post tonight. Christmas Eve is live (big channels posted 2 to 4 today, one at 3.5M already) and string stories are this exact week's image; waiting risks copies.
+- Dec 26: chicken results video if the vote count is in.
+- Dec 27: Video 1. Dec 29: Video 2 (New Year's Eve is Dec 31, so it has 2 days to climb).
