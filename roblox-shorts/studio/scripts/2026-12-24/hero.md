@@ -1,5 +1,5 @@
 # Title: In This Town, Our Hero Was Running Out of Days 🦸
-Voice: Adam, recorded Dec 24, waiting on the owner's OK.
+Voice: Adam, recorded Dec 24, waiting on the owner's OK. Look: render/blender/anime_look.py (Doctor Nobody).
 
 In this town, if a hero doesn't save anybody for thirty days, he loses his powers forever.
 And our hero was on day twenty-six.
