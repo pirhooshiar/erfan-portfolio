@@ -140,6 +140,13 @@ def car_hd(root, col="#c8322c", tree=True, nm="fam"):
     else: H.loft("SnRoof", SN, root, [(-.4, .7, 2.2, 2.3, .6), (-.1, .92, 2.22, 2.46, .5), (1.5, .92, 2.22, 2.46, .5), (1.85, .7, 2.16, 2.3, .6)])
 
 
+def ball(g, m, r, c, sq=(1, 1, 1), n=56, k=28):
+    """Smooth round ball."""
+    V = [(0, r, 0)] + [(r * math.sin(math.pi * j / k) * math.cos(2 * math.pi * i / n), r * math.cos(math.pi * j / k), r * math.sin(math.pi * j / k) * math.sin(2 * math.pi * i / n)) for j in range(1, k) for i in range(n)] + [(0, -r, 0)]; q = lambda j, i: 1 + (j - 1) * n + i % n
+    F = [(0, q(1, i + 1), q(1, i)) for i in range(n)] + [(q(j, i), q(j, i + 1), q(j + 1, i + 1), q(j + 1, i)) for j in range(1, k - 1) for i in range(n)] + [(len(V) - 1, q(k - 1, i), q(k - 1, i + 1)) for i in range(n)]
+    g.add(m, [tuple(a * b + d for a, b, d in zip(v, sq, c)) for v in V], F)
+
+
 def bough(g, c, r, seed, n=60):
     """A tuft of pine: thin needles pointing out all round, soft and full."""
     q = random.Random(seed); g.blob("pine1", r * .8, c, seed); n = max(n, 60)
@@ -152,8 +159,8 @@ def bits(nm, root):
     g = C.Geo(); P(shade=("#f2b552", .5, 1.6), carrot="#ff8a2a", coal="#22252c")
     if nm == "roof_rip": o = G("h2"); o.at(yaw=0); s = 3.0; o2 = o.add; o.add = lambda m, V, F: o2(m, [tuple(a * s for a in v) for v in V], F); gable(o, 3.0, 2.6, 0, 1.4); g = o
     if nm == "tiny":  # what is left of the Big Cold
-        g.blob("snowa", .8, (0, .65, 0), 1, (1, .9, 1), .03); g.blob("snowa", .58, (0, 1.6, 0), 2, (1, .95, 1), .03); g.cyl("carrot", .1, .5, (0, 1.62, .75), 7, .01, rx=90); [g.blob("coal", .07, (s * .2, 1.8, .5), 1) for s in (-1, 1)]; [g.blob("coal", .05, (x, 1.4 + abs(x) * .3 * -1 + .02, .53), 1) for x in (-.2, -.1, 0, .1, .2)]; [g.blob("coal", .07, (0, .5 + k * .3, .76 - k * .03), 1) for k in range(2)]
-        g.cyl("shade", .75, .75, (0, 2.35, 0), 14, .42); g.cyl("cred", .77, .08, (0, 2.0, 0), 14); g.cyl("cred", .44, .06, (0, 2.72, 0), 14); [g.cyl("cwoodd", .05, .9, (s * 1.05, 1.0, 0), 5, rz=s * 60) for s in (-1, 1)]
+        ball(g, "snowa", .8, (0, .65, 0), (1, .9, 1)); ball(g, "snowa", .58, (0, 1.6, 0), (1, .95, 1)); g.cyl("carrot", .1, .5, (0, 1.62, .75), 20, .01, rx=90); [g.blob("coal", .07, (s * .2, 1.8, .5), 1) for s in (-1, 1)]; [g.blob("coal", .05, (x, 1.4 + abs(x) * .3 * -1 + .02, .53), 1) for x in (-.2, -.1, 0, .1, .2)]; [g.blob("coal", .07, (0, .5 + k * .3, .76 - k * .03), 1) for k in range(2)]
+        g.cyl("shade", .75, .75, (0, 2.35, 0), 48, .42); g.cyl("cred", .77, .08, (0, 2.0, 0), 48); g.cyl("cred", .44, .06, (0, 2.72, 0), 48); [g.cyl("cwoodd", .05, .9, (s * 1.05, 1.0, 0), 5, rz=s * 60) for s in (-1, 1)]
     if nm == "beam":  # freeze breath: a jagged core of light with ice flying round it; tip at x 0, runs to x -12
         P(bcore=("#d8f8ff", .4, 5.0), bmid=("#5fd8ff", .4, 2.4)); rng = random.Random(4); g.cyl("bcore", .62, 12, (-6, 0, 0), 9, 1.0, rz=90)
         for k in range(26): x = -rng.random() * 11.5; a = rng.random() * 6.3; q = .8 + rng.random() * .75 - x * .05; g.cyl("bmid" if k % 3 else "snowa", .16 + .2 * rng.random(), 1.4 + 1.6 * rng.random(), (x, q * math.cos(a), q * math.sin(a)), 5, .01, rz=90 + rng.random() * 20 - 10)

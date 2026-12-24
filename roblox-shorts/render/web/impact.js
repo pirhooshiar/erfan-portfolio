@@ -111,7 +111,7 @@ export function makeImpact(h) {
       o.userData.rot = d.rot * (0.5 + k); o.material.rotation = o.userData.rot; o.material.opacity = 0.8 * Math.min(1, u * 14) * (1 - u) ** 1.5;
     }
     const show = (o, L, size, op, y = 0) => { if (!o) return; const u = t / L; if (t < 0 || u >= 1) { o.material.opacity = 0; return; } const s = size(1 - (1 - u) ** 3); o.scale.set(s, s, 1); o.position.set(px, y || py, pz); o.material.opacity = op(u); };
-    show(star, 0.12, (k) => S * K.star * (4.2 + 2.6 * k), (u) => 1 - u ** 3);
+    show(star, 0.12, (k) => S * K.star * (2.8 + 1.9 * k), (u) => 0.6 * (1 - u ** 3));
     show(ring, 0.3, (k) => S * (1.5 + 8.5 * k), (u) => 0.75 * (1 - u) ** 1.4);
     show(flat, 0.45, (k) => S * (2 + 14 * k), (u) => 0.7 * (1 - u) ** 1.3, floor + 0.12);
     if (crack) { crack.scale.set(S * 7.5, S * 7.5, 1); crack.position.set(px, floor + 0.07, pz); crack.material.opacity = t >= 0 ? 0.9 : 0; }
