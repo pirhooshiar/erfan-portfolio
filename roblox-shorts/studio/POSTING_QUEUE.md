@@ -13,5 +13,5 @@ Rule: post the next ready video when the last one slows down (a few hours in is 
 | 5 | ep14 Our Door Says Four (2:20 length test) | Script waits on owner OK (2 line changes) | Then stills, storyboard, clips. |
 | 6 | ep10 Every Lie Part 2 | Storyboard waits on owner OK (~126 credits) | |
 
-Already posted: ep01–ep07, ep13 United (and re-upload), Week 1 compilation (long-form).
+Already posted: Channel Nine (owner confirmed Dec 24), ep01–ep07, ep13 United (and re-upload), Week 1 compilation (long-form).
 Weekly: Saturday compilation (`strategy/longform_playbook.md`).
