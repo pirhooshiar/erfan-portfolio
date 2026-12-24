@@ -299,3 +299,7 @@ Found this way on day one: caption over the mouth in close-ups (Boys vs Girls), 
 
 ## Titles from real search words (Dec 24, YouTube Studio)
 - People found the challenge videos by typing "boys vs girls" (70 views), "roblox boys vs girls war", "roblox boys vs girls battle". Put those words first in challenge titles. Never add words that are not in the video (mcdonald, cocomelon).
+
+## Dec 24: Challenge stakes must feel grown-up (owner)
+- "Losers turn into chickens" did not work. Owner: too childish, kids want to feel older. Use stakes about winning, power or being wiped out (deleted, banned, taken over), not silly costumes.
+- Side-to-side flicker stays at 0.26 s or slower per side: faster flashing is not safe for some kids.
