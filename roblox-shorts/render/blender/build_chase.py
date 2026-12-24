@@ -176,7 +176,7 @@ if __name__ == "__main__":
         winter(); P(cstar=("#f4f8ff", .4, 9.0))
         def night(root):
             C.city(root); g = C.Geo(); rng = random.Random(8)
-            for k in range(230): a, e = rng.random() * 6.283, math.radians(9 + 62 * rng.random() ** 1.3); g.blob("cstar", rng.choice((.2, .26, .34, .5)), (170 * math.cos(e) * math.cos(a), 170 * math.sin(e), -20 + 170 * math.cos(e) * math.sin(a)), k)
+            for k in range(0): a, e = rng.random() * 6.283, math.radians(9 + 62 * rng.random() ** 1.3); g.blob("cstar", rng.choice((.2, .26, .34, .5)), (170 * math.cos(e) * math.cos(a), 170 * math.sin(e), -20 + 170 * math.cos(e) * math.sin(a)), k)
             g.build(root); FP = {}
             for n, (x, z, yaw, col) in enumerate(CARS):
                 e = r6.empty(f"PCar{n}"); car_hd(e, C.PAL[col][0], False, col); e.parent = root; e.location = (x, -z, 0); e.rotation_euler = (0, 0, math.radians(yaw)); e.scale = (.95, .95, .95)

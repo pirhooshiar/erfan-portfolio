@@ -277,7 +277,7 @@ KINDS = {
     "cobble": (6.0, 0.9, 0.85, 0.5, {}),
     "concrete": (6.0, 1.0, 0.85, 0.25, {}),
     "snow": (10.0, 1.0, 0.7, 0.35, {"Subsurface Weight": 0.15, "Subsurface Radius": (1.0, 1.0, 1.2), "Subsurface Scale": 0.3}),
-    "ice": (6.0, 1.0, 0.08, 0.15, {"Coat Weight": 0.5, "Coat Roughness": 0.05}),
+    "ice": (6.0, 1.3, 0.14, 0.4, {"Coat Weight": 0.5, "Coat Roughness": 0.05}),
     "leaves": (2.5, 1.2, 0.85, 0.4, {"Sheen Weight": 0.3}),
     "fabric": (1.0, 0.8, 0.92, 0.2, {"Sheen Weight": 0.5, "Sheen Roughness": 0.4}),
     "carpet": (1.5, 0.9, 0.95, 0.3, {"Sheen Weight": 0.6}),
@@ -322,6 +322,8 @@ HAIR = re.compile(r"__Hair")
 SHOE = re.compile(r"__(LeftShoe|RightShoe|LeftSole|RightSole)$")
 
 
+ACT = [(r"^snow[abc]$", "snow"), (r"^bgold$|^shade$", None)]
+GIANT = re.compile(r"__(home|h1|h2|h3|h1d|frzd|cbrick|cstone|cwood|snow|pine|bvg_ice|croof|cglow|fz)")  # drawn at body size, scaled up ~8x
 CITY = [  # the dense city, house fighters, hero kits (material names "bvg_..." / "c...", "home...")
     (r"^bvg_hairm", "strand"), (r"^bvg_cloth_|^bvg_fur|icescarf", "cloth"), (r"^bvg_leather", "leather"), (r"^bvg_rubber", "rubber"), (r"^bvg_metal", "metal"), (r"^carpaint", "carpaint"),
     (r"^(home|h1|h2|h3|h1d|frzd)wall$", "siding"), (r"^(home|h1|h2|h3|h1d|frzd)(trim|door)$", "paint"), (r"^(home|h1|h2|h3|h1d|frzd)glow$|^cglow$|^hglow$", "pane"), (r"^cplas|^cfar|^chill", "plaster"), (r"^cstone", "slate"), (r"^croof|roof$", "shingles"), (r"^c?wood|^cwood", "wood"),
@@ -342,6 +344,12 @@ def classify(m, overrides):
     if b in overrides:
         return overrides[b]
     if b.startswith("act_"):
+        tail = b.split("__", 1)[-1]  # kits worn by an actor (hero outfits, house fighters, ice titan) keep their own surfaces
+        if re.match(r"(home|h1|h2|h3|h1d|frzd)wall$", tail):
+            return "paint"  # the boards are real geometry
+        for rx, kind in ACT + CITY:
+            if re.search(rx, tail):
+                return kind
         if CLOTH.search(b):
             return "cloth"
         if SKIN.search(b):
@@ -413,6 +421,8 @@ def surface(m, kind, snow_cover=False):
     if b is None:
         return
     tile, k, rough, bump, extra = KINDS[kind]
+    if GIANT.search(m.name):
+        tile *= 0.25
     vec = _coords(nt, tile)
     d, h, r = _tex_rgb(nt, kind, vec)
     # colour: part colour x (1 + k * (detail - 0.5) * 2)
@@ -454,7 +464,7 @@ def surface(m, kind, snow_cover=False):
     if bump > 0:
         bp = nt.nodes.new("ShaderNodeBump")
         bp.inputs["Strength"].default_value = bump
-        bp.inputs["Distance"].default_value = 0.04 * tile / 4
+        bp.inputs["Distance"].default_value = 0.04 * tile / 4 * (4 if GIANT.search(m.name) else 1)
         nt.links.new(hgt, bp.inputs["Height"])
         nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
     _set_input(b, "Specular IOR Level", 0.5 if kind in ("plastic", "ice", "glass", "metal") else 0.35)
@@ -603,7 +613,7 @@ def style_materials(overrides, winter_ext):
             c0 = tuple(b.inputs["Base Color"].default_value)[:3]; mx = nt.nodes.new("ShaderNodeValToRGB"); mx.color_ramp.elements[0].position, mx.color_ramp.elements[1].position = .3, .72
             mx.color_ramp.elements[0].color = (*[v * .55 for v in c0], 1); mx.color_ramp.elements[1].color = (*[min(1, v * 1.7 + .01) for v in c0], 1); nt.links.new(nz.outputs["Fac"], mx.inputs["Fac"]); nt.links.new(mx.outputs["Color"], b.inputs["Base Color"])
             bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = .55; bp.inputs["Distance"].default_value = .02; nt.links.new(nz.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
-            _set_input(b, "Roughness", .38); _set_input(b, "Coat Weight", .3); _set_input(b, "Coat Roughness", .3)
+            _set_input(b, "Roughness", .5); _set_input(b, "Coat Weight", .12); _set_input(b, "Coat Roughness", .3)
         elif kind == "carpaint":
             _set_input(b, "Metallic", .35); _set_input(b, "Roughness", .32); _set_input(b, "Coat Weight", 1.0); _set_input(b, "Coat Roughness", .04)
         elif kind == "flame":
@@ -632,7 +642,7 @@ def style_materials(overrides, winter_ext):
             _set_input(b, "Roughness", 0.45)
             _set_input(b, "Coat Weight", 0.2)
         elif kind in KINDS:
-            surface(m, kind, snow_cover=winter_ext and kind in snowy)
+            surface(m, kind, snow_cover=winter_ext and kind in snowy and not m.name.startswith("act_"))
     return stats
 
 
@@ -963,7 +973,7 @@ def render_preset(scene, a, off=()):
     if rto:
         _setp(rto, resolution_scale="2", use_denoise=True, screen_trace_quality=0.4, screen_trace_thickness=0.4)
     r = scene.render
-    _setp(r, use_motion_blur=not getattr(a, "no_motion_blur", False) and "mb" not in off, motion_blur_shutter=0.45)
+    _setp(r, use_motion_blur=not getattr(a, "no_motion_blur", False) and "mb" not in off, motion_blur_shutter=0.28)
     if "gi" in off:
         _setp(e, use_fast_gi=False)
 
