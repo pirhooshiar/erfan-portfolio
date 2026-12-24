@@ -37,7 +37,7 @@ def nt(t):  # shot times were written to the first read; this maps them onto the
 def scale_t(v, q):
     if isinstance(v, dict): return {k: (round(x * q, 4) if k in ("t", "dur", "blend") and isinstance(x, (int, float)) else scale_t(x, q)) for k, x in v.items()}
     return [scale_t(x, q) for x in v] if isinstance(v, (list, tuple)) else v
-def go(name, t0, t1, bodies, c, imp=(), props=(), fps=30, **o):  # bodies: (props, actor) pairs or plain actors
+def go(name, t0, t1, bodies, c, imp=(), props=(), fps=60, **o):  # bodies: (props, actor) pairs or plain actors
     pr, ac = list(props), []
     for b in bodies: (pr.extend(b[0]), ac.append(b[1])) if isinstance(b, tuple) else ac.append(b)
     a, b = round(nt(t0) * 60) / 60, round(nt(t1) * 60) / 60; q = (b - a) / (t1 - t0); imp = [dict(scale_t(h, q), dur=h["dur"]) if "dur" in h else scale_t(h, q) for h in imp if not h.get("snow")]

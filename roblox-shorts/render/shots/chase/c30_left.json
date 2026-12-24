@@ -1,7 +1,7 @@
 {
  "name": "c30_left",
  "duration": 1.333,
- "fps": 30,
+ "fps": 60,
  "size": [
   1080,
   1920

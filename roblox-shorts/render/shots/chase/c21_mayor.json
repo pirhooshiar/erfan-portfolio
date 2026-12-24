@@ -1,7 +1,7 @@
 {
  "name": "c21_mayor",
  "duration": 1.0,
- "fps": 30,
+ "fps": 60,
  "size": [
   1080,
   1920

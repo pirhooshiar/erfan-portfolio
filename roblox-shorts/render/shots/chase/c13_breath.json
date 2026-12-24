@@ -1,7 +1,7 @@
 {
  "name": "c13_breath",
  "duration": 1.433,
- "fps": 30,
+ "fps": 60,
  "size": [
   1080,
   1920

@@ -1,7 +1,7 @@
 {
  "name": "c02_house",
  "duration": 0.85,
- "fps": 30,
+ "fps": 60,
  "size": [
   1080,
   1920
