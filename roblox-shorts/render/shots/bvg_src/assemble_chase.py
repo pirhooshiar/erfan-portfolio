@@ -10,8 +10,8 @@ W, H = 1080, 1920; GOLD, RED, GREEN, ICE = (255, 210, 58), (255, 59, 59), (61, 2
 KEY = {"MONSTER": RED, "CHASES": RED, "HOUSE": GOLD, "FIGHTS": GOLD, "BACK": GOLD, "WITHOUT": RED, "BIG": ICE, "COLD": ICE, "ICE": ICE, "ROOF": GOLD, "ME": RED, "RAN": RED, "SLAMMED": GOLD, "FISTS": GOLD, "CANNON": GOLD, "STOOD": GOLD, "PUNCH": RED, "BOOM": GOLD, "FROZE": ICE, "SOLID": ICE,
        "EVERYBODY": GOLD, "NOW": RED, "EVERY": GREEN, "ONE": RED, "TINY": ICE, "LAMPSHADE": GOLD, "WAVED": GOLD, "MERRY": GREEN, "CHRISTMAS": GREEN, "NICE": GREEN}
 PUNCH = {"BACK": .1, "ICE": .07, "RAN": .1, "SLAMMED": .1, "FISTS": .1, "CANNON": .1, "BOOM": .14, "SOLID": .08, "NOW": .1}
-Y = {"c34b_shade": .88, "c15_fists": .85, "c18_inside": .84, "c10_shock": .8, "c21_mayor": .8, "c36_mom": .82, "c37_wave": .86, "c06_arrives": .86, "c03_catch": .84, "c01_chase": .8, "c14_said": .86, "c14b_nottonight": .86, "c24_cold": .86}
-ap = argparse.ArgumentParser(); [ap.add_argument("--" + k) for k in ("shots", "voice", "music", "out", "words")]; ap.add_argument("--fps", type=int, default=60); ap.add_argument("--scale", type=float, default=1); a = ap.parse_args()
+Y = {"c34b_shade": .12, "c34_clears": .9, "c15_fists": .85, "c18_inside": .84, "c10_shock": .8, "c21_mayor": .8, "c36_mom": .82, "c37_wave": .86, "c06_arrives": .86, "c03_catch": .84, "c01_chase": .8, "c14_said": .86, "c14b_nottonight": .86, "c24_cold": .86}
+ap = argparse.ArgumentParser(); [ap.add_argument("--" + k) for k in ("shots", "voice", "music", "out", "words")]; ap.add_argument("--part", default="0/1", help="k/n: only that slice of the shots, no sound (then join)"); ap.add_argument("--fps", type=int, default=60); ap.add_argument("--scale", type=float, default=1); a = ap.parse_args()
 FPS = a.fps; tl = json.load(open(os.path.join(A.ROOT, "shots/chase/_timeline.json"))); total = tl[-1]["end"]
 ws = json.load(open(a.words))["words"]; caps = []
 for k, w in enumerate(ws):
@@ -19,9 +19,9 @@ for k, w in enumerate(ws):
     caps.append((max(0, w["start"] - .03), min(t1, max(w["end"] + .3, w["start"] + .35)) - .03, x))
 caps[0] = (0.0,) + caps[0][1:]; at = lambda x, n=0: [c[0] for c in caps if c[2] == x][n]
 sfx = [("click", at("BACK") + .02, .9), ("ting", at("ICE"), .4), ("click", at("SLAMMED") + .1, 1.0), ("chime", caps[68][0], .4), ("ting", at("FISTS"), .5), ("click", at("CANNON"), .9), ("ting", at("STOOD"), .6), ("click", caps[96][0], 1.0), ("click", caps[99][0], 1.0), ("ting", at("SOLID"), .6), ("click", at("WALKIE-TALKIE"), .6), ("ting", caps[138][0], .7), ("chime", at("STOOD", 1), .5), ("click", caps[163][0], 1.0), ("ting", at("LAMPSHADE"), .5), ("chime", at("WAVED"), .4)]
-wav = a.out[:-4] + "_a.wav"; build_audio(a.voice, a.music, total, sfx, wav); ow, oh = int(W * a.scale), int(H * a.scale)
-enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{ow}x{oh}", "-r", str(FPS), "-i", "-", "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "fast", "-crf", "16", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}", "-movflags", "+faststart", a.out], stdin=subprocess.PIPE)
-cache, fi = {}, 0
+wav = a.out[:-4] + "_a.wav"; PK, PN = map(int, a.part.split("/")); build_audio(a.voice, a.music, total, sfx, wav) if PK == 0 else None; ow, oh = int(W * a.scale), int(H * a.scale)
+enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{ow}x{oh}", "-r", str(FPS), "-i", "-"] + (["-i", wav, "-map", "0:v", "-map", "1:a"] if PN == 1 else []) + [ "-c:v", "libx264", "-preset", "fast", "-crf", "16", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}", "-movflags", "+faststart", a.out], stdin=subprocess.PIPE)
+cache = {}; tl = [s for s in tl if PK * total / PN <= s["start"] < (PK + 1) * total / PN]; fi = round(tl[0]["start"] * FPS)
 for s in tl:
     n = round(s["end"] * FPS) - round(s["start"] * FPS); y = Y.get(s["shot"], .8); got = 0
     dec = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", os.path.join(a.shots, s["shot"] + ".mp4"), "-vf", f"fps={FPS}:round=down,scale={W}:{H}", "-frames:v", str(n), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)

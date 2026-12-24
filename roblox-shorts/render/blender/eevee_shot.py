@@ -708,6 +708,9 @@ def setup_render(scene, a, shot, size):
     r = scene.render
     r.resolution_x, r.resolution_y = size
     r.resolution_percentage = 100
+    if os.environ.get("BORDER"):  # "x0,x1,y0,y1" (0-1, y from the bottom): draw only this part, for patching one spot
+        r.use_border, r.use_crop_to_border = True, False
+        r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = map(float, os.environ["BORDER"].split(","))
     r.fps = shot.get("fps", 30)
     r.image_settings.file_format = "JPEG" if a.jpg else "PNG"
     if a.jpg:
