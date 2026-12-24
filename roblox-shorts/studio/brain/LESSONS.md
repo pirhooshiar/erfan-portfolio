@@ -301,5 +301,7 @@ Found this way on day one: caption over the mouth in close-ups (Boys vs Girls), 
 - People found the challenge videos by typing "boys vs girls" (70 views), "roblox boys vs girls war", "roblox boys vs girls battle". Put those words first in challenge titles. Never add words that are not in the video (mcdonald, cocomelon).
 
 ## Dec 24: Challenge stakes must feel grown-up (owner)
-- "Losers turn into chickens" did not work. Owner: too childish, kids want to feel older. Use stakes about winning, power or being wiped out (deleted, banned, taken over), not silly costumes.
+- "Losers turn into chickens": owner first called it a miss, then it "kinda took off" the same day. Give a Short a full day before judging or hiding it. Owner still finds the costume idea too childish; kids want to feel older. Use stakes about winning, power or being wiped out (deleted, banned, taken over), not silly costumes.
 - Side-to-side flicker stays at 0.26 s or slower per side: faster flashing is not safe for some kids.
+- Boys vs girls trash talk is about Roblox skill (noob, rage quit, skill issue) and hits both teams equally.
+- Slowing fast shots with frame blending smears them. Use fast clips at normal speed and move the cuts.

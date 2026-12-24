@@ -12,7 +12,8 @@ Rule: post the next ready video when the last one slows down (a few hours in is 
 | 4 | ep09 Sneeze, long (~1:56) | POSTING NOW Sat Dec 19 ~4:15 PM ET (owner: time test; VAR set to Private, may return in a compilation) | Text in `episodes/ep09_sneeze/metadata.md` + `comments.md`. |
 | 5 | ep14 Our Door Says Four (2:20 length test) | Script waits on owner OK (2 line changes) | Then stills, storyboard, clips. |
 | 6 | ep10 Every Lie Part 2 | Storyboard waits on owner OK (~126 credits) | |
-| 7 | One Team Gets DELETED (challenge, replaces the chicken one) | READY, owner posts | Title: Roblox Boys vs Girls War: One Team Gets DELETED ❌. Owner set the chicken version private: too childish. Results video owed after 24 h (losers get deleted). |
+| 7 | Losers Turn Into Chickens (challenge) | Owner says it "kinda took off" Dec 24: leave it public | Results video with chickens owed after 24 h. |
+| 7b | Who's the NOOB (challenge round 2, 0:15, replaces the unposted DELETED cut) | READY, owner posts | Title: Roblox Boys vs Girls War: Who's the NOOB? 💀. Results video owed after 24 h: the losers get deleted. |
 | 8 | The Cutter (1:57 story) | READY, owner posts | Title: In This Town, the Cutter Stops at My Window Every Night ✂️. Script `scripts/2026-12-24/cutter.md`. |
 
 Already posted: Channel Nine (owner confirmed Dec 24), ep01–ep07, ep13 United (and re-upload), Week 1 compilation (long-form).
