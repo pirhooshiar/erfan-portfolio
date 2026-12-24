@@ -51,7 +51,7 @@ def build_street():
         for i in range(70): box((s * 6.1, -60 + i * 2.6, .225), (2.6, .06, .01), M("#77737f"), bevel=0)
     for i in range(44): box((0, -60 + i * 4.4, .04), (.26, 2.0, .02), M("#e8d9a0", rough=.7), bevel=0)
     # hero house (right side, y 0): a big bedroom window upstairs. Its front faces the road.
-    house(HX + 5, 0, -90, "#6f8fb8", "#3b3f63", w=13, d=10, h=13.6, opens=[(-4.1, 7.7, 1.1, 12.5), (3, 8.6, 5, 11.6, 1)], seed=3, door=True, door_c="#a8483a", number="9")
+    house(HX + 5, 0, -90, "#6f8fb8", "#3b3f63", w=13, d=10, h=13.6, opens=[(-4.1, 7.7, 1.1, 12.5, 1), (3, 8.6, 5, 11.6, 1)], seed=3, door=True, door_c="#a8483a", number="9")
     rm = F.empty("room", (HX + 5, 0, 0)); link(rm); rm.rotation_euler = (0, 0, math.radians(-90)); wp, wd = M("#d9a66a", var=.08), M("#8a5a3a", var=.18)
     box((-1.5, .1, 5.85), (12.2, 9.4, .3), wd, parent=rm); box((-1.5, 2.2, 9.7), (12, .2, 7.6), wp, parent=rm); box((-1.5, -.4, 13.4), (12, 9, .2), M("#e8d8bc"), parent=rm); box((-1.4, 2.0, 10.9), (4.6, .5, .18), wd, parent=rm); box((-1.0, 2.05, 8.6), (.12, .12, 5), wd, parent=rm)
     bpy.ops.mesh.primitive_uv_sphere_add(radius=.42, location=(.2, 1.9, 11.5)); o = bpy.context.object; link(o); o.parent = rm; o.scale = (.8, .8, 1.05); o.data.materials.append(M("#f2b430", rough=.25, metal=.6)); o.data.polygons.foreach_set("use_smooth", [True] * len(o.data.polygons))  # the golden egg
@@ -59,7 +59,7 @@ def build_street():
     box((-4.6, 1.6, 9.3), (1.6, .1, 2.0), M("#f0ead8"), parent=rm); X["cal"] = [box((-5.15 + .36 * (k % 4), 1.52, 9.85 - .42 * (k // 4)), (.24, .04, .26), M("#c23a34"), parent=rm, bevel=0) for k in range(15)]
     lp = light("POINT", (HX + 1.8, 0.6, 12.4), 420, "#ffc27a", .5); R["room"] = lp
     # grandpa's house, one house with two windows
-    house(-HX - 5, 0, 90, "#c98f6a", "#5a3a34", w=15, d=10, h=8.6, opens=[(-6.4, 1.9, -2.2, 6.4), (2.2, 1.9, 6.4, 6.4)], door=True, seed=2, door_c="#3a6a5c")
+    house(-HX - 5, 0, 90, "#c98f6a", "#5a3a34", w=15, d=10, h=8.6, opens=[(-6.7, 1.9, -1.9, 6.7, 1), (1.9, 1.9, 6.7, 6.7, 1)], door=True, seed=2, door_c="#3a6a5c")
     r2 = F.empty("room2", (-HX - 5, 0, 0)); link(r2); r2.rotation_euler = (0, 0, math.radians(90)); box((0, 1.0, 4.2), (14.4, .2, 8.4), M("#8fae9a", var=.08), parent=r2); box((0, -1.5, .1), (14.4, 7, .2), wd, parent=r2); box((0, -1.6, 4.2), (.3, 5.4, 8.4), M("#8fae9a", var=.08), parent=r2)
     for yy in (-4.3, 4.3): R.setdefault("inlight", []).append(light("POINT", (-HX - 1.8, yy, 7.4), 260, "#ffcf8f", .5)); box(((1 if yy > 0 else -1) * 4.3, .8, 5.0), (1.3, .1, 1.0), M("#6a4a38"), parent=r2); box(((1 if yy > 0 else -1) * 4.3, .74, 5.0), (1.05, .04, .76), M("#e6d9b8" if yy > 0 else "#9ac0c8"), parent=r2)
     # town hall with the door the mayor cannot get through
@@ -155,7 +155,7 @@ want = [s for s in SHOTS if not A.shots or s["name"] in A.shots.split(",")]; job
 for s in want:
     f0, f1 = round(s["t0"] * A.fps), round(s["t1"] * A.fps)
     for f in range(f0, f1) if not A.times else [round((s["t0"] + float(x) * (s["t1"] - s["t0"])) * A.fps) for x in A.times.split(",")]: jobs.append((s, f))
-k, n = map(int, A.part.split("/")); jobs = [j for i, j in enumerate(jobs) if (i // 30) % n == k] if not A.times else jobs[k::n]; os.makedirs(A.out, exist_ok=True); path = lambda f: os.path.join(os.path.abspath(A.out), f"f_{f:05d}.jpg"); jobs = [j for j in jobs if not os.path.exists(path(j[1])) or A.times]
+k, n = map(int, A.part.split("/")); jobs = [j for i, j in enumerate(jobs) if (i // 30) % n == k] if not A.times else jobs[k::n]; os.makedirs(A.out, exist_ok=True); path = lambda f: os.path.join(os.path.abspath(A.out), f"f_{f:05d}.jpg"); jobs = [j for j in jobs if not os.path.exists(path(j[1]))]
 if not jobs: print("nothing to do"); sys.exit()
 T0 = time.time(); sc = F.init(); build_common(); sets = {j[0]["set"] for j in jobs}; F.COL.setdefault("x", None); F.COL.pop("x")
 R["lamps"] = []; R["scis"] = None
@@ -166,11 +166,14 @@ build_dust(); R["sc"] = F.Scissors(); MV["edge"] = R["sc"].edge.node_tree.nodes[
 F.CUR[0] = "many"; X["many"] = []; r = random.Random(2)
 if "street" in sets:
     for i in range(90):
-        ms = F.String(f"m{i}", .022, 20, es=2.0); c0 = F.COL.pop(f"m{i}"); F.CUR[0] = "many"; link(ms.o); F.sc.collection.children.unlink(c0); X["many"].append((ms, r.uniform(0, 6.283), r.uniform(-.25, .9), r.uniform(12, 30), r.random()))
+        ms = F.String(f"m{i}", .015, 20, es=2.0); c0 = F.COL.pop(f"m{i}"); F.CUR[0] = "many"; link(ms.o); F.sc.collection.children.unlink(c0); X["many"].append((ms, r.uniform(0, 6.283), r.uniform(-.25, .9), r.uniform(12, 30), r.random()))
 F.CUR[0] = None; bl = lambda *f: tuple(x for k in f for x in ((k, k + "+blink") if k in ("neutral", "smile", "worried", "sad", "determined") else (k,)))
 FACES = {"finn": bl("neutral", "smile", "worried", "sad", "determined", "happy", "scared", "awe", "shout", "grin", "neutral+l", "neutral+r", "worried+l", "worried+r", "smile+tear", "strain", "neutral+d", "sly", "smile+r", "smile+l"), "sam": bl("neutral", "smile", "happy", "scared", "sad", "worried", "grin", "smile+l", "smile+r", "worried+u", "smile+tear"), "cutter": bl("neutral", "sad", "smile", "worried", "cry", "smile+tear")}
+HELP = dict(two=("finn", "sam"), olds=("grandpa", "grandpal"), cutwalk=("cutter",), cutstand=("cutter",), fight=("finn", "cutter"), chase=("finn", "cutter"), inwin=("finn",), home=("finn", "sam"))
+def who(c): return {x for x in c.co_consts if x in cast.CAST} | {w for n in c.co_names for w in HELP.get(n, ())} | {w for k in c.co_consts if hasattr(k, "co_consts") for w in who(k)}
+NEED = set().union(*(who(s["f"].__code__) for s in {id(j[0]): j[0] for j in jobs}.values()))
 for w in cast.CAST:
-    if w in ("nobody", "dad"): continue
+    if w not in NEED: continue
     r = cast.make(sc, w, FACES.get(w, bl("neutral", "smile") + ("happy", "worried", "worried+blink", "strain", "grin", "sad", "sad+blink", "neutral+l", "neutral+r"))); R[w] = r
     for o in r.objs:
         if o.type == "MESH":
@@ -182,8 +185,8 @@ RIGS = [R[w] for w in cast.CAST if w in R]
 sc.render.engine = "BLENDER_EEVEE"; e = sc.eevee; e.taa_render_samples = A.samples; e.use_raytracing = False; e.use_shadows = True; e.shadow_ray_count = 1; e.shadow_step_count = 4; e.shadow_resolution_scale = .6 if A.scale < .5 else 1; e.use_fast_gi = True; sc.view_settings.view_transform = "Standard"; sc.render.resolution_x = int(1080 * A.scale); sc.render.resolution_y = int(1920 * A.scale); sc.render.image_settings.file_format = "JPEG"; sc.render.image_settings.quality = 96; print(f"BUILT {time.time() - T0:.0f}s", flush=True)
 for s, f in jobs:
     t = max(0, f / A.fps - s["t0"]); X["key"] = X["rimk"] = 1; X["side"] = -1
-    for n, c in F.COL.items(): c.hide_render = n in ("street", "school", "woods") and n != s["set"] or n in ("scissors", "dust", "van", "many", "dig", "shovel", "string", "string2", "string3")
+    for n, c in F.COL.items(): c.hide_render = n in ("many",) and s["set"] != "street" or n in ("street", "school", "woods") and n != s["set"] or n in ("scissors", "dust", "van", "many", "dig", "shovel", "string", "string2", "string3")
     for q in RIGS: q.show(False)
-    mood(s["mood"]); glow(0); [setattr(h, "rotation_euler", (0, a, 0)) for h, a in zip(X.get("hands", []), (-.02, -.26))]
+    mood(s["mood"]); glow(0); [setattr(h, "rotation_euler", (0, a, 0)) for h, a in zip(X.get("hands", []), (3.44, 3.4) if s["mood"] == "dusk" else (4.28, 1.05) if s["mood"] == "morn" else (.13, 1.55) if s["t0"] > 106 else (-.02, -.26))]
     s["f"](t, s["t1"] - s["t0"]); rig(s["mood"], X["key"], X["rimk"], X["side"]); c = X["loc"]; X["stars"].location = (c.x, c.y, 0); X["moon"].location = V((c.x, c.y, 0)) + V(X.get("moonat", (-150, 560, 235))); X["moon"].scale = (34,) * 3; X.pop("moonat", None); X["moon"].hide_render = s["mood"] in ("dusk", "morn")
     sc.render.filepath = path(f); a = time.time(); bpy.ops.render.render(write_still=True); print(f"{s['name']} {f} {time.time() - a:.2f}", flush=True)

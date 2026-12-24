@@ -296,3 +296,6 @@ Found this way on day one: caption over the mouth in close-ups (Boys vs Girls), 
 - **Bodies: the painted clothes in `render/blender/anime_look.py` are approved.**
 - **Music: always "Numbers", loud like the hit videos: gaps about 8–10 dB under the voice (0.70 for stories, 0.60 total for challenges); check the words with Scribe.** Do not swap it, even for creepy stories.
 - Owner likes these two references: "ask the moon one question" (a clock, kind details that turn creepy on the last line) and "the lonelier you are, the stronger you get" (a funny rule, then the sad reason behind it).
+
+## Titles from real search words (Dec 24, YouTube Studio)
+- People found the challenge videos by typing "boys vs girls" (70 views), "roblox boys vs girls war", "roblox boys vs girls battle". Put those words first in challenge titles. Never add words that are not in the video (mcdonald, cocomelon).

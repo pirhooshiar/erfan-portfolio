@@ -196,7 +196,7 @@ class Rig:
         s.aL = empty("aL", (1.5, 0, 1.8), s.body); s.aR = empty("aR", (-1.5, 0, 1.8), s.body); s.lL = empty("lL", (.5, 0, 2), s.root); s.lR = empty("lR", (-.5, 0, 2), s.root); s.p = {}; s.lag = 0
     def pose(s, p, sway=0.0):
         q = dict(REST); q.update(p); s.p = q; r = math.radians
-        for k, m in (("aL", 1), ("aR", -1), ("lL", 1), ("lR", -1)): a = q[k]; getattr(s, k).rotation_euler = (r(-a[0]), r(-m * a[1]), r(-m * a[2]))
+        for k, m in (("aL", 1), ("aR", -1), ("lL", 1), ("lR", -1)): a = q[k]; getattr(s, k).rotation_euler = (r(-a[0]), r(-m * a[1] * max(-1, min(1, 3 * math.cos(r(a[0]))))), r(-m * a[2]))  # 'out' stays outward when the arm is up
         a = q["lean"]; s.body.rotation_euler = (r(a[0]), r(a[1]), r(a[2])); s.body.location.z = 2 + 0; h = q["head"]; s.neck.rotation_euler = (r(h[0]), r(h[2]), r(h[1])); s.hairp.rotation_euler = (r(1.6 * math.sin(sway * 2.1)) , r(1.4 * math.sin(sway * 1.7 + 1)), 0)
     def place(s, x, y, rot=0, z=0, scale=1): s.root.location = (x, y, z + s.p.get("dz", 0)); s.root.rotation_euler = (0, 0, math.radians(rot)); s.root.scale = (scale,) * 3
     def face(s, kind):

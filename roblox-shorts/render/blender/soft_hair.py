@@ -8,11 +8,11 @@ from PIL import Image, ImageFilter
 def _k(pts):  # smooth curve through (|az|, z)
     return lambda a: float(np.interp(abs((a + 180) % 360 - 180), [p[0] for p in pts], [p[1] for p in pts]))
 STYLE = {
- "messy":  dict(drop=_k([(0, .04), (25, .12), (50, -.12), (80, -.62), (130, -.8), (180, -.86)]), part=-16, sweep=16, wave=9, curl=.13, vol=.24, w=.105, jag=.26, n=1.15, fly=70, tuft=230, dome=.24),
+ "messy":  dict(drop=_k([(0, .3), (25, .3), (50, -.02), (80, -.62), (130, -.8), (180, -.86)]), part=-16, sweep=16, wave=9, curl=.13, vol=.24, w=.105, jag=.26, n=1.15, fly=70, tuft=230, dome=.24),
  "short":  dict(drop=_k([(0, .36), (30, .3), (55, .12), (80, -.12), (130, -.45), (180, -.62)]), part=-34, sweep=30, wave=7, curl=.08, vol=.18, w=.1, jag=.14, n=1.1, fly=50, tuft=170, dome=.2),
- "choppy": dict(drop=_k([(0, .06), (30, .0), (55, -.3), (80, -.72), (130, -.86), (180, -.92)]), part=10, sweep=-14, wave=6, curl=.07, vol=.21, w=.105, jag=.28, n=1.15, fly=60, tuft=200, dome=.23),
- "long":   dict(drop=_k([(0, .16), (28, .12), (38, .0), (43, -1.75), (56, -1.7), (64, -.95), (112, -.95), (126, -2.0), (180, -2.15)]), part=-8, sweep=10, wave=7, curl=.09, vol=.2, w=.115, jag=.1, n=1.3, fly=60, tuft=110, dome=.2),
- "curly":  dict(drop=_k([(0, .2), (30, .14), (55, -.1), (80, -.5), (130, -.72), (180, -.76)]), part=0, sweep=8, wave=26, curl=.2, vol=.34, w=.12, jag=.14, n=1.1, fly=80, tuft=300, dome=.26)}
+ "choppy": dict(drop=_k([(0, .28), (30, .24), (55, -.2), (80, -.72), (130, -.86), (180, -.92)]), part=10, sweep=-14, wave=6, curl=.07, vol=.21, w=.105, jag=.28, n=1.15, fly=60, tuft=200, dome=.23),
+ "long":   dict(drop=_k([(0, .32), (28, .28), (38, .1), (43, -1.75), (56, -1.7), (64, -.95), (112, -.95), (126, -2.0), (180, -2.15)]), part=-8, sweep=10, wave=7, curl=.09, vol=.2, w=.115, jag=.1, n=1.3, fly=60, tuft=110, dome=.2),
+ "curly":  dict(drop=_k([(0, .34), (30, .3), (55, -.05), (80, -.5), (130, -.72), (180, -.76)]), part=0, sweep=8, wave=26, curl=.2, vol=.34, w=.12, jag=.14, n=1.1, fly=80, tuft=300, dome=.26)}
 _T = None
 def strands():  # greyscale strands + a frayed, see-through tip
     global _T
