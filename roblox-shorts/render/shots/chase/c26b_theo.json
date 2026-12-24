@@ -1,0 +1,329 @@
+{
+ "name": "c26b_theo",
+ "duration": 0.54,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "chase/city",
+ "light": "xmas_city",
+ "ground": false,
+ "dress": false,
+ "saturation": 0.12,
+ "props": [
+  {
+   "id": "theo_0",
+   "asset": "hero/theo_hair",
+   "free": true,
+   "hold": "theo.Head",
+   "grip": [
+    0,
+    0.6,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "theo_1",
+   "asset": "hero/theo_torso",
+   "free": true,
+   "hold": "theo.Torso",
+   "grip": [
+    0,
+    0,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "theo_2",
+   "asset": "hero/theo_arm",
+   "free": true,
+   "hold": "theo.LeftArm",
+   "grip": [
+    -0.13,
+    -0.45,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "theo_3",
+   "asset": "hero/theo_arm",
+   "free": true,
+   "hold": "theo.RightArm",
+   "grip": [
+    0.13,
+    -0.45,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "theo_4",
+   "asset": "hero/theo_leg",
+   "free": true,
+   "hold": "theo.LeftLeg",
+   "grip": [
+    0,
+    -0.9,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "theo_5",
+   "asset": "hero/theo_leg",
+   "free": true,
+   "hold": "theo.RightLeg",
+   "grip": [
+    0,
+    -0.9,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  }
+ ],
+ "actors": [
+  {
+   "id": "theo",
+   "asset": "cast/bvg/bvg_kai",
+   "wear": {
+    "skin": "#8d5a3b",
+    "hair": "#eef0f4",
+    "hairTip": "#bcd6ff",
+    "hairRough": 0.7,
+    "acc": "#2f6bff",
+    "acc2": "#0d1430",
+    "top": {
+     "style": "tee",
+     "color": "#2f8bff",
+     "trim": "#1f6be0"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#1b2238",
+     "hem": "#161c30"
+    },
+    "shoes": {
+     "color": "#2f6bff",
+     "sole": "#f6f6fa",
+     "toe": "#4f8bff",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    0,
+    0,
+    9
+   ],
+   "rotY": 18.0,
+   "blink": true,
+   "idle": 0.9,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "awe"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 0
+    }
+   ],
+   "anim": [
+    {
+     "t": 0,
+     "ease": "io",
+     "pos": [
+      0,
+      0,
+      9
+     ],
+     "rotY": 18.0,
+     "Torso": [
+      0,
+      0,
+      0
+     ],
+     "LeftArm": [
+      -4,
+      0,
+      1
+     ],
+     "RightArm": [
+      -4,
+      0,
+      -1
+     ],
+     "LeftLeg": [
+      0,
+      0,
+      0
+     ],
+     "RightLeg": [
+      0,
+      0,
+      0
+     ],
+     "Head": [
+      0,
+      0,
+      0
+     ],
+     "hip": 0
+    },
+    {
+     "t": 0.3,
+     "ease": "back",
+     "pos": [
+      0,
+      0,
+      9
+     ],
+     "rotY": 18.0,
+     "Torso": [
+      -6,
+      0,
+      0
+     ],
+     "LeftArm": [
+      -4,
+      0,
+      1
+     ],
+     "RightArm": [
+      -4,
+      0,
+      -1
+     ],
+     "LeftLeg": [
+      0,
+      0,
+      0
+     ],
+     "RightLeg": [
+      0,
+      0,
+      0
+     ],
+     "Head": [
+      -8,
+      0,
+      0
+     ],
+     "hip": 0
+    }
+   ],
+   "suit": true
+  }
+ ],
+ "walkers": [],
+ "impacts": [
+  {
+   "kind": "gust",
+   "t": -3,
+   "dur": 20,
+   "pos": [
+    0,
+    9,
+    -2.3999999999999986
+   ],
+   "box": [
+    30,
+    24,
+    26
+   ],
+   "dir": [
+    0.35,
+    -1,
+    0.1
+   ],
+   "speed": 5,
+   "color": "#ffffff",
+   "n": 1,
+   "seed": 9,
+   "shake": 0,
+   "snow": true
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     6.0,
+     4.4,
+     17.6
+    ],
+    "target": [
+     0,
+     4.1,
+     9
+    ],
+    "fov": 42
+   },
+   {
+    "t": 0.6,
+    "pos": [
+     5.1,
+     4.4,
+     16.6
+    ],
+    "target": [
+     0,
+     4.1,
+     9
+    ],
+    "fov": 42,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.12,
+  "bokeh": 0
+ }
+}

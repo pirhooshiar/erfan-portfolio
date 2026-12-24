@@ -1,0 +1,706 @@
+{
+ "name": "c08b_toss",
+ "duration": 1.5,
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "chase/city",
+ "light": "xmas_city",
+ "ground": false,
+ "dress": false,
+ "saturation": 0.12,
+ "props": [
+  {
+   "id": "roof",
+   "asset": "chase/roof_rip",
+   "size": 1,
+   "free": true,
+   "pos": [
+    0,
+    18.2,
+    -5.4
+   ],
+   "rot": [
+    -6,
+    0,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      18.2,
+      -5.4
+     ],
+     "rot": [
+      -6,
+      0,
+      0
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 0.26,
+     "pos": [
+      0,
+      18,
+      -4.5
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 0.5,
+     "pos": [
+      1.6,
+      14.6,
+      1
+     ],
+     "rot": [
+      40,
+      20,
+      -20
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 0.75,
+     "pos": [
+      4.2,
+      8.0,
+      8
+     ],
+     "rot": [
+      110,
+      40,
+      -40
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 0.92,
+     "pos": [
+      5.6,
+      2.2,
+      13
+     ],
+     "rot": [
+      165,
+      50,
+      -50
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 1.05,
+     "pos": [
+      5.9,
+      2.0,
+      13.8
+     ],
+     "rot": [
+      172,
+      52,
+      -54
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 1.6,
+     "pos": [
+      5.9,
+      1.9,
+      13.9
+     ],
+     "rot": [
+      172,
+      52,
+      -54
+     ],
+     "ease": "linear"
+    }
+   ]
+  },
+  {
+   "id": "cold_0",
+   "asset": "chase/ice_head",
+   "free": true,
+   "hold": "cold.Head",
+   "grip": [
+    0,
+    0.58,
+    -0.05
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1.08
+  },
+  {
+   "id": "cold_1",
+   "asset": "chase/ice_torso",
+   "free": true,
+   "hold": "cold.Torso",
+   "grip": [
+    0,
+    0,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "cold_2",
+   "asset": "chase/ice_arm",
+   "free": true,
+   "hold": "cold.LeftArm",
+   "grip": [
+    0.3,
+    0,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "cold_3",
+   "asset": "chase/ice_arm",
+   "free": true,
+   "hold": "cold.RightArm",
+   "grip": [
+    -0.3,
+    0,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "cold_4",
+   "asset": "chase/ice_leg",
+   "free": true,
+   "hold": "cold.LeftLeg",
+   "grip": [
+    0.12,
+    -1,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "cold_5",
+   "asset": "chase/ice_leg",
+   "free": true,
+   "hold": "cold.RightLeg",
+   "grip": [
+    -0.12,
+    -1,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "rex_1",
+   "asset": "chase/h2_torso",
+   "free": true,
+   "hold": "rex.Torso",
+   "grip": [
+    0,
+    0,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "rex_2",
+   "asset": "chase/h2_arm",
+   "free": true,
+   "hold": "rex.LeftArm",
+   "grip": [
+    0.3,
+    0,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "rex_3",
+   "asset": "chase/h2_arm",
+   "free": true,
+   "hold": "rex.RightArm",
+   "grip": [
+    -0.3,
+    0,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "rex_4",
+   "asset": "chase/h2_leg",
+   "free": true,
+   "hold": "rex.LeftLeg",
+   "grip": [
+    0.12,
+    -1,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "rex_5",
+   "asset": "chase/h2_leg",
+   "free": true,
+   "hold": "rex.RightLeg",
+   "grip": [
+    -0.12,
+    -1,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  }
+ ],
+ "actors": [
+  {
+   "id": "cold",
+   "asset": "cast/bvg/bvg_kai",
+   "wear": {
+    "skin": "#565d6b",
+    "hair": "#565d6b",
+    "hairTip": "#565d6b",
+    "hairRough": 0.7,
+    "acc": "#565d6b",
+    "acc2": "#565d6b",
+    "top": {
+     "style": "tee",
+     "color": "#565d6b",
+     "trim": "#565d6b"
+    },
+    "pants": {
+     "style": "slacks",
+     "color": "#565d6b"
+    },
+    "shoes": {
+     "color": "#565d6b",
+     "sole": "#565d6b",
+     "toe": "#565d6b",
+     "stripe": "#565d6b",
+     "lace": "#565d6b"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#2a4a8a",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    0,
+    0,
+    -6
+   ],
+   "rotY": 14,
+   "blink": false,
+   "idle": 0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "neutral"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 0
+    }
+   ],
+   "move": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      0,
+      -6
+     ],
+     "rotY": 14
+    }
+   ],
+   "scale": 2.3,
+   "rigOnly": true,
+   "breath": 1.2,
+   "legLen": 3,
+   "hairMotion": false,
+   "shadow": false,
+   "anim": [
+    {
+     "t": 0,
+     "ease": "io",
+     "pos": [
+      0,
+      2.3,
+      -6
+     ],
+     "rotY": 14,
+     "Torso": [
+      -14,
+      -20,
+      0
+     ],
+     "LeftArm": [
+      -166,
+      0,
+      4
+     ],
+     "RightArm": [
+      -166,
+      0,
+      -4
+     ],
+     "LeftLeg": [
+      0,
+      0,
+      9
+     ],
+     "RightLeg": [
+      0,
+      0,
+      -9
+     ],
+     "Head": [
+      -16,
+      0,
+      0
+     ],
+     "hip": 0.08
+    },
+    {
+     "t": 0.34,
+     "ease": "slam",
+     "pos": [
+      0,
+      2.3,
+      -6
+     ],
+     "rotY": 14,
+     "Torso": [
+      22,
+      26,
+      0
+     ],
+     "LeftArm": [
+      -60,
+      0,
+      20
+     ],
+     "RightArm": [
+      -50,
+      0,
+      -10
+     ],
+     "LeftLeg": [
+      0,
+      0,
+      9
+     ],
+     "RightLeg": [
+      0,
+      0,
+      -9
+     ],
+     "Head": [
+      0,
+      0,
+      0
+     ],
+     "hip": 0.3
+    },
+    {
+     "t": 1.0,
+     "ease": "back",
+     "pos": [
+      0,
+      2.3,
+      -6
+     ],
+     "rotY": 14,
+     "Torso": [
+      4,
+      0,
+      0
+     ],
+     "LeftArm": [
+      -30,
+      0,
+      40
+     ],
+     "RightArm": [
+      -30,
+      0,
+      -40
+     ],
+     "LeftLeg": [
+      0,
+      0,
+      9
+     ],
+     "RightLeg": [
+      0,
+      0,
+      -9
+     ],
+     "Head": [
+      0,
+      0,
+      0
+     ],
+     "hip": 0.08
+    }
+   ]
+  },
+  {
+   "id": "rex",
+   "asset": "cast/bvg/bvg_kai",
+   "wear": {
+    "skin": "#565d6b",
+    "hair": "#565d6b",
+    "hairTip": "#565d6b",
+    "hairRough": 0.7,
+    "acc": "#565d6b",
+    "acc2": "#565d6b",
+    "top": {
+     "style": "tee",
+     "color": "#565d6b",
+     "trim": "#565d6b"
+    },
+    "pants": {
+     "style": "slacks",
+     "color": "#565d6b"
+    },
+    "shoes": {
+     "color": "#565d6b",
+     "sole": "#565d6b",
+     "toe": "#565d6b",
+     "stripe": "#565d6b",
+     "lace": "#565d6b"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#2a4a8a",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    0,
+    -5.6,
+    0
+   ],
+   "rotY": 0,
+   "blink": false,
+   "idle": 0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "neutral"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 0
+    }
+   ],
+   "move": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      -5.6,
+      0
+     ],
+     "rotY": 0
+    }
+   ],
+   "scale": 2.3,
+   "rigOnly": true,
+   "breath": 1.2,
+   "legLen": 3,
+   "hairMotion": false,
+   "shadow": false,
+   "anim": [
+    {
+     "t": 0,
+     "ease": "io",
+     "pos": [
+      0,
+      -3.3,
+      0
+     ],
+     "rotY": 0,
+     "Torso": [
+      0,
+      0,
+      0
+     ],
+     "LeftArm": [
+      0,
+      0,
+      6
+     ],
+     "RightArm": [
+      0,
+      0,
+      -6
+     ],
+     "LeftLeg": [
+      0,
+      0,
+      0
+     ],
+     "RightLeg": [
+      0,
+      0,
+      0
+     ],
+     "Head": [
+      0,
+      0,
+      0
+     ],
+     "hip": 0.08
+    }
+   ]
+  }
+ ],
+ "walkers": [],
+ "impacts": [
+  {
+   "t": 0.92,
+   "kind": "stomp",
+   "pos": [
+    5.6,
+    0.5,
+    13
+   ],
+   "size": 1.8,
+   "colors": [
+    "#7a4a2a",
+    "#c9dcfa",
+    "#e2a93a"
+   ],
+   "dust": "#b4ccff",
+   "seed": 7,
+   "crack": 0,
+   "fx": "#c0d4ff",
+   "shape": "brick",
+   "chunks": 40,
+   "chunkSize": 0.7,
+   "shake": 0.5
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -2,
+     10.5,
+     25
+    ],
+    "target": [
+     0,
+     10.4,
+     -3
+    ],
+    "fov": 56
+   },
+   {
+    "t": 1.5,
+    "pos": [
+     -1.4,
+     8.0,
+     24
+    ],
+    "target": [
+     0.6,
+     8.6,
+     -2
+    ],
+    "fov": 56,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.12,
+  "bokeh": 0
+ }
+}

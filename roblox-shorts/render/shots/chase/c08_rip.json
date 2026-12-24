@@ -1,0 +1,808 @@
+{
+ "name": "c08_rip",
+ "duration": 1.45,
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "chase/city",
+ "light": "xmas_city",
+ "ground": false,
+ "dress": false,
+ "saturation": 0.12,
+ "props": [
+  {
+   "id": "roof",
+   "asset": "chase/roof_rip",
+   "size": 1,
+   "free": true,
+   "pos": [
+    0,
+    6.626,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      6.626,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 0.44,
+     "pos": [
+      0,
+      6.626,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 0.52,
+     "pos": [
+      0,
+      6.776000000000001,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      3
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 0.6,
+     "pos": [
+      0,
+      6.776000000000001,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      -3
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 0.7,
+     "pos": [
+      0,
+      7.226,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      2
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 0.85,
+     "pos": [
+      0,
+      12.126000000000001,
+      -2.5
+     ],
+     "rot": [
+      -6,
+      0,
+      2
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 0.97,
+     "pos": [
+      0,
+      18.4,
+      -5.4
+     ],
+     "rot": [
+      -8,
+      0,
+      0
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 1.6,
+     "pos": [
+      0,
+      18.2,
+      -5.4
+     ],
+     "rot": [
+      -6,
+      0,
+      1
+     ],
+     "ease": "linear"
+    }
+   ]
+  },
+  {
+   "id": "cold_0",
+   "asset": "chase/ice_head",
+   "free": true,
+   "hold": "cold.Head",
+   "grip": [
+    0,
+    0.58,
+    -0.05
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1.08
+  },
+  {
+   "id": "cold_1",
+   "asset": "chase/ice_torso",
+   "free": true,
+   "hold": "cold.Torso",
+   "grip": [
+    0,
+    0,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "cold_2",
+   "asset": "chase/ice_arm",
+   "free": true,
+   "hold": "cold.LeftArm",
+   "grip": [
+    0.3,
+    0,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "cold_3",
+   "asset": "chase/ice_arm",
+   "free": true,
+   "hold": "cold.RightArm",
+   "grip": [
+    -0.3,
+    0,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "cold_4",
+   "asset": "chase/ice_leg",
+   "free": true,
+   "hold": "cold.LeftLeg",
+   "grip": [
+    0.12,
+    -1,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "cold_5",
+   "asset": "chase/ice_leg",
+   "free": true,
+   "hold": "cold.RightLeg",
+   "grip": [
+    -0.12,
+    -1,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "rex_1",
+   "asset": "chase/h2_torso",
+   "free": true,
+   "hold": "rex.Torso",
+   "grip": [
+    0,
+    0,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "rex_2",
+   "asset": "chase/h2_arm",
+   "free": true,
+   "hold": "rex.LeftArm",
+   "grip": [
+    0.3,
+    0,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "rex_3",
+   "asset": "chase/h2_arm",
+   "free": true,
+   "hold": "rex.RightArm",
+   "grip": [
+    -0.3,
+    0,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "rex_4",
+   "asset": "chase/h2_leg",
+   "free": true,
+   "hold": "rex.LeftLeg",
+   "grip": [
+    0.12,
+    -1,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "rex_5",
+   "asset": "chase/h2_leg",
+   "free": true,
+   "hold": "rex.RightLeg",
+   "grip": [
+    -0.12,
+    -1,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  }
+ ],
+ "actors": [
+  {
+   "id": "cold",
+   "asset": "cast/bvg/bvg_kai",
+   "wear": {
+    "skin": "#565d6b",
+    "hair": "#565d6b",
+    "hairTip": "#565d6b",
+    "hairRough": 0.7,
+    "acc": "#565d6b",
+    "acc2": "#565d6b",
+    "top": {
+     "style": "tee",
+     "color": "#565d6b",
+     "trim": "#565d6b"
+    },
+    "pants": {
+     "style": "slacks",
+     "color": "#565d6b"
+    },
+    "shoes": {
+     "color": "#565d6b",
+     "sole": "#565d6b",
+     "toe": "#565d6b",
+     "stripe": "#565d6b",
+     "lace": "#565d6b"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#2a4a8a",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    0,
+    0,
+    -6.6
+   ],
+   "rotY": 0,
+   "blink": false,
+   "idle": 0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "neutral"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 0
+    }
+   ],
+   "move": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      0,
+      -6.6
+     ],
+     "rotY": 0
+    }
+   ],
+   "scale": 2.3,
+   "rigOnly": true,
+   "breath": 1.2,
+   "legLen": 3,
+   "hairMotion": false,
+   "shadow": false,
+   "anim": [
+    {
+     "t": 0,
+     "ease": "io",
+     "pos": [
+      0,
+      2.3,
+      -6.6
+     ],
+     "rotY": 0,
+     "Torso": [
+      30,
+      0,
+      0
+     ],
+     "LeftArm": [
+      -78,
+      0,
+      -6
+     ],
+     "RightArm": [
+      -78,
+      0,
+      6
+     ],
+     "LeftLeg": [
+      -8,
+      0,
+      10
+     ],
+     "RightLeg": [
+      8,
+      0,
+      -10
+     ],
+     "Head": [
+      6,
+      0,
+      0
+     ],
+     "hip": 0.6
+    },
+    {
+     "t": 0.45,
+     "ease": "io",
+     "pos": [
+      0,
+      2.3,
+      -6.6
+     ],
+     "rotY": 0,
+     "Torso": [
+      32,
+      5,
+      0
+     ],
+     "LeftArm": [
+      -78,
+      0,
+      -6
+     ],
+     "RightArm": [
+      -78,
+      0,
+      6
+     ],
+     "LeftLeg": [
+      -8,
+      0,
+      10
+     ],
+     "RightLeg": [
+      8,
+      0,
+      -10
+     ],
+     "Head": [
+      6,
+      0,
+      0
+     ],
+     "hip": 0.6
+    },
+    {
+     "t": 0.6,
+     "ease": "io",
+     "pos": [
+      0,
+      2.3,
+      -6.6
+     ],
+     "rotY": 0,
+     "Torso": [
+      32,
+      -5,
+      0
+     ],
+     "LeftArm": [
+      -78,
+      0,
+      -6
+     ],
+     "RightArm": [
+      -78,
+      0,
+      6
+     ],
+     "LeftLeg": [
+      -8,
+      0,
+      10
+     ],
+     "RightLeg": [
+      8,
+      0,
+      -10
+     ],
+     "Head": [
+      6,
+      0,
+      0
+     ],
+     "hip": 0.6
+    },
+    {
+     "t": 0.95,
+     "ease": "slam",
+     "pos": [
+      0,
+      2.3,
+      -6.6
+     ],
+     "rotY": 0,
+     "Torso": [
+      -12,
+      0,
+      0
+     ],
+     "LeftArm": [
+      -166,
+      0,
+      4
+     ],
+     "RightArm": [
+      -166,
+      0,
+      -4
+     ],
+     "LeftLeg": [
+      0,
+      0,
+      9
+     ],
+     "RightLeg": [
+      0,
+      0,
+      -9
+     ],
+     "Head": [
+      -16,
+      0,
+      0
+     ],
+     "hip": 0.08
+    },
+    {
+     "t": 1.5,
+     "ease": "io",
+     "pos": [
+      0,
+      2.3,
+      -6.6
+     ],
+     "rotY": 0,
+     "Torso": [
+      -9,
+      0,
+      0
+     ],
+     "LeftArm": [
+      -166,
+      0,
+      4
+     ],
+     "RightArm": [
+      -166,
+      0,
+      -4
+     ],
+     "LeftLeg": [
+      0,
+      0,
+      9
+     ],
+     "RightLeg": [
+      0,
+      0,
+      -9
+     ],
+     "Head": [
+      -16,
+      0,
+      0
+     ],
+     "hip": 0.08
+    }
+   ]
+  },
+  {
+   "id": "rex",
+   "asset": "cast/bvg/bvg_kai",
+   "wear": {
+    "skin": "#565d6b",
+    "hair": "#565d6b",
+    "hairTip": "#565d6b",
+    "hairRough": 0.7,
+    "acc": "#565d6b",
+    "acc2": "#565d6b",
+    "top": {
+     "style": "tee",
+     "color": "#565d6b",
+     "trim": "#565d6b"
+    },
+    "pants": {
+     "style": "slacks",
+     "color": "#565d6b"
+    },
+    "shoes": {
+     "color": "#565d6b",
+     "sole": "#565d6b",
+     "toe": "#565d6b",
+     "stripe": "#565d6b",
+     "lace": "#565d6b"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#2a4a8a",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    0,
+    -5.6,
+    0
+   ],
+   "rotY": 0,
+   "blink": false,
+   "idle": 0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "neutral"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 0
+    }
+   ],
+   "move": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      -5.6,
+      0
+     ],
+     "rotY": 0
+    }
+   ],
+   "scale": 2.3,
+   "rigOnly": true,
+   "breath": 1.2,
+   "legLen": 3,
+   "hairMotion": false,
+   "shadow": false,
+   "anim": [
+    {
+     "t": 0,
+     "ease": "io",
+     "pos": [
+      0,
+      -3.3,
+      0
+     ],
+     "rotY": 0,
+     "Torso": [
+      0,
+      0,
+      0
+     ],
+     "LeftArm": [
+      0,
+      0,
+      6
+     ],
+     "RightArm": [
+      0,
+      0,
+      -6
+     ],
+     "LeftLeg": [
+      0,
+      0,
+      0
+     ],
+     "RightLeg": [
+      0,
+      0,
+      0
+     ],
+     "Head": [
+      0,
+      0,
+      0
+     ],
+     "hip": 0.08
+    }
+   ]
+  }
+ ],
+ "walkers": [],
+ "impacts": [
+  {
+   "t": 0.72,
+   "kind": "smash",
+   "pos": [
+    0,
+    7.126,
+    0
+   ],
+   "size": 1.9,
+   "colors": [
+    "#7a4a2a",
+    "#c9dcfa",
+    "#e2a93a"
+   ],
+   "dust": "#b4ccff",
+   "seed": 6,
+   "crack": 0,
+   "fx": "#c0d4ff",
+   "chunks": 80,
+   "chunkSize": 0.7,
+   "shape": "brick",
+   "spread": [
+    4,
+    0.4,
+    3
+   ],
+   "star": 0,
+   "shake": 0.5
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     3.4,
+     12.5,
+     24
+    ],
+    "target": [
+     0,
+     9.6,
+     -3
+    ],
+    "fov": 54
+   },
+   {
+    "t": 1.4,
+    "pos": [
+     2.4,
+     11.0,
+     23
+    ],
+    "target": [
+     0,
+     11.6,
+     -4
+    ],
+    "fov": 56,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.12,
+  "bokeh": 0
+ }
+}

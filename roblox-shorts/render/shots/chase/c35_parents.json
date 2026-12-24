@@ -1,0 +1,405 @@
+{
+ "name": "c35_parents",
+ "duration": 1.65,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "chase/city",
+ "light": "xmas_city",
+ "ground": false,
+ "dress": false,
+ "saturation": 0.12,
+ "props": [
+  {
+   "id": "car",
+   "asset": "car",
+   "pos": [
+    1,
+    0,
+    -26
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      1,
+      0,
+      -26
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.7,
+     "pos": [
+      1,
+      0,
+      -4
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 1.1,
+     "pos": [
+      1,
+      0,
+      2.4
+     ],
+     "rot": [
+      0,
+      -14,
+      0
+     ]
+    },
+    {
+     "t": 1.8,
+     "pos": [
+      1,
+      0,
+      2.7
+     ],
+     "rot": [
+      0,
+      -16,
+      0
+     ]
+    }
+   ],
+   "size": 1.3
+  }
+ ],
+ "actors": [],
+ "walkers": [],
+ "impacts": [
+  {
+   "kind": "gust",
+   "t": -3,
+   "dur": 20,
+   "pos": [
+    0,
+    9,
+    -1.3999999999999986
+   ],
+   "box": [
+    30,
+    24,
+    26
+   ],
+   "dir": [
+    0.35,
+    -1,
+    0.1
+   ],
+   "speed": 5,
+   "color": "#ffffff",
+   "n": 1,
+   "seed": 9,
+   "shake": 0,
+   "snow": true
+  },
+  {
+   "t": 1.0,
+   "kind": "step",
+   "pos": [
+    1,
+    0.2,
+    6
+   ],
+   "size": 1.6,
+   "colors": [
+    "#f4f9ff",
+    "#cfe2fb",
+    "#a9c6f0"
+   ],
+   "dust": "#b4ccff",
+   "seed": 4,
+   "crack": 0,
+   "fx": "#c0d4ff",
+   "chunks": 0,
+   "dustN": 16,
+   "shake": 0.1
+  },
+  {
+   "t": 0.0,
+   "kind": "step",
+   "pos": [
+    1.0,
+    0.2,
+    -24.0
+   ],
+   "size": 1.2,
+   "colors": [
+    "#f4f9ff",
+    "#cfe2fb",
+    "#a9c6f0"
+   ],
+   "dust": "#b4ccff",
+   "seed": 0,
+   "crack": 0,
+   "fx": "#c0d4ff",
+   "chunks": 0,
+   "dustN": 6,
+   "shake": 0
+  },
+  {
+   "t": 0.1,
+   "kind": "step",
+   "pos": [
+    1.0,
+    0.2,
+    -21.0
+   ],
+   "size": 1.2,
+   "colors": [
+    "#f4f9ff",
+    "#cfe2fb",
+    "#a9c6f0"
+   ],
+   "dust": "#b4ccff",
+   "seed": 1,
+   "crack": 0,
+   "fx": "#c0d4ff",
+   "chunks": 0,
+   "dustN": 6,
+   "shake": 0
+  },
+  {
+   "t": 0.2,
+   "kind": "step",
+   "pos": [
+    1.0,
+    0.2,
+    -18.0
+   ],
+   "size": 1.2,
+   "colors": [
+    "#f4f9ff",
+    "#cfe2fb",
+    "#a9c6f0"
+   ],
+   "dust": "#b4ccff",
+   "seed": 2,
+   "crack": 0,
+   "fx": "#c0d4ff",
+   "chunks": 0,
+   "dustN": 6,
+   "shake": 0
+  },
+  {
+   "t": 0.30000000000000004,
+   "kind": "step",
+   "pos": [
+    1.0,
+    0.2,
+    -15.0
+   ],
+   "size": 1.2,
+   "colors": [
+    "#f4f9ff",
+    "#cfe2fb",
+    "#a9c6f0"
+   ],
+   "dust": "#b4ccff",
+   "seed": 3,
+   "crack": 0,
+   "fx": "#c0d4ff",
+   "chunks": 0,
+   "dustN": 6,
+   "shake": 0
+  },
+  {
+   "t": 0.4,
+   "kind": "step",
+   "pos": [
+    1.0,
+    0.2,
+    -12.0
+   ],
+   "size": 1.2,
+   "colors": [
+    "#f4f9ff",
+    "#cfe2fb",
+    "#a9c6f0"
+   ],
+   "dust": "#b4ccff",
+   "seed": 4,
+   "crack": 0,
+   "fx": "#c0d4ff",
+   "chunks": 0,
+   "dustN": 6,
+   "shake": 0
+  },
+  {
+   "t": 0.5,
+   "kind": "step",
+   "pos": [
+    1.0,
+    0.2,
+    -9.0
+   ],
+   "size": 1.2,
+   "colors": [
+    "#f4f9ff",
+    "#cfe2fb",
+    "#a9c6f0"
+   ],
+   "dust": "#b4ccff",
+   "seed": 5,
+   "crack": 0,
+   "fx": "#c0d4ff",
+   "chunks": 0,
+   "dustN": 6,
+   "shake": 0
+  },
+  {
+   "t": 0.6000000000000001,
+   "kind": "step",
+   "pos": [
+    1.0,
+    0.2,
+    -6.0
+   ],
+   "size": 1.2,
+   "colors": [
+    "#f4f9ff",
+    "#cfe2fb",
+    "#a9c6f0"
+   ],
+   "dust": "#b4ccff",
+   "seed": 6,
+   "crack": 0,
+   "fx": "#c0d4ff",
+   "chunks": 0,
+   "dustN": 6,
+   "shake": 0
+  },
+  {
+   "t": 0.7000000000000001,
+   "kind": "step",
+   "pos": [
+    1.0,
+    0.2,
+    -3.0
+   ],
+   "size": 1.2,
+   "colors": [
+    "#f4f9ff",
+    "#cfe2fb",
+    "#a9c6f0"
+   ],
+   "dust": "#b4ccff",
+   "seed": 7,
+   "crack": 0,
+   "fx": "#c0d4ff",
+   "chunks": 0,
+   "dustN": 6,
+   "shake": 0
+  },
+  {
+   "t": 0.8,
+   "kind": "step",
+   "pos": [
+    1.0,
+    0.2,
+    0.0
+   ],
+   "size": 1.2,
+   "colors": [
+    "#f4f9ff",
+    "#cfe2fb",
+    "#a9c6f0"
+   ],
+   "dust": "#b4ccff",
+   "seed": 8,
+   "crack": 0,
+   "fx": "#c0d4ff",
+   "chunks": 0,
+   "dustN": 6,
+   "shake": 0
+  },
+  {
+   "t": 0.9,
+   "kind": "step",
+   "pos": [
+    1.0,
+    0.2,
+    3.0
+   ],
+   "size": 1.2,
+   "colors": [
+    "#f4f9ff",
+    "#cfe2fb",
+    "#a9c6f0"
+   ],
+   "dust": "#b4ccff",
+   "seed": 9,
+   "crack": 0,
+   "fx": "#c0d4ff",
+   "chunks": 0,
+   "dustN": 6,
+   "shake": 0
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -3.2,
+     1.7,
+     18.6
+    ],
+    "target": [
+     0.4,
+     4.0,
+     -6
+    ],
+    "fov": 50
+   },
+   {
+    "t": 1.6,
+    "pos": [
+     -2.6,
+     1.7,
+     17.6
+    ],
+    "target": [
+     0.7,
+     3.5,
+     0
+    ],
+    "fov": 48,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.12,
+  "bokeh": 0
+ },
+ "lights": [
+  {
+   "pos": [
+    1,
+    3,
+    12
+   ],
+   "color": "#ffe6b0",
+   "intensity": 30,
+   "dist": 16
+  }
+ ]
+}

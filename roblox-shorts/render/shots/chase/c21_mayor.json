@@ -1,0 +1,362 @@
+{
+ "name": "c21_mayor",
+ "duration": 1.05,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "chase/city",
+ "light": "xmas_city",
+ "ground": false,
+ "dress": false,
+ "saturation": 0.12,
+ "props": [
+  {
+   "id": "tower_top",
+   "asset": "titan/tower_top",
+   "size": 1,
+   "pos": [
+    5.5,
+    2.8,
+    1
+   ],
+   "rot": [
+    46,
+    0,
+    -82
+   ],
+   "free": true,
+   "keys": [
+    {
+     "t": 0,
+     "pos": [
+      5.5,
+      2.8,
+      1
+     ],
+     "rot": [
+      46,
+      0,
+      -82
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 9,
+     "pos": [
+      5.5,
+      2.8,
+      1
+     ],
+     "rot": [
+      46,
+      0,
+      -82
+     ],
+     "ease": "linear"
+    }
+   ]
+  },
+  {
+   "id": "mayor_0",
+   "asset": "hero/mayor_hair",
+   "free": true,
+   "hold": "mayor.Head",
+   "grip": [
+    0,
+    0.6,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "mayor_1",
+   "asset": "hero/mayor_torso",
+   "free": true,
+   "hold": "mayor.Torso",
+   "grip": [
+    0,
+    0,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "mayor_2",
+   "asset": "hero/mayor_arm",
+   "free": true,
+   "hold": "mayor.LeftArm",
+   "grip": [
+    -0.13,
+    -0.45,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "mayor_3",
+   "asset": "hero/mayor_arm",
+   "free": true,
+   "hold": "mayor.RightArm",
+   "grip": [
+    0.13,
+    -0.45,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "mayor_4",
+   "asset": "hero/mayor_leg",
+   "free": true,
+   "hold": "mayor.LeftLeg",
+   "grip": [
+    0,
+    -0.9,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "mayor_5",
+   "asset": "hero/mayor_leg",
+   "free": true,
+   "hold": "mayor.RightLeg",
+   "grip": [
+    0,
+    -0.9,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  }
+ ],
+ "actors": [
+  {
+   "id": "mayor",
+   "asset": "cast/bvg/bvg_kai",
+   "wear": {
+    "skin": "#e3b08a",
+    "hair": "#eef0f4",
+    "hairTip": "#bcd6ff",
+    "hairRough": 0.7,
+    "acc": "#2f6bff",
+    "acc2": "#0d1430",
+    "top": {
+     "style": "tee",
+     "color": "#2f8bff",
+     "trim": "#1f6be0"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#1b2238",
+     "hem": "#161c30"
+    },
+    "shoes": {
+     "color": "#2f6bff",
+     "sole": "#f6f6fa",
+     "toe": "#4f8bff",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    0,
+    0,
+    10
+   ],
+   "rotY": 8,
+   "blink": true,
+   "idle": 0.9,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "deadpan"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 0
+    }
+   ],
+   "anim": [
+    {
+     "t": 0,
+     "ease": "io",
+     "pos": [
+      0,
+      0,
+      10
+     ],
+     "rotY": 8,
+     "Torso": [
+      0,
+      0,
+      0
+     ],
+     "LeftArm": [
+      -4,
+      0,
+      1
+     ],
+     "RightArm": [
+      -4,
+      0,
+      -1
+     ],
+     "LeftLeg": [
+      0,
+      0,
+      0
+     ],
+     "RightLeg": [
+      0,
+      0,
+      0
+     ],
+     "Head": [
+      0,
+      0,
+      0
+     ],
+     "hip": 0
+    }
+   ],
+   "suit": true
+  }
+ ],
+ "walkers": [],
+ "impacts": [
+  {
+   "t": -0.3,
+   "kind": "smash",
+   "pos": [
+    3.4,
+    1,
+    5
+   ],
+   "size": 1.5,
+   "colors": [
+    "#c96a4a",
+    "#c96a4a",
+    "#d8a35c",
+    "#8f5a4c",
+    "#fbf6ea"
+   ],
+   "dust": "#b4ccff",
+   "seed": 9,
+   "crack": 0,
+   "fx": "#c0d4ff",
+   "shape": "brick",
+   "chunks": 60,
+   "chunkSize": 0.6,
+   "star": 0,
+   "ring": 0,
+   "shake": 0
+  },
+  {
+   "t": 0.45,
+   "kind": "step",
+   "pos": [
+    0.1,
+    6.6,
+    10.1
+   ],
+   "size": 0.5,
+   "colors": [
+    "#c96a4a",
+    "#c96a4a",
+    "#d8a35c",
+    "#8f5a4c",
+    "#fbf6ea"
+   ],
+   "dust": "#b4ccff",
+   "seed": 2,
+   "crack": 0,
+   "fx": "#c0d4ff",
+   "shape": "brick",
+   "chunks": 4,
+   "dustN": 5,
+   "chunkSize": 0.5,
+   "floor": 0,
+   "shake": 0
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     0.8,
+     4.3,
+     17.5
+    ],
+    "target": [
+     0,
+     4.0,
+     10
+    ],
+    "fov": 42
+   },
+   {
+    "t": 1.0,
+    "pos": [
+     0.5,
+     4.3,
+     16.6
+    ],
+    "target": [
+     0,
+     4.0,
+     10
+    ],
+    "fov": 42,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.12,
+  "bokeh": 0
+ }
+}

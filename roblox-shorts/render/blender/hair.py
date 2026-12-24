@@ -7,6 +7,7 @@ import bmesh, r6
 STYLES = {  # low volume, no shelf: every layer reaches nearly the same hairline, so the hair reads as one shape
     "swept": dict(crown=(-.12, .16), sweep=.7, lift=.2, layers=((11, .0, .03, (.2, -.26, -.5), .0), (9, .0, .05, (.2, -.2, -.46), .5), (7, .0, .07, (.22, -.16, -.4), .0)), flare=.0),
     "curtain": dict(crown=(0, .02), sweep=.0, lift=.17, part=True, layers=((11, .0, .035, (.24, -.34, -.54), .0), (9, .0, .06, (.24, -.24, -.44), .5), (7, .0, .08, (.3, -.12, -.34), .0)), flare=.0),
+    "bob": dict(crown=(.08, .06), sweep=.25, lift=.18, layers=((13, .0, .05, (.22, -.62, -.7), .0), (11, .0, .08, (.22, -.56, -.66), .5), (8, .0, .1, (.26, -.44, -.58), .0)), flare=.05),
     "wolf": dict(crown=(.1, .2), sweep=-.5, lift=.2, layers=((11, .0, .03, (.2, -.3, -.6), .0), (9, .0, .05, (.2, -.24, -.54), .5), (7, .0, .07, (.22, -.2, -.48), .5)), flare=.02),
 }
 

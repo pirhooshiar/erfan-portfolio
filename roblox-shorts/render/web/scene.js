@@ -108,6 +108,13 @@ export const LOOKS = {
   // The Small Box (Christmas): the town square on Christmas Eve (warm gold), Frost Peak at dusk (8 PM, pink snow),
   // by moonlight (9 PM, the frozen lake), in the storm (cold bright blue, never black), lit up like a runway (neon),
   // and the herd lifting off under the northern lights
+  xmas_city: { // Christmas Eve in the dense city: clear blue moonlight from the side, warm windows and bulbs do the rest
+    sky: { top: '#0a1c5c', hor: '#4a62c0', sun: '#e6ecff', cloud: '#3a4c98', shadow: '#22306c' }, sunDisk: [0.25, 0.86, 0.45],
+    fog: ['#3a4f9c', 70, 360], exposure: 1.0,
+    sun: { color: '#bcd0ff', intensity: 2.3, dir: [-0.7, 0.66, 0.45] },
+    rim: { color: '#ffb45c', intensity: 2.2, dir: [0.6, 0.4, -0.7] },
+    hemi: { sky: '#6f88d8', ground: '#5a6cae', intensity: 0.7 }, env: 0.28, fill: 0.7,
+  },
   xmas_night: {
     sky: { top: '#0d1a48', hor: '#3a3f8e', sun: '#e6ecff', cloud: '#2a3a70', shadow: '#1a2450' }, sunDisk: [0.25, 0.86, 0.45],
     fog: ['#2a2f66', 60, 320], exposure: 1.1,

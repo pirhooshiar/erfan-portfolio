@@ -20,6 +20,7 @@ const STAR = tex((g, s) => {
   for (let i = 0; i < n; i++) { const a = (i / n) * 6.283 + hash(i, 5) * 0.3, L = s * (0.24 + 0.25 * hash(i, 6)), w = 0.1 + 0.07 * hash(i, 7), b = s * 0.07; g.beginPath(); g.moveTo(Math.cos(a - w * 3) * b, Math.sin(a - w * 3) * b); g.lineTo(Math.cos(a) * L, Math.sin(a) * L); g.lineTo(Math.cos(a + w * 3) * b, Math.sin(a + w * 3) * b); g.fill(); }
 });
 const RING = tex((g, s) => { const q = g.createRadialGradient(s / 2, s / 2, s * 0.36, s / 2, s / 2, s * 0.5); q.addColorStop(0, 'rgba(255,255,255,0)'); q.addColorStop(0.72, 'rgba(255,255,255,0.95)'); q.addColorStop(0.82, 'rgba(255,255,255,0.9)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(0, 0, s, s); }, 512);
+const FLAKE = tex((g, s) => { const q = g.createRadialGradient(s / 2, s / 2, s * 0.08, s / 2, s / 2, s * 0.48); q.addColorStop(0, '#fff'); q.addColorStop(0.55, 'rgba(255,255,255,0.95)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(0, 0, s, s); }, 64);
 const STREAK = tex((g, s) => { g.fillStyle = '#fff'; g.beginPath(); g.moveTo(s / 2, 0); g.quadraticCurveTo(s * 0.56, s * 0.6, s / 2, s); g.quadraticCurveTo(s * 0.44, s * 0.6, s / 2, 0); g.fill(); });
 const CRACK = tex((g, s) => {
   g.strokeStyle = '#1c1714'; g.lineCap = 'round'; g.lineJoin = 'round';
@@ -40,19 +41,21 @@ export const shakesOf = (list) => (list || []).filter((h) => h.shake !== 0).map(
 function makeGust(h) {
   const grp = new THREE.Group(), sd = h.seed ?? 1, H = (i, k) => hash(i + sd * 83, k), [px, py, pz] = h.pos, [bw, bh, bd] = h.box || [18, 6, 14], n = h.n ?? 1, V = new THREE.Vector3(...h.dir).normalize(), sp = h.speed ?? 20, col = h.color || '#dcc195', rot = h.rot ?? (V.x >= 0 ? -1 : 1) * (Math.PI / 2 - 0.06), P = [];
   const spr = (map, c) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map, color: c, transparent: true, depthWrite: false, opacity: 0 })); grp.add(s); return s; };
-  const add = (kind, i, o) => P.push({ o, kind, L: { sand: 0.95, line: 0.42, grain: 0.6, leaf: 1.2 }[kind] * (0.8 + 0.5 * H(i, 1)), ph: H(i, 2), x: (H(i, 3) - 0.5) * bw, z: (H(i, 4) - 0.5) * bd, y: H(i, 5), k: H(i, 6), r: H(i, 7) });
-  for (let i = 0; i < 34 * n; i++) add('sand', i, spr(CLOUDS[i % 4], col)); for (let i = 0; i < 16 * n; i++) add('line', i + 200, spr(STREAK, '#fffaf0')); for (let i = 0; i < 70 * n; i++) add('grain', i + 400, spr(STREAK, '#e8d2a6'));
+  const add = (kind, i, o) => P.push({ o, kind, L: { sand: 0.95, line: 0.42, grain: 0.6, leaf: 1.2, flake: 3.2 }[kind] * (0.8 + 0.5 * H(i, 1)), ph: H(i, 2), x: (H(i, 3) - 0.5) * bw, z: (H(i, 4) - 0.5) * bd, y: H(i, 5), k: H(i, 6), r: H(i, 7) });
+  if (h.snow) for (let i = 0; i < 420 * n; i++) add('flake', i + 1000, spr(FLAKE, '#ffffff')); // falling snow: the box is filled with small soft flakes, nothing else
+  else { for (let i = 0; i < 34 * n * (h.sand ?? 1); i++) add('sand', i, spr(CLOUDS[i % 4], col)); for (let i = 0; i < 16 * n; i++) add('line', i + 200, spr(STREAK, '#fffaf0')); for (let i = 0; i < 70 * n; i++) add('grain', i + 400, spr(STREAK, h.winter ? '#ffffff' : '#e8d2a6')); }
   const lm = ['#e8862e', '#d9a520', '#6fae3a'].map((c, i) => { const m = new THREE.MeshStandardMaterial({ color: c, roughness: 0.8, side: THREE.DoubleSide }); m.name = `leaf_${sd}_${i}`; return m; });
-  for (let i = 0; i < 16 * n; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.02, 0.19), lm[i % 3]); m.name = 'debris'; m.castShadow = true; grp.add(m); add('leaf', i + 700, m); }
+  if (!h.snow && !h.winter) for (let i = 0; i < 16 * n; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.02, 0.19), lm[i % 3]); m.name = 'debris'; m.castShadow = true; grp.add(m); add('leaf', i + 700, m); }
   grp.userData.update = (time) => {
     const t = time - h.t, env = clamp01(t / 0.25) * clamp01((h.dur - t) / 0.4);
     for (const p of P) {
       const c = (t + 5) / p.L + p.ph, u = c - Math.floor(c), cyc = Math.floor(c), trav = (u - 0.5) * p.L * sp * (0.8 + 0.4 * p.k), jx = (hash(cyc, p.ph * 90) - 0.5) * 3, fade = Math.min(1, u * 5, (1 - u) * 3) * env, o = p.o;
       const x = px + p.x + jx + V.x * trav, z = pz + (h.follow || 0) * t + (p.kind === 'line' ? -Math.abs(p.z) - 2 : p.z) + V.z * trav; // follow: the wind box travels with a runner (studs/s along z); lines stay behind so they never cross a face
       if (p.kind === 'leaf') { o.position.set(x, env > 0 ? 0.3 + p.y * bh * 0.7 + Math.sin(t * 7 + p.r * 9) * 0.5 : -50, z); o.rotation.set(t * (6 + 7 * p.k), p.r * 6 + t * 5, t * 4); o.scale.setScalar(Math.max(1e-4, fade)); continue; }
+      if (p.kind === 'flake') { const w = 0.2 + 0.22 * p.k; o.position.set(px + p.x + Math.sin(t * 1.3 + p.r * 9) * 0.5 + (u - 0.5) * 2.5, py + (0.5 - u) * bh, pz + p.z); o.scale.set(w, w, 1); o.material.opacity = 0.95 * Math.min(1, u * 8, (1 - u) * 8) * env; continue; }
       const sw = Math.sin(u * 5 + p.r * 6) * 0.35; let w, l, y, op, ro = rot;
       if (p.kind === 'sand') { w = (1.7 + 2.3 * p.k) * (0.6 + 0.7 * u); l = w * 0.62; y = 0.25 + l * 0.3 + p.y * 0.5; op = 0.78; ro = (p.r - 0.5) * 0.8 + u * 0.6; } else if (p.kind === 'line') { w = 0.2 + 0.16 * p.k; l = 3.5 + 4 * p.r; y = 0.6 + p.y * bh; op = 0.7; } else { w = 0.11; l = 0.4 + 0.5 * p.k; y = 0.15 + p.y * p.y * bh * 0.6; op = 0.9; }
-      o.position.set(x, y + (p.kind === 'line' ? sw : 0), z); o.scale.set(w, l, 1); o.userData.rot = ro; o.material.rotation = ro; o.material.opacity = op * fade;
+      o.position.set(x, py + y + (p.kind === 'line' ? sw : 0) + (py ? (p.y - 0.5) * bh * 0.8 + V.y * trav : 0), z); o.scale.set(w, l, 1); o.userData.rot = ro; o.material.rotation = ro; o.material.opacity = op * fade;
     }
   };
   return grp;
@@ -89,10 +92,10 @@ export function makeImpact(h) {
     const s = sprite(CLOUDS[i % 4], dc), a = (i + H(i, 20)) * 2.399, low = h.kind === 'stomp' || h.kind === 'step' ? H(i, 21) < 0.8 : H(i, 21) < 0.4;
     dust.push({ s, a, low, R: S * (low ? 2.2 + 2.6 * H(i, 22) : 0.6 + 1.5 * H(i, 22)) * (h.kind === 'step' ? 0.6 : 1), y: low ? 0.25 + 0.25 * H(i, 23) : 0.4 + 1.5 * H(i, 23), sz: S * (0.9 + 1.2 * H(i, 24)) * (h.kind === 'step' ? 0.6 : 1), L: 0.75 + 0.75 * H(i, 25), rot: (H(i, 26) - 0.5) * 1.6, d: 0.05 * H(i, 27) });
   }
-  const star = K.star ? sprite(STAR, h.flash || '#fffbe8', true) : null, ring = K.ring ? sprite(RING, '#ffffff', false) : null, flat = K.ring && h.kind !== 'punch' ? sprite(RING, '#fff6e4', false) : null, crack = (h.crack ?? K.crack) ? sprite(CRACK, '#ffffff', false) : null;
+  const star = K.star ? sprite(STAR, h.flash || h.fx || '#fffbe8', true) : null, ring = K.ring ? sprite(RING, h.fx || '#ffffff', false) : null, flat = K.ring && h.kind !== 'punch' ? sprite(RING, h.fx || '#fff6e4', false) : null, crack = (h.crack ?? K.crack) ? sprite(CRACK, '#ffffff', false) : null;
   if (flat) flat.userData.flat = true; if (crack) crack.userData.flat = true;
   for (const s of [star, ring, flat, crack]) if (s) s.userData.big = true;
-  const streaks = Array.from({ length: K.streaks }, (_, i) => { const s = sprite(STREAK, '#ffffff', false), a = (i / K.streaks) * 6.283 + H(i, 40) * 0.4; s.userData.dir = new THREE.Vector3(Math.cos(a), Math.sin(a) * (h.kind === 'stomp' ? Math.sign(Math.sin(a)) : 1), 0.15); return s; });
+  const streaks = Array.from({ length: K.streaks }, (_, i) => { const s = sprite(STREAK, h.fx || '#ffffff', false), a = (i / K.streaks) * 6.283 + H(i, 40) * 0.4; s.userData.dir = new THREE.Vector3(Math.cos(a), Math.sin(a) * (h.kind === 'stomp' ? Math.sign(Math.sin(a)) : 1), 0.15); return s; });
   grp.userData.update = (time) => {
     const t = time - h.t;
     for (const c of chunks) {

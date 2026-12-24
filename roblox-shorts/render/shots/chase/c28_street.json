@@ -1,0 +1,80 @@
+{
+ "name": "c28_street",
+ "duration": 1.3,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "chase/city",
+ "light": "xmas_city",
+ "ground": false,
+ "dress": false,
+ "saturation": 0.12,
+ "props": [],
+ "actors": [],
+ "walkers": [],
+ "impacts": [
+  {
+   "kind": "gust",
+   "t": -3,
+   "dur": 20,
+   "pos": [
+    0,
+    9,
+    -41.0
+   ],
+   "box": [
+    30,
+    24,
+    26
+   ],
+   "dir": [
+    0.35,
+    -1,
+    0.1
+   ],
+   "speed": 5,
+   "color": "#ffffff",
+   "n": 1.5,
+   "seed": 9,
+   "shake": 0,
+   "snow": true
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     0,
+     7.0,
+     0
+    ],
+    "target": [
+     0,
+     7.0,
+     -40
+    ],
+    "fov": 58
+   },
+   {
+    "t": 1.3,
+    "pos": [
+     0,
+     9.5,
+     -22
+    ],
+    "target": [
+     0,
+     9.0,
+     -60
+    ],
+    "fov": 58,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.12,
+  "bokeh": 0
+ }
+}

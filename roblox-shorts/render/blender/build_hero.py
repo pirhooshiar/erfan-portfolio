@@ -9,6 +9,11 @@ OUT = os.path.join(HERE, "..", "assets", "hero"); os.makedirs(OUT, exist_ok=True
 LOOKS = {  # last = hair style; hair, hair tip, jacket, panel, trim, pants, boots, sole, light
     "storm": ("#222c58", "#3a56a8", "#1d2747", "#2f4a9c", "#dfe9ff", "#1d2438", "#e9eefb", "#1b2ad0", "#19d3ff", "swept"),
     "ember": ("#4a2a1e", "#8a4a2a", "#c81e2c", "#6e0f1c", "#fff3e0", "#20222c", "#f3efe8", "#c81e2c", "#ffb020", "wolf"),
+    "mayor": ("#c9cfdb", "#f2f5fb", "#22306e", "#16204a", "#ffd98a", "#1b2036", "#2a2430", "#c9962e", "#ffc13a", "swept"),
+    "dad": ("#5b3a24", "#8a5c38", "#1f6b4a", "#12442f", "#fff3e0", "#3a3028", "#efe6d6", "#8a5a34", "#7dff9a", "swept"),
+    "mom": ("#1c1a26", "#4a3f66", "#f0e4d2", "#1f8f94", "#1f8f94", "#26344e", "#f3efe8", "#1f8f94", "#35e6e0", "bob"),
+    "mia": ("#6a3320", "#a85a34", "#7a3fd0", "#4a2290", "#f3eaff", "#252038", "#f3efe8", "#7a3fd0", "#d28aff", "bob"),
+    "theo": ("#1d2130", "#3a4668", "#e88a1e", "#8a4a10", "#fff3e0", "#2a2e3c", "#f3efe8", "#e88a1e", "#ffe04a", "wolf"),
 }
 
 
@@ -67,7 +72,7 @@ def kit(L):
 
 
 if __name__ == "__main__":
-    for L in LOOKS:
+    for L in sys.argv[1:] or LOOKS:
         for nm in ("hair", "torso", "arm", "leg"):
             r6.reset(); root = r6.empty(nm); kit(L)[nm](root)
             B.join_by_material(root); p = os.path.join(OUT, f"{L}_{nm}.glb"); r6.export(p); print(L, nm, os.path.getsize(p) // 1024, "KB")

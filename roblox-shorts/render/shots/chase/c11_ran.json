@@ -1,0 +1,1675 @@
+{
+ "name": "c11_ran",
+ "duration": 1.05,
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "set": "chase/city",
+ "light": "xmas_city",
+ "ground": false,
+ "dress": false,
+ "saturation": 0.12,
+ "props": [
+  {
+   "id": "kai_0",
+   "asset": "hero/ember_hair",
+   "free": true,
+   "hold": "kai.Head",
+   "grip": [
+    0,
+    0.6,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "kai_1",
+   "asset": "hero/ember_torso",
+   "free": true,
+   "hold": "kai.Torso",
+   "grip": [
+    0,
+    0,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "kai_2",
+   "asset": "hero/ember_arm",
+   "free": true,
+   "hold": "kai.LeftArm",
+   "grip": [
+    -0.13,
+    -0.45,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "kai_3",
+   "asset": "hero/ember_arm",
+   "free": true,
+   "hold": "kai.RightArm",
+   "grip": [
+    0.13,
+    -0.45,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "kai_4",
+   "asset": "hero/ember_leg",
+   "free": true,
+   "hold": "kai.LeftLeg",
+   "grip": [
+    0,
+    -0.9,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "kai_5",
+   "asset": "hero/ember_leg",
+   "free": true,
+   "hold": "kai.RightLeg",
+   "grip": [
+    0,
+    -0.9,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "cold_0",
+   "asset": "chase/ice_head",
+   "free": true,
+   "hold": "cold.Head",
+   "grip": [
+    0,
+    0.58,
+    -0.05
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1.08
+  },
+  {
+   "id": "cold_1",
+   "asset": "chase/ice_torso",
+   "free": true,
+   "hold": "cold.Torso",
+   "grip": [
+    0,
+    0,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "cold_2",
+   "asset": "chase/ice_arm",
+   "free": true,
+   "hold": "cold.LeftArm",
+   "grip": [
+    0.3,
+    0,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "cold_3",
+   "asset": "chase/ice_arm",
+   "free": true,
+   "hold": "cold.RightArm",
+   "grip": [
+    -0.3,
+    0,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "cold_4",
+   "asset": "chase/ice_leg",
+   "free": true,
+   "hold": "cold.LeftLeg",
+   "grip": [
+    0.12,
+    -1,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  },
+  {
+   "id": "cold_5",
+   "asset": "chase/ice_leg",
+   "free": true,
+   "hold": "cold.RightLeg",
+   "grip": [
+    -0.12,
+    -1,
+    0
+   ],
+   "gripRot": [
+    0,
+    0,
+    0
+   ],
+   "size": 1
+  }
+ ],
+ "actors": [
+  {
+   "id": "kai",
+   "asset": "cast/bvg/bvg_kai",
+   "wear": {
+    "skin": "#e9b48f",
+    "hair": "#eef0f4",
+    "hairTip": "#bcd6ff",
+    "hairRough": 0.7,
+    "acc": "#2f6bff",
+    "acc2": "#0d1430",
+    "top": {
+     "style": "tee",
+     "color": "#2f8bff",
+     "trim": "#1f6be0"
+    },
+    "pants": {
+     "style": "baggy",
+     "color": "#1b2238",
+     "hem": "#161c30"
+    },
+    "shoes": {
+     "color": "#2f6bff",
+     "sole": "#f6f6fa",
+     "toe": "#4f8bff",
+     "stripe": "#ffffff",
+     "lace": "#ffffff"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#2a4a8a",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    0,
+    0,
+    -4
+   ],
+   "rotY": 0,
+   "blink": true,
+   "idle": 0.9,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "gasp"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 0
+    }
+   ],
+   "anim": [
+    {
+     "t": 0.0,
+     "ease": "in",
+     "pos": [
+      0.0,
+      0,
+      -4.0
+     ],
+     "rotY": 0,
+     "Torso": [
+      21,
+      9,
+      -3
+     ],
+     "LeftArm": [
+      58,
+      0,
+      9
+     ],
+     "RightArm": [
+      -82,
+      0,
+      -9
+     ],
+     "LeftLeg": [
+      -46,
+      0,
+      1
+     ],
+     "RightLeg": [
+      46,
+      0,
+      -1
+     ],
+     "Head": [
+      -17,
+      -8,
+      2
+     ],
+     "hip": 0.2
+    },
+    {
+     "t": 0.085,
+     "ease": "out",
+     "pos": [
+      0.0532660821095465,
+      0.5,
+      -2.895
+     ],
+     "rotY": 0,
+     "Torso": [
+      15,
+      0,
+      0
+     ],
+     "LeftArm": [
+      -14,
+      0,
+      15
+     ],
+     "RightArm": [
+      -14,
+      0,
+      -15
+     ],
+     "LeftLeg": [
+      10,
+      0,
+      1
+     ],
+     "RightLeg": [
+      -10,
+      0,
+      -1
+     ],
+     "Head": [
+      -12,
+      0,
+      0
+     ],
+     "hip": 0
+    },
+    {
+     "t": 0.17,
+     "ease": "in",
+     "pos": [
+      0.10483948853481877,
+      0,
+      -1.79
+     ],
+     "rotY": 0,
+     "Torso": [
+      21,
+      -9,
+      3
+     ],
+     "LeftArm": [
+      -82,
+      0,
+      9
+     ],
+     "RightArm": [
+      58,
+      0,
+      -9
+     ],
+     "LeftLeg": [
+      46,
+      0,
+      1
+     ],
+     "RightLeg": [
+      -46,
+      0,
+      -1
+     ],
+     "Head": [
+      -17,
+      8,
+      -2
+     ],
+     "hip": 0.2
+    },
+    {
+     "t": 0.255,
+     "ease": "out",
+     "pos": [
+      0.1530813329985847,
+      0.5,
+      -0.685
+     ],
+     "rotY": 0,
+     "Torso": [
+      15,
+      0,
+      0
+     ],
+     "LeftArm": [
+      -14,
+      0,
+      15
+     ],
+     "RightArm": [
+      -14,
+      0,
+      -15
+     ],
+     "LeftLeg": [
+      -10,
+      0,
+      1
+     ],
+     "RightLeg": [
+      10,
+      0,
+      -1
+     ],
+     "Head": [
+      -12,
+      0,
+      0
+     ],
+     "hip": 0
+    },
+    {
+     "t": 0.34,
+     "ease": "in",
+     "pos": [
+      0.196458598731929,
+      0,
+      0.41999999999999993
+     ],
+     "rotY": 0,
+     "Torso": [
+      21,
+      9,
+      -3
+     ],
+     "LeftArm": [
+      58,
+      0,
+      9
+     ],
+     "RightArm": [
+      -82,
+      0,
+      -9
+     ],
+     "LeftLeg": [
+      -46,
+      0,
+      1
+     ],
+     "RightLeg": [
+      46,
+      0,
+      -1
+     ],
+     "Head": [
+      -17,
+      -8,
+      2
+     ],
+     "hip": 0.2
+    },
+    {
+     "t": 0.42500000000000004,
+     "ease": "out",
+     "pos": [
+      0.2335928542818656,
+      0.5,
+      1.5250000000000004
+     ],
+     "rotY": 0,
+     "Torso": [
+      15,
+      0,
+      0
+     ],
+     "LeftArm": [
+      -14,
+      0,
+      15
+     ],
+     "RightArm": [
+      -14,
+      0,
+      -15
+     ],
+     "LeftLeg": [
+      10,
+      0,
+      1
+     ],
+     "RightLeg": [
+      -10,
+      0,
+      -1
+     ],
+     "Head": [
+      -12,
+      0,
+      0
+     ],
+     "hip": 0
+    },
+    {
+     "t": 0.51,
+     "ease": "in",
+     "pos": [
+      0.2633040569470422,
+      0,
+      2.63
+     ],
+     "rotY": 0,
+     "Torso": [
+      21,
+      -9,
+      3
+     ],
+     "LeftArm": [
+      -82,
+      0,
+      9
+     ],
+     "RightArm": [
+      58,
+      0,
+      -9
+     ],
+     "LeftLeg": [
+      46,
+      0,
+      1
+     ],
+     "RightLeg": [
+      -46,
+      0,
+      -1
+     ],
+     "Head": [
+      -17,
+      8,
+      -2
+     ],
+     "hip": 0.2
+    },
+    {
+     "t": 0.5950000000000001,
+     "ease": "out",
+     "pos": [
+      0.28464805186736486,
+      0.5,
+      3.735000000000001
+     ],
+     "rotY": 0,
+     "Torso": [
+      15,
+      0,
+      0
+     ],
+     "LeftArm": [
+      -14,
+      0,
+      15
+     ],
+     "RightArm": [
+      -14,
+      0,
+      -15
+     ],
+     "LeftLeg": [
+      -10,
+      0,
+      1
+     ],
+     "RightLeg": [
+      10,
+      0,
+      -1
+     ],
+     "Head": [
+      -12,
+      0,
+      0
+     ],
+     "hip": 0
+    },
+    {
+     "t": 0.68,
+     "ease": "in",
+     "pos": [
+      0.29694657513123973,
+      0,
+      4.84
+     ],
+     "rotY": 0,
+     "Torso": [
+      21,
+      9,
+      -3
+     ],
+     "LeftArm": [
+      58,
+      0,
+      9
+     ],
+     "RightArm": [
+      -82,
+      0,
+      -9
+     ],
+     "LeftLeg": [
+      -46,
+      0,
+      1
+     ],
+     "RightLeg": [
+      46,
+      0,
+      -1
+     ],
+     "Head": [
+      -17,
+      -8,
+      2
+     ],
+     "hip": 0.2
+    },
+    {
+     "t": 0.765,
+     "ease": "out",
+     "pos": [
+      0.2998088074695036,
+      0.5,
+      5.945
+     ],
+     "rotY": 0,
+     "Torso": [
+      15,
+      0,
+      0
+     ],
+     "LeftArm": [
+      -14,
+      0,
+      15
+     ],
+     "RightArm": [
+      -14,
+      0,
+      -15
+     ],
+     "LeftLeg": [
+      10,
+      0,
+      1
+     ],
+     "RightLeg": [
+      -10,
+      0,
+      -1
+     ],
+     "Head": [
+      -12,
+      0,
+      0
+     ],
+     "hip": 0
+    },
+    {
+     "t": 0.8500000000000001,
+     "ease": "in",
+     "pos": [
+      0.29314379360837145,
+      0,
+      7.050000000000001
+     ],
+     "rotY": 0,
+     "Torso": [
+      21,
+      -9,
+      3
+     ],
+     "LeftArm": [
+      -82,
+      0,
+      9
+     ],
+     "RightArm": [
+      58,
+      0,
+      -9
+     ],
+     "LeftLeg": [
+      46,
+      0,
+      1
+     ],
+     "RightLeg": [
+      -46,
+      0,
+      -1
+     ],
+     "Head": [
+      -17,
+      8,
+      -2
+     ],
+     "hip": 0.2
+    },
+    {
+     "t": 0.935,
+     "ease": "out",
+     "pos": [
+      0.27716333262243814,
+      0.5,
+      8.155000000000001
+     ],
+     "rotY": 0,
+     "Torso": [
+      15,
+      0,
+      0
+     ],
+     "LeftArm": [
+      -14,
+      0,
+      15
+     ],
+     "RightArm": [
+      -14,
+      0,
+      -15
+     ],
+     "LeftLeg": [
+      -10,
+      0,
+      1
+     ],
+     "RightLeg": [
+      10,
+      0,
+      -1
+     ],
+     "Head": [
+      -12,
+      0,
+      0
+     ],
+     "hip": 0
+    },
+    {
+     "t": 1.02,
+     "ease": "in",
+     "pos": [
+      0.2523752474388479,
+      0,
+      9.26
+     ],
+     "rotY": 0,
+     "Torso": [
+      21,
+      9,
+      -3
+     ],
+     "LeftArm": [
+      58,
+      0,
+      9
+     ],
+     "RightArm": [
+      -82,
+      0,
+      -9
+     ],
+     "LeftLeg": [
+      -46,
+      0,
+      1
+     ],
+     "RightLeg": [
+      46,
+      0,
+      -1
+     ],
+     "Head": [
+      -17,
+      -8,
+      2
+     ],
+     "hip": 0.2
+    },
+    {
+     "t": 1.105,
+     "ease": "out",
+     "pos": [
+      0.21956724737257732,
+      0.5,
+      10.365
+     ],
+     "rotY": 0,
+     "Torso": [
+      15,
+      0,
+      0
+     ],
+     "LeftArm": [
+      -14,
+      0,
+      15
+     ],
+     "RightArm": [
+      -14,
+      0,
+      -15
+     ],
+     "LeftLeg": [
+      10,
+      0,
+      1
+     ],
+     "RightLeg": [
+      -10,
+      0,
+      -1
+     ],
+     "Head": [
+      -12,
+      0,
+      0
+     ],
+     "hip": 0
+    },
+    {
+     "t": 1.1900000000000002,
+     "ease": "in",
+     "pos": [
+      0.17978189650497958,
+      0,
+      11.470000000000002
+     ],
+     "rotY": 0,
+     "Torso": [
+      21,
+      -9,
+      3
+     ],
+     "LeftArm": [
+      -82,
+      0,
+      9
+     ],
+     "RightArm": [
+      58,
+      0,
+      -9
+     ],
+     "LeftLeg": [
+      46,
+      0,
+      1
+     ],
+     "RightLeg": [
+      -46,
+      0,
+      -1
+     ],
+     "Head": [
+      -17,
+      8,
+      -2
+     ],
+     "hip": 0.2
+    },
+    {
+     "t": 1.2750000000000001,
+     "ease": "out",
+     "pos": [
+      0.13428348335394164,
+      0.5,
+      12.575000000000003
+     ],
+     "rotY": 0,
+     "Torso": [
+      15,
+      0,
+      0
+     ],
+     "LeftArm": [
+      -14,
+      0,
+      15
+     ],
+     "RightArm": [
+      -14,
+      0,
+      -15
+     ],
+     "LeftLeg": [
+      -10,
+      0,
+      1
+     ],
+     "RightLeg": [
+      10,
+      0,
+      -1
+     ],
+     "Head": [
+      -12,
+      0,
+      0
+     ],
+     "hip": 0
+    }
+   ],
+   "suit": true
+  },
+  {
+   "id": "cold",
+   "asset": "cast/bvg/bvg_kai",
+   "wear": {
+    "skin": "#565d6b",
+    "hair": "#565d6b",
+    "hairTip": "#565d6b",
+    "hairRough": 0.7,
+    "acc": "#565d6b",
+    "acc2": "#565d6b",
+    "top": {
+     "style": "tee",
+     "color": "#565d6b",
+     "trim": "#565d6b"
+    },
+    "pants": {
+     "style": "slacks",
+     "color": "#565d6b"
+    },
+    "shoes": {
+     "color": "#565d6b",
+     "sole": "#565d6b",
+     "toe": "#565d6b",
+     "stripe": "#565d6b",
+     "lace": "#565d6b"
+    },
+    "face": {
+     "anime": true,
+     "iris": "#2a4a8a",
+     "freckles": false,
+     "lashes": false
+    }
+   },
+   "pos": [
+    3.4,
+    0,
+    -20
+   ],
+   "rotY": 0,
+   "blink": false,
+   "idle": 0,
+   "poses": [
+    {
+     "t": 0,
+     "pose": "stand"
+    }
+   ],
+   "faces": [
+    {
+     "t": 0,
+     "face": "neutral"
+    }
+   ],
+   "look": [
+    {
+     "t": 0,
+     "yaw": 0,
+     "pitch": 0
+    }
+   ],
+   "move": [
+    {
+     "t": 0,
+     "pos": [
+      3.4,
+      0,
+      -20
+     ],
+     "rotY": 0
+    }
+   ],
+   "scale": 2.3,
+   "rigOnly": true,
+   "breath": 1.2,
+   "legLen": 3,
+   "hairMotion": false,
+   "shadow": false,
+   "anim": [
+    {
+     "t": 0.0,
+     "ease": "io",
+     "pos": [
+      3.4,
+      2.3,
+      -20.0
+     ],
+     "rotY": 0,
+     "Torso": [
+      16,
+      -12,
+      0
+     ],
+     "LeftArm": [
+      -64,
+      0,
+      24
+     ],
+     "RightArm": [
+      24,
+      0,
+      -24
+     ],
+     "LeftLeg": [
+      32,
+      0,
+      5
+     ],
+     "RightLeg": [
+      -32,
+      0,
+      -5
+     ],
+     "Head": [
+      2,
+      8,
+      0
+     ],
+     "hip": 0.35
+    },
+    {
+     "t": 0.36,
+     "ease": "slam",
+     "pos": [
+      3.4,
+      2.3,
+      -13.52
+     ],
+     "rotY": 0,
+     "Torso": [
+      16,
+      12,
+      0
+     ],
+     "LeftArm": [
+      24,
+      0,
+      24
+     ],
+     "RightArm": [
+      -64,
+      0,
+      -24
+     ],
+     "LeftLeg": [
+      -32,
+      0,
+      5
+     ],
+     "RightLeg": [
+      32,
+      0,
+      -5
+     ],
+     "Head": [
+      2,
+      -8,
+      0
+     ],
+     "hip": 0.35
+    },
+    {
+     "t": 0.72,
+     "ease": "slam",
+     "pos": [
+      3.4,
+      2.3,
+      -7.040000000000001
+     ],
+     "rotY": 0,
+     "Torso": [
+      16,
+      -12,
+      0
+     ],
+     "LeftArm": [
+      -64,
+      0,
+      24
+     ],
+     "RightArm": [
+      24,
+      0,
+      -24
+     ],
+     "LeftLeg": [
+      32,
+      0,
+      5
+     ],
+     "RightLeg": [
+      -32,
+      0,
+      -5
+     ],
+     "Head": [
+      2,
+      8,
+      0
+     ],
+     "hip": 0.35
+    },
+    {
+     "t": 1.08,
+     "ease": "slam",
+     "pos": [
+      3.4,
+      2.3,
+      -0.5599999999999987
+     ],
+     "rotY": 0,
+     "Torso": [
+      16,
+      12,
+      0
+     ],
+     "LeftArm": [
+      24,
+      0,
+      24
+     ],
+     "RightArm": [
+      -64,
+      0,
+      -24
+     ],
+     "LeftLeg": [
+      -32,
+      0,
+      5
+     ],
+     "RightLeg": [
+      32,
+      0,
+      -5
+     ],
+     "Head": [
+      2,
+      -8,
+      0
+     ],
+     "hip": 0.35
+    },
+    {
+     "t": 1.44,
+     "ease": "slam",
+     "pos": [
+      3.4,
+      2.3,
+      5.919999999999998
+     ],
+     "rotY": 0,
+     "Torso": [
+      16,
+      -12,
+      0
+     ],
+     "LeftArm": [
+      -64,
+      0,
+      24
+     ],
+     "RightArm": [
+      24,
+      0,
+      -24
+     ],
+     "LeftLeg": [
+      32,
+      0,
+      5
+     ],
+     "RightLeg": [
+      -32,
+      0,
+      -5
+     ],
+     "Head": [
+      2,
+      8,
+      0
+     ],
+     "hip": 0.35
+    },
+    {
+     "t": 1.7999999999999998,
+     "ease": "slam",
+     "pos": [
+      3.4,
+      2.3,
+      12.399999999999999
+     ],
+     "rotY": 0,
+     "Torso": [
+      16,
+      12,
+      0
+     ],
+     "LeftArm": [
+      24,
+      0,
+      24
+     ],
+     "RightArm": [
+      -64,
+      0,
+      -24
+     ],
+     "LeftLeg": [
+      -32,
+      0,
+      5
+     ],
+     "RightLeg": [
+      32,
+      0,
+      -5
+     ],
+     "Head": [
+      2,
+      -8,
+      0
+     ],
+     "hip": 0.35
+    }
+   ]
+  }
+ ],
+ "walkers": [],
+ "impacts": [
+  {
+   "t": 0.0,
+   "kind": "step",
+   "pos": [
+    -0.45,
+    0.2,
+    -3.1
+   ],
+   "size": 0.95,
+   "colors": [
+    "#f4f9ff",
+    "#cfe2fb",
+    "#a9c6f0"
+   ],
+   "dust": "#b4ccff",
+   "seed": 20,
+   "crack": 0,
+   "fx": "#c0d4ff",
+   "dustN": 13,
+   "chunks": 6,
+   "dir": [
+    0.35,
+    0.25,
+    -1
+   ],
+   "shake": 0.05
+  },
+  {
+   "t": 0.17,
+   "kind": "step",
+   "pos": [
+    0.5548394885348188,
+    0.2,
+    -0.89
+   ],
+   "size": 0.95,
+   "colors": [
+    "#f4f9ff",
+    "#cfe2fb",
+    "#a9c6f0"
+   ],
+   "dust": "#b4ccff",
+   "seed": 22,
+   "crack": 0,
+   "fx": "#c0d4ff",
+   "dustN": 13,
+   "chunks": 6,
+   "dir": [
+    0.35,
+    0.25,
+    -1
+   ],
+   "shake": 0.05
+  },
+  {
+   "t": 0.34,
+   "kind": "step",
+   "pos": [
+    -0.253541401268071,
+    0.2,
+    1.3199999999999998
+   ],
+   "size": 0.95,
+   "colors": [
+    "#f4f9ff",
+    "#cfe2fb",
+    "#a9c6f0"
+   ],
+   "dust": "#b4ccff",
+   "seed": 24,
+   "crack": 0,
+   "fx": "#c0d4ff",
+   "dustN": 13,
+   "chunks": 6,
+   "dir": [
+    0.35,
+    0.25,
+    -1
+   ],
+   "shake": 0.05
+  },
+  {
+   "t": 0.51,
+   "kind": "step",
+   "pos": [
+    0.7133040569470421,
+    0.2,
+    3.53
+   ],
+   "size": 0.95,
+   "colors": [
+    "#f4f9ff",
+    "#cfe2fb",
+    "#a9c6f0"
+   ],
+   "dust": "#b4ccff",
+   "seed": 26,
+   "crack": 0,
+   "fx": "#c0d4ff",
+   "dustN": 13,
+   "chunks": 6,
+   "dir": [
+    0.35,
+    0.25,
+    -1
+   ],
+   "shake": 0.05
+  },
+  {
+   "t": 0.68,
+   "kind": "step",
+   "pos": [
+    -0.15305342486876028,
+    0.2,
+    5.74
+   ],
+   "size": 0.95,
+   "colors": [
+    "#f4f9ff",
+    "#cfe2fb",
+    "#a9c6f0"
+   ],
+   "dust": "#b4ccff",
+   "seed": 28,
+   "crack": 0,
+   "fx": "#c0d4ff",
+   "dustN": 13,
+   "chunks": 6,
+   "dir": [
+    0.35,
+    0.25,
+    -1
+   ],
+   "shake": 0.05
+  },
+  {
+   "t": 0.85,
+   "kind": "step",
+   "pos": [
+    0.7431437936083715,
+    0.2,
+    7.950000000000001
+   ],
+   "size": 0.95,
+   "colors": [
+    "#f4f9ff",
+    "#cfe2fb",
+    "#a9c6f0"
+   ],
+   "dust": "#b4ccff",
+   "seed": 30,
+   "crack": 0,
+   "fx": "#c0d4ff",
+   "dustN": 13,
+   "chunks": 6,
+   "dir": [
+    0.35,
+    0.25,
+    -1
+   ],
+   "shake": 0.05
+  },
+  {
+   "t": 1.02,
+   "kind": "step",
+   "pos": [
+    -0.19762475256115208,
+    0.2,
+    10.16
+   ],
+   "size": 0.95,
+   "colors": [
+    "#f4f9ff",
+    "#cfe2fb",
+    "#a9c6f0"
+   ],
+   "dust": "#b4ccff",
+   "seed": 32,
+   "crack": 0,
+   "fx": "#c0d4ff",
+   "dustN": 13,
+   "chunks": 6,
+   "dir": [
+    0.35,
+    0.25,
+    -1
+   ],
+   "shake": 0.05
+  },
+  {
+   "t": 1.19,
+   "kind": "step",
+   "pos": [
+    0.6297818965049796,
+    0.2,
+    12.370000000000003
+   ],
+   "size": 0.95,
+   "colors": [
+    "#f4f9ff",
+    "#cfe2fb",
+    "#a9c6f0"
+   ],
+   "dust": "#b4ccff",
+   "seed": 34,
+   "crack": 0,
+   "fx": "#c0d4ff",
+   "dustN": 13,
+   "chunks": 6,
+   "dir": [
+    0.35,
+    0.25,
+    -1
+   ],
+   "shake": 0.05
+  },
+  {
+   "t": 0.36,
+   "kind": "stomp",
+   "pos": [
+    1.4,
+    0.4,
+    -11.52
+   ],
+   "size": 1.7,
+   "colors": [
+    "#f4f9ff",
+    "#cfe2fb",
+    "#a9c6f0"
+   ],
+   "dust": "#b4ccff",
+   "seed": 81,
+   "crack": 0,
+   "fx": "#c0d4ff",
+   "spread": [
+    5,
+    0.3,
+    4
+   ],
+   "shake": 0.3
+  },
+  {
+   "t": 0.72,
+   "kind": "stomp",
+   "pos": [
+    5.4,
+    0.4,
+    -5.040000000000001
+   ],
+   "size": 1.7,
+   "colors": [
+    "#f4f9ff",
+    "#cfe2fb",
+    "#a9c6f0"
+   ],
+   "dust": "#b4ccff",
+   "seed": 82,
+   "crack": 0,
+   "fx": "#c0d4ff",
+   "spread": [
+    5,
+    0.3,
+    4
+   ],
+   "shake": 0.3
+  },
+  {
+   "t": 1.08,
+   "kind": "stomp",
+   "pos": [
+    1.4,
+    0.4,
+    1.4400000000000013
+   ],
+   "size": 1.7,
+   "colors": [
+    "#f4f9ff",
+    "#cfe2fb",
+    "#a9c6f0"
+   ],
+   "dust": "#b4ccff",
+   "seed": 83,
+   "crack": 0,
+   "fx": "#c0d4ff",
+   "spread": [
+    5,
+    0.3,
+    4
+   ],
+   "shake": 0.3
+  },
+  {
+   "t": 1.44,
+   "kind": "stomp",
+   "pos": [
+    5.4,
+    0.4,
+    7.919999999999998
+   ],
+   "size": 1.7,
+   "colors": [
+    "#f4f9ff",
+    "#cfe2fb",
+    "#a9c6f0"
+   ],
+   "dust": "#b4ccff",
+   "seed": 84,
+   "crack": 0,
+   "fx": "#c0d4ff",
+   "spread": [
+    5,
+    0.3,
+    4
+   ],
+   "shake": 0.3
+  },
+  {
+   "t": 1.8,
+   "kind": "stomp",
+   "pos": [
+    1.4,
+    0.4,
+    14.399999999999999
+   ],
+   "size": 1.7,
+   "colors": [
+    "#f4f9ff",
+    "#cfe2fb",
+    "#a9c6f0"
+   ],
+   "dust": "#b4ccff",
+   "seed": 85,
+   "crack": 0,
+   "fx": "#c0d4ff",
+   "spread": [
+    5,
+    0.3,
+    4
+   ],
+   "shake": 0.3
+  },
+  {
+   "kind": "gust",
+   "t": -1,
+   "dur": 9,
+   "pos": [
+    0,
+    0,
+    -25
+   ],
+   "box": [
+    24,
+    9,
+    18
+   ],
+   "dir": [
+    1,
+    0,
+    0.05
+   ],
+   "speed": 22,
+   "color": "#b4ccff",
+   "n": 2.2,
+   "seed": 4,
+   "shake": 0,
+   "winter": true,
+   "follow": 13
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "pos": [
+     -7.5,
+     1.6,
+     8
+    ],
+    "target": [
+     0.8,
+     5.0,
+     -5
+    ],
+    "fov": 54
+   },
+   {
+    "t": 1.05,
+    "pos": [
+     -6.5,
+     1.5,
+     19
+    ],
+    "target": [
+     0.8,
+     4.6,
+     8
+    ],
+    "fov": 54,
+    "ease": "inOutSine"
+   }
+  ],
+  "handheld": 0.12,
+  "bokeh": 0
+ }
+}
