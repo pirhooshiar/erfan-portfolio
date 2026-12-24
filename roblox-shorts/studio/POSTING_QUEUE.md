@@ -13,7 +13,7 @@ Rule: post the next ready video when the last one slows down (a few hours in is 
 | 5 | ep14 Our Door Says Four (2:20 length test) | Script waits on owner OK (2 line changes) | Then stills, storyboard, clips. |
 | 6 | ep10 Every Lie Part 2 | Storyboard waits on owner OK (~126 credits) | |
 | 7 | Losers Turn Into Chickens (challenge, 24 h ending) | READY, owner posts Dec 24 | Title: Roblox Boys vs Girls War 🐔 Losers Turn Into Chickens! A results video is owed after 24 h. |
-| 8 | The Cutter (1:57 story) | Rendered Dec 24, final checks running | Script `scripts/2026-12-24/cutter.md`. |
+| 8 | The Cutter (1:57 story) | READY, owner posts | Title: In This Town, the Cutter Stops at My Window Every Night ✂️. Script `scripts/2026-12-24/cutter.md`. |
 
 Already posted: Channel Nine (owner confirmed Dec 24), ep01–ep07, ep13 United (and re-upload), Week 1 compilation (long-form).
 Weekly: Saturday compilation (`strategy/longform_playbook.md`).
