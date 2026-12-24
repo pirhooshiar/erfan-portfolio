@@ -604,8 +604,8 @@ def style_materials(overrides, winter_ext):
             nt = m.node_tree; geo = nt.nodes.new("ShaderNodeNewGeometry"); sp = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(geo.outputs["Position"], sp.inputs[0])
             nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = .22; nz.inputs["Detail"].default_value = 0; nt.links.new(geo.outputs["Position"], nz.inputs["Vector"]); cr = nt.nodes.new("ShaderNodeValToRGB"); E = cr.color_ramp.elements
             lit = b.inputs["Emission Strength"].default_value > .5
-            E[0].position, E[1].position = .3, .7; E[0].color = (*_srgb("#ffa640" if lit else "#14224a"), 1); E[1].color = (*_srgb("#ffdc98" if lit else "#2c4478"), 1)
-            nt.links.new(nz.outputs["Fac"], cr.inputs["Fac"]); nt.links.new(cr.outputs["Color"], b.inputs["Emission Color"]); nt.links.new(cr.outputs["Color"], b.inputs["Base Color"]); b.inputs["Emission Strength"].default_value = 1.35 if lit else .05
+            E[0].position, E[1].position = .3, .7; E[0].color = (*_srgb("#ff9630" if lit else "#14224a"), 1); E[1].color = (*_srgb("#ffcb70" if lit else "#2c4478"), 1)
+            nt.links.new(nz.outputs["Fac"], cr.inputs["Fac"]); nt.links.new(cr.outputs["Color"], b.inputs["Emission Color"]); nt.links.new(cr.outputs["Color"], b.inputs["Base Color"]); b.inputs["Emission Strength"].default_value = 1.2 if lit else .05
             _set_input(b, "Roughness", .08); _set_input(b, "Coat Weight", .8); _set_input(b, "Coat Roughness", .03)
         elif kind == "strand":  # hair: fine strands running down the locks (bump + tone), satin sheen
             nt = m.node_tree; tc = nt.nodes.new("ShaderNodeTexCoord"); mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (26, 26, 1.6); nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])

@@ -7,7 +7,7 @@ import bpy, r6
 import build_titancity as C, build_titan as T, build_bvg as B
 OUT = os.path.join(HERE, "..", "assets", "chase"); os.makedirs(OUT, exist_ok=True)
 P = lambda **k: C.PAL.update({a: (b if isinstance(b, tuple) else (b,)) + ((.8, 0) if not isinstance(b, tuple) else (.8, 0)[len(b) - 1:]) for a, b in k.items()})
-P(bred=("#ff3b30", .4, 3.2), bgrn=("#35e06a", .4, 2.6), bgold=("#ffc24a", .4, 3.4), bblu=("#3fa8ff", .4, 3.0), snowa="#c9dcfa", snowb="#b2caf0", snowc="#a0bbe8", icer="#9fb8d8", pine0="#1f5a48", pine1="#2a6e54", hglow=("#ffa62e", .4, 1.7))
+P(bred=("#ff3b30", .4, 3.2), bgrn=("#35e06a", .4, 2.6), bgold=("#ffc24a", .4, 3.4), bblu=("#3fa8ff", .4, 3.0), snowa="#c9dcfa", snowb="#b2caf0", snowc="#a0bbe8", icer="#9fb8d8", pine0="#23664e", pine1="#33815f", hglow=("#ffa62e", .4, 1.7))
 CARS = []
 BULB = ("bred", "bgold", "bgrn", "bblu")
 
@@ -82,14 +82,14 @@ def _h_head(g):  # the attic: window eyes under angry shutters, a garland for a 
     for s in (-1, 1):
         win(g, s * .43, -.02, .68, .52, .5); g.box("dark", (.13, .13, .05), (s * .37, -.04, .77)); g.box("door", (.74, .17, .12), (s * .43, .31, .78), rz=s * 17, ch=.03)
     g.cyl("trim", .24, .12, (0, .82, .66), 12, rx=90); g.cyl("hglow", .18, .14, (0, .82, .67), 12, rx=90)
-    for k in range(7): t = k / 6 * 2 - 1; g.blob("pine1", .1, (t * .5, -.5 + .1 * t * t, .72), k); 
+    for k in range(7): t = k / 6 * 2 - 1; bough(g, (t * .5, -.5 + .1 * t * t, .72), .1, k); 
     bulbs(g, -.4, .4, -.44, .82, 4, .05); g.box("trim", (1.8, .12, 1.4), (0, -.66, 0), ch=.03)
 
 
 def h_torso(g):
     g.box("wall", (3.3, 2.5, 1.9), (0, .22, 0), ch=.05); siding(g, 3.3, -1.0, 1.4, 1.9, .24); [g.box("trim", (.22, 2.5, .22), (s * 1.58, .22, .9), ch=.04) for s in (-1, 1)]; g.box("trim", (3.5, .2, 2.1), (0, 1.5, 0), ch=.05); g.box("snowa", (3.44, .16, 2.04), (0, 1.64, 0), ch=.07); bulbs(g, -1.7, 1.7, 1.36, 1.1, 16)
     g.box("trim", (1.02, 1.62, .12), (0, .0, .97), ch=.04); g.box("door", (.8, 1.42, .12), (0, -.05, 1.02), ch=.03); [g.box("dark", (.28, .42, .04), (s * .19, -.4, 1.08), ch=.02) for s in (-1, 1)]; g.blob("bgold", .06, (.3, -.1, 1.12))
-    for k in range(12): a = k * math.pi / 6; g.blob("pine1", .1, (.25 * math.cos(a), .34 + .25 * math.sin(a), 1.13), k)
+    for k in range(12): a = k * math.pi / 6; bough(g, (.25 * math.cos(a), .34 + .25 * math.sin(a), 1.13), .1, k)
     [g.blob("bred", .055, (.25 * math.cos(a), .34 + .25 * math.sin(a), 1.23), 1) for a in (.4, 1.6, 2.8, 4, 5.2)]; g.box("hglow", (.62, .2, .06), (0, .96, 1.0))
     for s in (-1, 1): win(g, s * 1.05, .62, .97, .56, .7); win(g, s * 1.05, -.42, .97, .56, .6)
     g.box("trim", (3.6, .3, 2.2), (0, -1.12, 0), ch=.06); g.box("roof", (2.9, .1, .7), (0, 1.12, 1.24), rx=16, ch=.03); g.box("snowa", (2.86, .12, .62), (0, 1.21, 1.24), rx=16, ch=.05); bulbs(g, -1.35, 1.35, .98, 1.56, 11)
@@ -140,6 +140,14 @@ def car_hd(root, col="#c8322c", tree=True, nm="fam"):
     else: H.loft("SnRoof", SN, root, [(-.4, .7, 2.2, 2.3, .6), (-.1, .92, 2.22, 2.46, .5), (1.5, .92, 2.22, 2.46, .5), (1.85, .7, 2.16, 2.3, .6)])
 
 
+def bough(g, c, r, seed, n=60):
+    """A tuft of pine: thin needles pointing out all round, soft and full."""
+    q = random.Random(seed); g.blob("pine1", r * .8, c, seed); n = max(n, 60)
+    for k in range(n):
+        rx, rz = q.uniform(0, 175), q.uniform(-80, 80); d = C.rot((0, 1, 0), rx, 0, rz); L = r * q.uniform(.95, 1.25)
+        g.cyl(("pine0", "pine1")[k % 2], r * .17, L, tuple(a + b * L * .62 for a, b in zip(c, d)), 4, r * .02, rx=rx, rz=rz)
+
+
 def bits(nm, root):
     g = C.Geo(); P(shade=("#f2b552", .5, 1.6), carrot="#ff8a2a", coal="#22252c")
     if nm == "roof_rip": o = G("h2"); o.at(yaw=0); s = 3.0; o2 = o.add; o.add = lambda m, V, F: o2(m, [tuple(a * s for a in v) for v in V], F); gable(o, 3.0, 2.6, 0, 1.4); g = o
@@ -152,10 +160,10 @@ def bits(nm, root):
     if nm == "foyer":  # the hall wall with the front doorway; night outside
         P(fwall="#f2dcb4", fwain="#2f6b52", ftrim=("#fff6e6", .5), fnight=("#2a48b0", .6, .8)); [g.box("fwall", (9, 14, .4), (s * 6.2, 7, 0)) for s in (-1, 1)]; g.box("fwall", (3.6, 7.2, .4), (0, 10.4, 0)); [g.box("fwain", (8.9, 3.2, .5), (s * 6.2, 1.6, 0)) for s in (-1, 1)]; [g.box("ftrim", (8.9, .3, .62), (s * 6.2, 3.3, 0), ch=.05) for s in (-1, 1)]
         [g.box("ftrim", (.45, 7.0, .7), (s * 1.9, 3.5, 0), ch=.06) for s in (-1, 1)]; g.box("ftrim", (4.7, .5, .8), (0, 7.1, 0), ch=.06); g.box("fnight", (5, 8, .1), (0, 3.6, -1.4)); g.box("snowa", (4.6, .5, 1.2), (0, .1, -.9), ch=.15)
-        for k in range(40): x = -8 + k * .41; g.blob("pine1", .26, (x, 7.62 if abs(x) < 2.5 else 8.9 - .5 * math.sin((abs(x) - 2.5) / 5.5 * 3.14), .3), k); g.blob(BULB[k % 4], .12, (x, (7.62 if abs(x) < 2.5 else 8.9 - .5 * math.sin((abs(x) - 2.5) / 5.5 * 3.14)) - .1, .56), k)
+        for k in range(40): x = -8 + k * .41; bough(g, (x, 7.62 if abs(x) < 2.5 else 8.9 - .5 * math.sin((abs(x) - 2.5) / 5.5 * 3.14), .3), .22, k, 34); g.blob(BULB[k % 4], .12, (x, (7.62 if abs(x) < 2.5 else 8.9 - .5 * math.sin((abs(x) - 2.5) / 5.5 * 3.14)) - .1, .56), k)
         for s, c in ((-1, "cred"), (1, "pine0")): g.box("ftrim", (1.9, 2.3, .16), (s * 4.3, 6.1, .26), ch=.05); g.box(c, (1.5, 1.9, .1), (s * 4.3, 6.1, .34)); g.cyl("bgold", .45, .1, (s * 4.3, 6.1, .4), 5, rx=90)
     if nm == "fdoor":  # hinge on the left edge
-        P(fdr="#2f8f5a", fdd="#1f6b42"); g.box("fdr", (3.35, 6.7, .28), (1.68, 3.4, 0), ch=.05); [g.box("fdd", (1.1, 2.0, .36), (x, y, 0), ch=.05) for x in (.95, 2.4) for y in (1.7, 5.0)]; g.blob("bgold", .17, (3.0, 3.2, .25)); [g.blob("pine1", .2, (1.68 + .62 * math.cos(k * .524), 4.9 + .62 * math.sin(k * .524), .3), k) for k in range(12)]; [g.blob("bred", .1, (1.68 + .62 * math.cos(a), 4.9 + .62 * math.sin(a), .48), 1) for a in (.4, 1.6, 2.8, 4, 5.2)]
+        P(fdr="#2f8f5a", fdd="#1f6b42"); g.box("fdr", (3.35, 6.7, .28), (1.68, 3.4, 0), ch=.05); [g.box("fdd", (1.1, 2.0, .36), (x, y, 0), ch=.05) for x in (.95, 2.4) for y in (1.7, 5.0)]; g.blob("bgold", .17, (3.0, 3.2, .25)); [bough(g, (1.68 + .62 * math.cos(k * .524), 4.9 + .62 * math.sin(k * .524), .28), .2, k, 40) for k in range(12)]; [g.blob("bred", .1, (1.68 + .62 * math.cos(a), 4.9 + .62 * math.sin(a), .48), 1) for a in (.4, 1.6, 2.8, 4, 5.2)]
     g.build(root)
 
 
