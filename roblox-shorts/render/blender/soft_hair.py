@@ -47,14 +47,14 @@ def build(bpy, sc, HC, sup, HH, style, cols, seed=1):
         for i in range(N):
             for j in range(4): q = b + 5 * i + j; fs.append((q, q + 1, q + 6, q + 5)); uv.extend([(j / 4, 1 - i / N), ((j + 1) / 4, 1 - i / N), ((j + 1) / 4, 1 - (i + 1) / N), (j / 4, 1 - (i + 1) / N)])
     # layers from the nape up, so upper locks lie on top; tips jagged on purpose
-    for li, (z0, cnt) in enumerate([(.2, 30), (.45, 32), (.68, 32), (.84, 32), (.93, 30), (.985, 24)]):
+    for li, (z0, cnt) in enumerate([(.2, 30), (.45, 32), (.68, 32), (.84, 32), (.93, 30), (.985, 24), (.9994, 18), (.99999, 9)]):
         cnt = int(cnt * S["n"])
         for i in range(cnt):
             az = 360 * i / cnt + R.uniform(-7, 7) + li * 5; end = S["drop"](az)
             if z0 < end + .3 and abs(((az + 180) % 360) - 180) < 62 and li < 2: continue  # nothing starts low on the forehead
             z1 = min(z0 - .28, end + R.uniform(-.5, 1) * S["jag"] + (.14 if R.random() < .25 else 0) + .035 * (5 - li) * (0 if li > 3 else 1))
-            if li == 5 and R.random() < .35: z1 = max(z1, .35)
-            lock(az, z0, z1, S["w"] * R.uniform(.72, 1.25), S["vol"] * (.42 + .13 * li) * R.uniform(.8, 1.2), S["wave"] * R.uniform(.5, 1.3), R.uniform(0, 6.3), R.uniform(.78, 1.22), R.uniform(-.02, .16))
+            if li >= 5 and R.random() < .35: z1 = max(z1, .35)
+            lock(az, z0, z1, S["w"] * R.uniform(.72, 1.25), S["vol"] * (.42 + .13 * min(li, 5)) * R.uniform(.8, 1.2), S["wave"] * R.uniform(.5, 1.3), R.uniform(0, 6.3), R.uniform(.78, 1.22), R.uniform(-.02, .16))
     for i in range(S["tuft"]):  # short tufts all over: they stand up, curl and flick out, which is what reads as fluffy
         az = R.uniform(0, 360); z0 = R.uniform(.12, .98) ** .7; end = S["drop"](az)
         if z0 < end + .3: continue
