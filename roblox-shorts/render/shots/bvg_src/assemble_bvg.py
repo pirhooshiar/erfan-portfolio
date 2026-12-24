@@ -83,7 +83,7 @@ def place(fr, img, cx, cy, scale=1.0, rot=0.0):
     fr.alpha_composite(img, (int(cx - img.width / 2), int(cy - img.height / 2)))
 
 
-def build_audio(voice, music, total, sfx, out):
+def build_audio(voice, music, total, sfx, out, music_vol=0.16, music_fade=0.5, voice_fade=0.0):
     tmp = out + ".tmp.wav"
 
     def load(src, vol=1.0, fade=0.0):
@@ -97,9 +97,9 @@ def build_audio(voice, music, total, sfx, out):
             y[-n:] *= np.linspace(1, 0, n)
         return y
 
-    mix = load(voice)
+    mix = load(voice, 1.0, voice_fade)
     if music:
-        mix += load(music, 0.16, 0.5)
+        mix += load(music, music_vol, music_fade)
     rng = np.random.default_rng(3)
     for kind, t, vol in sfx:
         snd = {"click": E.sfx_click, "chime": E.sfx_chime, "ting": E.sfx_ting}[kind](rng).astype(np.float32)
