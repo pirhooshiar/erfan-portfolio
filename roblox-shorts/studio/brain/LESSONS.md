@@ -294,5 +294,5 @@ Found this way on day one: caption over the mouth in close-ups (Boys vs Girls), 
 - **Faces: simple Roblox-style faces only** (flat black eyes, a line mouth). No anime eyes, no odd eye colours.
 - **Hair: natural and fluffy for every character**: `render/blender/soft_hair.py` (hundreds of thin wavy strand locks). No chunky solid spikes.
 - **Bodies: the painted clothes in `render/blender/anime_look.py` are approved.**
-- **Music: always "Numbers", louder than before (0.30 under the new voice level; 0.24 on the House story).** Do not swap it, even for creepy stories.
+- **Music: always "Numbers", loud like the hit videos: gaps about 8–10 dB under the voice (0.70 for stories, 0.60 total for challenges); check the words with Scribe.** Do not swap it, even for creepy stories.
 - Owner likes these two references: "ask the moon one question" (a clock, kind details that turn creepy on the last line) and "the lonelier you are, the stronger you get" (a funny rule, then the sad reason behind it).
