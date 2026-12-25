@@ -294,13 +294,13 @@ def _(t, T): promise(t, fp=[(0, "worried"), (.3, "sad")], ppose=dict(head=(-16, 
 def _(t, T): promise(t, [(0, "determined"), (.34, "smile")], gm=[nod(t, .1, 1, 12, .26), ({"aR": (62, -26, 0)}, go(t, .08, .14, .3, .2))]); cu(t, T, -1.5, -4.4, 0, .88, d=4.5, lens=44, a=222, push_=.4, crash=[(.1, .06)])
 # ================================================================= THE ONE TRICK: eyes open, and you land where you look
 @shot("a48_trick", 47.64)
-def _(t, T): mx(t, *GATE, 0, dict(aR=(20, 4, 0), head=(-4, 0, 4)), [(0, "smile"), (.3, "sly")], g=[({"aR": (152, 4, 0)}, go(t, .1, .2)), talk(t, BEAT["a48"], 5), {"lean": (6 * ez((t - .5) / .2), 0, 0)}]); cu(t, T, *GATE, d=6.2, lens=42, a=-10, push_=.4, tx=.5)
+def _(t, T): mx(t, *GATE, 0, dict(aR=(20, 4, 0), head=(-4, 0, 4)), [(0, "smile"), (.3, "sly")], g=[({"aR": (152, 4, 0)}, go(t, .1, .2)), talk(t, BEAT["a48"], 5), {"lean": (6 * ez((t - .5) / .2), 0, 0)}]); cu(t, T, *GATE, d=6.2, lens=42, a=-10, push_=.4, tx=.5); facelit((GATE[0], GATE[1], 4.1), 150)
 @shot("a49_knows", 48.60)
 def _(t, T):
     ext("grandpal", -4.1, -3.4, 8, t, dict(aR=(150, 8, 0)), "smile", g=nod(t, .05, 3, 9, .24)); ext("dent", 2.4, -3.4, -8, t, dict(aL=(150, 8, 0)), "smile", g=nod(t, .17, 3, 9, .24)); ext("junie", -.9, -5.6, 0, t, dict(), "grin", g=dance(t, 0, 11) + [{"aL": (0, -20, 0), "aR": (0, -20, 0)}])  # they nod one after the other; the kid does the dance
     push(t, T, (-2.6, -16.6, 4.3), (-2.5, -15.8, 4.2), (-.9, -4, 3.7), 26, whip=1.8); R["cam"].data.dof.aperture_fstop = 4
 @shot("a50_eyes", 49.38)
-def _(t, T): r = mx(t, *GATE, 0, dict(head=(-12, 14, 0), aL=(60, 30, 0), aR=(60, 30, 0)), [(0, "neutral"), (.3, "awe"), (.85, "wide")], g=[{"head": (-6 * ez((t - .3) / .6), 0, 0), "lean": (-4 * ez((t - .3) / .6), 0, 0)}, tremble(t, ez((t - .7) / .3))]); sight(t, hp(r, (0, -.8, 5.2)), (0, 3.4, 15.4), ez((t - .3) / .8) * .42); cu(t, T, *GATE, d=4.2, lens=40, a=-14, push_=.3, tz=.25)
+def _(t, T): r = mx(t, *GATE, 0, dict(head=(-12, 14, 0), aL=(60, 30, 0), aR=(60, 30, 0)), [(0, "neutral"), (.3, "awe"), (.85, "wide")], g=[{"head": (-6 * ez((t - .3) / .6), 0, 0), "lean": (-4 * ez((t - .3) / .6), 0, 0)}, tremble(t, ez((t - .7) / .3))]); sight(t, hp(r, (0, -.8, 5.2)), (0, 3.4, 15.4), ez((t - .3) / .8) * .42); cu(t, T, *GATE, d=4.2, lens=40, a=-14, push_=.3, tz=.25); facelit((GATE[0], GATE[1], 4.1), 150)
 @shot("a51_land", 50.60)
 def _(t, T):
     r = mx(t, *GATE, 0, dict(head=(-16, 14, 0), aL=(60, 30, 0), aR=(60, 30, 0)), [(0, "awe"), (.66, "happy")], g=[({"aR": (150, 10, 0)}, go(t, .66, .14)), jump(t, .7, .25, .24, arms=0)]); sight(t, hp(r, (0, -.8, 5.2)), (0, 3.4, 15.4), .42 + .7 * ez(t / .45)); puff(1, t, .6, (0, 3.6, 16.2), .8)
@@ -313,15 +313,15 @@ def _(t, T):
 @shot("a53_slam", 52.64)
 def _(t, T): sn("kid2", KX, KY, 196, t, .5, dict(aL=(50, 30, 0), aR=(50, 30, 0), head=(-10, -20, 0)), "wide", 0, f1="wide", ex=True); cu(t, T, KX, KY, 0, .85, d=4.6, lens=42, a=186, push_=.4, crash=[(.36, .08)], hit=[(.5, .1)])
 @shot("a54_try", 53.78)
-def _(t, T): mx(t, *GATE, 0, dict(head=(-2, 0, -5), lean=(4, 0, 0)), "sly", g=[point(t, .03, "R", 88, -8), talk(t, BEAT["a54"], 5, "aR")]); cu(t, T, *GATE, d=6.3, lens=40, a=10, push_=.3, dz=.4, tx=.5, crash=[(0, .08)])
+def _(t, T): mx(t, *GATE, 0, dict(head=(-2, 0, -5), lean=(4, 0, 0)), "sly", g=[point(t, .03, "R", 88, -8), talk(t, BEAT["a54"], 5, "aR")]); cu(t, T, *GATE, d=6.3, lens=40, a=10, push_=.3, dz=.4, tx=.5, crash=[(0, .08)]); facelit((GATE[0], GATE[1], 4.1), 150)
 @shot("a55_cant", 54.20)
 def _(t, T):
     ext("kid2", TRX + .2, TRY - .6, 190, t, dict(SIT, aL=(60, 40, 0), aR=(60, 40, 0), head=(10, 0, 0)), "worried", z=8.7, g=[{"lL": (16 * sin(t * 13), 0, 0), "lR": (-16 * sin(t * 13), 0, 0)}, noway(t, .1, 2, 12, .2)]); sight(t, (TRX, TRY, 30), LMP, 1); puff(1, t + .4, 0, (TRX, TRY - .4, 12.2), .9, col=power("kid2"))  # he lands in the tree next to the lamp
     push(t, T, (22.1, -4.6, 3.6), (22.3, -5.4, 3.8), (23.6, -16.2, 9.7), 36, hit=[(0, .1)]); R["cam"].data.dof.aperture_fstop = 4
 @shot("a56_teacher", 54.78)
-def _(t, T): mx(t, *GATE, 0, dict(head=(-6, 0, 7)), [(0, "neutral+u"), (.5, "sly")], g=[hips(t, .0), ({"aR": (150, 6, 0)}, go(t, .5, .14)), {"head": (0, 0, -7 * ez((t - .5) / .1))}]); cu(t, T, *GATE, d=4.7, lens=44, a=-12, push_=.4)
+def _(t, T): mx(t, *GATE, 0, dict(head=(-6, 0, 7)), [(0, "neutral+u"), (.5, "sly")], g=[hips(t, .0), ({"aR": (150, 6, 0)}, go(t, .5, .14)), {"head": (0, 0, -7 * ez((t - .5) / .1))}]); cu(t, T, *GATE, d=4.7, lens=44, a=-12, push_=.4); facelit((GATE[0], GATE[1], 4.1), 150)
 @shot("a57_never", 55.70)
-def _(t, T): sn("max", *GATE, 0, t, .5, dict(aL=(10, 8, 0)), "determined"); cu(t, T, *GATE, d=5.6, lens=38, a=8, push_=.5, hit=[(.5, .1)])
+def _(t, T): sn("max", *GATE, 0, t, .5, dict(aL=(10, 8, 0)), "determined"); cu(t, T, *GATE, d=5.6, lens=38, a=8, push_=.5, hit=[(.5, .1)]); facelit((GATE[0], GATE[1], 4.1), 150)
 @shot("a58_ever", 56.62, "field")
 def _(t, T):
     k = ez((t - .2) / .5); gary(t, -78, 6 + 34 * k, (0, 0, 0), flick=.6); arrive("max", *SPOT, 52, t, 0, dict(head=(-8, 10 * k, 0)), [(0, "determined"), (.5, "smile")], land=.8, g=point(t, .5, "R", 80, 10, .25)); twocam(t, T, 4.2, 34, 12.0)
