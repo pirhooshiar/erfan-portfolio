@@ -21,7 +21,7 @@ for k, w in enumerate(ws):
 caps[0] = (0.0,) + caps[0][1:]; hits = lambda x: [c[0] for c in caps if c[2] == x]
 if a.mux:
     v = a.out[:-4] + "_v.wav"; subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.voice, "-ar", "44100", "-t", f"{total:.3f}", v], check=True)
-    sfx = [("click", 0.02, .5)] + [("ting", t + .05, .5) for t in hits("WHITE")] + [("chime", t, .5) for t in hits("FLICKERED")] + [("click", t, .6) for t in hits("HUNG")] + [("thud", t, .5) for t in hits("VENDING")]
+    sfx = [("click", 0.02, .5)] + [("ting", t + .05, .5) for t in hits("WHITE")] + [("chime", t, .5) for t in hits("FLICKERED")] + [("click", t, .6) for t in hits("HUNG")] + [("click", t, .7) for t in hits("VENDING")]
     build_audio(v, None, total, sfx, a.out[:-4] + "_a.wav")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.mux, "-i", a.out[:-4] + "_a.wav", "-stream_loop", "-1", "-i", a.music, "-filter_complex", f"[2:a]volume=0.70,atrim=0:{total}[m];[1:a][m]amix=2:duration=first:normalize=0,volume=0.9,alimiter=limit=0.94:level=0[a]", "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-t", f"{total:.3f}", "-movflags", "+faststart", a.out], check=True); print("muxed", a.out); sys.exit()
 src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../blender/onelie_shots.py")).read(); T0 = sorted((float(t), n) for n, t in re.findall(r'shot\("(\w+)", ([\d.]+)', src))
