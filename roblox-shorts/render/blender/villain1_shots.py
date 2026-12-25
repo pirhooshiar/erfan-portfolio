@@ -217,7 +217,7 @@ def _(t, T): jdoor(t, beats=((.5, "pose", dict(aL=(64, 16, 0)), .6), (.62, "nod"
 def _(t, T):  # three very polite men in stripes tiptoe out; the first one salutes him, he nods back
     jdoor(t, [(0, "smile"), (.7, "happy")], ((.7, "nod", dict(a=8)),))
     for i, w in enumerate(("crook1", "crook2", "crook3")): act(w, TX - 6.4 - 2.6 * i + 1.3 * t, 27.8, 90, t, do(t + i * .3, dict(head=(-16, 20 if i == 0 else 0, 0)), (-9, "sneak"), *(((.35, "salute", None, .6),) if i == 0 else ())), ("grin", "smile", "sly")[i], live=False, scale=.8)
-    push(t, T, (TX + 1.6, 26.2, 6.6), (TX + 1.2, 26.4, 6.5), (TX - 6.2, 27.9, 2.9), 35, fstop=6)
+    push(t, T, (TX - 1.0, 21.6, 5.3), (TX - 1.5, 22.6, 5.0), (TX - 5.7, 29.8, 3.5), 30, fstop=8, tr=1)  # from the street side: the three pass in front, Milo and his number stay in view at the door behind them
 @shot("v41_jail", 45.58, "town")
 def _(t, T):  # the camera snaps back: JAIL. They run (dust, speed lines); a kid at the ice-cream cart turns to look
     jdoor(t, [(0, "smile"), (.3, "smile+blink"), (.4, "scared"), (.72, "worried")], ((.4, "flinch", None, .5),), door=104 + 4 * math.sin(t * 14) * max(0, 1 - t))
@@ -271,7 +271,7 @@ def machine(t, T, txt, flip, a, b, tg, lens=24, words=()):  # "the machine calle
 def _(t, T): machine(t, T, "BRIBING\nA SIDEKICK", .92, (-5.4, -6.5, 2.4), (-4.4, -4.6, 2.8), (0, 8.6, 8.4), words=Q["bribe"])
 @shot("v52_350", 56.60, "town")
 def _(t, T):  # the number, a wince, then the sigh: everything sinks
-    r = milo(MD[0], MD[1], 100, t, do(t, dict(head=(-12, 0, 0)), (.18, "flinch", dict(up=70, out=0, inn=28), .3), (.9, "pose", dict(head=(18, 0, 0), lean=(6, 0, 0), aL=(3, 11, 0), sq=.04))), [(0, "worried+u"), (.08, "worried+blink"), (.18, "scared+u"), (.5, "worried+u"), (.9, "sad")], b=dict(k=.5)); dog(t, 0, .5)
+    r = milo(MD[0], MD[1], 100, t, do(t, dict(head=(-12, 0, 0)), (.18, "flinch", dict(up=70, out=0, inn=28), .3), (.9, "pose", dict(head=(7, 0, 0), lean=(6, 0, 0), aL=(3, 11, 0), sq=.04))), [(0, "worried+u"), (.08, "worried+blink"), (.18, "scared+u"), (.5, "worried+u"), (.9, "sad")], b=dict(k=.5)); dog(t, 0, .5)
     cop(t, pose=do(t, dict(aL=(34, 4, 0), head=(8, 10, 0)), (.5, "nod", dict(a=6, f=8)))); med(t, T, MD[0], MD[1], 100, -14, d=6.0, tz=4.3, lens=35, fstop=2.8, hit=[(.18, .03)])
 @shot("v53_gaveup", 57.94, "town")
 def _(t, T): milo(TX - 6.2, 2.0 - 1.6 * t, 0, t, walk(t, 1.3, 16, 6, 8, head=(22, 6 * math.sin(t * 2.6), 0)), "sad", live=False); push(t, T, (TX - 5.0, -6.6, 2.4), (TX - 5.2, -6.2, 2.5), (TX - 6.2, 1.2, 4.0), 30, fstop=4)
@@ -339,7 +339,7 @@ def toss():  # where the backpack is in its game of catch (film clock, so it car
 def reach(t, **k):  # the first grader under it: both arms up, his head follows the pack, he jumps as it goes over
     d, f = toss(); side = (f if d == 0 else 1 - f) * 2 - 1; j = math.sin(math.pi * f) ** 2; return dict(dict(aL=(160, 10 + 8 * side, 0), aR=(160, 10 - 8 * side, 0), head=(-24, -26 * side, 0), dz=.34 * j, sq=.05 * (1 - j) * abs(math.sin(math.pi * f * 2))), **k)
 def gang(t, f1="sly", f2="grin", f3="sly", look=0, pack=True, up=1.0, three=True, catch=False):  # the three big kids round him, the backpack dangled high (it swings); the other two laugh. catch=True: two of them throw it to each other over his head
-    d, f = toss() if catch else (0, 0.0); thr = lambda me: (158 - 46 * math.exp(-f * 9) if d == me else 150 + 14 * ez((f - .6) / .4)) if catch else 168  # the throwing arm snaps forward and comes back up; the catching arm reaches
+    X["key"] = .55; X["rimk"] = .6; d, f = toss() if catch else (0, 0.0); thr = lambda me: (158 - 46 * math.exp(-f * 9) if d == me else 150 + 14 * ez((f - .6) / .4)) if catch else 168  # the throwing arm snaps forward and comes back up; the catching arm reaches
     r1 = act("big1", TN[0] - 3.6, TN[1] - .5, 72, t, dict(aL=(thr(0) * up + 4 * math.sin(t * 5), 6, 0), head=(6 - 14 * catch, -look * 50, 0)), f1); p2 = do(t, dict(aL=(10, 14, 0), aR=(10, 14, 0), head=(8, -look * 40, 0)), (-9, "laugh", dict(arms=False), 9 + .7 - look))
     if catch: p2 = dict(p2, aR=(thr(1), 6, 0), head=(-8, 0, 0))
     r2 = act("big2", TN[0] + 3.6, TN[1] - .5, -72, t, p2, f2); three and act("big3", TN[0] + 2.2, TN[1] - 4.2, -160, t, do(t, dict(head=(6, -look * 50, 0)), (-9, "laugh", dict(arms=False))), f3)
@@ -355,7 +355,7 @@ def bigs(t, face="scared+u", white=(9, 9, 9), look=-14, beats=lambda i: ()):  # 
     return out
 @shot("v67_hall", 74.10, "corr")
 def _(t, T):  # past the WET FLOOR sign left over from Wednesday
-    x = CX + 11.4 - 2.3 * t; milo(x, .2, -90, t, do(t, walk(t, 1.5, 20, 12, 9, .12, head=(20, 5 * math.sin(t * 2.2), 0)), (.95, "pose", dict(head=(26, -30, 0)), .5)), [(0, "sad"), (.9, "sad"), (1.0, "worried")], live=False)  # (the camera walks with him: the lockers slide by; near the end he hears them and looks over)
+    x = CX + 11.4 - 2.3 * t; milo(x, .2, -90, t, do(t, walk(t, 1.5, 20, 12, 9, .12, head=(7, 5 * math.sin(t * 2.2), 0)), (.95, "pose", dict(head=(8, -30, 0)), .5)), [(0, "sad"), (.9, "sad"), (1.0, "worried")], live=False)  # (the camera walks with him: the lockers slide by; near the end he hears them and looks over)
     cam(t, [(0, (x - 6.4, -3.6, 3.0), (x + .35, .2, 4.2), 26), (T, (x - 6.0, -3.9, 3.1), (x + .35, .2, 4.2), 26)], fstop=5)  # (aimed a little ahead of him and wide enough that the sign stays whole)
 @shot("v68_saw", 75.88, "corr")
 def _(t, T): gang(t, catch=True); tiny(t, reach(t), live=False); push(t, T, (TN[0] - 5.4, TN[1] - 14.6, 8.0), (TN[0] - 4.8, TN[1] - 13.6, 7.6), (TN[0], TN[1] - 1.0, 3.6), 28, fstop=6, whip=(5, 0, 0), tr=3.6)
