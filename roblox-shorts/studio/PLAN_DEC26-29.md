@@ -87,3 +87,16 @@ Why this order: stories earn likes and challenges earn comments, so they alterna
 Tests riding on it: T10 (One Lie vs The Cutter, first frame) and T11 (Sneeze remake vs ep09, new format).
 
 **Correction, Dec 25 (owner: "I thought we are doing two").** The plan is TWO videos, as first asked: One Lie (Thu Dec 25) and the Sneeze remake (Sat Dec 27, or when clean). The two results videos and Born at Midnight in the table above are optional extras and are NOT being built unless the owner asks.
+
+## FINAL schedule, Dec 25 (owner: "I meant two videos a day"). This replaces the tables above.
+| Day | Morning | Evening |
+|---|---|---|
+| Thu Dec 25 | One Lie (story, READY) | Chickens results (challenge, to build) |
+| Fri Dec 26 | NOOB results (challenge, to build) | New Boys vs Girls challenge A |
+| Sat Dec 27 | Sneeze remake (story, building, ~60 credits) | New Boys vs Girls challenge B |
+| Sun Dec 28 | Challenge A results | New Boys vs Girls challenge C |
+| Mon Dec 29 | Born at Midnight (story, ~60 credits) | Challenge B results |
+
+Ten videos: 3 stories (2 still to render, about 120 credits of the 186 left) and 7 challenge videos (no credits, built from the clip library with `shots/bvg_src/noob.py`; fix hook skip 45 first).
+Needs from owner: who won Chickens and NOOB (boys or girls). Dec 24 data says four uploads in one day each still reached about 1.1K to 1.4K, so two a day does not starve either video.
+If a slot is at risk it is an evening challenge, never the quality of a story.
