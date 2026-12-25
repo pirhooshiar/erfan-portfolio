@@ -63,7 +63,7 @@ def _tear(r=.3, h=1.0, lean=.14, n=8, m=7):  # a flame: fat near the bottom, a l
     L = len(vs) - 1; fs += [(L, 1 + (m - 2) * n + i, 1 + (m - 2) * n + (i + 1) % n) for i in range(n)]; return vs, fs
 def _fire(parent, loc, s=1.0):  # one fire: an orange tongue with a red edge, a yellow heart in front of it, and two side licks
     out = []
-    for r_, h_, c, e, off, ed in ((.34, 1.35, "#ff8a14", 2.8, (0, 0, 0), "#ff3410"), (.19, .78, "#ffe65a", 3.8, (0, -.24, .0), None), (.18, .8, "#ff6a14", 2.6, (.3, .04, -.02), "#ff3410"), (.17, .68, "#ffa21a", 2.8, (-.28, .07, -.02), "#ff3410")):
+    for r_, h_, c, e, off, ed in ((.34, 1.35, "#ff7a10", 1.5, (0, 0, 0), "#f02a0c"), (.19, .78, "#ffe04a", 2.6, (0, -.24, .0), None), (.18, .8, "#ff5a10", 1.5, (.3, .04, -.02), "#f02a0c"), (.17, .68, "#ff9a14", 1.7, (-.28, .07, -.02), "#f02a0c")):
         o = _soft(_obj("flame", *_tear(r_ * s, h_ * s), mat(c, e, .6), parent, tuple(V(loc) + V(off) * s))); out.append(o)
         if ed: _edge(o, ed, .07 * s, 2.2)
     return out
