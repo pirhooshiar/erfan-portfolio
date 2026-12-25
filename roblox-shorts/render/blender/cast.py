@@ -20,6 +20,14 @@ CAST = {
  "grandpa": dict(skin="#ecc0a0", hair=("#8d8d96", "#c9c9d0", "#f0f0f4"), style="short", cloth="#4c7a5c", cloth2="#3f664c", glow="#26382e", glow2="#d8d2a8", legs="#6a5a48", plaid=1),
  "grandpal": dict(skin="#8d5f42", hair=("#8a8a92", "#c4c4cc", "#eeeef2"), style="curly", cloth="#6a4a86", cloth2="#573c70", glow="#30233c", glow2="#d6c6e6", legs="#4a4a58", plaid=1),
  "mayor": dict(skin="#e2ab84", hair=("#2a1e1a", "#5c463a", "#8a6e5a"), style="short", cloth="#2c3f78", cloth2="#243564", glow="#e8b84a", glow2="#ffe08a", legs="#24305a", suit=1),
+ # One Lie (Dec 25): Ben, his dad Hank, June, Grandpa, the dentist dad, the mayor, June's dad
+ "ben": dict(skin="#eec0a0", hair=("#3a1c12", "#7a3a22", "#b8603a"), style="choppy", cloth="#3f7fd0", cloth2="#356cb4", glow="#f4c54a", glow2="#fff0b0", legs="#2e3a52"),
+ "hank": dict(skin="#e4b48e", hair=("#33281f", "#5d4a3b", "#8a7868"), style="short", cloth="#56657a", cloth2="#475568", glow="#c9b48a", glow2="#e8dcc2", legs="#3b3a36", plaid=1, stubble=1),
+ "junie": dict(skin="#b97a52", hair=("#1a100c", "#3d251c", "#6a4432"), style="curly", cloth="#8c4ab0", cloth2="#773d98", glow="#ffd166", glow2="#fff2c8", legs="#2f3a4a"),
+ "gramps": dict(skin="#e9c0a0", hair=("#9a9aa2", "#d0d0d6", "#f2f2f6"), style="short", cloth="#8a5a3a", cloth2="#75492c", glow="#3a2a22", glow2="#e8d8b8", legs="#5c5a62", plaid=1),
+ "dent": dict(skin="#f0c8a8", hair=("#6a4a2a", "#a8783e", "#d8a860"), style="short", cloth="#f2f4f6", cloth2="#dfe3e8", glow="#5ab0e0", glow2="#bfe6ff", legs="#55606e"),
+ "themayor": dict(skin="#d9a07a", hair=("#1a1412", "#3a2e2a", "#5c4a44"), style="curly", cloth="#6a2238", cloth2="#56192c", glow="#e8b84a", glow2="#ffe08a", legs="#3a1a24", suit=1),
+ "jdad": dict(skin="#b06a44", hair=("#120c0a", "#2a1c16", "#4a3028"), style="messy", cloth="#c0442e", cloth2="#a53a28", glow="#2a1a1a", glow2="#f0d0a0", legs="#3a4a6a", plaid=1),
 }
 LOOK = {}; HOT = False; TMP = os.environ.get("CAST_TEX") or os.path.join(tempfile.gettempdir(), "cast_tex"); os.makedirs(TMP, exist_ok=True)
 sc = None
