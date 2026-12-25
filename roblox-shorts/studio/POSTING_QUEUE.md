@@ -18,6 +18,6 @@ Rule: post the next ready video when the last one slows down (a few hours in is 
 
 Already posted: Channel Nine (owner confirmed Dec 24), ep01–ep07, ep13 United (and re-upload), Week 1 compilation (long-form).
 Weekly: Saturday compilation (`strategy/longform_playbook.md`).
-| 9 | One Lie a Year (story, 2:11) | READY, owner posts Sat Dec 27 morning | Title: In This Town, Every Dad Gets One Lie a Year… Mine Never Used His 🤥. Script `scripts/2026-12-25/one_lie.md`. Render 63 credits. |
-| 10 | Sneeze remake (story, 1:51) | Script + voice done, owner to approve voice, then build | Same idea and title as ep09 Sneeze (1.2K views, 51 likes as still photos), new straight-line writing and Blender look. Script `scripts/2026-12-25/sneeze_remake.md`. Post Mon Dec 29. Test T11 in `brain/AB_TESTS.md`. |
+| 9 | One Lie a Year (story, 2:11) | READY, owner posts Fri Dec 25 morning | Title: In This Town, Every Dad Gets One Lie a Year… Mine Never Used His 🤥. Script `scripts/2026-12-25/one_lie.md`. Render 63 credits. |
+| 10 | Sneeze remake (story, 1:51) | Script + voice done, owner to approve voice, then build | Same idea and title as ep09 Sneeze (1.2K views, 51 likes as still photos), new straight-line writing and Blender look. Script `scripts/2026-12-25/sneeze_remake.md`. Post Fri Dec 25 evening if clean. Test T11 in `brain/AB_TESTS.md`. |
 | 11 | Born at Midnight (story, ~2:16) | ON HOLD: script + voice done | Waits for the T10 and T11 results. |

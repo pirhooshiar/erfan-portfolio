@@ -122,3 +122,12 @@ Six videos. Two a day is only met on Thursday unless the owner un-scratches the 
 Spare ideas: First Word power story; Monster walk to school. Born at Midnight moves to New Year's Eve (Wed Dec 31).
 Themes from the channel's own likes: a power with a catch (Shadow 81, Nightmare 64, Sneeze 51), crush (65, tried once), bad hero or villain (41), pets (49). Weakest: quiet "this town has a rule" stories (11 to 23).
 Credits: about 186. Sneeze about 54. Three new stories kept near 80 s cost about 39 each at 60 fps, about 171 in total.
+
+## CORRECTED schedule, Dec 25 (day names above are WRONG: Dec 25 2026 is a FRIDAY, Dec 28 is Monday). Proposed, waiting on owner's pick of the series.
+| Day | Video 1 | Video 2 |
+|---|---|---|
+| Fri Dec 25 | One Lie (story, READY) | Sneeze remake (story, building; evening if clean) |
+| Sat Dec 26 | Boys vs Girls: The Results (Chickens + NOOB in one) | My Villain, Ep 1: Every Kid Gets a Villain at 10… Mine Is Really Bad at It |
+| Sun Dec 27 | My Villain, Ep 2 (crush): My Villain Found Out Who My Crush Is | Boys vs Girls: 3 Rounds, One Winner |
+| Mon Dec 28 | My Villain, Ep 3 (superhero): A Superhero Came to Beat My Villain… I Had to Save Him | Results of the 3-round challenge |
+Owner asked for a SERIES in one genre. Proposal: "My Villain" (kid + hopeless villain). Each episode stands alone, the same two characters and sets are reused (cheaper, faster builds), and episodes 2 and 3 bring in the crush and superhero themes. Episodes about 70 s, about 34 credits each at 60 fps. Sneeze about 54. Total about 156 of 186.
