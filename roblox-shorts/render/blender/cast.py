@@ -100,18 +100,14 @@ def casual(part, side, seed, W, H, fold_seed):
         im.paste(Image.new("RGB", im.size, ink), (0, 0), ov); d = ImageDraw.Draw(im)
         for x in range(int(g * .7), W, g): d.line((x, 0, x, H), fill=acc2, width=5)
         for y in range(int(g * .7), H, g): d.line((0, y, W, y), fill=acc2, width=5)
-    sf = tuple(int(v) for v in np.clip(b * .91, 0, 255))  # fold shade: a whisper darker than the cloth. The old 3-layer dark strokes read as cracks (owner, Dec 25)
-    def f(pts, w): q = P(*pts); stroke(d, q, w * k * 1.8, sf, peak=.3)
-    for _ in range(3): x, y = r.random(), r.random() * .8; stroke(d, P((x, y), (x + .1, y + .12), (x - .1, y + .28)), .10 * k, sf)
+    # clothes are clean flat color: no wrinkles, no pocket outline, no jean scratches (owner, Dec 25: "it looks like scratches")
     if part == "torso":
-        f([(.03, .2), (.16, .27), (.3, .22)], .026); f([(.97, .24), (.86, .3), (.74, .24)], .026); f([(.04, .62), (.16, .7), (.3, .66)], .03); f([(.96, .6), (.84, .72), (.7, .68)], .03); f([(.1, .84), (.3, .78), (.46, .83)], .022); f([(.9, .85), (.72, .8), (.58, .84)], .022)
         if LOOK.get("suit") and side == "f":  # white shirt, tie, lapels, gold sash
             d.polygon(P((.3, 0), (.7, 0), (.5, .46)), fill=(244, 242, 238)); d.polygon(P((.46, 0), (.54, 0), (.56, .3), (.5, .4), (.44, .3)), fill=(176, 40, 44))
             d.polygon(P((.22, 0), (.33, 0), (.52, .5), (.44, .52), (.2, .2)), fill=dk); d.polygon(P((.78, 0), (.67, 0), (.5, .5), (.56, .52), (.8, .2)), fill=dk); d.line(P((.5, .5), (.5, 1)), fill=ink, width=12)
             d.polygon(P((0, .02), (0, .2), (.98, .93), (1, .93), (1, .78)), fill=acc); d.line(P((0, .2), (.98, .93)), fill=acc2, width=10); d.line(P((0, .02), (1, .78)), fill=acc2, width=10)
         if side == "f" and not LOOK.get("plaid") and not LOOK.get("suit") and not LOOK.get("coat"):  # hoodie: neck, strings, kangaroo pocket, chest stripe
             d.rectangle((0, .3 * H, W, .37 * H), fill=acc); d.rectangle((0, .375 * H, W, .39 * H), fill=acc2)
-            d.line(P((.24, .9), (.31, .6), (.69, .6), (.76, .9)), fill=ink, width=12, joint="curve"); d.line(P((.27, .9), (.33, .625), (.67, .625), (.73, .9)), fill=lt, width=5)
             for x, y in ((.41, .27), (.59, .31)): d.line(P((x, 0), (x + (.012 if x < .5 else -.012), y)), fill=(250, 246, 238), width=17); d.rounded_rectangle((x * W - 12, y * H - 6, x * W + 14, y * H + 44), 8, fill=ink)
         if side == "f" and LOOK.get("plaid"):  # open shirt collar and buttons over a tee
             d.polygon(P((.36, 0), (.64, 0), (.5, .22)), fill=(238, 232, 220)); d.line(P((.36, 0), (.5, .22), (.64, 0)), fill=ink, width=14); d.line(P((.5, .22), (.5, 1)), fill=ink, width=12)
@@ -120,12 +116,9 @@ def casual(part, side, seed, W, H, fold_seed):
         d.rectangle((0, .93 * H, W, H), fill=dk)
         for x in range(0, W, 34): d.line((x, .93 * H, x, H), fill=ink, width=5)
     elif part == "arm":
-        f([(.1, .16), (.45, .27), (.85, .18)], .04); f([(.14, .42), (.45, .43), (.8, .54)], .042); f([(.88, .36), (.7, .5), (.8, .66)], .034); f([(.18, .63), (.42, .58), (.62, .66)], .03)
         if not (LOOK.get("plaid") or LOOK.get("suit") or LOOK.get("coat")): d.rectangle((0, .3 * H, W, .335 * H), fill=acc); d.rectangle((0, .3375 * H, W, .345 * H), fill=acc2)
         d.rectangle((0, .74 * H, W, .81 * H), fill=dk); [d.line((x, .74 * H, x, .81 * H), fill=ink, width=5) for x in range(0, W, 34)]; d.rectangle((0, .81 * H, W, H), fill=(30, 28, 36) if LOOK.get("gloves") else rgb(LOOK["skin"])[:3]); d.rectangle((0, .81 * H, W, .825 * H), fill=(14, 13, 18) if LOOK.get("gloves") else tuple(int(v * .72) for v in rgb(LOOK["skin"])[:3]))
     else:
-        for _ in range(420): x, y = r.random() * W, r.random() * H; d.line((x, y, x + r.uniform(-4, 4), y + r.uniform(14, 40)), fill=lt if r.random() < .5 else md, width=2)
-        f([(.16, .06), (.3, .18), (.14, .3)], .036); f([(.86, .1), (.64, .22), (.8, .36)], .032); f([(.2, .48), (.5, .42), (.82, .5)], .034); f([(.22, .58), (.5, .53), (.76, .6)], .026); f([(.12, .73), (.45, .78), (.9, .73)], .036)
         if LOOK.get("coat"): d.rectangle((0, .8 * H, W, H), fill=(12, 11, 16)); d.rectangle((0, .95 * H, W, H), fill=(34, 32, 42)); return im
         d.rectangle((0, .8 * H, W, .82 * H), fill=ink); d.rectangle((0, .82 * H, W, H), fill=(240, 236, 228)); d.polygon(P((0, .87), (.3, .84), (.7, .84), (1, .87), (1, .95), (0, .95)), fill=acc if not LOOK.get("plaid") else (96, 62, 40)); d.rectangle((0, .95 * H, W, H), fill=(250, 248, 242)); d.line((0, .95 * H, W, .95 * H), fill=ink, width=9)
         if side == "f": [d.line((W * .32, y * H, W * .68, y * H), fill=(250, 248, 242), width=18) for y in (.865, .895, .925)]

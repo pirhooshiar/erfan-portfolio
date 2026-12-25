@@ -75,3 +75,9 @@ Measured with `render/shots/bvg_src/energy_check.py` on 14 of our own finished f
 - YouTube version: as always, with "Numbers" (owner's rule).
 - TikTok version: same film, narrator and effects only (`--music` pointed at a silent file in the assemble pass). The owner adds a sound inside TikTok.
 - Open check on YouTube: the owner looks at Content → Restrictions for a copyright claim on videos that use "Numbers".
+
+## Dec 25: What One Lie taught us, and the owner's new look rules
+- The opening held (70.2% stayed, The Cutter 71.2%). The middle did not: about 44% watched, against about 60% for The Cutter and 64% for Shadow. +1 subscriber and 0 shares.
+- People watched about 55 to 70 seconds of all three, whatever the length (Shadow 0:55 of 1:26, The Cutter 1:09 of 1:56, One Lie 0:57 of 2:11). Three videos only, so a pattern, not proof. Check: if Villain Ep 1 is under 60% watched, offer the owner 75 to 90 s stories.
+- **No wrinkle, pocket or scratch lines on clothes, ever** (owner: "it looks like scratches"). Removed from `cast.py casual()`.
+- **Powers must be visible** (owner): moving water, fire, ice, electric and so on around the characters, with costumes that match, in every story that has powers.

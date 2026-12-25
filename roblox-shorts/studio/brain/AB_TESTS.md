@@ -42,6 +42,7 @@ so I don't have to keep coming up with fresh new ideas based on stats and data."
 | The Cutter (1:56, posted Dec 24 7 pm) | 4 h 58 m | 1.1K | 711 | 71.2% / 28.8% | 59.7% | 1:09 (0:14 above channel usual) | 23 | 2 | Views climbed for ~1.5 h in two waves, then flat. Rank 7 of 10 by views. 4th upload that day, Christmas Eve. Channel: 127 subs, 17.5K views / 28 days. |
 | One Lie (2:11, posted Dec 25 morning) | pending: read at ~5 h and 24 h | | | target 75%+, must beat 71.2% | target 60%+ | must beat 1:09 | | | Written before reading the data: opening wins if stayed is 75%+; no clear difference at 69-74%; opening is not the fix if under 69%. |
 | One Lie, first read | 50 min | 308 | 188 | 65.96% / 34% (YouTube shows 64.97 to 70.00% as typical first hour) | not shown yet | 0:53 (partly hidden on the screenshot; typical 0:27 to 0:48) | 4 | 1 | Too early to call. Views: YouTube text says typical first hour is 5 to 20, but the dashboard ranks it 10 of 10. Channel 28 days: 23.2K views, 196.7 h, 127 subs. |
+| One Lie, second read | 2 h 08 m | 1.0K, flat for about the last 35 min | 660 | 70.2% / 29.8% | about 44% (0:57 of 2:11, worked out by hand; YouTube has not shown it) | 0:57 | 15 | not in the screenshot | Shares 0, subscribers +1, 12.2 h watched, 96% from the Shorts feed. Opening: "no clear difference" by the pre-set rule (69 to 74%). Watch depth: MISS (target 60%+ and over 1:09). |
 
 
 ### Channel snapshot, Dec 25 00:30 (owner's Studio list, 23 Shorts: 654 likes, 158 comments)
