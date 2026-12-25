@@ -112,6 +112,7 @@ def emote(n, r, t, t0=0, dur=.8, s=.8, off=(.95, 0, 6.3)):
     later(f)
 def dust(t, t0, loc, s=.5, i=2): return puff(i, t, t0, loc, s, .45, "dust", (.1, 0, .35))  # a scuff of dust for a landing or a run
 def sparkle(t, t0, loc, s=.4, i=3): return puff(i, t, t0, loc, s, .5, "spark")  # a burst of little stars
+def warmface(): later(lambda: setattr(X["flit"].data, "color", (1, .74, .52)))  # after facelit(): the face light turns peach, for shade that would leave a face grey
 def facelit(p, e=90, d=3.4):
     """a soft key on one face in a wide shot: p = the head (world), lit from the camera's side and a little above; call after cam()"""
     def f(): q = V(p); v = (V(R["cam"].location) - q).normalized(); X["flit"].location = q + v * d + V((0, 0, .9)); X["flit"].data.energy = e
