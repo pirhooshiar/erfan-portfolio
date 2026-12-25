@@ -81,13 +81,13 @@ def _tear(r=.3, h=1.0, lean=.14, n=7, m=9, curl=.1):  # one tongue of flame: wid
     for j in range(m): u = j / m; w = r * (1 - u) ** .72 * (.8 + .2 * math.sin(math.pi * min(1, u * 2.4))); vs += [V((cx(u) + w * math.cos(2 * math.pi * i / n), w * math.sin(2 * math.pi * i / n), h * u)) for i in range(n)]
     vs.append(V((cx(1), 0, h))); L = len(vs) - 1; R_ = lambda j, i: 1 + j * n + i % n
     return vs, [(0, R_(0, i + 1), R_(0, i)) for i in range(n)] + [(R_(j, i), R_(j, i + 1), R_(j + 1, i + 1), R_(j + 1, i)) for j in range(m - 1) for i in range(n)] + [(L, R_(m - 1, i), R_(m - 1, i + 1)) for i in range(n)]
-FLAME = ((0, "#fff3a8"), (.22, "#ffd23a"), (.5, "#ff8a14"), (.78, "#f2400e"), (1, "#d41a0a"))
+FLAME = ((0, "#fff0a0"), (.14, "#ffcc2a"), (.38, "#ff8612"), (.68, "#f03c0c"), (1, "#c4140a"))
 def _fire(parent, loc, s=1.0):  # one fire: a cluster of seven thin tongues of different heights (pale yellow at the foot, orange, red at the tip; soft edges), in a soft glow
-    out = []; g = random.Random(int(loc[0] * 10) + 7); m = soft("#ffd23a", "#f2400e", 2.3, 2.0, .97, ramp=FLAME)
-    for q, (r_, h_) in enumerate(((.22, 1.7), (.18, 1.35), (.17, 1.15), (.16, 1.0), (.15, .85), (.14, .72), (.13, .6))):
-        a = q * 2.4 + g.uniform(-.3, .3); d = 0 if q == 0 else .2 + .03 * q; o = _soft(_obj("flame", *_tear(r_ * s, h_ * s, .1 + .05 * (q % 3), curl=(.07 + .03 * (q % 3)) * (1 if q % 2 else -1)), m, parent, tuple(V(loc) + V((d * math.cos(a), d * math.sin(a), 0)) * s)))
+    out = []; g = random.Random(int(loc[0] * 10) + 7); m = soft("#ffd23a", "#f2400e", 1.5, 3.4, .98, ramp=FLAME)
+    for q, (r_, h_) in enumerate(((.34, 1.7), (.28, 1.35), (.26, 1.15), (.25, 1.0), (.23, .85), (.21, .72), (.2, .6))):
+        a = q * 2.4 + g.uniform(-.3, .3); d = 0 if q == 0 else .27 + .04 * q; o = _soft(_obj("flame", *_tear(r_ * s, h_ * s, .1 + .05 * (q % 3), curl=(.07 + .03 * (q % 3)) * (1 if q % 2 else -1)), m, parent, tuple(V(loc) + V((d * math.cos(a), d * math.sin(a), 0)) * s)))
         o["a"] = a; o.rotation_euler.z = a; out.append(o)
-    _soft(_obj("fireglow", *_puff(.95 * s, 3), soft("#ffc23a", "#ff6a14", 1.6, 1.1, .34), parent, tuple(V(loc) + V((0, 0, .55 * s))))); return out
+    return out
 def _crystal(r=.22, h=.9, n=6, top=.62):  # an ice crystal with some body: a six-sided column, a short point below and a long point above (top = how far up its shoulder is)
     ring = lambda q, z: [V((q * math.cos(2 * math.pi * i / n), q * math.sin(2 * math.pi * i / n), z)) for i in range(n)]; vs = [V((0, 0, 0))] + ring(r, h * (1 - top) * .6) + ring(r * .9, h * top) + [V((0, 0, h))]
     return vs, [(0, 1 + (i + 1) % n, 1 + i) for i in range(n)] + [(1 + i, 1 + (i + 1) % n, 1 + n + (i + 1) % n, 1 + n + i) for i in range(n)] + [(2 * n + 1, 1 + n + i, 1 + n + (i + 1) % n) for i in range(n)]
@@ -172,8 +172,8 @@ def attach(r, kind):
         P["drops"] = [_soft(_obj("drop", *_puff(.26, i, (.8, .8, 1.25)), mat(L, 2.0) if i % 2 else mat(D, 1.6), E)) for i in range(9)]; P["splash"] = [_soft(_obj("splash", *_puff(.17, i + 9, (.8, .8, 1.2)), mat(L, 2.0), E)) for i in range(7)]
     elif kind == "fire":
         P["hands"] = []
-        for sx, e in ((1, r.aL), (-1, r.aR)): h = hand(e, sx); P["hands"].append((h, e, _fire(h, (0, 0, -.25), 1.25)))
-        P["sh"] = [_fire(r.body, (sx * 1.72, .14, 2.2), 1.0) for sx in (-1, 1)]; P["sparks"] = [_obj("spark", *_ico(.11 + .03 * (i % 3)), mat(("#fff08a", "#ffb01a", "#ff7a14")[i % 3], 5.0), E) for i in range(16)]
+        for sx, e in ((1, r.aL), (-1, r.aR)): h = hand(e, sx); P["hands"].append((h, e, _fire(h, (0, 0, -.25), 1.45)))
+        P["sh"] = [_fire(r.body, (sx * 1.72, .14, 2.2), 1.2) for sx in (-1, 1)]; P["sparks"] = [_obj("spark", *_ico(.11 + .03 * (i % 3)), mat(("#fff08a", "#ffb01a", "#ff7a14")[i % 3], 5.0), E) for i in range(16)]
     elif kind == "ice":
         mi = soft("#7fdcff", "#ffffff", 1.15, 1.25, .42, rim=True, cull=False); P["cr"] = [_obj("crystal", *_crystal(.2 + .045 * (i % 3), .78 + .16 * (i % 4), 6, .62), mi, E) for i in range(12)]; [_edge(o, ("#12a8f0", "#1a86e4")[i % 2], .035, 1.4) for i, o in enumerate(P["cr"])]
         P["mist"] = [_soft(_obj("mist", *_cloud(.62, i), soft("#f2fbff", "#a8e6ff", .8, 1.5, .62), E)) for i in range(9)]; P["snow"] = [_obj("snow", *_crystal(.1, .22, 4, .5), mat("#7fe0ff", 2.4), E) for i in range(8)]
@@ -249,8 +249,8 @@ def animate(r, t, level=1.0, pop=9.0, cloak=False):
             if lv < 1.5: f = (t / 2.4) % 1; o.location = (1.45 + .1 * math.sin(t * 2.2), .4, 4.25 + .4 * f); o.scale = (.2 * kick * (.6 + .4 * math.sin(math.pi * f) ** .5),) * 3; continue  # one tiny sad puff by his shoulder: it sighs up and comes back
             u = (i / show + t * .12) % 1  # every puff travels the same road: a spiral that starts at his feet and winds up round him ...
             if full and u > .6:  # ... and streams off both shoulders, up, out and back, like a cloak in the wind
-                w = (u - .6) / .4; sx = 1 if i % 2 else -1; o.location = (sx * (1.45 + 2.0 * w + .22 * math.sin(t * 1.7 + i)), .7 + 1.4 * w, 3.85 + 1.7 * w ** .8 + .25 * math.sin(t * 1.3 + i * .7)); o.scale = (kick * q * (.52 - .2 * w) * math.sin(math.pi * min(1, (1 - w) * 2.5 + .04)) ** .5,) * 3; continue
+                w = (u - .6) / .4; sx = 1 if i % 2 else -1; o.location = (sx * (1.45 + 2.0 * w + .22 * math.sin(t * 1.7 + i)), .7 + 1.4 * w, 3.85 + 1.7 * w ** .8 + .25 * math.sin(t * 1.3 + i * .7)); o.scale = (kick * q * (.52 - .2 * w) * math.sin(math.pi / 2 * min(1, (1 - w) * 2.5 + .04)) ** .5,) * 3; continue
             w = u / .6 if full else u; a = (i % 2) * math.pi + tau * 1.5 * w - t * .5; R = 1.3 + .45 * w + .12 * math.sin(t * 1.5 + i); z = .25 + (3.5 if full else top) * w; x, y = R * math.cos(a), R * math.sin(a)
             if z > 3.3 and y < .3: y = .3 + (.3 - y) * .4  # (never in front of the face: this high the spiral folds round behind him)
-            o.location = (x, y, z); o.scale = (kick * q * (.34 + .05 * lv ** .5) * math.sin(math.pi * min(1, w * 5 + .05)) ** .5 * (1 if full else math.sin(math.pi * min(1, (1 - w) * 4 + .05)) ** .5),) * 3
+            o.location = (x, y, z); o.scale = (kick * q * (.34 + .05 * lv ** .5) * math.sin(math.pi / 2 * min(1, w * 5 + .05)) ** .5 * (1 if full else math.sin(math.pi / 2 * min(1, (1 - w) * 4 + .05)) ** .5),) * 3
         c = P["cat"]; on = 1.0 if full else 0.0; c.scale = (on * 1.8 * kick * (1 + .05 * math.sin(t * 2.3)),) * 3; c.location = (-2.9 + .15 * math.sin(t * 1.1), 1.2, 6.1 + .22 * math.sin(t * 1.7)); c.rotation_euler = (0, .1 * math.sin(t * 1.3), .22 + .1 * math.sin(t * .9))
