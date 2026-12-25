@@ -25,16 +25,18 @@ CAPE = dict(electric=1, water=1)  # these suits get a short cape; the others get
 def _lin(h): h = h.lstrip("#"); return tuple((c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4) for c in [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]) + (1,)
 def _rgb(h): h = h.lstrip("#"); return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 _M = {}
-def mat(col, emit=0.0, rough=.5, alpha=1.0):
-    k = (col, emit, rough, alpha)
+def mat(col, emit=0.0, rough=.5, alpha=1.0, cull=False):
+    k = (col, emit, rough, alpha, cull)
     if k not in _M:
         m = bpy.data.materials.new("pw" + col); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = _lin(col); b.inputs["Roughness"].default_value = rough
-        b.inputs["Emission Color"].default_value = _lin(col); b.inputs["Emission Strength"].default_value = emit; b.inputs["Alpha"].default_value = alpha; _M[k] = m
+        b.inputs["Emission Color"].default_value = _lin(col); b.inputs["Emission Strength"].default_value = emit; b.inputs["Alpha"].default_value = alpha; m.use_backface_culling = cull; _M[k] = m
     return _M[k]
 def _obj(name, vs, fs, m, parent=None, loc=(0, 0, 0)):
     me = bpy.data.meshes.new(name); me.from_pydata([tuple(v) for v in vs], [], fs); me.update(); o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); me.materials.append(m)
     o.parent = parent; o.location = loc; o.rotation_mode = "XYZ"; return o
 def _soft(o): o.data.polygons.foreach_set("use_smooth", [True] * len(o.data.polygons)); return o  # round shading: smoke, flames, water, glue (crystals, bolts and leaves stay faceted)
+def _edge(o, col, k=.06, emit=.8):  # a clear colour edge round a shape: the same shape a little bigger and inside out, so that only its far side is drawn (the cartoon outline of games)
+    me = o.data; return _obj("edge", [v.co + v.normal * k for v in me.vertices], [tuple(reversed(p.vertices)) for p in me.polygons], mat(col, emit, .8, 1.0, True), o)
 def _empty(name, parent=None, loc=(0, 0, 0)): e = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(e); e.parent = parent; e.location = loc; e.rotation_mode = "XYZ"; return e
 # ---------------------------------------------------------------- shapes
 def _ico(r=1.0, sq=(1, 1, 1), seed=None, amp=.0):  # an icosahedron: a pebble, a spark
@@ -59,23 +61,21 @@ def _tear(r=.3, h=1.0, lean=.14, n=8, m=7):  # a flame: fat near the bottom, a l
     for j in range(1, m): u = j / m; w = r * math.sin(math.pi * u ** .62) ** .9 * (1 + .12 * math.sin(u * 9)); vs += [V((lean * h * u ** 2.2 + w * math.cos(2 * math.pi * i / n), w * math.sin(2 * math.pi * i / n), h * u)) for i in range(n)]
     vs.append(V((lean * h, 0, h))); fs = [(0, 1 + (i + 1) % n, 1 + i) for i in range(n)] + [(1 + (j - 1) * n + i, 1 + (j - 1) * n + (i + 1) % n, 1 + j * n + (i + 1) % n, 1 + j * n + i) for j in range(1, m - 1) for i in range(n)]
     L = len(vs) - 1; fs += [(L, 1 + (m - 2) * n + i, 1 + (m - 2) * n + (i + 1) % n) for i in range(n)]; return vs, fs
-def _fire(parent, loc, s=1.0):  # one fire: a red-orange tongue, an orange one, a yellow heart, and two side licks
+def _fire(parent, loc, s=1.0):  # one fire: an orange tongue with a red edge, a yellow heart in front of it, and two side licks
     out = []
-    for r_, h_, c, e, off in ((.36, 1.3, "#ff4212", 2.4, (0, 0, 0)), (.25, 1.0, "#ff9614", 3.0, (0, -.07, .04)), (.15, .66, "#ffe86a", 3.6, (0, -.12, .08)), (.17, .78, "#ff5e14", 2.6, (.26, .05, -.02)), (.16, .66, "#ff8214", 2.6, (-.24, .08, -.02))):
-        out.append(_soft(_obj("flame", *_tear(r_ * s, h_ * s), mat(c, e, .6), parent, tuple(V(loc) + V(off) * s))))
+    for r_, h_, c, e, off, ed in ((.34, 1.35, "#ff8a14", 2.8, (0, 0, 0), "#ff3410"), (.19, .78, "#ffe65a", 3.8, (0, -.24, .0), None), (.18, .8, "#ff6a14", 2.6, (.3, .04, -.02), "#ff3410"), (.17, .68, "#ffa21a", 2.8, (-.28, .07, -.02), "#ff3410")):
+        o = _soft(_obj("flame", *_tear(r_ * s, h_ * s), mat(c, e, .6), parent, tuple(V(loc) + V(off) * s))); out.append(o)
+        if ed: _edge(o, ed, .07 * s, 2.2)
     return out
 def _crystal(r=.22, h=.9, n=6, top=.62):  # a bipyramid: an ice crystal (top = where the waist is)
     vs = [V((0, 0, 0))] + [V((r * math.cos(2 * math.pi * i / n), r * math.sin(2 * math.pi * i / n), h * (1 - top))) for i in range(n)] + [V((0, 0, h))]
     return vs, [(0, 1 + (i + 1) % n, 1 + i) for i in range(n)] + [(n + 1, 1 + i, 1 + (i + 1) % n) for i in range(n)]
-def _zig(length=1.3, seed=0, w=.17, turn=0.0):  # a zigzag, as two crossed flat strips
-    g = random.Random(seed); n = 5; pts = [V((g.uniform(.3, .5) * (-1) ** i * (0 < i < n), g.uniform(-.12, .12) * (0 < i < n), length * i / n)) for i in range(n + 1)]; vs, fs = [], []
-    for ax in (V((math.cos(turn), math.sin(turn), 0)), V((-math.sin(turn), math.cos(turn), 0))):
-        b = len(vs)
-        for i, p in enumerate(pts): k = w * (.2 if i in (0, n) else 1); vs += [p - ax * k, p + ax * k]
-        fs += [(b + 2 * i, b + 2 * i + 1, b + 2 * i + 3, b + 2 * i + 2) for i in range(n)]
-    return vs, fs
-def _bolt(parent, length, seed):  # a bright yellow bolt with a wider orange edge round it
-    o = _obj("bolt", *_zig(length, seed, .2), mat("#fff25a", 3.6), parent); _obj("boltedge", *_zig(length, seed, .4, math.pi / 4), mat("#ff8a14", 2.6), o); return o
+def _zig(length=1.3, seed=0, w=.12):  # a zigzag bar (square in section, pointed at both ends)
+    g = random.Random(seed); n = 5; pts = [V((g.uniform(.3, .5) * (-1) ** i * (0 < i < n), g.uniform(-.12, .12) * (0 < i < n), length * i / n)) for i in range(n + 1)]; vs = []
+    for i, p in enumerate(pts): k = w * (.15 if i in (0, n) else 1); vs += [p + V((k, 0, 0)), p + V((0, k, 0)), p + V((-k, 0, 0)), p + V((0, -k, 0))]
+    return vs, [(4 * i + j, 4 * i + (j + 1) % 4, 4 * i + 4 + (j + 1) % 4, 4 * i + 4 + j) for i in range(n) for j in range(4)] + [(3, 2, 1, 0), (4 * n, 4 * n + 1, 4 * n + 2, 4 * n + 3)]
+def _bolt(parent, length, seed):  # a bright yellow bolt with an orange edge
+    o = _obj("bolt", *_zig(length, seed, .13), mat("#fff25a", 3.8), parent); _edge(o, "#ff7a10", .1, 2.4); return o
 def _ribbon(R=1.55, z0=1.0, z1=3.3, turns=1.15, w=.34, n=40, ph=0.0):  # a band that winds up round the body (tapers at both ends, a wave in its edge)
     vs = []
     for i in range(n + 1): u = i / n; a = ph + 2 * math.pi * turns * u; k = w * math.sin(math.pi * u) ** .6 * (1 + .25 * math.sin(u * 19)); c = V((R * math.cos(a), R * math.sin(a), z0 + (z1 - z0) * u)); vs += [c - V((0, 0, k)), c + V((0, 0, k))]
@@ -91,14 +91,17 @@ def _cat(m, me):  # a cat's head made of smoke: a lumpy ball, two ears, two brig
     for sx in (-1, 1): b = len(vs); vs += [V((sx * .2, 0, .42)), V((sx * .62, 0, .4)), V((sx * .5, 0, 1.0)), V((sx * .4, .22, .45)), V((sx * .4, -.22, .45))]; fs += [(b, b + 4, b + 2), (b + 4, b + 1, b + 2), (b + 1, b + 3, b + 2), (b + 3, b, b + 2)]
     o = _obj("smokecat", vs, fs, m); ev, ef = _ico(.13, (1.3, .5, .75)); [_obj("cateye", ev, ef, me, o, (sx * .27, -.52, .1)) for sx in (-1, 1)]; nv, nf = _ico(.07, (1, .6, .8)); _obj("catnose", nv, nf, me, o, (0, -.6, -.1)); return o
 STR_N, STR_K = 12, 6
-def _string(m, parent):  # a string of glue between two points: its vertices are moved every frame (thick at the ends, thin and sagging in the middle)
-    vs = [V((0, 0, 0))] * ((STR_N + 1) * STR_K); fs = [(j * STR_K + i, j * STR_K + (i + 1) % STR_K, (j + 1) * STR_K + (i + 1) % STR_K, (j + 1) * STR_K + i) for j in range(STR_N) for i in range(STR_K)]; return _soft(_obj("string", vs, fs, m, parent))
-def _stretch(o, a, b, sag=.3, r=.11):
-    co = []; a, b = V(a), V(b)
-    for j in range(STR_N + 1):
-        u = j / STR_N; c = a.lerp(b, u) - V((0, 0, sag * math.sin(math.pi * u))); w = r * (1 - .68 * math.sin(math.pi * u) ** .7)
-        for i in range(STR_K): q = 2 * math.pi * i / STR_K; co += [c.x + w * math.cos(q), c.y + w * math.sin(q) * .9, c.z + w * math.sin(q) * .45]
-    o.data.vertices.foreach_set("co", co); o.data.update()
+def _string(m, me_, parent):  # a string of glue between two points (and its darker edge): the vertices are moved every frame (thick at the ends, thinner and sagging in the middle)
+    vs = [V((0, 0, 0))] * ((STR_N + 1) * STR_K); fs = [(j * STR_K + i, j * STR_K + (i + 1) % STR_K, (j + 1) * STR_K + (i + 1) % STR_K, (j + 1) * STR_K + i) for j in range(STR_N) for i in range(STR_K)]
+    return _soft(_obj("string", vs, fs, m, parent)), _obj("stringedge", vs, [f[::-1] for f in fs], me_, parent)
+def _stretch(pair, a, b, sag=.3, r=.11):
+    a, b = V(a), V(b)
+    for o, r_ in zip(pair, (r, r + .05)):
+        co = []
+        for j in range(STR_N + 1):
+            u = j / STR_N; c = a.lerp(b, u) - V((0, 0, sag * math.sin(math.pi * u))); w = r_ * (1 - .5 * math.sin(math.pi * u) ** .7)
+            for i in range(STR_K): q = 2 * math.pi * i / STR_K; co += [c.x + w * math.cos(q), c.y + w * math.sin(q), c.z + w * math.sin(q) * .5]
+        o.data.vertices.foreach_set("co", co); o.data.update()
 # ---------------------------------------------------------------- the suit
 def _symbol(d, kind, cx, cy, r, col, dark):
     P = lambda pts: [(cx + x * r, cy + y * r) for x, y in pts]
@@ -149,19 +152,19 @@ def attach(r, kind):
     elif kind == "fire":
         P["hands"] = []
         for sx, e in ((1, r.aL), (-1, r.aR)): h = hand(e, sx); P["hands"].append((h, e, _fire(h, (0, 0, -.3), 1.75)))
-        P["sh"] = [_fire(r.body, (sx * 1.72, .14, 2.2), 1.3) for sx in (-1, 1)]; P["sparks"] = [_obj("spark", *_ico(.11), mat(("#ffe86a", "#ff9614")[i % 2], 3.4), E) for i in range(11)]
+        P["sh"] = [_fire(r.body, (sx * 1.72, .14, 2.2), 1.3) for sx in (-1, 1)]; P["sparks"] = [_obj("spark", *_ico(.15), mat(("#ffe86a", "#ff9614")[i % 2], 3.6), E) for i in range(13)]
     elif kind == "ice":
-        P["cr"] = [_obj("crystal", *_crystal(.44 + .12 * (i % 3), 1.5 + .5 * (i % 2), 6, .6), mat(("#3fc8ff", "#8fe6ff", "#1f9cf0")[i % 3], 1.4, .15), E) for i in range(11)]
+        P["cr"] = [_obj("crystal", *_crystal(.44 + .12 * (i % 3), 1.5 + .5 * (i % 2), 6, .6), mat(("#e6f9ff", "#b4ecff", "#d2f3ff")[i % 3], .75, .15), E) for i in range(11)]; [_edge(o, ("#10b0f0", "#1a8ce8")[i % 2], .075, 1.5) for i, o in enumerate(P["cr"])]
         P["mist"] = [_soft(_obj("mist", *_cloud(.62, i), mat("#a8ecff", .9, .9, .8), E)) for i in range(6)]; P["snow"] = [_obj("snow", *_crystal(.1, .2, 4, .5), mat("#7fe0ff", 2.2), E) for i in range(7)]
     elif kind == "electric":
         P["bolts"] = [[_bolt(E, 2.3 + .5 * (v % 2), i * 9 + v) for v in range(3)] for i in range(7)]; P["arm"] = []; P["stars"] = []
         for sx, e in ((1, r.aL), (-1, r.aR)):
-            P["arm"].append([_bolt(e, 1.9, 60 + v + 5 * (sx > 0)) for v in range(3)]); h = hand(e, sx); vs, fs = _ico(.3); vs = [v * (2.1 if i % 3 == 0 else .8) for i, v in enumerate(vs)]; st = _obj("star", vs, fs, mat("#fff25a", 3.6), h); _obj("staredge", [v * 1.3 for v in vs], fs, mat("#ff9214", 2.4), st).rotation_euler = (.6, .6, .6); P["stars"].append(st)  # (orange spikes between the yellow ones)
+            P["arm"].append([_bolt(e, 1.9, 60 + v + 5 * (sx > 0)) for v in range(3)]); h = hand(e, sx); vs, fs = _ico(.3); vs = [v * (2.1 if i % 3 == 0 else .8) for i, v in enumerate(vs)]; st = _obj("star", vs, fs, mat("#fff25a", 3.6), h); _edge(st, "#ff7a10", .09, 2.4); P["stars"].append(st)  # (orange spikes between the yellow ones)
     elif kind == "leaf":
         P["leaves"] = [_obj("leaf", *_leaf(.42 + .07 * (i % 3)), mat((L, D, "#7fd05a")[i % 3], .7, .7), E) for i in range(11)]; P["rocks"] = [_obj("rock", *_ico(.22 + .05 * i, (1, .8, .75), i, .2), mat("#8a6a4a", .15, .9), E) for i in range(4)]
     elif kind == "glue":
-        mg = mat("#f7f3dc", .22, .3); me_ = mat(D, .1, .5); P["blobs"] = [_soft(_obj("glue", *_puff(.36 + .09 * (i % 3), i), mg, E)) for i in range(6)]; P["drips"] = []; P["str"] = [_string(mg, E) for i in range(5)]; P["arms"] = (r.aL, r.aR)
-        for sx, e in ((1, r.aL), (-1, r.aR)): h = hand(e, sx); _soft(_obj("gluefist", *_puff(.46, 3 + sx), mg, h, (0, 0, .05))); P["drips"].append((_soft(_obj("drip", *_puff(.16, 5 + sx), mg, h)), e))
+        mg = mat("#f7f3dc", .22, .3); me_ = mat(D, .1, .5); ge = mat("#c4ba86", .25, .8, 1.0, True); P["blobs"] = [_soft(_obj("glue", *_puff(.36 + .09 * (i % 3), i), mg, E)) for i in range(6)]; [_edge(o, "#c4ba86", .05, .25) for o in P["blobs"]]; P["drips"] = []; P["str"] = [_string(mg, ge, E) for i in range(7)]; P["arms"] = (r.aL, r.aR)
+        for sx, e in ((1, r.aL), (-1, r.aR)): h = hand(e, sx); _edge(_soft(_obj("gluefist", *_puff(.5, 3 + sx), mg, h, (0, 0, .05))), "#c4ba86", .05, .25); P["drips"].append((_soft(_obj("drip", *_puff(.16, 5 + sx), mg, h)), e))
         [_soft(_obj("gluespot", *_puff(s, k), mg, r.body, p)) for k, (p, s) in enumerate((((.72, -.5, 1.62), .26), ((-.5, -.52, .6), .3), ((-1.0, .1, 2.02), .24), ((.2, .5, 1.0), .3)))]
         P["pud"] = _soft(_obj("puddle", *_puff(1.0, 9), mg, E)); _soft(_obj("puddleedge", *_puff(1.0, 9), me_, P["pud"], (0, 0, -.4))).scale = (1.12, 1.12, .8)  # (a darker rim under it: the soft shadow)
     elif kind == "smoke":
@@ -213,7 +216,7 @@ def animate(r, t, level=1.0, pop=9.0, cloak=False):
         for i, o in enumerate(P["blobs"]): a = t * .7 + i * tau / 6; R = 1.75 + .25 * math.sin(t * 1.3 + i * 2.1); w = 1 + .35 * math.sin(t * 3.1 + i * 1.9); o.location = (R * math.cos(a), R * math.sin(a), .5 + .5 * i + .3 * math.sin(t * 1.6 + i)); o.scale = (1 / w ** .5, 1 / w ** .5, w); o.rotation_euler.z = a
         for j, (o, e) in enumerate(P["drips"]): _up(o.parent, e, r.body); f = (t * .55 + j * .5) % 1; ln = .3 + 2.3 * f ** 1.5 if f < .82 else .3 + 2.3 * .82 ** 1.5 * (1 - (f - .82) / .18); o.scale = (1.15 - .5 * f, 1.15 - .5 * f, ln * 3.2); o.location = (0, 0, -.2 - ln * .45)  # it stretches down slowly, then snaps back
         hl, hr = _fist(r, r.aL, 1), _fist(r, r.aR, -1); wob = lambda i: .22 + .1 * math.sin(t * 2.6 + i * 1.7)  # long strings: each hand to its hip and to the chest, and one from hand to hand; they sag and wobble
-        for i, (a_, b_) in enumerate(((hl, (.8, -.5, 2.3)), (hr, (-.8, -.5, 2.3)), (hl, (.3, -.52, 3.3)), (hr, (-.3, -.52, 3.3)), (hl, hr if max(hl.z, hr.z) < 3.5 else hl))): _stretch(P["str"][i], a_, b_, wob(i) * (2.2 if i == 4 else 1), .2 if i < 4 else .17)
+        for i, (a_, b_) in enumerate(((hl, (.8, -.5, 2.3)), (hr, (-.8, -.5, 2.3)), (hl, (.3, -.52, 3.3)), (hr, (-.3, -.52, 3.3)), (hl, hr if max(hl.z, hr.z) < 3.5 else hl), (hl, (1.25, -.1, .1)), (hr, (-1.25, -.1, .1)))): _stretch(P["str"][i], a_, b_, (wob(i) * (2.2 if i == 4 else 1)) if i < 5 else -.25 - .1 * math.sin(t * 2.1 + i), .2 if i < 4 else .17)
         P["pud"].location = (0, .1, .07); w = 1 + .08 * math.sin(t * 2.2); P["pud"].scale = (1.6 * w, 1.35 / w, .09)
     elif k == "smoke":
         lv = max(0.0, min(7.0, level)); N = len(P["puffs"]); show = 0 if lv <= 0 else min(N, int(round(1 + (lv - 1) * 4.2)))  # 1 puff, then 5, 9, 14 ... 26
