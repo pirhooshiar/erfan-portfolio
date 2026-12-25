@@ -1,4 +1,4 @@
-# Ranked Villain: the dark opening and the fall (DRAFT, owner to approve)
+# Ranked Villain: the dark opening and the fall (look, words and calmer camera approved by the owner Dec 25; voice still to record)
 
 Owner, Dec 25: start from the END. Milo is the number one villain, dark and insanely cool. Then cut to the nicest kid alive. Over the next episodes he slowly turns into the first shot. The viewer keeps asking: how does THAT kid become THIS?
 
