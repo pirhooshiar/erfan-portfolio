@@ -2,6 +2,17 @@
 # A gesture is a list of items laid over a pose by gmix(): a dict is ADDED (degrees; "sq" multiplies), a (target, k) pair BLENDS the pose toward target by k (k may overshoot past 1).
 # Every gesture takes the shot clock t and its own start t0, and carries its own anticipation (a 2-4 frame dip the other way), overshoot and settle.
 pi = math.pi
+# ---------------- hair (Dec 25): more styles and brighter colours for classmates, crowd and neighbours. Only hair= and style= of people in cast.py are overridden, in memory;
+# cast.py itself is not touched. Max, his mom and dad, Pip, grandpa (the barber) and grandpal keep their hair; named grown-ups keep natural colours.
+_T = cast.soft_hair.TINT
+HAIR = dict(finn=("spiky", _T["blonde"]), sam=("swoop", _T["blue"]), june=("buns", _T["purple"]), curly=("afro", _T["copper"]), junie=("puffs", _T["black"] + ("#3fb8ff",)), milo=("hawk", _T["green"]), kid2=("spiky", _T["silver"]),
+            jdad=("choppy", None), gramps=("swoop", None))  # (None: their own natural colour, only the cut changes, so that no two people share both cut and colour)
+NEWKIDS = dict(  # four more classmates, each a copy of a kid from cast.py with other clothes and hair: name=(copy of, style, hair, shirt, shirt shade, trousers)
+    ava=("finn", "bob", _T["teal"], "#e8604a", "#cf5140", "#3a3f5a"), zoe=("junie", "braids", _T["brown"] + ("#ffc04a",), "#3f7fd0", "#356cb4", "#2e3a52"),
+    lena=("june", "waves", _T["black"] + ("#8a5cff",), "#f1ede2", "#ddd8cb", "#5a4a86"), ruby=("milo", "pony", _T["red"], "#2f9e6a", "#27875a", "#3b3a44"))
+for _w, (_st, _h) in HAIR.items(): cast.CAST[_w] = dict(cast.CAST[_w], style=_st, **({"hair": _h} if _h else {}))
+for _w, (_b, _st, _h, _c, _c2, _l) in NEWKIDS.items(): cast.CAST[_w] = dict({k: v for k, v in cast.CAST[_b].items() if k != "ears"}, style=_st, hair=_h, cloth=_c, cloth2=_c2, legs=_l); SCALE[_w] = SCALE[_b]
+KIDS = KIDS + tuple(NEWKIDS); EXTRAS = KIDS + GROWN
 def ov(t, s=1.9): t = max(0, min(1, t)) - 1; return 1 + (s + 1) * t ** 3 + s * t * t  # ease out past the mark (~12 %) and settle
 def go(t, t0=0, up=.14, hold=None, dn=.22, ant=.05, a=.16):
     """0 -> 1 from t0: a small dip of anticipation just before, an overshoot on the way up, and (if hold is given) an eased way back down"""
@@ -194,7 +205,7 @@ def build_fx():
     for j in range(2):  # the wind-up trail (two people can be about to sneeze at once)
         F.CUR[0] = f"aura{j}"; e = E(f"aura{j}", (0, 0, -70)); mk = lambda c: M(c, emit=1.5, fogon=False, var=.01 * (j + 1)); d = dict(e=e, a=mk("#2f9bff"), b=mk("#a04dff")); d["motes"] = [box((0, 0, 0), (1, 1, 1), d["ab"[n % 2]], parent=e, bevel=.2) for n in range(24)]
         bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=.05, major_segments=32, minor_segments=5, location=(0, 0, .07)); o = bpy.context.object; link(o); o.data.materials.append(d["a"]); o.parent = e; d["ring"] = o
-        d["lt"] = light("POINT", (0, -.9, .9), 0, "#ffffff", .8, shadow=False); d["ha"] = glowmat("#2f9bff", .34, 1.6); d["hb"] = glowmat("#a04dff", .16, 1.6); d["halo"] = []
+        d["lt"] = light("POINT", (0, -.9, .9), 0, "#ffffff", .8, shadow=False); d["ha"] = glowmat("#2f9bff", .2, 1.6); d["hb"] = glowmat("#a04dff", .1, 1.6); d["halo"] = []
         for n in range(2): o = mesh([(0, 0, 0)] + [(math.cos(q * pi / 12) * (1 if q % 2 == 0 else .78), math.sin(q * pi / 12) * (1 if q % 2 == 0 else .78), 0) for q in range(24)], [(0, 1 + q, 1 + (q + 1) % 24) for q in range(24)], d["ha" if n == 0 else "hb"]); o.visible_shadow = False; d["halo"].append(o)  # the halo: two soft, slowly turning scalloped discs of light
         X["aura"].append(d)
     wh = M("#ffffff", emit=.9, fogon=False, var=0); rd = M("#e0402e", emit=.5, fogon=False, var=0)
@@ -248,7 +259,7 @@ def build_gymdeco():
         l = light("SPOT", (x * .5, 7.0, 19.4), 5200, c, .6, (x, 15.4, 12), False, 34); cn = mesh([(0, 0, 0)] + [(math.cos(k * pi / 8), math.sin(k * pi / 8), -1) for k in range(16)], [(0, 1 + k, 1 + (k + 1) % 16) for k in range(16)], glowmat(c)); cn.visible_shadow = False; X["showl"].append((l, cn))
     X["fans"] = []; r = random.Random(5)
     F.CUR[0] = "fans"  # the backs of a few heads in the audience, for the bottom edge of the stage shots (placed in front of the lens each frame by fans())
-    for i, (hc, sc_, sk) in enumerate((("#3a2a1c", "#e5533c", "#e8b48c"), ("#d9a441", "#2f9bff", "#f0c8a0"), ("#1f1a18", "#f2c14e", "#8d5a3c"), ("#7a3b1e", "#5ad08c", "#e8b48c"), ("#2a2d38", "#a04dff", "#c98d62"))):
+    for i, (hc, sc_, sk) in enumerate((("#3a2a1c", "#e5533c", "#e8b48c"), ("#16a0a6", "#2f9bff", "#f0c8a0"), ("#1f1a18", "#f2c14e", "#8d5a3c"), ("#c8621e", "#5ad08c", "#e8b48c"), ("#7a45d8", "#f1ede2", "#c98d62"))):
         e = E(f"fan{i}", (0, 0, -60)); box((0, 0, -.75), (2.1, 1.0, 1.0), M(sc_, var=.06), parent=e, bevel=.1); box((0, 0, .32), (1.16, 1.16, 1.08), M(sk, var=.03), parent=e, bevel=.22); box((0, .1, .5), (1.3, 1.2, .95), M(hc, var=.1), parent=e, bevel=.26)
         hs = [box((sx * 1.0, -.35, .1), (.5, .5, .5), M(sk, var=.03), parent=e, bevel=.1) for sx in (-1, 1)]; X["fans"].append((e, hs, r.uniform(0, 6)))
     F.CUR[0] = "show"

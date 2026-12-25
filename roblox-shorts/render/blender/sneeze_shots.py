@@ -35,14 +35,21 @@ def board(n, day, t=9, s=1): use("board"); at(use("g" + n), (-2.0, 6.74, 8.15), 
 BROW = (0, -1.42, .09)
 # ---------------- the gym crowd: extras on every seat but the reserved ones
 SEATING = []
+NEAR = {(-2.3, -11.6): "junie", (2.3, -11.6): "finn", (-6.9, -11.6): "lena", (6.9, -11.6): "curly", (-11.5, -11.6): "ava", (11.5, -11.6): "sam", (6.9, -7.0): "zoe", (-11.5, -7.0): "ruby",
+        (-2.3, -16.2): "milo", (2.3, -16.2): "june", (-6.9, -16.2): "ruby", (6.9, -16.2): "ava"}  # the seats round Max's chair, the ones the close shots see: classmates, every one with a different look
 def _seating():
-    names = [w for w in EXTRAS if w != "kid2"]; n = {w: 0 for w in names}; k = 0
+    """who sits where. The seats near Max are set by hand (NEAR); the rest are dealt out so that copies of one person sit far apart and kids and grown-ups mix"""
+    kids = [w for w in KIDS if w != "kid2"]; names = [w for q in range(max(len(kids), len(GROWN))) for w in kids[q:q + 1] + list(GROWN[q:q + 1])]; n = {w: 0 for w in names}; k = 0
     for x, y, z in SEATS:
         if any(abs(x - q[0]) < .1 and abs(y - q[1]) < .1 for q in (MAXSEAT, MOMSEAT, DADSEAT, LAUGH)): continue  # (compare with a tolerance: 2.3 + 4.6 is not exactly 6.9)
-        for q in range(len(names)):
-            w = names[(k * 5 + q) % len(names)]
-            if n[w] < 8: break
-        SEATING.append((w, n[w], x, y, z)); n[w] += 1; k += 1
+        w = next((v for q, v in NEAR.items() if abs(x - q[0]) < .1 and abs(y - q[1]) < .1), None)
+        if w is None:
+            near = {s[0] for s in SEATING if abs(s[2] - x) < 4.7 and abs(s[3] - y) < 4.7} | {v for q, v in NEAR.items() if abs(q[0] - x) < 4.7 and abs(q[1] - y) < 4.7}  # never next to, in front of or behind a copy of oneself
+            for q in range(len(names)):
+                w = names[(k * 7 + q) % len(names)]
+                if n[w] < 8 and w not in near: break
+            k += 1
+        SEATING.append((w, n[w], x, y, z)); n[w] += 1
 _seating()
 def crowd(t, mode="sit", laugh=False, rows=6, on=0):
     """fill the gym seats. mode: sit (chatting) | quiet | gasp (from time on; quiet before it) | cheer. Nobody sits frozen, cheaply: each NAME has its own bit of acting
@@ -88,10 +95,10 @@ def seated(t, pose=None, face="neutral", **k): return mx(t, *MAXSEAT, 180, dict(
 def hook(t, T):
     """face first. The first second has three beats (only the opening: when the shot comes back at the climax his eyes must stay wide open, that is the whole trick):
     0.0 grit teeth and wide eyes (frame 1), 0.35 a gasp, the eyes squeezing, 0.65 a shaking held breath; the camera punches in on each beat and the glow behind him grows"""
-    first = X["now"] < 2; k = .6 + .8 * t; crowd(t, "quiet", rows=3); p, f = sneeze(t, T + .2, dict(MSIT, head=(-5, 0, 0), lean=(-3, 0, 0), aL=(52, 12, 0), aR=(52, 12, 0)), "wide", "achoo2", "wide", back_=7)
-    if first: f = [(0, "wide"), (.35, "achoo"), (.65, "strain")] if t < T + .08 else f; k = .5 + (.6 if t > .35 else 0) + (1.2 if t > .65 else 0)
-    g2 = [{"chest": 1.0 * bump(t, .35, .06, .26) + .7 * ez((t - .65) / .1), "head": (-7 * bump(t, .35, .06, .24) + 3 * ez((t - .65) / .1), 0, 0), "sq": 1 + .05 * bump(t, .35, .06, .2), "aL": (16 * bump(t, .35, .06, .3), 6, 0), "aR": (16 * bump(t, .35, .06, .3), 6, 0)}] if first else []
-    r = seated(t, p, f, live=False, g=[tremble(t, k), breathe(t, 1.2, 13), {"aL": (6 * k, 4 * k, 0), "aR": (6 * k, 4 * k, 0)}] + g2); aura(0, t, T + .2, (MAXSEAT[0], MAXSEAT[1], MZ), SCALE.get("max", 1), rad=3.0, gs=(.04, .35, .65, .93) if first else None); X["key"] = .85; X["rimk"] = .8  # (key low: with his face tipped up to the ceiling lights a full key burns the skin pale)
+    first = X["now"] < 2; k = .6 + .8 * t; crowd(t, "quiet", rows=3); p, f = sneeze(t, T + .2, dict(MSIT, head=(-5, 0, 0), lean=(-3, 0, 0), aL=(52, 12, 0), aR=(52, 12, 0)), "wide", "achoo2", "wide", back_=7 if X["now"] > 2 else 2)
+    if first: f = [(0, "wide"), (.35, "achoo"), (.65, "worried+blink")] if t < T + .08 else f; k = .5 + (.6 if t > .35 else 0) + (1.2 if t > .65 else 0)
+    g2 = [{"chest": 1.0 * bump(t, .35, .06, .26) + .7 * ez((t - .65) / .1), "head": (-5 * bump(t, .35, .06, .24) + 4 * ez((t - .65) / .1), 0, 0), "sq": 1 + .05 * bump(t, .35, .06, .2), "aL": (16 * bump(t, .35, .06, .3), 6, 0), "aR": (16 * bump(t, .35, .06, .3), 6, 0)}] if first else []
+    r = seated(t, p, f, live=False, g=[tremble(t, k), breathe(t, 1.2, 13), {"aL": (6 * k, 4 * k, 0), "aR": (6 * k, 4 * k, 0)}] + g2); aura(0, t, T + .2, (MAXSEAT[0], MAXSEAT[1], MZ), SCALE.get("max", 1), rad=3.0, gs=(.04, .35, .65, .93) if first else None); X["key"] = .85 - (.17 * ez((t - .55) / .3) if first else 0); X["rimk"] = .8  # (key low, and lower still as the camera closes in: with his face tipped up to the ceiling lights a full key burns the skin pale)
     if first: cu(t, T, *MAXSEAT, MZ, d=4.0, lens=40, a=186, push_=.6, h=4.5, dz=.12, tz=.14, shake=.01 + .03 * t, crash=[(.35, .07, .09), (.65, .08, .09)], hit=[(.35, .03), (.65, .05)])
     else: cu(t, T, *MAXSEAT, MZ, d=3.5, lens=40, a=186, push_=.3, h=4.5, shake=.01 + .02 * t, crash=[(.62, .06)])  # eye level, the head ~38 % of the frame, eyes wide open, holding in the sneeze
 shot("a00_hook", 0.0, "gym", "gym")(hook)
@@ -101,8 +108,8 @@ def _(t, T):
     cu(t, T, *MAXSEAT, MZ, d=5.6, lens=36, a=174, push_=-.5, shake=.02, hit=[(.2, .12)], crash=[(.2, -.08)])
 @shot("a02_chair", 1.54, "gym", "gym")
 def _(t, T):
-    crowd(t, "gasp", rows=4, on=-1); folks(t, "gasp", on=-1); puff(0, t + .33, 0, (MAXSEAT[0], MAXSEAT[1], MZ + 2.9), 1.1); X["key"] = 1.6; X["namecard"].location.z = .07 * abs(sin(t * 12)) * math.exp(-t * 4)
-    push(t, T, (-1.2, -1.2, 4.2), (-1.5, -2.2, 3.9), (-2.3, -7.4, 2.9), 36, whip=2.2)  # the empty chair with his name on it
+    crowd(t, "gasp", rows=4, on=-1); folks(t, "gasp", on=-1); puff(0, t + .33, 0, (MAXSEAT[0], MAXSEAT[1], MZ + 2.9), 1.1); X["key"] = 1.6; X["namecard"].location.z = .2 * abs(sin(t * 13)) * math.exp(-t * 3.2); sparkle(t, .22, (MAXSEAT[0], MAXSEAT[1], MZ + 3.4), .7)
+    push(t, T, (-1.2, -1.2, 4.2), (-1.6, -2.9, 3.8), (-2.3, -7.4, 2.9), 36, whip=2.2, crash=[(.36, .07)])  # the empty chair with his name on it
 # ================================================================= THE RULE: most people twice a year; Max forty times a day
 @shot("a03_most", 2.26)
 def _(t, T):
