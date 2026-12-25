@@ -95,6 +95,8 @@ def dress(r):
     if k.get("gluemouth"): r.opt["glue"] = [cast.hang(_sphere(p, q, cast.mat("glue", "#fbfbf4", rough=.3, glow=.25), 12), r.neck, NK) for p, q in (((.2, -.615, 4.4), (.1, .03, .08)), ((.3, -.61, 4.27), (.06, .03, .1)), ((-.04, -.615, 4.33), (.13, .03, .06)), ((-.22, -.61, 4.38), (.07, .03, .06)))]
     if k.get("eyes"):  # two small red lights inside the hood (the face is never seen)
         for m in (-1, 1): o = _sphere((m * .2, -.62, 4.72), (.07, .03, .045), cast.mat("eye", "#ff3a2a", emit="#ff3a2a", es=3)); o.name = "hoodeye"; cast.hang(o, r.neck, NK)
+    for o in r.objs:  # hair throws no shadow: strand shadows made dark blotches on the faces
+        if "hair" in o.name.lower() or o.type == "CURVES": o.visible_shadow = False
     r.objs += [o for o in bpy.data.objects if o not in before]
 KIT = dict(crook1=dict(paint=_stripes), crook2=dict(paint=_stripes), crook3=dict(paint=_stripes), cop1=dict(paint=_star, cape=("#d8362e", 1.0, 2.5, .9)), cop2=dict(paint=_star, cape=("#d8362e", 1.0, 2.5, .9)),
            granny=dict(glasses=1, bun=1), dustin=dict(gluemouth=1, hero="glue"), skye=dict(hero="water"), kid2=dict(hero="fire"), curly=dict(hero="ice"), june=dict(hero="electric"), finn=dict(hero="leaf"), principal=dict(glasses=1), teacher=dict(glasses=1), numberone=dict(eyes=1), vmilo=dict(optcape=("#15131b", .12, 2.9, 1.0), power="smoke"), captain=dict(paint=_star, cape=("#2f6fd0", .15, 2.9, 1.0)))

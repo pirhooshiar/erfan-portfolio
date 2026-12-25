@@ -16,10 +16,10 @@ Character space (cast.py): feet at z 0, shoulders 4, chin 4.05, head centre 4.66
 import bpy, math, random
 from mathutils import Vector as V, Euler, noise
 from PIL import ImageDraw
-VERSION = "p3"  # part of the repainted texture's file name: bump it when the suit painting changes
+VERSION = "p4"  # part of the repainted texture's file name: bump it when the suit painting changes
 #            suit main, suit second, symbol / effect light, effect dark (its colour edge), ground glow
 PAL = dict(water=("#1b78e2", "#0c3c98", "#7fe0ff", "#2a8cf0", "#2a9cff"), fire=("#e2331f", "#ffb41f", "#fff0a0", "#ff6a1a", "#ff7a1a"), ice=("#9fdcff", "#2f7fd0", "#ffffff", "#3fc8ff", "#4fd8ff"),
-           electric=("#ffd21f", "#27283a", "#fff8b0", "#ff9a14", "#ffd81f"), leaf=("#3fae4a", "#7a4a22", "#c8f08a", "#2c8a3a", "#6fe04a"), glue=("#7cc242", "#f4f4ea", "#ffffff", "#d9d4b4", "#f4f0c8"),
+           electric=("#ffd21f", "#27283a", "#fff8b0", "#ff9a14", "#ffd81f"), leaf=("#3fae4a", "#7a4a22", "#c8f08a", "#2c8a3a", "#6fe04a"), glue=("#2e8b3c", "#175c2a", "#fff0b8", "#c8963c", "#ffe08a"),
            smoke=(None, None, "#b88cff", "#6a34c0", "#9a52ff"))
 CAPE = dict(electric=1, water=1)  # these suits get a short cape; the others get shoulder pads
 def _lin(h): h = h.lstrip("#"); return tuple((c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4) for c in [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]) + (1,)
@@ -31,6 +31,26 @@ def mat(col, emit=0.0, rough=.5, alpha=1.0, cull=False):
         m = bpy.data.materials.new("pw" + col); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = _lin(col); b.inputs["Roughness"].default_value = rough
         b.inputs["Emission Color"].default_value = _lin(col); b.inputs["Emission Strength"].default_value = emit; b.inputs["Alpha"].default_value = alpha; m.use_backface_culling = cull; _M[k] = m
     return _M[k]
+def soft(inner, edge, emit=.6, fade=1.6, alpha=.95, rim=False, cull=True, ramp=None):
+    """a material with soft edges: the colour runs from `inner` (where the surface faces the camera) to `edge` (where it turns away from it), and there it fades to clear, so a lump reads as smoke, mist or flame and not as a
+    rock. rim=True is the other way round (ice: clear in the middle, bright and solid at the rim). ramp = colours from the bottom of the shape to its top (a flame: pale yellow, orange, red) in place of inner / edge"""
+    k = ("soft", inner, edge, emit, fade, alpha, rim, cull, ramp)
+    if k not in _M:
+        m = bpy.data.materials.new("pws" + inner); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]; N = nt.nodes.new; L = nt.links.new; lw = N("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = .5
+        pw = N("ShaderNodeMath"); pw.operation = "POWER"; L(lw.outputs["Facing"], pw.inputs[0]); pw.inputs[1].default_value = fade; al = N("ShaderNodeMath"); al.operation = "MULTIPLY_ADD"; L(pw.outputs[0], al.inputs[0]); al.inputs[1].default_value = (1 - alpha) if rim else -alpha; al.inputs[2].default_value = alpha
+        if ramp:
+            tc = N("ShaderNodeTexCoord"); sp = N("ShaderNodeSeparateXYZ"); L(tc.outputs["Generated"], sp.inputs[0]); cr = N("ShaderNodeValToRGB"); L(sp.outputs["Z"], cr.inputs[0]); e = cr.color_ramp.elements; e[0].position = ramp[0][0]; e[0].color = _lin(ramp[0][1]); e[1].position = ramp[-1][0]; e[1].color = _lin(ramp[-1][1])
+            for p_, c_ in ramp[1:-1]: e.new(p_).color = _lin(c_)
+            col = cr.outputs[0]
+        else: mx = N("ShaderNodeMix"); mx.data_type = "RGBA"; L(pw.outputs[0], mx.inputs[0]); mx.inputs[6].default_value = _lin(inner); mx.inputs[7].default_value = _lin(edge); col = mx.outputs[2]
+        L(col, b.inputs["Base Color"]); L(col, b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = emit; b.inputs["Roughness"].default_value = .7; L(al.outputs[0], b.inputs["Alpha"]); m.use_backface_culling = cull
+        for a_, v_ in (("surface_render_method", "BLENDED"), ("blend_method", "BLEND"), ("use_transparency_overlap", False), ("show_transparent_back", False)):
+            try: setattr(m, a_, v_)
+            except Exception: pass
+        _M[k] = m
+    return _M[k]
+def _inst(o0, m, parent=None, loc=(0, 0, 0)):  # one more object of a mesh that exists (many puffs, four meshes)
+    o = bpy.data.objects.new(o0.name, o0.data.copy() if m is not o0.data.materials[0] else o0.data); bpy.context.scene.collection.objects.link(o); o.data.materials.clear(); o.data.materials.append(m); o.parent = parent; o.location = loc; o.rotation_mode = "XYZ"; return o
 def _obj(name, vs, fs, m, parent=None, loc=(0, 0, 0)):
     me = bpy.data.meshes.new(name); me.from_pydata([tuple(v) for v in vs], [], fs); me.update(); o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); me.materials.append(m)
     o.parent = parent; o.location = loc; o.rotation_mode = "XYZ"; return o
@@ -56,20 +76,21 @@ def _cloud(r=1.0, seed=0):  # three lumps in one mesh
     for k_, (q, off) in enumerate(((1.0, V((0, 0, 0))), (.72, V((g.uniform(.5, .8) * g.choice((-1, 1)), g.uniform(-.3, .3), g.uniform(-.1, .45)))), (.6, V((g.uniform(-.4, .4), g.uniform(-.3, .3), g.uniform(.5, .8)))))):
         v2, f2 = _puff(q * r, seed * 5 + k_); b = len(vs); vs += [v + off * r for v in v2]; fs += [tuple(i + b for i in f) for f in f2]
     return vs, fs
-def _tear(r=.3, h=1.0, lean=.14, n=8, m=7):  # a flame: fat near the bottom, a long tip that leans over
-    vs = [V((0, 0, 0))]
-    for j in range(1, m): u = j / m; w = r * math.sin(math.pi * u ** .62) ** .9 * (1 + .12 * math.sin(u * 9)); vs += [V((lean * h * u ** 2.2 + w * math.cos(2 * math.pi * i / n), w * math.sin(2 * math.pi * i / n), h * u)) for i in range(n)]
-    vs.append(V((lean * h, 0, h))); fs = [(0, 1 + (i + 1) % n, 1 + i) for i in range(n)] + [(1 + (j - 1) * n + i, 1 + (j - 1) * n + (i + 1) % n, 1 + j * n + (i + 1) % n, 1 + j * n + i) for j in range(1, m - 1) for i in range(n)]
-    L = len(vs) - 1; fs += [(L, 1 + (m - 2) * n + i, 1 + (m - 2) * n + (i + 1) % n) for i in range(n)]; return vs, fs
-def _fire(parent, loc, s=1.0):  # one fire: an orange tongue with a red edge, a yellow heart in front of it, and two side licks
-    out = []
-    for r_, h_, c, e, off, ed in ((.34, 1.35, "#ff7a10", 1.5, (0, 0, 0), "#f02a0c"), (.19, .78, "#ffe04a", 2.6, (0, -.24, .0), None), (.18, .8, "#ff5a10", 1.5, (.3, .04, -.02), "#f02a0c"), (.17, .68, "#ff9a14", 1.7, (-.28, .07, -.02), "#f02a0c")):
-        o = _soft(_obj("flame", *_tear(r_ * s, h_ * s), mat(c, e, .6), parent, tuple(V(loc) + V(off) * s))); out.append(o)
-        if ed: _edge(o, ed, .07 * s, 2.2)
-    return out
-def _crystal(r=.22, h=.9, n=6, top=.62):  # a bipyramid: an ice crystal (top = where the waist is)
-    vs = [V((0, 0, 0))] + [V((r * math.cos(2 * math.pi * i / n), r * math.sin(2 * math.pi * i / n), h * (1 - top))) for i in range(n)] + [V((0, 0, h))]
-    return vs, [(0, 1 + (i + 1) % n, 1 + i) for i in range(n)] + [(n + 1, 1 + i, 1 + (i + 1) % n) for i in range(n)]
+def _tear(r=.3, h=1.0, lean=.14, n=7, m=9, curl=.1):  # one tongue of flame: wide at the base, thin and curling over at the tip
+    cx = lambda u: lean * h * u ** 2 + curl * h * math.sin(u * 4.4) * u; vs = [V((0, 0, -.05 * h))]
+    for j in range(m): u = j / m; w = r * (1 - u) ** .72 * (.8 + .2 * math.sin(math.pi * min(1, u * 2.4))); vs += [V((cx(u) + w * math.cos(2 * math.pi * i / n), w * math.sin(2 * math.pi * i / n), h * u)) for i in range(n)]
+    vs.append(V((cx(1), 0, h))); L = len(vs) - 1; R_ = lambda j, i: 1 + j * n + i % n
+    return vs, [(0, R_(0, i + 1), R_(0, i)) for i in range(n)] + [(R_(j, i), R_(j, i + 1), R_(j + 1, i + 1), R_(j + 1, i)) for j in range(m - 1) for i in range(n)] + [(L, R_(m - 1, i), R_(m - 1, i + 1)) for i in range(n)]
+FLAME = ((0, "#fff3a8"), (.22, "#ffd23a"), (.5, "#ff8a14"), (.78, "#f2400e"), (1, "#d41a0a"))
+def _fire(parent, loc, s=1.0):  # one fire: a cluster of seven thin tongues of different heights (pale yellow at the foot, orange, red at the tip; soft edges), in a soft glow
+    out = []; g = random.Random(int(loc[0] * 10) + 7); m = soft("#ffd23a", "#f2400e", 2.3, 2.0, .97, ramp=FLAME)
+    for q, (r_, h_) in enumerate(((.22, 1.7), (.18, 1.35), (.17, 1.15), (.16, 1.0), (.15, .85), (.14, .72), (.13, .6))):
+        a = q * 2.4 + g.uniform(-.3, .3); d = 0 if q == 0 else .2 + .03 * q; o = _soft(_obj("flame", *_tear(r_ * s, h_ * s, .1 + .05 * (q % 3), curl=(.07 + .03 * (q % 3)) * (1 if q % 2 else -1)), m, parent, tuple(V(loc) + V((d * math.cos(a), d * math.sin(a), 0)) * s)))
+        o["a"] = a; o.rotation_euler.z = a; out.append(o)
+    _soft(_obj("fireglow", *_puff(.95 * s, 3), soft("#ffc23a", "#ff6a14", 1.6, 1.1, .34), parent, tuple(V(loc) + V((0, 0, .55 * s))))); return out
+def _crystal(r=.22, h=.9, n=6, top=.62):  # an ice crystal with some body: a six-sided column, a short point below and a long point above (top = how far up its shoulder is)
+    ring = lambda q, z: [V((q * math.cos(2 * math.pi * i / n), q * math.sin(2 * math.pi * i / n), z)) for i in range(n)]; vs = [V((0, 0, 0))] + ring(r, h * (1 - top) * .6) + ring(r * .9, h * top) + [V((0, 0, h))]
+    return vs, [(0, 1 + (i + 1) % n, 1 + i) for i in range(n)] + [(1 + i, 1 + (i + 1) % n, 1 + n + (i + 1) % n, 1 + n + i) for i in range(n)] + [(2 * n + 1, 1 + n + i, 1 + n + (i + 1) % n) for i in range(n)]
 def _zig(length=1.3, seed=0, w=.12):  # a zigzag bar (square in section, pointed at both ends)
     g = random.Random(seed); n = 5; pts = [V((g.uniform(.3, .5) * (-1) ** i * (0 < i < n), g.uniform(-.12, .12) * (0 < i < n), length * i / n)) for i in range(n + 1)]; vs = []
     for i, p in enumerate(pts): k = w * (.15 if i in (0, n) else 1); vs += [p + V((k, 0, 0)), p + V((0, k, 0)), p + V((-k, 0, 0)), p + V((0, -k, 0))]
@@ -84,7 +105,7 @@ def _leaf(s=.34): return [V((0, 0, -s)), V((s * .5, .08, 0)), V((0, 0, s)), V((-
 def _disc(col, parent):  # the glow on the ground: three flat rings, fainter outward
     out = []
     for k, (r0, r1, a) in enumerate(((0, 1.3, .78), (1.3, 2.0, .5), (2.0, 2.7, .24))):
-        n = 28; vs = [V((r * math.cos(2 * math.pi * i / n), r * math.sin(2 * math.pi * i / n), 0)) for r in (max(r0, .01), r1) for i in range(n)]; out.append(_obj("glow", vs, [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)], mat(col, .55, .9, a), parent, (0, 0, .035 + .004 * k)))
+        n = 28; vs = [V((r * math.cos(2 * math.pi * i / n), r * math.sin(2 * math.pi * i / n), 0)) for r in (max(r0, .01), r1) for i in range(n)]; out.append(_obj("glow", vs, [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)], mat(col, .4, .9, a), parent, (0, 0, .035 + .004 * k)))
     return out
 def _cat(m, me):  # a cat's head made of smoke: a lumpy ball, two ears, two bright eyes, a nose
     vs, fs = _puff(.62, 7); vs = [V((v.x * 1.12, v.y * .8, v.z * .92)) for v in vs]
@@ -143,7 +164,7 @@ def dress(r, kind, repaint, cast, cape_mesh=None):
 def attach(r, kind):
     """build the effect under the rig (once). The pieces join r.objs, so they show and hide with the character"""
     before = set(bpy.data.objects); L, D, G = PAL[kind][2], PAL[kind][3], PAL[kind][4]; E = _empty("aura", r.root); P = dict(kind=kind, E=E); g = random.Random(len(r.who) * 7 + len(kind)); P["seed"] = g.uniform(0, 50)
-    lamp = bpy.data.lights.new("pwl", "POINT"); lamp.color = _lin(G)[:3]; lamp.energy = 260; lamp.shadow_soft_size = .6; lamp.use_shadow = False; lo = bpy.data.objects.new("pwl", lamp); bpy.context.scene.collection.objects.link(lo); lo.parent = E; lo.location = (0, -2.0, 1.6); P["lamp"] = lo
+    lamp = bpy.data.lights.new("pwl", "POINT"); lamp.color = _lin(G)[:3]; lamp.energy = 150; lamp.shadow_soft_size = .6; lamp.use_shadow = False; lo = bpy.data.objects.new("pwl", lamp); bpy.context.scene.collection.objects.link(lo); lo.parent = E; lo.location = (0, -2.0, 1.6); P["lamp"] = lo
     P["glow"] = _empty("glow", E); _disc(G, P["glow"])
     hand = lambda e, sx: _empty("hand", e, (sx * .04, 0, -1.95))  # (in the arm's own space: the fist)
     if kind == "water":
@@ -151,25 +172,27 @@ def attach(r, kind):
         P["drops"] = [_soft(_obj("drop", *_puff(.26, i, (.8, .8, 1.25)), mat(L, 2.0) if i % 2 else mat(D, 1.6), E)) for i in range(9)]; P["splash"] = [_soft(_obj("splash", *_puff(.17, i + 9, (.8, .8, 1.2)), mat(L, 2.0), E)) for i in range(7)]
     elif kind == "fire":
         P["hands"] = []
-        for sx, e in ((1, r.aL), (-1, r.aR)): h = hand(e, sx); P["hands"].append((h, e, _fire(h, (0, 0, -.3), 1.75)))
-        P["sh"] = [_fire(r.body, (sx * 1.72, .14, 2.2), 1.3) for sx in (-1, 1)]; P["sparks"] = [_obj("spark", *_ico(.15), mat(("#ffe86a", "#ff9614")[i % 2], 3.6), E) for i in range(13)]
+        for sx, e in ((1, r.aL), (-1, r.aR)): h = hand(e, sx); P["hands"].append((h, e, _fire(h, (0, 0, -.25), 1.25)))
+        P["sh"] = [_fire(r.body, (sx * 1.72, .14, 2.2), 1.0) for sx in (-1, 1)]; P["sparks"] = [_obj("spark", *_ico(.11 + .03 * (i % 3)), mat(("#fff08a", "#ffb01a", "#ff7a14")[i % 3], 5.0), E) for i in range(16)]
     elif kind == "ice":
-        P["cr"] = [_obj("crystal", *_crystal(.44 + .12 * (i % 3), 1.5 + .5 * (i % 2), 6, .6), mat(("#e6f9ff", "#b4ecff", "#d2f3ff")[i % 3], .75, .15), E) for i in range(11)]; [_edge(o, ("#10b0f0", "#1a8ce8")[i % 2], .075, 1.5) for i, o in enumerate(P["cr"])]
-        P["mist"] = [_soft(_obj("mist", *_cloud(.62, i), mat("#a8ecff", .9, .9, .8), E)) for i in range(6)]; P["snow"] = [_obj("snow", *_crystal(.1, .2, 4, .5), mat("#7fe0ff", 2.2), E) for i in range(7)]
+        mi = soft("#7fdcff", "#ffffff", 1.15, 1.25, .42, rim=True, cull=False); P["cr"] = [_obj("crystal", *_crystal(.2 + .045 * (i % 3), .78 + .16 * (i % 4), 6, .62), mi, E) for i in range(12)]; [_edge(o, ("#12a8f0", "#1a86e4")[i % 2], .035, 1.4) for i, o in enumerate(P["cr"])]
+        P["mist"] = [_soft(_obj("mist", *_cloud(.62, i), soft("#f2fbff", "#a8e6ff", .8, 1.5, .62), E)) for i in range(9)]; P["snow"] = [_obj("snow", *_crystal(.1, .22, 4, .5), mat("#7fe0ff", 2.4), E) for i in range(8)]
     elif kind == "electric":
         P["bolts"] = [[_bolt(E, 2.3 + .5 * (v % 2), i * 9 + v) for v in range(3)] for i in range(7)]; P["arm"] = []; P["stars"] = []
         for sx, e in ((1, r.aL), (-1, r.aR)):
             P["arm"].append([_bolt(e, 1.9, 60 + v + 5 * (sx > 0)) for v in range(3)]); h = hand(e, sx); vs, fs = _ico(.3); vs = [v * (2.1 if i % 3 == 0 else .8) for i, v in enumerate(vs)]; st = _obj("star", vs, fs, mat("#fff25a", 3.6), h); _edge(st, "#ff7a10", .09, 2.4); P["stars"].append(st)  # (orange spikes between the yellow ones)
     elif kind == "leaf":
         P["leaves"] = [_obj("leaf", *_leaf(.42 + .07 * (i % 3)), mat((L, D, "#7fd05a")[i % 3], .7, .7), E) for i in range(11)]; P["rocks"] = [_obj("rock", *_ico(.22 + .05 * i, (1, .8, .75), i, .2), mat("#8a6a4a", .15, .9), E) for i in range(4)]
-    elif kind == "glue":
-        mg = mat("#f7f3dc", .22, .3); me_ = mat(D, .1, .5); ge = mat("#c4ba86", .25, .8, 1.0, True); P["blobs"] = [_soft(_obj("glue", *_puff(.36 + .09 * (i % 3), i), mg, E)) for i in range(6)]; [_edge(o, "#c4ba86", .05, .25) for o in P["blobs"]]; P["drips"] = []; P["str"] = [_string(mg, ge, E) for i in range(7)]; P["arms"] = (r.aL, r.aR)
-        for sx, e in ((1, r.aL), (-1, r.aR)): h = hand(e, sx); _edge(_soft(_obj("gluefist", *_puff(.5, 3 + sx), mg, h, (0, 0, .05))), "#c4ba86", .05, .25); P["drips"].append((_soft(_obj("drip", *_puff(.16, 5 + sx), mg, h)), e))
-        [_soft(_obj("gluespot", *_puff(s, k), mg, r.body, p)) for k, (p, s) in enumerate((((.72, -.5, 1.62), .26), ((-.5, -.52, .6), .3), ((-1.0, .1, 2.02), .24), ((.2, .5, 1.0), .3)))]
-        P["pud"] = _soft(_obj("puddle", *_puff(1.0, 9), mg, E)); _soft(_obj("puddleedge", *_puff(1.0, 9), me_, P["pud"], (0, 0, -.4))).scale = (1.12, 1.12, .8)  # (a darker rim under it: the soft shadow)
-    elif kind == "smoke":
-        ms = [mat(c, e, .9, a_) for c, e, a_ in (("#7a3fd8", .75, .88), ("#9a62f0", .85, .82), ("#c49cff", 1.0, .74), ("#5a28b0", .6, .92))]; P["puffs"] = [_soft(_obj("smoke", *_cloud(1.0, i), ms[i % 4], E)) for i in range(26)]
-        P["cat"] = _cat(mat("#9a62f0", .85, .9, .94), mat("#ffd84a", 1.9)); _soft(P["cat"]); P["cat"].parent = E
+    elif kind == "glue":  # warm cream, shiny, with a caramel edge
+        mg = mat("#ffe2a0", .1, .1); ED = "#c08a34"; ge = mat(ED, .25, .8, 1.0, True); P["blobs"] = [_soft(_obj("glue", *_puff(.36 + .09 * (i % 3), i), mg, E)) for i in range(6)]; [_edge(o, ED, .05, .25) for o in P["blobs"]]; P["drips"] = []; P["str"] = [_string(mg, ge, E) for i in range(7)]; P["arms"] = (r.aL, r.aR)
+        for sx, e in ((1, r.aL), (-1, r.aR)):
+            h = hand(e, sx); _edge(_soft(_obj("gluefist", *_puff(.5, 3 + sx), mg, h, (0, 0, .05))), ED, .05, .25)
+            for q in range(3): d = _soft(_obj("drip", *_puff(.15, 5 + sx + q), mg, h, ((q - 1) * .26, 0, 0))); _edge(d, ED, .03, .25); P["drips"].append((d, e, q))
+        [_edge(_soft(_obj("gluespot", *_puff(s_, k), mg, r.body, p)), ED, .04, .25) for k, (p, s_) in enumerate((((.72, -.5, 1.62), .26), ((-.5, -.52, .6), .3), ((-1.0, .1, 2.02), .24), ((.2, .5, 1.0), .3)))]
+        P["pud"] = _soft(_obj("puddle", *_puff(1.0, 9), mg, E)); _soft(_obj("puddleedge", *_puff(1.0, 9), mat(ED, .1, .5), P["pud"], (0, 0, -.4))).scale = (1.12, 1.12, .8)
+    elif kind == "smoke":  # many small soft puffs (four meshes, three materials: dark inside, a lighter edge that fades out), and a cat's face of the same smoke with two glowing eyes
+        ms = [soft(a_, b_, e_, 1.5, .93) for a_, b_, e_ in (("#3a1790", "#9a6cf0", .42), ("#4a20aa", "#a87cf6", .5), ("#2c1272", "#8656e0", .38))]; base = [_soft(_obj("smoke", *_puff(1.0, i), ms[i % 3], E)) for i in range(4)]
+        P["puffs"] = base + [_inst(base[i % 4], ms[i % 3], E) for i in range(4, 68)]; P["cat"] = _cat(soft("#3a1790", "#a070f0", .5, 3.0, .97, cull=False), mat("#ffe24a", 4.5)); _soft(P["cat"]); P["cat"].parent = E
     r.pw = P; r.objs += [o for o in bpy.data.objects if o not in before]; animate(r, 0.0); return r
 def _up(o, e, body=None):  # keep a piece that hangs under an arm pivot upright (undo the arm's own turn)
     q = e.rotation_euler.to_quaternion()
@@ -182,24 +205,24 @@ def animate(r, t, level=1.0, pop=9.0, cloak=False):
     P = getattr(r, "pw", None)
     if not P: return
     k = P["kind"]; s0 = P["seed"]; n = lambda a, b=0.0: noise.noise(V((a, s0 + b, 0))); tau = 2 * math.pi; kick = 1 + .35 * math.exp(-pop * 6) * math.cos(pop * 20) if pop < 1.2 else 1.0; lv = max(0.0, min(7.0, level)) / 7 if k == "smoke" else level
-    P["lamp"].data.energy = 260 * lv * (1 + .18 * n(t * 3, 5)); gs = (.25 + .75 * lv) * (1 + .07 * math.sin(t * 3.3 + s0)) * kick * (lv > 0); P["glow"].scale = (gs, gs, 1); P["glow"].rotation_euler.z = t * .6
+    P["lamp"].data.energy = 150 * lv * (1 + .18 * n(t * 3, 5)); gs = (.25 + .75 * lv) * (1 + .07 * math.sin(t * 3.3 + s0)) * kick * (lv > 0); P["glow"].scale = (gs, gs, 1); P["glow"].rotation_euler.z = t * .6
     if k == "water":
         P["spin"].rotation_euler.z = -t * 2.7; P["spin"].location.z = .12 * math.sin(t * 2.1); P["spin"].scale = (1 + .05 * math.sin(t * 3.1),) * 2 + (1,)
         for i, o in enumerate(P["drops"]): f = (t * .42 + i / 9) % 1; a = t * 1.9 + i * tau / 9; R = 2.0 + .2 * math.sin(t * 2 + i); o.location = (R * math.cos(a), R * math.sin(a), .9 + 2.7 * f); o.scale = (math.sin(math.pi * f) ** .5 * (1 + .2 * math.sin(t * 9 + i)),) * 3
         for i, o in enumerate(P["splash"]): f = (t * 1.5 + i * .37) % 1; a = i * tau / 7 + int(t * 1.5 + i * .37) * 2.4; R = .9 + .9 * f; o.location = (R * math.cos(a), R * math.sin(a), .12 + .95 * 4 * f * (1 - f)); o.scale = (1 - .6 * f,) * 3
     elif k == "fire":
-        def lick(fl, j):  # every tongue stretches and leans on its own beat
-            for q, o in enumerate(fl): w = 1 + .26 * n(t * (4.6 + q * .7), j * 7 + q * 3); o.scale = (1 / w ** .5, 1 / w ** .5, w); o.rotation_euler = (.2 * n(t * 3.6, j + q * 5 + 40), .2 * n(t * 4.1, j + q * 5 + 60), t * (1.2 + .3 * q) * (1 if q % 2 else -1))
+        def lick(fl, j):  # every tongue stretches, sways and twists on its own beat
+            for q, o in enumerate(fl): w = 1 + .3 * n(t * (4.4 + q * .6), j * 7 + q * 3); o.scale = (1 / w ** .5, 1 / w ** .5, w); o.rotation_euler = (.22 * n(t * 3.6, j + q * 5 + 40), .22 * n(t * 4.1, j + q * 5 + 60), o["a"] + .7 * n(t * 2.2, j + q * 5 + 80))
         for j, (h, e, fl) in enumerate(P["hands"]): _up(h, e, r.body); lick(fl, j)
         for j, fl in enumerate(P["sh"]): lick(fl, 2 + j)
-        for i, o in enumerate(P["sparks"]): f = (t * (.5 + .07 * i) + i * .31) % 1; sx = 1 if i % 2 else -1; o.location = (sx * (1.7 + .5 * n(t * .8, i) + .3 * f), .2 + .5 * n(t * .7, i + 9), 1.6 + 4.6 * f); o.scale = ((1 - f) * (1.3 + .4 * math.sin(t * 11 + i)),) * 3; o.rotation_euler = (t * 3 + i, t * 2, 0)
+        for i, o in enumerate(P["sparks"]): f = (t * (.45 + .06 * (i % 5)) + i * .31) % 1; sx = 1 if i % 2 else -1; o.location = (sx * (1.5 + .9 * abs(n(t * .5, i)) + .5 * f) + .15 * math.sin(t * 6 + i), .2 + .5 * n(t * .7, i + 9), 1.2 + 5.2 * f); o.scale = ((1 - f) ** .6 * (1.2 + .4 * math.sin(t * 11 + i)),) * 3; o.rotation_euler = (t * 3 + i, t * 2, 0)
     elif k == "ice":
         for i, o in enumerate(P["cr"]):
-            a = t * .85 + i * tau / 9; R = 2.2 + .15 * math.sin(t * 1.3 + i * 2); z = 1.2 + 1.1 * math.sin(i * 2.4) + .28 * math.sin(t * 1.7 + i * 1.3)
-            if i >= 9: sx = 1 if i % 2 else -1; o.location = (sx * (2.3 + .1 * math.sin(t * 1.2 + i)), .4, 3.9 + .3 * math.sin(t * 1.5 + i))  # two big ones hover over the shoulders, out to the sides
+            a = t * .9 + i * tau / 10; R = 2.0 + .2 * math.sin(t * 1.3 + i * 2); z = 1.3 + 1.1 * math.sin(i * 2.4) + .25 * math.sin(t * 1.7 + i * 1.3)
+            if i >= 10: sx = 1 if i % 2 else -1; o.location = (sx * (2.25 + .1 * math.sin(t * 1.2 + i)), .4, 3.9 + .3 * math.sin(t * 1.5 + i))  # two hover over the shoulders, out to the sides
             else: o.location = (R * math.cos(a), R * math.sin(a), z)
-            o.rotation_euler = (.3 * math.sin(t * 1.1 + i), .3 * math.cos(t * .9 + i), t * 1.5 + i)
-        for i, o in enumerate(P["mist"]): f = (t * .33 + i / 6) % 1; a = i * tau / 6 + .4 * math.sin(t * .5 + i); R = .8 + 1.7 * f; q = math.sin(math.pi * f) ** .5; o.location = (R * math.cos(a), R * math.sin(a), .3); o.scale = (1.3 * q, 1.3 * q, .55 * q); o.rotation_euler.z = t * .4 + i
+            o.rotation_euler = (.35 * math.sin(t * 1.1 + i), .35 * math.cos(t * .9 + i), t * 1.6 + i)
+        for i, o in enumerate(P["mist"]): f = (t * .3 + i / 9) % 1; a = i * tau / 9 + .4 * math.sin(t * .5 + i); R = .7 + 2.0 * f; q = math.sin(math.pi * f) ** .5; o.location = (R * math.cos(a), R * math.sin(a), .32); o.scale = (1.2 * q, 1.2 * q, .5 * q); o.rotation_euler.z = t * .4 + i
         for i, o in enumerate(P["snow"]): f = (t * .4 + i * .23) % 1; sx = 1 if i % 2 else -1; o.location = (sx * (1.6 + .6 * n(t * .5, i)), .3 * n(t * .6, i + 5), 5.4 - 4.0 * f); o.rotation_euler = (t * 2 + i, t * 1.4, 0); o.scale = (math.sin(math.pi * f) ** .5,) * 3
     elif k == "electric":
         for i, vs_ in enumerate(P["bolts"]):
@@ -214,26 +237,20 @@ def animate(r, t, level=1.0, pop=9.0, cloak=False):
         for i, o in enumerate(P["rocks"]): a = -t * 1.1 + i * tau / 4; o.location = (1.5 * math.cos(a), 1.5 * math.sin(a), .6 + .22 * math.sin(t * 2.3 + i * 2)); o.rotation_euler = (t * 1.2 + i, t * .9, 0)
     elif k == "glue":
         for i, o in enumerate(P["blobs"]): a = t * .7 + i * tau / 6; R = 1.75 + .25 * math.sin(t * 1.3 + i * 2.1); w = 1 + .35 * math.sin(t * 3.1 + i * 1.9); o.location = (R * math.cos(a), R * math.sin(a), .5 + .5 * i + .3 * math.sin(t * 1.6 + i)); o.scale = (1 / w ** .5, 1 / w ** .5, w); o.rotation_euler.z = a
-        for j, (o, e) in enumerate(P["drips"]): _up(o.parent, e, r.body); f = (t * .55 + j * .5) % 1; ln = .3 + 2.3 * f ** 1.5 if f < .82 else .3 + 2.3 * .82 ** 1.5 * (1 - (f - .82) / .18); o.scale = (1.15 - .5 * f, 1.15 - .5 * f, ln * 3.2); o.location = (0, 0, -.2 - ln * .45)  # it stretches down slowly, then snaps back
+        for j, (o, e, q_) in enumerate(P["drips"]): _up(o.parent, e, r.body); f = (t * (.5 + .08 * q_) + j * .37) % 1; ln = .3 + 2.3 * f ** 1.5 if f < .82 else .3 + 2.3 * .82 ** 1.5 * (1 - (f - .82) / .18); o.scale = (1.15 - .5 * f, 1.15 - .5 * f, ln * 3.2); o.location = (0, 0, -.2 - ln * .45)  # it stretches down slowly, then snaps back
         hl, hr = _fist(r, r.aL, 1), _fist(r, r.aR, -1); wob = lambda i: .22 + .1 * math.sin(t * 2.6 + i * 1.7)  # long strings: each hand to its hip and to the chest, and one from hand to hand; they sag and wobble
         for i, (a_, b_) in enumerate(((hl, (.8, -.5, 2.3)), (hr, (-.8, -.5, 2.3)), (hl, (.3, -.52, 3.3)), (hr, (-.3, -.52, 3.3)), (hl, hr if max(hl.z, hr.z) < 3.5 else hl), (hl, (1.25, -.1, .1)), (hr, (-1.25, -.1, .1)))): _stretch(P["str"][i], a_, b_, (wob(i) * (2.2 if i == 4 else 1)) if i < 5 else -.25 - .1 * math.sin(t * 2.1 + i), .2 if i < 4 else .17)
         P["pud"].location = (0, .1, .07); w = 1 + .08 * math.sin(t * 2.2); P["pud"].scale = (1.6 * w, 1.35 / w, .09)
     elif k == "smoke":
-        lv = max(0.0, min(7.0, level)); N = len(P["puffs"]); show = 0 if lv <= 0 else min(N, int(round(1 + (lv - 1) * 4.2)))  # 1 puff, then 5, 9, 14 ... 26
+        lv = max(0.0, min(7.0, level)); N = len(P["puffs"]); full = cloak and lv >= 6.5; show = 0 if lv <= 0 else 1 if lv < 1.5 else N if full else min(N, int(6 + (lv - 2) * 7.5)); top = .5 + .5 * lv  # 1 puff, then 6, 13, 21, 28, 36, 43; all 68 for the cloak
         for i, o in enumerate(P["puffs"]):
             if i >= show: o.scale = (0, 0, 0); continue
-            g = random.Random(i * 13 + 5); per = g.uniform(1.8, 2.8); f = (t / per + g.random()) % 1; grow = math.sin(math.pi * f) ** .5; o.rotation_euler = (.3 * math.sin(t * .7 + i), .3 * math.cos(t * .6 + i), t * (.9 if i % 2 else -1.1) + i)
-            if lv < 1.5: o.location = (1.45 + .1 * math.sin(t * 2.2), .4, 4.25 + .4 * f); o.scale = (.2 * kick * (.6 + .4 * grow),) * 3; continue  # one tiny sad puff by his shoulder: it sighs up and comes back
-            if cloak and i < 10:  # the cloak: a ring that swirls round his legs and waist, in front too (always below the chest)
-                a = t * 1.9 + i * tau / 10; R = 1.75 + .22 * math.sin(t * 1.3 + i * 2); o.location = (R * math.cos(a), R * math.sin(a), .45 + 1.25 * (i % 3) / 2 + .2 * math.sin(t * 1.6 + i)); o.scale = (kick * (.5 + .1 * math.sin(t * 2 + i)),) * 3
-            elif cloak and i < 20:  # a slow whirl of smoke behind his back, like a cloak spread open (it keeps clear of the column over his head)
-                j = i - 10; a = j * 2.4 + t * .85; rr = 1.3 + 2.3 * (j / 9) ** .6 + .15 * math.sin(t * 1.4 + j); x = rr * math.cos(a); z = 2.9 + rr * math.sin(a) * .8
-                if z > 4.3 and abs(x) < 2.1: x = math.copysign(2.1 + .2 * (j % 3), x if x else 1)
-                o.location = (x, 1.25 + .25 * math.sin(t + j), max(.6, z)); o.scale = (kick * (.92 - .3 * (j / 9)) * (1 + .1 * math.sin(t * 1.8 + j)),) * 3
-            elif cloak:  # smoke that boils up off both shoulders, and on his right a trail that climbs to the cat
-                j = i - 20; sx = 1 if j % 2 else -1; u = ((j // 2) / 3 + t * .22) % 1; o.location = (sx * (2.0 + .55 * u + .12 * math.sin(t * 1.5 + j)) - (.35 * u if sx < 0 else 0), .85, 3.7 + (1.5 if sx < 0 else 1.9) * u); o.scale = (kick * math.sin(math.pi * min(1, u + .12)) ** .5 * (.5 - .16 * u),) * 3
-            else:  # columns that rise at the sides and behind the back, wider and taller with the level; the column over the head stays empty (the number floats there)
-                sx = 1 if i % 4 < 2 else -1; back_ = g.uniform(.3, .9); top = 1.6 + .6 * lv; x0 = sx * (1.4 + g.uniform(0, .2 + .1 * lv)); z = .3 + top * f; x = x0 + sx * .25 * f * lv ** .5 + .18 * math.sin(t * 1.4 + i)
-                if z > 3.7: x = sx * max(abs(x), 1.85 + .06 * lv)
-                o.location = (x, back_ + .2 * math.sin(t * 1.1 + i), z); o.scale = (kick * grow * (.2 + .045 * lv) * g.uniform(.8, 1.2),) * 3
-        c = P["cat"]; on = 1.0 if (cloak and lv >= 6.5) else 0.0; c.scale = (on * 1.8 * kick * (1 + .05 * math.sin(t * 2.3)),) * 3; c.location = (-2.75 + .15 * math.sin(t * 1.1), 1.0, 6.05 + .22 * math.sin(t * 1.7)); c.rotation_euler = (0, .1 * math.sin(t * 1.3), .22 + .1 * math.sin(t * .9))
+            g = random.Random(i * 13 + 5); q = g.uniform(.75, 1.25); o.rotation_euler = (.3 * math.sin(t * .7 + i), .3 * math.cos(t * .6 + i), t * (.9 if i % 2 else -1.1) + i)
+            if lv < 1.5: f = (t / 2.4) % 1; o.location = (1.45 + .1 * math.sin(t * 2.2), .4, 4.25 + .4 * f); o.scale = (.2 * kick * (.6 + .4 * math.sin(math.pi * f) ** .5),) * 3; continue  # one tiny sad puff by his shoulder: it sighs up and comes back
+            u = (i / show + t * .12) % 1  # every puff travels the same road: a spiral that starts at his feet and winds up round him ...
+            if full and u > .6:  # ... and streams off both shoulders, up, out and back, like a cloak in the wind
+                w = (u - .6) / .4; sx = 1 if i % 2 else -1; o.location = (sx * (1.45 + 2.0 * w + .22 * math.sin(t * 1.7 + i)), .7 + 1.4 * w, 3.85 + 1.7 * w ** .8 + .25 * math.sin(t * 1.3 + i * .7)); o.scale = (kick * q * (.52 - .2 * w) * math.sin(math.pi * min(1, (1 - w) * 2.5 + .04)) ** .5,) * 3; continue
+            w = u / .6 if full else u; a = (i % 2) * math.pi + tau * 1.5 * w - t * .5; R = 1.3 + .45 * w + .12 * math.sin(t * 1.5 + i); z = .25 + (3.5 if full else top) * w; x, y = R * math.cos(a), R * math.sin(a)
+            if z > 3.3 and y < .3: y = .3 + (.3 - y) * .4  # (never in front of the face: this high the spiral folds round behind him)
+            o.location = (x, y, z); o.scale = (kick * q * (.34 + .05 * lv ** .5) * math.sin(math.pi * min(1, w * 5 + .05)) ** .5 * (1 if full else math.sin(math.pi * min(1, (1 - w) * 4 + .05)) ** .5),) * 3
+        c = P["cat"]; on = 1.0 if full else 0.0; c.scale = (on * 1.8 * kick * (1 + .05 * math.sin(t * 2.3)),) * 3; c.location = (-2.9 + .15 * math.sin(t * 1.1), 1.2, 6.1 + .22 * math.sin(t * 1.7)); c.rotation_euler = (0, .1 * math.sin(t * 1.3), .22 + .1 * math.sin(t * .9))
