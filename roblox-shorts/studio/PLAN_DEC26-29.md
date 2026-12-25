@@ -73,3 +73,15 @@ Both are sad-dad stories with a clock, posted close together (the pair rule). Bo
 - The Cutter: post tonight. Christmas Eve is live (big channels posted 2 to 4 today, one at 3.5M already) and string stories are this exact week's image; waiting risks copies.
 - Dec 26: chicken results video if the vote count is in.
 - Dec 27: Video 1. Dec 29: Video 2 (New Year's Eve is Dec 31, so it has 2 days to climb).
+
+## Revised schedule, Dec 25 (owner asked for every day until Monday; one video a day)
+| Day | Video | Type | Status | Needs |
+|---|---|---|---|---|
+| Thu Dec 25 | One Lie | story, 2:11 | READY | owner posts, cover = first frame |
+| Fri Dec 26 | Boys vs Girls: the losers turn into chickens (results) | challenge, ~20 s | to build, no credits | owner: who won in the Chickens comments |
+| Sat Dec 27 | Sneeze remake | story, 1:51 | building | render ~60 credits |
+| Sun Dec 28 | Boys vs Girls: the NOOB team gets deleted (results) | challenge, ~20 s | to build, no credits | owner: who won in the NOOB comments. Fix hook skip 45 in noob.py first |
+| Mon Dec 29 | Born at Midnight | story, ~2:16 | script + voice done | build Sun, render ~60 credits. Swap for a power story if One Lie's numbers are weak |
+
+Why this order: stories earn likes and challenges earn comments, so they alternate. Results videos pay off the two challenges that hold 78 of the channel's 158 comments. Born at Midnight is a New Year's Eve story, so it only fits this week. Credits: about 186 now, about 66 after both story renders.
+Tests riding on it: T10 (One Lie vs The Cutter, first frame) and T11 (Sneeze remake vs ep09, new format).
