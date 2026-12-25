@@ -19,7 +19,7 @@ Rule: post the next ready video when the last one slows down (a few hours in is 
 Already posted: Channel Nine (owner confirmed Dec 24), ep01–ep07, ep13 United (and re-upload), Week 1 compilation (long-form).
 Weekly: Saturday compilation (`strategy/longform_playbook.md`).
 | 9 | One Lie a Year (story, 2:11) | POSTED Fri Dec 25, before 14:48 UTC (exact time not known) | Title: In This Town, Every Dad Gets One Lie a Year… Mine Never Used His 🤥. Script `scripts/2026-12-25/one_lie.md`. Render 63 credits. |
-| 10 | Sneeze remake (story, 1:51) | FINAL READY, sent to owner Fri Dec 25. Post that evening | Title: In This World, Every Sneeze Teleports You… I Sneeze 40 Times a Day 🤧💨. Posting text: `scripts/2026-12-25/posting_text.md`. Test T11 in `brain/AB_TESTS.md`. |
+| 10 | Sneeze remake (story, 1:51) | CALM-CAMERA FINAL (30 fps, 30.02 credits) sent to owner Fri Dec 25, about 7 PM ET. Post that evening; it replaces the first final | Title: In This World, Every Sneeze Teleports You… I Sneeze 40 Times a Day 🤧💨. Posting text: `scripts/2026-12-25/posting_text.md`. Test T11 in `brain/AB_TESTS.md`. |
 | 11 | Born at Midnight (story, ~2:16) | ON HOLD: script + voice done | Waits for the T10 and T11 results. |
 | 12 | Boys vs Girls: The Final Results (ALL challenges in one video, ~40 s) | To build, post Sat Dec 26 | Needs from owner: who won each challenge. No credits. |
 | 13 | Ranked Villain Ep 1 (story, 2:03) | HOLD: owner wants a calmer camera and a dark opening (`scripts/2026-12-25/villain_dark_opening.md`). First cut was sent Dec 25 | Title: In This World, You're Ranked Hero or Villain at 10… I Got VILLAIN 😈. Posting text: `scripts/2026-12-25/posting_text.md`. Final render of 10 and 13 together: 103.87 credits. |
