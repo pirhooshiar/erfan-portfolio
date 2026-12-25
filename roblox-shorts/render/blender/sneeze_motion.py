@@ -145,7 +145,7 @@ def pfx(i, t, t0, s, kind, col, flat=False, hold=0):
         sg = 1 if n == 0 else -1; o.scale = ((.5 + (2.3 + .5 * n) * q,) * 2 + (max(.05, 1 - w),)) if on else ((1.9 - .9 * k,) * 2 + (1,)) if pz and v < 0 and not flat else (.001,) * 3
         o.location = (0, 0, -2.95 + .1 * n) if flat else (0, 0, -.75 + .5 * min(1, w * 3) if v >= 0 else -.75)
         o.rotation_euler = (math.radians((5 if flat else 16) * sg + (0 if flat else 6 * math.sin(t * 9 + n))), math.radians(0 if flat else 10 * (1 - sg)), sg * (t * 13 + n))
-    fd = hold + .14; fs = (1.2 if flat else 2.3) * s * math.sin(pi * max(0, v) / fd) ** .6 if pz and 0 <= v < fd else 0; f = d["flash"]; f.scale = (max(.001, fs),) * 3; c = V(e.location) - V(R["cam"].location); cz = c.z; c.z = 0  # the flash: a starburst that faces the lens,
+    fd = hold + .14; fs = (1.2 if flat else 3.3) * s * math.sin(pi * max(0, v) / fd) ** .35 if pz and 0 <= v < fd else 0; f = d["flash"]; f.scale = (max(.001, fs),) * 3; c = V(e.location) - V(R["cam"].location); cz = c.z; c.z = 0  # the flash: a starburst that faces the lens,
     f.location = V(e.location) + ((c.normalized() * 1.5 * s) if v < hold and c.length > .01 else V((0, 0, 0))) + V((0, 0, (-1.2 if flat else .1) * s)); c.z = cz; f.rotation_euler = (mathutils.Matrix.Rotation(t * 5, 4, "Z") @ mathutils.Matrix.Identity(4)).to_euler() if c.length < .01 else ((-c).to_track_quat("Z", "Y").to_matrix().to_4x4() @ mathutils.Matrix.Rotation(t * 5, 4, "Z")).to_euler()  # BEHIND the sneezer while they are still there
     for n, (o, dv) in enumerate(d["bits"]):
         if not pz: o.scale = (.001,) * 3; continue

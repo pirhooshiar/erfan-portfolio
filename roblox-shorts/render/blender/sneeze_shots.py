@@ -84,12 +84,12 @@ def folks(t, mode="sit", dad=True, on=0, lk=0):
 def seated(t, pose=None, face="neutral", **k): return mx(t, *MAXSEAT, 180, dict(dict(MSIT, aL=(46, 8, 0), aR=(46, 8, 0)), **(pose or {})), face, z=MZ, **k)  # MSIT: Max is always seen from the front, so his feet point down, not soles-first at the lens
 # ================================================================= HOOK: frame 1 is the climax face, bright and flat-lit. The same shot comes back at the climax and closes the loop.
 def hook(t, T):
-    k = .6 + .8 * t; crowd(t, "quiet", rows=3); p, f = sneeze(t, T + .2, dict(MSIT, head=(-5, 0, 0), lean=(-3, 0, 0), aL=(52, 12, 0), aR=(52, 12, 0)), "wide", "achoo2", "wide", back_=20); r = seated(t, p, f, live=False, g=[tremble(t, k), breathe(t, 1.2, 13), {"aL": (6 * k, 4 * k, 0), "aR": (6 * k, 4 * k, 0)}]); aura(0, t, T + .2, (MAXSEAT[0], MAXSEAT[1], MZ), SCALE.get("max", 1), rad=3.0); X["key"] = .85; X["rimk"] = .8  # the wind-up of the ACHOO that lands 0.2 s into the next shot starts here: head back, chest up, arms rising, the trail round him brighter with each gasp. He shakes harder and harder. (Key low: with his face tipped up to the ceiling lights a full key burns the skin pale)
+    k = .6 + .8 * t; crowd(t, "quiet", rows=3); p, f = sneeze(t, T + .2, dict(MSIT, head=(-5, 0, 0), lean=(-3, 0, 0), aL=(52, 12, 0), aR=(52, 12, 0)), "wide", "achoo2", "wide", back_=7); r = seated(t, p, f, live=False, g=[tremble(t, k), breathe(t, 1.2, 13), {"aL": (6 * k, 4 * k, 0), "aR": (6 * k, 4 * k, 0)}]); aura(0, t, T + .2, (MAXSEAT[0], MAXSEAT[1], MZ), SCALE.get("max", 1), rad=3.0); X["key"] = .85; X["rimk"] = .8  # the wind-up of the ACHOO that lands 0.2 s into the next shot starts here: head back, chest up, arms rising, the trail round him brighter with each gasp. He shakes harder and harder. (Key low: with his face tipped up to the ceiling lights a full key burns the skin pale)
     cu(t, T, *MAXSEAT, MZ, d=3.5, lens=40, a=186, push_=.3, h=4.5, shake=.01 + .02 * t, crash=[(.62, .06)])  # face first: eye level, the head ~38 % of the frame, eyes wide open, holding in the sneeze
 shot("a00_hook", 0.0, "gym", "gym")(hook)
 @shot("a01_achoo", 0.98, "gym", "gym")
 def _(t, T):
-    crowd(t, "gasp", rows=3, on=.24); folks(t, "gasp", on=.24); sn("max", *MAXSEAT, 180, t, .2, dict(MSIT, head=(-5, 0, 0), lean=(-3, 0, 0), aL=(52, 12, 0), aR=(52, 12, 0)), "wide", 0, MZ, 1.25, "achoo2", "wide", back_=20); X["key"] = .85
+    crowd(t, "gasp", rows=3, on=.24); folks(t, "gasp", on=.24); sn("max", *MAXSEAT, 180, t, .2, dict(MSIT, head=(-5, 0, 0), lean=(-3, 0, 0), aL=(52, 12, 0), aR=(52, 12, 0)), "wide", 0, MZ, 1.25, "achoo2", "wide", back_=10); X["key"] = .9
     cu(t, T, *MAXSEAT, MZ, d=5.6, lens=36, a=174, push_=-.5, shake=.02, hit=[(.2, .12)], crash=[(.2, -.08)])
 @shot("a02_chair", 1.54, "gym", "gym")
 def _(t, T):

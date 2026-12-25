@@ -82,14 +82,18 @@ def puff(i, t, t0, loc, s=1.0, dur=.78, kind="puff", drift=(.22, 0, 1.0), col=No
     u = (t - t0 - hold) / dur; col = col or POW["max"]
     if u >= 1 or t - t0 < (-.16 if kind == "puff" else 0): return False
     F.COL[f"puff{i}"].hide_render = False; e, parts, sparks, lt, ring = X[f"puff{i}"]; e.location = loc; e.scale = (s,) * 3; e.rotation_euler = (0, 0, i * 1.3); pfx(i, t, t0, s, kind, col, flat, hold); lt.data.energy = 0
-    if u < 0: [setattr(o, "scale", (.001,) * 3) for o, d, r in parts]; [setattr(o, "scale", (.001,) * 3) for o, d in sparks]; ring.scale = (.001,) * 3; return True  # the pieces are still spinning in / the sneezer is still there
+    if u < 0: [setattr(o, "scale", (.001,) * 3) for o, d, r in parts]; spk(sparks, t, t0, dur, kind, hold); ring.scale = (.001,) * 3; return True  # the pieces are still spinning in / the sneezer is still there
     g = 1 - (1 - u) ** 4; dr = V(drift) * u ** 1.4; fl = .35 if kind == "dust" else 1
     for n, (o, d, r) in enumerate(parts):
         o.location = V((d.x, d.y, d.z * fl)) * (.2 + 1.55 * g) + dr * (.5 + .7 * r) + V((.14 * math.sin(u * 7 + n), 0, .1 * math.sin(u * 9 + n * 2))) * u
         k = r * math.sin(math.pi * min(1, u * 1.4) ** .5) * (1 + .45 * max(0, 1 - u * 7)) * (0 if kind == "spark" else .8 if kind == "dust" else .46 * (1 - u) ** .4); o.scale = (max(k, .001),) * 3
-    for o, d in sparks: o.location = d * (.6 + 3.6 * g) + V((0, 0, -1.2 * u * u)); o.scale = (max(.001, (.5 if kind == "puff" else .34) * (1 - u) * min(1, u * 8)) if kind != "dust" else .001,) * 3; o.rotation_euler = (0, u * 5, u * 3)
+    spk(sparks, t, t0, dur, kind, hold)
     v = min(1, (t - t0 - hold) / .22); q = 1 - (1 - v) ** 3; ring.scale = (.001,) * 3  # (the old white ring: the coloured rings of pfx() took its place)
     lt.data.energy = 600 * s * s * max(0, 1 - (t - t0 - hold) / .19) if kind == "puff" else 0; lt.data.color = cast.lin(pale(col[0], .7))[:3]; return True  # soft and nearly white: a stronger or bluer pulse would discolour the faces of whoever stands next to the sneezer
+def spk(sparks, t, t0, dur, kind, hold):
+    """the chunky sparkles of a burst fly from t0; while the sneezer is still there (hold) the ones that would rise through the head's column are not shown"""
+    u = (t - t0) / dur; g = 1 - (1 - max(0, u)) ** 4
+    for o, d in sparks: ok = u >= 0 and kind != "dust" and not (t - t0 < hold and d.z > .3 and abs(d.x) < .8); o.location = d * (.6 + 3.6 * g) + V((0, 0, -1.2 * u * u)); o.scale = (max(.001, (.5 if kind == "puff" else .34) * (1 - u) * min(1, u * 14)) if ok else .001,) * 3; o.rotation_euler = (0, u * 5, u * 3)
 def sneeze(t, ts, pose=None, face="neutral", f2="achoo", f1="tickle", back_=34, arms=1.0, sniff=.16):
     """acting for a sneeze at ts: (pose, face). Big enough to read on a phone in half a second: a sniff, then the wind-up in three gasps (head far back, chest and shoulders up, both arms
     rising, the mouth opening wider each time), a tremble at the top, the fast snap forward on the CHOO (squash, knees, arms thrown back) and the recoil as the puff bursts; gone a moment
