@@ -19,9 +19,10 @@ def sn(who, x, y, rot, t, ts, pose=None, face="neutral", pi=0, z=0, ps=1.0, f2="
     k = SCALE.get(who, 1) if scale is None else scale; puff(pi, t, ts, (x, y, z + 3.3 * k), ps * k, col=power(who), hold=VAN, white=X["name"][:3] not in NOWHITE); aura(pi % 2, t, ts, (x, y, z), k, power(who))  # the trail builds with each gasp, then the burst in their own colours
     if gone(t, ts): return None
     p, f = sneeze(t, ts, gmix(keyed(pose, t) if isinstance(pose, list) else (pose or {}), g) if g else pose, face, f2, f1, arms=arms, back_=back_); return (ext if ex else act)(who, x, y, rot, t, p, f, z=z, scale=scale, live=False)
+NOSTAR = ("a03", "a08", "a17", "a66")  # arrivals that follow a sneeze burst by less than 0.4 s: landing ring and sparkles only, no starburst (never two flashes close together)
 def arrive(who, x, y, rot, t, t0, pose=None, face="scared", pi=1, z=0, scale=None, ex=False, ps=1.0, g=None, land=1.0, legs=True, drop=.8):
     """somebody pops out of a puff at t0, drops in from `drop` above (arms already windmilling) and lands off balance (land = how much; legs=False for somebody who lands sitting)"""
-    k = SCALE.get(who, 1) if scale is None else scale; puff(pi, t, t0, (x, y, z + 3.2 * k), ps * k, .6, drift=(0, 0, .3), col=power(who), flat=True); q = pop(t, t0); u = max(0, min(1, (t - t0 - .04) / .14)) if drop else 1
+    k = SCALE.get(who, 1) if scale is None else scale; puff(pi, t, t0, (x, y, z + 3.2 * k), ps * k, .6, drift=(0, 0, .3), col=power(who), flat=True, white=X["name"][:3] not in NOSTAR); q = pop(t, t0); u = max(0, min(1, (t - t0 - .04) / .14)) if drop else 1
     return (ext if ex else act)(who, x, y, rot, t, pose, face, z=z + drop * k * (1 - u * u), scale=k * q, g=[g, {"sq": 1 + .1 * (1 - u)}, stumble(t, t0 + (.18 if drop else .1), land, legs, .14 if drop else 0)]) if q > 0 else None
 def gary(t, rot=-78, neck=10, head=(0, 0, 0), **k): return G.set(GAR[0], GAR[1], rot, t, neck=neck, head=head, **k)
 def gspit(t, ts, r, n=1):
@@ -115,7 +116,7 @@ def _(t, T): sn("max", *GATE, 0, t, .46, dict(aL=(20, 10, 0)), "neutral"); cu(t,
 @shot("a05_again", 4.34)
 def _(t, T):
     x = 3.9 - 2.3 * t; k = ez((t - .42) / .1); r = mx(t, x, -4.1, -68, walk(t, 1.8, 26, 10, 6, .12, head=(12, 16, 0)), [(0, "sad"), (.46, "tickle")], live=False, g=[slump(t, -1, .1, .7 * (1 - k)), {"head": (-16 * k, 0, 0), "lean": (-5 * k, 0, 0)}])  # ...and he trudges back, and already feels the next one coming (no spit here: he has not met Gary yet)
-    push(t, T, (x - 4.6, -8.2, 3.8), (x - 4.4, -8.0, 3.8), (x - .2, -4.1, 3.7), 40, linear=True, sway=1.2)
+    push(t, T, (x - 4.6, -8.2, 3.8), (x - 4.4, -8.0, 3.8), (x - .2, -4.1, 3.7), 40, linear=True, sway=1.2); facelit((x, -4.1, 4.1), 70)
 @shot("a06_max", 5.04)
 def _(t, T):
     r = mx(t, *YARD, 0, dict(aR=(30, 10, 0)), [(0, "smile"), (.3, "happy")], g=[wave(t, .14, "R", None, 13, 160), {"aR": (0, -14 * c01(go(t, .14, .16)), 0)}, talk(t, BEAT["a06"], 5), jump(t, .44, .22, .22, arms=0)]); at(use("sandwich"), (YARD[0], .3, 2.68))  # a big wave, a nod on each word, a little hop on "Max"
