@@ -40,3 +40,32 @@ so I don't have to keep coming up with fresh new ideas based on stats and data."
 |---|---|---|---|---|---|---|---|---|---|
 | The Cutter (1:56, posted Dec 24 7 pm) | 4 h 58 m | 1.1K | 711 | 71.2% / 28.8% | 59.7% | 1:09 (0:14 above channel usual) | 23 | 2 | Views climbed for ~1.5 h in two waves, then flat. Rank 7 of 10 by views. 4th upload that day, Christmas Eve. Channel: 127 subs, 17.5K views / 28 days. |
 
+
+### Channel snapshot, Dec 25 00:30 (owner's Studio list, 23 Shorts: 654 likes, 158 comments)
+| Video | Age | Views | Likes | Comments |
+|---|---|---|---|---|
+| The Cutter | 5 h | 1.1K | 23 | 2 |
+| Who's the NOOB? | 10 h | 1.3K | 25 | 26 |
+| Losers Turn Into Chickens | 12 h | 1.4K | 20 | 52 |
+| My House Fights Monsters | 16 h | 1K | 11 | 0 |
+| Frost Man | 1 d | 1.3K | 22 | 1 |
+| Steal An Egg (private) | 1 d | 236 | 0 | 0 |
+| Watch This If You're a BOY | 1 d | 1.3K | 43 | 17 |
+| Watch This If You're a GIRL | 1 d | 1.3K | 39 | 28 |
+| There's a .... Town | 2 d | 1.5K | 12 | 3 |
+| Nobody Picks the SMALL Box | 2 d | 998 | 21 | 1 |
+| Nobody Comes Back From the... | 2 d | 1.2K | 21 | 4 |
+| Kids Keep Disappearing | 3 d | 1.3K | 41 | 5 |
+| Trying to Impress Your Crush | 4 d | 1K | 65 | 3 |
+| Every Sneeze Teleports You | 5 d | 1.2K | 51 | 0 |
+| VAR Checks Everything (private) | 5 d | 44 | 3 | 0 |
+| Every Team Gets a Parade | 5 d | 1K | 28 | 5 |
+| Your Worst Nightmare Becomes Your Power | 6 d | 1.3K | 64 | 1 |
+| Last Names = Power | 7 d | 127 | 4 | 5 |
+| Every Lie Shrinks You | 7 d | 381 | 11 | 1 |
+| My Mirror Shows Nothing | 8 d | 44 | 7 | 2 |
+| Your Shadow Does What You... | 8 d | 1.3K | 81 | 0 |
+| Your Pet Matches You | 9 d | 1.1K | 49 | 2 |
+| Everyone Gets a Power at 10 | 9 d | 435 | 13 | 0 |
+
+Reads: (1) 16 of 21 public videos sit between 1K and 1.5K views whatever their likes or comments, so neither is what gates the next push. (2) Four challenge videos hold 123 of the 158 comments. (3) The older "In This World, Your ___" power stories get about 3x the likes per view of the newer quiet "In This Town" stories (Shadow 81, Crush 65, Nightmare 64 vs 11 to 23).
