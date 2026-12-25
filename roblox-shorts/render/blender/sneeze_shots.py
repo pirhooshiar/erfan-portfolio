@@ -84,8 +84,14 @@ def folks(t, mode="sit", dad=True, on=0, lk=0):
 def seated(t, pose=None, face="neutral", **k): return mx(t, *MAXSEAT, 180, dict(dict(MSIT, aL=(46, 8, 0), aR=(46, 8, 0)), **(pose or {})), face, z=MZ, **k)  # MSIT: Max is always seen from the front, so his feet point down, not soles-first at the lens
 # ================================================================= HOOK: frame 1 is the climax face, bright and flat-lit. The same shot comes back at the climax and closes the loop.
 def hook(t, T):
-    k = .6 + .8 * t; crowd(t, "quiet", rows=3); p, f = sneeze(t, T + .2, dict(MSIT, head=(-5, 0, 0), lean=(-3, 0, 0), aL=(52, 12, 0), aR=(52, 12, 0)), "wide", "achoo2", "wide", back_=7); r = seated(t, p, f, live=False, g=[tremble(t, k), breathe(t, 1.2, 13), {"aL": (6 * k, 4 * k, 0), "aR": (6 * k, 4 * k, 0)}]); aura(0, t, T + .2, (MAXSEAT[0], MAXSEAT[1], MZ), SCALE.get("max", 1), rad=3.0); X["key"] = .85; X["rimk"] = .8  # the wind-up of the ACHOO that lands 0.2 s into the next shot starts here: head back, chest up, arms rising, the trail round him brighter with each gasp. He shakes harder and harder. (Key low: with his face tipped up to the ceiling lights a full key burns the skin pale)
-    cu(t, T, *MAXSEAT, MZ, d=3.5, lens=40, a=186, push_=.3, h=4.5, shake=.01 + .02 * t, crash=[(.62, .06)])  # face first: eye level, the head ~38 % of the frame, eyes wide open, holding in the sneeze
+    """face first. The first second has three beats (only the opening: when the shot comes back at the climax his eyes must stay wide open, that is the whole trick):
+    0.0 grit teeth and wide eyes (frame 1), 0.35 a gasp, the eyes squeezing, 0.65 a shaking held breath; the camera punches in on each beat and the glow behind him grows"""
+    first = X["now"] < 2; k = .6 + .8 * t; crowd(t, "quiet", rows=3); p, f = sneeze(t, T + .2, dict(MSIT, head=(-5, 0, 0), lean=(-3, 0, 0), aL=(52, 12, 0), aR=(52, 12, 0)), "wide", "achoo2", "wide", back_=7)
+    if first: f = [(0, "wide"), (.35, "tickle"), (.65, "strain")] if t < T + .08 else f; k = .5 + (.6 if t > .35 else 0) + (1.2 if t > .65 else 0)
+    g2 = [{"chest": 1.0 * bump(t, .35, .06, .26) + .7 * ez((t - .65) / .1), "head": (-7 * bump(t, .35, .06, .24) + 3 * ez((t - .65) / .1), 0, 0), "sq": 1 + .05 * bump(t, .35, .06, .2), "aL": (16 * bump(t, .35, .06, .3), 6, 0), "aR": (16 * bump(t, .35, .06, .3), 6, 0)}] if first else []
+    r = seated(t, p, f, live=False, g=[tremble(t, k), breathe(t, 1.2, 13), {"aL": (6 * k, 4 * k, 0), "aR": (6 * k, 4 * k, 0)}] + g2); aura(0, t, T + .2, (MAXSEAT[0], MAXSEAT[1], MZ), SCALE.get("max", 1), rad=3.0, gs=(.04, .35, .65, .93) if first else None); X["key"] = .85; X["rimk"] = .8  # (key low: with his face tipped up to the ceiling lights a full key burns the skin pale)
+    if first: cu(t, T, *MAXSEAT, MZ, d=3.9, lens=40, a=186, push_=.9, h=4.5, shake=.01 + .03 * t, crash=[(.35, .09, .09), (.65, .11, .09)], hit=[(.35, .03), (.65, .05)])
+    else: cu(t, T, *MAXSEAT, MZ, d=3.5, lens=40, a=186, push_=.3, h=4.5, shake=.01 + .02 * t, crash=[(.62, .06)])  # eye level, the head ~38 % of the frame, eyes wide open, holding in the sneeze
 shot("a00_hook", 0.0, "gym", "gym")(hook)
 @shot("a01_achoo", 0.98, "gym", "gym")
 def _(t, T):

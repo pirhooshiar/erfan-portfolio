@@ -153,13 +153,13 @@ def pfx(i, t, t0, s, kind, col, flat=False, hold=0, white=True):
         if v < 0: a = n * .628 + k * 7; r = 2.7 * (1 - k) + .3; o.location = (r * math.cos(a), r * math.sin(a), -.9 + (n % 3 - 1) * .7 * (1 - k)); sc = .1 + .1 * k  # spinning in
         else: g = 1 - (1 - min(1, v / .5)) ** 3; o.location = dv * (.4 + 4.0 * g) + V((0, 0, -1.6 * v * v)); sc = .2 * max(0, 1 - v / .5) * (0 if v < hold and dv.z > -.1 else 1)  # flying out
         o.scale = (max(.001, sc),) * 3; o.rotation_euler = (t * 13 + n, t * 9, t * 11 + 2 * n)
-def aura(j, t, ts, loc, k=1.0, col=None, top=5.3, rad=2.15):
-    """the trail that builds up round somebody who is about to sneeze at ts: a ring of light on the ground and motes spiralling up round the body, brighter, faster and more of them
-    with each gasp. A mote that would pass in front of the head is not shown (nothing ever crosses the face)."""
-    w0 = ts - .62
+def aura(j, t, ts, loc, k=1.0, col=None, top=5.3, rad=2.15, gs=None):
+    """the trail that builds up round somebody who is about to sneeze at ts: a ring of light on the ground, motes spiralling up round the body and a soft halo of their colour
+    BEHIND the head and shoulders; brighter, faster and bigger with each gasp (gs = the gasp times; default: the three of sneeze()). A mote that would pass in front of the
+    head is not shown, and the halo and its light sit behind the sneezer as seen from the camera: nothing ever crosses the face."""
+    gs = gs or (ts - .62, ts - .43, ts - .25); w0 = gs[0]
     if not w0 - .1 <= t < ts + .012: return
-    col = col or POW["max"]; s1 = ov((t - w0) / .13, 1.5) if t > w0 else 0; s2 = ov((t - (ts - .43)) / .13, 1.5) if t > ts - .43 else 0; s3 = ov((t - (ts - .25)) / .09, 1.5) if t > ts - .25 else 0
-    up = .34 * s1 + .36 * s2 + .30 * s3; pul = bump(t, w0, .04, .14) + bump(t, ts - .43, .04, .14) + bump(t, ts - .25, .04, .12); lead = ez((t - w0 + .1) / .1)
+    col = col or POW["max"]; up = sum(ov((t - g) / .12, 1.5) for g in gs if t > g) / len(gs); pul = sum(bump(t, g, .04, .14) for g in gs); lead = ez((t - w0 + .1) / .1)
     F.COL[f"aura{j}"].hide_render = False; d = X["aura"][j]; e = d["e"]; e.location = loc; e.scale = (k,) * 3; tint(d["a"], col[0], 1.0 + .7 * up + .9 * pul); tint(d["b"], col[1], 1.0 + .7 * up + .9 * pul)
     tc = V(R["cam"].location) - V(loc); tc.z = 0; tc = tc.normalized() if tc.length > .01 else V((0, -1, 0)); n_ = len(d["motes"])
     for n, o in enumerate(d["motes"]):
@@ -167,6 +167,8 @@ def aura(j, t, ts, loc, k=1.0, col=None, top=5.3, rad=2.15):
         ok = n < n_ * (.2 + .8 * up) * lead + .01 and not (dv.dot(tc) > .1 and 2.8 < z < 5.3); sc = (.09 + .11 * up) * math.sin(pi * h) ** .5 if ok else .001
         o.location = dv * r + V((0, 0, z)); o.rotation_euler = (0, 0, a + pi / 2); o.scale = (sc * 2.6, sc, sc)
     g = (.9 + 1.3 * up + .3 * pul) * lead; d["ring"].scale = (g, g, 1); d["ring"].rotation_euler = (0, 0, t * 3); d["lt"].data.energy = (120 + 500 * up + 500 * pul) * k * k * lead; d["lt"].data.color = cast.lin(col[0])[:3]; d["lt"].location = V(loc) - tc * 2.2 * k + V((0, 0, 4.9 * k))  # a rim of their colour from BEHIND (hair and shoulders light up with each gasp; the face is lit from the front as always)
+    tint(d["ha"], col[0], 1.6 + 1.2 * pul); tint(d["hb"], col[1], 1.6 + 1.2 * pul); hp_ = V(loc) - tc * 2.6 * k + V((0, 0, 4.2 * k)); c3 = V(R["cam"].location) - hp_; q = c3.to_track_quat("Z", "Y")
+    for n, o in enumerate(d["halo"]): o.location = hp_ - tc * .2 * n; o.rotation_euler = (q.to_matrix().to_4x4() @ mathutils.Matrix.Rotation(t * (1.5 if n else -2.2), 4, "Z")).to_euler(); o.scale = (max(.001, (1.5 + 1.3 * n + (1.9 + .8 * n) * up + .6 * pul) * k * lead),) * 3
 def arc(m, sg, grow=1.0, a1=4.5, r0=.075, n=44, k=6):
     """a ring that is a comet: an arc of radius 1 in the XY plane whose tube swells from nothing at the tail to its head and closes to a point (sg: which way it runs)"""
     vs = []; fs = []
@@ -192,7 +194,9 @@ def build_fx():
     for j in range(2):  # the wind-up trail (two people can be about to sneeze at once)
         F.CUR[0] = f"aura{j}"; e = E(f"aura{j}", (0, 0, -70)); mk = lambda c: M(c, emit=1.5, fogon=False, var=.01 * (j + 1)); d = dict(e=e, a=mk("#2f9bff"), b=mk("#a04dff")); d["motes"] = [box((0, 0, 0), (1, 1, 1), d["ab"[n % 2]], parent=e, bevel=.2) for n in range(24)]
         bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=.05, major_segments=32, minor_segments=5, location=(0, 0, .07)); o = bpy.context.object; link(o); o.data.materials.append(d["a"]); o.parent = e; d["ring"] = o
-        d["lt"] = light("POINT", (0, -.9, .9), 0, "#ffffff", .8, shadow=False); X["aura"].append(d)
+        d["lt"] = light("POINT", (0, -.9, .9), 0, "#ffffff", .8, shadow=False); d["ha"] = glowmat("#2f9bff", .3, 1.6); d["hb"] = glowmat("#a04dff", .2, 1.6); d["halo"] = []
+        for n in range(2): o = mesh([(0, 0, 0)] + [(math.cos(q * pi / 12) * (1 if q % 2 == 0 else .78), math.sin(q * pi / 12) * (1 if q % 2 == 0 else .78), 0) for q in range(24)], [(0, 1 + q, 1 + (q + 1) % 24) for q in range(24)], d["ha" if n == 0 else "hb"]); o.visible_shadow = False; d["halo"].append(o)  # the halo: two soft, slowly turning scalloped discs of light
+        X["aura"].append(d)
     wh = M("#ffffff", emit=.9, fogon=False, var=0); rd = M("#e0402e", emit=.5, fogon=False, var=0)
     for s in ("!", "?", "..."):
         F.CUR[0] = "em" + s; e = E("em" + s, (0, 0, -70)); X["em" + s] = e; w = 1.7 if len(s) > 1 else 1.05; box((0, 0, 0), (w, 1.2, .08), wh, parent=e, bevel=.2); mesh([(-.42, -.5, 0), (-.05, -.5, 0), (-.5, -.95, 0)], [(0, 1, 2), (2, 1, 0)], wh, parent=e)
