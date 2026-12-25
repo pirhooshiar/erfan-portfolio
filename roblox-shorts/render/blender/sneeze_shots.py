@@ -369,7 +369,10 @@ def _(t, T):
 def _(t, T): crowd(t, rows=3); seated(t, dict(head=(-4, 0, 5), aL=(70, 30, 0), aR=(70, 30, 0)), "grin", g=[{"aL": (12 * sin(t * 15), 0, 0), "aR": (12 * sin(t * 15 + 1), 0, 0)}, seatbounce(t, 10, .07)]); cu(t, T, *MAXSEAT, MZ, d=3.9, lens=42, a=168, push_=.3, crash=[(.48, .07)])
 STAGE_EXP = -.5  # whoever stands on the stage faces the house lights: half a stop down (and softer front spots) keeps skin peach instead of burning to pale yellow
 FANS = dict(b0="cheer", a89="cheer")  # how the heads in the foreground move, by shot name (default: quiet)
-def fg(t): n = X["name"]; m = FANS.get(n[:3], FANS.get(n[:2], "quiet")); X["post"].append(lambda: fans(t, m))
+NOFANS = ("a82", "a83", "a84", "a86", "a96", "b00", "b04", "b09")  # shots whose caption sits low (see Y in assemble_sneeze.py): no heads under it
+def fg(t):
+    n = X["name"]; m = FANS.get(n[:3], FANS.get(n[:2], "quiet"))
+    if n[:3] not in NOFANS: X["post"].append(lambda: fans(t, m))
 def stage(t, face="neutral", pose=None, x=P1[0], y=P1[1], rot=0, wand="L", lid=0, **k): X["lid"].rotation_euler = (rad(-lid), 0, 0); sc.view_settings.exposure = STAGE_EXP; fg(t); return pp(t, x, y, rot, pose, face, wand, z=SZ, **k)
 @shot("a78_saw", 77.12, "gym", "gym")
 def _(t, T): stage(t, [(0, "neutral+l"), (.22, "neutral"), (.4, "awe")], dict(head=(10, 0, 0), aL=(30, 10, 0)), -1.5, 4.5, g=[look(t, [(0, 24), (.16, 24), (.3, -16)]), dtake(t, .36, -6), jump(t, .56, .2, .2, arms=0)]); push(t, T, (-2.2, -6.6, 4.5), (-2.1, -5.6, 4.6), (-1.5, 4.5, 5.6), 50)

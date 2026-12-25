@@ -134,19 +134,20 @@ def tint(m, c, e=None):
     if e is not None: b.inputs["Emission Strength"].default_value = e
 import mathutils
 def pale(c, k=.6): return "#" + "".join("%02x" % round(int(c[n:n + 2], 16) * (1 - k) + 255 * k) for n in (1, 3, 5))
-def pfx(i, t, t0, s, kind, col, flat=False, hold=0):
+def pfx(i, t, t0, s, kind, col, flat=False, hold=0, white=True):
     """the coloured part of teleport burst i (see puff()): colours, the flash, the two swirling rings, the pieces (spinning in before t0, flying out after).
     hold: the sneezer is still standing there for this long after t0: until then the flash stays BEHIND them (seen from the camera) and no piece is shown above the chest.
     flat: somebody ARRIVING: the rings lie flat at the feet and run out along the ground (a landing ring), so nothing circles in front of the new face"""
     d = X[f"pfx{i}"]; v = t - t0; pz = kind == "puff"; k = max(0, min(1, (v + .16) / .16)); e = X[f"puff{i}"][0]
-    tint(d["a"], col[0] if pz else "#ffe36a", 1.5); tint(d["b"], col[1] if pz else "#fff2b0", 1.5); tint(d["core"], pale(col[0], .55) if pz else "#efeae0", .9 if pz else .8); tint(d["core2"], pale(col[1], .55) if pz else "#e4ddd0", .9 if pz else .8); tint(d["wh"], "#ffffff", 2.6); tint(d["fl"], pale(col[0], .25), 1.6)
+    tint(d["a"], col[0] if pz else "#ffe36a", 1.5); tint(d["b"], col[1] if pz else "#fff2b0", 1.5); tint(d["ca"], pale(col[0], .6), 3.2); tint(d["cb"], pale(col[1], .6), 3.2); tint(d["ga"], col[0], 2.2); tint(d["gb"], col[1], 2.2); d["heart"].hide_render = not (white and not flat)  # white=False: the blue and purple burst without its white heart (fast runs of sneezes; arrivals never have it)
+    tint(d["core"], pale(col[0], .55) if pz else "#efeae0", .9 if pz else .8); tint(d["core2"], pale(col[1], .55) if pz else "#e4ddd0", .9 if pz else .8); tint(d["wh"], "#ffffff", 2.6); tint(d["fl"], pale(col[0], .25) if white and not flat else col[0], 1.6)
     w = max(0, min(1, v / .3)); q = 1 - (1 - w) ** 3; on = pz and v >= 0 and w < 1
     for n, o in enumerate(d["rings"]):
         sg = 1 if n == 0 else -1; o.scale = ((.5 + (2.3 + .5 * n) * q,) * 2 + (max(.05, 1 - w),)) if on else ((1.9 - .9 * k,) * 2 + (1,)) if pz and v < 0 and not flat else (.001,) * 3
         o.location = (0, 0, -2.95 + .1 * n) if flat else (0, 0, -.75 + .5 * min(1, w * 3) if v >= 0 else -.75)
         o.rotation_euler = (math.radians((5 if flat else 16) * sg + (0 if flat else 6 * math.sin(t * 9 + n))), math.radians(0 if flat else 10 * (1 - sg)), sg * (t * 13 + n))
-    fd = hold + .14; fs = (1.2 if flat else 3.3) * s * math.sin(pi * max(0, v) / fd) ** .35 if pz and 0 <= v < fd else 0; f = d["flash"]; f.scale = (max(.001, fs),) * 3; c = V(e.location) - V(R["cam"].location); cz = c.z; c.z = 0  # the flash: a starburst that faces the lens,
-    f.location = V(e.location) + ((c.normalized() * 1.5 * s) if v < hold and c.length > .01 else V((0, 0, 0))) + V((0, 0, (-1.2 if flat else .1) * s)); c.z = cz; f.rotation_euler = (mathutils.Matrix.Rotation(t * 5, 4, "Z") @ mathutils.Matrix.Identity(4)).to_euler() if c.length < .01 else ((-c).to_track_quat("Z", "Y").to_matrix().to_4x4() @ mathutils.Matrix.Rotation(t * 5, 4, "Z")).to_euler()  # BEHIND the sneezer while they are still there
+    fd = hold + .14; fs = (1.2 if flat else 3.3 if white else 2.2) * s * math.sin(pi * max(0, v) / fd) ** .35 if pz and 0 <= v < fd else 0; f = d["flash"]; f.scale = (max(.001, fs),) * 3; c = V(e.location) - V(R["cam"].location); cz = c.z; c.z = 0  # the flash: a starburst that faces the lens,
+    f.location = V(e.location) + ((c.normalized() * 2.6 * s) if v < hold and c.length > .01 else V((0, 0, 0))) + V((0, 0, (-1.2 if flat else .1) * s)); c.z = cz; f.rotation_euler = (mathutils.Matrix.Rotation(t * 5, 4, "Z") @ mathutils.Matrix.Identity(4)).to_euler() if c.length < .01 else ((-c).to_track_quat("Z", "Y").to_matrix().to_4x4() @ mathutils.Matrix.Rotation(t * 5, 4, "Z")).to_euler()  # BEHIND the sneezer while they are still there
     for n, (o, dv) in enumerate(d["bits"]):
         if not pz: o.scale = (.001,) * 3; continue
         if v < 0: a = n * .628 + k * 7; r = 2.7 * (1 - k) + .3; o.location = (r * math.cos(a), r * math.sin(a), -.9 + (n % 3 - 1) * .7 * (1 - k)); sc = .1 + .1 * k  # spinning in
@@ -156,7 +157,7 @@ def aura(j, t, ts, loc, k=1.0, col=None, top=5.3, rad=2.15):
     """the trail that builds up round somebody who is about to sneeze at ts: a ring of light on the ground and motes spiralling up round the body, brighter, faster and more of them
     with each gasp. A mote that would pass in front of the head is not shown (nothing ever crosses the face)."""
     w0 = ts - .62
-    if not w0 - .1 <= t < ts + .07: return
+    if not w0 - .1 <= t < ts + .012: return
     col = col or POW["max"]; s1 = ov((t - w0) / .13, 1.5) if t > w0 else 0; s2 = ov((t - (ts - .43)) / .13, 1.5) if t > ts - .43 else 0; s3 = ov((t - (ts - .25)) / .09, 1.5) if t > ts - .25 else 0
     up = .34 * s1 + .36 * s2 + .30 * s3; pul = bump(t, w0, .04, .14) + bump(t, ts - .43, .04, .14) + bump(t, ts - .25, .04, .12); lead = ez((t - w0 + .1) / .1)
     F.COL[f"aura{j}"].hide_render = False; d = X["aura"][j]; e = d["e"]; e.location = loc; e.scale = (k,) * 3; tint(d["a"], col[0], 1.0 + .7 * up + .9 * pul); tint(d["b"], col[1], 1.0 + .7 * up + .9 * pul)
@@ -166,15 +167,26 @@ def aura(j, t, ts, loc, k=1.0, col=None, top=5.3, rad=2.15):
         ok = n < n_ * (.2 + .8 * up) * lead + .01 and not (dv.dot(tc) > .1 and 2.8 < z < 5.3); sc = (.09 + .11 * up) * math.sin(pi * h) ** .5 if ok else .001
         o.location = dv * r + V((0, 0, z)); o.rotation_euler = (0, 0, a + pi / 2); o.scale = (sc * 2.6, sc, sc)
     g = (.9 + 1.3 * up + .3 * pul) * lead; d["ring"].scale = (g, g, 1); d["ring"].rotation_euler = (0, 0, t * 3); d["lt"].data.energy = (120 + 500 * up + 500 * pul) * k * k * lead; d["lt"].data.color = cast.lin(col[0])[:3]; d["lt"].location = V(loc) - tc * 2.2 * k + V((0, 0, 4.9 * k))  # a rim of their colour from BEHIND (hair and shoulders light up with each gasp; the face is lit from the front as always)
+def arc(m, sg, grow=1.0, a1=4.5, r0=.075, n=44, k=6):
+    """a ring that is a comet: an arc of radius 1 in the XY plane whose tube swells from nothing at the tail to its head and closes to a point (sg: which way it runs)"""
+    vs = []; fs = []
+    for j in range(n + 1):
+        u = j / n; rr = r0 * grow * 2.1 * u ** .9 * (1 - u) ** .3 + .0005; an = sg * u * a1; e1 = V((math.cos(an), math.sin(an), 0))
+        vs += [tuple(e1 + (e1 * math.cos(q * 2 * pi / k) + V((0, 0, 1)) * math.sin(q * 2 * pi / k)) * rr) for q in range(k)]
+    for j in range(n): fs += [(j * k + q, j * k + (q + 1) % k, (j + 1) * k + (q + 1) % k, (j + 1) * k + q) for q in range(k)]
+    return mesh(vs, fs, m, True)
 def build_fx():
     for i in range(4):  # the coloured parts of the four teleport bursts (the clouds and stars themselves are made in build_props)
         F.CUR[0] = f"puff{i}"; e, parts, sparks, lt, ring = X[f"puff{i}"]; mk = lambda c, em: M(c, emit=em, fogon=False, var=.001 * (i + 1)); d = dict(a=mk("#2f9bff", 2.2), b=mk("#a04dff", 2.2), core=mk("#d9ccff", .55), core2=mk("#e6ccff", .55), wh=mk("#ffffff", 3.0), fl=mk("#cfe6ff", 2.2)); r = random.Random(40 + i)
         for n, (o, dv, rr) in enumerate(parts): o.data.materials[0] = d["core2" if n % 3 == 0 else "core"]
         for n, (o, dv) in enumerate(sparks): o.data.materials[0] = (d["a"], d["wh"], d["b"])[n % 3]
         ring.data.materials[0] = d["wh"]; d["rings"] = []
-        for n in range(2): bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=.05, major_segments=32, minor_segments=6, location=(0, 0, 0)); o = bpy.context.object; link(o); o.data.materials.append(d["ab"[n]]); o.parent = e; d["rings"].append(o)
+        d.update(ca=mk("#cfe6ff", 3.2), cb=mk("#e6ccff", 3.2), ga=glowmat("#2f9bff", .34, 2.2), gb=glowmat("#a04dff", .34, 2.2))
+        for n in range(2):  # each ring is a comet that chases its own tail: thin ends, a bright core, a soft glow round it, small sparks trailing off the tail
+            sg = 1 if n == 0 else -1; o = arc(d["ca" if n == 0 else "cb"], sg, 1.0); g = arc(d["ga" if n == 0 else "gb"], sg, 2.6); g.parent = o; g.visible_shadow = False; o.visible_shadow = False; o.parent = e; d["rings"].append(o)
+            for q in range(6): b = box((math.cos(-sg * (.16 + .2 * q)) * (1 + .05 * (q % 3 - 1)), math.sin(-sg * (.16 + .2 * q)) * (1 + .05 * (q % 3 - 1)), .05 * (q % 2 - .5)), (.085 - .011 * q,) * 3, d["wh" if q % 2 else ("a" if n == 0 else "b")], parent=o, bevel=.01); b.rotation_euler = (q, q * 2, q * 3)
         burst = lambda m, rr, z, tw: mesh([(0, 0, z)] + [(math.cos(k * pi / 9 + tw) * rr * (1 if k % 2 == 0 else .42), math.sin(k * pi / 9 + tw) * rr * (1 if k % 2 == 0 else .42), z) for k in range(18)], [(0, 1 + k, 1 + (k + 1) % 18) for k in range(18)], m)
-        d["flash"] = burst(d["fl"], 1, 0, 0); d["flash"].visible_shadow = False; o = burst(d["wh"], .62, .03, pi / 9); o.parent = d["flash"]; o.visible_shadow = False  # a starburst in their colour with a white heart, seen face on
+        d["flash"] = burst(d["fl"], 1, 0, 0); d["flash"].visible_shadow = False; o = burst(d["wh"], .62, .03, pi / 9); o.parent = d["flash"]; o.visible_shadow = False; d["heart"] = o  # a starburst in their colour with a white heart, seen face on
         d["bits"] = [(box((0, 0, 0), (1, 1, 1), d["ab"[n % 2]], parent=e, bevel=.12), V((r.uniform(-1, 1), r.uniform(-1, 1), r.uniform(-.5, 1))).normalized()) for n in range(10)]; X[f"pfx{i}"] = d
     X["aura"] = []
     for j in range(2):  # the wind-up trail (two people can be about to sneeze at once)

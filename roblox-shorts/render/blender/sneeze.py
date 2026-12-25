@@ -74,19 +74,20 @@ def hp(r, p): bpy.context.view_layer.update(); return r.head.matrix_world @ V(p)
 def bp(r, p): bpy.context.view_layer.update(); return r.body.matrix_world @ V(p)  # a point in body space (shoulders at z 1.8) -> world
 # ---------------- the sneeze: wind-up, ACHOO, a white puff, gone
 VAN = .07  # how long after the ACHOO the sneezer is still there (the burst opens round them before they are gone)
-def puff(i, t, t0, loc, s=1.0, dur=.78, kind="puff", drift=(.22, 0, 1.0), col=None, flat=False, hold=0):
+def puff(i, t, t0, loc, s=1.0, dur=.78, kind="puff", drift=(.22, 0, 1.0), col=None, flat=False, hold=0, white=True):
     """teleport burst number i (0..3) at loc from time t0, in the sneezer's own power colours (col = (a, b); Max: blue and purple). Just before t0 small pieces spin IN at the waist;
     at t0 two swirling rings of light snap out and a flash opens BEHIND the sneezer; hold seconds later (when they are gone) chunky sparkles and the pieces fly and a small pale
     cloud of the same colour drifts off and thins. While the sneezer is still there nothing of the burst is in front of the head.
     kind: puff | dust (a low grey scuff, no sparks, no light) | spark (stars only)"""
     u = (t - t0 - hold) / dur; col = col or POW["max"]
     if u >= 1 or t - t0 < (-.16 if kind == "puff" else 0): return False
-    F.COL[f"puff{i}"].hide_render = False; e, parts, sparks, lt, ring = X[f"puff{i}"]; e.location = loc; e.scale = (s,) * 3; e.rotation_euler = (0, 0, i * 1.3); pfx(i, t, t0, s, kind, col, flat, hold); lt.data.energy = 0
+    F.COL[f"puff{i}"].hide_render = False; e, parts, sparks, lt, ring = X[f"puff{i}"]; e.location = loc; e.scale = (s,) * 3; e.rotation_euler = (0, 0, i * 1.3); pfx(i, t, t0, s, kind, col, flat, hold, white); lt.data.energy = 0
+    if os.environ.get("DRY") and kind == "puff": X.setdefault("blog", set()).add((round(X["now"] - (t - t0), 2), X["name"], i, "arrive" if flat else "sneeze", "white" if white and not flat else "colour"))
     if u < 0: [setattr(o, "scale", (.001,) * 3) for o, d, r in parts]; spk(sparks, t, t0, dur, kind, hold); ring.scale = (.001,) * 3; return True  # the pieces are still spinning in / the sneezer is still there
     g = 1 - (1 - u) ** 4; dr = V(drift) * u ** 1.4; fl = .35 if kind == "dust" else 1
     for n, (o, d, r) in enumerate(parts):
         o.location = V((d.x, d.y, d.z * fl)) * (.2 + 1.55 * g) + dr * (.5 + .7 * r) + V((.14 * math.sin(u * 7 + n), 0, .1 * math.sin(u * 9 + n * 2))) * u
-        k = r * math.sin(math.pi * min(1, u * 1.4) ** .5) * (1 + .45 * max(0, 1 - u * 7)) * (0 if kind == "spark" else .8 if kind == "dust" else .46 * (1 - u) ** .4); o.scale = (max(k, .001),) * 3
+        k = r * math.sin(math.pi * min(1, u * 1.4) ** .5) * (1 + .45 * max(0, 1 - u * 7)) * (.8 if kind == "dust" else 0)  # (the grey-blue cloud in the middle of a teleport burst read as a stone: only dust keeps its cloud); o.scale = (max(k, .001),) * 3
     spk(sparks, t, t0, dur, kind, hold)
     v = min(1, (t - t0 - hold) / .22); q = 1 - (1 - v) ** 3; ring.scale = (.001,) * 3  # (the old white ring: the coloured rings of pfx() took its place)
     lt.data.energy = 600 * s * s * max(0, 1 - (t - t0 - hold) / .19) if kind == "puff" else 0; lt.data.color = cast.lin(pale(col[0], .7))[:3]; return True  # soft and nearly white: a stronger or bluer pulse would discolour the faces of whoever stands next to the sneezer
@@ -295,8 +296,10 @@ SEATS = [(sx * (2.3 + 4.6 * i), -7 - 4.6 * r, max(0, r - 1) * .5) for r in range
 def build_gym():
     """the school gym: the stage is y 0..17 (floor z 2.6), the seats face it (people sit at rot 180), the back wall is y -40"""
     F.CUR[0] = "gym"; random.seed(21); fl = M("#eea244", var=.1, kind="siding", rough=.5); box((0, -20, -.1), (68, 44, .2), fl, bevel=0); boxes([((0, -20, .005), (.3, 40, .012)), ((0, -12, .005), (50, .3, .012)), ((0, -34, .005), (50, .3, .012)), ((-25, -23, .005), (.3, 22, .012)), ((25, -23, .005), (.3, 22, .012))], M("#3f6fb0", rough=.5))
-    wl = M("#5ad08c", var=.05); wb = M("#2f6fe0", var=.06); box((0, -40.2, 10), (68, .4, 20), wl, bevel=0); box((0, -39.96, 2), (68, .1, 4), wb, bevel=0)
+    wl = M("#3fb77c", var=.09, scale=.5); wb = M("#2f6fe0", var=.06); box((0, -40.2, 10), (68, .4, 20), wl, bevel=0); box((0, -39.96, 2), (68, .1, 4), wb, bevel=0)
     for sx in (-1, 1): box((sx * 33.2, -11, 10), (.4, 60, 20), wl, bevel=0); box((sx * 32.96, -11, 2), (.1, 60, 4), wb, bevel=0)
+    cr_ = M("#fff3d6", var=.03); dg = M("#2c9a66", var=.06); boxes([((0, -39.94, 6.8), (68, .1, 2.0))] + [((sx * 32.94, -11, 6.8), (.1, 60, 2.0)) for sx in (-1, 1)], cr_); boxes([((0, -39.9, 6.8), (68, .1, 1.3))] + [((sx * 32.9, -11, 6.8), (.1, 60, 1.3)) for sx in (-1, 1)], dg)  # painted stripes round the hall (cream, deep green, cream) over the blue band
+    for x, tx, c in ((-11.5, "GO", "#e5533c"), (11.5, "LLAMAS", "#2f6fe0")): box((x, -39.9, 16.6), (9.5, .16, 2.8), M(c, var=.05), bevel=.05); mesh([(x - 4.75, -39.9, 15.2), (x + 4.75, -39.9, 15.2), (x, -39.9, 13.9)], [(0, 1, 2), (2, 1, 0)], M(c, var=.05)); text(tx, (x, -39.78, 16.6), 1.7, M("#fff3d6", emit=.25), (90, 0, 180))  # the school team's banners
     lit, dark = M("#bfe0ff", emit=1.6, fogon=False), M("#1c2a5c", emit=.25, fogon=False)
     for sx in (-1, 1):
         for y in (-32, -22, -12): o = box((sx * 32.94, y, 13.2), (.1, 6, 4.4), lit, bevel=0); X.setdefault("winpanels", []).append((o, lit, dark)); boxes([((sx * 32.9, y, 13.2), (.16, .2, 4.6)), ((sx * 32.9, y, 13.2), (.16, 6.2, .2)), ((sx * 32.9, y, 15.5), (.2, 6.5, .26)), ((sx * 32.9, y, 10.9), (.2, 6.5, .26)), ((sx * 32.9, y - 3.1, 13.2), (.2, .26, 4.8)), ((sx * 32.9, y + 3.1, 13.2), (.2, .26, 4.8))], M("#f7f1e4"))
@@ -520,3 +523,5 @@ for s, f in jobs:
     [q() for q in X["post"]]; rig(s["mood"], X["key"], X["rimk"], X["side"])
     if os.environ.get("DRY"): continue  # DRY=1: run every shot's code without rendering (a quick check for errors)
     sc.render.filepath = path(f); a = time.time(); bpy.ops.render.render(write_still=True); print(f"{s['name']} {f} {time.time() - a:.2f}", flush=True)
+
+if os.environ.get("DRY"): [print("BURST %7.2f %-14s %d %s %s" % b) for b in sorted(X.get("blog", ()))]
