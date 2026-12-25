@@ -133,3 +133,13 @@ Credits: about 186. Sneeze about 54. Three new stories kept near 80 s cost about
 Owner asked for a SERIES in one genre. Proposal: "My Villain" (kid + hopeless villain). Each episode stands alone, the same two characters and sets are reused (cheaper, faster builds), and episodes 2 and 3 bring in the crush and superhero themes. Episodes about 70 s, about 34 credits each at 60 fps. Sneeze about 54. Total about 156 of 186.
 
 **Series update, Dec 25 (owner: "either becoming the greatest villain or greatest hero").** The series is a RISE story, replacing "My Villain" in the table above: a kid ranked VILLAIN at 10 who is the nicest kid in school. He tries to become the greatest hero, and every good deed raises his villain rank by accident. Ep 1 (Sat Dec 26): the ranking, rank 1,000 to 500. Ep 2 (Sun Dec 27, crush): the top-ranked hero kid is his crush and is sent to stop him. Ep 3 (Mon Dec 28, superhero): the greatest hero comes for him, and he ends up rank 1. Pinned comment each time: "HERO or VILLAIN: which would you pick?" Waiting on the owner's go.
+
+## CURRENT schedule, Dec 25 (owner: series approved; "lump up all challenges together"). This is the one to follow.
+| Day | Video 1 | Video 2 |
+|---|---|---|
+| Fri Dec 25 | One Lie (READY) | Sneeze remake (building) |
+| Sat Dec 26 | Ranked Villain Ep 1 (building) | Boys vs Girls: The Final Results, ONE video for every challenge (Chickens + NOOB), ~40 s, no credits |
+| Sun Dec 27 | Ranked Villain Ep 2 | open |
+| Mon Dec 28 | Ranked Villain Ep 3 | open |
+The separate 3-round challenge and its results video are dropped. Open slots: only free options are the finished stories the owner set aside (Lightest House, Role); credits after the four renders are about 28, not enough for another story.
+Needs from owner: who won Chickens and NOOB (a screen recording of the comments is enough, I count).
