@@ -13,9 +13,10 @@ def pp(t, x, y, rot, pose=None, face="neutral", wand=None, **k):
     r = act("pip", x, y, rot, t, pose, face, **k); capefx(r, t)
     if wand: hold("wand", r, wand, 1.6, (180, 0, 0))
     return r
+NOWHITE = ("a22", "a23", "a24")  # sneezes that come in a fast run: their burst keeps its colours but not the white flash (never two white flashes close together)
 def sn(who, x, y, rot, t, ts, pose=None, face="neutral", pi=0, z=0, ps=1.0, f2="achoo", f1="tickle", scale=None, ex=False, g=None, arms=1.0, back_=34):
     """somebody sneezes at ts and is gone in a puff; returns the rig while they are still there"""
-    k = SCALE.get(who, 1) if scale is None else scale; puff(pi, t, ts, (x, y, z + 3.3 * k), ps * k, col=power(who), hold=VAN); aura(pi % 2, t, ts, (x, y, z), k, power(who))  # the trail builds with each gasp, then the burst in their own colours
+    k = SCALE.get(who, 1) if scale is None else scale; puff(pi, t, ts, (x, y, z + 3.3 * k), ps * k, col=power(who), hold=VAN, white=X["name"][:3] not in NOWHITE); aura(pi % 2, t, ts, (x, y, z), k, power(who))  # the trail builds with each gasp, then the burst in their own colours
     if gone(t, ts): return None
     p, f = sneeze(t, ts, gmix(keyed(pose, t) if isinstance(pose, list) else (pose or {}), g) if g else pose, face, f2, f1, arms=arms, back_=back_); return (ext if ex else act)(who, x, y, rot, t, p, f, z=z, scale=scale, live=False)
 def arrive(who, x, y, rot, t, t0, pose=None, face="scared", pi=1, z=0, scale=None, ex=False, ps=1.0, g=None, land=1.0, legs=True, drop=.8):
@@ -87,7 +88,7 @@ def hook(t, T):
     """face first. The first second has three beats (only the opening: when the shot comes back at the climax his eyes must stay wide open, that is the whole trick):
     0.0 grit teeth and wide eyes (frame 1), 0.35 a gasp, the eyes squeezing, 0.65 a shaking held breath; the camera punches in on each beat and the glow behind him grows"""
     first = X["now"] < 2; k = .6 + .8 * t; crowd(t, "quiet", rows=3); p, f = sneeze(t, T + .2, dict(MSIT, head=(-5, 0, 0), lean=(-3, 0, 0), aL=(52, 12, 0), aR=(52, 12, 0)), "wide", "achoo2", "wide", back_=7)
-    if first: f = [(0, "wide"), (.35, "tickle"), (.65, "strain")] if t < T + .08 else f; k = .5 + (.6 if t > .35 else 0) + (1.2 if t > .65 else 0)
+    if first: f = [(0, "wide"), (.35, "achoo"), (.65, "strain")] if t < T + .08 else f; k = .5 + (.6 if t > .35 else 0) + (1.2 if t > .65 else 0)
     g2 = [{"chest": 1.0 * bump(t, .35, .06, .26) + .7 * ez((t - .65) / .1), "head": (-7 * bump(t, .35, .06, .24) + 3 * ez((t - .65) / .1), 0, 0), "sq": 1 + .05 * bump(t, .35, .06, .2), "aL": (16 * bump(t, .35, .06, .3), 6, 0), "aR": (16 * bump(t, .35, .06, .3), 6, 0)}] if first else []
     r = seated(t, p, f, live=False, g=[tremble(t, k), breathe(t, 1.2, 13), {"aL": (6 * k, 4 * k, 0), "aR": (6 * k, 4 * k, 0)}] + g2); aura(0, t, T + .2, (MAXSEAT[0], MAXSEAT[1], MZ), SCALE.get("max", 1), rad=3.0, gs=(.04, .35, .65, .93) if first else None); X["key"] = .85; X["rimk"] = .8  # (key low: with his face tipped up to the ceiling lights a full key burns the skin pale)
     if first: cu(t, T, *MAXSEAT, MZ, d=3.9, lens=40, a=186, push_=.9, h=4.5, shake=.01 + .03 * t, crash=[(.35, .09, .09), (.65, .11, .09)], hit=[(.35, .03), (.65, .05)])
@@ -146,7 +147,7 @@ def _(t, T):
     push(t, T, (.5, -5.0, 4.3), (.4, -3.6, 4.2), (0, 6.9, 4.0), 50, hit=[(.06, .06)]); X["key"] = 1.1
 @shot("a11_barber", 11.40)
 def _(t, T):
-    ts = .62; r = sn("maxdad", BX + 3.1, -23.1, 180, t, ts, dict(lL=(56, 0, 0), lR=(56, 0, 0), head=(4, 0, 0)), "smile", 0, 0, arms=0); b = ext("grandpa", BX + 4.95, -25.3, 190, t, dict(aL=(134 + (7 * sin(t * 18) if t < ts else 0), -8, 0), head=(4, 6, 0)), [(0, "smile"), (ts + .05, "awe")], g=[recoil(t, ts + .06, 1, 0), ({"aR": (70, 30, 0)}, bump(t, ts + .06, .06, .4)), dtake(t, ts + .3, -22)]); h = ehand("grandpa", "L")  # the barber jumps, then looks round for his customer; R["scis"].at((h.x, h.y, h.z + .25), (0, 0, 20), 10 + (14 * abs(sin(t * 18)) if t < ts else 22), .24); F.COL["scissors"].hide_render = False
+    ts = .62; r = sn("maxdad", BX + 3.1, -23.1, 180, t, ts, dict(lL=(56, 0, 0), lR=(56, 0, 0), head=(4, 0, 0)), "smile", 0, 0, arms=0); b = ext("grandpa", BX + 4.95, -25.3, 190, t, dict(aL=(134 + (7 * sin(t * 18) if t < ts else 0), -8, 0), head=(4, 6, 0)), [(0, "smile"), (ts + .05, "awe")], g=[recoil(t, ts + .06, 1, 0), ({"aR": (70, 30, 0)}, bump(t, ts + .06, .06, .4)), dtake(t, ts + .3, -22)]); h = ehand("grandpa", "L"); R["scis"].at((h.x, h.y, h.z + .25), (0, 0, 20), 10 + (14 * abs(sin(t * 18)) if t < ts else 22), .24); F.COL["scissors"].hide_render = False  # the barber jumps, then looks round for his customer
     if r: caped(r)
     else: f = min(1, (t - ts) / .3); at(use("bcape"), (BX + 3.1, -23.1, 2.0 - .55 * f * f), (0, 0, 180), (1, 1, 1 - .78 * f))  # the cape sinks onto the empty chair
     push(t, T, (14.7, -14.6, 4.2), (14.6, -15.5, 4.2), (14.45, -23.2, 3.7), 40, hit=[(ts, .08)]); X["key"] = 1.5
@@ -358,7 +359,7 @@ def _(t, T): two(t, "sad+nb", dict(head=(4, -30, 0)), 12, n=4, rot=40, g=[noway(
 def _(t, T): r = two(t, "wide+nb", dict(head=(-6, 0, 0), aL=(34, 24, 0), aR=(34, 24, 0)), 40, n=4, rot=54, g=[tremble(t, .7), breathe(t, 1.2, 8), {"aL": (14 * ez(t / .6), 0, 0), "aR": (14 * ez(t / .6), 0, 0)}]); stick("sweat", r, (0, 0, -.5 * (t % .6))); cu(t, T, *SPOT, d=3.7, lens=42, a=32, push_=.4, shake=.008 + .014 * t)
 @shot("a72_minute", 70.98, "field")
 def _(t, T):
-    q = t / .085; k = min(1, (int(q) + ov((q % 1) / .5)) / 6); r = two(t, [(0, "wide+nb"), (.55, "awe+nb")], dict(head=(-6, 0, 0), aL=(128, 34, 0), aR=(20, 12, 0)), 12, n=4, rot=54, g=[jump(t, .6, .3, .26, arms=0), ({"aR": (150, 14, 0)}, go(t, .58, .14))]); h = r.hand("L")  # the hand ticks round to the minute; a fist goes up and he hops; at(use("watch"), (h.x + .1, h.y - .3, h.z + .5), (0, 0, 30), .62); X["whand"].rotation_euler = (0, rad(46 * (1 - k)), 0)
+    q = t / .085; k = min(1, (int(q) + ov((q % 1) / .5)) / 6); r = two(t, [(0, "wide+nb"), (.55, "awe+nb")], dict(head=(-6, 0, 0), aL=(128, 34, 0), aR=(20, 12, 0)), 12, n=4, rot=54, g=[jump(t, .6, .3, .26, arms=0), ({"aR": (150, 14, 0)}, go(t, .58, .14))]); h = r.hand("L"); at(use("watch"), (h.x + .1, h.y - .3, h.z + .5), (0, 0, 30), .62); X["whand"].rotation_euler = (0, rad(46 * (1 - k)), 0)  # the hand ticks round to the minute. A fist goes up and he hops
     cu(t, T, *SPOT, d=6.6, lens=40, a=30, push_=.4, tx=-1.1, tz=.5, crash=[(.52, .06)])
 @shot("a73_proud", 71.90, "field")
 def _(t, T): k = ez(t / .5); gary(t, -20, 6, (-4 * k + 6 * (bump(t, .5, .1, .14) + bump(t, .78, .1, .14)), 20 - 8 * ez(t / .9), 7 * k), smile=1, ears=go(t, .15, .2), chew=.3); h = G.eyes(); push(t, T, (h.x - .6, h.y - 5.4, h.z - .3), (h.x - .5, h.y - 4.7, h.z - .2), (h.x, h.y + .3, h.z - .5), 44)
@@ -445,7 +446,7 @@ def inbox(t, face, lit=0, g=None):
 def _(t, T): inbox(t, [(0, "wide"), (.3, "neutral+l"), (.5, "neutral+r"), (.68, "awe")], g=[recoil(t, .04, .8, .5), look(t, [(.25, 0), (.36, 20), (.5, 20), (.6, -20), (.72, -20), (.84, 0)])]); X["key"] = 1.5; X["rimk"] = .7; cu(t, T, -.6, .3, -1.72, .88, d=4.3, lens=36, a=4, push_=.4, h=4.3, hit=[(.04, .06)])  # he lands with a bump, looks left, looks right
 @shot("a99_rabbit", 97.36, "box", "box")
 def _(t, T):
-    k = ez(t / .3); inbox(t, [(0, "awe"), (.3, "neutral+r"), (.7, "worried")], k, g=[nod(t, .12, 2, 6, .2), dtake(t, .52, -18)]); e = at(use("rabbit"), (.85, 1.3, 1.75 + .09 * abs(sin(t * 9)) * ez((t - .4) / .1)), (0, 0, -24 - 20 * ez((t - .6) / .2)), 1.0);  # sniff, sniff, and the head snaps round; the rabbit hops and turns to him [setattr(q, "rotation_euler", (rad(-8 + 10 * sin(t * 13 + sx)), rad(sx * 8), 0)) for q, sx in X["rear"]]; at(use("carrots"), (1.75, 1.2, 1.77), (0, 0, 30))
+    k = ez(t / .3); inbox(t, [(0, "awe"), (.3, "neutral+r"), (.7, "worried")], k, g=[nod(t, .12, 2, 6, .2), dtake(t, .52, -18)]); e = at(use("rabbit"), (.85, 1.3, 1.75 + .09 * abs(sin(t * 9)) * ez((t - .4) / .1)), (0, 0, -24 - 20 * ez((t - .6) / .2)), 1.0); [setattr(q, "rotation_euler", (rad(-8 + 10 * sin(t * 13 + sx)), rad(sx * 8), 0)) for q, sx in X["rear"]]; at(use("carrots"), (1.75, 1.2, 1.77), (0, 0, 30))  # sniff, sniff, and the head snaps round. The rabbit hops and turns to him
     X["key"] = 1.0 + 1.6 * k; X["rimk"] = 1.6; push(t, T, (.2, -4.5, 2.2), (.12, -4.1, 2.15), (.05, .5, 2.0), 32)
 @shot("b00_lid", 98.32, "lid", "lid")
 def _(t, T):

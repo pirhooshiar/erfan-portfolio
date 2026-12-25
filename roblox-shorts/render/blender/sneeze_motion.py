@@ -168,7 +168,7 @@ def aura(j, t, ts, loc, k=1.0, col=None, top=5.3, rad=2.15, gs=None):
         o.location = dv * r + V((0, 0, z)); o.rotation_euler = (0, 0, a + pi / 2); o.scale = (sc * 2.6, sc, sc)
     g = (.9 + 1.3 * up + .3 * pul) * lead; d["ring"].scale = (g, g, 1); d["ring"].rotation_euler = (0, 0, t * 3); d["lt"].data.energy = (120 + 500 * up + 500 * pul) * k * k * lead; d["lt"].data.color = cast.lin(col[0])[:3]; d["lt"].location = V(loc) - tc * 2.2 * k + V((0, 0, 4.9 * k))  # a rim of their colour from BEHIND (hair and shoulders light up with each gasp; the face is lit from the front as always)
     tint(d["ha"], col[0], 1.6 + 1.2 * pul); tint(d["hb"], col[1], 1.6 + 1.2 * pul); hp_ = V(loc) - tc * 2.6 * k + V((0, 0, 4.2 * k)); c3 = V(R["cam"].location) - hp_; q = c3.to_track_quat("Z", "Y")
-    for n, o in enumerate(d["halo"]): o.location = hp_ - tc * .2 * n; o.rotation_euler = (q.to_matrix().to_4x4() @ mathutils.Matrix.Rotation(t * (1.5 if n else -2.2), 4, "Z")).to_euler(); o.scale = (max(.001, (1.5 + 1.3 * n + (1.9 + .8 * n) * up + .6 * pul) * k * lead),) * 3
+    for n, o in enumerate(d["halo"]): o.location = hp_ - tc * .2 * n; o.rotation_euler = (q.to_matrix().to_4x4() @ mathutils.Matrix.Rotation(t * (1.5 if n else -2.2), 4, "Z")).to_euler(); o.scale = (max(.001, (.9 + .5 * n + (1.0 + .5 * n) * up + .35 * pul) * k * lead),) * 3
 def arc(m, sg, grow=1.0, a1=4.5, r0=.075, n=44, k=6):
     """a ring that is a comet: an arc of radius 1 in the XY plane whose tube swells from nothing at the tail to its head and closes to a point (sg: which way it runs)"""
     vs = []; fs = []
@@ -194,7 +194,7 @@ def build_fx():
     for j in range(2):  # the wind-up trail (two people can be about to sneeze at once)
         F.CUR[0] = f"aura{j}"; e = E(f"aura{j}", (0, 0, -70)); mk = lambda c: M(c, emit=1.5, fogon=False, var=.01 * (j + 1)); d = dict(e=e, a=mk("#2f9bff"), b=mk("#a04dff")); d["motes"] = [box((0, 0, 0), (1, 1, 1), d["ab"[n % 2]], parent=e, bevel=.2) for n in range(24)]
         bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=.05, major_segments=32, minor_segments=5, location=(0, 0, .07)); o = bpy.context.object; link(o); o.data.materials.append(d["a"]); o.parent = e; d["ring"] = o
-        d["lt"] = light("POINT", (0, -.9, .9), 0, "#ffffff", .8, shadow=False); d["ha"] = glowmat("#2f9bff", .3, 1.6); d["hb"] = glowmat("#a04dff", .2, 1.6); d["halo"] = []
+        d["lt"] = light("POINT", (0, -.9, .9), 0, "#ffffff", .8, shadow=False); d["ha"] = glowmat("#2f9bff", .34, 1.6); d["hb"] = glowmat("#a04dff", .16, 1.6); d["halo"] = []
         for n in range(2): o = mesh([(0, 0, 0)] + [(math.cos(q * pi / 12) * (1 if q % 2 == 0 else .78), math.sin(q * pi / 12) * (1 if q % 2 == 0 else .78), 0) for q in range(24)], [(0, 1 + q, 1 + (q + 1) % 24) for q in range(24)], d["ha" if n == 0 else "hb"]); o.visible_shadow = False; d["halo"].append(o)  # the halo: two soft, slowly turning scalloped discs of light
         X["aura"].append(d)
     wh = M("#ffffff", emit=.9, fogon=False, var=0); rd = M("#e0402e", emit=.5, fogon=False, var=0)

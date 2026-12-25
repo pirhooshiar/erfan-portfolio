@@ -87,7 +87,7 @@ def puff(i, t, t0, loc, s=1.0, dur=.78, kind="puff", drift=(.22, 0, 1.0), col=No
     g = 1 - (1 - u) ** 4; dr = V(drift) * u ** 1.4; fl = .35 if kind == "dust" else 1
     for n, (o, d, r) in enumerate(parts):
         o.location = V((d.x, d.y, d.z * fl)) * (.2 + 1.55 * g) + dr * (.5 + .7 * r) + V((.14 * math.sin(u * 7 + n), 0, .1 * math.sin(u * 9 + n * 2))) * u
-        k = r * math.sin(math.pi * min(1, u * 1.4) ** .5) * (1 + .45 * max(0, 1 - u * 7)) * (.8 if kind == "dust" else 0)  # (the grey-blue cloud in the middle of a teleport burst read as a stone: only dust keeps its cloud); o.scale = (max(k, .001),) * 3
+        k = r * math.sin(math.pi * min(1, u * 1.4) ** .5) * (1 + .45 * max(0, 1 - u * 7)) * (.5 if kind == "dust" else 0); o.scale = (max(k, .001),) * 3  # (the grey-blue cloud in the middle of a teleport burst read as a stone: only dust keeps a cloud, a small one)
     spk(sparks, t, t0, dur, kind, hold)
     v = min(1, (t - t0 - hold) / .22); q = 1 - (1 - v) ** 3; ring.scale = (.001,) * 3  # (the old white ring: the coloured rings of pfx() took its place)
     lt.data.energy = 600 * s * s * max(0, 1 - (t - t0 - hold) / .19) if kind == "puff" else 0; lt.data.color = cast.lin(pale(col[0], .7))[:3]; return True  # soft and nearly white: a stronger or bluer pulse would discolour the faces of whoever stands next to the sneezer
