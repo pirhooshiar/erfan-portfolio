@@ -50,10 +50,10 @@ def cam(t, keys, tgt=None, shake=.012, linear=False, dof=None, roll=0, whip=0, o
     travel: the camera never only drifts: it arcs round its target at a steady 9 degrees a second and creeps in (1 = full, 0 = off; default per set, see TRAV).
     cut: [(t0, mode[, sign])] second angles inside the shot (default from CUT2 by shot name): in = punch in, out = wider, side = 26 degrees round, low = down by the floor looking up"""
     f = (lambda k: max(0, min(1, k))) if linear else ez; c = R["cam"]; loc = V(keyed([(k[0], k[1]) for k in keys], t, f)); tg = V(tgt) if tgt is not None else V(keyed([(k[0], k[2]) for k in keys], t, f)); ln = keyed([(k[0], k[3]) for k in keys], t, f)
-    T_ = max(.3, X.get("T", keys[-1][0])); tv = X.get("trav", 1) if travel is None else travel; dr = X.get("dir", 1); ang = tv * dr * min(13, 9 * T_) * (t / T_ - .5); kin = 1 - .05 * tv * t / T_
+    T_ = max(.3, X.get("T", keys[-1][0])); tv = X.get("trav", 1) if travel is None else travel; dr = X.get("dir", 1); ang = tv * dr * min(16, 12 * T_) * (t / T_ - .5); kin = 1 - .07 * tv * t / T_
     cc = [q for q in ((X.get("cut") or ()) if cut is None else (cut or ())) if t >= q[0]]
     if cc:
-        q = cc[-1]; m = q[1]; d2 = q[2] if len(q) > 2 else -dr
+        q = cc[-1]; m = q[1]; d2 = q[2] if len(q) > 2 else -dr; ln *= 1 + .06 * math.exp(-(t - q[0]) * 9)  # every new angle lands with a small zoom kick
         if m == "in": ln *= 1.38; ang += 5 * d2
         elif m == "out": ln *= .7; ang += 6 * d2
         elif m == "side": ln *= 1.12; ang += 26 * d2
@@ -86,11 +86,11 @@ def puff(i, t, t0, loc, s=1.0, dur=.78, kind="puff", drift=(.22, 0, 1.0), col=No
     g = 1 - (1 - u) ** 4; dr = V(drift) * u ** 1.4; fl = .35 if kind == "dust" else 1
     for n, (o, d, r) in enumerate(parts):
         o.location = V((d.x, d.y, d.z * fl)) * (.2 + 1.55 * g) + dr * (.5 + .7 * r) + V((.14 * math.sin(u * 7 + n), 0, .1 * math.sin(u * 9 + n * 2))) * u
-        k = r * math.sin(math.pi * min(1, u * 1.4) ** .5) * (1 + .45 * max(0, 1 - u * 7)) * (0 if kind == "spark" else .8 if kind == "dust" else .62 * (1 - u) ** .4); o.scale = (max(k, .001),) * 3
+        k = r * math.sin(math.pi * min(1, u * 1.4) ** .5) * (1 + .45 * max(0, 1 - u * 7)) * (0 if kind == "spark" else .8 if kind == "dust" else .46 * (1 - u) ** .4); o.scale = (max(k, .001),) * 3
     for o, d in sparks: o.location = d * (.6 + 3.6 * g) + V((0, 0, -1.2 * u * u)); o.scale = (max(.001, (.5 if kind == "puff" else .34) * (1 - u) * min(1, u * 8)) if kind != "dust" else .001,) * 3; o.rotation_euler = (0, u * 5, u * 3)
-    v = min(1, (t - t0 - hold) / .22); q = 1 - (1 - v) ** 3; ring.scale = (.5 + 3.0 * q, .5 + 3.0 * q, max(.001, 1 - v)) if kind == "puff" and v < 1 else (.001,) * 3
+    v = min(1, (t - t0 - hold) / .22); q = 1 - (1 - v) ** 3; ring.scale = (.001,) * 3  # (the old white ring: the coloured rings of pfx() took its place)
     lt.data.energy = 600 * s * s * max(0, 1 - (t - t0 - hold) / .19) if kind == "puff" else 0; lt.data.color = cast.lin(pale(col[0], .7))[:3]; return True  # soft and nearly white: a stronger or bluer pulse would discolour the faces of whoever stands next to the sneezer
-def sneeze(t, ts, pose=None, face="neutral", f2="achoo", f1="tickle", back_=42, arms=1.0, sniff=.16):
+def sneeze(t, ts, pose=None, face="neutral", f2="achoo", f1="tickle", back_=34, arms=1.0, sniff=.16):
     """acting for a sneeze at ts: (pose, face). Big enough to read on a phone in half a second: a sniff, then the wind-up in three gasps (head far back, chest and shoulders up, both arms
     rising, the mouth opening wider each time), a tremble at the top, the fast snap forward on the CHOO (squash, knees, arms thrown back) and the recoil as the puff bursts; gone a moment
     later (see gone()). arms=0 for somebody holding a prop the sneeze must not throw."""

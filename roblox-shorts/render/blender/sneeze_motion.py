@@ -11,10 +11,8 @@ def go(t, t0=0, up=.14, hold=None, dn=.22, ant=.05, a=.16):
 def bump(t, t0, up=.05, dn=.16): return ez((t - t0) / up) * (1 - ez((t - t0 - up) / dn)) if t > t0 else 0.0  # one quick pulse
 def spring(t, t0, f=16, d=6): return math.sin((t - t0) * f) * math.exp(-(t - t0) * d) if t > t0 else 0.0  # a wobble that dies away
 # ---------------------------------------------------------------- energy: camera travel per set, second angles at word starts (times baked from the voice's word list)
-TRAV = dict(box=0, lid=0, store=.5)  # how much the camera arcs in each set (default 1): none inside the magic box, less between the freezer doors
-CUT2 = dict(a07=[(1.16, "in")], a08=[(.50, "low")], a11=[(.70, "in")], a14=[(.98, "low")], a17=[(.72, "in")], a18=[(.56, "in")], a19=[(.64, "side")], a29=[(.62, "side")], a34=[(.58, "in")], a36=[(.62, "in")],
-            a40=[(.56, "low")], a42=[(.76, "in")], a50=[(.74, "side")], a60=[(.54, "in")], a63=[(.50, "side", -1)], a65=[(1.00, "side", -1)], a66=[(.66, "out")], a75=[(.58, "in")], a88=[(.54, "in")],
-            a91=[(.32, "side")], a93=[(.84, "in")], b02=[(.74, "side")], b04=[(.56, "side")], b05=[(.48, "side")], b06=[(.54, "in"), (.98, "out")])
+TRAV = dict(box=0, lid=0, store=.5, field=1.4)  # how much the camera arcs in each set (default 1): none inside the magic box, less between the freezer doors
+CUT2 = dict(a07=[(0.46, "side"), (1.16, "in")], a08=[(0.5, "low")], a09=[(0.42, "in")], a10=[(0.38, "side")], a11=[(0.7, "in")], a12=[(0.44, "in")], a13=[(0.4, "in")], a14=[(0.98, "low")], a16=[(0.56, "in")], a17=[(0.72, "in")], a18=[(0.56, "in"), (0.98, "out")], a19=[(0.64, "side")], a20=[(0.48, "in")], a26=[(0.4, "in")], a27=[(0.52, "in")], a29=[(0.62, "side")], a33=[(0.48, "side")], a34=[(0.58, "in")], a35=[(0.42, "in")], a36=[(0.62, "in"), (1.1, "side")], a40=[(0.56, "low")], a41=[(0.46, "in")], a42=[(0.76, "in")], a43=[(0.52, "in")], a44=[(0.52, "in")], a48=[(0.42, "in")], a50=[(0.74, "side")], a51=[(0.38, "side")], a52=[(0.38, "in")], a53=[(0.44, "in")], a56=[(0.48, "in")], a57=[(0.48, "in")], a58=[(0.3, "in")], a60=[(0.54, "in"), (0.86, "side")], a61=[(0.36, "side")], a63=[(0.5, "side", -1)], a65=[(0.52, "in"), (1.0, "side", -1)], a66=[(0.66, "out")], a67=[(0.34, "in")], a68=[(0.62, "side")], a69=[(0.64, "in")], a70=[(0.46, "in")], a71=[(0.46, "in")], a72=[(0.34, "side")], a73=[(0.4, "in")], a75=[(0.58, "in"), (1.08, "side")], a76=[(0.42, "in")], a78=[(0.48, "in")], a79=[(0.64, "in")], a80=[(0.5, "in")], a81=[(0.58, "in")], a82=[(0.38, "in")], a83=[(0.42, "side")], a88=[(0.54, "in")], a91=[(0.32, "side"), (0.86, "in")], a93=[(0.84, "in")], a94=[(0.42, "in")], a95=[(0.44, "in"), (0.86, "side")], a98=[(0.46, "in")], a99=[(0.52, "in")], b00=[(0.68, "in")], b01=[(0.54, "side")], b02=[(0.74, "side")], b04=[(0.56, "side")], b05=[(0.48, "side")], b06=[(0.54, "in"), (0.98, "out")], b07=[(0.58, "in")], b08=[(0.48, "in")])
 GDEF = dict(sq=1.0, chest=0.0, dz=0.0)
 def gmix(p, g):
     q = dict(cast.REST); q.update(p)
@@ -141,13 +139,13 @@ def pfx(i, t, t0, s, kind, col, flat=False, hold=0):
     hold: the sneezer is still standing there for this long after t0: until then the flash stays BEHIND them (seen from the camera) and no piece is shown above the chest.
     flat: somebody ARRIVING: the rings lie flat at the feet and run out along the ground (a landing ring), so nothing circles in front of the new face"""
     d = X[f"pfx{i}"]; v = t - t0; pz = kind == "puff"; k = max(0, min(1, (v + .16) / .16)); e = X[f"puff{i}"][0]
-    tint(d["a"], col[0] if pz else "#ffe36a", 1.5); tint(d["b"], col[1] if pz else "#fff2b0", 1.5); tint(d["core"], pale(col[0], .55) if pz else "#efeae0", .9 if pz else .8); tint(d["core2"], pale(col[1], .55) if pz else "#e4ddd0", .9 if pz else .8); tint(d["wh"], "#ffffff", 2.6); tint(d["fl"], pale(col[0], .5), 2.2)
+    tint(d["a"], col[0] if pz else "#ffe36a", 1.5); tint(d["b"], col[1] if pz else "#fff2b0", 1.5); tint(d["core"], pale(col[0], .55) if pz else "#efeae0", .9 if pz else .8); tint(d["core2"], pale(col[1], .55) if pz else "#e4ddd0", .9 if pz else .8); tint(d["wh"], "#ffffff", 2.6); tint(d["fl"], pale(col[0], .25), 1.6)
     w = max(0, min(1, v / .3)); q = 1 - (1 - w) ** 3; on = pz and v >= 0 and w < 1
     for n, o in enumerate(d["rings"]):
         sg = 1 if n == 0 else -1; o.scale = ((.5 + (2.3 + .5 * n) * q,) * 2 + (max(.05, 1 - w),)) if on else ((1.9 - .9 * k,) * 2 + (1,)) if pz and v < 0 and not flat else (.001,) * 3
-        o.location = (0, 0, -2.95 + .1 * n) if flat else (0, 0, -.9 + .4 * min(1, w * 3) if v >= 0 else -.9)
+        o.location = (0, 0, -2.95 + .1 * n) if flat else (0, 0, -.75 + .5 * min(1, w * 3) if v >= 0 else -.75)
         o.rotation_euler = (math.radians((5 if flat else 16) * sg + (0 if flat else 6 * math.sin(t * 9 + n))), math.radians(0 if flat else 10 * (1 - sg)), sg * (t * 13 + n))
-    fd = hold + .14; fs = (1.3 if flat else 2.6) * s * math.sin(pi * max(0, v) / fd) ** .6 if pz and 0 <= v < fd else 0; f = d["flash"]; f.scale = (max(.001, fs),) * 3; c = V(e.location) - V(R["cam"].location); cz = c.z; c.z = 0  # the flash: a starburst that faces the lens,
+    fd = hold + .14; fs = (1.2 if flat else 2.3) * s * math.sin(pi * max(0, v) / fd) ** .6 if pz and 0 <= v < fd else 0; f = d["flash"]; f.scale = (max(.001, fs),) * 3; c = V(e.location) - V(R["cam"].location); cz = c.z; c.z = 0  # the flash: a starburst that faces the lens,
     f.location = V(e.location) + ((c.normalized() * 1.5 * s) if v < hold and c.length > .01 else V((0, 0, 0))) + V((0, 0, (-1.2 if flat else .1) * s)); c.z = cz; f.rotation_euler = (mathutils.Matrix.Rotation(t * 5, 4, "Z") @ mathutils.Matrix.Identity(4)).to_euler() if c.length < .01 else ((-c).to_track_quat("Z", "Y").to_matrix().to_4x4() @ mathutils.Matrix.Rotation(t * 5, 4, "Z")).to_euler()  # BEHIND the sneezer while they are still there
     for n, (o, dv) in enumerate(d["bits"]):
         if not pz: o.scale = (.001,) * 3; continue
@@ -175,7 +173,8 @@ def build_fx():
         for n, (o, dv) in enumerate(sparks): o.data.materials[0] = (d["a"], d["wh"], d["b"])[n % 3]
         ring.data.materials[0] = d["wh"]; d["rings"] = []
         for n in range(2): bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=.05, major_segments=32, minor_segments=6, location=(0, 0, 0)); o = bpy.context.object; link(o); o.data.materials.append(d["ab"[n]]); o.parent = e; d["rings"].append(o)
-        d["flash"] = mesh([(0, 0, 0)] + [(math.cos(k * pi / 9) * (1 if k % 2 == 0 else .4), math.sin(k * pi / 9) * (1 if k % 2 == 0 else .4), 0) for k in range(18)], [(0, 1 + k, 1 + (k + 1) % 18) for k in range(18)], d["fl"]); d["flash"].visible_shadow = False
+        burst = lambda m, rr, z, tw: mesh([(0, 0, z)] + [(math.cos(k * pi / 9 + tw) * rr * (1 if k % 2 == 0 else .42), math.sin(k * pi / 9 + tw) * rr * (1 if k % 2 == 0 else .42), z) for k in range(18)], [(0, 1 + k, 1 + (k + 1) % 18) for k in range(18)], m)
+        d["flash"] = burst(d["fl"], 1, 0, 0); d["flash"].visible_shadow = False; o = burst(d["wh"], .62, .03, pi / 9); o.parent = d["flash"]; o.visible_shadow = False  # a starburst in their colour with a white heart, seen face on
         d["bits"] = [(box((0, 0, 0), (1, 1, 1), d["ab"[n % 2]], parent=e, bevel=.12), V((r.uniform(-1, 1), r.uniform(-1, 1), r.uniform(-.5, 1))).normalized()) for n in range(10)]; X[f"pfx{i}"] = d
     X["aura"] = []
     for j in range(2):  # the wind-up trail (two people can be about to sneeze at once)

@@ -13,7 +13,7 @@ def pp(t, x, y, rot, pose=None, face="neutral", wand=None, **k):
     r = act("pip", x, y, rot, t, pose, face, **k); capefx(r, t)
     if wand: hold("wand", r, wand, 1.6, (180, 0, 0))
     return r
-def sn(who, x, y, rot, t, ts, pose=None, face="neutral", pi=0, z=0, ps=1.0, f2="achoo", f1="tickle", scale=None, ex=False, g=None, arms=1.0, back_=42):
+def sn(who, x, y, rot, t, ts, pose=None, face="neutral", pi=0, z=0, ps=1.0, f2="achoo", f1="tickle", scale=None, ex=False, g=None, arms=1.0, back_=34):
     """somebody sneezes at ts and is gone in a puff; returns the rig while they are still there"""
     k = SCALE.get(who, 1) if scale is None else scale; puff(pi, t, ts, (x, y, z + 3.3 * k), ps * k, col=power(who), hold=VAN); aura(pi % 2, t, ts, (x, y, z), k, power(who))  # the trail builds with each gasp, then the burst in their own colours
     if gone(t, ts): return None
@@ -112,16 +112,16 @@ def _(t, T):
 @shot("a06_max", 5.04)
 def _(t, T):
     r = mx(t, *YARD, 0, dict(aR=(30, 10, 0)), [(0, "smile"), (.3, "happy")], g=[wave(t, .14, "R", None, 13, 160), {"aR": (0, -14 * c01(go(t, .14, .16)), 0)}, talk(t, BEAT["a06"], 5), jump(t, .44, .22, .22, arms=0)]); at(use("sandwich"), (YARD[0], .3, 2.68))  # a big wave, a nod on each word, a little hop on "Max"
-    cu(t, T, *YARD, d=6.4, lens=40, push_=.5, a=6, crash=[(.38, .07)])  # a touch wider than before: the whole waving arm stays in frame
+    cu(t, T, *YARD, d=6.4, lens=40, push_=.5, a=6, crash=[(.38, .07)]); facelit((YARD[0], YARD[1], 4.1), 80)  # (a face light: under the porch roof his face went grey) a touch wider than before: the whole waving arm stays in frame
 @shot("a07_sandwich", 5.88)
 def _(t, T):
     ts = 1.0; P = lambda q: dict(aL=(20 + 62 * ov(q / .3), -30 * ov(q / .3), 0), aR=(20 + 62 * ov(q / .3), -30 * ov(q / .3), 0), head=(8 * ez(q / .3), 0, 0)); B = lambda q: [seatbounce(q, 12, .06, 1 - ez((q - .3) / .1))]  # he snatches it up (overshoot), bouncing with joy
-    r = sn("max", *YARD, 0, t, ts, P(t), [(0, "smile"), (.3, "grin")], arms=0, g=B(t)); e = use("sandwich")
+    r = sn("max", *YARD, 0, t, ts, P(t), [(0, "smile"), (.3, "grin")], arms=0, g=B(t), back_=26); e = use("sandwich")
     if r: h = (r.hand("L") + r.hand("R")) / 2; at(e, (h.x, h.y - .1, h.z + .05), (-14, 0, 0))
     else:  # the sandwich hangs a moment exactly where his hands last were, then drops on the plate and bounces
-        q = ts + VAN - .001; r0 = act("max", *YARD, 0, q, sneeze(q, ts, P(q), "smile", arms=0)[0], "smile", live=False); h = (r0.hand("L") + r0.hand("R")) / 2; r0.show(False); z0 = h.z + .05
+        q = ts + VAN - .001; r0 = act("max", *YARD, 0, q, sneeze(q, ts, P(q), "smile", arms=0, back_=26)[0], "smile", live=False); h = (r0.hand("L") + r0.hand("R")) / 2; r0.show(False); z0 = h.z + .05
         f = min(1, max(0, (t - ts - .16) / .3)); z = z0 + (2.68 - z0) * f * f + (.16 * abs(sin((t - ts - .46) * 14)) * math.exp(-(t - ts - .46) * 6) if f >= 1 else 0); at(e, (h.x + (YARD[0] - h.x) * f, h.y - .1 + (.3 - h.y + .1) * f, z), (-14 * (1 - f), 0, 20 * f))
-    cam(t, [(0, (-3.9, -4.6, 3.9), (-4.6, 2.2, 3.7), 34), (1.0, (-4.0, -4.2, 3.9), (-4.6, 2.0, 3.6), 34), (T, (-4.2, -3.4, 3.7), (-4.6, .6, 2.9), 38)], hit=[(1.0, .08), (1.46, .05)])
+    cam(t, [(0, (-3.9, -4.6, 3.9), (-4.6, 2.2, 3.7), 34), (1.0, (-4.0, -4.2, 3.9), (-4.6, 2.0, 3.6), 34), (T, (-4.2, -3.4, 3.7), (-4.6, .6, 2.9), 38)], hit=[(1.0, .08), (1.46, .05)]); facelit((YARD[0], YARD[1], 4.1), 80 if t < 1.0 + VAN else 0)
 @shot("a08_problem", 7.92)
 def _(t, T):
     sn("june", -1.7, -4.1, 10, t, .28, dict(aR=(40, 10, 0)), "smile", 0, ex=True); R["cam"].data.dof.aperture_fstop = 4
