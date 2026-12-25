@@ -28,8 +28,10 @@ def rank(a=None):
 def mrank(r, **k):  # Milo's number: when it ticks it counts from the old one, pops, shakes and throws stars
     q = rank()
     if q: i = [x[0] for x in RANKS].index(q[0]); k.setdefault("label", [l for t0, l in LABELS if X["abs"] >= t0][-1]); badge(r, q[1], age=X["abs"] - q[0], prev=RANKS[i - 1][1] if i else "#0", **k)
+def smoke(a, cape=False):  # Milo's purple smoke: one tiny sad puff when the screen says VILLAIN, bigger every time his number moves, a cloak with a cat in it at #299 with the cape on
+    i = sum(1 for t0, _ in RANKS if a >= t0); t0 = RANKS[i - 1][0] if i else Q["vill"][0]; return dict(level=max(i, 1 if a >= Q["vill"][0] else 0), pop=a - t0, cloak=cape and i >= 7)
 def milo(x, y, rot, t, pose=None, face="smile", b=None, **k):
-    a = X["abs"]; k.setdefault("wear", ("cape",) if any(u <= a < v for u, v in CAPE) else ()); r = act("vmilo", x, y, rot, t, pose, face, **k)
+    a = X["abs"]; k.setdefault("wear", ("cape",) if any(u <= a < v for u, v in CAPE) else ()); k.setdefault("pw", smoke(a, "cape" in k["wear"])); r = act("vmilo", x, y, rot, t, pose, face, **k)
     if b is not False: mrank(r, **(b or {}))
     return r
 def EACH(a):  # every frame: the last row of the TOP VILLAINS board is Milo
@@ -40,20 +42,22 @@ def dust(who, x, y, t, rate, s=.7):  # dust puffs under a runner who is not plac
     if v and not X.get("pre"): age = ((t * rate) % 1.0) / rate; puff((x - v[0] * age, y - v[1] * age, .1), age, s)
 # ================================================================= HOOK + the world (0 - 12.4): the ranking hall
 def hook(t, T, face="scared", beats=((.06, "flinch"), (.0, "tremble")), slam=None, **k):  # frame 1 = the climax face: Milo, shocked, bright, the red VILLAIN screen behind him (every beat starts after frame 1). The last shot is the same camera
-    screen("VILLAIN", "red", pop=slam); eyedown(); [setattr(o.location, "z", 60) for o in X["rday"]]; r = milo(0, P[1], 0, t, do(t, dict(head=(-4, 0, 0), aL=(8, 12, 0), aR=(8, 12, 0)), *beats), face, z=P[2], b=False); X["key"] = 1.7; X["rimk"] = .5
+    screen("VILLAIN", "red", size=1.05, pop=slam); eyedown(); [setattr(o.location, "z", 60) for o in X["rday"]]; r = milo(0, P[1], 0, t, do(t, dict(head=(-4, 0, 0), aL=(8, 12, 0), aR=(8, 12, 0)), *beats), face, z=P[2], b=False); X["key"] = 1.7; X["rimk"] = .5
     push(t, T, (.3, .5, 3.3), (.3, 1.0, 3.35), (0, 4.6, 5.0), 30, **dict(dict(fstop=4, hit=[(.05, .05)]), **k)); return r  # (the RANKING DAY banner is lifted away: this close the top of the frame cut it in half)
 @shot("v00_face", 0.0, "hall")
 def _(t, T):  # THE HOOK: the word slams onto the screen and rings, the camera crashes in and shakes, his jaw drops, stars fly off the screen (frame 1 is still the shocked face in front of the red screen)
-    r = hook(t, T, [(0, "scared"), (.16, "shout"), (.52, "scared")], ((.04, "flinch", dict(up=70, out=0, inn=28), .4), (.0, "tremble")), slam=t, hit=[(.0, .1), (.34, .07)], zoom=[(.04, .1), (.36, .06)], roll=2.5 * math.sin(t * 15) * math.exp(-t * 3.5))
+    r = hook(t, T, [(0, "scared"), (.16, "shout"), (.52, "scared")], ((.04, "flinch", dict(up=152, out=44, inn=0, back_=.5), .4), (.0, "tremble")), slam=t, hit=[(.0, .1), (.34, .07)], zoom=[(.04, .06)], tr=1.6, roll=2.5 * math.sin(t * 15) * math.exp(-t * 3.5))
     sweat(r, t, .2); burst((0, 8.6, 10.7), t - .02, 10, 4.2, 2.0, False); burst((0, 8.6, 10.7), t - .36, 8, 3.6, 1.6, False)
 def vcam(t, T, sx=1, h=4.0, **k): push(t, T, (sx * 1.7, -2.5, h), (sx * 1.4, -1.9, h + .05), (0, 4.6, 5.15), 26, fstop=5, **k)  # a kid on the platform, the verdict on the screen over the head
-def queue(t, skip=(), look=0):  # the line of ten-year-olds on the red carpet (their backs to the wide cameras): one bounces, one looks about, one nods
+def queue(t, skip=(), look=0, turn=False):  # the line of ten-year-olds on the red carpet (their backs to the wide cameras): one bounces, one looks about, one nods
     for i, (w, x, y) in enumerate((("dustin", .2, -1.6), ("vmilo", 0, -5.2), ("kid2", -.2, -8.8), ("curly", .15, -12.4))):
-        if w not in skip: act(w, x, y, 180, t, do(t, dict(head=(-6, look, 0)), (.08 + i * .17, ("hop", "look", "nod", "look")[i], None, .9)), "smile")
+        if w in skip: continue
+        if turn and i >= 2: act(w, x + (.5 if i == 2 else -.4), y, (104, -28)[i - 2], t, do(t, dict(head=(-8, (-20, 14)[i - 2], 0)), ((.1, "wave", dict(side="L", hi=140)), (.22, "wave", dict(side="R", hi=150)))[i - 2], (.3, "hop", dict(h=.14, n=2))), "happy"); continue
+        act(w, x, y, 180, t, do(t, dict(head=(-6, look, 0)), (.08 + i * .17, ("hop", "look", "nod", "look")[i], None, .9)), "smile")
 def folks(t, fm="smile", fd="smile"): act("vmom", 6.9, -2.2, -140, t, do(t, dict(head=(-6, 0, 0)), (.2, "wave", dict(side="L", hi=140))), fm); act("vdad", 8.6, -3.6, -140, t, do(t, dict(head=(-6, 0, 0)), (.3, "clap")), fd)
 @shot("v01_hall", 0.74, "hall")
 def _(t, T):  # the whole hall: the queue fidgets, the parents wave and clap, two more families watch from the side
-    screen("NEXT", "grey"); queue(t); folks(t); act("skye", 0, P[1], 0, t, do(t, {}, (.1, "look", dict(a=16, f=7))), "smile", z=P[2]); act("principal", -7.0, -1.2, 140, t, do(t, {}, (.3, "nod")), "neutral")
+    screen("NEXT", "grey"); queue(t, turn=True); folks(t); act("skye", 0, P[1], 0, t, do(t, {}, (.1, "look", dict(a=16, f=7))), "smile", z=P[2]); act("principal", -7.0, -1.2, 140, t, do(t, {}, (.3, "nod")), "neutral")
     act("pedA", -7.6, -4.6, 150, t, do(t, {}, (.15, "clap")), "happy"); act("pedC", -6.0, -6.6, 150, t, do(t, {}, (.1, "hop", dict(h=.2))), "happy"); push(t, T, (1.5, -27, 12.5), (1.2, -24.5, 11.5), (0, 3, 6.6), 22, fstop=6, whip=(0, 0, 4), tr=3.4, hit=[(.42, .08)]); confetti((-6, -6, 9), t + .5, 26, 5, 5.0, 2.0); confetti((6, -8, 9), t + .7, 26, 6, 5.0, 2.0)
 @shot("v02_machine", 1.58, "hall")
 def _(t, T):
@@ -326,10 +330,18 @@ def tiny(t, pose=None, face="worried+u", rot=24, pack=False, **k):
     r = act("tiny", TN[0], TN[1], rot, t, pose or dict(head=(-18, 10, 0)), face, **k)
     if pack: at(use("pack"), (TN[0] + .1, TN[1] - .62, 1.05), (0, 0, rot), .62)
     return r
-def gang(t, f1="sly", f2="grin", f3="sly", look=0, pack=True, up=1.0, three=True):  # the three big kids round him, the backpack dangled high (it swings); the other two laugh
-    r1 = act("big1", TN[0] - 3.6, TN[1] - .5, 72, t, dict(aL=(168 * up + 4 * math.sin(t * 5), 6, 0), head=(6, -look * 50, 0)), f1); act("big2", TN[0] + 3.6, TN[1] - .5, -72, t, do(t, dict(aL=(10, 14, 0), aR=(10, 14, 0), head=(8, -look * 40, 0)), (-9, "laugh", dict(arms=False), 9 + .7 - look)), f2)
-    three and act("big3", TN[0] + 2.2, TN[1] - 4.2, -160, t, do(t, dict(head=(6, -look * 50, 0)), (-9, "laugh", dict(arms=False))), f3)
-    if pack: h = r1.hand("L"); at(use("pack"), (h.x, h.y, h.z - .15), (9 * math.sin(t * 5), 0, 72), .8)
+TOSS = .64  # seconds a throw takes
+def toss():  # where the backpack is in its game of catch (film clock, so it carries on across the cuts): (who holds or throws: 0 = big1, 1 = big2; 0..1 along the flight)
+    c = (X["abs"] - 75.88) / TOSS + .35; return int(c) % 2, c - int(c)
+def reach(t, **k):  # the first grader under it: both arms up, his head follows the pack, he jumps as it goes over
+    d, f = toss(); side = (f if d == 0 else 1 - f) * 2 - 1; j = math.sin(math.pi * f) ** 2; return dict(dict(aL=(160, 10 + 8 * side, 0), aR=(160, 10 - 8 * side, 0), head=(-24, -26 * side, 0), dz=.34 * j, sq=.05 * (1 - j) * abs(math.sin(math.pi * f * 2))), **k)
+def gang(t, f1="sly", f2="grin", f3="sly", look=0, pack=True, up=1.0, three=True, catch=False):  # the three big kids round him, the backpack dangled high (it swings); the other two laugh. catch=True: two of them throw it to each other over his head
+    d, f = toss() if catch else (0, 0.0); thr = lambda me: (158 - 46 * math.exp(-f * 9) if d == me else 150 + 14 * ez((f - .6) / .4)) if catch else 168  # the throwing arm snaps forward and comes back up; the catching arm reaches
+    r1 = act("big1", TN[0] - 3.6, TN[1] - .5, 72, t, dict(aL=(thr(0) * up + 4 * math.sin(t * 5), 6, 0), head=(6 - 14 * catch, -look * 50, 0)), f1); p2 = do(t, dict(aL=(10, 14, 0), aR=(10, 14, 0), head=(8, -look * 40, 0)), (-9, "laugh", dict(arms=False), 9 + .7 - look))
+    if catch: p2 = dict(p2, aR=(thr(1), 6, 0), head=(-8, 0, 0))
+    r2 = act("big2", TN[0] + 3.6, TN[1] - .5, -72, t, p2, f2); three and act("big3", TN[0] + 2.2, TN[1] - 4.2, -160, t, do(t, dict(head=(6, -look * 50, 0)), (-9, "laugh", dict(arms=False))), f3)
+    if pack and catch: a, b = r1.hand("L"), r2.hand("R"); a, b = (a, b) if d == 0 else (b, a); u = ez(f); q = a.lerp(b, u); at(use("pack"), (q.x, q.y, q.z - .15 + 1.5 * math.sin(math.pi * u)), (40 * math.sin(f * 6.3), 360 * u * (1 if d == 0 else -1), 72), .8)
+    elif pack: h = r1.hand("L"); at(use("pack"), (h.x, h.y, h.z - .15), (9 * math.sin(t * 5), 0, 72), .8)
     return r1
 K3 = (TN[0] + 3.6, TN[1] - 3.8); K1 = (K3[0] - 2.7, K3[1] + .9); K2 = (K3[0] - .1, K3[1] + 2.9); MH = (TN[0] + 8.6, TN[1] - 3.6)  # after "Hi": the three bunch up facing Milo (who stands at MH)
 def bigs(t, face="scared+u", white=(9, 9, 9), look=-14, beats=lambda i: ()):  # white = when each one goes pale (big3, big1, big2)
@@ -340,14 +352,14 @@ def bigs(t, face="scared+u", white=(9, 9, 9), look=-14, beats=lambda i: ()):  # 
     return out
 @shot("v67_hall", 74.10, "corr")
 def _(t, T):  # past the WET FLOOR sign left over from Wednesday
-    x = CX + 10.6 - 1.6 * t; milo(x, .2, -90, t, walk(t, 1.2, 16, 8, 7, head=(20, 5 * math.sin(t * 2.2), 0)), "sad", live=False)  # (the camera walks with him: the lockers slide by)
+    x = CX + 11.4 - 2.3 * t; milo(x, .2, -90, t, do(t, walk(t, 1.5, 20, 12, 9, .12, head=(20, 5 * math.sin(t * 2.2), 0)), (.95, "pose", dict(head=(26, -30, 0)), .5)), [(0, "sad"), (.9, "sad"), (1.0, "worried")], live=False)  # (the camera walks with him: the lockers slide by; near the end he hears them and looks over)
     cam(t, [(0, (x - 6.4, -3.6, 3.0), (x + .35, .2, 4.2), 26), (T, (x - 6.0, -3.9, 3.1), (x + .35, .2, 4.2), 26)], fstop=5)  # (aimed a little ahead of him and wide enough that the sign stays whole)
 @shot("v68_saw", 75.88, "corr")
-def _(t, T): gang(t); tiny(t, dict(aL=(160, 10, 0), aR=(160, 10, 0), head=(-22, -20, 0), dz=.1 * abs(math.sin(t * 6))), live=False); push(t, T, (TN[0] - 5.4, TN[1] - 14.6, 8.0), (TN[0] - 4.8, TN[1] - 13.6, 7.6), (TN[0], TN[1] - 1.0, 3.3), 28, fstop=6, whip=(5, 0, 0))
+def _(t, T): gang(t, catch=True); tiny(t, reach(t), live=False); push(t, T, (TN[0] - 5.4, TN[1] - 14.6, 8.0), (TN[0] - 4.8, TN[1] - 13.6, 7.6), (TN[0], TN[1] - 1.0, 3.6), 28, fstop=6, whip=(5, 0, 0), tr=3.6)
 @shot("v69_first", 77.08, "corr")
-def _(t, T): gang(t, three=False); r = tiny(t, do(t, dict(head=(-20, 0, 0)), (.0, "tremble"), (.3, "look", dict(a=16, f=7), .5)), [(0, "worried+u"), (.3, "worried")], rot=0); push(t, T, (TN[0] - .3, TN[1] - 6.4, 4.4), (TN[0] - .2, TN[1] - 5.8, 4.3), (TN[0], TN[1], 3.0), 40, fstop=2.8)
+def _(t, T): gang(t, three=False, catch=True); r = tiny(t, do(t, dict(head=(-20, 0, 0)), (.0, "tremble"), (.3, "look", dict(a=16, f=7), .5)), [(0, "worried+u"), (.3, "worried")], rot=0); push(t, T, (TN[0] - .3, TN[1] - 6.4, 4.4), (TN[0] - .2, TN[1] - 5.8, 4.3), (TN[0], TN[1], 3.0), 40, fstop=2.8)
 @shot("v70_pack", 77.92, "corr")
-def _(t, T): gang(t, "grin", three=False); tiny(t, dict(aL=(160, 10, 0), aR=(160, 10, 0), head=(-24, -24, 0), dz=.14 * abs(math.sin(t * 6)), sq=.05 * max(0, math.cos(t * 12))), live=False); push(t, T, (TN[0] - .2, TN[1] - 7.0, 1.4), (TN[0] - .4, TN[1] - 6.4, 1.5), (TN[0] - 2.6, TN[1] - .5, 5.3), 26, fstop=5)
+def _(t, T): gang(t, "grin", three=False, catch=True); tiny(t, reach(t), live=False); push(t, T, (TN[0] - .2, TN[1] - 7.0, 1.4), (TN[0] - .4, TN[1] - 6.4, 1.5), (TN[0] - 1.2, TN[1] - .5, 5.6), 24, fstop=5, tr=3.2)  # low, looking up: the pack sails over him from one big hand to the other
 @shot("v71_cry", 78.80, "corr")
 def _(t, T):  # trying not to: a wobble, two swallowed sobs, then the tear
     gang(t, three=False); tiny(t, do(t, dict(head=(4, 0, 0)), (.0, "tremble"), (.25, "nod", dict(a=7, f=12), .5), (.6, "pose", dict(head=(12, 0, 0), sq=.04))), [(0, "sad"), (.6, "sad+tear")], 0, live=False); med(t, T, TN[0], TN[1], 0, 6, d=4.4, h=2.9, tz=3.0, lens=40, fstop=2.8, zoom=[(.6, .08)])
@@ -497,15 +509,15 @@ shot("v105_loop", 121.36, "hall")(lambda t, T: hook(t, T, [(0, "smile"), (.62, "
 
 # ================================================================= CUTS: a second angle inside every shot longer than about 1.2 s, on a word start (the film runs at about 75 cuts a minute; the action is untouched)
 subshot("v06b_carts", 5.18, az=-24, z=1.25); subshot("v07b_door", 6.26, dh=-1.4, z=1.25, az=14); subshot("v08b_look", 7.42, az=30, z=1.2); subshot("v09b_said", 8.76, az=-24, dh=-.7, z=1.08)
-subshot("v12b_worst", 11.74, z=1.3, az=-14); subshot("v13b_class", 13.18, az=30, z=1.15); subshot("v19b_cat", 19.28, az=22, z=1.12); subshot("v23b_book", 23.72, az=24, z=1.0)
+subshot("v12b_worst", 11.74, z=1.3, az=-14); subshot("v13b_class", 13.18, az=30, z=1.15); subshot("v19b_cat", 19.28, az=14, z=1.1); subshot("v23b_book", 23.72, az=24, z=1.0)
 subshot("v23c_book", 24.54, az=-24, z=.95); subshot("v27b_welcome", 29.10, az=-24, z=.92); subshot("v27c_welcome", 29.66, az=22, z=.94); subshot("v29b_floats", 31.88, az=-34, z=1.05)
 subshot("v32b_mistake", 34.94, az=-30, z=1.1); subshot("v33b_good", 36.46, az=34, z=1.05); subshot("v33c_good", 37.08, az=-20, z=1.25); subshot("v34b_monday", 38.44, az=-20, z=1.25)
-subshot("v36b_police", 40.36, z=1.4); subshot("v38b_800", 42.38, first=True, az=-30, z=.82); subshot("v39b_tuesday", 43.72, first=True, az=26, z=.8); subshot("v40b_polite", 44.88, az=-22, z=1.0)
+subshot("v36b_police", 40.36, z=1.4); subshot("v38b_800", 42.38, first=True, az=-30, z=.82); subshot("v39b_tuesday", 43.72, first=True, az=26, z=.8); subshot("v40b_polite", 44.88, az=20, z=.95)
 subshot("v49b_give", 52.80, az=-18, z=1.05); subshot("v51b_bribe", 55.46, z=1.35); subshot("v51c_bribe", 56.06, az=-26, z=1.1); subshot("v54b_bed", 59.30, z=1.5)
 subshot("v56b_low", 62.02, z=1.35); subshot("v59b_scoot", 65.04, az=-28, z=1.15); subshot("v62b_nicest", 68.24, az=24, z=1.0); subshot("v64b_alive", 70.92, dh=.9, z=1.3)
-subshot("v65b_poster", 72.50, az=20, z=1.0); subshot("v67b_hall", 74.92, az=40, z=1.1); subshot("v68b_saw", 76.58, az=26, z=1.1); subshot("v73b_hi", 81.82, z=1.35)
+subshot("v65b_poster", 72.50, az=12, z=.95); subshot("v67b_hall", 74.92, az=40, z=1.1); subshot("v68b_saw", 76.58, az=26, z=1.1); subshot("v73b_hi", 81.82, z=1.35)
 subshot("v76b_back", 84.22, az=-26, z=1.1); subshot("v77b_sorry", 85.56, az=24, z=1.0); subshot("v79b_up", 87.86, az=-30, z=1.05); subshot("v80b_best", 89.46, az=28, z=1.15)
 subshot("v81b_nobody", 90.98, az=-28, z=1.1); subshot("v81c_nobody", 91.62); subshot("v83b_number1", 93.84, az=32, z=1.1); subshot("v83c_number1", 94.58, z=1.35)
-subshot("v87b_carts", 98.56, az=-22, z=1.25); subshot("v89b_scary2", 100.96, az=22, z=1.0); subshot("v94b_giggle", 105.92, az=26, z=1.12); subshot("v95b_evil", 107.42, z=1.35)
+subshot("v87b_carts", 98.56, az=-22, z=1.25); subshot("v89b_scary2", 100.96, az=22, z=.9); subshot("v94b_giggle", 105.92, az=26, z=1.12); subshot("v95b_evil", 107.42, z=1.35)
 subshot("v99b_mind", 112.36, z=1.35); subshot("v101b_done", 115.20, az=-34, z=1.05); subshot("v102b_greatest", 116.84, az=32, z=1.1); subshot("v103b_nice", 118.32, az=-20, z=1.15)
 subshot("v103c_nice", 119.00, az=18, z=1.0); subshot("v104b_calls", 120.48, az=24, z=1.0); subshot("v105b_loop", 121.98, first=True, az=26, z=.88)

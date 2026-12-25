@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy, numpy as np
 from mathutils import Vector as V, noise
 from PIL import Image, ImageDraw
-import film as F, cast
+import film as F, cast, powers
 from film import M, box, cyl, blob, light, aim, house, tree, text, mesh, link, ez, back, keyed, walk, run, alive, mixp
 # ================================================================= the cast (new entries only; never edit the ones in cast.py)
 cast.CAST.update({
@@ -83,6 +83,8 @@ def dress(r):
     """costume pieces by cast name (KIT). Optional pieces (worn only in some shots) go in r.opt[name]"""
     k = KIT.get(r.who, {}); before = set(bpy.data.objects); r.opt = {}; B = (0, 0, 2); NK = (0, 0, 4.02)
     if "paint" in k: repaint(r, k["paint"], k["paint"].__name__)
+    if "hero" in k: powers.dress(r, k["hero"], repaint, cast, cape_mesh); powers.attach(r, k["hero"])  # a hero suit in the power's colours, and the power itself (powers.py); act() keeps it moving
+    if "power" in k: powers.attach(r, k["power"])  # the power without the suit (Milo's purple smoke)
     if "cape" in k: [cast.hang(o, r.body, B) for o in cape_mesh(*k["cape"])]
     if "optcape" in k: cm = cape_mesh(*k["optcape"], name="blackcape", collar="#c8201c"); r.capep = cast.empty("capep", (0, .5, 2.0), r.body); r.opt["cape"] = [cast.hang(cm[0], r.capep, (0, .5, 4.0))] + [cast.hang(o, r.body, B) for o in cm[1:]]  # the cloth swings on a pivot at the shoulders (act() drives it)
     if k.get("glasses"):
@@ -95,7 +97,7 @@ def dress(r):
         for m in (-1, 1): o = _sphere((m * .2, -.62, 4.72), (.07, .03, .045), cast.mat("eye", "#ff3a2a", emit="#ff3a2a", es=3)); o.name = "hoodeye"; cast.hang(o, r.neck, NK)
     r.objs += [o for o in bpy.data.objects if o not in before]
 KIT = dict(crook1=dict(paint=_stripes), crook2=dict(paint=_stripes), crook3=dict(paint=_stripes), cop1=dict(paint=_star, cape=("#d8362e", 1.0, 2.5, .9)), cop2=dict(paint=_star, cape=("#d8362e", 1.0, 2.5, .9)),
-           granny=dict(glasses=1, bun=1), dustin=dict(gluemouth=1), principal=dict(glasses=1), teacher=dict(glasses=1), numberone=dict(eyes=1), vmilo=dict(optcape=("#15131b", .12, 2.9, 1.0)), captain=dict(paint=_star, cape=("#2f6fd0", .15, 2.9, 1.0)))
+           granny=dict(glasses=1, bun=1), dustin=dict(gluemouth=1, hero="glue"), skye=dict(hero="water"), kid2=dict(hero="fire"), curly=dict(hero="ice"), june=dict(hero="electric"), finn=dict(hero="leaf"), principal=dict(glasses=1), teacher=dict(glasses=1), numberone=dict(eyes=1), vmilo=dict(optcape=("#15131b", .12, 2.9, 1.0), power="smoke"), captain=dict(paint=_star, cape=("#2f6fd0", .15, 2.9, 1.0)))
 def pale(r, on=True):
     """'they went white': swap a rig's face + head skin for a pale scared one"""
     if not hasattr(r, "_pale"):
@@ -191,7 +193,7 @@ HX, OX, TX, SX, BX, CX, LX = 0.0, 200.0, 400.0, 600.0, 800.0, 1000.0, 1200.0
 PLAT = (0.0, 4.6, .36)  # where a kid stands to be ranked
 def build_hall():
     F.CUR[0] = "hall"; W = M("#4f9cff", var=.04, scale=.3); T = TRIM(); NV = M("#27304c", rough=.5, var=.06); ST = M("#5f6ff0", rough=.45, metal=.25, var=.06); DK = M("#2a3350", rough=.4, var=.05)
-    quad(-40, -70, 40, 16, checker("#ffd95a", "#fff6da", .3), -.02); box((0, -16, .02), (4.6, 38, .05), M("#c8392b", var=.08), bevel=0); box((0, 14.3, 16), (90, .6, 32), W, bevel=0); box((0, 13.9, 2.2), (90, .3, 4.4), M("#7a4fe0", var=.05), bevel=0); box((0, 13.85, 4.5), (90, .4, .3), T)
+    quad(-40, -70, 40, 16, checker("#ffcf4a", "#f1e2b4", .3), -.02); box((0, -16, .02), (4.6, 38, .05), M("#c8392b", var=.08), bevel=0); box((0, 14.3, 16), (90, .6, 32), W, bevel=0); box((0, 13.9, 2.2), (90, .3, 4.4), M("#7a4fe0", var=.05), bevel=0); box((0, 13.85, 4.5), (90, .4, .3), T)
     for s in (-1, 1):
         box((s * 36, -20, 16), (.6, 80, 32), W, bevel=0); box((s * 35.6, -20, 2.2), (.3, 80, 4.4), M("#7a4fe0", var=.05), bevel=0)
         box((s * 14.7, 13.6, 14), (5.2, .2, 13), M("#eef8ff", emit=1.25, fogon=False), bevel=0); box((s * 14.7, 13.5, 14), (.22, .3, 13), T); [box((s * 14.7, 13.5, z), (5.6, .3, .22), T) for z in (7.5, 11, 14, 17, 20.5)]; [box((s * 14.7 + q * 2.7, 13.5, 14), (.22, .3, 13.2), T) for q in (-1, 1)]
@@ -344,7 +346,7 @@ def build_bed():
     [box((BX - 8.8, -2.6, .12 + k * .22), (1.3 - k * .1, .95, .2), M(("#d8483a", "#8fd36a", "#f2c14e")[k], var=.06), rot=.25 * k, bevel=.03) for k in range(3)]
     cyl((BX + 9.4, 2.5, 2.3), (BX + 9.4, 2.5, 2.6), .3, .1, M("#e8b84a", rough=.3, metal=.7), 10); Eg = F.empty("globe", (BX + 9.4, 2.5, 3.05)); link(Eg); g_ = _sphere((0, 0, 0), .5, M("#3f8fe8", rough=.4, var=.04), 16); link(g_); g_.parent = Eg; [blob((.42 * math.cos(q), .42 * math.sin(q), z), (.2, .2, .16), M("#6fd04a", var=.1), k, Eg, .3, 1) for k, (q, z) in enumerate(((0, .15), (2.2, -.1), (4.1, .2)))]; wm(lambda t: setattr(Eg.rotation_euler, "z", t * .9))
 def build_corr():
-    F.CUR[0] = "corr"; W = M("#9fe6d6", var=.04, scale=.3); T = TRIM(); quad(CX - 44, -40, CX + 44, 6, checker("#fff3d0", "#8cc4ff", .42), -.02); box((CX, 5.3, 10), (90, .6, 20), W, bevel=0); box((CX - 30.3, -10, 10), (.6, 60, 20), W, bevel=0); box((CX + 34.3, -10, 10), (.6, 60, 20), W, bevel=0)
+    F.CUR[0] = "corr"; W = M("#9fe6d6", var=.04, scale=.3); T = TRIM(); quad(CX - 44, -40, CX + 44, 6, checker("#efe0b6", "#7cbcff", .42), -.02); box((CX, 5.3, 10), (90, .6, 20), W, bevel=0); box((CX - 30.3, -10, 10), (.6, 60, 20), W, bevel=0); box((CX + 34.3, -10, 10), (.6, 60, 20), W, bevel=0)
     DOOR = CX - 12.0; r = random.Random(3)
     for i in range(34):
         x = CX - 28.5 + i * 1.62
@@ -367,7 +369,7 @@ def build_corr():
     potplant(CX + 31.6, 2.6, 1.3); potplant(CX - 27.8, 2.8, 1.3); [box((CX + x, y, .03), (.7, .9, .02), M("#ffffff", var=.03), rot=r_, bevel=0) for x, y, r_ in ((-6.5, -2.6, .5), (5.5, -1.8, -.7), (21, -.8, 1.2))]
     hd = mesh([(-.03, 0, 0), (.03, 0, 0), (.03, 0, .75), (-.03, 0, .75)], [(0, 1, 2, 3)], M("#d8362e"), loc=(CX + 7, 4.66, 12.6)); wm(lambda t: setattr(hd.rotation_euler, "y", math.radians(6 * int(t))))
 def build_lunch():
-    F.CUR[0] = "lunch"; W = M("#ffc94a", var=.04, scale=.3); T = TRIM(); ST = M("#c9ced8", metal=.5, rough=.3, var=.04); quad(LX - 44, -40, LX + 44, 12, checker("#fff6e0", "#4fd0c0", .4), -.02); box((LX, 11.3, 10), (90, .6, 20), W, bevel=0); [box((LX + s * 36, -10, 10), (.6, 60, 20), W, bevel=0) for s in (-1, 1)]; box((LX, 10.95, 1.6), (90, .2, 3.2), M("#4aa392", var=.05), bevel=0)
+    F.CUR[0] = "lunch"; W = M("#ffc94a", var=.04, scale=.3); T = TRIM(); ST = M("#c9ced8", metal=.5, rough=.3, var=.04); quad(LX - 44, -40, LX + 44, 12, checker("#efe2bc", "#4fd0c0", .4), -.02); box((LX, 11.3, 10), (90, .6, 20), W, bevel=0); [box((LX + s * 36, -10, 10), (.6, 60, 20), W, bevel=0) for s in (-1, 1)]; box((LX, 10.95, 1.6), (90, .2, 3.2), M("#4aa392", var=.05), bevel=0)
     # the serving counter along the back wall: the line forms in front of it (its head is at the left)
     box((LX - 4, 8.2, 1.5), (26, 2.2, 3.0), M("#4aa392", var=.06)); box((LX - 4, 8.0, 3.08), (26.4, 2.8, .16), ST); box((LX - 4, 6.75, 2.6), (26.4, .1, .1), ST, bevel=0); [cyl((LX - 16.8 + k * 6.4, 6.75, 2.6), (LX - 16.8 + k * 6.4, 6.9, 3.1), .05, .05, ST, 6) for k in range(5)]
     for k, c in enumerate(("#e8782a", "#f2d23a", "#8fd36a", "#d8483a", "#f4efe4", "#b07af0")): box((LX - 13 + k * 3.4, 8.3, 3.3), (2.2, 1.4, .3), ST, bevel=.05); [blob((LX - 13 + k * 3.4 + q * .5, 8.3, 3.5), (.4, .4, .22), M(c, var=.15), k * 3 + q, None, .2, 1) for q in (-1, 0, 1)]
@@ -671,7 +673,7 @@ def mood(m, m2=None, k=0.0):
 def rig(key=1, rim=1, side=-1):  # soft key up beside the camera, coloured rim behind the subject; sized by distance
     t, c = X["tg"], X["loc"]; v = (c - t); L = max(3.2, min(v.length, 13)); v.z = 0; v = v.normalized() if v.length > .01 else V((0, -1, 0)); s = V((-v.y, v.x, 0)) * side
     for o, pos, col, e, k in ((R["key"], t + v * L * .85 + s * L * .55 + V((0, 0, L * .55)), X["keyc"], key, 21), (R["rim"], t - v * L * .75 - s * L * .5 + V((0, 0, L * .7)), X["rimc"], rim, 26)): aim(o, pos, t); o.data.color = col[0][:3]; o.data.energy = col[1] * e * k * L ** 2 / 4; o.data.size = L * .42
-def act(who, x, y, rot, t, pose=None, face="neutral", z=0, scale=None, live=True, seed=None, wear=(), tilt=0):
+def act(who, x, y, rot, t, pose=None, face="neutral", z=0, scale=None, live=True, seed=None, wear=(), tilt=0, pw=None):
     """place a rig. pose: dict, [(t, dict)] keys (degrees) or the result of do(); face: name or [(t, name)]; wear: optional costume pieces; tilt: -90 lies on the back, head toward where the back was.
     Every rig gets life for free: blinks and glances aside (film clock), breathing and weight shifts (live), and follow-through from how it moved over the last 0.16 s (the hair lags, a cape swings out, the body leans into a start and out of a stop)"""
     r = R[who]; p = keyed(pose, t) if isinstance(pose, list) else (pose or {}); sd = seed if seed is not None else len(who); sc_ = scale or SCALE.get(who, 1); p = pfull(alive(p, t, sd) if live else p)
@@ -688,6 +690,7 @@ def act(who, x, y, rot, t, pose=None, face="neutral", z=0, scale=None, live=True
         if abs(vf) > 9 or abs(vs) > 9: vf = vs = vz = af = 0.0  # a jump in place inside the shot, not a move
         if not tilt: p["lean"] = (p["lean"][0] + _c(af * .35, -6, 6), p["lean"][1], p["lean"][2] + _c(-vs * .8, -4, 4))
     r.pose(p, t); r.place(x, y, rot + p["yaw"], z, sc_); q = p["sq"]
+    if hasattr(r, "pw"): powers.animate(r, X.get("abs", t), **(pw or {}))  # the visible power (pw: level, pop, cloak)
     if q: r.root.scale = (sc_ * (1 + .5 * q), sc_ * (1 + .5 * q), sc_ * (1 - q))
     e = r.hairp.rotation_euler; r.hairp.rotation_euler = (e.x + math.radians(_c(-vf * 1.5 + vz * 1.2, -8, 8)), e.y + math.radians(_c(vs * 1.5, -6, 6)), math.radians(_c(-(hyr + yr) * .03, -9, 9))); r.hairp.scale = (1, 1, 1 + _c(-vz * .03, -.05, .08))
     if hasattr(r, "capep"): w = X.get("abs", t); r.capep.rotation_euler = (math.radians(_c(2.5 * _s(w * 2.7 + sd) + vf * 6.5 - vz * 6 + X.get("wind", 0), -3, 62)), math.radians(_c(vs * 5 + 1.5 * _s(w * 1.9), -14, 14)), math.radians(_c(-yr * .05, -14, 14)))
