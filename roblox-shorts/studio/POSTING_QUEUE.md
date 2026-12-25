@@ -13,7 +13,7 @@ Rule: post the next ready video when the last one slows down (a few hours in is 
 | 5 | ep14 Our Door Says Four (2:20 length test) | Script waits on owner OK (2 line changes) | Then stills, storyboard, clips. |
 | 6 | ep10 Every Lie Part 2 | Storyboard waits on owner OK (~126 credits) | |
 | 7 | Losers Turn Into Chickens (challenge) | Owner says it "kinda took off" Dec 24: leave it public | Results video with chickens owed after 24 h. |
-| 7b | Who's the NOOB (challenge round 2, 0:15, replaces the unposted DELETED cut) | READY, owner posts | Title: Roblox Boys vs Girls War: Who's the NOOB? 💀. Results video owed after 24 h: the losers get deleted. |
+| 7b | Who's the NOOB (challenge round 2, 0:15, replaces the unposted DELETED cut) | POSTED Dec 24 evening (original cut, no cold open) | Title: Roblox Boys vs Girls War: Who's the NOOB? 💀. Results video owed after 24 h: the losers get deleted. |
 | 8 | The Cutter (1:57 story) | POSTED Dec 24, 7 pm | Title: In This Town, the Cutter Stops at My Window Every Night ✂️. Script `scripts/2026-12-24/cutter.md`. |
 
 Already posted: Channel Nine (owner confirmed Dec 24), ep01–ep07, ep13 United (and re-upload), Week 1 compilation (long-form).
