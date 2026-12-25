@@ -81,3 +81,7 @@ Measured with `render/shots/bvg_src/energy_check.py` on 14 of our own finished f
 - People watched about 55 to 70 seconds of all three, whatever the length (Shadow 0:55 of 1:26, The Cutter 1:09 of 1:56, One Lie 0:57 of 2:11). Three videos only, so a pattern, not proof. Check: if Villain Ep 1 is under 60% watched, offer the owner 75 to 90 s stories.
 - **No wrinkle, pocket or scratch lines on clothes, ever** (owner: "it looks like scratches"). Removed from `cast.py casual()`.
 - **Powers must be visible** (owner): moving water, fire, ice, electric and so on around the characters, with costumes that match, in every story that has powers.
+
+## Dec 25: Look and pace APPROVED by the owner ("so good, more fast pace, I love it, keep going")
+- Reference: Ranked Villain Ep 1, shots v00 to v05, first 4.4 s: motion 19, color 97, 178 cuts a minute, clean flat clothes, saturated hall.
+- New aim for whole story films: about 90 cuts a minute, motion 14 or more, color 90 or more, no shot over about 1.3 s without a new angle or action. Quiet beats may last up to 2 s if the camera and background keep moving. The 0:45 to 1:05 stretch must be nearly as active as the opening.
