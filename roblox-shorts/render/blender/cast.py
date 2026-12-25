@@ -94,8 +94,9 @@ def casual(part, side, seed, W, H, fold_seed):
         im.paste(Image.new("RGB", im.size, ink), (0, 0), ov); d = ImageDraw.Draw(im)
         for x in range(int(g * .7), W, g): d.line((x, 0, x, H), fill=acc2, width=5)
         for y in range(int(g * .7), H, g): d.line((0, y, W, y), fill=acc2, width=5)
-    def f(pts, w): q = P(*pts); stroke(d, [(x - 8, y - 12) for x, y in q], w * k * .8, lt); stroke(d, q, w * k, dk); stroke(d, q, w * k * .35, ink)
-    for _ in range(3): x, y = r.random(), r.random() * .8; stroke(d, P((x, y), (x + .1, y + .12), (x - .1, y + .28)), .10 * k, md)
+    sf = tuple(int(v) for v in np.clip(b * .91, 0, 255))  # fold shade: a whisper darker than the cloth. The old 3-layer dark strokes read as cracks (owner, Dec 25)
+    def f(pts, w): q = P(*pts); stroke(d, q, w * k * 1.8, sf, peak=.3)
+    for _ in range(3): x, y = r.random(), r.random() * .8; stroke(d, P((x, y), (x + .1, y + .12), (x - .1, y + .28)), .10 * k, sf)
     if part == "torso":
         f([(.03, .2), (.16, .27), (.3, .22)], .026); f([(.97, .24), (.86, .3), (.74, .24)], .026); f([(.04, .62), (.16, .7), (.3, .66)], .03); f([(.96, .6), (.84, .72), (.7, .68)], .03); f([(.1, .84), (.3, .78), (.46, .83)], .022); f([(.9, .85), (.72, .8), (.58, .84)], .022)
         if LOOK.get("suit") and side == "f":  # white shirt, tie, lapels, gold sash
