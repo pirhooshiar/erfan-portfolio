@@ -103,7 +103,7 @@ def _(t, T):  # everybody stares; he gives a small polite wave (and one kid wave
 # ================================================================= everybody else got HERO (12.4 - 21.3)
 @shot("v13_class", 12.36, "hall")
 def _(t, T):  # a blue number on each side of him, the red one in the middle; they bounce, he sags and looks from one to the other
-    screen("VILLAIN", "red"); milo(0, -6.0, 0, t, do(t, dict(head=(8, 0, 0)), (.25, "slump"), (.7, "look", dict(a=26, f=4.4), .9)), [(0, "worried"), (.15, "worried+blink"), (.25, "sad")], b=dict(k=.5))
+    screen("VILLAIN", "red"); milo(0, -6.0, 0, t, do(t, dict(head=(8, 0, 0)), (.25, "pose", dict(head=(15, 0, 0), sq=.03)), (.7, "look", dict(a=26, f=4.4), .9)), [(0, "worried"), (.15, "worried+blink"), (.25, "sad")], b=dict(k=.5))
     for i, (w, n, x) in enumerate((("skye", "#212", -2.7), ("finn", "#19", 2.7))): r = act(w, x, .2, 0, t, do(t, {}, (-.3 - i * .2, "hop", dict(h=.16, per=.46)), (-1, "armsup", dict(a=160, out=12))), "happy", live=False); badge(r, n, "HERO", "blue", slot=1 + i, k=.5); confetti((x, 2.4, 5.6), t - .1 - i * .5, 14, 5 + i, 1.4, 4.5)
     push(t, T, (.5, -15.2, 4.4), (.4, -14.6, 4.4), (0, -6.0, 4.5), 35, fstop=6)
 @shot("v14_dustin", 14.12, "hall")
@@ -190,7 +190,7 @@ HELP["granny"] = ("granny",)
 @shot("v34_monday", 37.88, "town")
 def _(t, T):  # a car whooshes through the crossing in front of them (below their faces), then he offers his arm; she keeps looking over her shoulder
     at(X["mover"], (TX + 2.4, -9 + 34 * t, .0), (0, 0, 180)); milo(TX - 5.6, 2.3, 76, t, do(t, dict(head=(0, -18, 0)), (.5, "pose", dict(aR=(36, 34, 0))), (.62, "nod", dict(a=7))), [(0, "smile"), (.5, "happy")])
-    granny(TX - 5.6, -1.5, t, dict(aR=(30, 0, 0), head=(0, 14 + 20 * math.sin(t * 5), 0))); push(t, T, (TX + 8.6, .6, 3.2), (TX + 7.8, .6, 3.3), (TX - 5.6, .4, 3.9), 30, fstop=6, whip=(0, -6, 0), hit=[(.2, .04)])
+    granny(TX - 5.6, -1.5, t, dict(aR=(30, 0, 0), head=(0, 14 + 20 * math.sin(t * 5), 0))); push(t, T, (TX + 8.3, -1.2, 3.2), (TX + 7.8, .6, 3.3), (TX - 5.6, .4, 3.9), 30, fstop=6, tr=1, hit=[(.2, .04)])  # (tr=1 and no whip: the long travel started this camera inside the shop across the street, three blank frames)
 @shot("v35_cross", 39.04, "town")
 def _(t, T):
     x = TX - 2.6 + 2.4 * t; milo(x, 2.3, 90, t, walk(t, 1.8, 24, 14, 2, aL=(150, 28 + 10 * math.sin(t * 9), 0), head=(0, -16 * math.sin(t * 4), 0)), "smile", live=False); granny(x + .3, -1.5, t, walk(t + .3, 2.3, 20, 0, 4, aR=(30, 0, 0)))
@@ -224,7 +224,7 @@ def _(t, T):  # the camera snaps back: JAIL. They run (dust, speed lines); a kid
     for i, (w, y) in enumerate((("crook1", 26.6), ("crook2", 25.2), ("crook3", 28.8))): r = rn(w, TX - 2.4 - 2.2 * i + 4.4 * t, y - 1.5 * t, 76, t, i * .3, "grin", scale=.8); i == 0 and speed(r, t, 4)
     act("pedC", TX - 6.5, 36.6, -90, t, do(t, dict(aR=(70, 0, 0)), (.3, "pose", dict(head=(-4, 62, 0)))), [(0, "smile"), (.34, "awe")]); push(t, T, (TX + 6.6, 23.6, 3.4), (TX + 6.6, 23.0, 3.6), (TX - 9.0, 32.0, 5.4), 21, 19.5, fstop=8, zoom=[(.28, -.07)], hit=[(.28, .06)])  # (from the kerb: under the toy shop's awning one of its hanging brackets stood in front of the lens)
 @shot("v42_500", 46.40, "town")
-def _(t, T): r = jdoor(t, [(0, "worried"), (.1, "worried+blink"), (.2, "scared+u"), (.62, "worried+u")], ((.2, "flinch", dict(up=70, out=0, inn=28), .35),), b=dict(k=.5))  # the face reacts on the same beat as the body: worried, a blink, scared on the pop, worried again; sweat(r, t, .45, -1); med(t, T, JD[0], JD[1], 34, 22, d=5.8, tz=4.35, lens=35, fstop=2.8, hit=[(.2, .03)])
+def _(t, T): r = jdoor(t, [(0, "worried"), (.1, "worried+blink"), (.2, "scared+u"), (.62, "worried+u")], ((.2, "flinch", dict(up=70, out=0, inn=28), .35),), b=dict(k=.5)); sweat(r, t, .45, -1); med(t, T, JD[0], JD[1], 34, 22, d=5.8, tz=4.35, lens=35, fstop=2.8, hit=[(.2, .03)])  # the face reacts on the same beat as the body: worried, a blink, scared on the pop, worried again (this camera had slipped into the comment: the 500 was shown from across the street)
 # ================================================================= WEDNESDAY: the garden (47.3 - 51.4)
 def hose(r, to, t, spray=1.0):  # the hose from the wall tap to his hand, and the water
     h = r.hand("R"); at(use("nozzle"), h, (0, 0, math.degrees(r.root.rotation_euler.z))); R["hose"].path([(SX - 5.2, 11.3, 2.0), (SX - 5.4, 10.4, .3), (SX - 7.6, 9.2, .12), (r.root.location.x + 1.6, r.root.location.y + 1.4, .12), (h.x + .3, h.y + .5, h.z - .9), (h.x, h.y + .25, h.z)])

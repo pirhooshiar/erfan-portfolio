@@ -246,7 +246,7 @@ def animate(r, t, level=1.0, pop=9.0, cloak=False):
         th = math.atan2(2.5, 3.0)
         for i, o in enumerate(P["puffs"]):
             if i >= show: o.scale = (0, 0, 0); continue
-            g = random.Random(i * 13 + 5); q = g.uniform(.65, 1.45); jr, jz = g.uniform(-.28, .28), g.uniform(-.22, .22); o.rotation_euler = (.3 * math.sin(t * .7 + i), .3 * math.cos(t * .6 + i), t * (.9 if i % 2 else -1.1) + i)
+            g = random.Random(i * 13 + 5); q = g.uniform(.5, 1.05); jr, jz = g.uniform(-.28, .28), g.uniform(-.22, .22); o.rotation_euler = (.3 * math.sin(t * .7 + i), .3 * math.cos(t * .6 + i), t * (.9 if i % 2 else -1.1) + i)
             if lv < 1.5: f = (t / 2.4) % 1; o.location = (1.45 + .1 * math.sin(t * 2.2), .4, 4.25 + .4 * f); o.scale = (.2 * kick * (.6 + .4 * math.sin(math.pi * f) ** .5),) * 3; continue  # one tiny sad puff by his shoulder: it sighs up and comes back
             u = (i / show + t * .12) % 1  # every puff travels the same road: a spiral that starts at his feet and winds up round him ...
             if full and u > .6:  # ... and streams off both shoulders in long streaks, up, out and back, like a cloak in the wind
