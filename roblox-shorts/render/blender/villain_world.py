@@ -354,7 +354,7 @@ def build_bed():
     [box((BX - 8.8, -2.6, .12 + k * .22), (1.3 - k * .1, .95, .2), M(("#d8483a", "#8fd36a", "#f2c14e")[k], var=.06), rot=.25 * k, bevel=.03) for k in range(3)]
     cyl((BX + 9.4, 2.5, 2.3), (BX + 9.4, 2.5, 2.6), .3, .1, M("#e8b84a", rough=.3, metal=.7), 10); Eg = F.empty("globe", (BX + 9.4, 2.5, 3.05)); link(Eg); g_ = _sphere((0, 0, 0), .5, M("#3f8fe8", rough=.4, var=.04), 16); link(g_); g_.parent = Eg; [blob((.42 * math.cos(q), .42 * math.sin(q), z), (.2, .2, .16), M("#6fd04a", var=.1), k, Eg, .3, 1) for k, (q, z) in enumerate(((0, .15), (2.2, -.1), (4.1, .2)))]; wm(lambda t: setattr(Eg.rotation_euler, "z", t * .9))
 def build_corr():
-    F.CUR[0] = "corr"; W = M("#9fe6d6", var=.04, scale=.3); T = TRIM(); quad(CX - 44, -40, CX + 44, 6, checker("#efe0b6", "#7cbcff", .42), -.02); box((CX, 5.3, 10), (90, .6, 20), W, bevel=0); box((CX - 30.3, -10, 10), (.6, 60, 20), W, bevel=0); box((CX + 34.3, -10, 10), (.6, 60, 20), W, bevel=0)
+    F.CUR[0] = "corr"; W = M("#aed9f2", var=.04, scale=.3); T = TRIM(); quad(CX - 44, -40, CX + 44, 6, checker("#efe0b6", "#7cbcff", .42), -.02); box((CX, 5.3, 10), (90, .6, 20), W, bevel=0); box((CX - 30.3, -10, 10), (.6, 60, 20), W, bevel=0); box((CX + 34.3, -10, 10), (.6, 60, 20), W, bevel=0)
     DOOR = CX - 12.0; r = random.Random(3)
     for i in range(34):
         x = CX - 28.5 + i * 1.62
@@ -665,7 +665,7 @@ MOOD = {"hall": dict(hor="#cfe2ff", top="#6fa8ff", amb=1.0, sun=("#fff4e2", 2.5,
  "room": dict(hor="#d4e8ee", top="#a8cfe0", amb=1.0, sun=("#fff1d6", 2.5, (.3, .5, -.81)), fog=("#d4e8ee", 90, 400, .15), key=("#fff2dc", .7), rim=("#eaf2ff", .5), win="#9fd4ff"),
  "dusk": dict(hor="#f6c9a0", top="#d08a70", amb=.85, sun=("#ffb070", 2.3, (.5, .4, -.6)), fog=("#f0c0a0", 90, 400, .15), key=("#ffe0c0", .7), rim=("#ffb080", .6), win="#ffb070"),
  "night": dict(hor="#3a4a8a", top="#1a2450", amb=.75, sun=("#9db4ff", 1.3, (.3, .5, -.81)), fog=("#33437f", 90, 400, .15), key=("#cfdcff", .7), rim=("#ff6a5a", .9), win="#26386e"),
- "corr": dict(hor="#fff0c8", top="#ffe09a", amb=1.0, sun=("#fff4e2", 2.5, (.28, .55, -.79)), fog=("#fff0c8", 90, 420, .06), key=("#fff4e6", .8), rim=("#ffe8c8", .5)),
+ "corr": dict(hor="#f6f7ff", top="#eef1ff", amb=.9, sun=("#ffffff", 2.3, (.28, .55, -.79)), fog=("#f2f5ff", 90, 420, .04), key=("#ffffff", 1.05), rim=("#eef2ff", .5)),  # neutral white light: the warm one with the green walls turned skin yellow
  "lunch": dict(hor="#f6ead0", top="#e4d4a8", amb=1.0, sun=("#fff4e2", 2.5, (-.25, .55, -.8)), fog=("#f6ead0", 90, 420, .07), key=("#fff4e6", .8), rim=("#e8f4ff", .5))}
 SETMOOD = dict(hall="hall", home="day", town="town", school="day", bed="room", corr="corr", lunch="lunch")
 def shot(name, t0, set="hall", mood=None): return lambda f: SHOTS.append(dict(name=name, t0=t0, set=set, mood=mood or SETMOOD[set], f=f)) or f
@@ -737,7 +737,7 @@ def cam(t, keys, tgt=None, shake=.025, linear=False, dof=None, roll=0, fstop=Non
     j = lambda s: noise.noise((t * 1.4, s, 0)) * 2; loc += V((j(1), j(2), j(3))) * shake; tg += V((j(4), j(5), j(6))) * shake
     for t0, amp in hit:
         if t >= t0: e = amp * math.exp(-(t - t0) * 9); n_ = lambda s: noise.noise((t * 21, s, 3)) * 2; loc += V((n_(1), n_(2), n_(3))) * e; tg += V((n_(4), n_(5), n_(6))) * e; roll += n_(7) * e * 25
-    if whip is not None and t < .3: w = 1 - back(t / .22); tg += V(whip) * w; loc += V(whip) * w * .25
+    if whip is not None and t < .22: w = (1 - back(t / .16)) * .4; tg += V(whip) * w; loc += V(whip) * w * .25  # (a short whip that starts on the set, never on empty sky or floor: the long one gave blank first frames)
     if out is not None: w = ez((t - keys[-1][0] + .12) / .12) ** 2; tg += V(out) * w; loc += V(out) * w * .25
     aim(c, loc, tg); c.rotation_euler.rotate_axis("Z", math.radians(roll + j(7) * shake * 14)); c.data.lens = ln; c.data.dof.focus_distance = dof or (tg - loc).length; X["tg"] = tg; X["loc"] = loc; X["wide"] = (tg - loc).length * 18 / ln > 4.4
     if fstop: c.data.dof.aperture_fstop = fstop

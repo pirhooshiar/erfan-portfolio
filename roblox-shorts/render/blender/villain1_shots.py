@@ -72,7 +72,7 @@ def _(t, T):
     screen("VILLAIN", "red", pop=t - .02); r = act("big1", 0, P[1], 0, t, do(t, dict(aL=(10, 16, 0), aR=(10, 16, 0)), (.03, "hips"), (.22, "nod", dict(a=7), .28)), [(0, "neutral"), (.1, "sly")], z=P[2]); badge(r, "#640", age=t, slot=1, k=.5, dz=-.1, prev="#0")
     vcam(t, T, 1, h=4.9, hit=[(.03, .04)])  # he is taller: a smaller number and a higher camera keep it off the word on the screen
 @shot("v05_milo", 3.82, "hall")
-def _(t, T): screen("NEXT", "grey"); queue(t, ("vmilo", "kid2", "curly")); milo(0, -5.2, 0, t, do(t, {}, (.02, "wave"), (.02, "hop", dict(h=.12, n=1))), "smile"); med(t, T, 0, -5.2, d=6.2, lens=35, fstop=2)
+def _(t, T): screen("NEXT", "grey"); queue(t, ("vmilo", "kid2", "curly")); milo(0, -5.2, 0, t, do(t, {}, (.02, "pump"), (.02, "hop", dict(h=.16, n=2, per=.26))), "grin"); med(t, T, 0, -5.2, d=6.2, h=2.5, tz=4.5, lens=35, fstop=2)  # a fist pump and two hops, seen from low
 @shot("v06_carts", 4.44, "town")
 def _(t, T):  # who he is: the kid who puts the cart back (it bumps home and rocks; he lets go and nods)
     st = T - .3; u = max(0, t - st); y = -21.4 + 3.6 * ez(t / st); at(use("cart"), (TX - 7.4, y, .1), (4 * math.exp(-u * 9) * math.sin(u * 32) if u else 0, 0, 180))
@@ -83,8 +83,8 @@ def _(t, T):  # he pats the classroom door: sorry (the bandaid on it is his), wi
     milo(DX + 2.1, 3.3, 6, t, do(t, dict(head=(6, -32, 0), aR=(30 + 7 * math.sin(t * 9), 74, 0), lean=(2, 0, -6)), (.3, "bow", dict(a=13), .4)), "worried"); push(t, T, (DX + 2.2, -4.8, 3.8), (DX + 2.0, -4.0, 3.8), (DX + 1.25, 4.0, 3.7), 28, fstop=4)
 @shot("v08_look", 6.84, "hall")
 def _(t, T):
-    screen(". . .", "grey"); X["scan"].location.z = 5.4 - 4.6 * t / T; X["eye"].location.z = 5.5; milo(0, P[1], 0, t, do(t, dict(head=(-3, 0, 0)), (.25, "hop", dict(h=.1, n=1)), (.7, "look", dict(a=9, f=8), .5)), [(0, "smile"), (.7, "smile+u")], z=P[2])
-    push(t, T, (-1.7, -2.6, 4.2), (-1.3, -1.8, 4.2), (0, 4.8, 5.0), 28, fstop=5)
+    screen(". . .", "grey"); X["scan"].location.z = 5.4 - 4.6 * t / T; X["eye"].location.z = 5.5; milo(0, P[1], 0, t, do(t, dict(head=(-3, 0, 0)), (.08, "salute"), (.6, "look", dict(a=14, f=8), .5)), [(0, "smile"), (.6, "smile+u")], z=P[2])
+    push(t, T, (2.0, -2.6, 7.0), (1.5, -1.8, 6.6), (0, 4.8, 4.5), 28, fstop=5)  # he salutes the machine; seen from high, over the scan ring
 @shot("v09_said", 8.20, "hall")
 def _(t, T):  # the screen turns red on the word: the camera jolts back, he flinches
     v = t >= .56; screen("VILLAIN" if v else ". . .", "red" if v else "grey", pop=t - .56); mspeak(Q["vill"]); r = milo(0, P[1], 0, t, do(t, dict(head=(-4, 0, 0)), (.6, "flinch")), [(0, "smile"), (.46, "smile+blink"), (.58, "scared")], z=P[2]); bubble(r, "!", t, .74, side=-1)
@@ -168,12 +168,14 @@ def _(t, T):  # he swats at it and jumps for it; it bobs out of reach
 def _(t, T):  # the neighbours see it: one points, one jumps back
     milo(OX + 6.9 + .9 * t, -5.4, 90, t, walk(t, 1.7, 22, 16, 2), "worried", live=False); act("curly", OX + 13.8, -3.5, -112, t, do(t, dict(head=(-4, 0, 0)), (.12, "point", dict(up=84))), [(0, "smile"), (.12, "awe")])
     r = act("kid2", OX + 16.5, -3.4, -112, t, do(t, dict(lean=(-8, 0, 0)), (.28, "flinch", None, .5)), [(0, "smile"), (.28, "scared")]); bubble(r, "!", t, .3, side=-1); push(t, T, (OX + 1.5, -11.5, 4.2), (OX + 2.1, -11.1, 4.2), (OX + 10.5, -4.2, 4.3), 30, fstop=6)
-def abed(t, face="neutral", cat=(1.5, 1.5, 150), b=None, pose=None, cdo=()):  # Milo in his bed, the number over it, the cat on the blanket
-    r = milo(BX, 2.3, 0, t, pose or {}, face, z=2.33, tilt=-90, live=False, b=b, wear=(), pw=dict(level=1))  # (in bed only the one small puff: the full smoke lay on the blanket like spots)
+def abed(t, face="neutral", cat=(1.5, 1.5, 150), b=None, pose=None, cdo=(), pw=None):  # Milo in his bed, the number over it, the cat on the blanket
+    r = milo(BX, 2.3, 0, t, pose or {}, face, z=2.33, tilt=-90, live=False, b=b, wear=(), pw=pw or dict(level=1))  # (in bed only the one small puff: the full smoke lay on the blanket like spots)
     if cat: kitty(BX + cat[0], 2.3 + cat[1], 2.89, cat[2], do=cdo)
     return r
 @shot("v31_allday", 33.66, "bed", "night")
-def _(t, T): abed(t, pose=dict(head=(0, 14 * math.sin(t * 4), 0)), cdo=[(-1, "duck", 9)]); X["key"] = 1.5; push(t, T, (BX + 1.3, -3.9, 8.4), (BX + 1.1, -3.4, 8.1), (BX, 4.9, 3.5), 28, fstop=5)
+def _(t, T):  # awake all night: he turns his head from side to side, the cat twitches, his small sad smoke glows purple over the bed
+    r = abed(t, pose=dict(head=(0, 22 * math.sin(t * 5), 0)), cdo=[(.1, "jump", .5), (.5, "shake")], pw=dict(level=2.6, pop=t)); r.pw["lamp"].data.energy = 900 * (1 + .3 * math.sin(t * 9)); X["key"] = 1.6; X["rimk"] = 1.8
+    push(t, T, (BX + 2.6, -4.4, 9.0), (BX + .6, -3.2, 7.8), (BX, 4.9, 3.5), 28, fstop=5, tr=1, hit=[(.1, .04)])
 @shot("v32_mistake", 34.36, "bed")
 def _(t, T):  # "This is a mistake": a finger goes up, his head bobs on the words; the cat looks up and nods
     X["blanket"].hide_render = False; kitty(BX + .9, 3.0, 2.89, 30, do=[(.55, "look", 22), (.8, "nod")])
@@ -368,7 +370,7 @@ def _(t, T):  # trying not to: a wobble, two swallowed sobs, then the tear
 def _(t, T): milo(CX + 15.0, -.4, -62, t, do(t, dict(aL=(14, 30, 0), aR=(14, 30, 0), head=(0, 0, 5)), (.2, "shrug", None, .5)), [(0, "neutral"), (.5, "smile")]); med(t, T, CX + 15.0, -.4, -62, -8, d=5.8, lens=35, fstop=2.8)  # past the end of the BE KIND banner (half of it was in the frame)
 @shot("v73_hi", 80.88, "corr")
 def _(t, T):  # past the back of a big kid: Milo walks up, stops, and waves ("Hi": a little bob on the word)
-    k = ez((t - .8) / .3); gang(t, [(0, "sly"), (.95, "neutral")], [(0, "grin"), (1.0, "neutral")], "sly", k, up=1 - .12 * k, three=False); act("big3", TN[0] + 3.0, TN[1] - 4.2, -160 + 60 * k, t, dict(head=(6, 0, 0)), "sly")
+    k = ez((t - .8) / .3); gang(t, [(0, "sly"), (.95, "neutral")], [(0, "grin"), (1.0, "neutral")], "sly", k, up=1 - .12 * k, three=False); act("big3", TN[0] + 1.6, TN[1] - 4.2, -160 + 60 * k, t, dict(head=(6, 0, 0)), "sly")
     x = MH[0] + 2.8 * (1 - ez(t / .85)); milo(x, MH[1], -62, t, say(do(t, walk(t, 1.7, 22, 14, 2) if t < .8 else {}, (.8, "wave", dict(side="L", f=9))), Q["hi"], 1.2, hand=False), [(0, "smile"), (.8, "happy")], live=t >= .8)
     push(t, T, (TN[0] - 1.2, TN[1] - 8.0, 4.4), (TN[0] - .7, TN[1] - 7.8, 4.4), (MH[0] - .6, MH[1], 4.5), 30, fstop=6, arc=0)  # (no swing here: it carried the big kid's head across Milo)
 @shot("v74_looked", 82.32, "corr")
