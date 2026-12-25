@@ -70,3 +70,8 @@ Measured with `render/shots/bvg_src/energy_check.py` on 14 of our own finished f
 
 **Floor for a story film before it renders:** motion 12, first 3 seconds 15, color 85, 70 cuts a minute, brightness 120.
 **Limits of this:** it is a pattern in 14 videos, not proof. House had high motion and only 1.0K views and 11 likes; Nightmare had low color and few cuts and 64 likes. Theme still matters. Files measured are the local masters; for some videos the posted version may differ slightly.
+
+## Dec 25: Two versions of every video (TikTok muted One Lie for copyrighted sound)
+- YouTube version: as always, with "Numbers" (owner's rule).
+- TikTok version: same film, narrator and effects only (`--music` pointed at a silent file in the assemble pass). The owner adds a sound inside TikTok.
+- Open check on YouTube: the owner looks at Content → Restrictions for a copyright claim on videos that use "Numbers".
