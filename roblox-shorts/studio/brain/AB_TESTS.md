@@ -40,6 +40,7 @@ so I don't have to keep coming up with fresh new ideas based on stats and data."
 | Video | Read at | Views | Engaged views | Stayed / swiped | Avg viewed | Avg duration | Likes | Comments | Notes |
 |---|---|---|---|---|---|---|---|---|---|
 | The Cutter (1:56, posted Dec 24 7 pm) | 4 h 58 m | 1.1K | 711 | 71.2% / 28.8% | 59.7% | 1:09 (0:14 above channel usual) | 23 | 2 | Views climbed for ~1.5 h in two waves, then flat. Rank 7 of 10 by views. 4th upload that day, Christmas Eve. Channel: 127 subs, 17.5K views / 28 days. |
+| One Lie (2:11, posted Dec 25 morning) | pending: read at ~5 h and 24 h | | | target 75%+, must beat 71.2% | target 60%+ | must beat 1:09 | | | Written before reading the data: opening wins if stayed is 75%+; no clear difference at 69-74%; opening is not the fix if under 69%. |
 
 
 ### Channel snapshot, Dec 25 00:30 (owner's Studio list, 23 Shorts: 654 likes, 158 comments)
