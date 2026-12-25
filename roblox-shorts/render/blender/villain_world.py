@@ -715,6 +715,9 @@ def rn(who, x, y, rot, t, s=0, face="shout", rate=2.8, z=0, scale=None, wear=(),
     if dust and v and not X.get("pre") and math.hypot(v[0], v[1]) > 1.5: age = (((t + s) * rate) % 1.0) / rate; puff((x - v[0] * age, y - v[1] * age, z + .1), age, .75 * (scale or SCALE.get(who, 1)))  # a dust puff where each foot landed
     return r
 CUTS = []
+CALM = float(os.environ.get("CALM", ".35"))  # THE CAMERA DIAL (owner, Dec 25: "the camera moves way too much"): 1 = the old busy camera, 0 = nearly locked off. It scales swings, run-ups, shakes and zooms; whips are off below 1
+def pacecut(name, at, first=False, **alt):  # the extra angles of the pace pass: only with the old busy camera
+    if CALM >= 1: subshot(name, at, first, **alt)
 def subshot(name, at, first=False, **alt):
     """a CUT inside a shot: subshot("v19b_cat", 19.56, z=1.3) makes a new shot v19b_cat that starts at film time 19.56 (a word start) inside v19_*: the action goes on untouched, the camera jumps to a second angle.
     alt: az = orbit round the target in degrees (+ = the camera steps to its right), dh = higher (+) or lower, z = lens factor (1.3 = punch in, .8 = wider), dist = distance factor, dt = (dx, dy, dz) moves the target.
@@ -727,10 +730,11 @@ TRAVEL = 2.6  # push() starts this many times farther from its end position than
 def cam(t, keys, tgt=None, shake=.025, linear=False, dof=None, roll=0, fstop=None, zoom=(), hit=(), whip=None, out=None, arc=None):
     """keys: [(t, loc, target, lens)].  zoom=[(t0, amount)]: a crash zoom (the lens jumps by `amount` with an overshoot, and stays); hit=[(t0, amp)]: an impact shake that dies out;
     whip=(dx, dy, dz): the shot starts off its subject by this much and whips onto it in 0.2 s; out=(dx, dy, dz): it whips away over its last 0.12 s"""
+    if CALM < 1: shake *= CALM; roll *= CALM; zoom = [(q, m * (.3 + .7 * CALM)) for q, m in zoom]; hit = [(q, m * CALM) for q, m in hit]; whip = out = None
     f = (lambda k: max(0, min(1, k))) if linear else ez; c = R["cam"]; loc = V(keyed([(k[0], k[1]) for k in keys], t, f)); tg = V(tgt) if tgt is not None else V(keyed([(k[0], k[2]) for k in keys], t, f)); ln = keyed([(k[0], k[3]) for k in keys], t, f)
     for t0, amt in zoom:
         if t >= t0: ln *= 1 + amt * back((t - t0) / .2)
-    arc = X.get("arc", ARC) if arc is None else arc
+    arc = (X.get("arc", ARC) if arc is None else arc) * min(1, CALM)
     if arc and keys[-1][0] > 0: d = loc - tg; az = math.radians(arc * (min(1, t / keys[-1][0]) - .5) * (1 if int((X.get("abs", 0) - t) * 7) % 2 else -1)); c_, s_ = math.cos(az), math.sin(az); loc = tg + V((d.x * c_ - d.y * s_, d.x * s_ + d.y * c_, d.z))
     A_ = X.get("alt")
     if A_: d = loc - tg; az = math.radians(A_.get("az", 0)); c_, s_ = math.cos(az), math.sin(az); loc = tg + V((d.x * c_ - d.y * s_, d.x * s_ + d.y * c_, d.z)) * A_.get("dist", 1.0) + V((0, 0, A_.get("dh", 0.0))); loc.z = max(.6, loc.z); tg = tg + V(A_.get("dt", (0, 0, 0))); ln *= A_.get("z", 1.0)
@@ -741,7 +745,7 @@ def cam(t, keys, tgt=None, shake=.025, linear=False, dof=None, roll=0, fstop=Non
     if out is not None: w = ez((t - keys[-1][0] + .12) / .12) ** 2; tg += V(out) * w; loc += V(out) * w * .25
     aim(c, loc, tg); c.rotation_euler.rotate_axis("Z", math.radians(roll + j(7) * shake * 14)); c.data.lens = ln; c.data.dof.focus_distance = dof or (tg - loc).length; X["tg"] = tg; X["loc"] = loc; X["wide"] = (tg - loc).length * 18 / ln > 4.4
     if fstop: c.data.dof.aperture_fstop = fstop
-def push(t, T, a, b, tg, l0, l1=None, tg2=None, tr=None, **k): a = tuple(V(b) + (V(a) - V(b)) * (X.get("trav", TRAVEL) if tr is None else tr)); cam(t, [(0, a, tg, l0), (T, b, tg2 or tg, l1 or l0)], **k)
+def push(t, T, a, b, tg, l0, l1=None, tg2=None, tr=None, **k): a = tuple(V(b) + (V(a) - V(b)) * (1 + ((X.get("trav", TRAVEL) if tr is None else tr) - 1) * min(1, CALM * .5))); cam(t, [(0, a, tg, l0), (T, b, tg2 or tg, l1 or l0)], **k)
 def use(n): F.COL[n].hide_render = False; return X.get(n)
 def at(e, loc, rot=(0, 0, 0), s=1): e.location = loc; e.rotation_euler = [math.radians(a) for a in rot]; e.scale = (s,) * 3 if not hasattr(s, "__len__") else s; return e
 def hp(r, p): X.get("pre") or bpy.context.view_layer.update(); return r.head.matrix_world @ V(p)  # a point in character space on the head -> world

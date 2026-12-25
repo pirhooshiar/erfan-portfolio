@@ -88,3 +88,8 @@ Measured with `render/shots/bvg_src/energy_check.py` on 14 of our own finished f
 
 ## Hair variety (owner, Dec 25)
 "I love the hairs, but can we just have more variety... more colours, cooler colours." Ten new styles in `render/blender/soft_hair.py` (spiky, hawk, afro, puffs, buns, pony, braids, bob, swoop, waves) next to the old five, colours in `soft_hair.TINT`, and a 4th hair colour adds streaks. Rules: no two people in one shot share both style and colour; at least half of any kid group has a bright colour or streaks; main characters keep the hair they were introduced with; power kids match their power; no pink; hair never covers an eye.
+
+## Dec 25 (evening): calmer camera, more going on in the picture (owner, after Sneeze and Villain Ep 1 finals)
+- "The camera moves way too much." The camera dial `CALM` (villain_world.py, sneeze_motion.py) is now 0.35 by default: small pushes, no whips, soft shakes, no angle jumps to the side. About 75 cuts a minute. This REPLACES the old "camera swings, whip pans, crash zooms" rules and the motion target of 14: energy must come from what happens in the picture.
+- What replaces it: acting and faces (owner likes how animated the faces are), action, effects, coloured light, things moving in the background. Big camera moves only on the one or two biggest beats of a film.
+- Ranked Villain starts from the end: dark number-one Milo first, then the nicest kid alive; he turns dark over the episodes. Draft: `scripts/2026-12-25/villain_dark_opening.md`.

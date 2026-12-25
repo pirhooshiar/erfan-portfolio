@@ -51,11 +51,12 @@ def cam(t, keys, tgt=None, shake=.012, linear=False, dof=None, roll=0, whip=0, o
     crash: [(t0, k)] crash zooms (lens * (1 + k), with overshoot); hit: [(t0, amp)] impact shakes that die away; sway: handheld roll in degrees.
     travel: the camera never only drifts: it arcs round its target at a steady 9 degrees a second and creeps in (1 = full, 0 = off; default per set, see TRAV).
     cut: [(t0, mode[, sign])] second angles inside the shot (default from CUT2 by shot name): in = punch in, out = wider, side = 26 degrees round, low = down by the floor looking up"""
+    if CALM < 1: shake *= CALM; roll *= CALM; sway *= CALM; whip = out = 0; crash = [(q[0], q[1] * (.3 + .7 * CALM)) + tuple(q[2:]) for q in crash]; hit = [(q[0], q[1] * CALM) for q in hit]
     f = (lambda k: max(0, min(1, k))) if linear else ez; c = R["cam"]; loc = V(keyed([(k[0], k[1]) for k in keys], t, f)); tg = V(tgt) if tgt is not None else V(keyed([(k[0], k[2]) for k in keys], t, f)); ln = keyed([(k[0], k[3]) for k in keys], t, f)
-    T_ = max(.3, X.get("T", keys[-1][0])); tv = X.get("trav", 1) if travel is None else travel; dr = X.get("dir", 1); ang = tv * dr * min(16, 12 * T_) * (t / T_ - .5); kin = 1 - .07 * tv * t / T_
+    T_ = max(.3, X.get("T", keys[-1][0])); tv = (X.get("trav", 1) if travel is None else travel) * min(1, CALM); dr = X.get("dir", 1); ang = tv * dr * min(16, 12 * T_) * (t / T_ - .5); kin = 1 - .07 * tv * t / T_
     cc = [q for q in ((X.get("cut") or ()) if cut is None else (cut or ())) if t >= q[0]]
     if cc:
-        q = cc[-1]; m = q[1]; d2 = q[2] if len(q) > 2 else -dr; ln *= 1 + .06 * math.exp(-(t - q[0]) * 9)  # every new angle lands with a small zoom kick
+        q = cc[-1]; m = q[1]; d2 = q[2] if len(q) > 2 else -dr; ln *= 1 + .06 * min(1, CALM) * math.exp(-(t - q[0]) * 9)  # every new angle lands with a small zoom kick
         if m == "in": ln *= 1.38; ang += 5 * d2
         elif m == "out": ln *= .7; ang += 6 * d2
         elif m == "side": ln *= 1.12; ang += 26 * d2
