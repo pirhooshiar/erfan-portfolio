@@ -41,3 +41,15 @@ Before a new call on a topic, read the earlier calls on it. Change a call only w
 - Call: the Cutter stays 1:57 (it is finished; padding hurts). New stories are written for about 2:10–2:25, with a new turn every 5–7 s. Never padded to reach the time.
 - Check 48 h after each post: average seconds watched, and % viewed against our other stories. Keep the length if seconds watched rise and % viewed stays at 50% or more. If % viewed is under 40%, go back to 1:30–1:50.
 - Dec 25: Standing credit approval. Story renders up to 100 Higgsfield credits go ahead without asking (owner: asking "slowed down our push"). Ask only above 100 credits or for anything that is not a planned story/challenge render. One Lie render approved under this rule.
+
+## Dec 25: Standing rules for every new story film (owner: "better animation, more detail, more motion, more movement, but still keeping it looking like the game")
+1. **Length:** over 2 minutes, never padded.
+2. **Acting:** every main character does a clear action in every shot (wind-up, action, overshoot, settle). No held poses. Quoted characters gesture on the words.
+3. **World:** something always moves in the background. Wides show a colorful, lively town; close shots keep a clean, soft background behind the face.
+4. **Camera:** never still; whip pans, crash zooms on punchlines, shake on impacts.
+5. **Sound:** effects on the action moments (`sfx_lib.py`), always under the voice.
+6. **Color:** rich and bright, not neon. Skin stays natural. Clothing folds are a whisper, never dark cracks.
+7. **Look:** blocky and game-like, no realistic bodies.
+8. **Before the paid render:** the owner gets a before/after or sample clip.
+Full brief: `MOTION_UPGRADE.md`. Items 3 (busy wides) and 5 are bets, not proven: check stayed-to-watch against The Cutter (71.2%) and One Lie.
+Exception: the Sneeze remake runs 1:51 (voiced before rule 1).
