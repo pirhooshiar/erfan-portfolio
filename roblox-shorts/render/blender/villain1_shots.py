@@ -169,7 +169,7 @@ def _(t, T):  # the neighbours see it: one points, one jumps back
     milo(OX + 6.9 + .9 * t, -5.4, 90, t, walk(t, 1.7, 22, 16, 2), "worried", live=False); act("curly", OX + 13.8, -3.5, -112, t, do(t, dict(head=(-4, 0, 0)), (.12, "point", dict(up=84))), [(0, "smile"), (.12, "awe")])
     r = act("kid2", OX + 16.5, -3.4, -112, t, do(t, dict(lean=(-8, 0, 0)), (.28, "flinch", None, .5)), [(0, "smile"), (.28, "scared")]); bubble(r, "!", t, .3, side=-1); push(t, T, (OX + 1.5, -11.5, 4.2), (OX + 2.1, -11.1, 4.2), (OX + 10.5, -4.2, 4.3), 30, fstop=6)
 def abed(t, face="neutral", cat=(1.5, 1.5, 150), b=None, pose=None, cdo=()):  # Milo in his bed, the number over it, the cat on the blanket
-    r = milo(BX, 2.3, 0, t, pose or {}, face, z=2.33, tilt=-90, live=False, b=b, wear=())
+    r = milo(BX, 2.3, 0, t, pose or {}, face, z=2.33, tilt=-90, live=False, b=b, wear=(), pw=dict(level=1))  # (in bed only the one small puff: the full smoke lay on the blanket like spots)
     if cat: kitty(BX + cat[0], 2.3 + cat[1], 2.89, cat[2], do=cdo)
     return r
 @shot("v31_allday", 33.66, "bed", "night")
@@ -263,7 +263,8 @@ def _(t, T):  # at the other end of the leash: a hero. Milo looks twice and jump
     r = milo(MD[0], MD[1], MR, t, do(t, dict(aL=(40, 8, 0), head=(-14, 0, 0)), (.05, "take", dict(a=16)), (.5, "flinch", None, .5)), [(0, "smile"), (.2, "neutral"), (.42, "neutral+blink"), (.52, "scared")]); bubble(r, "!", t, .55, side=-1); dog(t, .08 * abs(math.sin(t * 9)), 1.4); at(use("sandwich"), (DG[0] + .5, DG[1] - .62, 1.16), (0, 20, 40), 1.1)
     cop(t, pose=do(t, dict(aL=(34, 4, 0), head=(8, 10, 0)), (.3, "shake", dict(a=9, f=7)))); push(t, T, (TX + 7.4, 12.6, 2.8), (TX + 6.6, 13.0, 3.0), (TX - 7.0, 14.9, 4.4), 30, fstop=6, zoom=[(.3, -.06)], hit=[(.3, .05)])
 def machine(t, T, txt, flip, a, b, tg, lens=24, words=()):  # "the machine called that ...": the words come up on its screen (with a thud), and swell as the narrator says them
-    v = t >= flip; screen(txt if v else ". . .", "red" if v else "grey"); X["eye"].location.x = .22 * math.sin(t * 2.6); X["eye"].location.z = 5.75 - .1 * v; mspeak(words); push(t, T, a, b, tg, lens, fstop=8, hit=[(flip, .07)])
+    v = t >= flip; screen(txt if v else ". . .", "red" if v else "grey", pop=(t - flip) if v else None); X["eye"].location.x = .5 * math.sin(t * 5.2) * (1 - v); X["eye"].location.z = 5.75 - .1 * v; mspeak(words)
+    burst((0, 8.6, 10.7), t - flip, 10, 4.2, 2.0, False); push(t, T, a, b, tg, lens, fstop=8, hit=[(flip, .09)], zoom=[(flip, .1)], tr=3.4)  # the eye darts while it thinks; the verdict slams on with stars, a jolt and a crash zoom
 @shot("v51_bribe", 54.54, "hall")
 def _(t, T): machine(t, T, "BRIBING\nA SIDEKICK", .92, (-5.4, -6.5, 2.4), (-4.4, -4.6, 2.8), (0, 8.6, 8.4), words=Q["bribe"])
 @shot("v52_350", 56.60, "town")
@@ -367,9 +368,9 @@ def _(t, T):  # trying not to: a wobble, two swallowed sobs, then the tear
 def _(t, T): milo(CX + 15.0, -.4, -62, t, do(t, dict(aL=(14, 30, 0), aR=(14, 30, 0), head=(0, 0, 5)), (.2, "shrug", None, .5)), [(0, "neutral"), (.5, "smile")]); med(t, T, CX + 15.0, -.4, -62, -8, d=5.8, lens=35, fstop=2.8)  # past the end of the BE KIND banner (half of it was in the frame)
 @shot("v73_hi", 80.88, "corr")
 def _(t, T):  # past the back of a big kid: Milo walks up, stops, and waves ("Hi": a little bob on the word)
-    k = ez((t - .8) / .3); gang(t, [(0, "sly"), (.95, "neutral")], [(0, "grin"), (1.0, "neutral")], "sly", k, up=1 - .12 * k, three=False); act("big3", TN[0] + 2.2, TN[1] - 4.2, -160 + 60 * k, t, dict(head=(6, 0, 0)), "sly")
+    k = ez((t - .8) / .3); gang(t, [(0, "sly"), (.95, "neutral")], [(0, "grin"), (1.0, "neutral")], "sly", k, up=1 - .12 * k, three=False); act("big3", TN[0] + 3.0, TN[1] - 4.2, -160 + 60 * k, t, dict(head=(6, 0, 0)), "sly")
     x = MH[0] + 2.8 * (1 - ez(t / .85)); milo(x, MH[1], -62, t, say(do(t, walk(t, 1.7, 22, 14, 2) if t < .8 else {}, (.8, "wave", dict(side="L", f=9))), Q["hi"], 1.2, hand=False), [(0, "smile"), (.8, "happy")], live=t >= .8)
-    push(t, T, (TN[0] - 1.2, TN[1] - 8.0, 4.4), (TN[0] - .7, TN[1] - 7.8, 4.4), (MH[0] - .6, MH[1], 4.5), 30, fstop=6)
+    push(t, T, (TN[0] - 1.2, TN[1] - 8.0, 4.4), (TN[0] - .7, TN[1] - 7.8, 4.4), (MH[0] - .6, MH[1], 4.5), 30, fstop=6, arc=0)  # (no swing here: it carried the big kid's head across Milo)
 @shot("v74_looked", 82.32, "corr")
 def _(t, T):  # the smirks hold for a beat; then three heads tip up to the number, one after the other; then they flinch (crash zoom, "!")
     rs = bigs(t, lambda i: [(0, "sly"), (.04 + i * .08, "neutral+blink"), (.12 + i * .08, "worried"), (.46 + i * .05, "scared+u")], look=-2, beats=lambda i: ((.12 + i * .08, "pose", dict(head=(-17, 0, 0))), (.46 + i * .05, "flinch", None, .6))); bubble(rs[1], "!", t, .5, side=-1, out=1.0, up=1.35); bubble(rs[2], "!", t, .58, side=1, out=.3, up=1.7)
@@ -475,7 +476,7 @@ def _(t, T):  # he steps in at the front (a thud); the line rocks back
 @shot("v97_bad", 109.44, "lunch")
 def _(t, T):
     line(t, "awe"); r = milo(CUT, LY, -90, t, do(t, dict(head=(8, 0, 0), aL=(20, -10, 0), aR=(20, -10, 0)), (.05, "look", dict(a=28, f=5)), (.35, "pose", dict(head=(22, 0, 0), sq=.03))), [(0, "worried"), (.4, "sad")], b=dict(k=.5)); sweat(r, t, .15, -1)
-    med(t, T, CUT + 1.2, LY, -90, 37, d=7.0, tz=4.6, lens=30, inn=.3, fstop=4)  # two heads: his, and the kid he cut in front of
+    med(t, T, CUT + 1.2, LY, -90, 37, d=7.0, h=3.6, tz=4.0, lens=30, inn=.3, fstop=4)  # two heads: his, and the kid he cut in front of
 @shot("v98_back", 110.22, "lunch")
 def _(t, T):  # all the way to the back (the cape from behind; every head follows him)
     x = CUT + 1.4 + (END_ - CUT - 1.4) * ez(t / (T - .12)) ; u = max(0, min(1, t / (T - .12))); y = LY - ((2.9 * math.sin(math.pi * u) ** .5) if u < .5 else (1.1 + 1.8 * math.sin(math.pi * u) ** .5)); line(t, "awe", yaw=lambda q: max(0, min(75, 40 + (x - q) * 10)))
@@ -509,7 +510,7 @@ shot("v105_loop", 121.36, "hall")(lambda t, T: hook(t, T, [(0, "smile"), (.62, "
 
 # ================================================================= CUTS: a second angle inside every shot longer than about 1.2 s, on a word start (the film runs at about 75 cuts a minute; the action is untouched)
 subshot("v06b_carts", 5.18, az=-24, z=1.25); subshot("v07b_door", 6.26, dh=-1.4, z=1.25, az=14); subshot("v08b_look", 7.42, az=30, z=1.2); subshot("v09b_said", 8.76, az=-24, dh=-.7, z=1.08)
-subshot("v12b_worst", 11.74, z=1.3, az=-14); subshot("v13b_class", 13.18, az=30, z=1.15); subshot("v19b_cat", 19.28, az=14, z=1.1); subshot("v23b_book", 23.72, az=24, z=1.0)
+subshot("v12b_worst", 11.74, z=1.3, az=-14); subshot("v13b_class", 13.18, az=16, z=1.05, dh=-1.2); subshot("v19b_cat", 19.28, az=14, z=1.1); subshot("v23b_book", 23.72, az=24, z=1.0)
 subshot("v23c_book", 24.54, az=-24, z=.95); subshot("v27b_welcome", 29.10, az=-24, z=.92); subshot("v27c_welcome", 29.66, az=22, z=.94); subshot("v29b_floats", 31.88, az=-34, z=1.05)
 subshot("v32b_mistake", 34.94, az=-30, z=1.1); subshot("v33b_good", 36.46, az=34, z=1.05); subshot("v33c_good", 37.08, az=-20, z=1.25); subshot("v34b_monday", 38.44, az=-20, z=1.25)
 subshot("v36b_police", 40.36, z=1.4); subshot("v38b_800", 42.38, first=True, az=-30, z=.82); subshot("v39b_tuesday", 43.72, first=True, az=26, z=.8); subshot("v40b_polite", 44.88, az=20, z=.95)
@@ -522,13 +523,13 @@ subshot("v87b_carts", 98.56, az=-22, z=1.25); subshot("v89b_scary2", 100.96, az=
 subshot("v99b_mind", 112.36, z=1.35); subshot("v101b_done", 115.20, az=-34, z=1.05); subshot("v102b_greatest", 116.84, az=32, z=1.1); subshot("v103b_nice", 118.32, az=-20, z=1.15)
 subshot("v103c_nice", 119.00, az=18, z=1.0); subshot("v104b_calls", 120.48, az=24, z=1.0); subshot("v105b_loop", 121.98, first=True, az=26, z=.88)
 # the pace pass (about 100 cuts a minute): one more angle inside every shot that ran longer than about 0.9 s, on a word start or just after a number lands. Calm beats (the first grader, "nobody had ever told me", the giggle) keep their length
-subshot("v02b_machine", 2.06, az=-20, z=1.15); subshot("v13c_class", 13.62, z=1.2); subshot("v15b_glue", 15.64, az=18, z=1.2); subshot("v17b_dad", 17.50, az=-22, z=1.08); subshot("v19c_cat", 19.76, z=1.2)
+subshot("v02b_machine", 2.06, az=-20, z=1.15); subshot("v13c_class", 13.62, z=.95, dh=-1.2); subshot("v15b_glue", 15.64, az=18, z=1.2); subshot("v17b_dad", 17.50, az=14, z=1.0); subshot("v19c_cat", 19.76, z=.92, az=8)
 subshot("v20b_hench", 20.70, az=20, z=1.15); subshot("v21b_kit", 21.84, az=-22, z=1.08); subshot("v24b_try", 25.68, az=20, z=1.1); subshot("v25b_giggle", 26.62, az=-18, z=1.12); subshot("v26b_card", 27.76, az=18, z=1.1)
-subshot("v27d_welcome", 28.62, az=16, z=1.1); subshot("v28b_worst", 30.82, az=-20, z=1.15); subshot("v30b_every", 33.22, az=22, z=1.05)
+subshot("v27d_welcome", 28.62, az=16, z=1.1); subshot("v28b_worst", 30.82, az=-20, z=1.15); subshot("v30b_every", 33.22, az=-14, z=1.0)
 subshot("v42b_500", 46.84, az=-20, z=1.12); subshot("v43b_wed", 47.88, az=24, z=1.05); subshot("v44b_all", 48.98, az=-24, z=1.05); subshot("v48b_thu", 51.94, az=22, z=1.08); subshot("v50b_herodog", 54.12, az=-22, z=1.1)
 subshot("v52b_350", 57.10, az=20, z=1.12); subshot("v52c_350", 57.52, az=-16, z=1.0); subshot("v55b_nothing", 60.40, az=-20, z=1.1); subshot("v56c_low", 61.46, az=22, z=1.05); subshot("v57b_300", 63.10, az=-18, z=1.12); subshot("v58b_lunch", 64.00, az=20, z=1.1)
-subshot("v61b_A", 66.90, az=-20, z=1.1); subshot("v63b_danger", 69.60, az=18, z=1.12); subshot("v65c_poster", 71.88, az=-14, z=1.05); subshot("v67c_hall", 75.40, az=-24, z=1.05); subshot("v70b_pack", 78.30, az=-22, z=1.05)
-subshot("v72b_nothing", 80.28, az=20, z=1.1); subshot("v73c_hi", 81.30, az=-20, z=1.05); subshot("v82b_gotit", 92.64, az=22, z=1.1); subshot("v84b_mean", 95.56, az=-22, z=1.1); subshot("v85b_scary", 96.48, az=22, z=1.08)
+subshot("v61b_A", 66.90, az=-20, z=1.1); subshot("v63b_danger", 69.60, az=14, z=1.0); subshot("v65c_poster", 71.88, az=-14, z=1.05); subshot("v67c_hall", 75.40, az=-24, z=1.05); subshot("v70b_pack", 78.30, az=-22, z=1.05)
+subshot("v72b_nothing", 80.28, az=20, z=1.1); subshot("v73c_hi", 81.30, z=1.12); subshot("v82b_gotit", 92.64, az=22, z=1.03); subshot("v84b_mean", 95.56, az=-16, z=.9); subshot("v85b_scary", 96.48, az=22, z=1.08)
 subshot("v86b_me", 97.40, az=-20, z=1.12); subshot("v88b_top", 99.78, az=20, z=1.08); subshot("v92b_catcape", 103.78, az=-20, z=1.1); subshot("v93b_laugh", 104.74, az=22, z=1.1); subshot("v95c_evil", 107.86, az=-20, z=1.1)
 subshot("v96b_cut", 109.06, az=22, z=1.05); subshot("v98b_back", 110.60, az=-24, z=1.05); subshot("v99c_mind", 111.78, az=20, z=1.05); subshot("v100b_299", 113.62, az=-20, z=1.12); subshot("v100c_299", 114.14, az=18, z=1.0)
 subshot("v102c_greatest", 116.26, az=-22, z=1.08); subshot("v102d_greatest", 117.28, z=1.2); subshot("v104c_calls", 120.84, z=1.15)

@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy, numpy as np
 from mathutils import Vector as V, noise
 from PIL import Image, ImageDraw
-import film as F, cast, powers
+import film as F, cast, powers, soft_hair
 from film import M, box, cyl, blob, light, aim, house, tree, text, mesh, link, ez, back, keyed, walk, run, alive, mixp
 # ================================================================= the cast (new entries only; never edit the ones in cast.py)
 cast.CAST.update({
@@ -43,6 +43,11 @@ cast.CAST.update({
  "captain": dict(skin="#e8b890", hair=("#8a6020", "#d0a040", "#f4d880"), style="short", cloth="#f4f6fa", cloth2="#dfe3ea", glow="#f2b830", glow2="#fff0b0", legs="#2f6fd0"),
 })
 cast.CAST["kid2"] = dict(cast.CAST["kid2"], skin="#ecbf98")  # (this film only, in memory: the fire kid's skin a shade warmer; cast.py itself is untouched)
+_T = soft_hair.TINT  # hair for the series (soft_hair.py styles and colours; a 4th colour = streaks). This film only, in memory; Milo, his parents, granny, Dustin, cop1, big3, crook1 and the principal keep theirs
+HAIR = dict(skye=("pony", _T["black"] + ("#4fb0ff",)), kid2=("spiky", _T["red"]), curly=("afro", _T["silver"]), june=("puffs", _T["black"] + ("#ffd23a",)), finn=("swoop", _T["green"]), junie=("waves", _T["blue"]), ben=("swoop", _T["copper"]), sam=("spiky", _T["blonde"]),
+            tiny=("hawk", _T["copper"]), brick=("hawk", _T["black"] + ("#ff4a3a",)), big1=("swoop", _T["purple"]), big2=("afro", _T["black"]), teacher=("bob", _T["teal"]), numberone=("swoop", _T["silver"]), captain=("swoop", _T["blonde"]), cop2=("short", None),
+            crook2=("afro", _T["black"]), crook3=("hawk", _T["green"]), pedA=("spiky", _T["blonde"]), pedB=("afro", _T["copper"]), pedC=("braids", _T["brown"] + ("#ffc04a",)), pedD=("buns", _T["purple"]))
+for _k, (_s, _c) in HAIR.items(): cast.CAST[_k] = dict(cast.CAST[_k], style=_s, **({"hair": _c} if _c else {}))
 SCALE = dict(vmilo=.86, skye=.86, dustin=.86, tiny=.6, big1=1.0, big2=1.03, big3=.98, granny=.9, principal=1.06, teacher=1.0, numberone=1.18, brick=1.3, captain=1.2, kid2=.85, curly=.85, junie=.86, finn=.86, ben=.88, june=.86, sam=.86, pedA=1.0, pedB=1.02, pedC=.85, pedD=.86)
 # ---------------------------------------------------------------- costumes: painted over the approved clothes, plus a few stuck-on pieces
 def _stripes(im, part, side):  # jail stripes
@@ -100,7 +105,7 @@ def dress(r):
         if "hair" in o.name.lower() or o.type == "CURVES": o.visible_shadow = False
     r.objs += [o for o in bpy.data.objects if o not in before]
 KIT = dict(crook1=dict(paint=_stripes), crook2=dict(paint=_stripes), crook3=dict(paint=_stripes), cop1=dict(paint=_star, cape=("#d8362e", 1.0, 2.5, .9), power="electric"), cop2=dict(paint=_star, cape=("#d8362e", 1.0, 2.5, .9), power="fire"),
-           granny=dict(glasses=1, bun=1), dustin=dict(gluemouth=1, hero="glue"), skye=dict(hero="water"), kid2=dict(hero="fire"), curly=dict(hero="ice"), june=dict(hero="electric"), finn=dict(hero="leaf"), principal=dict(glasses=1), teacher=dict(glasses=1), numberone=dict(eyes=1), vmilo=dict(optcape=("#15131b", .12, 2.9, 1.0), power="smoke"), captain=dict(paint=_star, cape=("#2f6fd0", .15, 2.9, 1.0), power="water"), junie=dict(hero="leaf"), ben=dict(hero="fire"), sam=dict(hero="ice"))
+           granny=dict(glasses=1, bun=1), dustin=dict(gluemouth=1, hero="glue"), skye=dict(hero="water"), kid2=dict(hero="fire"), curly=dict(hero="ice"), june=dict(hero="electric"), finn=dict(hero="leaf"), principal=dict(glasses=1), teacher=dict(glasses=1), numberone=dict(eyes=1), vmilo=dict(optcape=("#15131b", .12, 2.9, 1.0), power="smoke"), captain=dict(paint=_star, cape=("#2f6fd0", .15, 2.9, 1.0), power="water"), junie=dict(hero="water"), ben=dict(hero="fire"), sam=dict(hero="electric"))
 def pale(r, on=True):
     """'they went white': swap a rig's face + head skin for a pale scared one"""
     if not hasattr(r, "_pale"):
@@ -717,14 +722,16 @@ def subshot(name, at, first=False, **alt):
     CUTS.append((name, at, first, alt))
 def eyedown(dz=1.5): X["eye"].location.z -= dz; [setattr(o.location, "z", z0 - dz) for o, z0 in X["eyeparts"]]  # the machine's eye sinks behind whoever stands in front of it (in the hook it peeked over Milo's hair like a cap)
 ARC = 9.0  # every camera also swings this many degrees round its subject over the shot (left in one shot, right in the next): the background slides behind the face
+ARCS = dict(corr=15.0, lunch=15.0, bed=14.0, town=11.0, school=11.0); TRAVELS = dict(corr=3.3, lunch=3.3, bed=3.2)  # (the sets that measured too still get a wider swing and a longer travel)
 TRAVEL = 2.6  # push() starts this many times farther from its end position than the shot asked: cameras travel, they do not only drift (a shot can pass tr=1)
-def cam(t, keys, tgt=None, shake=.025, linear=False, dof=None, roll=0, fstop=None, zoom=(), hit=(), whip=None, out=None):
+def cam(t, keys, tgt=None, shake=.025, linear=False, dof=None, roll=0, fstop=None, zoom=(), hit=(), whip=None, out=None, arc=None):
     """keys: [(t, loc, target, lens)].  zoom=[(t0, amount)]: a crash zoom (the lens jumps by `amount` with an overshoot, and stays); hit=[(t0, amp)]: an impact shake that dies out;
     whip=(dx, dy, dz): the shot starts off its subject by this much and whips onto it in 0.2 s; out=(dx, dy, dz): it whips away over its last 0.12 s"""
     f = (lambda k: max(0, min(1, k))) if linear else ez; c = R["cam"]; loc = V(keyed([(k[0], k[1]) for k in keys], t, f)); tg = V(tgt) if tgt is not None else V(keyed([(k[0], k[2]) for k in keys], t, f)); ln = keyed([(k[0], k[3]) for k in keys], t, f)
     for t0, amt in zoom:
         if t >= t0: ln *= 1 + amt * back((t - t0) / .2)
-    if ARC and keys[-1][0] > 0: d = loc - tg; az = math.radians(ARC * (min(1, t / keys[-1][0]) - .5) * (1 if int((X.get("abs", 0) - t) * 7) % 2 else -1)); c_, s_ = math.cos(az), math.sin(az); loc = tg + V((d.x * c_ - d.y * s_, d.x * s_ + d.y * c_, d.z))
+    arc = X.get("arc", ARC) if arc is None else arc
+    if arc and keys[-1][0] > 0: d = loc - tg; az = math.radians(arc * (min(1, t / keys[-1][0]) - .5) * (1 if int((X.get("abs", 0) - t) * 7) % 2 else -1)); c_, s_ = math.cos(az), math.sin(az); loc = tg + V((d.x * c_ - d.y * s_, d.x * s_ + d.y * c_, d.z))
     A_ = X.get("alt")
     if A_: d = loc - tg; az = math.radians(A_.get("az", 0)); c_, s_ = math.cos(az), math.sin(az); loc = tg + V((d.x * c_ - d.y * s_, d.x * s_ + d.y * c_, d.z)) * A_.get("dist", 1.0) + V((0, 0, A_.get("dh", 0.0))); loc.z = max(.6, loc.z); tg = tg + V(A_.get("dt", (0, 0, 0))); ln *= A_.get("z", 1.0)
     j = lambda s: noise.noise((t * 1.4, s, 0)) * 2; loc += V((j(1), j(2), j(3))) * shake; tg += V((j(4), j(5), j(6))) * shake
@@ -734,7 +741,7 @@ def cam(t, keys, tgt=None, shake=.025, linear=False, dof=None, roll=0, fstop=Non
     if out is not None: w = ez((t - keys[-1][0] + .12) / .12) ** 2; tg += V(out) * w; loc += V(out) * w * .25
     aim(c, loc, tg); c.rotation_euler.rotate_axis("Z", math.radians(roll + j(7) * shake * 14)); c.data.lens = ln; c.data.dof.focus_distance = dof or (tg - loc).length; X["tg"] = tg; X["loc"] = loc; X["wide"] = (tg - loc).length * 18 / ln > 4.4
     if fstop: c.data.dof.aperture_fstop = fstop
-def push(t, T, a, b, tg, l0, l1=None, tg2=None, tr=None, **k): a = tuple(V(b) + (V(a) - V(b)) * (TRAVEL if tr is None else tr)); cam(t, [(0, a, tg, l0), (T, b, tg2 or tg, l1 or l0)], **k)
+def push(t, T, a, b, tg, l0, l1=None, tg2=None, tr=None, **k): a = tuple(V(b) + (V(a) - V(b)) * (X.get("trav", TRAVEL) if tr is None else tr)); cam(t, [(0, a, tg, l0), (T, b, tg2 or tg, l1 or l0)], **k)
 def use(n): F.COL[n].hide_render = False; return X.get(n)
 def at(e, loc, rot=(0, 0, 0), s=1): e.location = loc; e.rotation_euler = [math.radians(a) for a in rot]; e.scale = (s,) * 3 if not hasattr(s, "__len__") else s; return e
 def hp(r, p): X.get("pre") or bpy.context.view_layer.update(); return r.head.matrix_world @ V(p)  # a point in character space on the head -> world
@@ -816,7 +823,7 @@ def film(shots_file, END, out="out/villain"):
     sc.render.engine = "BLENDER_EEVEE"; e = sc.eevee; e.taa_render_samples = A.samples; e.use_raytracing = False; e.use_shadows = True; e.shadow_ray_count = 1; e.shadow_step_count = 4; e.shadow_resolution_scale = .6 if A.scale < .5 else 1; e.use_fast_gi = True; sc.view_settings.view_transform = "Standard"; sc.render.resolution_x = int(1080 * A.scale); sc.render.resolution_y = int(1920 * A.scale); sc.render.image_settings.file_format = "JPEG"; sc.render.image_settings.quality = 96; print(f"BUILT {time.time() - T0:.0f}s", flush=True)
     EACH = G.get("EACH")
     def reset(s, a):
-        X["key"] = X["rimk"] = 1; X["side"] = -1; X["abs"] = a; X["badges"] = []; X["mood2"] = None; X["fxq"] = []; X["fxn"] = {}; X["wide"] = False; X["wind"] = 0; X["alt"] = None  # (a shot may set X["wind"], degrees, to blow a cape back)
+        X["arc"] = ARCS.get(s["set"], ARC); X["trav"] = TRAVELS.get(s["set"], TRAVEL); X["key"] = X["rimk"] = 1; X["side"] = -1; X["abs"] = a; X["badges"] = []; X["mood2"] = None; X["fxq"] = []; X["fxn"] = {}; X["wide"] = False; X["wind"] = 0; X["alt"] = None  # (a shot may set X["wind"], degrees, to blow a cape back)
         if X.get("pre"): return  # (the look-back passes pose nothing, so there is nothing to put back)
         for n_, c in F.COL.items(): c.hide_render = n_ in PROPS or n_ == "fx" or (n_ in SETS and n_ != s["set"])
         for q in RIGS:

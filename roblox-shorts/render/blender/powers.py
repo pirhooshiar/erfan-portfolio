@@ -239,20 +239,20 @@ def animate(r, t, level=1.0, pop=9.0, cloak=False):
         for i, o in enumerate(P["blobs"]): a = t * .7 + i * tau / 6; R = 1.75 + .25 * math.sin(t * 1.3 + i * 2.1); w = 1 + .35 * math.sin(t * 3.1 + i * 1.9); o.location = (R * math.cos(a), R * math.sin(a), .5 + .5 * i + .3 * math.sin(t * 1.6 + i)); o.scale = (1 / w ** .5, 1 / w ** .5, w); o.rotation_euler.z = a
         for j, (o, e, q_) in enumerate(P["drips"]): _up(o.parent, e, r.body); f = (t * (.5 + .08 * q_) + j * .37) % 1; ln = .3 + 2.3 * f ** 1.5 if f < .82 else .3 + 2.3 * .82 ** 1.5 * (1 - (f - .82) / .18); o.scale = (1.15 - .5 * f, 1.15 - .5 * f, ln * 3.2); o.location = (0, 0, -.2 - ln * .45)  # it stretches down slowly, then snaps back
         hl, hr = _fist(r, r.aL, 1), _fist(r, r.aR, -1); wob = lambda i: .22 + .1 * math.sin(t * 2.6 + i * 1.7)  # long strings: each hand to its hip and to the chest, and one from hand to hand; they sag and wobble
-        for i, (a_, b_) in enumerate(((hl, (.8, -.5, 2.3)), (hr, (-.8, -.5, 2.3)), (hl, (.3, -.52, 3.3)), (hr, (-.3, -.52, 3.3)), (hl, hr if max(hl.z, hr.z) < 3.5 else hl), (hl, (1.25, -.1, .1)), (hr, (-1.25, -.1, .1)))): _stretch(P["str"][i], a_, b_, (wob(i) * (2.2 if i == 4 else 1)) if i < 5 else -.25 - .1 * math.sin(t * 2.1 + i), .2 if i < 4 else .17)
+        for i, (a_, b_) in enumerate(((hl, (.8, -.5, 2.3)), (hr, (-.8, -.5, 2.3)), (hl, (.3, -.52, 3.3)), (hr, (-.3, -.52, 3.3)), (hl, hr if max(hl.z, hr.z) < 3.5 else hl), (hl, (1.25, -.1, .1)), (hr, (-1.25, -.1, .1)))): _stretch(P["str"][i], a_, b_, (wob(i) * (2.2 if i == 4 else 1)) if i < 5 else -.25 - .1 * math.sin(t * 2.1 + i), .2 if i < 4 else .17 if i == 4 else .09)
         P["pud"].location = (0, .1, .07); w = 1 + .08 * math.sin(t * 2.2); P["pud"].scale = (1.6 * w, 1.35 / w, .09)
     elif k == "smoke":
         lv = max(0.0, min(7.0, level)); N = len(P["puffs"]); full = cloak and lv >= 6.5; show = 0 if lv <= 0 else 1 if lv < 1.5 else N if full else min(N, int(8 + (lv - 2) * 13)); top = .5 + .5 * lv  # 1 puff, then 8, 21, 34, 47, 60, 73; all 120 for the cloak
         th = math.atan2(2.5, 3.0)
         for i, o in enumerate(P["puffs"]):
             if i >= show: o.scale = (0, 0, 0); continue
-            g = random.Random(i * 13 + 5); q = g.uniform(.8, 1.25); o.rotation_euler = (.3 * math.sin(t * .7 + i), .3 * math.cos(t * .6 + i), t * (.9 if i % 2 else -1.1) + i)
+            g = random.Random(i * 13 + 5); q = g.uniform(.65, 1.45); jr, jz = g.uniform(-.28, .28), g.uniform(-.22, .22); o.rotation_euler = (.3 * math.sin(t * .7 + i), .3 * math.cos(t * .6 + i), t * (.9 if i % 2 else -1.1) + i)
             if lv < 1.5: f = (t / 2.4) % 1; o.location = (1.45 + .1 * math.sin(t * 2.2), .4, 4.25 + .4 * f); o.scale = (.2 * kick * (.6 + .4 * math.sin(math.pi * f) ** .5),) * 3; continue  # one tiny sad puff by his shoulder: it sighs up and comes back
             u = (i / show + t * .12) % 1  # every puff travels the same road: a spiral that starts at his feet and winds up round him ...
             if full and u > .6:  # ... and streams off both shoulders in long streaks, up, out and back, like a cloak in the wind
                 w = (u - .6) / .4; sx = 1 if i % 2 else -1; k_ = kick * q * (.3 - .16 * w) * math.sin(math.pi / 2 * min(1, (1 - w) * 3 + .04)) ** .5
                 o.location = (sx * (1.45 + 3.0 * w + .2 * math.sin(t * 1.7 + i)), .7 + 1.8 * w, 3.85 + 2.5 * w ** .9 + .22 * math.sin(t * 1.3 + i * .7)); o.rotation_euler = (0, -sx * th, 0); o.scale = (1.9 * k_, .85 * k_, .85 * k_); continue
-            w = u / .6 if full else u; a = (i % 2) * math.pi + tau * 1.5 * w - t * .5; R = 1.3 + .45 * w + .1 * math.sin(t * 1.5 + i); z = .2 + (3.6 if full else top) * w; x, y = R * math.cos(a), R * math.sin(a)
+            w = u / .6 if full else u; a = (i % 2) * math.pi + tau * 1.5 * w - t * .5; R = 1.3 + .45 * w + .1 * math.sin(t * 1.5 + i) + jr; z = max(.15, .2 + (3.6 if full else top) * w + jz); x, y = R * math.cos(a), R * math.sin(a)
             if z > 2.0 and y < .35: y = .35 + (.35 - y) * .4  # (his chest and face stay clear: above the belt the spiral folds round behind him)
             o.location = (x, y, z); o.scale = (kick * q * (.2 + .03 * lv ** .5) * math.sin(math.pi / 2 * min(1, w * 6 + .05)) ** .5 * (1 if full else math.sin(math.pi / 2 * min(1, (1 - w) * 4 + .05)) ** .5),) * 3
         c = P["cat"]; on = 1.0 if full else 0.0; c.scale = (on * 1.8 * kick * (1 + .05 * math.sin(t * 2.3)),) * 3; c.location = (-2.9 + .15 * math.sin(t * 1.1), 1.2, 6.1 + .22 * math.sin(t * 1.7)); c.rotation_euler = (0, .1 * math.sin(t * 1.3), .22 + .1 * math.sin(t * .9))
