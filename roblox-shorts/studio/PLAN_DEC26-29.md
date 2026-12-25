@@ -143,3 +143,8 @@ Owner asked for a SERIES in one genre. Proposal: "My Villain" (kid + hopeless vi
 | Mon Dec 28 | Ranked Villain Ep 3 | open |
 The separate 3-round challenge and its results video are dropped. Open slots: only free options are the finished stories the owner set aside (Lightest House, Role); credits after the four renders are about 28, not enough for another story.
 Needs from owner: who won Chickens and NOOB (a screen recording of the comments is enough, I count).
+
+**Length rule (owner, Dec 25): stories run OVER 2 minutes.** Ranked Villain rewritten: Ep 1 = 122.5 s, Ep 2 = 124.1 s (both voiced, word-checked), Ep 3 = 547 words (about 2:05, not voiced). Sneeze remake stays 1:51 (already voiced and building).
+**Blockers found Dec 25 06:17 UTC:**
+1. ElevenLabs quota is used up: 130,507 of 130,735 characters, resets Jan 13 2027, extension is switched off on the account. Ep 3's long voice needs 1,365 credits; the Final Results voice needs about 300. Only the owner can add quota (ElevenLabs account settings).
+2. Higgsfield credits: about 186. Sneeze 54 + Ep 1 about 60 + Ep 2 about 61 = 175. Ep 3 at 2 minutes needs about 60 more (about 50 short), or half that at 30 fps.
