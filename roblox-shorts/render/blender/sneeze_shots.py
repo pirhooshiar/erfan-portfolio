@@ -13,14 +13,14 @@ def pp(t, x, y, rot, pose=None, face="neutral", wand=None, **k):
     r = act("pip", x, y, rot, t, pose, face, **k); capefx(r, t)
     if wand: hold("wand", r, wand, 1.6, (180, 0, 0))
     return r
-def sn(who, x, y, rot, t, ts, pose=None, face="neutral", pi=0, z=0, ps=1.0, f2="achoo", f1="tickle", scale=None, ex=False, g=None, arms=1.0):
+def sn(who, x, y, rot, t, ts, pose=None, face="neutral", pi=0, z=0, ps=1.0, f2="achoo", f1="tickle", scale=None, ex=False, g=None, arms=1.0, back_=42):
     """somebody sneezes at ts and is gone in a puff; returns the rig while they are still there"""
-    k = SCALE.get(who, 1) if scale is None else scale; puff(pi, t, ts + .03, (x, y, z + 3.3 * k), ps * k)
+    k = SCALE.get(who, 1) if scale is None else scale; puff(pi, t, ts, (x, y, z + 3.3 * k), ps * k, col=power(who), hold=VAN); aura(pi % 2, t, ts, (x, y, z), k, power(who))  # the trail builds with each gasp, then the burst in their own colours
     if gone(t, ts): return None
-    p, f = sneeze(t, ts, gmix(keyed(pose, t) if isinstance(pose, list) else (pose or {}), g) if g else pose, face, f2, f1, arms=arms); return (ext if ex else act)(who, x, y, rot, t, p, f, z=z, scale=scale, live=False)
+    p, f = sneeze(t, ts, gmix(keyed(pose, t) if isinstance(pose, list) else (pose or {}), g) if g else pose, face, f2, f1, arms=arms, back_=back_); return (ext if ex else act)(who, x, y, rot, t, p, f, z=z, scale=scale, live=False)
 def arrive(who, x, y, rot, t, t0, pose=None, face="scared", pi=1, z=0, scale=None, ex=False, ps=1.0, g=None, land=1.0, legs=True, drop=.8):
     """somebody pops out of a puff at t0, drops in from `drop` above (arms already windmilling) and lands off balance (land = how much; legs=False for somebody who lands sitting)"""
-    k = SCALE.get(who, 1) if scale is None else scale; puff(pi, t, t0, (x, y, z + 3.2 * k), ps * k, .6, drift=(0, 0, .3)); q = pop(t, t0); u = max(0, min(1, (t - t0 - .04) / .14)) if drop else 1
+    k = SCALE.get(who, 1) if scale is None else scale; puff(pi, t, t0, (x, y, z + 3.2 * k), ps * k, .6, drift=(0, 0, .3), col=power(who), flat=True); q = pop(t, t0); u = max(0, min(1, (t - t0 - .04) / .14)) if drop else 1
     return (ext if ex else act)(who, x, y, rot, t, pose, face, z=z + drop * k * (1 - u * u), scale=k * q, g=[g, {"sq": 1 + .1 * (1 - u)}, stumble(t, t0 + (.18 if drop else .1), land, legs, .14 if drop else 0)]) if q > 0 else None
 def gary(t, rot=-78, neck=10, head=(0, 0, 0), **k): return G.set(GAR[0], GAR[1], rot, t, neck=neck, head=head, **k)
 def gspit(t, ts, r, n=1):
@@ -84,12 +84,12 @@ def folks(t, mode="sit", dad=True, on=0, lk=0):
 def seated(t, pose=None, face="neutral", **k): return mx(t, *MAXSEAT, 180, dict(dict(MSIT, aL=(46, 8, 0), aR=(46, 8, 0)), **(pose or {})), face, z=MZ, **k)  # MSIT: Max is always seen from the front, so his feet point down, not soles-first at the lens
 # ================================================================= HOOK: frame 1 is the climax face, bright and flat-lit. The same shot comes back at the climax and closes the loop.
 def hook(t, T):
-    k = .6 + .8 * t; crowd(t, "quiet", rows=3); p, f = sneeze(t, T + .2, dict(MSIT, head=(-5, 0, 0), lean=(-3, 0, 0), aL=(52, 12, 0), aR=(52, 12, 0)), "wide", "achoo2", "wide"); r = seated(t, p, f, live=False, g=[tremble(t, k), breathe(t, 1.2, 13), {"aL": (6 * k, 4 * k, 0), "aR": (6 * k, 4 * k, 0)}])  # (the wind-up of the ACHOO that lands 0.2 s into the next shot starts here: head back, chest up, arms rising); stick("sweat", r, (0, 0, -.5 * (t % .5))); X["key"] = 1.5; X["rimk"] = .8  # he shakes harder and harder, the chest pumps, the fists come up, sweat runs
+    k = .6 + .8 * t; crowd(t, "quiet", rows=3); p, f = sneeze(t, T + .2, dict(MSIT, head=(-5, 0, 0), lean=(-3, 0, 0), aL=(52, 12, 0), aR=(52, 12, 0)), "wide", "achoo2", "wide", back_=20); r = seated(t, p, f, live=False, g=[tremble(t, k), breathe(t, 1.2, 13), {"aL": (6 * k, 4 * k, 0), "aR": (6 * k, 4 * k, 0)}]); aura(0, t, T + .2, (MAXSEAT[0], MAXSEAT[1], MZ), SCALE.get("max", 1), rad=3.0); X["key"] = .85; X["rimk"] = .8  # the wind-up of the ACHOO that lands 0.2 s into the next shot starts here: head back, chest up, arms rising, the trail round him brighter with each gasp. He shakes harder and harder. (Key low: with his face tipped up to the ceiling lights a full key burns the skin pale)
     cu(t, T, *MAXSEAT, MZ, d=3.5, lens=40, a=186, push_=.3, h=4.5, shake=.01 + .02 * t, crash=[(.62, .06)])  # face first: eye level, the head ~38 % of the frame, eyes wide open, holding in the sneeze
 shot("a00_hook", 0.0, "gym", "gym")(hook)
 @shot("a01_achoo", 0.98, "gym", "gym")
 def _(t, T):
-    crowd(t, "gasp", rows=3, on=.24); folks(t, "gasp", on=.24); sn("max", *MAXSEAT, 180, t, .2, dict(MSIT, aL=(52, 12, 0), aR=(52, 12, 0)), "wide", 0, MZ, 1.25, "achoo2", "wide"); X["key"] = 1.6
+    crowd(t, "gasp", rows=3, on=.24); folks(t, "gasp", on=.24); sn("max", *MAXSEAT, 180, t, .2, dict(MSIT, head=(-5, 0, 0), lean=(-3, 0, 0), aL=(52, 12, 0), aR=(52, 12, 0)), "wide", 0, MZ, 1.25, "achoo2", "wide", back_=20); X["key"] = .85
     cu(t, T, *MAXSEAT, MZ, d=5.6, lens=36, a=174, push_=-.5, shake=.02, hit=[(.2, .12)], crash=[(.2, -.08)])
 @shot("a02_chair", 1.54, "gym", "gym")
 def _(t, T):
@@ -119,7 +119,7 @@ def _(t, T):
     r = sn("max", *YARD, 0, t, ts, P(t), [(0, "smile"), (.3, "grin")], arms=0, g=B(t)); e = use("sandwich")
     if r: h = (r.hand("L") + r.hand("R")) / 2; at(e, (h.x, h.y - .1, h.z + .05), (-14, 0, 0))
     else:  # the sandwich hangs a moment exactly where his hands last were, then drops on the plate and bounces
-        q = ts + .049; r0 = act("max", *YARD, 0, q, sneeze(q, ts, P(q), "smile", arms=0)[0], "smile", live=False); h = (r0.hand("L") + r0.hand("R")) / 2; r0.show(False); z0 = h.z + .05
+        q = ts + VAN - .001; r0 = act("max", *YARD, 0, q, sneeze(q, ts, P(q), "smile", arms=0)[0], "smile", live=False); h = (r0.hand("L") + r0.hand("R")) / 2; r0.show(False); z0 = h.z + .05
         f = min(1, max(0, (t - ts - .16) / .3)); z = z0 + (2.68 - z0) * f * f + (.16 * abs(sin((t - ts - .46) * 14)) * math.exp(-(t - ts - .46) * 6) if f >= 1 else 0); at(e, (h.x + (YARD[0] - h.x) * f, h.y - .1 + (.3 - h.y + .1) * f, z), (-14 * (1 - f), 0, 20 * f))
     cam(t, [(0, (-3.9, -4.6, 3.9), (-4.6, 2.2, 3.7), 34), (1.0, (-4.0, -4.2, 3.9), (-4.6, 2.0, 3.6), 34), (T, (-4.2, -3.4, 3.7), (-4.6, .6, 2.9), 38)], hit=[(1.0, .08), (1.46, .05)])
 @shot("a08_problem", 7.92)
@@ -301,7 +301,7 @@ def _(t, T): sn("kid2", KX, KY, 196, t, .5, dict(aL=(50, 30, 0), aR=(50, 30, 0),
 def _(t, T): mx(t, *GATE, 0, dict(head=(-2, 0, -5), lean=(4, 0, 0)), "sly", g=[point(t, .03, "R", 88, -8), talk(t, BEAT["a54"], 5, "aR")]); cu(t, T, *GATE, d=6.3, lens=40, a=10, push_=.3, dz=.4, tx=.5, crash=[(0, .08)])
 @shot("a55_cant", 54.20)
 def _(t, T):
-    ext("kid2", TRX + .2, TRY - .6, 190, t, dict(SIT, aL=(60, 40, 0), aR=(60, 40, 0), head=(10, 0, 0)), "worried", z=8.7, g=[{"lL": (16 * sin(t * 13), 0, 0), "lR": (-16 * sin(t * 13), 0, 0)}, noway(t, .1, 2, 12, .2)]); sight(t, (TRX, TRY, 30), LMP, 1); puff(1, t + .4, 0, (TRX, TRY - .4, 12.2), .9)  # he lands in the tree next to the lamp
+    ext("kid2", TRX + .2, TRY - .6, 190, t, dict(SIT, aL=(60, 40, 0), aR=(60, 40, 0), head=(10, 0, 0)), "worried", z=8.7, g=[{"lL": (16 * sin(t * 13), 0, 0), "lR": (-16 * sin(t * 13), 0, 0)}, noway(t, .1, 2, 12, .2)]); sight(t, (TRX, TRY, 30), LMP, 1); puff(1, t + .4, 0, (TRX, TRY - .4, 12.2), .9, col=power("kid2"))  # he lands in the tree next to the lamp
     push(t, T, (22.1, -4.6, 3.6), (22.3, -5.4, 3.8), (23.6, -16.2, 9.7), 36, hit=[(0, .1)]); R["cam"].data.dof.aperture_fstop = 4
 @shot("a56_teacher", 54.78)
 def _(t, T): mx(t, *GATE, 0, dict(head=(-6, 0, 7)), [(0, "neutral+u"), (.5, "sly")], g=[hips(t, .0), ({"aR": (150, 6, 0)}, go(t, .5, .14)), {"head": (0, 0, -7 * ez((t - .5) / .1))}]); cu(t, T, *GATE, d=4.7, lens=44, a=-12, push_=.4)
@@ -367,8 +367,10 @@ def _(t, T):
     cu(t, T, *MAXSEAT, MZ, d=6.3, lens=38, a=186, push_=-.4, tx=1.05, h=4.5)
 @shot("a77_first", 76.36, "gym", "gym")
 def _(t, T): crowd(t, rows=3); seated(t, dict(head=(-4, 0, 5), aL=(70, 30, 0), aR=(70, 30, 0)), "grin", g=[{"aL": (12 * sin(t * 15), 0, 0), "aR": (12 * sin(t * 15 + 1), 0, 0)}, seatbounce(t, 10, .07)]); cu(t, T, *MAXSEAT, MZ, d=3.9, lens=42, a=168, push_=.3, crash=[(.48, .07)])
-STAGE_EXP = -1.0  # whoever stands on the stage faces the house lights: one stop down keeps skin peach instead of burning to pale yellow
-def stage(t, face="neutral", pose=None, x=P1[0], y=P1[1], rot=0, wand="L", lid=0, **k): X["lid"].rotation_euler = (rad(-lid), 0, 0); sc.view_settings.exposure = STAGE_EXP; return pp(t, x, y, rot, pose, face, wand, z=SZ, **k)
+STAGE_EXP = -.5  # whoever stands on the stage faces the house lights: half a stop down (and softer front spots) keeps skin peach instead of burning to pale yellow
+FANS = dict(b0="cheer", a89="cheer")  # how the heads in the foreground move, by shot name (default: quiet)
+def fg(t): n = X["name"]; m = FANS.get(n[:3], FANS.get(n[:2], "quiet")); X["post"].append(lambda: fans(t, m))
+def stage(t, face="neutral", pose=None, x=P1[0], y=P1[1], rot=0, wand="L", lid=0, **k): X["lid"].rotation_euler = (rad(-lid), 0, 0); sc.view_settings.exposure = STAGE_EXP; fg(t); return pp(t, x, y, rot, pose, face, wand, z=SZ, **k)
 @shot("a78_saw", 77.12, "gym", "gym")
 def _(t, T): stage(t, [(0, "neutral+l"), (.22, "neutral"), (.4, "awe")], dict(head=(10, 0, 0), aL=(30, 10, 0)), -1.5, 4.5, g=[look(t, [(0, 24), (.16, 24), (.3, -16)]), dtake(t, .36, -6), jump(t, .56, .2, .2, arms=0)]); push(t, T, (-2.2, -6.6, 4.5), (-2.1, -5.6, 4.6), (-1.5, 4.5, 5.6), 50)
 @shot("a79_smiled", 78.08, "gym", "gym")
@@ -444,7 +446,7 @@ def _(t, T):
 @shot("b01_crazy", 99.70, "gym", "gym")
 def _(t, T): crowd(t, "cheer"); folks(t, "cheer"); confetti(t, 0, -14, 15, 22, 14); push(t, T, (-3, 3.6, 8.6), (-2, 2.2, 7.8), (0, -15, 3.4), 26, shake=.02, whip=2.0, crash=[(0, -.06)]); R["cam"].data.dof.aperture_fstop = 5.6
 def duo(t, fm="happy", fp="happy", pm=None, ppose=None, mrot=-12, prot=12, gm=None, gp=None):  # Max and Pip side by side at the front of the stage, the open box behind them
-    X["lid"].rotation_euler = (rad(-104), 0, 0); sc.view_settings.exposure = STAGE_EXP; at(use("rabbit"), (PBX - .5, PBY - .9, SZ + 2.32), (0, 0, -20)); return mx(t, 3.3, 3.0, mrot, pm, fm, z=SZ, g=gm), pp(t, -.2, 3.0, prot, ppose, fp, z=SZ, g=gp)
+    X["lid"].rotation_euler = (rad(-104), 0, 0); sc.view_settings.exposure = STAGE_EXP; fg(t); at(use("rabbit"), (PBX - .5, PBY - .9, SZ + 2.32), (0, 0, -20)); return mx(t, 3.3, 3.0, mrot, pm, fm, z=SZ, g=gm), pp(t, -.2, 3.0, prot, ppose, fp, z=SZ, g=gp)
 @shot("b02_best", 101.00, "gym", "gym")
 def _(t, T):
     k = ov(t / .3); j = ez((t - .8) / .45); X["lid"].rotation_euler = (rad(-104), 0, 0); sc.view_settings.exposure = STAGE_EXP; confetti(t, 2, 7.0, 14, 9, 3); x, y = PBX + (3.3 - PBX) * j, PBY + (3.0 - PBY) * j; z = SZ + .42 * (1 - j) - 1.6 * (1 - k) + 2.6 * sin(math.pi * j)  # he pops up out of the box, then jumps down beside Pip

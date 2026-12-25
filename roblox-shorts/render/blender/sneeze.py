@@ -25,7 +25,17 @@ def _pose(r, who, t, pose, face, live, seed, g=None):
     r.face(k)
 def act(who, x, y, rot, t, pose=None, face="neutral", z=0, scale=None, live=True, seed=None, g=None):
     """place a main rig (feet at z, facing -y at rot 0). g: gestures from sneeze_motion.py laid over the pose"""
-    r = R[who]; r.show(True); _pose(r, who, t, pose, face, live, seed, g); r.place(x, y, rot, z, SCALE.get(who, 1) if scale is None else scale); return r
+    r = R[who]; r.show(True); _pose(r, who, t, pose, face, live, seed, g); k = SCALE.get(who, 1) if scale is None else scale; r.place(x, y, rot, z, k); eyesafe(r, who, x, y, z + r.p.get("dz", 0), rot, k); return r
+def eyesafe(r, who, x, y, z, rot, k):
+    """both eyes stay visible: if the lens looks at this face from in front and from above its own line of sight by more than the fringe allows, the head comes up just enough.
+    (The camera of this very frame is known because every frame's shot code runs twice: see the driver.)"""
+    c = X.get("eye")
+    if c is None: return
+    h = r.p["head"]; l = r.p["lean"]; v = V(c) - V((x, y, z + 4.3 * k)); d = math.hypot(v.x, v.y); a = math.radians(rot + h[1] + l[1])
+    if d < .5 or (v.x * math.sin(a) - v.y * math.cos(a)) / d < .5: return  # seen from the side or from behind: the fringe hides nothing
+    over = math.degrees(math.atan2(v.z, d)) + h[0] + l[0] - EYELIM.get(who, 13)
+    if over > 0: r.neck.rotation_euler[0] = math.radians(h[0] - min(over, 24))
+EYELIM = dict(max=11, pip=6)  # how far from above (degrees) a face can be seen before the hair covers the eyes
 def ext(who, x, y, rot, t, pose=None, face="neutral", z=0, scale=None, live=True, seed=None, i=0, g=None):
     """place copy i of an extra: the source rig is posed at the origin, the copy is an instance of it (every copy of one name shares pose and face)"""
     r = SRC[who]; _pose(r, who, t, pose, face, live, seed, g); r.place(0, 0, 0, 0, 1); e = INST[who][i]; e.instance_collection = FULL[who]; e.location = (x, y, z + r.p.get("dz", 0) * 0); e.rotation_euler = (0, 0, math.radians(rot)); e.scale = (SCALE.get(who, 1) if scale is None else scale,) * 3; return e
@@ -63,18 +73,23 @@ def stick(n, r, p, rot=(0, 0, 0), s=1, part="head"):  # a prop stuck to the head
 def hp(r, p): bpy.context.view_layer.update(); return r.head.matrix_world @ V(p)  # a point in character space on the head -> world
 def bp(r, p): bpy.context.view_layer.update(); return r.body.matrix_world @ V(p)  # a point in body space (shoulders at z 1.8) -> world
 # ---------------- the sneeze: wind-up, ACHOO, a white puff, gone
-def puff(i, t, t0, loc, s=1.0, dur=.78, kind="puff", drift=(.22, 0, 1.0)):
-    """teleport puff number i (0..3) at loc from time t0: it BURSTS (a ring snaps out, the cloud pops, sparks fly), then the cloud drifts off and thins.
+VAN = .07  # how long after the ACHOO the sneezer is still there (the burst opens round them before they are gone)
+def puff(i, t, t0, loc, s=1.0, dur=.78, kind="puff", drift=(.22, 0, 1.0), col=None, flat=False, hold=0):
+    """teleport burst number i (0..3) at loc from time t0, in the sneezer's own power colours (col = (a, b); Max: blue and purple). Just before t0 small pieces spin IN at the waist;
+    at t0 two swirling rings of light snap out and a flash opens BEHIND the sneezer; hold seconds later (when they are gone) chunky sparkles and the pieces fly and a small pale
+    cloud of the same colour drifts off and thins. While the sneezer is still there nothing of the burst is in front of the head.
     kind: puff | dust (a low grey scuff, no sparks, no light) | spark (stars only)"""
-    u = (t - t0) / dur
-    if u < 0 or u >= 1: return False
-    F.COL[f"puff{i}"].hide_render = False; e, parts, sparks, lt, ring = X[f"puff{i}"]; e.location = loc; e.scale = (s,) * 3; e.rotation_euler = (0, 0, i * 1.3); g = 1 - (1 - u) ** 4; dr = V(drift) * u ** 1.4; fl = .35 if kind == "dust" else 1
+    u = (t - t0 - hold) / dur; col = col or POW["max"]
+    if u >= 1 or t - t0 < (-.16 if kind == "puff" else 0): return False
+    F.COL[f"puff{i}"].hide_render = False; e, parts, sparks, lt, ring = X[f"puff{i}"]; e.location = loc; e.scale = (s,) * 3; e.rotation_euler = (0, 0, i * 1.3); pfx(i, t, t0, s, kind, col, flat, hold); lt.data.energy = 0
+    if u < 0: [setattr(o, "scale", (.001,) * 3) for o, d, r in parts]; [setattr(o, "scale", (.001,) * 3) for o, d in sparks]; ring.scale = (.001,) * 3; return True  # the pieces are still spinning in / the sneezer is still there
+    g = 1 - (1 - u) ** 4; dr = V(drift) * u ** 1.4; fl = .35 if kind == "dust" else 1
     for n, (o, d, r) in enumerate(parts):
         o.location = V((d.x, d.y, d.z * fl)) * (.2 + 1.55 * g) + dr * (.5 + .7 * r) + V((.14 * math.sin(u * 7 + n), 0, .1 * math.sin(u * 9 + n * 2))) * u
-        k = r * math.sin(math.pi * min(1, u * 1.4) ** .5) * (1 + .45 * max(0, 1 - u * 7)) * (0 if kind == "spark" else .8 if kind == "dust" else 1); o.scale = (max(k, .001),) * 3
-    for o, d in sparks: o.location = d * (.6 + 3.6 * g) + V((0, 0, -1.2 * u * u)); o.scale = (max(.001, .34 * (1 - u) * min(1, u * 8)) if kind != "dust" else .001,) * 3; o.rotation_euler = (0, u * 5, u * 3)
-    v = min(1, (t - t0) / .22); q = 1 - (1 - v) ** 3; ring.scale = (.5 + 3.0 * q, .5 + 3.0 * q, max(.001, 1 - v)) if kind == "puff" and v < 1 else (.001,) * 3
-    lt.data.energy = 1000 * s * s * max(0, 1 - (t - t0) / .19) if kind == "puff" else 0; return True  # soft: a stronger pulse burns the faces of whoever stands next to the sneezer to blank white
+        k = r * math.sin(math.pi * min(1, u * 1.4) ** .5) * (1 + .45 * max(0, 1 - u * 7)) * (0 if kind == "spark" else .8 if kind == "dust" else .62 * (1 - u) ** .4); o.scale = (max(k, .001),) * 3
+    for o, d in sparks: o.location = d * (.6 + 3.6 * g) + V((0, 0, -1.2 * u * u)); o.scale = (max(.001, (.5 if kind == "puff" else .34) * (1 - u) * min(1, u * 8)) if kind != "dust" else .001,) * 3; o.rotation_euler = (0, u * 5, u * 3)
+    v = min(1, (t - t0 - hold) / .22); q = 1 - (1 - v) ** 3; ring.scale = (.5 + 3.0 * q, .5 + 3.0 * q, max(.001, 1 - v)) if kind == "puff" and v < 1 else (.001,) * 3
+    lt.data.energy = 600 * s * s * max(0, 1 - (t - t0 - hold) / .19) if kind == "puff" else 0; lt.data.color = cast.lin(pale(col[0], .7))[:3]; return True  # soft and nearly white: a stronger or bluer pulse would discolour the faces of whoever stands next to the sneezer
 def sneeze(t, ts, pose=None, face="neutral", f2="achoo", f1="tickle", back_=42, arms=1.0, sniff=.16):
     """acting for a sneeze at ts: (pose, face). Big enough to read on a phone in half a second: a sniff, then the wind-up in three gasps (head far back, chest and shoulders up, both arms
     rising, the mouth opening wider each time), a tremble at the top, the fast snap forward on the CHOO (squash, knees, arms thrown back) and the recoil as the puff bursts; gone a moment
@@ -91,7 +106,7 @@ def sneeze(t, ts, pose=None, face="neutral", f2="achoo", f1="tickle", back_=42, 
     fc = face if isinstance(face, str) else [v for q, v in face if t >= q][-1]
     if f1 != "tickle": return p, (fc if t < w0 else f1 if t < ts - .1 else f2)  # eyes held open (tape, wide): one face all the way up
     return p, (fc if t < w0 - sniff else "worried" if t < w0 else "tickle" if t < ts - .43 else "shout" if t < ts - .11 else f2)  # sniff, lids drop, mouth wide, ACHOO
-def gone(t, ts): return t >= ts + .05
+def gone(t, ts): return t >= ts + VAN
 def pop(t, t0): return 0 if t < t0 + .04 else .55 + .45 * back((t - t0 - .04) / .22)  # scale of somebody arriving out of a puff
 def spit(t, ts, a, b, dur=.17):
     """Gary's spit: a blob from a to b, launched at ts. True once it has landed."""
@@ -276,7 +291,7 @@ SEATS = [(sx * (2.3 + 4.6 * i), -7 - 4.6 * r, max(0, r - 1) * .5) for r in range
 def build_gym():
     """the school gym: the stage is y 0..17 (floor z 2.6), the seats face it (people sit at rot 180), the back wall is y -40"""
     F.CUR[0] = "gym"; random.seed(21); fl = M("#eea244", var=.1, kind="siding", rough=.5); box((0, -20, -.1), (68, 44, .2), fl, bevel=0); boxes([((0, -20, .005), (.3, 40, .012)), ((0, -12, .005), (50, .3, .012)), ((0, -34, .005), (50, .3, .012)), ((-25, -23, .005), (.3, 22, .012)), ((25, -23, .005), (.3, 22, .012))], M("#3f6fb0", rough=.5))
-    wl = M("#ffd24f", var=.05); wb = M("#2f6fe0", var=.06); box((0, -40.2, 10), (68, .4, 20), wl, bevel=0); box((0, -39.96, 2), (68, .1, 4), wb, bevel=0)
+    wl = M("#5ad08c", var=.05); wb = M("#2f6fe0", var=.06); box((0, -40.2, 10), (68, .4, 20), wl, bevel=0); box((0, -39.96, 2), (68, .1, 4), wb, bevel=0)
     for sx in (-1, 1): box((sx * 33.2, -11, 10), (.4, 60, 20), wl, bevel=0); box((sx * 32.96, -11, 2), (.1, 60, 4), wb, bevel=0)
     lit, dark = M("#bfe0ff", emit=1.6, fogon=False), M("#1c2a5c", emit=.25, fogon=False)
     for sx in (-1, 1):
@@ -288,17 +303,17 @@ def build_gym():
     disc((-20, -39.9, 14.2), 1.5, M("#f7f7f2"), (90, 0, 0), .16); disc((-20, -39.8, 14.2), 1.3, M("#2a2d38"), (90, 0, 0), .04); disc((-20, -39.74, 14.2), 1.2, M("#f7f7f2", emit=.3), (90, 0, 0), .04); box((-20, -39.68, 14.7), (.1, .04, 1.0), M("#2a2d38"), bevel=0); box((-19.7, -39.68, 14.2), (.7, .04, .1), M("#2a2d38"), bevel=0)  # the wall clock: seven sharp
     box((20, -39.9, 13.5), (5.2, .2, 2.0), M("#3a8a4a", rough=.5)); text("EXIT", (20, -39.78, 13.5), 1.2, M("#f4fff0", emit=1.2, fogon=False), (90, 0, 180))
     cl = box((0, -11, 20.2), (68, 60, .4), M("#e8dcc4"), bevel=0); cl.visible_shadow = False; [box((x, y, 19.7), (7, 2.2, .3), M("#fff6e0", emit=4, fogon=False), bevel=0) for x in (-18, 0, 18) for y in (-30, -16)]
-    [light("AREA", (x, y, 19.2), 9000, "#fff0d8", 14, (x, y, 0), False) for x in (-14, 14) for y in (-26, -8)]
+    [light("AREA", (x, y, 19.2), 6500, "#fff0d8", 14, (x, y, 0), False) for x in (-14, 14) for y in (-26, -8)]  # (9000 burned every upturned face and the floor to pale yellow)
     # the stage
-    st = M("#8a5a3a", var=.12, kind="siding", rough=.55); box((0, 8.6, 1.3), (68, 17.2, 2.6), st, bevel=0); box((0, -.06, 1.3), (68, .14, 2.6), M("#5a3a2a", var=.1), bevel=0); box((0, -.1, 2.5), (68, .3, .22), M("#f2c14e", rough=.4), bevel=.04)
+    st = M("#dba05c", var=.1, kind="siding", rough=.55); box((0, 8.6, 1.3), (68, 17.2, 2.6), st, bevel=0); box((0, -.06, 1.3), (68, .14, 2.6), M("#5a3a2a", var=.1), bevel=0); box((0, -.1, 2.5), (68, .3, .22), M("#f2c14e", rough=.4), bevel=.04)
     [box((x, -.3, 2.8), (.5, .3, .3), M("#ffe2a0", emit=3, fogon=False), bevel=.06) for x in np.linspace(-15, 15, 11)]  # footlights
     boxes([((-21, -.6, .86), (5, 1.1, 1.72)), ((-21, -1.7, .43), (5, 1.1, .86))], st)  # steps up, stage left
     box((0, 17.4, 10), (68, .4, 20), M("#3a2a4a"), bevel=0); pm = M("#e5533c", var=.05); [box((sx * 26, .3, 10), (14.4, 1.0, 20), pm, bevel=0) for sx in (-1, 1)]; box((0, .3, 17.6), (68, 1.0, 5.2), pm, bevel=0); [box((sx * 18.6, -.3, 8.8), (.6, .4, 12.4), M("#f2c14e", rough=.4), bevel=.08) for sx in (-1, 1)]; box((0, -.3, 15.1), (37.8, .4, .6), M("#f2c14e", rough=.4), bevel=.08)
-    cm = M("#2a58b0", var=.1, scale=2.5, rough=.8); cm2 = M("#234a98", var=.1, scale=2.5, rough=.8); curtain(-19, 19, 15.6, 2.6, 15.2, cm2, .34, 1.9); curtain(-19, -13.2, 1.6, 2.6, 15.2, cm, .3, 4.2); curtain(13.2, 19, 1.6, 2.6, 15.2, cm, .3, 4.2)
+    cm = M("#2f78ee", var=.1, scale=2.5, rough=.8); cm2 = M("#2b6ce0", var=.1, scale=2.5, rough=.8); curtain(-19, 19, 15.6, 2.6, 15.2, cm2, .34, 1.9); curtain(-19, -13.2, 1.6, 2.6, 15.2, cm, .3, 4.2); curtain(13.2, 19, 1.6, 2.6, 15.2, cm, .3, 4.2)
     for i in range(9): x = -16.9 + i * 4.22; mesh([(x - 2.11, .9, 15.2), (x + 2.11, .9, 15.2), (x + 2.11, .9, 13.4), (x, 1.0, 12.3), (x - 2.11, .9, 13.4)], [(0, 1, 2, 3, 4), (4, 3, 2, 1, 0)], cm); mesh([(x - 2.11, .86, 13.5), (x, .96, 12.4), (x + 2.11, .86, 13.5), (x + 2.11, .86, 13.2), (x, .96, 12.06), (x - 2.11, .86, 13.2)], [(0, 1, 4, 5), (1, 2, 3, 4)], M("#f2c14e", rough=.4))
     F.CUR[0] = "show"  # show-night dressing: the banner and the magic box (not there on school days)
     text("MAGIC SHOW", (0, -.56, 17.3), 2.5, M("#f2c14e", emit=.35, rough=.4), (90, 0, 0), .12); [star((x, -.5, 17.3), .9, M("#fff0b0", emit=.7)) for x in (-12.4, 12.4)]
-    [light("SPOT", (x, -16, 19), 4200, "#fff2d8", 1.0, (tx, 6, 3), spot=38) for x, tx in ((-9, -1), (9, 3))]
+    [light("SPOT", (x, -16, 19), 3000, "#fff2d8", 1.0, (tx, 6, 3), spot=38) for x, tx in ((-9, -1), (9, 3))]
     # the magic box (lid hinged at the back), on a low stand
     B = E("mbox", (PBX, PBY, 2.6)); pm_ = M("#6a3fc0", var=.08, rough=.5); gd = M("#f2c14e", rough=.35, metal=.3); box((0, 0, .15), (3.3, 2.9, .3), M("#2a2440"), parent=B, bevel=.04)
     boxes([((0, -1.25, 1.3), (3.0, .12, 2.0)), ((0, 1.25, 1.3), (3.0, .12, 2.0)), ((-1.44, 0, 1.3), (.12, 2.5, 2.0)), ((1.44, 0, 1.3), (.12, 2.5, 2.0)), ((0, 0, .36), (3.0, 2.6, .12))], pm_, B); boxes([((0, 0, .42), (2.76, 2.38, .02)), ((0, 1.18, 1.3), (2.76, .02, 1.9)), ((-1.37, 0, 1.3), (.02, 2.38, 1.9)), ((1.37, 0, 1.3), (.02, 2.38, 1.9)), ((0, -1.18, 1.3), (2.76, .02, 1.9))], M("#1a1030"), B)
@@ -481,19 +496,23 @@ for w in cast.CAST:
 F.CUR[0] = None; RIGS = [R[w] for w in MAIN if w in R]
 sc.render.engine = "BLENDER_EEVEE"; e = sc.eevee; e.taa_render_samples = A.samples; e.use_raytracing = False; e.use_shadows = True; e.shadow_ray_count = 1; e.shadow_step_count = 4; e.shadow_resolution_scale = .6 if A.scale < .5 else 1; e.use_fast_gi = True; sc.view_settings.view_transform = "Standard"; sc.render.resolution_x = int(1080 * A.scale); sc.render.resolution_y = int(1920 * A.scale); sc.render.image_settings.file_format = "JPEG"; sc.render.image_settings.quality = 96; print(f"BUILT {time.time() - T0:.0f}s", flush=True)
 for s, f in jobs:
-    t = max(0, f / A.fps - s["t0"]); X["key"] = X["rimk"] = 1; X["side"] = -1; X["now"] = f / A.fps; X["post"] = []; X["T"] = s["t1"] - s["t0"]; X["dir"] = 1 if s["i"] % 2 else -1; X["trav"] = TRAV.get(s["set"], 1); X["cut"] = CUT2.get(s["name"][:3])
-    for n, c in F.COL.items(): c.hide_render = n in PROPS or (n in PLACES and n not in SETS[s["set"]])
-    F.COL["crowd"].hide_render = False
-    for q in RIGS: q.show(False)
-    for es in INST.values():
-        for e_ in es: e_.location = (0, 0, -500)
-    R["cam"].data.dof.aperture_fstop = .5
-    if "lid" in X: X["lid"].rotation_euler = (0, 0, 0); X["lid"].location.z = 2.32; X["namecard"].location = (MAXSEAT[0], MAXSEAT[1] - .51, 0); X["namecard"].rotation_euler = (0, 0, 0); R["catG"].location = (CATSEAT[0], CATSEAT[1], 0); R["catG"].rotation_euler = (0, 0, math.radians(170))  # the gray cat watches the show from the aisle floor, by the front row
-    if "flames" in X: [setattr(o, "hide_render", False) for o in X["flames"]]; X["cakelight"].data.energy = 260
-    if "hchair" in X: X["hchair"][0].rotation_euler = (0, 0, 0)
-    if "catF" in R: R["catF"].location = (-9.2, 7.2, 3.8); R["catF"].rotation_euler = (0, 0, math.radians(20))
-    if "slit" in X: X["slit"].hide_render = False; X["slitlight"].data.energy = 60
-    if "flashbulb" in X: X["flashbulb"].hide_render = True
-    mood(s["mood"]); life(X["now"], s["set"]); s["f"](t, s["t1"] - s["t0"]); [q() for q in X["post"]]; rig(s["mood"], X["key"], X["rimk"], X["side"])
+    t = max(0, f / A.fps - s["t0"]); X["key"] = X["rimk"] = 1; X["side"] = -1; X["now"] = f / A.fps; X["post"] = []; X["name"] = s["name"]; X["T"] = s["t1"] - s["t0"]; X["dir"] = 1 if s["i"] % 2 else -1; X["trav"] = TRAV.get(s["set"], 1); X["cut"] = CUT2.get(s["name"][:3])
+    X["eye"] = None
+    for ps in (0, 1):  # every frame's shot code runs twice: the first pass finds where the camera is, the second poses the faces knowing it (eyesafe) and hides trail motes in front of a head
+        X["key"] = X["rimk"] = 1; X["side"] = -1; X["post"] = []
+        for n, c in F.COL.items(): c.hide_render = n in PROPS or (n in PLACES and n not in SETS[s["set"]])
+        F.COL["crowd"].hide_render = False
+        for q in RIGS: q.show(False)
+        for es in INST.values():
+            for e_ in es: e_.location = (0, 0, -500)
+        R["cam"].data.dof.aperture_fstop = .5
+        if "lid" in X: X["lid"].rotation_euler = (0, 0, 0); X["lid"].location.z = 2.32; X["namecard"].location = (MAXSEAT[0], MAXSEAT[1] - .51, 0); X["namecard"].rotation_euler = (0, 0, 0); R["catG"].location = (CATSEAT[0], CATSEAT[1], 0); R["catG"].rotation_euler = (0, 0, math.radians(170))  # the gray cat watches the show from the aisle floor, by the front row
+        if "flames" in X: [setattr(o, "hide_render", False) for o in X["flames"]]; X["cakelight"].data.energy = 260
+        if "hchair" in X: X["hchair"][0].rotation_euler = (0, 0, 0)
+        if "catF" in R: R["catF"].location = (-9.2, 7.2, 3.8); R["catF"].rotation_euler = (0, 0, math.radians(20))
+        if "slit" in X: X["slit"].hide_render = False; X["slitlight"].data.energy = 60
+        if "flashbulb" in X: X["flashbulb"].hide_render = True
+        mood(s["mood"]); life(X["now"], s["set"]); s["f"](t, s["t1"] - s["t0"]); X["eye"] = V(R["cam"].location)
+    [q() for q in X["post"]]; rig(s["mood"], X["key"], X["rimk"], X["side"])
     if os.environ.get("DRY"): continue  # DRY=1: run every shot's code without rendering (a quick check for errors)
     sc.render.filepath = path(f); a = time.time(); bpy.ops.render.render(write_still=True); print(f"{s['name']} {f} {time.time() - a:.2f}", flush=True)
