@@ -205,7 +205,7 @@ def build_fx():
     for j in range(2):  # the wind-up trail (two people can be about to sneeze at once)
         F.CUR[0] = f"aura{j}"; e = E(f"aura{j}", (0, 0, -70)); mk = lambda c: M(c, emit=1.5, fogon=False, var=.01 * (j + 1)); d = dict(e=e, a=mk("#2f9bff"), b=mk("#a04dff")); d["motes"] = [box((0, 0, 0), (1, 1, 1), d["ab"[n % 2]], parent=e, bevel=.2) for n in range(24)]
         bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=.05, major_segments=32, minor_segments=5, location=(0, 0, .07)); o = bpy.context.object; link(o); o.data.materials.append(d["a"]); o.parent = e; d["ring"] = o
-        d["lt"] = light("POINT", (0, -.9, .9), 0, "#ffffff", .8, shadow=False); d["ha"] = glowmat("#2f9bff", .2, 1.6); d["hb"] = glowmat("#a04dff", .1, 1.6); d["halo"] = []
+        d["lt"] = light("POINT", (0, -.9, .9), 0, "#ffffff", .8, shadow=False); d["ha"] = glowmat("#2f9bff", .27, 1.6); d["hb"] = glowmat("#a04dff", .13, 1.6); d["halo"] = []
         for n in range(2): o = mesh([(0, 0, 0)] + [(math.cos(q * pi / 12) * (1 if q % 2 == 0 else .78), math.sin(q * pi / 12) * (1 if q % 2 == 0 else .78), 0) for q in range(24)], [(0, 1 + q, 1 + (q + 1) % 24) for q in range(24)], d["ha" if n == 0 else "hb"]); o.visible_shadow = False; d["halo"].append(o)  # the halo: two soft, slowly turning scalloped discs of light
         X["aura"].append(d)
     wh = M("#ffffff", emit=.9, fogon=False, var=0); rd = M("#e0402e", emit=.5, fogon=False, var=0)
