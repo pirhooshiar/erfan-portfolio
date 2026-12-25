@@ -110,3 +110,15 @@ If a slot is at risk it is an evening challenge, never the quality of a story.
 | Sun Dec 28 | Results of the 3-round challenge |
 | Mon Dec 29 | Born at Midnight (story) |
 Six videos. Two a day is only met on Thursday unless the owner un-scratches the finished stories (Lightest House 1:45, Role 1:42), which cost nothing to post.
+
+## Owner's schedule, Dec 25 ~2 am (replaces everything above). Proposed slate, waiting on the owner's pick.
+| Day | Video 1 | Video 2 |
+|---|---|---|
+| Thu Dec 25 | One Lie (story, READY) | |
+| Fri Dec 26 | Sneeze remake (story, building) | |
+| Sat Dec 27 | Boys vs Girls: The Results (Chickens + NOOB in one) | Story: Every Kid Gets a Villain at 10… Mine Is Really Bad at It |
+| Sun Dec 28 | Story: A Bell Rings When Your Crush Is Near… Mine Won't Stop | Boys vs Girls: 3 Rounds, One Winner (new challenge) |
+| Mon Dec 29 | Story: A Hero Is Only as Strong as His Fans… Mine Has One. Me. | Results of the 3-round challenge |
+Spare ideas: First Word power story; Monster walk to school. Born at Midnight moves to New Year's Eve (Wed Dec 31).
+Themes from the channel's own likes: a power with a catch (Shadow 81, Nightmare 64, Sneeze 51), crush (65, tried once), bad hero or villain (41), pets (49). Weakest: quiet "this town has a rule" stories (11 to 23).
+Credits: about 186. Sneeze about 54. Three new stories kept near 80 s cost about 39 each at 60 fps, about 171 in total.
