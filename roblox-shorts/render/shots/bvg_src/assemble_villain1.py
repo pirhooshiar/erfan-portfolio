@@ -17,7 +17,7 @@ Y.update({k: .84 for k in "v00 v10 v17 v21 v48 v50 v61 v63 v66 v103 v104 v105".s
 Y.update({k: .86 for k in "v11 v23 v27 v92".split()}); Y["v16"] = .80; Y["v18"] = .76; Y["v49"] = .66; Y["v62"] = .76; Y["v64"] = .80; Y["v74"] = Y["v75"] = Y["v81"] = Y["v100"] = .76; Y["v82"] = .78; Y["v65"] = .77  # .86: under the book, the card, the cat's cape. the rest: under a chin (v49: between his chin and the dog), under the poster's last line (v65)
 Y.update({k + c: v for k, v in list(Y.items()) for c in "bcd"})  # a cut inside a shot (subshot("v23b_book", ...)) keeps its shot's caption height
 Y.update({"v02b": .84, "v25b": .78, "v28b": .78})  # these cut angles are closer: at their shot's height the word sat on a face
-ap = argparse.ArgumentParser(); [ap.add_argument("--" + k) for k in ("film", "voice", "words", "music", "out", "mux", "over")]; ap.add_argument("--part", default="0/1"); ap.add_argument("--start", type=int, default=0); ap.add_argument("--fps", type=int, default=60); ap.add_argument("--size", default="1080x1920"); ap.add_argument("--end", type=float, default=123.0); a = ap.parse_args()
+ap = argparse.ArgumentParser(); [ap.add_argument("--" + k) for k in ("film", "voice", "words", "music", "out", "mux", "sfx", "over")]; ap.add_argument("--part", default="0/1"); ap.add_argument("--start", type=int, default=0); ap.add_argument("--fps", type=int, default=60); ap.add_argument("--size", default="1080x1920"); ap.add_argument("--end", type=float, default=123.0); a = ap.parse_args()
 W, H = map(int, a.size.split("x")); FPS = a.fps; END = round(a.end * FPS); AB.W, AB.H = W, H
 ws = [w for w in json.load(open(a.words))["words"] if w.get("type", "word") == "word"]; total = END / FPS; caps = []  # audio_event entries ([chuckles], [sighs]) are not words
 for k, w in enumerate(ws):
@@ -27,6 +27,7 @@ caps[0] = (0.0,) + caps[0][1:]; hits = lambda x: [c[0] for c in caps if c[2] == 
 if a.mux:
     v = a.out[:-4] + "_v.wav"; subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.voice, "-ar", "44100", "-t", f"{total:.3f}", v], check=True)
     sfx = [("click", 0.02, .5)] + [("ting", t + .05, .5) for n in ("1000", "800", "500", "400", "350", "300", "299") for t in hits(n)] + [("chime", t, .5) for t in hits("BEST")[:1]] + [("click", t, .6) for t in hits("HI")]
+    if a.sfx: sfx = [x for x in sfx if x[0] != "click"] + __import__("sfx_lib").cues(a.sfx)
     build_audio(v, None, total, sfx, a.out[:-4] + "_a.wav")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.mux, "-i", a.out[:-4] + "_a.wav", "-stream_loop", "-1", "-i", a.music, "-filter_complex", f"[2:a]volume=0.70,atrim=0:{total}[m];[1:a][m]amix=2:duration=first:normalize=0,volume=0.9,alimiter=limit=0.94:level=0[a]", "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-t", f"{total:.3f}", "-movflags", "+faststart", a.out], check=True); print("muxed", a.out); sys.exit()
 src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../blender/villain1_shots.py")).read(); T0 = sorted((float(t), n) for n, t in re.findall(r'shot\("(\w+)", ([\d.]+)', src))

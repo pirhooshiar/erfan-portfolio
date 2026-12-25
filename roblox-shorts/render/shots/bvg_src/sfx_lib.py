@@ -49,6 +49,20 @@ def door(rng): t = _t(.5); f = 190 + 60 * np.sin(2 * np.pi * 3 * t); creak = (2 
 def drip(rng): t = _t(.12); return _norm(_sweep(1300, 700, .12, .4) * np.exp(-t / .03), .3)
 def rumble(rng): n = int(.9 * SR); return _norm(_lp(_noise(rng, n), .012) * _env(n, .15, .4), .5)
 KINDS = {k: v for k, v in globals().items() if callable(v) and not k.startswith("_")}
+# the words the sound-cue lists use -> (the sound here, its level)
+CUE = {"puff": ("poof", .35), "splat": ("splash", .5), "spit": ("pop", .5), "tap": ("click", .55), "creak": ("door", .35), "sniff": ("whip", .3), "inhale": ("whip", .35), "gasp": ("whip", .4), "tension": ("slide_up", .3), "strain": ("slide_up", .25), "crowd_clap": ("cheer", .45), "crowd_gasp": ("whoosh", .4),
+       "sting": ("thud", .8), "snip": ("click", .5), "slip": ("slide_down", .4), "slide": ("slide_down", .4), "shutter": ("click", .6), "shiver": ("tick", .35), "roll": ("rumble", .35), "rip": ("whip", .5), "power_swirl": ("whoosh", .5), "power_hum": ("slide_up", .3), "power_burst": ("poof", .55), "rustle": ("whip", .3),
+       "paper": ("whip", .35), "flutter": ("whip", .3), "flick": ("click", .4), "clatter": ("step", .7), "clap": ("clap", .6), "chew": ("squeak", .25), "blow": ("whoosh", .4), "blink": ("tick", .3), "crackle": ("zap", .2), "zap": ("zap", .4), "slam": ("thud", .8), "swirl": ("whoosh", .5), "squelch": ("drip", .5), "catch": ("thud", .45),
+       "sneeze": ("sneeze", .7), "whoosh": ("whoosh", .4), "pop": ("pop", .45), "boing": ("boing", .4), "thud": ("thud", .6), "footsteps": ("step", .4), "splash": ("splash", .5), "sparkle": ("sparkle", .35), "door": ("door", .45), "tick": ("tick", .35)}  # voices and crowds talking (laugh, hush, murmur) have no sound here: left out
+def cues(path):
+    """a sound-cue list ("12.30 thud note" or "12.30-13.10 footsteps note") as (kind, time, level) for build_audio"""
+    out = []
+    for l in open(path):
+        p = l.split(None, 2)
+        if len(p) < 2 or not p[0][0].isdigit() or p[1] not in CUE: continue
+        a, _, b = p[0].partition("-"); k, v = CUE[p[1]]; out.append((k, float(a), v)); t = float(a)
+        while b and p[1] in ("footsteps", "tick") and t + (g := .3 if p[1] == "footsteps" else .12) < float(b): t += g; out.append((k, t, v * .8))
+    return out
 def make(kind, rng): return KINDS[kind](rng)
 if __name__ == "__main__":  # python sfx_lib.py out.wav : every kind in a row, to listen to
     import sys; from scipy.io import wavfile; rng = np.random.default_rng(3); x = np.concatenate([np.concatenate([make(k, rng), np.zeros(int(.35 * SR), np.float32)]) for k in KINDS]); wavfile.write(sys.argv[1], SR, (x * 32767).astype(np.int16)); print(list(KINDS), round(len(x) / SR, 1), "s")

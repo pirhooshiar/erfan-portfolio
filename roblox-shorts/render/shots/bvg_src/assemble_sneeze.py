@@ -15,7 +15,7 @@ KEY = {"TELEPORT": GOLD, "40": GOLD, "MAX": GOLD, "SANDWICH": GOLD, "FREEZER": I
 PUNCH = {"TELEPORT": .07, "ACHOO": .08, "SPITS": .06, "200": .06, "EYEBROWS": .05, "CRAZY": .06, "BECAUSE": .05}
 Y = {}  # caption height (fraction of H) per shot prefix, where the default band (.70) would cover a face
 Y.update({"a04": .86, "a09": .86, "a16": .86, "a57": .86, "a12": .88, "a20": .14, "a51": .88, "a52": .86, "a60": .90, "a69": .11, "a82": .88, "a83": .88, "a84": .88, "a86": .88, "b00": .86, "b04": .84, "b05": .12, "b09": .82, "a41": .12, "a81": .24, "a96": .80, "b01": .13})
-ap = argparse.ArgumentParser(); [ap.add_argument("--" + k) for k in ("film", "voice", "words", "music", "out", "mux", "over", "stills")]; ap.add_argument("--part", default="0/1"); ap.add_argument("--start", type=int, default=0); ap.add_argument("--fps", type=int, default=60); ap.add_argument("--size", default="1080x1920"); ap.add_argument("--end", type=float, default=111.25); a = ap.parse_args()
+ap = argparse.ArgumentParser(); [ap.add_argument("--" + k) for k in ("film", "voice", "words", "music", "out", "mux", "sfx", "over", "stills")]; ap.add_argument("--part", default="0/1"); ap.add_argument("--start", type=int, default=0); ap.add_argument("--fps", type=int, default=60); ap.add_argument("--size", default="1080x1920"); ap.add_argument("--end", type=float, default=111.25); a = ap.parse_args()
 W, H = map(int, a.size.split("x")); FPS = a.fps; END = round(a.end * FPS); AB.W, AB.H = W, H
 ws = [w for w in json.load(open(a.words))["words"] if w.get("type", "word") == "word"]; total = END / FPS; caps = []
 for k, w in enumerate(ws):
@@ -25,6 +25,7 @@ caps[0] = (0.0,) + caps[0][1:]; hits = lambda x: [c[0] for c in caps if c[2] == 
 if a.mux:
     v = a.out[:-4] + "_v.wav"; subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.voice, "-ar", "44100", "-t", f"{total:.3f}", v], check=True)
     sfx = [("click", 0.02, .5)] + [("ting", t + .05, .5) for t in hits("TELEPORT")] + [("chime", t + .2, .5) for t in hits("ACHOO")] + [("click", t, .6) for t in hits("SPITS") + hits("SPIT")] + [("ting", t, .5) for t in hits("LID")] + [("click", t, .6) for t in hits("TAPPED")]
+    if a.sfx: sfx = [x for x in sfx if x[0] != "click"] + __import__("sfx_lib").cues(a.sfx)
     build_audio(v, None, total, sfx, a.out[:-4] + "_a.wav")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.mux, "-i", a.out[:-4] + "_a.wav", "-stream_loop", "-1", "-i", a.music, "-filter_complex", f"[2:a]volume=0.70,atrim=0:{total}[m];[1:a][m]amix=2:duration=first:normalize=0,volume=0.9,alimiter=limit=0.94:level=0[a]", "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-t", f"{total:.3f}", "-movflags", "+faststart", a.out], check=True); print("muxed", a.out); sys.exit()
 src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../blender/sneeze_shots.py")).read(); T0 = sorted((float(t), n) for n, t in re.findall(r'shot\("(\w+)", ([\d.]+)', src)); cache = {}; sz = W / 1080
