@@ -1,4 +1,4 @@
-# Concept: The Monster's Shift (funny, behind-the-scenes lane; not approved yet)
+# Concept: The Monster's Shift (PARKED Dec 25: the owner wants the scary monster video and the "I quit" video as two separate videos)
 Asked for by the owner on Dec 25 after sending a TikTok by Goopie where the actor in an "In This Town" video quits. On the owner's screenshot: 2.1M likes, 14.6K comments, 169.4K saves, 164.1K shares.
 
 ## Why that video works (our notes, nothing copied)
