@@ -148,3 +148,5 @@ Needs from owner: who won Chickens and NOOB (a screen recording of the comments 
 **Blockers found Dec 25 06:17 UTC:**
 1. ElevenLabs quota is used up: 130,507 of 130,735 characters, resets Jan 13 2027, extension is switched off on the account. Ep 3's long voice needs 1,365 credits; the Final Results voice needs about 300. Only the owner can add quota (ElevenLabs account settings).
 2. Higgsfield credits: about 186. Sneeze 54 + Ep 1 about 60 + Ep 2 about 61 = 175. Ep 3 at 2 minutes needs about 60 more (about 50 short), or half that at 30 fps.
+
+**Dec 25, 13:00 UTC. Owner asked for better animation ("more detail, more motion, more movement, still looking like the game").** The Episode 1 render was stopped after 3.8 credits so 60 were not spent on the old motion level. Both builders are now doing a motion pass on Sneeze and Episode 1 (brief: `studio/brain/MOTION_UPGRADE.md`), each ending in a BEFORE/AFTER proof clip for the owner. One render per film after that. Credits about 182.
