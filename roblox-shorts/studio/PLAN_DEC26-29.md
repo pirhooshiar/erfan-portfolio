@@ -85,3 +85,5 @@ Both are sad-dad stories with a clock, posted close together (the pair rule). Bo
 
 Why this order: stories earn likes and challenges earn comments, so they alternate. Results videos pay off the two challenges that hold 78 of the channel's 158 comments. Born at Midnight is a New Year's Eve story, so it only fits this week. Credits: about 186 now, about 66 after both story renders.
 Tests riding on it: T10 (One Lie vs The Cutter, first frame) and T11 (Sneeze remake vs ep09, new format).
+
+**Correction, Dec 25 (owner: "I thought we are doing two").** The plan is TWO videos, as first asked: One Lie (Thu Dec 25) and the Sneeze remake (Sat Dec 27, or when clean). The two results videos and Born at Midnight in the table above are optional extras and are NOT being built unless the owner asks.
