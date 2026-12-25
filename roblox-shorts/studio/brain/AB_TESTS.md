@@ -21,6 +21,7 @@ so I don't have to keep coming up with fresh new ideas based on stats and data."
 | T0 Keep it moving | ep01–06 (stall after ~30 s) | narration passes `check_story.py` + beat map | retention at 40 s, average % viewed | ep07, ep08, Blokko Pt 2 | running (D11) |
 | T0b Look | look C cinematic (ep08) | pure Roblox (ep07, Pt 2) | stayed-to-watch %, comments that say "Roblox" | ep07 vs ep08 | running (D10) |
 | T10 First frame | The Cutter: dark, wide, faceless figure at night | One Lie: bright, close, flat-lit face | stayed-to-watch % (Cutter = 71.2%) | The Cutter vs One Lie | running (Dec 25) |
+| T11 New format on an old idea | ep09 Sneeze as posted Dec 19: still photos, old script that jumps around | Sneeze remake: Blender look + straight-line script, same idea and title | views at 48 h, stayed-to-watch %, likes (old: 1.2K views, 51 likes, 0 comments) | ep09 vs remake | running (Dec 25). Two things change at once (writing and graphics), owner's call. |
 
 ## Backlog (top = next)
 | Test | A | B | Decides it | When |
