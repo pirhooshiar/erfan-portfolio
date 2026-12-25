@@ -98,7 +98,7 @@ def hook(t, T):
     first = X["now"] < 2; k = .6 + .8 * t; crowd(t, "quiet", rows=3); p, f = sneeze(t, T + .2, dict(MSIT, head=(-5, 0, 0), lean=(-3, 0, 0), aL=(52, 12, 0), aR=(52, 12, 0)), "wide", "achoo2", "wide", back_=7 if X["now"] > 2 else 2)
     if first: f = [(0, "wide"), (.35, "achoo"), (.65, "worried+blink")] if t < T + .08 else f; k = .5 + (.6 if t > .35 else 0) + (1.2 if t > .65 else 0)
     g2 = [{"chest": 1.0 * bump(t, .35, .06, .26) + .7 * ez((t - .65) / .1), "head": (-5 * bump(t, .35, .06, .24) + 4 * ez((t - .65) / .1), 0, 0), "sq": 1 + .05 * bump(t, .35, .06, .2), "aL": (16 * bump(t, .35, .06, .3), 6, 0), "aR": (16 * bump(t, .35, .06, .3), 6, 0)}] if first else []
-    r = seated(t, p, f, live=False, g=[tremble(t, k), breathe(t, 1.2, 13), {"aL": (6 * k, 4 * k, 0), "aR": (6 * k, 4 * k, 0)}] + g2); aura(0, t, T + .2, (MAXSEAT[0], MAXSEAT[1], MZ), SCALE.get("max", 1), rad=3.0, gs=(.04, .35, .65, .93) if first else None); X["key"] = .85 - (.08 * ez((t - .3) / .15) + .1 * ez((t - .6) / .2) if first else 0); X["rimk"] = .8  # (key low, and lower still as the camera closes in: with his face tipped up to the ceiling lights a full key burns the skin pale)
+    r = seated(t, p, f, live=False, g=[tremble(t, k), breathe(t, 1.2, 13), {"aL": (6 * k, 4 * k, 0), "aR": (6 * k, 4 * k, 0)}] + g2); aura(0, t, T + .2, (MAXSEAT[0], MAXSEAT[1], MZ), SCALE.get("max", 1), rad=3.0, gs=(.04, .35, .65, .93) if first else None); X["key"] = .85 - (.12 * ez((t - .3) / .15) + .2 * ez((t - .6) / .2) if first else 0); X["rimk"] = .8  # (key low, and lower still as the camera closes in: with his face tipped up to the ceiling lights a full key burns the skin pale)
     if first: cu(t, T, *MAXSEAT, MZ, d=4.0, lens=40, a=186, push_=.55, h=4.5, dz=.2, tz=.3, shake=.01 + .03 * t, crash=[(.35, .07, .09), (.65, .08, .09)], hit=[(.35, .03), (.65, .05)])
     else: cu(t, T, *MAXSEAT, MZ, d=3.5, lens=40, a=186, push_=.3, h=4.5, shake=.01 + .02 * t, crash=[(.62, .06)])  # eye level, the head ~38 % of the frame, eyes wide open, holding in the sneeze
 shot("a00_hook", 0.0, "gym", "gym")(hook)
@@ -123,7 +123,7 @@ def _(t, T): sn("max", *GATE, 0, t, .46, dict(aL=(20, 10, 0)), "neutral"); cu(t,
 @shot("a05_again", 4.34)
 def _(t, T):
     x = 3.9 - 2.3 * t; k = ez((t - .42) / .1); r = mx(t, x, -4.1, -68, walk(t, 1.8, 26, 10, 6, .12, head=(12, 16, 0)), [(0, "sad"), (.46, "tickle")], live=False, g=[slump(t, -1, .1, .7 * (1 - k)), {"head": (-16 * k, 0, 0), "lean": (-5 * k, 0, 0)}])  # ...and he trudges back, and already feels the next one coming (no spit here: he has not met Gary yet)
-    push(t, T, (x - 4.6, -8.2, 3.8), (x - 4.4, -8.0, 3.8), (x - .2, -4.1, 3.7), 40, linear=True, sway=1.2); facelit((x, -4.1, 4.1), 70)
+    push(t, T, (x - 4.6, -8.2, 3.8), (x - 4.4, -8.0, 3.8), (x - .2, -4.1, 3.7), 40, linear=True, sway=1.2); facelit((x, -4.1, 4.1), 150)
 @shot("a06_max", 5.04)
 def _(t, T):
     r = mx(t, *YARD, 0, dict(aR=(30, 10, 0)), [(0, "smile"), (.3, "happy")], g=[wave(t, .14, "R", None, 13, 160), {"aR": (0, -14 * c01(go(t, .14, .16)), 0)}, talk(t, BEAT["a06"], 5), jump(t, .44, .22, .22, arms=0)]); at(use("sandwich"), (YARD[0], .3, 2.68))  # a big wave, a nod on each word, a little hop on "Max"
@@ -158,7 +158,7 @@ def _(t, T):
     ts = .62; r = sn("maxdad", BX + 3.1, -23.1, 180, t, ts, dict(lL=(56, 0, 0), lR=(56, 0, 0), head=(4, 0, 0)), "smile", 0, 0, arms=0); b = ext("grandpa", BX + 4.95, -25.3, 190, t, dict(aL=(134 + (7 * sin(t * 18) if t < ts else 0), -8, 0), head=(4, 6, 0)), [(0, "smile"), (ts + .05, "awe")], g=[recoil(t, ts + .06, 1, 0), ({"aR": (70, 30, 0)}, bump(t, ts + .06, .06, .4)), dtake(t, ts + .3, -22)]); h = ehand("grandpa", "L"); R["scis"].at((h.x, h.y, h.z + .25), (0, 0, 20), 10 + (14 * abs(sin(t * 18)) if t < ts else 22), .24); F.COL["scissors"].hide_render = False  # the barber jumps, then looks round for his customer
     if r: caped(r)
     else: f = min(1, (t - ts) / .3); at(use("bcape"), (BX + 3.1, -23.1, 2.0 - .55 * f * f), (0, 0, 180), (1, 1, 1 - .78 * f))  # the cape sinks onto the empty chair
-    push(t, T, (14.7, -14.6, 4.2), (14.6, -15.5, 4.2), (14.45, -23.2, 3.7), 40, hit=[(ts, .08)]); X["key"] = 1.5
+    push(t, T, (14.7, -14.6, 4.2), (14.6, -15.5, 4.2), (14.45, -23.2, 3.7), 40, hit=[(ts, .08)]); X["key"] = 1.5; facelit((BX + 3.1, -23.1, 4.3), 110)
 @shot("a12_roof", 12.60)
 def _(t, T):
     r = arrive("maxdad", BX, -21.3, 180, t, .04, dict(lL=(0, 54, 0), lR=(0, 54, 0), head=(10, 0, 0)), [(0, "scared"), (.7, "worried")], 1, 10.17, 1.0, legs=False, land=1.2, g=look(t, [(.45, 0), (.6, 26), (.8, -22), (.98, 0)]))  # he rocks on the ridge, then looks about: where am I
