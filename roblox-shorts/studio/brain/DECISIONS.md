@@ -53,3 +53,20 @@ Before a new call on a topic, read the earlier calls on it. Change a call only w
 8. **Before the paid render:** the owner gets a before/after or sample clip.
 Full brief: `MOTION_UPGRADE.md`. Items 3 (busy wides) and 5 are bets, not proven: check stayed-to-watch against The Cutter (71.2%) and One Lie.
 Exception: the Sneeze remake runs 1:51 (voiced before rule 1).
+
+## Dec 25: Energy floor for every film (owner on One Lie: "clean but boring and plain, no action, no color, no fast pace")
+Measured with `render/shots/bvg_src/energy_check.py` on 14 of our own finished files. One Lie had the least motion of all 14, in the whole film and in the first 3 seconds.
+
+| Video | Motion | Motion, first 3 s | Color | Cuts/min |
+|---|---|---|---|---|
+| One Lie | 6.0 | 5.0 | 50 | 43 |
+| The Cutter | 6.9 | 7.7 | 43 | 39 |
+| Frost | 9.4 | 12.7 | 82 | 72 |
+| House Fights Monsters | 14.4 | 22.5 | 69 | 92 |
+| Pet Matches You | 13.8 | 14.7 | 81 | 67 |
+| Shadow (81 likes) | 11.1 | 12.3 | 58 | 41 |
+| Nightmare (64 likes) | 8.4 | 10.4 | 39 | 26 |
+| BOY / GIRL / Chickens / NOOB | 14 to 16 | 14 to 18 | 106 to 115 | 141 to 188 |
+
+**Floor for a story film before it renders:** motion 12, first 3 seconds 15, color 85, 70 cuts a minute, brightness 120.
+**Limits of this:** it is a pattern in 14 videos, not proof. House had high motion and only 1.0K views and 11 likes; Nightmare had low color and few cuts and 64 likes. Theme still matters. Files measured are the local masters; for some videos the posted version may differ slightly.
