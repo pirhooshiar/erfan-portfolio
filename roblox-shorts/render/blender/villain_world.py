@@ -42,6 +42,7 @@ cast.CAST.update({
  "pedD": dict(skin="#d9a47c", hair=("#14121c", "#2a2836", "#4c4a60"), style="choppy", cloth="#8a5ae0", cloth2="#7648c8", glow="#f4f0ff", glow2="#ffffff", legs="#e8b84a"),
  "captain": dict(skin="#e8b890", hair=("#8a6020", "#d0a040", "#f4d880"), style="short", cloth="#f4f6fa", cloth2="#dfe3ea", glow="#f2b830", glow2="#fff0b0", legs="#2f6fd0"),
 })
+cast.CAST["kid2"] = dict(cast.CAST["kid2"], skin="#ecbf98")  # (this film only, in memory: the fire kid's skin a shade warmer; cast.py itself is untouched)
 SCALE = dict(vmilo=.86, skye=.86, dustin=.86, tiny=.6, big1=1.0, big2=1.03, big3=.98, granny=.9, principal=1.06, teacher=1.0, numberone=1.18, brick=1.3, captain=1.2, kid2=.85, curly=.85, junie=.86, finn=.86, ben=.88, june=.86, sam=.86, pedA=1.0, pedB=1.02, pedC=.85, pedD=.86)
 # ---------------------------------------------------------------- costumes: painted over the approved clothes, plus a few stuck-on pieces
 def _stripes(im, part, side):  # jail stripes
@@ -98,8 +99,8 @@ def dress(r):
     for o in r.objs:  # hair throws no shadow: strand shadows made dark blotches on the faces
         if "hair" in o.name.lower() or o.type == "CURVES": o.visible_shadow = False
     r.objs += [o for o in bpy.data.objects if o not in before]
-KIT = dict(crook1=dict(paint=_stripes), crook2=dict(paint=_stripes), crook3=dict(paint=_stripes), cop1=dict(paint=_star, cape=("#d8362e", 1.0, 2.5, .9)), cop2=dict(paint=_star, cape=("#d8362e", 1.0, 2.5, .9)),
-           granny=dict(glasses=1, bun=1), dustin=dict(gluemouth=1, hero="glue"), skye=dict(hero="water"), kid2=dict(hero="fire"), curly=dict(hero="ice"), june=dict(hero="electric"), finn=dict(hero="leaf"), principal=dict(glasses=1), teacher=dict(glasses=1), numberone=dict(eyes=1), vmilo=dict(optcape=("#15131b", .12, 2.9, 1.0), power="smoke"), captain=dict(paint=_star, cape=("#2f6fd0", .15, 2.9, 1.0)))
+KIT = dict(crook1=dict(paint=_stripes), crook2=dict(paint=_stripes), crook3=dict(paint=_stripes), cop1=dict(paint=_star, cape=("#d8362e", 1.0, 2.5, .9), power="electric"), cop2=dict(paint=_star, cape=("#d8362e", 1.0, 2.5, .9), power="fire"),
+           granny=dict(glasses=1, bun=1), dustin=dict(gluemouth=1, hero="glue"), skye=dict(hero="water"), kid2=dict(hero="fire"), curly=dict(hero="ice"), june=dict(hero="electric"), finn=dict(hero="leaf"), principal=dict(glasses=1), teacher=dict(glasses=1), numberone=dict(eyes=1), vmilo=dict(optcape=("#15131b", .12, 2.9, 1.0), power="smoke"), captain=dict(paint=_star, cape=("#2f6fd0", .15, 2.9, 1.0), power="water"), junie=dict(hero="leaf"), ben=dict(hero="fire"), sam=dict(hero="ice"))
 def pale(r, on=True):
     """'they went white': swap a rig's face + head skin for a pale scared one"""
     if not hasattr(r, "_pale"):

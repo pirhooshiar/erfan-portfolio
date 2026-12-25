@@ -46,7 +46,7 @@ def hook(t, T, face="scared", beats=((.06, "flinch"), (.0, "tremble")), slam=Non
     push(t, T, (.3, .5, 3.3), (.3, 1.0, 3.35), (0, 4.6, 5.0), 30, **dict(dict(fstop=4, hit=[(.05, .05)]), **k)); return r  # (the RANKING DAY banner is lifted away: this close the top of the frame cut it in half)
 @shot("v00_face", 0.0, "hall")
 def _(t, T):  # THE HOOK: the word slams onto the screen and rings, the camera crashes in and shakes, his jaw drops, stars fly off the screen (frame 1 is still the shocked face in front of the red screen)
-    r = hook(t, T, [(0, "scared"), (.16, "shout"), (.52, "scared")], ((.04, "flinch", dict(up=152, out=44, inn=0, back_=.5), .4), (.0, "tremble")), slam=t, hit=[(.0, .1), (.34, .07)], zoom=[(.04, .06)], tr=1.6, roll=2.5 * math.sin(t * 15) * math.exp(-t * 3.5))
+    r = hook(t, T, [(0, "scared"), (.16, "shout"), (.52, "scared")], ((.04, "flinch", dict(up=16, out=126, inn=0, back_=.5), .4), (.0, "tremble")), slam=t, hit=[(.0, .1), (.34, .07)], zoom=[(.04, .06)], tr=1.6, roll=2.5 * math.sin(t * 15) * math.exp(-t * 3.5))
     sweat(r, t, .2); burst((0, 8.6, 10.7), t - .02, 10, 4.2, 2.0, False); burst((0, 8.6, 10.7), t - .36, 8, 3.6, 1.6, False)
 def vcam(t, T, sx=1, h=4.0, **k): push(t, T, (sx * 1.7, -2.5, h), (sx * 1.4, -1.9, h + .05), (0, 4.6, 5.15), 26, fstop=5, **k)  # a kid on the platform, the verdict on the screen over the head
 def queue(t, skip=(), look=0, turn=False):  # the line of ten-year-olds on the red carpet (their backs to the wide cameras): one bounces, one looks about, one nods
@@ -521,3 +521,14 @@ subshot("v81b_nobody", 90.98, az=-28, z=1.1); subshot("v81c_nobody", 91.62); sub
 subshot("v87b_carts", 98.56, az=-22, z=1.25); subshot("v89b_scary2", 100.96, az=22, z=.9); subshot("v94b_giggle", 105.92, az=26, z=1.12); subshot("v95b_evil", 107.42, z=1.35)
 subshot("v99b_mind", 112.36, z=1.35); subshot("v101b_done", 115.20, az=-34, z=1.05); subshot("v102b_greatest", 116.84, az=32, z=1.1); subshot("v103b_nice", 118.32, az=-20, z=1.15)
 subshot("v103c_nice", 119.00, az=18, z=1.0); subshot("v104b_calls", 120.48, az=24, z=1.0); subshot("v105b_loop", 121.98, first=True, az=26, z=.88)
+# the pace pass (about 100 cuts a minute): one more angle inside every shot that ran longer than about 0.9 s, on a word start or just after a number lands. Calm beats (the first grader, "nobody had ever told me", the giggle) keep their length
+subshot("v02b_machine", 2.06, az=-20, z=1.15); subshot("v13c_class", 13.62, z=1.2); subshot("v15b_glue", 15.64, az=18, z=1.2); subshot("v17b_dad", 17.50, az=-22, z=1.08); subshot("v19c_cat", 19.76, z=1.2)
+subshot("v20b_hench", 20.70, az=20, z=1.15); subshot("v21b_kit", 21.84, az=-22, z=1.08); subshot("v24b_try", 25.68, az=20, z=1.1); subshot("v25b_giggle", 26.62, az=-18, z=1.12); subshot("v26b_card", 27.76, az=18, z=1.1)
+subshot("v27d_welcome", 28.62, az=16, z=1.1); subshot("v28b_worst", 30.82, az=-20, z=1.15); subshot("v30b_every", 33.22, az=22, z=1.05)
+subshot("v42b_500", 46.84, az=-20, z=1.12); subshot("v43b_wed", 47.88, az=24, z=1.05); subshot("v44b_all", 48.98, az=-24, z=1.05); subshot("v48b_thu", 51.94, az=22, z=1.08); subshot("v50b_herodog", 54.12, az=-22, z=1.1)
+subshot("v52b_350", 57.10, az=20, z=1.12); subshot("v52c_350", 57.52, az=-16, z=1.0); subshot("v55b_nothing", 60.40, az=-20, z=1.1); subshot("v56c_low", 61.46, az=22, z=1.05); subshot("v57b_300", 63.10, az=-18, z=1.12); subshot("v58b_lunch", 64.00, az=20, z=1.1)
+subshot("v61b_A", 66.90, az=-20, z=1.1); subshot("v63b_danger", 69.60, az=18, z=1.12); subshot("v65c_poster", 71.88, az=-14, z=1.05); subshot("v67c_hall", 75.40, az=-24, z=1.05); subshot("v70b_pack", 78.30, az=-22, z=1.05)
+subshot("v72b_nothing", 80.28, az=20, z=1.1); subshot("v73c_hi", 81.30, az=-20, z=1.05); subshot("v82b_gotit", 92.64, az=22, z=1.1); subshot("v84b_mean", 95.56, az=-22, z=1.1); subshot("v85b_scary", 96.48, az=22, z=1.08)
+subshot("v86b_me", 97.40, az=-20, z=1.12); subshot("v88b_top", 99.78, az=20, z=1.08); subshot("v92b_catcape", 103.78, az=-20, z=1.1); subshot("v93b_laugh", 104.74, az=22, z=1.1); subshot("v95c_evil", 107.86, az=-20, z=1.1)
+subshot("v96b_cut", 109.06, az=22, z=1.05); subshot("v98b_back", 110.60, az=-24, z=1.05); subshot("v99c_mind", 111.78, az=20, z=1.05); subshot("v100b_299", 113.62, az=-20, z=1.12); subshot("v100c_299", 114.14, az=18, z=1.0)
+subshot("v102c_greatest", 116.26, az=-22, z=1.08); subshot("v102d_greatest", 117.28, z=1.2); subshot("v104c_calls", 120.84, z=1.15)

@@ -15,7 +15,7 @@ PUNCH = {"1000": .05, "800": .04, "500": .04, "400": .04, "350": .04, "300": .04
 Y = {}  # caption height (fraction of H) per shot ("v23"); default .70
 Y.update({k: .84 for k in "v00 v10 v17 v21 v48 v50 v61 v63 v66 v103 v104 v105".split()})  # a close face, a handshake, a sign or a prop at 70 %: the word goes lower, on the chest or the ground
 Y.update({k: .86 for k in "v11 v23 v27 v92".split()}); Y["v16"] = .80; Y["v18"] = .76; Y["v49"] = .66; Y["v62"] = .76; Y["v64"] = .80; Y["v74"] = Y["v75"] = Y["v81"] = Y["v100"] = .76; Y["v82"] = .78; Y["v65"] = .77  # .86: under the book, the card, the cat's cape. the rest: under a chin (v49: between his chin and the dog), under the poster's last line (v65)
-Y.update({k + c: v for k, v in list(Y.items()) for c in "bc"})  # a cut inside a shot (subshot("v23b_book", ...)) keeps its shot's caption height
+Y.update({k + c: v for k, v in list(Y.items()) for c in "bcd"})  # a cut inside a shot (subshot("v23b_book", ...)) keeps its shot's caption height
 ap = argparse.ArgumentParser(); [ap.add_argument("--" + k) for k in ("film", "voice", "words", "music", "out", "mux", "over")]; ap.add_argument("--part", default="0/1"); ap.add_argument("--start", type=int, default=0); ap.add_argument("--fps", type=int, default=60); ap.add_argument("--size", default="1080x1920"); ap.add_argument("--end", type=float, default=123.0); a = ap.parse_args()
 W, H = map(int, a.size.split("x")); FPS = a.fps; END = round(a.end * FPS); AB.W, AB.H = W, H
 ws = [w for w in json.load(open(a.words))["words"] if w.get("type", "word") == "word"]; total = END / FPS; caps = []  # audio_event entries ([chuckles], [sighs]) are not words
