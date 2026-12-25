@@ -28,6 +28,12 @@ CAST = {
  "dent": dict(skin="#f0c8a8", hair=("#6a4a2a", "#a8783e", "#d8a860"), style="short", cloth="#f2f4f6", cloth2="#dfe3e8", glow="#5ab0e0", glow2="#bfe6ff", legs="#55606e"),
  "themayor": dict(skin="#d9a07a", hair=("#1a1412", "#3a2e2a", "#5c4a44"), style="curly", cloth="#6a2238", cloth2="#56192c", glow="#e8b84a", glow2="#ffe08a", legs="#3a1a24", suit=1),
  "jdad": dict(skin="#b06a44", hair=("#120c0a", "#2a1c16", "#4a3028"), style="messy", cloth="#c0442e", cloth2="#a53a28", glow="#2a1a1a", glow2="#f0d0a0", legs="#3a4a6a", plaid=1),
+ # Sneeze (Dec 25): Max, his little brother Pip (the magician), Mom, Dad (half a haircut, cut in sneeze.py), the mailman
+ "max": dict(skin="#edbd9c", hair=("#3b2416", "#7a4a2a", "#b9804a"), style="messy", cloth="#f0642c", cloth2="#d4531f", glow="#ffd84a", glow2="#fff3b8", legs="#34508a"),
+ "pip": dict(skin="#efc2a2", hair=("#3b2416", "#7a4a2a", "#b9804a"), style="curly", cloth="#5b3fb0", cloth2="#4a3296", glow="#f2c14e", glow2="#fff0b0", legs="#2a2440", suit=1),
+ "maxmom": dict(skin="#ecba98", hair=("#2e1a10", "#6a3f24", "#a8703c"), style="long", cloth="#3fa392", cloth2="#348a7c", glow="#f7efe0", glow2="#ffffff", legs="#4a4f6a"),
+ "maxdad": dict(skin="#e6b28c", hair=("#2a1a12", "#5a3a26", "#8a6040"), style="messy", cloth="#4f8a5c", cloth2="#42754d", glow="#22352a", glow2="#e6dcc0", legs="#5a5348", plaid=1, stubble=1),
+ "mailman": dict(skin="#d9a47c", hair=("#4a4640", "#8a857c", "#c4beb2"), style="short", cloth="#4f79c4", cloth2="#4267aa", glow="#f4f1ea", glow2="#d8483a", legs="#2a3558"),
 }
 LOOK = {}; HOT = False; TMP = os.environ.get("CAST_TEX") or os.path.join(tempfile.gettempdir(), "cast_tex"); os.makedirs(TMP, exist_ok=True)
 sc = None
@@ -134,11 +140,18 @@ def block_face(kind="smile"):
         x = .5 + m * .135 + dx; y = .455 + dy
         if mod == "blink": stroke(d, W([(x - .055, .462), (x, .478), (x + .055, .462)]), 34, k, .6, .6)
         elif base == "happy": stroke(d, W([(x - .06, .47), (x, .39), (x + .06, .47)]), 40, k, .5, .5)
+        elif base == "achoo": [stroke(d, W([(x + m * .062, yy), (x - m * .05, .458)]), 34, k, .7, .7) for yy in (.405, .51)]  # eyes squeezed shut: > <
+        elif base == "tickle": d.chord((N * (x - .044), N * (y - .052), N * (x + .044), N * (y + .052)), 0, 180, fill=k); stroke(d, W([(x - .06, y), (x + .06, y)]), 14, k, .3, .3)  # heavy lids, about to go
         else:
             a, b = .036 * big, .06 * big
             if base in ("scared", "awe"): d.ellipse((N * (x - .066), N * (y - .088), N * (x + .066), N * (y + .088)), fill=(252, 252, 252), outline=k, width=16); a, b = .03, .046
+            if base in ("wide", "achoo2", "tape"):  # eyes held wide open: big whites, small pupils, red veins when they burn
+                d.ellipse((N * (x - .08), N * (y - .104), N * (x + .08), N * (y + .104)), fill=(252, 252, 252), outline=k, width=16); a, b = .027, .04
+                if base == "wide": [stroke(d, W([(x + .074 * math.cos(q), y + .096 * math.sin(q)), (x + .05 * math.cos(q + .25), y + .066 * math.sin(q + .25)), (x + .034 * math.cos(q - .1), y + .05 * math.sin(q - .1))]), 9, (222, 62, 62), .8, .2) for q in (.5, 1.3, 2.2, 2.9, 3.8, 4.5, 5.3, 6.0)]
+                if base == "tape": d.polygon(W([(x - .05 + m * .012, y - .09), (x + .05 + m * .012, y - .09), (x + .056 + m * .05, y - .29), (x - .044 + m * .05, y - .29)]), fill=(240, 228, 176), outline=(176, 158, 104), width=8)
             d.ellipse((N * (x - a), N * (y - b), N * (x + a), N * (y + b)), fill=k); d.ellipse((N * (x - a * .55), N * (y - b * .7), N * (x + a * .1), N * (y - b * .18)), fill=(255, 255, 255))
-        a, b = {"smile": (.012, .012), "worried": (-.03, .02), "sad": (-.035, .025), "scared": (-.055, -.02), "awe": (-.05, -.045), "shout": (-.02, .01), "determined": (.05, -.012), "sly": (.05, -.012), "strain": (.055, -.005)}.get(base, (0, 0)); stroke(d, W([(.5 + m * .135 - m * .055, .345 + a), (.5 + m * .135, .322 + a * .55), (.5 + m * .135 + m * .06, .345 + b)]), 25, k, .5, .3)
+        a, b = {"smile": (.012, .012), "worried": (-.03, .02), "sad": (-.035, .025), "scared": (-.055, -.02), "awe": (-.05, -.045), "shout": (-.02, .01), "determined": (.05, -.012), "sly": (.05, -.012), "strain": (.055, -.005), "wide": (-.062, -.05), "achoo2": (-.062, -.05), "achoo": (.05, -.03), "tickle": (-.045, .0), "tape": (-.062, -.05)}.get(base, (0, 0))
+        if mod != "nb" and base != "tape": stroke(d, W([(.5 + m * .135 - m * .055, .345 + a), (.5 + m * .135, .322 + a * .55), (.5 + m * .135 + m * .06, .345 + b)]), 25, k, .5, .3)
         if base == "cry" or mod == "tear": d.ellipse((N * (x + m * .02 - .014), N * .55, N * (x + m * .02 + .014), N * .6), fill=(150, 210, 250)); d.polygon(W([(x + m * .02 - .012, .565), (x + m * .02, .53), (x + m * .02 + .012, .565)]), fill=(150, 210, 250))
     if base in ("smile", "happy"): stroke(d, W([(.39, .635), (.5, .745), (.61, .635)]), 27, k, .6, .6)
     elif base == "grin": d.chord((N * .39, N * .56, N * .61, N * .74), 0, 180, fill=(70, 24, 28), outline=k, width=16); d.rectangle((N * .415, N * .652, N * .585, N * .676), fill=(250, 250, 250))
@@ -149,6 +162,10 @@ def block_face(kind="smile"):
     elif base == "awe": d.ellipse((N * .475, N * .64, N * .525, N * .695), fill=(60, 20, 26), outline=k, width=14)
     elif base == "shout": d.ellipse((N * .42, N * .59, N * .58, N * .77), fill=(70, 24, 28), outline=k, width=16); d.chord((N * .45, N * .69, N * .55, N * .79), 180, 360, fill=(214, 96, 96))
     elif base in ("neutral", "determined"): stroke(d, W([(.43, .665), (.5, .668), (.57, .665)]), 24, k, .6, .6)
+    elif base in ("achoo", "achoo2"): d.ellipse((N * .4, N * .585, N * .6, N * .8), fill=(70, 24, 28), outline=k, width=16); d.chord((N * .44, N * .7, N * .56, N * .81), 180, 360, fill=(214, 96, 96))
+    elif base == "tickle": d.ellipse((N * .458, N * .63, N * .542, N * .715), fill=(70, 24, 28), outline=k, width=14)
+    elif base == "wide": d.rounded_rectangle((N * .405, N * .632, N * .595, N * .71), 30, fill=(250, 250, 250), outline=k, width=15); [d.line((N * q, N * .64, N * q, N * .702), fill=k, width=9) for q in (.452, .5, .548)]; d.line((N * .415, N * .671, N * .585, N * .671), fill=k, width=9)
+    elif base == "tape": d.chord((N * .39, N * .56, N * .61, N * .74), 0, 180, fill=(70, 24, 28), outline=k, width=16); d.rectangle((N * .415, N * .652, N * .585, N * .676), fill=(250, 250, 250))
     if LOOK.get("ears"):  # freckles for Sam
         for m in (-1, 1):
             for a, b in ((.2, .575), (.235, .6), (.265, .572)): x = .5 + m * a; d.ellipse((N * (x - .009), N * (b - .009), N * (x + .009), N * (b + .009)), fill=tuple(int(v * .74) for v in rgb(LOOK["skin"])[:3]))
