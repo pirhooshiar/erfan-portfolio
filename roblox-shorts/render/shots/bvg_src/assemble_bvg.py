@@ -102,7 +102,8 @@ def build_audio(voice, music, total, sfx, out, music_vol=0.16, music_fade=0.5, v
         mix += load(music, music_vol, music_fade)
     rng = np.random.default_rng(3)
     for kind, t, vol in sfx:
-        snd = {"click": E.sfx_click, "chime": E.sfx_chime, "ting": E.sfx_ting}[kind](rng).astype(np.float32)
+        old = {"click": E.sfx_click, "chime": E.sfx_chime, "ting": E.sfx_ting}  # anything else comes from sfx_lib (whoosh, pop, boing, thud, ...)
+        snd = (old[kind](rng) if kind in old else __import__("sfx_lib").make(kind, rng)).astype(np.float32)
         i = int(t * SR)
         snd = snd[: max(0, len(mix) - i)]
         mix[i:i + len(snd)] += snd * vol

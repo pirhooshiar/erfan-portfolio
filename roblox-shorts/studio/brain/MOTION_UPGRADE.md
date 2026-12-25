@@ -28,3 +28,9 @@ Aim to finish in about 2.5 hours. If time runs short, do A, B, E on every shot f
 
 ## Report
 What you added (by category), which shots got the most change, the motion-strip and sheet paths, the proof clip path, new frame-cost estimate versus before, and an honest list of what was not upgraded or not checked.
+
+## Addendum, same day (owner asked to push further and about vibrant, busy cities)
+- Wides and establishing shots: a lively, colorful town (shop fronts, signs, cars, walk-by extras, bunting, birds). Close and medium shots: clean, softly blurred background behind the face. Busy belongs in the far layer only.
+- Richer color, natural skin, bright not neon.
+- Sound: `render/shots/bvg_src/sfx_lib.py` adds 22 synthesized cartoon sounds (whoosh, pop, boing, thud, step, splash, sparkle, poof, sneeze, tada, cheer, ...). Builders list cues in `sfx_cues.txt`; the assemble pass places them under the voice.
+- Honest note: "busy cities do better" is not proven by our data. It is a reasoned bet, tested by comparing stayed-to-watch on the upgraded videos with The Cutter (71.2 %).
