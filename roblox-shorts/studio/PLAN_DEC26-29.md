@@ -100,3 +100,13 @@ Tests riding on it: T10 (One Lie vs The Cutter, first frame) and T11 (Sneeze rem
 Ten videos: 3 stories (2 still to render, about 120 credits of the 186 left) and 7 challenge videos (no credits, built from the clip library with `shots/bvg_src/noob.py`; fix hook skip 45 first).
 Needs from owner: who won Chickens and NOOB (boys or girls). Dec 24 data says four uploads in one day each still reached about 1.1K to 1.4K, so two a day does not starve either video.
 If a slot is at risk it is an evening challenge, never the quality of a story.
+
+**Change, Dec 25 (owner: "we can do all the challenges in one").** Challenges are combined, not posted one by one:
+| Day | Video(s) |
+|---|---|
+| Thu Dec 25 | One Lie (story, READY) + Boys vs Girls: The Results (Chickens and NOOB in one video, ~35 s, to build) |
+| Fri Dec 26 | Boys vs Girls: 3 Rounds, One Winner (three new rounds in one video, ~45 s) |
+| Sat Dec 27 | Sneeze remake (story) |
+| Sun Dec 28 | Results of the 3-round challenge |
+| Mon Dec 29 | Born at Midnight (story) |
+Six videos. Two a day is only met on Thursday unless the owner un-scratches the finished stories (Lightest House 1:45, Role 1:42), which cost nothing to post.
