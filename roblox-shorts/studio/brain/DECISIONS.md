@@ -85,3 +85,6 @@ Measured with `render/shots/bvg_src/energy_check.py` on 14 of our own finished f
 ## Dec 25: Look and pace APPROVED by the owner ("so good, more fast pace, I love it, keep going")
 - Reference: Ranked Villain Ep 1, shots v00 to v05, first 4.4 s: motion 19, color 97, 178 cuts a minute, clean flat clothes, saturated hall.
 - New aim for whole story films: about 90 cuts a minute, motion 14 or more, color 90 or more, no shot over about 1.3 s without a new angle or action. Quiet beats may last up to 2 s if the camera and background keep moving. The 0:45 to 1:05 stretch must be nearly as active as the opening.
+
+## Hair variety (owner, Dec 25)
+"I love the hairs, but can we just have more variety... more colours, cooler colours." Ten new styles in `render/blender/soft_hair.py` (spiky, hawk, afro, puffs, buns, pony, braids, bob, swoop, waves) next to the old five, colours in `soft_hair.TINT`, and a 4th hair colour adds streaks. Rules: no two people in one shot share both style and colour; at least half of any kid group has a bright colour or streaks; main characters keep the hair they were introduced with; power kids match their power; no pink; hair never covers an eye.
