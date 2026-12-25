@@ -3,21 +3,23 @@ Voice: Adam, story settings. Target 2:10 to 2:25. Theme: sad dad, ritual line fl
 
 In this town, everybody gets one lie a year.
 Spend it, and your shadow turns white until New Year's. So everybody can see.
-And dads spend theirs on the dumbest stuff.
+My dad has never used his. Not once in my whole life.
+I get him ten minutes a day. And I thought he was boring.
+I was so wrong.
+See, dads here spend theirs on the dumbest stuff.
 The dentist's dad used his on January second. "This won't hurt." White shadow by lunch.
 The mayor used his on "I invented pizza."
 And my friend June's dad says the same thing every year. "This is the last dog." They have eleven dogs.
 Oh, and here's the weird part of the rule. Say the same lie twice, and it's free. It still counts as one.
 My grandpa's been saying "I'm sixty" for thirty years. One lie. He's ninety.
 I'm Ben. It's just me and my dad.
-He works nights. So I get him for ten minutes a day. Nine o'clock, by the front door, before he leaves.
+He works nights. So my ten minutes are at nine o'clock, by the front door, before he leaves.
 And every night, it's the same thing.
 "Good day?"
 "Best day."
 "Mine too."
 Then he's gone.
-And my dad has never used his lie. Not once. The whole town knows it. They call him Honest Hank.
-I think it means he's boring.
+The whole town knows he's never lied. They call him Honest Hank.
 So this year, I made it my mission. Get Dad to spend his lie on something funny before New Year's, like a normal dad.
 I asked him to say he was a dragon. He said, "I'm a man who fixes toasters."
 June called the house pretending to be the president. Dad said, "You're June." And hung up.
