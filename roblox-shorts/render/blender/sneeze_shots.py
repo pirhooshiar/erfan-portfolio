@@ -91,7 +91,7 @@ def hook(t, T):
     if first: f = [(0, "wide"), (.35, "achoo"), (.65, "strain")] if t < T + .08 else f; k = .5 + (.6 if t > .35 else 0) + (1.2 if t > .65 else 0)
     g2 = [{"chest": 1.0 * bump(t, .35, .06, .26) + .7 * ez((t - .65) / .1), "head": (-7 * bump(t, .35, .06, .24) + 3 * ez((t - .65) / .1), 0, 0), "sq": 1 + .05 * bump(t, .35, .06, .2), "aL": (16 * bump(t, .35, .06, .3), 6, 0), "aR": (16 * bump(t, .35, .06, .3), 6, 0)}] if first else []
     r = seated(t, p, f, live=False, g=[tremble(t, k), breathe(t, 1.2, 13), {"aL": (6 * k, 4 * k, 0), "aR": (6 * k, 4 * k, 0)}] + g2); aura(0, t, T + .2, (MAXSEAT[0], MAXSEAT[1], MZ), SCALE.get("max", 1), rad=3.0, gs=(.04, .35, .65, .93) if first else None); X["key"] = .85; X["rimk"] = .8  # (key low: with his face tipped up to the ceiling lights a full key burns the skin pale)
-    if first: cu(t, T, *MAXSEAT, MZ, d=3.9, lens=40, a=186, push_=.9, h=4.5, shake=.01 + .03 * t, crash=[(.35, .09, .09), (.65, .11, .09)], hit=[(.35, .03), (.65, .05)])
+    if first: cu(t, T, *MAXSEAT, MZ, d=4.0, lens=40, a=186, push_=.6, h=4.5, dz=.12, tz=.14, shake=.01 + .03 * t, crash=[(.35, .07, .09), (.65, .08, .09)], hit=[(.35, .03), (.65, .05)])
     else: cu(t, T, *MAXSEAT, MZ, d=3.5, lens=40, a=186, push_=.3, h=4.5, shake=.01 + .02 * t, crash=[(.62, .06)])  # eye level, the head ~38 % of the frame, eyes wide open, holding in the sneeze
 shot("a00_hook", 0.0, "gym", "gym")(hook)
 @shot("a01_achoo", 0.98, "gym", "gym")
