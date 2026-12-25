@@ -31,7 +31,7 @@ cast.CAST.update({
  "cop2": dict(skin="#b06a44", hair=("#120c0a", "#2a1c16", "#4a3028"), style="choppy", cloth="#2f55b8", cloth2="#27489c", glow="#f2c14e", glow2="#fff0b0", legs="#1f2f6a"),
  "crook1": dict(skin="#e4b48e", hair=("#33281f", "#5d4a3b", "#8a7868"), style="short", cloth="#eeeeea", cloth2="#d8d8d4", glow="#eeeeea", glow2="#eeeeea", legs="#e6e6e2", stubble=1),
  "crook2": dict(skin="#d9a07a", hair=("#1a1412", "#3a2e2a", "#5c4a44"), style="curly", cloth="#eeeeea", cloth2="#d8d8d4", glow="#eeeeea", glow2="#eeeeea", legs="#e6e6e2"),
- "crook3": dict(skin="#f0c8a8", hair=("#5a2a16", "#9a4a26", "#c8743a"), style="choppy", cloth="#eeeeea", cloth2="#d8d8d4", glow="#eeeeea", glow2="#eeeeea", legs="#e6e6e2", stubble=1),
+ "crook3": dict(skin="#f0c8a8", hair=("#5a2a16", "#9a4a26", "#c8743a"), style="choppy", cloth="#eeeeea", cloth2="#d8d8d4", glow="#eeeeea", glow2="#eeeeea", legs="#e6e6e2"),  # (no stubble: under green hair it read as a green beard)
  "principal": dict(skin="#e9c0a0", hair=("#5a554e", "#8a857c", "#b8b2a6"), style="short", cloth="#7a5a44", cloth2="#684a38", glow="#7a5a44", glow2="#684a38", legs="#4a3a30", suit=1),
  "teacher": dict(skin="#d9a47c", hair=("#2a1410", "#5a2e20", "#8a4a34"), style="long", cloth="#3fa392", cloth2="#348a7c", glow="#f7efe0", glow2="#ffffff", legs="#4a4f6a"),
  "numberone": dict(skin="#f1c9a8", hair=("#111118", "#262633", "#454559"), style="short", cloth="#16151d", cloth2="#1f1d28", glow="#2b2836", glow2="#3a3646", legs="#121118", coat=1, gloves=1),
