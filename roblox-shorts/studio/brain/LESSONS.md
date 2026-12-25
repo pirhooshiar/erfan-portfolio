@@ -305,3 +305,4 @@ Found this way on day one: caption over the mouth in close-ups (Boys vs Girls), 
 - Side-to-side flicker stays at 0.26 s or slower per side: faster flashing is not safe for some kids.
 - Boys vs girls trash talk is about Roblox skill (noob, rage quit, skill issue) and hits both teams equally.
 - Slowing fast shots with frame blending smears them. Use fast clips at normal speed and move the cuts.
+- Voice mood is set per story, not one setting for all (owner, Dec 25: "the voice is just depressed, make it excited"). Default story voice is now lively: v3 with mood tags per beat (excited open and jokes, hushed reveal, warm end) or multilingual_v2 at stability 0.35 / style 0.55. The flat 0.65 / 0.0 setting is only for horror.
