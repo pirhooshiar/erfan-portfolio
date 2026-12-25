@@ -20,6 +20,7 @@ so I don't have to keep coming up with fresh new ideas based on stats and data."
 |---|---|---|---|---|---|
 | T0 Keep it moving | ep01–06 (stall after ~30 s) | narration passes `check_story.py` + beat map | retention at 40 s, average % viewed | ep07, ep08, Blokko Pt 2 | running (D11) |
 | T0b Look | look C cinematic (ep08) | pure Roblox (ep07, Pt 2) | stayed-to-watch %, comments that say "Roblox" | ep07 vs ep08 | running (D10) |
+| T10 First frame | The Cutter: dark, wide, faceless figure at night | One Lie: bright, close, flat-lit face | stayed-to-watch % (Cutter = 71.2%) | The Cutter vs One Lie | running (Dec 25) |
 
 ## Backlog (top = next)
 | Test | A | B | Decides it | When |
@@ -33,3 +34,9 @@ so I don't have to keep coming up with fresh new ideas based on stats and data."
 | T7 Theme | comedy/heart (birthday swap) | spooky + superpower (ep07) | average % viewed, comments | ep07 vs ep08 (already set up) |
 | T8 Character lock | normal refs | hero ref v2 (big arms) in every shot + a consistency check on the contact sheet | retention after 30 s | next episode |
 | T9 Ending callback | new line at the end | last shot repeats the first shot (loop/rewatch) | rewatch rate (average % viewed > 100%) | any episode |
+
+## Scorecards
+| Video | Read at | Views | Engaged views | Stayed / swiped | Avg viewed | Avg duration | Likes | Comments | Notes |
+|---|---|---|---|---|---|---|---|---|---|
+| The Cutter (1:56, posted Dec 24 7 pm) | 4 h 58 m | 1.1K | 711 | 71.2% / 28.8% | 59.7% | 1:09 (0:14 above channel usual) | 23 | 2 | Views climbed for ~1.5 h in two waves, then flat. Rank 7 of 10 by views. 4th upload that day, Christmas Eve. Channel: 127 subs, 17.5K views / 28 days. |
+
