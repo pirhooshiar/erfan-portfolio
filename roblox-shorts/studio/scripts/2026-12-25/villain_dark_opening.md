@@ -6,8 +6,8 @@ Owner, Dec 25: start from the END. Milo is the number one villain, dark and insa
 
 | Picture | Words |
 |---|---|
-| Night city, red sky, lightning. A long black cape on a rooftop edge, from behind. Purple fire crawls up the walls. | Hey. I'm Milo. |
-| He turns: black armor with glowing purple cracks, a torn cape made of smoke, purple eyes. #1 VILLAIN burns over his head. | And in this town, I'm the number one villain. |
+| Night city, red sky, lightning. A long black cape on a rooftop edge, from behind. Purple fire crawls up the walls. | In this town, I'm the number one villain. |
+| He turns: black armor with glowing purple cracks, a torn cape made of smoke, purple eyes. #1 VILLAIN burns over his head. | My name's Milo. |
 | The street below: heroes drop their badges and run, lamps go out one by one. A giant shadow of a cat with yellow eyes. | Heroes see my number, and they run. |
 | His glove opens. One small thing in it: half of a paper heart. He closes his fist, purple sparks. | I didn't want this. Somebody broke my heart. |
 | Crash into his glowing eye, the glow turns into sunshine. | And this is my story. |
@@ -16,6 +16,8 @@ Owner, Dec 25: start from the END. Milo is the number one villain, dark and insa
 Then straight into: "In this world, on your tenth birthday, a machine ranks you…" (the line "I'm Milo. I return shopping carts." becomes "I say sorry to doors.")
 
 Frame 1 stays bright enough to read on a phone: his face and the burning number are lit, only the city is dark.
+
+(Owner, Dec 25 evening: it starts with "In this town". The #1 sign slams down on "number one", so the wide shot comes first or the sign lands over the close shot; re-time the scene when the voice is recorded.)
 
 ## The slow fall, one step per episode
 
