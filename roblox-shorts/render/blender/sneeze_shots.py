@@ -24,7 +24,7 @@ def arrive(who, x, y, rot, t, t0, pose=None, face="scared", pi=1, z=0, scale=Non
     """somebody pops out of a puff at t0, drops in from `drop` above (arms already windmilling) and lands off balance (land = how much; legs=False for somebody who lands sitting)"""
     k = SCALE.get(who, 1) if scale is None else scale; puff(pi, t, t0, (x, y, z + 3.2 * k), ps * k, .6, drift=(0, 0, .3), col=power(who), flat=True, white=X["name"][:3] not in NOSTAR); q = pop(t, t0); u = max(0, min(1, (t - t0 - .04) / .14)) if drop else 1
     return (ext if ex else act)(who, x, y, rot, t, pose, face, z=z + drop * k * (1 - u * u), scale=k * q, g=[g, {"sq": 1 + .1 * (1 - u)}, stumble(t, t0 + (.18 if drop else .1), land, legs, .14 if drop else 0)]) if q > 0 else None
-def gary(t, rot=-78, neck=10, head=(0, 0, 0), **k): return G.set(GAR[0], GAR[1], rot, t, neck=neck, head=head, **k)
+def gary(t, rot=-78, neck=10, head=(0, 0, 0), **k): n = X["now"]; return G.set(GAR[0], GAR[1], rot, t, neck=neck + 2.2 * sin(n * 2.3), head=(head[0] + 2.2 * sin(n * 11), head[1] + 2.5 * sin(n * 1.7), head[2] + 3 * sin(n * 5.5)), **k)  # he never stands still: the neck sways and he chews
 def gspit(t, ts, r, n=1):
     """Gary's spit launched at ts lands on r's head as splat number n (earlier ones stay)"""
     hit = spit(t, ts, G.mouth(), hp(r, SPL[n - 1][0])); splat(r, n if hit else n - 1, t, ts + .17); return hit
@@ -184,7 +184,8 @@ def _(t, T):
 def _(t, T): sn("max", *GATE, 0, t, .74, dict(aL=(8, 8, 0), aR=(8, 8, 0)), "smile", g=shrug(t, .0, .1)); cu(t, T, *GATE, d=5.3, lens=44, push_=.4, a=10, hit=[(.74, .1)])
 @shot("a17_spot", 17.66, "field")
 def _(t, T):
-    r = arrive("max", *SPOT, 16, t, .06, dict(aL=(4, 6, 0), aR=(4, 6, 0)), [(0, "scared"), (.6, "neutral"), (1.0, "sad")], land=1.4, g=[look(t, [(.46, 0), (.64, 42), (.88, -38), (1.08, 0)]), {"lean": (0, 0, keyed([(.46, 0), (.64, 4), (.88, -4), (1.08, 0)], t))}, slump(t, 1.1, .25)]); dust(t, .12, (SPOT[0], SPOT[1] - .3, .3), .7); R["cam"].data.dof.aperture_fstop = 4  # he lands off balance in a scuff of dust, looks left, looks right, sags: here again
+    sw = keyed([(.3, 0), (.64, 1), (.88, -1), (1.08, 0), (1.3, .25)], t)  # the arms swing against each head turn and one foot shifts, so he never stands like a doll
+    r = arrive("max", *SPOT, 16, t, .06, dict(aL=(-10 + 30 * sw, 1, 0), aR=(-10 - 30 * sw, 1, 0), lL=(9 * sw, 0, 0), lR=(-9 * sw, 0, 0)), [(0, "scared"), (.6, "neutral"), (1.0, "sad")], land=1.4, g=[look(t, [(.46, 0), (.64, 42), (.88, -38), (1.08, 0)]), {"lean": (0, 0, keyed([(.46, 0), (.64, 4), (.88, -4), (1.08, 0)], t))}, slump(t, 1.1, .25)]); dust(t, .12, (SPOT[0], SPOT[1] - .3, .3), .7); R["cam"].data.dof.aperture_fstop = 4  # he lands off balance in a scuff of dust, looks left, looks right, sags: here again
     push(t, T, (-.6, -6.4, 1.5), (-.9, -5.6, 1.7), (-2.3, 2, 2.5), 28, hit=[(.1, .1)]); birds(t, T, (.25, .92), (1.3, .82), 80)
 @shot("a18_field", 19.08, "field")
 def _(t, T):

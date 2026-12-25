@@ -25,7 +25,9 @@ def _pose(r, who, t, pose, face, live, seed, g=None):
     r.face(k)
 def act(who, x, y, rot, t, pose=None, face="neutral", z=0, scale=None, live=True, seed=None, g=None):
     """place a main rig (feet at z, facing -y at rot 0). g: gestures from sneeze_motion.py laid over the pose"""
-    r = R[who]; r.show(True); _pose(r, who, t, pose, face, live, seed, g); k = SCALE.get(who, 1) if scale is None else scale; r.place(x, y, rot, z, k); eyesafe(r, who, x, y, z + r.p.get("dz", 0), rot, k); return r
+    r = R[who]; r.show(True); _pose(r, who, t, pose, face, live, seed, g); k = SCALE.get(who, 1) if scale is None else scale; r.place(x, y, rot, z, k); eyesafe(r, who, x, y, z + r.p.get("dz", 0), rot, k)
+    if who == "max" and X.get("set") == "field": facelit((x, y, z + 4.1 * k), 105); later(lambda: setattr(X["flit"].data, "color", (1, .74, .52)))  # in the open field the hair and the tree throw grey blotches on his face: a soft key from the lens keeps it peach
+    return r
 def eyesafe(r, who, x, y, z, rot, k):
     """both eyes stay visible: if the lens looks at this face from in front and from above its own line of sight by more than the fringe allows, the head comes up just enough.
     (The camera of this very frame is known because every frame's shot code runs twice: see the driver.)"""
@@ -131,7 +133,7 @@ MOOD = {"day": dict(hor="#bfe3ff", top="#2a7cf0", amb=1.0, sun=("#fff0d4", 3.0, 
  "dusk": dict(hor="#ffc089", top="#5a6fc0", amb=.95, sun=("#ffb070", 2.8, (-.6, .45, -.42)), fog=("#f0b090", 50, 300, .6), key=("#fff0e0", .7), rim=("#ffb070", 1.3), win=1),
  "grey": dict(hor="#c4ccd6", top="#7f8ea6", amb=1.15, sun=("#e8eef8", 1.2, (.3, .5, -.8)), fog=("#c0c8d4", 40, 240, .7), key=("#f4f6ff", .7), rim=("#e8f0ff", .8), win=1),
  "sea": dict(hor="#c8ecff", top="#2a84f0", amb=1.05, sun=("#fff4dc", 3.0, (.3, .55, -.78)), fog=("#d4e8f8", 90, 420, .7), key=("#fff4e0", .5), rim=("#ffffff", .9), win=1),
- "store": dict(hor="#dfe8ee", top="#dfe8ee", amb=.95, sun=("#ffffff", 0, (0, .4, -.9)), fog=("#dfe8ee", 60, 300, .0), key=("#f4f8ff", 1.0), rim=("#bfe4ff", 1.2), win=1),
+ "store": dict(hor="#cfe4f4", top="#cfe4f4", amb=.8, sun=("#ffffff", 0, (0, .4, -.9)), fog=("#dfe8ee", 60, 300, .0), key=("#f4f8ff", 1.0), rim=("#bfe4ff", 1.2), win=1),
  "home": dict(hor="#e8d4b8", top="#e8d4b8", amb=.85, sun=("#ffffff", 0, (0, .4, -.9)), fog=("#e8d4b8", 60, 300, .0), key=("#fff0dc", 1.1), rim=("#ffe0b0", 1.2), win=1),
  "gym": dict(hor="#d8c4a4", top="#d8c4a4", amb=.8, sun=("#ffffff", 0, (0, .4, -.9)), fog=("#d8c4a4", 60, 300, .0), key=("#fff0dc", 1.25), rim=("#ffd9a0", 1.3), win=0),
  "gymday": dict(hor="#dcd0b8", top="#dcd0b8", amb=1.0, sun=("#ffffff", 0, (0, .4, -.9)), fog=("#dcd0b8", 60, 300, .0), key=("#fff6ea", 1.0), rim=("#ffffff", 1.0), win=1),
@@ -216,8 +218,8 @@ def build_street():
 BX, TRX, TRY = 11.0, 20.5, -16.6  # the barber shop's x; the tree a kid lands in
 def build_store():
     """the freezer aisle: three glass-door freezers along the back wall (y 5.6..8), shelves left and right"""
-    F.CUR[0] = "store"; random.seed(8); box((0, -6, -.1), (44, 34, .2), M("#e9e6dc", var=.04), bevel=0); boxes([((-22 + i * 2.2, -6, .005), (.06, 34, .01)) for i in range(21)] + [((0, -23 + j * 2.2, .005), (44, .06, .01)) for j in range(16)], M("#b9b6ac")); box((0, 8.2, 6), (44, .4, 12), M("#d9e2ea", var=.04), bevel=0); [box((sx * 14.2, -6, 6), (.4, 34, 12), M("#d9e2ea", var=.04), bevel=0) for sx in (-1, 1)]
-    wm = M("#f4f6f8", var=.03, rough=.4); ice = M("#bfe6ff", emit=.7, fogon=False); gl = glass(.06)
+    F.CUR[0] = "store"; random.seed(8); box((0, -6, -.1), (44, 34, .2), M("#bfe9dc", var=.05), bevel=0); boxes([((-22 + i * 2.2, -6, .005), (.06, 34, .01)) for i in range(21)] + [((0, -23 + j * 2.2, .005), (44, .06, .01)) for j in range(16)], M("#8fcfc0")); box((0, 8.2, 6), (44, .4, 12), M("#8fc4ee", var=.05), bevel=0); [box((sx * 14.2, -6, 6), (.4, 34, 12), M("#8fc4ee", var=.05), bevel=0) for sx in (-1, 1)]; box((0, 7.95, 9.3), (44, .2, 1.5), M("#ff8a3c", var=.04), bevel=0); box((0, 7.9, 8.35), (44, .2, .3), M("#ffd23f"), bevel=0)
+    wm = M("#f4f6f8", var=.03, rough=.4); ice = M("#7cc6ff", emit=.7, fogon=False); gl = glass(.06)
     for k, x in enumerate((-4.8, 0, 4.8)):
         boxes([((x, 6.9, .15), (4.8, 2.6, .3)), ((x, 6.9, 7.75), (4.8, 2.6, .3)), ((x - 2.3, 6.9, 3.95), (.2, 2.6, 7.6)), ((x + 2.3, 6.9, 3.95), (.2, 2.6, 7.6))], wm); box((x, 8.0, 3.95), (4.4, .1, 7.3), ice, bevel=0)
         boxes([((x - 2.14, 5.62, 3.95), (.16, .12, 7.3)), ((x + 2.14, 5.62, 3.95), (.16, .12, 7.3)), ((x, 5.62, .42), (4.4, .12, .24)), ((x, 5.62, 7.5), (4.4, .12, .2))], M("#c8ccd4", metal=.5, rough=.3)); box((x, 5.6, 3.95), (4.2, .04, 6.9), gl, bevel=0); box((x + 1.86, 5.5, 3.6), (.12, .14, 1.6), M("#3a4050", metal=.5, rough=.3))
@@ -503,7 +505,7 @@ for w in cast.CAST:
 F.CUR[0] = None; RIGS = [R[w] for w in MAIN if w in R]
 sc.render.engine = "BLENDER_EEVEE"; e = sc.eevee; e.taa_render_samples = A.samples; e.use_raytracing = False; e.use_shadows = True; e.shadow_ray_count = 1; e.shadow_step_count = 4; e.shadow_resolution_scale = .6 if A.scale < .5 else 1; e.use_fast_gi = True; sc.view_settings.view_transform = "Standard"; sc.render.resolution_x = int(1080 * A.scale); sc.render.resolution_y = int(1920 * A.scale); sc.render.image_settings.file_format = "JPEG"; sc.render.image_settings.quality = 96; print(f"BUILT {time.time() - T0:.0f}s", flush=True)
 for s, f in jobs:
-    t = max(0, f / A.fps - s["t0"]); X["key"] = X["rimk"] = 1; X["side"] = -1; X["now"] = f / A.fps; X["post"] = []; X["name"] = s["name"]; X["T"] = s["t1"] - s["t0"]; X["dir"] = 1 if s["i"] % 2 else -1; X["trav"] = TRAV.get(s["set"], 1); X["cut"] = CUT2.get(s["name"][:3])
+    t = max(0, f / A.fps - s["t0"]); X["key"] = X["rimk"] = 1; X["side"] = -1; X["now"] = f / A.fps; X["post"] = []; X["name"] = s["name"]; X["set"] = s["set"]; X["T"] = s["t1"] - s["t0"]; X["dir"] = 1 if s["i"] % 2 else -1; X["trav"] = TRAV.get(s["set"], 1); X["cut"] = CUT2.get(s["name"][:3])
     X["eye"] = None
     for ps in (0, 1):  # every frame's shot code runs twice: the first pass finds where the camera is, the second poses the faces knowing it (eyesafe) and hides trail motes in front of a head
         X["key"] = X["rimk"] = 1; X["side"] = -1; X["post"] = []

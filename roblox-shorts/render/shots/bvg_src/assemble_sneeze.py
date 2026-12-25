@@ -14,7 +14,7 @@ KEY = {"TELEPORT": GOLD, "40": GOLD, "MAX": GOLD, "SANDWICH": GOLD, "FREEZER": I
        "GONE": GOLD, "BOX": GOLD, "BURNING": GOLD, "ACHOO": GOLD, "DARK": ICE, "RABBIT": GOLD, "CRAZY": GOLD, "BEST": GOLD, "BLESS": GOLD, "HERE": GOLD, "DISAPPEARS": GOLD, "SHOW": GOLD, "BECAUSE": GOLD}
 PUNCH = {"TELEPORT": .07, "ACHOO": .08, "SPITS": .06, "200": .06, "EYEBROWS": .05, "CRAZY": .06, "BECAUSE": .05}
 Y = {}  # caption height (fraction of H) per shot prefix, where the default band (.70) would cover a face
-Y.update({"a12": .88, "a20": .14, "a51": .88, "a52": .86, "a60": .90, "a69": .11, "a82": .88, "a83": .88, "a84": .88, "a86": .88, "b00": .86, "b04": .84, "b05": .12, "b09": .82, "a41": .12, "a81": .24, "a96": .80, "b01": .13})
+Y.update({"a04": .86, "a09": .86, "a16": .86, "a57": .86, "a12": .88, "a20": .14, "a51": .88, "a52": .86, "a60": .90, "a69": .11, "a82": .88, "a83": .88, "a84": .88, "a86": .88, "b00": .86, "b04": .84, "b05": .12, "b09": .82, "a41": .12, "a81": .24, "a96": .80, "b01": .13})
 ap = argparse.ArgumentParser(); [ap.add_argument("--" + k) for k in ("film", "voice", "words", "music", "out", "mux", "over", "stills")]; ap.add_argument("--part", default="0/1"); ap.add_argument("--start", type=int, default=0); ap.add_argument("--fps", type=int, default=60); ap.add_argument("--size", default="1080x1920"); ap.add_argument("--end", type=float, default=111.25); a = ap.parse_args()
 W, H = map(int, a.size.split("x")); FPS = a.fps; END = round(a.end * FPS); AB.W, AB.H = W, H
 ws = [w for w in json.load(open(a.words))["words"] if w.get("type", "word") == "word"]; total = END / FPS; caps = []

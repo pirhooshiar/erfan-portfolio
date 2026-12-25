@@ -22,7 +22,7 @@ def go(t, t0=0, up=.14, hold=None, dn=.22, ant=.05, a=.16):
 def bump(t, t0, up=.05, dn=.16): return ez((t - t0) / up) * (1 - ez((t - t0 - up) / dn)) if t > t0 else 0.0  # one quick pulse
 def spring(t, t0, f=16, d=6): return math.sin((t - t0) * f) * math.exp(-(t - t0) * d) if t > t0 else 0.0  # a wobble that dies away
 # ---------------------------------------------------------------- energy: camera travel per set, second angles at word starts (times baked from the voice's word list)
-TRAV = dict(box=0, lid=0, store=.5, field=1.4)  # how much the camera arcs in each set (default 1): none inside the magic box, less between the freezer doors
+TRAV = dict(box=0, lid=0, store=.5, field=1.9)  # how much the camera arcs in each set (default 1): none inside the magic box, less between the freezer doors
 CUT2 = dict(a07=[(0.46, "side"), (1.16, "in")], a08=[(0.5, "low")], a09=[(0.42, "in")], a10=[(0.38, "side")], a11=[(0.7, "out")], a12=[(0.44, "in")], a13=[(0.4, "in")], a14=[(0.98, "low")], a16=[(0.56, "in")], a17=[(0.72, "in")], a18=[(0.56, "in"), (0.98, "out")], a19=[(0.64, "side")], a20=[(0.48, "in")], a26=[(0.4, "in")], a27=[(0.52, "in")], a29=[(0.62, "side")], a33=[(0.48, "side")], a34=[(0.58, "in")], a35=[(0.42, "in")], a36=[(0.62, "in"), (1.1, "side")], a40=[(0.56, "low")], a41=[(0.46, "in")], a42=[(0.76, "in")], a43=[(0.52, "in")], a44=[(0.52, "in")], a48=[(0.42, "in")], a50=[(0.74, "side")], a51=[(0.38, "side")], a52=[(0.38, "in")], a53=[(0.44, "in")], a56=[(0.48, "in")], a57=[(0.48, "in")], a58=[(0.3, "in")], a60=[(0.54, "in"), (0.86, "side")], a61=[(0.36, "in")], a63=[(0.5, "in")], a65=[(0.52, "in"), (1.0, "side", -1)], a66=[(0.66, "out")], a67=[(0.34, "in")], a68=[(0.62, "side")], a69=[(0.64, "in")], a70=[(0.46, "in")], a71=[(0.46, "in")], a73=[(0.4, "in")], a75=[(0.58, "in"), (1.08, "side")], a76=[(0.42, "in")], a78=[(0.48, "in")], a80=[(0.5, "in")], a81=[(0.58, "in")], a82=[(0.38, "in")], a88=[(0.54, "in")], a91=[(0.32, "in"), (0.86, "out")], a93=[(0.84, "in")], a94=[(0.42, "out")], a95=[(0.44, "in"), (0.86, "side")], a98=[(0.46, "in")], a99=[(0.52, "in")], b00=[(0.68, "in")], b01=[(0.54, "side")], b02=[(0.74, "side")], b04=[(0.56, "side")], b05=[(0.48, "side")], b06=[(0.54, "in"), (0.98, "out")], b07=[(0.58, "in")], b08=[(0.48, "in")])
 GDEF = dict(sq=1.0, chest=0.0, dz=0.0)
 def gmix(p, g):
@@ -215,6 +215,14 @@ def build_fx():
     F.CUR[0] = "birds"; bm = M("#3a4152", emit=.25, fogon=False, var=0); X["birds"] = []
     for i in range(5): e = E("bird", (0, 0, -80)); mesh([(0, .09, 0), (0, -.09, 0), (1, .36, 0), (1, .56, 0), (-1, .36, 0), (-1, .56, 0), (0, -.02, .16)], [(0, 1, 2, 3), (1, 0, 5, 4), (3, 2, 1, 0), (4, 5, 0, 1)], bm, parent=e); X["birds"].append(e)
     F.CUR[0] = "field"; e = E("bfly", (7.5, 1.0, 1.4)); X["bfly"] = (e, [mesh([(0, -.16, 0), (sx * .34, -.2, 0), (sx * .3, .2, 0), (0, .1, 0)], [(0, 1, 2, 3), (3, 2, 1, 0)], M("#ffb02e", emit=.5, var=0), parent=e) for sx in (-1, 1)])  # a butterfly over the flowers on Gary's side of the field (low and far right: never near a face)
+    X["flw"] = []; rf = random.Random(21)  # flowers and tall grass that sway, all over the field (not on the two marks, not on the road)
+    for i in range(70):
+        x, y = rf.uniform(-15, 15), rf.uniform(-.5, 6.6)
+        if abs(x + 2.6) < 2.2 and abs(y - 2) < 2.6 or abs(x - 2.6) < 2.2 and abs(y - 2) < 2.0 or abs(x + 7) < 2.6: continue
+        e = E(f"flw{i}", (x, y, 0)); h = rf.uniform(.5, .95)
+        if i % 3: box((0, 0, h / 2), (.07, .07, h), M("#2f9a3a"), parent=e, bevel=0); box((0, 0, h), (.46, .46, .24), M(("#ff5a4a", "#ffd23f", "#ff8a3c", "#b06cff", "#3fb8ff", "#ffffff")[i % 6], emit=.75, var=.03, fogon=False), parent=e, bevel=.3); box((0, 0, h + .06), (.14, .14, .14), M("#ffb02e", emit=.3), parent=e, bevel=.3)
+        else: [box((dx, 0, h * .45), (.06, .06, h * .9), M("#3fb04a", var=.1), parent=e, bevel=0, rot=0) for dx in (-.1, 0, .12)]
+        X["flw"].append((e, rf.uniform(0, 6)))
     F.CUR[0] = "pcar"; X["pcar"] = car(0, 0, 0, "#f6c23a"); X["pcar"].location = (0, 0, -60)  # the one car that drives (a prop: use("pcar"))
     F.CUR[0] = None; X["flit"] = light("POINT", (0, 0, -50), 0, "#fff3e2", 1.4, shadow=False)  # a soft light for one face in a wide shot: facelit()
 # ---------------------------------------------------------------- the town's background life: bunting, balloons, parked cars (far layer only; close shots keep a clean soft background)
@@ -281,8 +289,9 @@ def life(now, st):
     """background life on the film clock, every frame: clouds drift, flags swing, balloons bob, the show lights sweep"""
     for i, (l, cn) in enumerate(X.get("showl", ())):
         c, x0, sp, ph = SHOWL[i]; tg = V((x0 + 6.5 * math.sin(now * sp + ph), 15.3, 11.6 + 1.6 * math.sin(now * sp * 1.7 + ph))); src = V(l.location); q = (tg - src).to_track_quat("-Z", "Y"); l.rotation_euler = q.to_euler(); L = (tg - src).length; cn.location = src; cn.rotation_euler = q.to_euler(); cn.scale = (L * .3, L * .3, L)
-    if "clouds" in X: X["clouds"].location = (2.5 * now - 140, 0, 0)
-    if "flit" in X: X["flit"].data.energy = 0
+    if "clouds" in X: X["clouds"].location = ((7 if st == "field" else 2.5) * now - (300 if st == "field" else 140), 0, 0)
+    for e, ph in X.get("flw", ()): e.rotation_euler = (math.radians(9 * math.sin(now * 2.6 + ph) + 5 * math.sin(now * 5.3 + ph * 2)), math.radians(7 * math.sin(now * 2.1 + ph * 1.3)), 0)
+    if "flit" in X: X["flit"].data.energy = 0; X["flit"].data.color = cast.lin("#fff3e2")[:3]
     if "catS" in R: R["catS"].location = (-3.1, -2.6, 1.8); R["catS"].rotation_euler = (0, 0, 0); R["catS"].scale = (1, 1, 1)
     if "bfly" in X: e, w = X["bfly"]; e.location = (7.6 + 1.5 * math.sin(now * .9), .6 + 1.2 * math.sin(now * .6 + 1), 1.3 + .35 * math.sin(now * 2.3)); e.rotation_euler = (0, 0, now * .9); [setattr(o, "rotation_euler", (0, (1 if i else -1) * (.2 + 1.0 * abs(math.sin(now * 16))), 0)) for i, o in enumerate(w)]
     for i, e in enumerate(X.get("bunt", ())): e.rotation_euler = (math.radians(8 * math.sin(now * 2.3 + i * 1.7)), 0, 0)
