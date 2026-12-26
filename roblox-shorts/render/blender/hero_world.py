@@ -18,7 +18,7 @@ def _sym(d, kind, cx, cy, r, col, dark):
         d.rounded_rectangle((cx - r * .5, cy - r * .1, cx + r * .5, cy + r * .9), int(r * .2), fill=col); [d.rounded_rectangle((cx + r * x, cy - r * h, cx + r * (x + .2), cy + r * .2), int(r * .09), fill=col) for x, h in ((-.5, .75), (-.23, .95), (.04, .95), (.31, .75))]; d.polygon([(cx + r * .4, cy + r * .5), (cx + r * .92, cy + r * .02), (cx + r * .78, cy - r * .14), (cx + r * .4, cy + r * .14)], fill=col)
     else: _sym0(d, kind, cx, cy, r, col, dark)
 def _att(r, kind):
-    _att0(r, kind)
+    b0 = set(bpy.data.objects); _att0(r, kind); r.pw["own"] = [o for o in bpy.data.objects if o not in b0 and o.type == "MESH"]
     if kind not in ("light", "warm"): return r
     before = set(bpy.data.objects); P = r.pw; m = powers.mat; P["orb"] = []; P["xs"] = []
     for sx, e in ((1, r.aL), (-1, r.aR)):
@@ -31,6 +31,7 @@ def _ani(r, t, level=1.0, pop=9.0, cloak=False):
     _ani0(r, t, level, pop, cloak); P = getattr(r, "pw", None)
     if not P or "orb" not in P: 
         if P and P["kind"] != "smoke": P["E"].scale = (max(level, 0.0001),) * 3  # level 0 = the power is out
+        if P and P["kind"] != "smoke" and "own" in P: [setattr(o, "hide_render", level < .01) for o in P["own"]]  # pieces that hang on the arms (bolts, flames) go out too
         return
     lv = max(level, .0001); w = 1 + .12 * math.sin(t * 7)
     if P["kind"] == "light":
