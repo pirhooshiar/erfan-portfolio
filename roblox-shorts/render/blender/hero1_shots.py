@@ -194,7 +194,7 @@ def _(t, T):  # Milo, in the air, both hands: everything he has
 @shot("i05_down", 52.24, "school", NT)
 def _(t, T):  # and it goes DOWN
     k = min(1, t / .42) ** 2; u = max(0, t - .42); rb(RX - 1, RY - 6, 180, t, z=2.1 * k + .5 * math.sin(math.pi * min(1, u / .25)) * (u > 0), tilt=-88 * k, aL=(150 * k, 40, 0), aR=(150 * k, -40, 0), eyes="on" if u < .15 else "off"); [puff((RX + x, RY - 10 - 4 * i, .6), t - .42, 7) for i, x in enumerate((-6, 5, -5, 6))]; hm(SX - 3.4, -8, -170, t, do(t, {}, (.5, "armsup")), [(0, "shout"), (.5, "happy")], b=False); sk(SX - 6.6, -8.4, -170, t, do(t, {}, (.5, "armsup")), [(0, "awe"), (.5, "happy")], b=False)
-    push(t, T, (SX - 1.6, 5.6, 8.0), (SX - 1.5, 4.6, 8.0), (SX - .4, -30, 3.6), 29, fstop=9, hit=[(.42, .2)])
+    push(t, T, (SX - 1.6, 5.6, 8.0), (SX - 1.5, 4.6, 8.0), (SX - 3.0, -30, 3.6), 25, fstop=9, hit=[(.42, .2)])
 @shot("i06_did", 53.16, "school", NT)
 def _(t, T):  # we did it: a jumping high five, everybody pours out of the school
     hm(SX - 1.7, -6, 40, t, do(t, {}, (.03, "cheer", dict(h=.9, n=9))), "happy", b=dict(k=.7)); sk(SX + 1.7, -6, -40, t, do(t, {}, (.03, "cheer", dict(h=.9, n=9))), "happy", b=dict(k=.7)); cheerers(t, SX, 1.8, 0, sp=4.0); [confetti((SX + x, -2, 9), t + .1, 30, i, 5, 2) for i, x in enumerate((-5, 5))]; burst((SX, -6.6, 5.6), t - .3, 8, 2.0, 1.1, False); push(t, T, (SX + .6, -18.6, 4.6), (SX + .5, -17.8, 4.6), (SX, -5, 4.8), 27, fstop=7)
