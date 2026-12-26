@@ -93,3 +93,9 @@ Measured with `render/shots/bvg_src/energy_check.py` on 14 of our own finished f
 - "The camera moves way too much." The camera dial `CALM` (villain_world.py, sneeze_motion.py) is now 0.35 by default: small pushes, no whips, soft shakes, no angle jumps to the side. About 75 cuts a minute. This REPLACES the old "camera swings, whip pans, crash zooms" rules and the motion target of 14: energy must come from what happens in the picture.
 - What replaces it: acting and faces (owner likes how animated the faces are), action, effects, coloured light, things moving in the background. Big camera moves only on the one or two biggest beats of a film.
 - Ranked Villain starts from the end: dark number-one Milo first, then the nicest kid alive; he turns dark over the episodes. Draft: `scripts/2026-12-25/villain_dark_opening.md`.
+
+## Dec 25 2026: backup narrator voice
+- Owner's pick: "roblox rant" on Fish Audio (model 5355e61fa47849b4bac5a3417837eb58, engine s2-pro, temperature 0.7, top_p 0.8). Used while ElevenLabs is out of quota (resets Jan 13).
+- Use it raw: median pitch 203 Hz, the same as our Adam recipe after the speed-up. Do NOT add the Adam pitch/speed filter.
+- Mood goes in square brackets, e.g. [low, menacing], [sad], [cheerful, fast]. Check every take word for word with Fish's /v1/asr, which also gives word times.
+- The Higgsfield voices Callum, Jake and Miles were rejected by the owner.
