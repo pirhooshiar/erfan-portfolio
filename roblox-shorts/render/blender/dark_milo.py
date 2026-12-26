@@ -172,7 +172,8 @@ def frame(t):
     [setattr(o, "hide_render", n != 2) for o in HL]
     e_ = ez(u)
     cam_ = [((-.5, -7.4, 4.5), (-.4, -6.7, 4.55), (0, 0, 4.75), 40), ((-.7, -7.6, 4.7), (-1.65, -13.6, 4.9), (-.3, 0, 4.0), 27), ((-13.6, -13.6, -12.2), (-13.4, -14.4, -12.0), (-8.4, 2, -6.6), 20), ((-.9, -7.0, 4.5), (-.8, -6.3, 4.45), (-.45, 0, 4.2), 33), ((-.3, -6.6, 4.7), (0, -3.2, 4.8), (.05, 0, 4.78), 42), ((.6, -7.2, 4.5), (.4, -6.6, 4.5), (.05, 0, 4.75), 38), ((.8, -21, 6.6), (.6, -19, 6.8), (0, 4, 8.4), 27)][n]
-    kk = ez(q / .8) if n == 1 else e_ if n != 4 else ez(u) ** 2; p_ = V(mix(cam_[0], cam_[1], kk))  # the first shot starts close on his face and pulls back once; hit = .1 * math.exp(-(q - SLAM - .25) * 9) * w(q * 60) if n == 1 and q > SLAM + .25 else 0; p_.z += hit; co.location = p_; look_ = V(cam_[2]) + V((.3, 0, .75)) * (1 - kk) if n == 1 else V(cam_[2]); co.rotation_euler = (look_ - p_).to_track_quat("-Z", "Y").to_euler(); c.lens = cam_[3]
+    kk = ez(q / .8) if n == 1 else e_ if n != 4 else ez(u) ** 2; p_ = V(mix(cam_[0], cam_[1], kk))  # the first shot starts close on his face and pulls back once
+    hit = .1 * math.exp(-(q - SLAM - .25) * 9) * w(q * 60) if n == 1 and q > SLAM + .25 else 0; p_.z += hit; co.location = p_; look_ = V(cam_[2]) + V((.3, 0, .75)) * (1 - kk) if n == 1 else V(cam_[2]); co.rotation_euler = (look_ - p_).to_track_quat("-Z", "Y").to_euler(); c.lens = cam_[3]
 for i in range(round(CUT[-1] * FPS)):
     f_ = f"{out}/f_{i:05d}.jpg"
     if i % n_ != k_ or os.path.exists(f_): continue

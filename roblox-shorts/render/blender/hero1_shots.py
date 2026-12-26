@@ -180,7 +180,7 @@ def _(t, T):  # night: over the roof of the bank ... it comes, taller than every
     push(t, T, (SX - 6.6, 8.0, 5.6), (SX - 6.0, 7.4, 5.4), (RX - 2.4, -30, 9.4), 22, fstop=9, hit=[(.38, .08), (1.15, .1)])
 @shot("i02_step", 47.34, "school", NT)
 def _(t, T):  # the feet come down behind the running kids; the school in the back
-    y = RY - 14 + 6 * t; rb(RX, y, 180, t, walk=1.5); [puff((RX + s * 2, y + 1, .4), (t * 1.5 + (s > 0) * .5) % .67, 5) for s in (-1, 1)]; [rn(w, SX + x, -16 + 6.0 * t - i * 1.5, 180, t, i * .3, "shout") for i, (w, x) in enumerate((("kid2", -6.0), ("curly", -3.2), ("june", 6.8)))]
+    y = RY - 14 + 6 * t; rb(RX, y, 180, t, walk=1.5); [puff((RX + s * 2, y + 1, .4), (t * 1.5 + (s > 0) * .5) % .67, 5) for s in (-1, 1)]; [rn(w, SX + x, -18 + 5.0 * t - i * 1.5, 180, t, i * .3, "shout") for i, (w, x) in enumerate((("kid2", -6.0), ("curly", -3.2), ("june", 6.8)))]
     push(t, T, (SX - 1.4, -.6, 2.0), (SX - 1.2, -1.0, 2.1), (RX - 1.4, -28, 7.6), 21, fstop=9, hit=[(.1, .1), (.75, .1)])
 @shot("i03_wave", 48.86, "school", NT)
 def _(t, T):  # Skye throws both arms: a giant wave rolls in and takes its legs
@@ -194,13 +194,13 @@ def _(t, T):  # Milo, in the air, both hands: everything he has
 @shot("i05_down", 52.24, "school", NT)
 def _(t, T):  # and it goes DOWN
     k = min(1, t / .42) ** 2; u = max(0, t - .42); rb(RX - 1, RY - 6, 180, t, z=2.1 * k + .5 * math.sin(math.pi * min(1, u / .25)) * (u > 0), tilt=-88 * k, aL=(150 * k, 40, 0), aR=(150 * k, -40, 0), eyes="on" if u < .15 else "off"); [puff((RX + x, RY - 10 - 4 * i, .6), t - .42, 7) for i, x in enumerate((-6, 5, -5, 6))]; hm(SX - 3.4, -8, -170, t, do(t, {}, (.5, "armsup")), [(0, "shout"), (.5, "happy")], b=False); sk(SX - 6.6, -8.4, -170, t, do(t, {}, (.5, "armsup")), [(0, "awe"), (.5, "happy")], b=False)
-    push(t, T, (SX - 1.6, 6.6, 9.6), (SX - 1.5, 6.0, 9.6), (SX - .4, -30, 3.0), 23, fstop=9, hit=[(.42, .2)])
+    push(t, T, (SX - 1.6, 5.6, 8.0), (SX - 1.5, 4.6, 8.0), (SX - .4, -30, 3.6), 29, fstop=9, hit=[(.42, .2)])
 @shot("i06_did", 53.16, "school", NT)
 def _(t, T):  # we did it: a jumping high five, everybody pours out of the school
     hm(SX - 1.7, -6, 40, t, do(t, {}, (.03, "cheer", dict(h=.9, n=9))), "happy", b=dict(k=.7)); sk(SX + 1.7, -6, -40, t, do(t, {}, (.03, "cheer", dict(h=.9, n=9))), "happy", b=dict(k=.7)); cheerers(t, SX, 1.8, 0, sp=4.0); [confetti((SX + x, -2, 9), t + .1, 30, i, 5, 2) for i, x in enumerate((-5, 5))]; burst((SX, -6.6, 5.6), t - .3, 8, 2.0, 1.1, False); push(t, T, (SX + .6, -18.6, 4.6), (SX + .5, -17.8, 4.6), (SX, -5, 4.8), 27, fstop=7)
 @shot("j01_eyes", 54.72, "school", NT)
 def _(t, T):  # behind them, in the grass, two eyes switch back on; it sits up
-    s = .54; k = ez((t - s) / .8); rb(RX - 1, RY - 6 - 2.3 * k, 180, t, z=2.1 - 5.0 * k, tilt=-88 + 50 * k, eyes="on" if t > s else "off", head=(26 * k, 0, 0), lL=(-50 * k, 0, 0), lR=(-50 * k, 0, 0)); X["key"] = 1.2; push(t, T, (RX - 5.4, -11.6, 6.2), (RX - 5.0, -12.4, 6.0), (RX - 1, -36, 4.2 + 2.4 * k), 25, fstop=9)
+    s = .54; k = ez((t - s) / .8); rb(RX - 1, RY - 6 - 2.3 * k, 180, t, z=2.1 - 6.1 * k, tilt=-88 + 50 * k, eyes="on" if t > s else "off", head=(26 * k, 0, 0), lL=(-50 * k, 0, 0), lR=(-50 * k, 0, 0)); X["key"] = 1.2; push(t, T, (RX - 5.4, -11.6, 6.2), (RX - 5.0, -12.4, 6.0), (RX - 1, -36, 4.2 + 2.4 * k), 25, fstop=9)
 @shot("j02_aim", 56.02, "school", NT)
 def _(t, T):  # its arm comes up: right at me (we stand where Milo stands)
     k = back(t / .4); rb(RX - 3, RY, 180, t, aR=(88 * k, 0, 0), body=(4, 0, -8), head=(6, 0, 0), eyes="red", gun=1.5 * ez((t - .3) / .6)); hm(SX - .6, -7.0, 0, t, dict(aL=(30, 20, 0), aR=(30, 20, 0), head=(-16, 0, 0)), "scared", b=False, lv=.6); push(t, T, (SX + 1.2, -1.2, 5.2), (SX + 1.1, -1.8, 5.2), (RX - 3.4, RY, 9.2), 23, fstop=9)
