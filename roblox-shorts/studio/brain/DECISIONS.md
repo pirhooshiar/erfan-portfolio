@@ -96,7 +96,9 @@ Measured with `render/shots/bvg_src/energy_check.py` on 14 of our own finished f
 
 ## Dec 26 2026: narrator voice until ElevenLabs resets Jan 13 (owner: "Use this voice")
 - Fish Audio "Roblox", model d11d4c36b7e84a489c5b1de5b88115b5, engine s2-pro, natural pitch, no pitch shift. This replaces the older "roblox rant" recipe below.
-- One take for the whole script, 3 to 4 takes, keep the lowest and steadiest pitch with a full word match. Very hyped tags push it up to about 270 Hz: use the approved take as voice reference with "[American accent, excited, cocky, energetic]" (about 208 Hz).
+- One take for the whole script, 3 to 4 takes, keep the lowest and steadiest pitch with a full word match. Stories: use the approved take as voice reference.
+- CHALLENGE videos: never use that reference, it comes out "so plain and not excited" (owner, Dec 26). Use the model id alone with hyped tags that change through the script ([super excited, hyped game show host, shouting], [suspense, building up], [shouting, thrilled], [laughing]) and key words in CAPITALS. Pitch swing should be about 20 or more, not 8. Pick the liveliest take with the lowest median pitch.
+- Paid Fish API credit ran out Dec 26. The free engine s2.1-pro-free works with the same model id. Fish word times need credit too: use faster_whisper here.
 - After: trim pauses to 0.18 s, 1.12 times faster, -15 LUFS.
 
 ## Dec 25 2026: backup narrator voice (owner approved: "yea it's good")
