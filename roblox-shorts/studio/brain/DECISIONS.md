@@ -94,6 +94,11 @@ Measured with `render/shots/bvg_src/energy_check.py` on 14 of our own finished f
 - What replaces it: acting and faces (owner likes how animated the faces are), action, effects, coloured light, things moving in the background. Big camera moves only on the one or two biggest beats of a film.
 - Ranked Villain starts from the end: dark number-one Milo first, then the nicest kid alive; he turns dark over the episodes. Draft: `scripts/2026-12-25/villain_dark_opening.md`.
 
+## Dec 26 2026: narrator voice until ElevenLabs resets Jan 13 (owner: "Use this voice")
+- Fish Audio "Roblox", model d11d4c36b7e84a489c5b1de5b88115b5, engine s2-pro, natural pitch, no pitch shift. This replaces the older "roblox rant" recipe below.
+- One take for the whole script, 3 to 4 takes, keep the lowest and steadiest pitch with a full word match. Very hyped tags push it up to about 270 Hz: use the approved take as voice reference with "[American accent, excited, cocky, energetic]" (about 208 Hz).
+- After: trim pauses to 0.18 s, 1.12 times faster, -15 LUFS.
+
 ## Dec 25 2026: backup narrator voice (owner approved: "yea it's good")
 - "roblox rant" on Fish Audio (model 5355e61fa47849b4bac5a3417837eb58, engine s2-pro, temperature 0.7, top_p 0.8). Used while ElevenLabs is out of quota (resets Jan 13).
 - Raw it is "too squeaky", and with sad or menacing tags it is "depressed". Every line gets [American accent, ...] plus an energetic mood (cocky, excited, amused). Without the accent tag it drifts British.
