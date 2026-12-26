@@ -102,6 +102,10 @@ Measured with `render/shots/bvg_src/energy_check.py` on 14 of our own finished f
 - STORIES ("a little quicker talking" version, One Lie, Sneeze, Villain): eleven_v3, stability 0.5, similarity 0.75, speaker boost, a mood tag on most beats. Then `silenceremove=start_periods=1:stop_periods=-1:stop_duration=0.15:stop_threshold=-40dB,asetrate=44100*1.259921,aresample=44100,atempo=1.04`.
 - CHALLENGES (NOOB, Final Results): eleven_v3, stability 0.0, similarity 0.75, speaker boost, shouting/excited tags. Same pitch step, total speed 1.456, then compressor (`render/shots/bvg_src/results_voice.py <take> 1.456`). Pick the lowest pitched take: about 250 to 270 Hz after processing.
 
+## Dec 26 2026: Ranked Villain gets a new story (owner's idea, said yes to a new Ep 1)
+- Milo is ranked the number one HERO, then becomes the number one villain on purpose, to protect Skye. 5 parts. Script: `scripts/2026-12-26/villain_ep1_hero.md`. The old "nicest kid gets VILLAIN" story is replaced.
+- Our own world and rules only; nothing copied from any anime.
+
 ## Dec 26 2026: narrator voice until ElevenLabs resets Jan 13 (owner: "Use this voice")
 - Fish Audio "Roblox", model d11d4c36b7e84a489c5b1de5b88115b5, engine s2-pro, natural pitch, no pitch shift. This replaces the older "roblox rant" recipe below.
 - One take for the whole script, 3 to 4 takes, keep the lowest and steadiest pitch with a full word match. Stories: use the approved take as voice reference.
