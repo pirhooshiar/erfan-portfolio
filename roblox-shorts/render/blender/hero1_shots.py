@@ -340,7 +340,7 @@ def _(t, T):  # her eyes go up to the number ... one step back
     s = .82; k = ez((t - s - .1) / .4); sk(KX_ + 1.3 * k, WY, -50, t, do(t, dict(head=(-14, 0, 0)), (s, "flinch", dict(up=34, out=10)), (s + .3, "pose", dict(lL=(-16, 0, 0)), .4)), [(0, "smile"), (.3, "worried+u"), (s, "scared")], b=False, lv=0); push(t, T, front(KX_, WY, -50, 8.2, 10, 4.3), front(KX_, WY, -50, 7.8, 10, 4.3), (KX_ + .4, WY, 4.3), 32, fstop=4)
 @shot("r03_what", 111.26, "corr", NT)
 def _(t, T):  # "Milo? What did you do?" : over his dark shoulder
-    vm(MX - .2, WY - 1.0, 90, t, dict(head=(6, 0, 0)), "sad", b=False, lv=4); sk(KX_ + 1.3, WY + .4, -78, t, do(t, dict(head=(-3, 0, 0)), (.05, "nod", dict(a=5, f=6), .4), (.55, "pose", dict(aL=(46, 24, 0), aR=(46, 24, 0)))), [(0, "worried"), (1.0, "sad")], b=dict(col="grey", k=.6), lv=0); push(t, T, (MX - 4.8, WY - 4.0, 5.0), (MX - 4.5, WY - 3.8, 5.0), (KX_, WY + .2, 4.4), 32, fstop=7)
+    vm(MX - .2, WY - 1.0, 90, t, dict(head=(6, 0, 0)), "sad", b=False, lv=4); sk(KX_ + 1.3, WY + .4, -78, t, do(t, dict(head=(-3, 0, 0)), (.05, "nod", dict(a=5, f=6), .4), (.55, "pose", dict(aL=(46, 24, 0), aR=(46, 24, 0)))), [(0, "worried"), (1.0, "sad")], b=dict(col="grey", k=.6), lv=0); push(t, T, (MX - 3.0, WY - 5.6, 5.3), (MX - 2.6, WY - 5.4, 5.3), (KX_ + .3, WY + .2, 4.3), 36, fstop=7)
 @shot("r04_tell", 112.58, "corr", NT)
 def _(t, T):  # he almost says it
     vm(MX, WY, 30, t, do(t, dict(head=(12, 0, 0)), (.05, "pose", dict(aL=(40, 0, 0), head=(2, 0, 0)), .9), (1.0, "pose", dict(head=(18, -14, 0)))), [(0, "worried"), (.9, "sad"), (1.5, "sad+tear")], b=dict(k=.62), lv=3); med(t, T, MX, WY, 30, -8, d=6.6, h=4.4, tz=4.5, lens=35, fstop=3.5)
