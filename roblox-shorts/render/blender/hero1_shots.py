@@ -3,7 +3,7 @@
 P = PLAT; DX = CX - 12.0
 KID = ("neutral", "neutral+blink", "smile", "smile+blink", "happy", "scared", "awe", "worried", "shout", "grin")
 MF = ("neutral", "neutral+blink", "neutral+u", "neutral+l", "neutral+r", "smile", "smile+blink", "smile+u", "smile+l", "smile+r", "happy", "worried", "worried+blink", "worried+u", "worried+d", "worried+l", "worried+r", "scared", "scared+u", "sad", "sad+tear", "awe", "awe+u", "grin", "sly", "determined", "determined+u", "shout", "smile+tear")
-FACES = dict(vmilo=MF, hmilo=MF, vmom=("neutral", "smile", "smile+tear", "worried", "happy"), vdad=("neutral", "neutral+blink", "smile", "grin", "happy"),
+FACES = dict(vmilo=MF, hmilo=MF, bmilo=MF, vmom=("neutral", "smile", "smile+tear", "worried", "happy"), vdad=("neutral", "neutral+blink", "smile", "grin", "happy"),
              skye=("neutral", "neutral+blink", "smile", "smile+blink", "smile+l", "happy", "awe", "awe+u", "worried", "worried+u", "sad", "sad+tear", "determined", "shout", "scared", "grin"),
              dustin=("neutral", "neutral+blink", "smile", "smile+blink", "happy", "grin", "worried", "sad", "sly", "determined", "awe", "neutral+d", "sad+blink"),
              kid2=KID, curly=KID, junie=KID, finn=KID, june=KID, ben=KID, tiny=KID, pedA=KID, pedB=KID, pedC=KID, pedD=KID, cop1=KID, cop2=KID, principal=("neutral", "smile", "awe", "happy"))
@@ -15,7 +15,7 @@ def hm(x, y, rot, t, pose=None, face="smile", b=None, lv=1.0, **k):  # Milo the 
     return r
 def km(x, y, rot, t, pose=None, face="smile", **k): return act("vmilo", x, y, rot, t, pose, face, wear=(), pw=dict(level=0), **k)  # Milo before the machine: no number, no power
 def vm(x, y, rot, t, pose=None, face="determined", b=None, lv=5, **k):  # Milo the villain
-    r = act("vmilo", x, y, rot, t, pose, face, wear=("cape",), pw=dict(level=lv, pop=k.pop("pop", 9.0), cloak=k.pop("cloak", False)), **k)
+    r = act("bmilo", x, y, rot, t, pose, face, wear=("cape",), pw=dict(level=lv, pop=k.pop("pop", 9.0), cloak=k.pop("cloak", False)), **k)
     if b is not False: badge(r, "#1", **dict(dict(label="VILLAIN", col="red", slot=0), **(b or {})))
     return r
 def sk(x, y, rot, t, pose=None, face="smile", b=None, lv=1.0, **k):
@@ -26,11 +26,11 @@ def du(x, y, rot, t, pose=None, face="neutral", b=None, lv=1.0, **k):
     r = act("dustin", x, y, rot, t, pose, face, pw=dict(level=lv), **k)
     if b is not False: badge(r, "#9000", **dict(dict(label="HERO", col="blue", slot=2), **(b or {})))
     return r
-HELP = dict(black=("vmilo",), dst=("dustin",), small=("hmilo",), wr=("hmilo",), two=("hmilo", "skye"), lying=("skye",), kneel=("hmilo",), hm=("hmilo",), km=("vmilo",), vm=("vmilo",), sk=("skye",), du=("dustin",), crowd=("kid2", "curly", "junie", "finn", "june", "principal"), cheerers=("kid2", "curly", "june", "finn"), folks=("vmom", "vdad"))
+HELP = dict(black=("bmilo",), dst=("dustin",), small=("hmilo",), wr=("hmilo",), two=("hmilo", "skye"), lying=("skye",), kneel=("hmilo",), hm=("hmilo",), km=("vmilo",), vm=("bmilo",), sk=("skye",), du=("dustin",), crowd=("kid2", "curly", "junie", "finn", "june", "principal"), cheerers=("kid2", "curly", "june", "finn"), folks=("vmom", "vdad"))
 def line_(words, t0): return tuple(words)
 FLY = dict(aL=(170, 6, 0), aR=(170, 6, 0), lL=(-8, 0, 0), lR=(-14, 0, 0), head=(-24, 0, 0))
 def crowd(t, face="smile", *beats, y=-6.5, rot=180, skip=()):  # the hall's onlookers, seen from the machine
-    use("hallback")
+    at(use("hallback"), (0, 0, 0))
     for i, (w, x, dy) in enumerate((("kid2", -4.6, 0), ("curly", -2.0, -1.6), ("junie", 1.6, -1.4), ("finn", 4.6, 0), ("june", 7.2, -1.8), ("principal", -7.6, -2.2))):
         if w not in skip: act(w, x, y + dy, rot + (-x * 2), t, do(t, dict(head=(-6, 0, 0)), *[(b[0] + .07 * i,) + b[1:] for b in beats]), face, seed=i * 2, pw=dict(level=0))
 def cheerers(t, x, y, rot, face="happy", sp=3.0, dy=0): [act(w, x + (i - 1.5) * sp, y + (.8 if i % 2 else 0) + dy, rot, t, do(t, {}, (.05 * i, "cheer", dict(h=.7, n=9, per=.62))) if i % 2 else do(t, {}, (.05 * i, "wave", dict(side="R")), (.05 * i, "wave", dict(side="L")), (.05 * i, "hop", dict(h=.35))), face, seed=i) for i, w in enumerate(("kid2", "curly", "june", "finn"))]
@@ -86,7 +86,7 @@ def _(t, T):  # his power: he looks at his hands, they glow like toast; steam
 @shot("b07_laugh", 15.94, "hall")
 def _(t, T):  # everybody laughs: seen past Dustin's shoulder
     du(0, P[1], 180 - 180, t, dict(aL=(20, 0, 0), aR=(20, 0, 0)), "worried", z=P[2], b=False); [crowd(t, "happy", (.0, "laugh"), y=-2.6, skip=("kid2", "curly"))]; km(1.0, -2.0, 176, t, do(t, {}, (.1, "laugh")), "happy"); act("kid2", 4.4, -3.0, 196, t, do(t, {}, (.02, "point", dict(up=80)), (.02, "hop", dict(h=.12))), "happy")
-    push(t, T, (3.0, 9.6, 6.6), (3.0, 9.2, 6.5), (.9, -3.0, 4.0), 25, fstop=9)
+    push(t, T, (2.5, 8.2, 6.5), (2.5, 7.9, 6.4), (.6, -3.0, 3.6), 22, fstop=9)
 @shot("b08_evenme", 16.74, "hall")
 def _(t, T):  # even Milo ... and behind him Dustin stops smiling
     nob(); km(-1.3, -4.6, 8, t, do(t, {}, (.0, "laugh", dict(arms=True))), "happy"); du(1.55, 1.4, -6, t, do(t, dict(head=(-4, 0, 0)), (.1, "pose", dict(lean=(7, 0, 0), head=(6, 0, 0), aL=(2, 3, 0), aR=(2, 3, 0)))), [(0, "worried"), (.12, "sad")], b=dict(k=.7)); push(t, T, (.2, -11.6, 4.3), (.2, -11.2, 4.3), (.1, -2, 4.2), 34, fstop=9)
@@ -141,7 +141,7 @@ def _(t, T):  # caught, on one hand; he yawns with the other
     [act(w, TX + x, y, r_, t, do(t, dict(head=(-10, 0, 0)), (h + .25, "cheer", dict(h=.6, n=9))), [(0, "scared"), (h + .3, "happy")]) for w, x, y, r_ in (("pedA", -5, 9, 60), ("curly", 4.8, 8.6, -60), ("pedC", 6.2, 12, -60))]; push(t, T, (TX + 1.0, -5.6, 2.4), (TX + .8, -4.8, 2.6), (TX, 10.8, 5.7), 24, fstop=8, hit=[(h, .1)])
 @shot("f01_sandwich", 33.64, "school")
 def _(t, T):  # Dustin warms up a sandwich, very serious work
-    r = du(SX - 1.5, 2.4, 0, t, do(t, dict(aL=(64, -10, 0), aR=(64, -10, 0), head=(12, 0, 0)), (.0, "tremble", None, .8), (.82, "pose", dict(aL=(82, -6, 0), aR=(82, -6, 0), head=(-4, 0, 0)))), [(0, "determined"), (.85, "happy")], lv=1.3); h = r.hand("L"); g = r.hand("R"); p = (h + g) / 2; at(use("sandwich"), (p.x, p.y - .3, p.z - .05), (0, 0, 20), 1.5); steam((p.x, p.y - .3, p.z + .35), t, 1.0); med(t, T, SX - 1.5, 2.4, 0, 8, d=8.2, h=4.4, tz=4.3, lens=35, fstop=4)
+    r = du(SX - 1.5, 2.4, 0, t, do(t, dict(aL=(64, -10, 0), aR=(64, -10, 0), head=(12, 0, 0)), (.0, "tremble", None, .8), (.82, "pose", dict(aL=(82, -6, 0), aR=(82, -6, 0), head=(-4, 0, 0)))), [(0, "determined"), (.85, "happy")], lv=1.3); h = r.hand("L"); g = r.hand("R"); p = (h + g) / 2; at(use("sandwich"), (p.x, p.y - .3, p.z - .35), (0, 0, 20), 1.5); steam((p.x, p.y - .3, p.z), t, .42); med(t, T, SX - 1.5, 2.4, 0, 8, d=8.2, h=4.4, tz=4.3, lens=35, fstop=4)
 @shot("f02_helps", 35.06, "school")
 def _(t, T):  # Milo eats it: thumbs up; Dustin looks at him ... a bit too long
     r = hm(SX + .7, 2.2, 14, t, do(t, dict(aL=(88, -16, 0)), (.0, "nod", dict(a=8)), (.3, "pose", dict(aR=(100, 20, 0)))), "happy", b=dict(k=.66)); hold("sandwich", r, "L", (0, -.3, .1), s=1.1); du(SX - 2.6, 2.6, 30, t, dict(head=(0, 12, 0)), [(0, "smile"), (.45, "neutral")], b=dict(k=.66)); push(t, T, (SX - .8, -8.4, 4.3), (SX - .8, -8.0, 4.3), (SX - .9, 2.4, 4.4), 32, fstop=5)
@@ -167,7 +167,7 @@ def _(t, T):  # riiip: the two halves come apart; one goes to him
     heart(HC_, .12 + .42 * max(0, k) + .3 * g if t > s else 0, 0, 1.7); burst(HC_, t - s, 7, 1.5, .8, False); push(t, T, (HB[0], -.6, 4.0), (HB[0], .0, 4.0), (HB[0], HB[1], 4.1), 33, fstop=8)
 @shot("h03_partners", 42.46, "school")
 def _(t, T):  # "Partners": her half held up beside her smile
-    r = sk(HB[0] + 1.75, HB[1], -16, t, do(t, dict(aL=(108, 8, 0)), (.05, "nod", dict(a=8), .6)), [(0, "smile"), (.7, "happy")], b=dict(k=.66), lv=.6); h = r.hand("L"); heart((h.x - .1, h.y - .4, h.z + .55), .1, 0, 1.5, r=False); med(t, T, HB[0] + 1.75, HB[1], -16, 8, d=7.4, h=4.4, tz=4.6, lens=35, fstop=3.5)
+    r = sk(HB[0] + 1.75, HB[1], -16, t, do(t, dict(aL=(100, -22, 0)), (.05, "nod", dict(a=8), .6)), [(0, "smile"), (.7, "happy")], b=dict(k=.66), lv=.6); h = r.hand("L"); heart((h.x - .1, h.y - .4, h.z + .55), .1, 0, 1.5, r=False); med(t, T, HB[0] + 1.75, HB[1], -16, 8, d=8.6, h=4.4, tz=4.7, lens=32, fstop=3.5)
 @shot("h04_cool", 43.68, "school")
 def _(t, T):  # "Cool": finger guns ... then his voice cracks and he dies inside
     s = .78; r = hm(HB[0] - 1.75, HB[1], 14, t, do(t, {}, (.24, "pose", dict(aL=(84, 0, 0), aR=(84, 0, 0), head=(-2, 0, 7)), .5), (s, "facepalm")), [(0, "smile"), (.24, "sly"), (.5, "grin"), (s - .1, "scared"), (s + .3, "worried")], b=dict(k=.66), lv=.6); sweat(r, t, s); med(t, T, HB[0] - 1.75, HB[1], 14, -6, d=7.4, h=4.4, tz=4.6, lens=35, fstop=3.5)
@@ -175,13 +175,13 @@ def _(t, T):  # "Cool": finger guns ... then his voice cracks and he dies inside
 RX, RY = SX + 3, -22.0; NT = "hnight"
 @shot("i01_night", 45.32, "school", NT)
 def _(t, T):  # night: over the roof of the bank ... it comes, taller than everything
-    rb(RX, RY - 26 + 5.2 * t, 180, t, walk=1.3); hm(SX - 3.4, 2.6, -8, t, do(t, dict(head=(-10, 0, 0)), (.4, "flinch")), "scared", b=False) if False else None; [puff((RX + s * 1.7, RY - 27 + 5.2 * t, .4), (t * 1.3 + (s > 0) * .5) % .77, 5) for s in (-1, 1)]
+    rb(RX - 1.5, RY - 17 + 5.2 * t, 180, t, walk=1.3); hm(SX - 3.4, 2.6, -8, t, do(t, dict(head=(-10, 0, 0)), (.4, "flinch")), "scared", b=False) if False else None; [puff((RX - 1.5 + s * 1.7, RY - 18 + 5.2 * t, .4), (t * 1.3 + (s > 0) * .5) % .77, 5) for s in (-1, 1)]
     for i, (w, x) in enumerate((("kid2", -5.5), ("curly", -2.4), ("finn", 6.4))): act(w, SX + x, -3 - (i % 2) * 1.6, 0 + 0, t, do(t, dict(head=(-22, 0, 0)), (.0, "tremble"), (.7, "flinch")), "scared")
-    push(t, T, (SX - 6.6, 11.0, 6.2), (SX - 6.0, 10.4, 6.0), (RX - .8, -36, 8.6), 22, fstop=9, hit=[(.38, .08), (1.15, .1)])
+    push(t, T, (SX - 6.6, 8.0, 5.6), (SX - 6.0, 7.4, 5.4), (RX - 2.4, -30, 9.4), 22, fstop=9, hit=[(.38, .08), (1.15, .1)])
 @shot("i02_step", 47.34, "school", NT)
 def _(t, T):  # the feet come down behind the running kids; the school in the back
-    y = RY - 14 + 6 * t; rb(RX, y, 180, t, walk=1.5); [puff((RX + s * 2, y + 1, .4), (t * 1.5 + (s > 0) * .5) % .67, 5) for s in (-1, 1)]; [rn(w, SX + x, -9 + 6.5 * t - i, 158, t, i * .3, "shout") for i, (w, x) in enumerate((("kid2", -2), ("curly", -5), ("june", 7.4)))]
-    push(t, T, (SX - 26, -30, 3.0), (SX - 25, -29.4, 3.2), (SX + 1.4, -20, 7.4), 21, fstop=9, hit=[(.1, .1), (.75, .1)])
+    y = RY - 14 + 6 * t; rb(RX, y, 180, t, walk=1.5); [puff((RX + s * 2, y + 1, .4), (t * 1.5 + (s > 0) * .5) % .67, 5) for s in (-1, 1)]; [rn(w, SX + x, -16 + 6.0 * t - i * 1.5, 180, t, i * .3, "shout") for i, (w, x) in enumerate((("kid2", -1.6), ("curly", 2.4), ("june", 6.2)))]
+    push(t, T, (SX - 4.6, 3.4, 1.7), (SX - 4.2, 3.0, 1.8), (RX - .6, -28, 7.4), 22, fstop=9, hit=[(.1, .1), (.75, .1)])
 @shot("i03_wave", 48.86, "school", NT)
 def _(t, T):  # Skye throws both arms: a giant wave rolls in and takes its legs
     s = .3; k = ez((t - s) / 1.05); hitk = ez((t - 1.25) / .5); wave(SX + 1.0, -9 - 13 * k, t, 0, 1.0, ez((t - s) / .3)) if t > s else None; rb(RX - 1, RY - 5, 180, t, lL=(-34 * hitk, 0, 0), lR=(20 * hitk, 0, 0), body=(-16 * hitk, 0, 10 * hitk), aL=(60 * hitk, 30 * hitk, 0), aR=(90 * hitk, -30 * hitk, 0)); sk(SX - 5.4, -7.0, -14, t, do(t, dict(aL=(30, 20, 0), aR=(30, 20, 0)), (.0, "pose", dict(aL=(-30, 30, 0), aR=(-30, 30, 0), lean=(-10, 0, 0)), .3), (s, "pose", dict(aL=(100, 10, 0), aR=(100, 10, 0), lean=(14, 0, 0)))), [(0, "determined"), (s, "shout")], lv=1.5, b=False)
@@ -193,14 +193,14 @@ def _(t, T):  # Milo, in the air, both hands: everything he has
     X["key"] = 1.3; push(t, T, (SX - 17.0, 2.0, 7.6), (SX - 16.4, 1.4, 7.6), (SX - 1.8, -15, 9.0), 23, fstop=9, hit=[(s, .12)])
 @shot("i05_down", 52.24, "school", NT)
 def _(t, T):  # and it goes DOWN
-    k = min(1, t / .42) ** 2; u = max(0, t - .42); rb(RX - 1, RY - 6, 180, t, z=.8 * k + .5 * math.sin(math.pi * min(1, u / .25)) * (u > 0), tilt=88 * k, aL=(150 * k, 40, 0), aR=(150 * k, -40, 0), eyes="on" if u < .15 else "off"); [puff((RX + x, RY - 10 - 4 * i, .6), t - .42, 7) for i, x in enumerate((-6, 5, -5, 6))]; hm(SX - 7, -4, -10, t, do(t, {}, (.5, "armsup")), [(0, "shout"), (.5, "happy")], b=False); sk(SX - 10.2, -4.4, -10, t, do(t, {}, (.5, "armsup")), [(0, "awe"), (.5, "happy")], b=False)
-    push(t, T, (SX - 21, 3.0, 5.0), (SX - 20.4, 2.6, 5.0), (SX - 1.4, -17, 4.8), 23, fstop=9, hit=[(.42, .2)])
+    k = min(1, t / .42) ** 2; u = max(0, t - .42); rb(RX - 1, RY - 6, 180, t, z=2.1 * k + .5 * math.sin(math.pi * min(1, u / .25)) * (u > 0), tilt=-88 * k, aL=(150 * k, 40, 0), aR=(150 * k, -40, 0), eyes="on" if u < .15 else "off"); [puff((RX + x, RY - 10 - 4 * i, .6), t - .42, 7) for i, x in enumerate((-6, 5, -5, 6))]; hm(SX - 5.6, -8, -170, t, do(t, {}, (.5, "armsup")), [(0, "shout"), (.5, "happy")], b=False); sk(SX - 9.2, -8.4, -170, t, do(t, {}, (.5, "armsup")), [(0, "awe"), (.5, "happy")], b=False)
+    push(t, T, (SX - 10.6, 6.6, 6.0), (SX - 10.2, 6.0, 6.0), (SX - .8, -30, 6.4), 24, fstop=9, hit=[(.42, .2)])
 @shot("i06_did", 53.16, "school", NT)
 def _(t, T):  # we did it: a jumping high five, everybody pours out of the school
     hm(SX - 1.7, -6, 40, t, do(t, {}, (.03, "cheer", dict(h=.9, n=9))), "happy", b=dict(k=.7)); sk(SX + 1.7, -6, -40, t, do(t, {}, (.03, "cheer", dict(h=.9, n=9))), "happy", b=dict(k=.7)); cheerers(t, SX, 1.8, 0, sp=4.0); [confetti((SX + x, -2, 9), t + .1, 30, i, 5, 2) for i, x in enumerate((-5, 5))]; burst((SX, -6.6, 5.6), t - .3, 8, 2.0, 1.1, False); push(t, T, (SX + .6, -18.6, 4.6), (SX + .5, -17.8, 4.6), (SX, -5, 4.8), 27, fstop=7)
 @shot("j01_eyes", 54.72, "school", NT)
 def _(t, T):  # behind them, in the grass, two eyes switch back on; it sits up
-    s = .54; k = ez((t - s) / .8); rb(RX - 1, RY - 6, 180, t, z=.9, tilt=88 - 34 * k, eyes="on" if t > s else "off", head=(-30 * k, 0, 0)); y = RY - 6 - 15; X["key"] = 1.2; push(t, T, (RX - 7.0, -48, 4.4), (RX - 6.6, -47.4, 5.2), (RX - 1, y - .4, 2.6 + 4.4 * k), 27, fstop=9)
+    s = .54; k = ez((t - s) / .8); rb(RX - 1, RY - 6, 180, t, z=2.1, tilt=-88 + 50 * k, eyes="on" if t > s else "off", head=(26 * k, 0, 0), lL=(-50 * k, 0, 0), lR=(-50 * k, 0, 0)); X["key"] = 1.2; push(t, T, (RX - 5.4, -11.6, 6.2), (RX - 5.0, -12.4, 6.0), (RX - 1, -36, 4.2 + 2.4 * k), 25, fstop=9)
 @shot("j02_aim", 56.02, "school", NT)
 def _(t, T):  # its arm comes up: right at me (we stand where Milo stands)
     k = back(t / .4); rb(RX - 3, RY, 180, t, aR=(88 * k, 0, 0), body=(4, 0, -8), head=(6, 0, 0), eyes="red", gun=1.5 * ez((t - .3) / .6)); hm(SX - .6, -7.0, 0, t, dict(aL=(30, 20, 0), aR=(30, 20, 0), head=(-16, 0, 0)), "scared", b=False, lv=.6); push(t, T, (SX + 1.2, -1.2, 5.2), (SX + 1.1, -1.8, 5.2), (RX - 3.4, RY, 9.2), 23, fstop=9)
@@ -218,15 +218,15 @@ def lying(t, face="neutral+blink", col="blue", age=9.0, b=True):  # Skye out col
 def kneel(x, y, rot, t, face, pose=None, **k): return hm(x, y, rot, t, dict(dict(lL=(86, 0, 0), lR=(-6, 0, 0), lean=(14, 0, 0), head=(18, 0, 0), aL=(40, 0, 0), aR=(30, 0, 0)), **(pose or {})), face, z=-.72, **k)
 @shot("k01_okay", 58.24, "school", NT)
 def _(t, T):  # Milo on his knees beside her; she breathes, eyes closed
-    lying(t); kneel(LYE[0] - 2.4, LYE[1] + 1.9, -18, t, [(0, "scared"), (.6, "worried")], dict(head=(20, 6 * math.sin(t * 2), 0), aR=(46, -10, 0)), b=dict(k=.6), lv=.5); at(use("grass"), (SX - 1, -9.6, 0)); push(t, T, (SX - .2, -18.2, 6.0), (SX - .3, -17.4, 5.8), (SX - 1.6, -6.0, 2.5), 30, fstop=8)
+    lying(t); kneel(LYE[0] - 2.4, LYE[1] + 1.9, -18, t, [(0, "scared"), (.6, "worried")], dict(head=(20, 6 * math.sin(t * 2), 0), aR=(46, -10, 0)), b=dict(k=.6), lv=.5); at(use("grass"), (SX - 1, -9.6, 0)); push(t, T, (SX - 2.2, -18.2, 6.0), (SX - 2.3, -17.4, 5.8), (SX - 3.0, -6.0, 2.5), 29, fstop=8)
 @shot("k02_dark", 59.88, "school", NT)
 def _(t, T):  # the number over her goes dark
-    s = .5; r = lying(t); on = t < s; badge(None, "#2", "HERO", "blue" if on else "grey", slot=1, k=.8, off=(LYE[0] - 3.0, LYE[1] + .4, 3.4), age=9); kneel(LYE[0] + .6, LYE[1] + 2.2, 20, t, [(0, "worried"), (s, "sad")], b=False, lv=.4); push(t, T, (SX - 3.4, -15.2, 4.0), (SX - 3.4, -14.8, 4.0), (SX - 3.0, -6.4, 2.3), 30, fstop=8)
+    s = .5; r = lying(t); on = t < s; badge(None, "#2", "HERO", "blue" if on else "grey", slot=1, k=.8, off=(LYE[0] - 3.0, LYE[1] + .4, 3.4), age=9); kneel(LYE[0] + .6, LYE[1] + 2.2, 20, t, [(0, "worried"), (s, "sad")], b=False, lv=.4); push(t, T, (SX - 4.6, -17.0, 4.6), (SX - 4.6, -16.6, 4.6), (SX - 3.6, -6.4, 2.6), 29, fstop=8)
 RG = (SX + 2.4, -11.0)
 @shot("k03_remote", 60.94, "school", NT)
 def _(t, T):  # something blinks in the grass; he sees it
     at(use("grass"), (RG[0], RG[1] - .2, 0)); at(use("remote"), (RG[0], RG[1], .62), (-28, 18, 14), 1.0); steam((RG[0] - .1, RG[1] - .1, 1.0), t, .55); hm(RG[0] - 2.4, RG[1] + 6.4, 14, t, do(t, dict(head=(8, 0, 0)), (.3, "take", dict(a=20)), (.7, "pose", dict(head=(18, -8, 0), lean=(8, 0, 0)))), [(0, "sad"), (.35, "worried"), (.8, "worried+d")], b=dict(k=.6), lv=.4); push(t, T, (RG[0] + .7, RG[1] - 7.0, 1.7), (RG[0] + .6, RG[1] - 6.4, 1.7), (RG[0] - .8, RG[1] + 2, 2.5), 28, fstop=9)
-def hands_remote(r, t, s=1.0): h = (r.hand("L") + r.hand("R")) / 2; at(use("remote"), (h.x, h.y - .35, h.z - .25), (-8, 0, 8), s); steam((h.x - .3, h.y - .4, h.z + .5), t, .5)
+def hands_remote(r, t, s=1.0): h = (r.hand("L") + r.hand("R")) / 2; at(use("remote"), (h.x, h.y - .35, h.z - .25), (-8, 0, 8), s); steam((h.x - .75, h.y - .4, h.z - .1), t, .42)
 @shot("k04_pick", 62.74, "school", NT)
 def _(t, T):  # he turns it over; steam comes off it
     r = hm(RG[0], RG[1], 0, t, do(t, dict(aL=(72, -18, 0), aR=(72, -18, 0), head=(18, 0, 0)), (.75, "flinch", dict(up=74, out=-14, back_=.5), .3)), [(0, "worried+d"), (.7, "awe")], b=False, lv=.3); hands_remote(r, t, .95); med(t, T, RG[0], RG[1], 0, -5, d=7.4, h=4.4, tz=4.3, lens=35, fstop=4)
@@ -254,7 +254,7 @@ def _(t, T): r = hm(SX + .5, -8, 0, t, do(t, dict(aL=(20, 0, 0), aR=(20, 0, 0)),
 def _(t, T):  # all his light ...
     s = .12; r = hm(SX - 6, -6.0, -20, t, do(t, dict(aL=(60, 0, 0), aR=(60, 0, 0)), (.0, "pose", dict(aL=(94, -12, 0), aR=(94, -12, 0), lean=(12, 0, 0)))), "shout", lv=1.9, b=False); rb(RX - 1, RY - 4, 180, t, eyes="red"); h = (r.hand("L") + r.hand("R")) / 2; a = V((h.x, h.y - .6, h.z)); b = V((RX - 1, RY - 1.6, 9.4))
     if t > s: beam(a, a.lerp(b, min(1, (t - s) / .1)), 1.5, t); ball(b, 3.0 + .6 * math.sin(t * 19)); ball(a, 1.3); burst(b, t % .4, 10, 6, 2.6, False)
-    X["key"] = 1.3; push(t, T, (SX - 19.5, -3.4, 4.6), (SX - 18.8, -3.8, 4.6), (SX - 2.4, -14, 7.2), 22, fstop=9, hit=[(s, .12)])
+    X["key"] = 1.3; push(t, T, (SX - 20.5, -1.0, 4.6), (SX - 19.8, -1.4, 4.6), (SX - 3.6, -13.4, 7.2), 21, fstop=9, hit=[(s, .12)])
 @shot("l02_nothing", 72.64, "school", NT)
 def _(t, T):  # ... and it didn't even move: it wipes its chest
     rb(RX - 1, RY - 4, 180, t, eyes="red", aL=(74 * ez(t / .3), 0, -34 * ez(t / .3) + 9 * math.sin(t * 13)), head=(12, 0, 6)); [puff((RX - 1 + s, RY - 1, 9), t, 3) for s in (-2, 2)]; hm(SX - 1, -10, 0, t, do(t, dict(head=(-20, 0, 0)), (.1, "slump")), "scared", b=False, lv=.25); push(t, T, (SX - 6.4, -3.4, 3.4), (SX - 6.2, -3.8, 3.4), (RX - 2, RY, 8.2), 22, fstop=9)
@@ -263,17 +263,17 @@ def _(t, T):  # "This is the small one": Dustin under its knee, a thumb over his
     dst(t, do(t, {}, (.05, "pose", dict(aR=(150, 34, 0), head=(-4, 8, 0)))), [(0, "neutral"), (.3, "sly")], b=False); push(t, T, (SX - 2.4, -24.6, 1.6), (SX - 2.2, -24.0, 1.7), (SX + 1.3, -10, 7.4), 21, fstop=9)
 @shot("l04_all", 75.12, "school", NT)
 def _(t, T):  # "in three months I'm bringing all of them": it walks off with him standing on its shoulder
-    k = ez(t / .5); rb(RX, -10 - 2.0 * t, 0, t, walk=1.1); r = du(RX + 3.9, -10.0 - 2.0 * t, 0, t, do(t, {}, (.1, "point", dict(up=70)), (1.0, "hips")), [(0, "sly"), (.9, "grin")], z=12.6 + .35 * abs(math.sin(t * 1.1 * math.pi)), lv=1.6, b=dict(k=1.0)); push(t, T, (SX - 3.6, -34, 5.2), (SX - 3.2, -33.4, 5.4), (RX + 1.4, -13, 12.0), 21, fstop=9)
+    k = ez(t / .5); rb(RX, -10 - 2.0 * t, 0, t, walk=1.1); r = du(RX + 3.9, -10.0 - 2.0 * t, 0, t, do(t, {}, (.1, "point", dict(up=70)), (1.0, "hips")), [(0, "sly"), (.9, "grin")], z=12.6 + .35 * abs(math.sin(t * 1.1 * math.pi)), lv=1.6, b=dict(k=1.0)); push(t, T, (RX - .6, -31, 7.4), (RX - .4, -30.4, 7.8), (RX + 1.3, -11, 13.2), 25, fstop=9)
 # ================================================================= the glass (76.70 - 79.90)
 GL = (0, -2.6)
 @shot("m01_run", 76.70, "town", NT)
 def _(t, T): y = 24 - 9 * t; r = act("hmilo", TX, y, 0, t, run(t, 2.9), "worried", live=False, pw=dict(level=.4)); speed(r, t, 4); X["wind"] = 24; cam(t, [(0, (TX + 2.2, y - 10.4, 3.4), (TX, y, 4.2), 28), (T, (TX + 1.8, y - 9.8, 3.5), (TX, y, 4.2), 28)], fstop=5)
 @shot("m02_hand", 78.02, "hall", "hall_n")
 def _(t, T):  # his hand goes to the glass; it lights up under his palm
-    nob(); screen("", "grey"); at(use("glass"), (GL[0], GL[1], 0), (0, 0, 0), 1); k = ez((t - .1) / .45); g = ez((t - .5) / .3); X["palm"].scale = (.9 * g + .001, .3, .9 * g + .001); hm(1.75, GL[1] - 2.2, -152 , t, dict(aL=(96 * k, 14, 0), head=(-4, 0, 0)), "neutral", b=False, lv=.4); push(t, T, (-5.6, -9.4, 5.0), (-5.2, -8.8, 4.9), (.6, -3, 3.9), 28, fstop=8)
+    nob(); screen("HERO", "blue"); at(use("glass"), (GL[0], GL[1], 0), (0, 0, 0), 1); k = ez((t - .1) / .45); g = ez((t - .5) / .3); X["palm"].scale = (.9 * g + .001, .3, .9 * g + .001); hm(1.75, GL[1] - 2.2, -152 , t, dict(aL=(96 * k, 14, 0), head=(-4, 0, 0)), "neutral", b=False, lv=.4); push(t, T, (-5.6, -9.4, 5.0), (-5.2, -8.8, 4.9), (.6, -3, 3.9), 28, fstop=8)
 @shot("m03_saw", 79.24, "hall", "hall_n")
 def _(t, T):  # and I saw it: the light of the glass on his face, his eyes go wide
-    X["key"] = 1.5; hm(0, -4, 0, t, do(t, dict(aL=(88, 0, 0)), (.02, "flinch", dict(up=88, out=0, back_=.6))), "awe", b=False, lv=.3); ball((0, -10 + 1.2 * t, 4.4), .001 + .0 * t); med(t, T, 0, -4, 0, 3, d=5.2, inn=1.0, tz=4.3, lens=36, fstop=3)
+    nob(); screen("HERO", "blue"); X["key"] = 1.5; hm(0, -4, 0, t, do(t, dict(aL=(88, 0, 0)), (.02, "flinch", dict(up=88, out=0, back_=.6))), "awe", b=False, lv=.3); ball((0, -10 + 1.2 * t, 4.4), .001 + .0 * t); med(t, T, 0, -4, 0, 3, d=5.2, inn=1.0, tz=4.3, lens=36, fstop=3)
 # ================================================================= the vision (79.90 - 91.98)
 VT = lambda: X["abs"] - 79.90
 def black(t, rot=180, pose=None, face="determined", y=0.0, lv=7, **k): X["wind"] = 26 + 8 * math.sin(t * 4); return vm(VX, y, rot, t, pose, face, b=False, lv=lv, cloak=True, **k)
@@ -306,24 +306,24 @@ def _(t, T): wr(t, T, "HERO POWER/ HAS A/ LIMIT", "blue", (1.26, 1.60, 1.92, 2.0
 @shot("o02_not", 94.52, "hall", "hall_n")
 def _(t, T): X["rimk"] = 1.4; wr(t, T, "VILLAIN/ POWER/ DOES NOT", "red", (.0, .3, .6, .78), -3.4, 4.6)
 @shot("o03_afraid", 96.36, "hall", "hall_n")
-def _(t, T): X["rimk"] = 1.4; wr(t, T, "EVERYONE YOU SAVE/ WILL BE/ AFRAID OF YOU", "red", (.16, .52, .70, 1.0, 1.14, 1.26, 1.54, 1.68), -1.0, 6.0)
+def _(t, T): X["rimk"] = 1.4; wr(t, T, "EVERYONE YOU/ SAVE WILL BE/ AFRAID OF YOU", "red", (.16, .52, .70, 1.0, 1.14, 1.26, 1.54, 1.68), -1.0, 6.0)
 @shot("p01_mom", 98.28, "home")
 def _(t, T):  # mom, waving from the front door
-    act("vmom", OX, -1.6, 0, t, do(t, {}, (.0, "wave", dict(f=8))), "happy"); act("vdad", OX + 2.8, -1.2, -8, t, do(t, {}, (.1, "clap", dict(f=6))), "smile"); push(t, T, (OX + .8, -11.0, 4.4), (OX + .8, -10.4, 4.4), (OX + 1.0, -1.4, 4.5), 32, fstop=5)
+    act("vmom", OX, -1.6, 0, t, do(t, {}, (.0, "wave", dict(f=8))), "happy"); act("vdad", OX + 2.8, -1.2, -8, t, do(t, {}, (.1, "clap", dict(f=6))), "smile"); push(t, T, (OX + .6, -12.6, 4.4), (OX + .6, -12.0, 4.4), (OX + .6, -1.4, 4.6), 29, fstop=5)
 @shot("p02_cat", 99.28, "home")
 def _(t, T): kitty(OX + 4.9, -3.5, 3.72, -6, do=[(.1, "tilt")], look=0); push(t, T, (OX + 4.7, -8.6, 5.0), (OX + 4.7, -8.2, 5.0), (OX + 4.9, -3.5, 4.55), 34, fstop=4)
 @shot("p03_half", 99.90, "hall", "hall_n")
 def _(t, T):  # his half of the heart
-    r = hm(0, -4, 0, t, do(t, dict(aR=(98, -14, 0), head=(14, 8, 0)), (.7, "pose", dict(head=(6, 4, 0)))), [(0, "sad"), (.8, "sad+tear")], b=False, lv=.4); h = r.hand("R"); heart((h.x + .1, h.y - .35, h.z + .5), .1, 0, 1.5, l=False); med(t, T, 0, -4, 0, -4, d=6.4, h=4.4, tz=4.3, lens=35, fstop=4)
+    nob(); screen("HERO", "blue"); r = hm(0, -4, 0, t, do(t, dict(aR=(92, -30, 0), head=(14, 8, 0)), (.7, "pose", dict(head=(6, 4, 0)))), [(0, "sad"), (.8, "sad+tear")], b=False, lv=.4); h = r.hand("R"); heart((h.x + .1, h.y - .35, h.z + .5), .1, 0, 1.5, l=False); med(t, T, 0, -4, 0, -4, d=8.0, h=4.4, tz=4.4, lens=32, fstop=4)
 @shot("p04_back", 101.10, "hall", "hall_n")
 def _(t, T):
-    nob(); screen("", "grey"); at(use("glass"), (GL[0], GL[1], 0)); k = ez((t - .2) / .5); g = ez((t - .6) / .25); X["palm"].scale = (1.05 * g + .001, .3, 1.05 * g + .001); burst((0, GL[1] - .5, 3.6), t - .62, 8, 2.0, 1.0, False); hm(1.75, GL[1] - 2.2, -152, t, dict(aL=(96 * k, 14, 0), head=(2, 0, 0)), "determined", b=False, lv=.6); push(t, T, (-5.6, -9.0, 4.4), (-5.2, -8.4, 4.4), (.6, -3, 3.9), 30, fstop=8, hit=[(.62, .06)])
+    nob(); screen("HERO", "blue"); at(use("glass"), (GL[0], GL[1], 0)); k = ez((t - .2) / .5); g = ez((t - .6) / .25); X["palm"].scale = (1.05 * g + .001, .3, 1.05 * g + .001); burst((0, GL[1] - .5, 3.6), t - .62, 8, 2.0, 1.0, False); hm(1.75, GL[1] - 2.2, -152, t, dict(aL=(96 * k, 14, 0), head=(2, 0, 0)), "determined", b=False, lv=.6); push(t, T, (-5.6, -9.0, 4.4), (-5.2, -8.4, 4.4), (.6, -3, 3.9), 30, fstop=8, hit=[(.62, .06)])
 @shot("p05_make", 102.72, "hall", "hall_n")
 def _(t, T):  # "Then make me the villain"
-    X["key"] = 1.3; hm(0, -4, 0, t, do(t, dict(aL=(88, 0, 0), head=(12, 0, 0)), (.03, "pose", dict(aL=(88, 0, 0), head=(-2, 0, 0)))), [(0, "sad"), (.12, "determined")], b=False, lv=.8); med(t, T, 0, -4, 0, 2, d=5.6, inn=.8, tz=4.3, lens=36, fstop=3)
+    nob(); screen("VILLAIN?", "red"); X["key"] = 1.3; hm(0, -4, 0, t, do(t, dict(aL=(88, 0, 0), head=(12, 0, 0)), (.03, "pose", dict(aL=(88, 0, 0), head=(-2, 0, 0)))), [(0, "sad"), (.12, "determined")], b=False, lv=.8); med(t, T, 0, -4, 0, 2, d=5.6, inn=.8, tz=4.3, lens=36, fstop=3)
 @shot("q01_out", 103.84, "hall", "hall_n")
 def _(t, T):  # the light in his hands goes out
-    nob(); screen("", "grey"); k = 1 - ez((t - .15) / .5); X["key"] = .75 + .4 * k; hm(0, P[1], 0, t, do(t, dict(aL=(56, 16, 0), aR=(56, 16, 0), head=(14, 0, 0)), (.5, "slump")), [(0, "worried+d"), (.5, "sad")], z=P[2], b=False, lv=max(.001, 1.3 * k)); push(t, T, (.6, -4.0, 4.4), (.5, -3.4, 4.4), (0, 4.6, 4.6), 28, fstop=5)
+    nob(); screen("HERO" if t < .5 else "...", "blue" if t < .5 else "grey"); k = 1 - ez((t - .15) / .5); X["key"] = .75 + .4 * k; hm(0, P[1], 0, t, do(t, dict(aL=(56, 16, 0), aR=(56, 16, 0), head=(14, 0, 0)), (.5, "slump")), [(0, "worried+d"), (.5, "sad")], z=P[2], b=False, lv=max(.001, 1.3 * k)); push(t, T, (.6, -4.0, 4.4), (.5, -3.4, 4.4), (0, 4.6, 4.6), 28, fstop=5)
 @shot("q02_dark", 104.66, "hall", "hall_n")
 def _(t, T):  # something darker comes on: the smoke climbs, the cape falls
     nob(); k = ez(t / 1.0); X["mood2"] = ("vision", .35 * k); X["rimk"] = 1.6; screen("", "red"); X["wind"] = 22 * k; vm(0, P[1], 0, t, do(t, dict(head=(20, 0, 0), aL=(8, 10, 0), aR=(8, 10, 0)), (.5, "pose", dict(aL=(24, 40, 0), aR=(24, 40, 0), head=(4, 0, 0)))), [(0, "sad"), (.55, "determined")], z=P[2], b=False, lv=1 + 6 * k, pop=t, cloak=True); push(t, T, (.4, -6.6, 2.6), (.3, -7.2, 2.8), (0, 4.6, 5.0), 26, fstop=6)
@@ -334,7 +334,7 @@ def _(t, T):  # NUMBER ONE. VILLAIN.
 WY = 1.4; MX = DX + 1.0; KX_ = DX + 6.6
 @shot("r01_out", 107.34, "corr", NT)
 def _(t, T):  # he walks out; she is there
-    x = MX - 3.6 + 3.2 * ez(t / 1.1); vm(x, WY, 74, t, walk(t, 1.6, 20, 8, 5, head=(12, 0, 0)) if t < 1.05 else dict(head=(-2, 0, 0)), [(0, "sad"), (1.0, "awe")], b=dict(k=.7), lv=4, live=False); sk(KX_, WY, -74, t, do(t, {}, (.9, "wave", dict(side="R", hi=120))), [(0, "worried"), (.9, "smile")], lv=0, b=dict(col="grey", k=.7)); push(t, T, (DX + 3.4, -14.4, 4.8), (DX + 3.4, -13.6, 4.8), (DX + 3.2, 2, 4.6), 26, fstop=8)
+    x = MX - 3.6 + 3.2 * ez(t / 1.1); vm(x, WY, 74, t, walk(t, 1.6, 20, 8, 5, head=(12, 0, 0)) if t < 1.05 else dict(head=(-2, 0, 0)), [(0, "sad"), (1.0, "awe")], b=dict(k=.7), lv=4, live=False); sk(KX_, WY, -74, t, do(t, {}, (.9, "wave", dict(side="R", hi=120))), [(0, "worried"), (.9, "smile")], lv=0, b=dict(col="grey", k=.7)); push(t, T, (DX + 3.4, -11.6, 4.4), (DX + 3.4, -10.9, 4.4), (DX + 3.3, 2, 4.7), 26, fstop=8)
 @shot("r02_saw", 109.28, "corr", NT)
 def _(t, T):  # her eyes go up to the number ... one step back
     s = .82; k = ez((t - s - .1) / .4); sk(KX_ + 1.3 * k, WY, -50, t, do(t, dict(head=(-14, 0, 0)), (s, "flinch", dict(up=34, out=10)), (s + .3, "pose", dict(lL=(-16, 0, 0)), .4)), [(0, "smile"), (.3, "worried+u"), (s, "scared")], b=False, lv=0); push(t, T, front(KX_, WY, -50, 8.2, 10, 4.3), front(KX_, WY, -50, 7.8, 10, 4.3), (KX_ + .4, WY, 4.3), 32, fstop=4)

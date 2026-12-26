@@ -42,6 +42,33 @@ def _ani(r, t, level=1.0, pop=9.0, cloak=False):
         for o, sx, q in P["xs"]: h = powers._fist(r, r.aL if sx > 0 else r.aR, sx); f = (t * .55 + q / 4 + .1 * sx) % 1; o.location = (h.x + sx * (.15 + .2 * math.sin(t * 2 + q * 2) * f), h.y - .15, h.z + .3 + 1.5 * f); o.scale = (lv * 1.2 * math.sin(math.pi * f) ** .7 + .0001,) * 3
 powers._symbol, powers.attach, powers.animate = _sym, _att, _ani
 cast.CAST["hmilo"] = dict(cast.CAST["vmilo"]); VW.SCALE["hmilo"] = VW.SCALE["vmilo"]; VW.KIT["hmilo"] = dict(hero="light"); VW.KIT["dustin"] = dict(hero="warm")
+# ---------------------------------------------------------------- villain Milo (bmilo): the black suit of the dark rooftop, for every scene after the change
+D_, D2_, P_, P2_ = (34, 31, 54), (62, 54, 98), (168, 84, 255), (226, 178, 255)
+def armor(im, part, side):  # flat black plates with glowing seams (the same drawing as in dark_milo.py)
+    from PIL import ImageDraw
+    w, h = im.size; d = ImageDraw.Draw(im); d.rectangle((0, 0, w, h), fill=D_)
+    if part == "torso":
+        d.polygon([(0, 0), (w, 0), (w, .3 * h), (.5 * w, .48 * h), (0, .3 * h)], fill=D2_); d.rectangle((0, .8 * h, w, .9 * h), fill=(14, 13, 22))
+        if side == "f":
+            for m in (-1, 1): d.line([(.5 * w, .48 * h), (.5 * w + m * .5 * w, .3 * h)], fill=P_, width=int(.022 * w))
+            d.polygon([(.5 * w, .34 * h), (.6 * w, .48 * h), (.5 * w, .64 * h), (.4 * w, .48 * h)], fill=P_); d.polygon([(.5 * w, .4 * h), (.55 * w, .48 * h), (.5 * w, .57 * h), (.45 * w, .48 * h)], fill=P2_); d.rectangle((.42 * w, .79 * h, .58 * w, .91 * h), fill=P_)
+    elif part == "arm": d.rectangle((0, 0, w, .2 * h), fill=D2_); d.rectangle((0, .56 * h, w, h), fill=(14, 13, 22)); d.rectangle((0, .54 * h, w, .585 * h), fill=P_)
+    else: d.rectangle((0, .55 * h, w, h), fill=(14, 13, 22)); d.rectangle((0, .53 * h, w, .575 * h), fill=P_)
+    return im
+armor.__name__ = "darkmilo"
+cast.CAST["bmilo"] = dict(cast.CAST["vmilo"], cloth="#18162a", cloth2="#120f20", legs="#141220", glow="#a854ff", glow2="#e2b2ff", hair=tuple(cast.CAST["vmilo"]["hair"][:3]) + ("#a24cff",)); cast.CAST["bmilo"].pop("lace", None)
+VW.SCALE["bmilo"] = VW.SCALE["vmilo"]; VW.KIT["bmilo"] = dict(VW.KIT["vmilo"], optcape=("#2a1250", 1.0, 3.6, 1.35)); _dress0 = VW.dress
+def dress(r):
+    _dress0(r)
+    if r.who != "bmilo": return
+    VW.repaint(r, armor, "darkmilo"); black = cast.mat("plate", "#3a3364", rough=.3, metal=.25, glow=.08); vio = powers.mat("#a24cff", 4.0)
+    for o in r.objs:
+        if o.type == "MESH" and o.name.split(".")[0] in ("arm", "torso", "hood"):
+            for i in range(4 if o.name[0] != "h" else 0, len(o.material_slots)): o.material_slots[i].material = black
+    for sx, e in ((1, r.aL), (-1, r.aR)):
+        for dx, dz, s, m, bv in ((1.62, 4.02, (1.4, 1.34, .34), black, .08), (1.78, 4.3, (1.0, 1.0, .24), black, .08), (1.62, 3.83, (1.43, 1.37, .05), vio, .01)): r.objs.append(cast.hang(cast.limbbox((sx * dx, 0, dz), s, m, bevel=bv), e, (sx * 1.5, 0, 3.8)))
+        sp = cast.obj("spike", [(sx * 1.5, -.3, 4.4), (sx * 2.1, -.3, 4.4), (sx * 2.1, .3, 4.4), (sx * 1.5, .3, 4.4), (sx * 2.35, 0, 5.15)], [(3, 2, 1, 0), (0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], [black]); r.objs.append(cast.hang(sp, e, (sx * 1.5, 0, 3.8)))
+VW.dress = dress
 # ---------------------------------------------------------------- moods
 VW.MOOD["hnight"] = dict(hor="#7f86f0", top="#2c3aa8", amb=1.0, sun=("#cfd8ff", 2.4, (.35, .5, -.79)), fog=("#6f78e0", 80, 380, .3), key=("#e6ecff", .95), rim=("#ffb060", 1.0), win="#3a50b0")
 VW.MOOD["hall_n"] = dict(hor="#6a78e0", top="#3040a8", amb=.95, sun=("#c0ccff", 1.9, (.28, .55, -.79)), fog=("#5a68c8", 90, 420, .1), key=("#e2f4ff", 1.0), rim=("#5ad8ff", 1.0))
