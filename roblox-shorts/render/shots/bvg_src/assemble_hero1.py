@@ -13,7 +13,7 @@ KEY = {k: GOLD for k in "MILO DUSTIN SKYE POWER RANK WARM ME MY CAT WALL BUS SAN
 KEY.update({"VILLAIN": RED, "HERO": ICE, "9,000": GOLD}); [KEY.pop(k) for k in ("ME", "MY", "ONE", "THREE")]
 PUNCH = {"WARM": .04, "FACE": .06, "VILLAIN": .04, "BECAUSE": .05}
 Y = {k: .80 for k in "a00 b06 c05 d01 h01 h02 h03 h04 k04 m03 p03 p05 q03 n09 r05".split()}; Y.update({"k03": .84, "k02": .84, "k01": .84, "p02": .82, "k06": .84})
-Y.update({k + "b": v for k, v in list(Y.items())})
+Y.update({k: .84 for k in "i05 k07 k08 k09 k10".split()}); Y.update({k + "b": v for k, v in list(Y.items())})
 ap = argparse.ArgumentParser(); [ap.add_argument("--" + k) for k in ("film", "voice", "words", "music", "out", "mux", "sfx", "over")]; ap.add_argument("--part", default="0/1"); ap.add_argument("--start", type=int, default=0); ap.add_argument("--fps", type=int, default=60); ap.add_argument("--size", default="1080x1920"); ap.add_argument("--end", type=float, default=121.92); a = ap.parse_args()
 W, H = map(int, a.size.split("x")); FPS = a.fps; END = round(a.end * FPS); AB.W, AB.H = W, H
 ws = [w for w in json.load(open(a.words))["words"] if w.get("type", "word") == "word"]; total = END / FPS; caps = []  # audio_event entries ([chuckles], [sighs]) are not words
