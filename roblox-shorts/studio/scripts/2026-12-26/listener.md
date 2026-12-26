@@ -1,38 +1,39 @@
-# Title: In This Town, Something Repeats You After Dark… It Learned My Mom's Voice 👂
-Scary story (owner wants it posted, Dec 26), from 2026-12-25/listener_concept.md. Voice: Adam, story recipe with longer pauses, one take. Names: Sam, Biscuit. The Listener: very tall, thin, gray, lifelike, no eyes, huge ears, tiny polite smile. Kid-safe: nobody is hurt, no blood, the monster ends up gentle; mouths stay closed in fear shots. The last line runs into the first. Pinned comment: Front door or back door? Which one would you open? Needs a creature test picture before animation.
+# Title: In This Town, Don't Look Behind You When the Lights Go Out 👂😁
+Version 2 (owner, Dec 26: make it scary; when it goes dark it follows you with a creepy face). Voice: Adam, story recipe with longer pauses. The Listener: very tall, gray, huge ears, staring eyes, a grin that goes too far. It only moves in the dark and only repeats. Twist: it is not smiling, it is scared, and it is hiding from something behind it. Kid-safe: nobody is hurt, no blood, and the thing behind it is never shown clearly. Look: render/blender/listener_look.py. Pinned comment: Would you have looked behind it? Waiting for the owner's OK.
 
-In this town, after dark, you have to whisper. Because if you say something out loud, something outside says it back.
-In your voice.
-We call it the Listener. It's taller than the streetlights. It has no eyes, two giant ears, and a tiny, polite smile.
-It never hurts anybody. It just stands out there in the dark, and it repeats.
-So our whole town got really quiet. The shops use signs. The school bell is a guy waving a flag. My dog Biscuit learned to bark in whispers.
-Our neighbor sneezed one time, in October. Something has been sneezing outside his house ever since.
-But my mom has one bad habit.
-Every single night, she tucks me in, and she says, "Goodnight, Sam. I love you." Out loud.
-I said, "Mom! Whisper it!" And she said, "Not that one. I'm never whispering that one."
-And every night, from way down the road, I heard it again. "Goodnight, Sam. I love you."
-On Monday, it was by the stop sign.
-On Tuesday, it was at our gate.
-On Wednesday, I heard our porch go… creeeak.
-And on Thursday, right after dark, Mom ran outside to grab Biscuit. And the door locked behind her.
-I heard three knocks. At the front door. "Sam, it's Mom. Open the door."
-So I ran to the front door, and I reached for the lock.
-And then I heard three knocks. At the back door. "Sam, it's Mom. Open the door."
-Two doors. Two moms. Same voice. Same words. And I'm in the middle of the kitchen, holding a spatula.
-So which one would you open?
-I couldn't tell. And then I remembered. It can only repeat. It can only say things it's already heard.
-So I yelled, "Mom! Tell me something you've never told anybody!"
-And the back door went quiet.
-And the front door said, "I ate your Halloween candy. All of it. I blamed the dog."
-I have never opened a door so fast in my life!
-Mom fell in. Biscuit fell in. Biscuit looked really mad about the candy.
-And I looked out the back window. And it was right there. Those big ears, and that tiny smile. Just waiting.
-And then I got it. It's been out there for a hundred years. It's heard every goodnight in this whole town. And not one of them was ever for it.
-So I opened the window, just a crack. And I said it out loud.
-"Goodnight, Listener."
-It didn't move for a really long time. And then it said, very carefully, "Goodnight… Listener."
-And it walked away down the road, saying it over and over, so it wouldn't forget.
-So now the whole town does it. Every night, out of every window. "Goodnight, Listener!" And we can talk as loud as we want.
-But last night, I was in bed, and I heard my mom downstairs. "Goodnight, Sam. I love you."
-And I was about to say it back, when my mom, who was sitting right next to me, put her finger on her lips.
-Because…
+In this town, when the lights go out, don't look behind you.
+Because the second it gets dark, it starts following you. And it's smiling.
+We call it the Listener. It's taller than a door. It has giant ears, tiny eyes, and a smile that goes way too far around.
+In the light, it can't move. It just stands there, at the end of the street, looking at you. But in the dark, you hear feet.
+So nobody in my town turns anything off. We sleep with the lamps on. My dog wears a flashlight. My grandpa has been holding the fridge open since March.
+And it does one more thing. It repeats. Whatever it hears, it says back, in the same voice.
+Last Friday, I was walking home, and the street light above me went… click.
+I heard one step.
+Click. The light came back. I looked. And it was at the corner. Smiling.
+Click. Dark. Step. Step. Step.
+Click. Light. It was at the mailbox. And the smile was bigger.
+So I did what you would do. I ran!
+And every light on my street went out behind me. One. By one. By one. And right behind my ear, in a little kid's voice, I heard it whisper. "Run."
+I got inside. I locked the door. I turned on every light in the house.
+And I looked out the window. And it was standing on my porch, with its face against the glass. Smiling.
+It said, "Run."
+It stayed there on Saturday. It stayed there on Sunday. And on Monday night, there was a storm.
+And the whole town went dark.
+I had one flashlight. I pointed it at the front door. Nothing.
+I pointed it at the stairs. Nothing.
+And then the flashlight started to blink.
+On. The kitchen was empty. Off. Step. On. It was in the kitchen.
+Off. Step. Step. On. It was in the hallway!
+Off.
+I could feel it breathing on my hair. And it said, in that same little voice, "Run. Run. Run."
+And that's when I remembered. It can't make up words. It can only repeat what it's heard.
+So who said "run" first?
+I turned the flashlight on, and for the first time in my life, I looked right at its face. And its whole body was shaking.
+That's not a smile. That's what its face does when it's scared.
+It was never chasing us. It only moves in the dark, because that's when it has to. It was trying to get away.
+It was hiding behind me.
+So I moved the light, really, really slowly, past its shoulder. Down the hallway. To the thing that was standing behind it.
+And the Listener took my hand. And we both ran.
+We made it to the bakery. The big oven never goes out. So now the whole town sleeps in there, and we all smell like bread. The Listener sleeps by the door. It learned a new word. It says "Goodnight."
+But this morning, I counted the lamps in our street. There were forty. Now there are thirty-nine.
+So if your light goes out tonight, and you hear somebody say "run," don't be scared of him. Just run. And whatever you do, don't look behind you, because…
