@@ -98,5 +98,5 @@ Measured with `render/shots/bvg_src/energy_check.py` on 14 of our own finished f
 - "roblox rant" on Fish Audio (model 5355e61fa47849b4bac5a3417837eb58, engine s2-pro, temperature 0.7, top_p 0.8). Used while ElevenLabs is out of quota (resets Jan 13).
 - Raw it is "too squeaky", and with sad or menacing tags it is "depressed". Every line gets [American accent, ...] plus an energetic mood (cocky, excited, amused). Without the accent tag it drifts British.
 - Recipe: lower 4.2 semitones, trim pauses to 0.15 s, about 1.13 times faster, then match the tone of our ElevenLabs recordings with an EQ. Median pitch about 200 Hz.
-- Recorded line by line, each line placed at the old line's start time, so the film's shots keep their timing. Check every take word for word with Fish's /v1/asr.
+- Record the WHOLE script as ONE take (the approved clip as the voice reference, condition_on_previous_chunks true, temperature 0.6), 3 takes, keep the one with the steadiest pitch and a full word match (Fish's /v1/asr). Never stitch single lines: the owner heard the voice change midway. Never speed single lines up to fit old timing: fit the film to the voice.
 - Rejected: the Higgsfield voices Callum, Jake and Miles.
