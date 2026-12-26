@@ -57,7 +57,7 @@ def armor(im, part, side):  # flat black plates with glowing seams (the same dra
     return im
 armor.__name__ = "darkmilo"
 cast.CAST["bmilo"] = dict(cast.CAST["vmilo"], cloth="#18162a", cloth2="#120f20", legs="#141220", glow="#a854ff", glow2="#e2b2ff", hair=tuple(cast.CAST["vmilo"]["hair"][:3]) + ("#a24cff",)); cast.CAST["bmilo"].pop("lace", None)
-VW.SCALE["bmilo"] = VW.SCALE["vmilo"]; VW.KIT["bmilo"] = dict(VW.KIT["vmilo"], optcape=("#2a1250", 1.0, 3.6, 1.35)); _dress0 = VW.dress
+VW.SCALE["bmilo"] = VW.SCALE["vmilo"]; VW.KIT["bmilo"] = dict(VW.KIT["vmilo"], optcape=("#2a1250", .14, 3.1, 1.1)); _dress0 = VW.dress
 def dress(r):
     _dress0(r)
     if r.who != "bmilo": return

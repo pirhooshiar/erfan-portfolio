@@ -129,13 +129,13 @@ for w, x, y, ph in (("skye", -13.2, 3, 0), ("kid2", -10.6, .6, .4), ("june", -8.
     h_ = cast.make(sc, w, ("scared", "shout")); VW.dress(h_); HERO.append((h_, x, y, ph))
 had = set(bpy.data.objects); L("AREA", (-15, -16, -6), 1500, (1, .85, .8), 4, (-11, -2, -11)); L("AREA", (-5, 6, -5), 1500, (.7, .3, 1), 4, (-11, 0, -11)); HL = [o for o in bpy.data.objects if o not in had]
 FL0 = [(o, V((o.location.x - HAND0.x, o.location.y - HAND0.y, 0))) for o in fl]
-GI = []
+GI = []; CPY = CP.location.y
 if HERO_EP:
     BREAK = 999.0; import hero_world as HW
     gm = dict(a=E_("#3a1c4e", .5, .8), b=E_("#2c143e", .5, .8), c=E_("#7a2a40", .6, .8), d=E_("#160a20", .3), e=E_("#5a3468", .5), y=E_("#ffc030", 7.0)); ey = [((sx * .98, -2.15, 14.4), (1.3, .1, 1.3), "y") for sx in (-1, 1)] + [((0, -2.35, 9.9), (1.6, .1, 1.6), "y")]
     gme = HW._boxmesh("giant", sum((HW.SPEC[k] for k in ("body", "head", "aL", "aR", "lL", "lR")), []) + ey, (0, 0, 0), gm); HW.VW.F.CUR[0] = None
     for k, (x, y, s) in enumerate(((-21, 66, 2.7), (20, 68, 2.8), (-2, 92, 3.5), (-44, 90, 3.3), (43, 90, 3.3), (-9.5, 62, 2.2), (31, 60, 2.2))): o = bpy.data.objects.new("giant", gme); sc.collection.objects.link(o); o.location = (x, y, -90); o.scale = (s,) * 3; GI.append((o, s, .1 * k))
-RAMP = [tuple(q.color) for q in (e[0], e[1], m)] if False else [tuple(rp.color_ramp.elements[k].color) for k in range(3)]; NIGHT = [cast.lin(q) for q in ("#4a5ac8", "#4a3aa8", "#0c0c34")]; MOONM = moon.data.materials[0]
+RAMP = [tuple(q.color) for q in (e[0], e[1], m)] if False else [tuple(rp.color_ramp.elements[k].color) for k in range(3)]; NIGHT = [cast.lin(q) for q in ("#4a5ac8", "#4a3aa8", "#0c0c34")]; REDS = [cast.lin(q) for q in ("#ff5a2a", "#d81e34", "#5a0a22")]; MOONM = moon.data.materials[0]
 def frame(t):
     i = max(i for i in range(len(CUT) - 1) if t >= CUT[i]); u = (t - CUT[i]) / (CUT[i + 1] - CUT[i]); q = t - CUT[i]; n = KIND[i]; w = math.sin
     br = .8 * w(t * 2.4); arm = (62, 26, 0) if n != 3 else (74, -14, 0)
@@ -146,7 +146,8 @@ def frame(t):
     if n == 4: head = (12 - 14 * ez(q / .5), 0, 0)
     if n == 5: head = (13 - 15 * ez((q - .1) / .6), 0, 0)
     if n == 6: a = ez((q - 1.5) / .5); aR = (6 + 20 * a, 16 + 22 * a, 0); aL = (4 + 20 * a, 16 + 22 * a, 0); head = (-10 * ez(q / .8), 0, 0)
-    red_ = 1.0 if n < 5 else 0.0 if n == 5 else ez((q - .85) / .7); [setattr(rp.color_ramp.elements[k], "color", tuple(x + (y - x) * red_ for x, y in zip(NIGHT[k], RAMP[k]))) for k in range(3)] if HERO_EP else None
+    red_ = 1.0 if n < 5 else 0.0 if n == 5 else ez((q - .85) / .7); [setattr(rp.color_ramp.elements[k], "color", tuple(x + (y - x) * red_ for x, y in zip(NIGHT[k], (REDS if n == 6 else RAMP)[k]))) for k in range(3)] if HERO_EP else None
+    CP.location.y = CPY + (.45 if n == 6 else 0)
     for o, s, d_ in GI: o.hide_render = n != 6; o.location.z = -12 - 16.5 * s * (1 - ez((q - .7 - d_) / 1.0)) if n == 6 else -200
     r.pose(dict(aL=aL, aR=aR, head=(head[0] - 5, head[1], head[2]), lean=(lean[0] + br, 0, 0)), t); r.place(0, 0, 14 if n == 1 else 180 if n == 6 else 4)
     for be, sx in BROW: be.rotation_euler.y = sx * math.radians(46) * sad; be.location.z = .78 + .03 * sad
@@ -170,7 +171,7 @@ def frame(t):
         if n == 2: p = F.run(t + ph, 2.9); p["head"] = (-4, 0, 26 * w(t * 3 + ph * 5)); h_.pose(p, t); h_.place(x, y - 5.2 * q, 4, -13.85, .9); h_.face("scared" if (t + ph) % .8 < .45 else "shout"); powers.animate(h_, t, 1.0)
     [setattr(o, "hide_render", n != 2) for o in HL]
     e_ = ez(u)
-    cam_ = [((-.5, -7.4, 4.5), (-.4, -6.7, 4.55), (0, 0, 4.75), 40), ((-.7, -7.6, 4.7), (-1.65, -13.6, 4.9), (-.3, 0, 4.0), 27), ((-13.6, -13.6, -12.2), (-13.4, -14.4, -12.0), (-8.4, 2, -6.6), 20), ((-.9, -7.0, 4.5), (-.8, -6.3, 4.45), (-.45, 0, 4.2), 33), ((-.3, -6.6, 4.7), (0, -3.2, 4.8), (.05, 0, 4.78), 42), ((.6, -7.2, 4.5), (.4, -6.6, 4.5), (.05, 0, 4.75), 38), ((.6, -13.6, 5.6), (.5, -12.2, 5.8), (0, 4, 7.6), 24)][n]
+    cam_ = [((-.5, -7.4, 4.5), (-.4, -6.7, 4.55), (0, 0, 4.75), 40), ((-.7, -7.6, 4.7), (-1.65, -13.6, 4.9), (-.3, 0, 4.0), 27), ((-13.6, -13.6, -12.2), (-13.4, -14.4, -12.0), (-8.4, 2, -6.6), 20), ((-.9, -7.0, 4.5), (-.8, -6.3, 4.45), (-.45, 0, 4.2), 33), ((-.3, -6.6, 4.7), (0, -3.2, 4.8), (.05, 0, 4.78), 42), ((.6, -7.2, 4.5), (.4, -6.6, 4.5), (.05, 0, 4.75), 38), ((.8, -21, 6.6), (.6, -19, 6.8), (0, 4, 8.4), 27)][n]
     kk = ez(q / .8) if n == 1 else e_ if n != 4 else ez(u) ** 2; p_ = V(mix(cam_[0], cam_[1], kk))  # the first shot starts close on his face and pulls back once; hit = .1 * math.exp(-(q - SLAM - .25) * 9) * w(q * 60) if n == 1 and q > SLAM + .25 else 0; p_.z += hit; co.location = p_; look_ = V(cam_[2]) + V((.3, 0, .75)) * (1 - kk) if n == 1 else V(cam_[2]); co.rotation_euler = (look_ - p_).to_track_quat("-Z", "Y").to_euler(); c.lens = cam_[3]
 for i in range(round(CUT[-1] * FPS)):
     f_ = f"{out}/f_{i:05d}.jpg"

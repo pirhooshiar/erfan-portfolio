@@ -180,8 +180,8 @@ def _(t, T):  # night: over the roof of the bank ... it comes, taller than every
     push(t, T, (SX - 6.6, 8.0, 5.6), (SX - 6.0, 7.4, 5.4), (RX - 2.4, -30, 9.4), 22, fstop=9, hit=[(.38, .08), (1.15, .1)])
 @shot("i02_step", 47.34, "school", NT)
 def _(t, T):  # the feet come down behind the running kids; the school in the back
-    y = RY - 14 + 6 * t; rb(RX, y, 180, t, walk=1.5); [puff((RX + s * 2, y + 1, .4), (t * 1.5 + (s > 0) * .5) % .67, 5) for s in (-1, 1)]; [rn(w, SX + x, -16 + 6.0 * t - i * 1.5, 180, t, i * .3, "shout") for i, (w, x) in enumerate((("kid2", -1.6), ("curly", 2.4), ("june", 6.2)))]
-    push(t, T, (SX - 4.6, 3.4, 1.7), (SX - 4.2, 3.0, 1.8), (RX - .6, -28, 7.4), 22, fstop=9, hit=[(.1, .1), (.75, .1)])
+    y = RY - 14 + 6 * t; rb(RX, y, 180, t, walk=1.5); [puff((RX + s * 2, y + 1, .4), (t * 1.5 + (s > 0) * .5) % .67, 5) for s in (-1, 1)]; [rn(w, SX + x, -16 + 6.0 * t - i * 1.5, 180, t, i * .3, "shout") for i, (w, x) in enumerate((("kid2", -6.0), ("curly", -3.2), ("june", 6.8)))]
+    push(t, T, (SX - 1.4, -.6, 2.0), (SX - 1.2, -1.0, 2.1), (RX - 1.4, -28, 7.6), 21, fstop=9, hit=[(.1, .1), (.75, .1)])
 @shot("i03_wave", 48.86, "school", NT)
 def _(t, T):  # Skye throws both arms: a giant wave rolls in and takes its legs
     s = .3; k = ez((t - s) / 1.05); hitk = ez((t - 1.25) / .5); wave(SX + 1.0, -9 - 13 * k, t, 0, 1.0, ez((t - s) / .3)) if t > s else None; rb(RX - 1, RY - 5, 180, t, lL=(-34 * hitk, 0, 0), lR=(20 * hitk, 0, 0), body=(-16 * hitk, 0, 10 * hitk), aL=(60 * hitk, 30 * hitk, 0), aR=(90 * hitk, -30 * hitk, 0)); sk(SX - 5.4, -7.0, -14, t, do(t, dict(aL=(30, 20, 0), aR=(30, 20, 0)), (.0, "pose", dict(aL=(-30, 30, 0), aR=(-30, 30, 0), lean=(-10, 0, 0)), .3), (s, "pose", dict(aL=(100, 10, 0), aR=(100, 10, 0), lean=(14, 0, 0)))), [(0, "determined"), (s, "shout")], lv=1.5, b=False)
@@ -193,14 +193,14 @@ def _(t, T):  # Milo, in the air, both hands: everything he has
     X["key"] = 1.3; push(t, T, (SX - 17.0, 2.0, 7.6), (SX - 16.4, 1.4, 7.6), (SX - 1.8, -15, 9.0), 23, fstop=9, hit=[(s, .12)])
 @shot("i05_down", 52.24, "school", NT)
 def _(t, T):  # and it goes DOWN
-    k = min(1, t / .42) ** 2; u = max(0, t - .42); rb(RX - 1, RY - 6, 180, t, z=2.1 * k + .5 * math.sin(math.pi * min(1, u / .25)) * (u > 0), tilt=-88 * k, aL=(150 * k, 40, 0), aR=(150 * k, -40, 0), eyes="on" if u < .15 else "off"); [puff((RX + x, RY - 10 - 4 * i, .6), t - .42, 7) for i, x in enumerate((-6, 5, -5, 6))]; hm(SX - 5.6, -8, -170, t, do(t, {}, (.5, "armsup")), [(0, "shout"), (.5, "happy")], b=False); sk(SX - 9.2, -8.4, -170, t, do(t, {}, (.5, "armsup")), [(0, "awe"), (.5, "happy")], b=False)
-    push(t, T, (SX - 10.6, 6.6, 6.0), (SX - 10.2, 6.0, 6.0), (SX - .8, -30, 6.4), 24, fstop=9, hit=[(.42, .2)])
+    k = min(1, t / .42) ** 2; u = max(0, t - .42); rb(RX - 1, RY - 6, 180, t, z=2.1 * k + .5 * math.sin(math.pi * min(1, u / .25)) * (u > 0), tilt=-88 * k, aL=(150 * k, 40, 0), aR=(150 * k, -40, 0), eyes="on" if u < .15 else "off"); [puff((RX + x, RY - 10 - 4 * i, .6), t - .42, 7) for i, x in enumerate((-6, 5, -5, 6))]; hm(SX - 3.4, -8, -170, t, do(t, {}, (.5, "armsup")), [(0, "shout"), (.5, "happy")], b=False); sk(SX - 6.6, -8.4, -170, t, do(t, {}, (.5, "armsup")), [(0, "awe"), (.5, "happy")], b=False)
+    push(t, T, (SX - 1.6, 6.6, 9.6), (SX - 1.5, 6.0, 9.6), (SX - .4, -30, 3.0), 23, fstop=9, hit=[(.42, .2)])
 @shot("i06_did", 53.16, "school", NT)
 def _(t, T):  # we did it: a jumping high five, everybody pours out of the school
     hm(SX - 1.7, -6, 40, t, do(t, {}, (.03, "cheer", dict(h=.9, n=9))), "happy", b=dict(k=.7)); sk(SX + 1.7, -6, -40, t, do(t, {}, (.03, "cheer", dict(h=.9, n=9))), "happy", b=dict(k=.7)); cheerers(t, SX, 1.8, 0, sp=4.0); [confetti((SX + x, -2, 9), t + .1, 30, i, 5, 2) for i, x in enumerate((-5, 5))]; burst((SX, -6.6, 5.6), t - .3, 8, 2.0, 1.1, False); push(t, T, (SX + .6, -18.6, 4.6), (SX + .5, -17.8, 4.6), (SX, -5, 4.8), 27, fstop=7)
 @shot("j01_eyes", 54.72, "school", NT)
 def _(t, T):  # behind them, in the grass, two eyes switch back on; it sits up
-    s = .54; k = ez((t - s) / .8); rb(RX - 1, RY - 6, 180, t, z=2.1, tilt=-88 + 50 * k, eyes="on" if t > s else "off", head=(26 * k, 0, 0), lL=(-50 * k, 0, 0), lR=(-50 * k, 0, 0)); X["key"] = 1.2; push(t, T, (RX - 5.4, -11.6, 6.2), (RX - 5.0, -12.4, 6.0), (RX - 1, -36, 4.2 + 2.4 * k), 25, fstop=9)
+    s = .54; k = ez((t - s) / .8); rb(RX - 1, RY - 6 - 2.3 * k, 180, t, z=2.1 - 5.0 * k, tilt=-88 + 50 * k, eyes="on" if t > s else "off", head=(26 * k, 0, 0), lL=(-50 * k, 0, 0), lR=(-50 * k, 0, 0)); X["key"] = 1.2; push(t, T, (RX - 5.4, -11.6, 6.2), (RX - 5.0, -12.4, 6.0), (RX - 1, -36, 4.2 + 2.4 * k), 25, fstop=9)
 @shot("j02_aim", 56.02, "school", NT)
 def _(t, T):  # its arm comes up: right at me (we stand where Milo stands)
     k = back(t / .4); rb(RX - 3, RY, 180, t, aR=(88 * k, 0, 0), body=(4, 0, -8), head=(6, 0, 0), eyes="red", gun=1.5 * ez((t - .3) / .6)); hm(SX - .6, -7.0, 0, t, dict(aL=(30, 20, 0), aR=(30, 20, 0), head=(-16, 0, 0)), "scared", b=False, lv=.6); push(t, T, (SX + 1.2, -1.2, 5.2), (SX + 1.1, -1.8, 5.2), (RX - 3.4, RY, 9.2), 23, fstop=9)
@@ -326,7 +326,7 @@ def _(t, T):  # the light in his hands goes out
     nob(); screen("HERO" if t < .5 else "...", "blue" if t < .5 else "grey"); k = 1 - ez((t - .15) / .5); X["key"] = .75 + .4 * k; hm(0, P[1], 0, t, do(t, dict(aL=(56, 16, 0), aR=(56, 16, 0), head=(14, 0, 0)), (.5, "slump")), [(0, "worried+d"), (.5, "sad")], z=P[2], b=False, lv=max(.001, 1.3 * k)); push(t, T, (.6, -4.0, 4.4), (.5, -3.4, 4.4), (0, 4.6, 4.6), 28, fstop=5)
 @shot("q02_dark", 104.66, "hall", "hall_n")
 def _(t, T):  # something darker comes on: the smoke climbs, the cape falls
-    nob(); k = ez(t / 1.0); X["mood2"] = ("vision", .35 * k); X["rimk"] = 1.6; screen("", "red"); X["wind"] = 22 * k; vm(0, P[1], 0, t, do(t, dict(head=(20, 0, 0), aL=(8, 10, 0), aR=(8, 10, 0)), (.5, "pose", dict(aL=(24, 40, 0), aR=(24, 40, 0), head=(4, 0, 0)))), [(0, "sad"), (.55, "determined")], z=P[2], b=False, lv=1 + 6 * k, pop=t, cloak=True); push(t, T, (.4, -6.6, 2.6), (.3, -7.2, 2.8), (0, 4.6, 5.0), 26, fstop=6)
+    nob(); k = ez(t / 1.0); X["mood2"] = ("vision", .35 * k); X["rimk"] = 1.6; screen("???", "red"); X["wind"] = 22 * k; vm(0, P[1], 0, t, do(t, dict(head=(20, 0, 0), aL=(8, 10, 0), aR=(8, 10, 0)), (.5, "pose", dict(aL=(24, 40, 0), aR=(24, 40, 0), head=(4, 0, 0)))), [(0, "sad"), (.55, "determined")], z=P[2], b=False, lv=1 + 6 * k, pop=t, cloak=True); push(t, T, (.4, -6.6, 2.6), (.3, -7.2, 2.8), (0, 4.6, 5.0), 26, fstop=6)
 @shot("q03_villain", 106.10, "hall", "hall_n")
 def _(t, T):  # NUMBER ONE. VILLAIN.
     s = .78; v = t > s; nob(); X["mood2"] = ("vision", .35); X["rimk"] = 1.8; screen("VILLAIN" if v else "#1", "red", pop=t - s if v else t); vm(0, P[1], 0, t, do(t, dict(aL=(12, 22, 0), aR=(12, 22, 0)), (s, "pose", dict(head=(-4, 0, 0)))), "determined", z=P[2], b=dict(age=t) if not v else dict(age=t - s), lv=7, cloak=True); X["wind"] = 24; vcam(t, T, 1, h=3.6, hit=[(.02, .06), (s, .12)])
@@ -334,7 +334,7 @@ def _(t, T):  # NUMBER ONE. VILLAIN.
 WY = 1.4; MX = DX + 1.0; KX_ = DX + 6.6
 @shot("r01_out", 107.34, "corr", NT)
 def _(t, T):  # he walks out; she is there
-    x = MX - 3.6 + 3.2 * ez(t / 1.1); vm(x, WY, 74, t, walk(t, 1.6, 20, 8, 5, head=(12, 0, 0)) if t < 1.05 else dict(head=(-2, 0, 0)), [(0, "sad"), (1.0, "awe")], b=dict(k=.7), lv=4, live=False); sk(KX_, WY, -74, t, do(t, {}, (.9, "wave", dict(side="R", hi=120))), [(0, "worried"), (.9, "smile")], lv=0, b=dict(col="grey", k=.7)); push(t, T, (DX + 3.4, -11.6, 4.4), (DX + 3.4, -10.9, 4.4), (DX + 3.3, 2, 4.7), 26, fstop=8)
+    x = MX - 3.6 + 3.2 * ez(t / 1.1); vm(x, WY, 74, t, walk(t, 1.6, 20, 8, 5, head=(12, 0, 0)) if t < 1.05 else dict(head=(-2, 0, 0)), [(0, "sad"), (1.0, "awe")], b=dict(k=.7), lv=4, live=False); sk(KX_, WY, -74, t, do(t, {}, (.9, "wave", dict(side="R", hi=120))), [(0, "worried"), (.9, "smile")], lv=0, b=dict(col="grey", k=.7)); push(t, T, (DX + 3.1, -13.2, 4.4), (DX + 3.1, -12.6, 4.4), (DX + 3.1, 2, 4.7), 26, fstop=8)
 @shot("r02_saw", 109.28, "corr", NT)
 def _(t, T):  # her eyes go up to the number ... one step back
     s = .82; k = ez((t - s - .1) / .4); sk(KX_ + 1.3 * k, WY, -50, t, do(t, dict(head=(-14, 0, 0)), (s, "flinch", dict(up=34, out=10)), (s + .3, "pose", dict(lL=(-16, 0, 0)), .4)), [(0, "smile"), (.3, "worried+u"), (s, "scared")], b=False, lv=0); push(t, T, front(KX_, WY, -50, 8.2, 10, 4.3), front(KX_, WY, -50, 7.8, 10, 4.3), (KX_ + .4, WY, 4.3), 32, fstop=4)
