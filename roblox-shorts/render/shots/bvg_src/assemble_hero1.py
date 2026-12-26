@@ -11,6 +11,7 @@ from assemble_bvg import build_audio, cap_img, place
 GOLD, WHITE, ICE, RED = (255, 210, 58), (255, 255, 255), (150, 235, 255), (255, 96, 84)
 KEY = {k: GOLD for k in "MILO DUSTIN SKYE POWER RANK WARM ME MY CAT WALL BUS SANDWICH PARTNERS COOL ROBOT WAVE REMOTE GLUE SMALL THREE HUNDRED ONE BLACK FACE LIMIT HEART DOOR RED BECAUSE EVERYTHING DOWN LIGHT STOPPED AFRAID".split()}
 KEY.update({"VILLAIN": RED, "HERO": ICE, "9,000": GOLD}); [KEY.pop(k) for k in ("ME", "MY", "ONE", "THREE")]
+PART2 = 120.3
 PUNCH = {"WARM": .04, "FACE": .06, "VILLAIN": .04, "BECAUSE": .05}
 Y = {k: .80 for k in "a00 b06 c05 d01 h01 h02 h03 h04 k04 m03 p03 p05 q03 n09 r05".split()}; Y.update({"k03": .84, "k02": .84, "k01": .84, "p02": .82, "k06": .84})
 Y.update({k: .84 for k in "i05 k07 k08 k09 k10".split()}); Y.update({k + "b": v for k, v in list(Y.items())})
@@ -43,6 +44,11 @@ for f in range(f0, f1):
         if c0 <= t < c1:
             big = x in KEY; size = int((158 if big else 124) * sz); m = cache.setdefault((x, size), cap_img(x, size, KEY.get(x, WHITE))); g = t - c0; fr = im.convert("RGBA")
             place(fr, m, W / 2, Y.get(shot.split("_")[0], .70) * H, scale=min(1 + (.3 if big else .14) * max(0, 1 - g / .09), W * .94 / m.width), rot=3 * math.sin(g * 20) * math.exp(-g * 6) if big else 0); im = fr.convert("RGB")
+    if t >= PART2:  # the next part, in the empty red sky over the giants (the caption band stays free)
+        g = t - PART2; fr = im.convert("RGBA")
+        for txt, size, col, y, d in (("PART 2", 230, GOLD, .135, 0), ("COMING SOON", 112, WHITE, .222, .16)):
+            if g >= d: m = cache.setdefault((txt, size), cap_img(txt, int(size * sz), col)); place(fr, m, W / 2, y * H, scale=min(1 + .35 * max(0, 1 - (g - d) / .12), W * .92 / m.width), rot=0)
+        im = fr.convert("RGB")
     enc.stdin.write(im.tobytes())
 if dec: dec.stdout.close()
 enc.stdin.close(); enc.wait(); print("part", k, f1 - f0)
