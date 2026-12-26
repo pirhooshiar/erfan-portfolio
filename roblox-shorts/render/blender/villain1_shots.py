@@ -40,6 +40,18 @@ UP = dict(aL=(165, 22, 0), aR=(165, 22, 0)); OUT = dict(aL=(8, 24, 0), aR=(8, 24
 def dust(who, x, y, t, rate, s=.7):  # dust puffs under a runner who is not placed with rn()
     v = X["vel"].get(who)
     if v and not X.get("pre"): age = ((t * rate) % 1.0) / rate; puff((x - v[0] * age, y - v[1] * age, .1), age, s)
+# ================================================================= after the dark opening (story clock -3 to 0; villain1_timemap.json fits this clock to the recorded voice)
+@shot("s01_sun", -3.0, "town")
+def _(t, T):  # "So. Three months ago," : hard cut from the night city to bright sunshine: he runs behind a cart down the sunny street, one arm up, people wave
+    y = -31 + 6.6 * t; at(use("cart"), (TX - 7.4, y, .1), (2 * math.sin(t * 19), 0, 180)); r = rn("vmilo", TX - 7.4, y - 2.35, 180, t, face="happy", rate=2.4); r.pose(dict(F.run(t, 2.4), aL=(62, 4, 0), aR=(62, 4, 0)), t)
+    act("pedA", TX - 10.6, -20.5, 60, t, do(t, {}, (.1, "wave", dict(side="R", hi=150))), "smile"); act("skye", TX - 10.4, -17.2, 70, t, do(t, {}, (.0, "cheer")), "happy"); sparkle((TX - 7.4, y - 1.5, 5.6), t, 5, 2.2, 3, .9); confetti((TX - 7.4, -19, 5), t, 20, 5)
+    push(t, T, (TX - 5.4, -10.4, 3.9), (TX - 5.7, -11.2, 3.8), (TX - 7.5, -19.5, 3.6), 27, fstop=5)
+@shot("s02_carts", -1.6, "town")
+def _(t, T):  # "I returned shopping carts." : the cart bumps home, he lets go and nods, proud
+    st = T * .52; u = max(0, t - st); y = -21.4 + 3.6 * ez(t / st); at(use("cart"), (TX - 7.4, y, .1), (4 * math.exp(-u * 9) * math.sin(u * 32) if u else 0, 0, 180))
+    act("vmilo", TX - 7.4, y - 2.35, 180, t, walk(t, 1.9, 20, 0, 2, aL=(62, 4, 0), aR=(62, 4, 0)) if t < st else do(t, dict(aL=(62, 4, 0), aR=(62, 4, 0)), (st, "pose", dict(aL=(14, 22, 0), aR=(14, 22, 0))), (st + .04, "nod", dict(a=8))), "smile", live=False)
+    if u: sparkle((TX - 7.4, y + .6, 3.2), u, 6, 1.7, 2, .9)
+    push(t, T, (TX - .4, -11.8, 3.6), (TX - 1.0, -12.4, 3.5), (TX - 7.3, -18.4, 3.2), 24, fstop=4, hit=[(st, .04)])
 # ================================================================= HOOK + the world (0 - 12.4): the ranking hall
 def hook(t, T, face="scared", beats=((.06, "flinch"), (.0, "tremble")), slam=None, **k):  # frame 1 = the climax face: Milo, shocked, bright, the red VILLAIN screen behind him (every beat starts after frame 1). The last shot is the same camera
     screen("VILLAIN", "red", size=1.05, pop=slam); eyedown(); [setattr(o.location, "z", 60) for o in X["rday"]]; r = milo(0, P[1], 0, t, do(t, dict(head=(-4, 0, 0), aL=(8, 12, 0), aR=(8, 12, 0)), *beats), face, z=P[2], b=False); X["key"] = 1.7; X["rimk"] = .5
@@ -73,11 +85,11 @@ def _(t, T):
     vcam(t, T, 1, h=4.9, hit=[(.03, .04)])  # he is taller: a smaller number and a higher camera keep it off the word on the screen
 @shot("v05_milo", 3.82, "hall")
 def _(t, T): screen("NEXT", "grey"); queue(t, ("vmilo", "kid2", "curly")); milo(0, -5.2, 0, t, do(t, {}, (.02, "pump"), (.02, "hop", dict(h=.16, n=2, per=.26))), "grin"); med(t, T, 0, -5.2, d=6.2, h=2.5, tz=4.5, lens=35, fstop=2)  # a fist pump and two hops, seen from low
-@shot("v06_carts", 4.44, "town")
-def _(t, T):  # who he is: the kid who puts the cart back (it bumps home and rocks; he lets go and nods)
-    st = T - .3; u = max(0, t - st); y = -21.4 + 3.6 * ez(t / st); at(use("cart"), (TX - 7.4, y, .1), (4 * math.exp(-u * 9) * math.sin(u * 32) if u else 0, 0, 180))
-    milo(TX - 7.4, y - 2.35, 180, t, walk(t, 1.9, 20, 0, 2, aL=(62, 4, 0), aR=(62, 4, 0)) if t < st else do(t, dict(aL=(62, 4, 0), aR=(62, 4, 0)), (st, "pose", dict(aL=(14, 22, 0), aR=(14, 22, 0))), (st + .04, "nod", dict(a=8))), "smile", live=False)
-    push(t, T, (TX - .4, -11.8, 3.6), (TX - 1.0, -12.4, 3.5), (TX - 7.3, -18.4, 3.2), 24, fstop=4, whip=(0, 5, 0), hit=[(st, .04)])  # wide enough for the whole STORE sign
+@shot("v06_kind", 4.44, "corr")
+def _(t, T):  # "A really good kid." : a jumping high five with a smaller kid in the school hallway
+    k = ez((t - .1) / .3); m = milo(DX + 4.2, 1.2, -58, t, do(t, {}, (.05, "cheer"), (.5, "pose", dict(aR=(150, 10, 0)))), "happy"); act("junie", DX + 7.0 - .5 * k, 1.0, 58, t, do(t, {}, (.0, "cheer"), (.5, "pose", dict(aL=(150, 10, 0)))), "happy")
+    burst((DX + 5.5, .8, 5.4), t - .42, 7, 1.5, .9, False); sparkle((DX + 5.5, .8, 5.0), t, 5, 2.4, 4, .9)
+    push(t, T, (DX + 5.4, -9.4, 3.9), (DX + 5.4, -8.7, 3.9), (DX + 5.4, 1.2, 3.7), 30, fstop=4)
 @shot("v07_door", 5.66, "corr")
 def _(t, T):  # he pats the classroom door: sorry (the bandaid on it is his), with a small bow on the word
     milo(DX + 2.1, 3.3, 6, t, do(t, dict(head=(6, -32, 0), aR=(30 + 7 * math.sin(t * 9), 74, 0), lean=(2, 0, -6)), (.3, "bow", dict(a=13), .4)), "worried"); push(t, T, (DX + 2.2, -4.8, 3.8), (DX + 2.0, -4.0, 3.8), (DX + 1.25, 4.0, 3.7), 28, fstop=4)
@@ -511,7 +523,7 @@ def _(t, T):  # the next kid the machine calls a villain gets a welcome kit, fro
 shot("v105_loop", 121.36, "hall")(lambda t, T: hook(t, T, [(0, "smile"), (.62, "grin")], ((.1, "nod", dict(a=7)), (.62, "hips"))))
 
 # ================================================================= CUTS: a second angle inside every shot longer than about 1.2 s, on a word start (the film runs at about 75 cuts a minute; the action is untouched)
-subshot("v06b_carts", 5.18, az=-24, z=1.25); subshot("v07b_door", 6.26, dh=-1.4, z=1.25, az=14); subshot("v08b_look", 7.42, az=30, z=1.2); subshot("v09b_said", 8.76, az=-24, dh=-.7, z=1.08)
+subshot("v07b_door", 6.26, dh=-1.4, z=1.25, az=14); subshot("v08b_look", 7.42, az=30, z=1.2); subshot("v09b_said", 8.76, az=-24, dh=-.7, z=1.08)
 subshot("v12b_worst", 11.74, z=1.3, az=-14); subshot("v13b_class", 13.18, az=16, z=1.05, dh=-1.2); subshot("v19b_cat", 19.28, az=14, z=1.1); subshot("v23b_book", 23.72, az=24, z=1.0)
 subshot("v23c_book", 24.54, az=-24, z=.95); subshot("v27b_welcome", 29.10, az=-24, z=.92); subshot("v27c_welcome", 29.66, az=22, z=.94); subshot("v29b_floats", 31.88, az=-34, z=1.05)
 subshot("v32b_mistake", 34.94, az=-30, z=1.1); subshot("v33b_good", 36.46, az=34, z=1.05); subshot("v33c_good", 37.08, az=-20, z=1.25); subshot("v34b_monday", 38.44, az=-20, z=1.25)

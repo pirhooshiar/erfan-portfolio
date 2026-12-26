@@ -798,10 +798,15 @@ def film(shots_file, END, out="out/villain"):
     SHOTS.sort(key=lambda s: s["t0"])
     for i, s in enumerate(SHOTS): s["t1"] = SHOTS[i + 1]["t0"] if i + 1 < len(SHOTS) else END
     if A.list: [print(f'{s["t0"]:7.2f} {s["t1"] - s["t0"]:5.2f} {s["name"]:16s} {s["set"]} {s["mood"]}') for s in SHOTS]; print(f"{len(SHOTS)} shots, END {END}, {round(END * A.fps)} frames at {A.fps} fps; longest {max(s['t1'] - s['t0'] for s in SHOTS):.2f} s, shortest {min(s['t1'] - s['t0'] for s in SHOTS):.2f} s"); sys.exit()
+    tm = G.get("TMAP")  # (a voice with other timing: [[film second, story second], ...]; the frames are then numbered on the film's clock and every shot plays on the story clock)
+    if tm:
+        import numpy as np
+        N_, O_ = zip(*tm); film2story = lambda q: float(np.interp(q, N_, O_)); story2film = lambda q: float(np.interp(q, O_, N_))
+    else: film2story = story2film = float
     want = [s for s in SHOTS if not A.shots or s["name"] in A.shots.split(",")]; jobs = []
     for s in want:
-        f0, f1 = round(s["t0"] * A.fps), round(s["t1"] * A.fps)
-        for f in range(f0, f1) if not A.times else [min(f1 - 1, round((s["t0"] + float(x) * (s["t1"] - s["t0"])) * A.fps)) for x in A.times.split(",")]: jobs.append((s, f))
+        f0, f1 = round(story2film(s["t0"]) * A.fps), round(story2film(s["t1"]) * A.fps)
+        for f in range(f0, f1) if not A.times else [min(f1 - 1, round(story2film(s["t0"] + float(x) * (s["t1"] - s["t0"])) * A.fps)) for x in A.times.split(",")]: jobs.append((s, f))
     k, n = map(int, A.part.split("/")); jobs = [j for i, j in enumerate(jobs) if (i // 30) % n == k] if not A.times else jobs[k::n]
     if A.chunk: k, n = map(int, A.chunk.split("/")); jobs = jobs[len(jobs) * k // n:len(jobs) * (k + 1) // n]
     os.makedirs(A.out, exist_ok=True); path = lambda f: os.path.join(os.path.abspath(A.out), f"f_{f:05d}.jpg"); jobs = [j for j in jobs if not os.path.exists(path(j[1]))]
@@ -850,7 +855,7 @@ def film(shots_file, END, out="out/villain"):
         world(s["set"], a)
         if EACH: EACH(a)
     for s, f in jobs:
-        t = max(0, f / A.fps - s["t0"]) + s["dt"]; T = s["T"]; a = f / A.fps; X["hist"] = {1: {}, 2: {}}; X["vel"] = {}; d = {}
+        a = film2story(f / A.fps); t = max(0, a - s["t0"]) + s["dt"]; T = s["T"]; X["hist"] = {1: {}, 2: {}}; X["vel"] = {}; d = {}
         for pre, dt in ((2, .16), (1, .08)):  # where was everybody a moment ago? (a shot is a pure function of its time, so ask it; before the shot's start it is extrapolated, or held if it cannot be)
             for tp in (t - dt, max(0.0, t - dt)):
                 X["pre"] = pre; X["hist"][pre] = {}; reset(s, a - (t - tp)); X["t"] = tp; d[pre] = t - tp
