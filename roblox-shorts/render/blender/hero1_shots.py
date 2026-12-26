@@ -125,7 +125,7 @@ WL = (SX - 14, -18)
 def _(t, T):  # day one: he flies straight into the wall, sticks, slides down
     h = .98; k = min(1, t / h); u = max(0, t - h); wx = SX + 4; VW_ = at(use("wall"), (wx, -8, 0), (3 * math.exp(-u * 7) * math.sin(u * 30) if u else 0, 0, 90)); x = wx - 19 + 17.6 * k; z = 1.9 - 1.8 * ez((u - .3) / .35)
     hm(x, -8, 90, t, dict(FLY, lean=(56, 0, 0), head=(-40, 0, 0)) if not u else dict(aL=(150, 50, 0), aR=(150, 50, 0), lL=(0, 0, 0), lR=(0, 0, 0), head=(-6, 0, 0)), "grin" if not u else "scared", z=z, live=False, b=dict(k=.8)); burst((wx - .8, -8.6, 5), t - h, 10, 3, 1.6, False); [puff((wx - 1, -8 + s, 4), t - h, 1.8) for s in (-1.6, 1.6)]; [sparkle((x - 1.4 - i, -8, z + 2.6), t + i * .2, 3, .6, i, .9) for i in range(3) if not u]
-    push(t, T, (wx - 6.8, -26.5, 5.6), (wx - 6.4, -25.8, 5.6), (wx - 4.6, -8, 4.5), 27, fstop=6, hit=[(h, .12)])
+    push(t, T, (wx - 5.4, -26.5, 5.6), (wx - 5.0, -25.8, 5.6), (wx - 3.2, -8, 4.5), 27, fstop=6, hit=[(h, .12)])
 @shot("d02_moved", 29.44, "school")
 def _(t, T):  # day two: two helpers carry the wall away; he flies through where it stood and straight out of the picture
     wx = SX + 4; c = wx + 1.5 + 2.4 * t; at(use("wall"), (c, -3.6, 1.7), (0, 2 * math.sin(t * 9), 0), .72); [act(w, c + sx * 2.9, -4.7, 90, t, walk(t + sx * .2, 1.9, 22, 0, 2, aL=(96, 0, 0), aR=(96, 0, 0)), "worried" if sx < 0 else "smile", live=False) for w, sx in (("cop1", -1), ("cop2", 1))]
@@ -348,15 +348,15 @@ def _(t, T):  # he almost says it
 def _(t, T): X["wind"] = 14; X["rimk"] = 1.6; vm(MX, WY, 34, t, do(t, dict(head=(10, -6, 0)), (.02, "pose", dict(head=(-3, 0, 0)))), "determined", b=False, lv=6, pop=t); med(t, T, MX, WY, 34, -4, d=5.2, h=4.3, tz=4.35, lens=36, fstop=3)
 @shot("r06_leave", 115.54, "corr", NT)
 def _(t, T):  # he walks past her and down the hall; she holds her half of the heart
-    x = MX + 2 + 4.4 * t; vm(x, WY - 2.4, 90, t, walk(t, 1.6, 24, 10, 5, head=(12, 0, 0)), "sad", b=dict(k=.62), lv=5, live=False); r = sk(KX_ + 1.3, WY + .8, -30, t, do(t, dict(aL=(74, -14, 0), head=(14, 0, 0)), (.7, "pose", dict(aL=(74, -14, 0), head=(4, 34, 0)))), "sad", b=dict(col="grey", k=.62), lv=0); h = r.hand("L"); heart((h.x, h.y - .35, h.z + .45), .1, 0, 1.3, r=False)
-    push(t, T, (KX_ + 1.6, -13.0, 4.6), (KX_ + 1.6, -12.4, 4.6), (KX_ + 1.0, WY, 4.4), 27, fstop=8)
+    x = MX + 2 + 3.3 * t; vm(x, WY - 2.4, 90, t, walk(t, 1.6, 24, 10, 5, head=(12, 0, 0)), "sad", b=dict(k=.62), lv=5, live=False); r = sk(KX_ + 3.4, WY + .8, -30, t, do(t, dict(aL=(74, -14, 0), head=(14, 0, 0)), (.7, "pose", dict(aL=(74, -14, 0), head=(4, 34, 0)))), "sad", b=dict(col="grey", k=.62), lv=0); h = r.hand("L"); heart((h.x, h.y - .35, h.z + .45), .1, 0, 1.3, r=False)
+    push(t, T, (KX_ + 1.6, -13.0, 4.6), (KX_ + 1.6, -12.4, 4.6), (KX_ + 1.3, WY, 4.4), 27, fstop=8)
 @shot("r07_door", 116.94, "corr", NT)
 def _(t, T):  # past the door, his shoulder bangs it: it shakes. He does not look back
     s = .3; vm(DX + 2.4 + 1.9 * t, 2.5, 80, t, walk(t, 1.5, 22, 8, 5, head=(12, 0, 0)), "sad", b=dict(k=.66), lv=5, live=False); burst((DX + 1.0, 3.7, 4.4), t - s, 7, 1.8, 1.0, False); puff((DX + .4, 3.6, 3.4), t - s, 1.6); push(t, T, (DX + 3.0, -9.4, 4.2), (DX + 3.0, -8.9, 4.2), (DX + 2.6, 3.0, 4.5), 28, fstop=6, hit=[(s, .1)])
 # ================================================================= second angles, on word starts
 subshot("b01b_world", 8.40, az=24, z=1.35) if False else None
 subshot("b02b_ten", 9.46, az=-26, z=1.2); subshot("b03b_power", 11.30, z=1.2, az=12); subshot("b06b_warm", 14.82, z=1.3, az=-12, dh=.3); subshot("c02b_light", 19.38, z=.9, az=18); subshot("c04b_best", 21.92, z=1.7, az=-10, dh=-2); subshot("c07b_mom", 25.70, z=1.15, az=-10)
-subshot("d01b_wall", 28.90, z=1.25, az=10); subshot("e02b_catch", 32.78, z=1.25, az=-14, dh=.4); subshot("f01b_sandwich", 34.34, z=1.15, az=-18); subshot("g01b_skye", 37.10, z=1.2, az=-12, dh=.8); subshot("g02b_rain", 38.92, z=1.15, az=14)
-subshot("h02b_rip", 41.64, z=1.1, az=-10); subshot("i01b_night", 46.54, z=1.3, az=6); subshot("i03b_wave", 49.90, z=.95, az=-16, dh=1.5); subshot("i04b_beam", 51.74, z=1.25, az=8); subshot("i06b_did", 53.88, z=1.25, az=-14); subshot("k01b_okay", 59.16, z=1.3, az=14)
+subshot("d01b_wall", 28.90, z=1.12, az=-14); subshot("e02b_catch", 32.78, z=1.25, az=-14, dh=.4); subshot("f01b_sandwich", 34.34, z=1.15, az=-18); subshot("g01b_skye", 37.10, z=1.2, az=-12, dh=.8); subshot("g02b_rain", 38.92, z=1.15, az=14)
+subshot("h02b_rip", 41.64, z=1.1, az=-10); subshot("i01b_night", 46.54, z=1.3, az=6); subshot("i03b_wave", 49.90, z=.95, az=-16, dh=1.5); subshot("i04b_beam", 51.74, z=.86, az=-10); subshot("i06b_did", 53.88, z=1.25, az=-14); subshot("k01b_okay", 59.16, z=1.3, az=14)
 subshot("k03b_remote", 61.82, z=1.4, az=-10); subshot("k06b_glue", 66.28, z=1.2, az=12); subshot("k08b_9000", 69.06, z=1.25, az=14); subshot("n02b_hundred", 81.70, z=1.5); subshot("n03b_one", 83.68, z=1.35); subshot("n06b_stop", 87.54, z=1.35, az=10); subshot("n07b_strong", 89.20, z=1.25, az=16)
-subshot("o01b_limit", 93.24, z=1.12, az=-14); subshot("p03b_half", 100.62, z=1.2, az=12); subshot("p04b_back", 102.00, z=1.35, az=8); subshot("q02b_dark", 105.48, z=1.2, az=-12); subshot("r01b_out", 108.22, z=1.2, az=16); subshot("r02b_saw", 110.10, z=.9, az=-16); subshot("r04b_tell", 113.68, z=1.15, az=16); subshot("r06b_leave", 116.36, z=1.15, az=-12)
+subshot("o01b_limit", 93.24, z=1.12, az=-14); subshot("p03b_half", 100.62, z=.92, az=-12); subshot("p04b_back", 102.00, z=1.35, az=8); subshot("q02b_dark", 105.48, z=1.2, az=-12); subshot("r01b_out", 108.22, z=1.0, az=9); subshot("r02b_saw", 110.10, z=.9, az=-16); subshot("r04b_tell", 113.68, z=1.15, az=16); subshot("r06b_leave", 116.36, z=1.15, az=-12)
