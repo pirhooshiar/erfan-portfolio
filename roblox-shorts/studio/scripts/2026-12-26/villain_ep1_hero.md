@@ -1,70 +1,70 @@
 # Title: I Was the #1 HERO… Now I'm the #1 VILLAIN, and Nobody Knows Why 😈
-Series "Ranked Villain", Episode 1, NEW STORY (owner's idea, Dec 26: he was meant to be the number one hero and becomes the villain to protect the girl and everyone). Script and voice wait on the owner's OK. Voice: Adam, story recipe, 2:11 (owner: keep the reason a mystery, never say "on purpose"). Names: Milo, Dustin, Skye. Pinned comment: Would YOU take the villain spot to save your best friend?
+Series "Ranked Villain", Episode 1, THIRD STORY (owner's idea, Dec 26: the best friend double-crosses them, Milo sees a vision, and he has to become the strongest thing there is, a villain, to protect Skye and everyone he loves; with nods the audience can catch). Voice: Adam, story recipe. Names: Milo, Skye, Dustin. Pinned comment: Would YOU become the villain to save everyone?
 
 In this town, I'm the number one villain.
 My name's Milo. Heroes see my number, and they run.
 But three months ago, I was the number one HERO.
-And nobody knows why.
-In this world, on your tenth birthday, a machine ranks you. Hero, or villain.
-The machine looked at me for one second, and said: HERO!
-Rank one! The best hero alive!
-Me! I return shopping carts! I say sorry to doors!
-Dustin got hero too. Rank nine thousand. Dustin eats glue.
-My mom cried. My dad shook my hand, which was weird.
-And my cat got a tiny cape in the mail. It said "sidekick."
-And your number floats right over your head. So everybody knows who you are. All day.
-Monday, I helped an old lady cross the street.
-She was robbing a bank. So I helped her cross back.
-Tuesday, I held a door open for some very polite men.
-It was the jail door. I said, "Sorry, wrong way." They went back in.
-Wednesday, I watered the school garden. And the gym. And the principal.
-I got a medal. He got a towel.
-Everybody loved me! Kids fought over who got to sit next to me!
-The mayor named a sandwich after me! It was just cheese.
-But I only wanted one person to sit there. Skye.
-Skye is the number two hero. She once stopped a runaway bus with a jump rope!
-I've liked her since second grade.
-She made a paper heart, ripped it in half, and gave me one side.
+And nobody knows why I changed.
+In this world, on your tenth birthday, a machine gives you a power, and a rank.
+My best friend Dustin got rank nine thousand. His power is warm hands.
+Then it was my turn. And light came shooting out of my hands!
+RANK ONE! The greatest hero alive!
+Me! I say sorry to doors!
+My mom cried. My dad shook my hand, which was weird. And my cat got a tiny cape.
+Training was hard. Day one, I flew into a wall. Day two, same wall.
+Day three, they moved the wall.
+But by day ten, I caught a falling bus! With one hand!
+I punched a meteor! I lit up the whole city when the power went out!
+Dustin warmed up a sandwich. Everybody helps.
+And then there was Skye.
+Rank two! She controls water! Even the rain asks her for permission!
+I've liked her since second grade. She made a paper heart, ripped it in half, and gave me one side.
 "Partners," she said. I said, "Cool." My voice cracked.
-Best week of my life!
-Then on Friday, I stayed late to clean the machine. Nobody asked me to. I just felt bad for it.
-And behind the screen, I found a second list.
-There always has to be a number one villain. That's the rule.
-The old one just quit. So at midnight, the machine picks a new one.
-And once it picks you, everybody is scared of you. Forever.
-Then the name came up. One letter at a time.
-S. K. Y. E.
-No. No, no, no! I pulled the plug! It didn't have a plug!
-I said please! I said sorry! Two minutes left!
-Then I saw the tiny words at the bottom.
-"Unless somebody stronger takes her place."
-And there's only one kid in the whole world ranked higher than Skye.
-I thought about Skye at lunch. Everybody scooting away from her. Every single day.
-So I typed my name.
-The machine asked, "Are you sure?"
-I looked at my half of the heart. And I pressed yes.
-My number turned black. Number one. VILLAIN.
-When I walked out, Skye was at the door. She'd been waiting to walk me home.
-She saw my number. And she took one step back.
+Me, Skye, and Dustin. Best team in the world!
+Then one night, a robot taller than the bank came walking right at our school!
+Skye knocked out its legs with a giant wave! I hit it with everything I had! And it went DOWN!
+We did it! We saved everybody!
+Then I found the remote, lying in the grass. I picked it up.
+And it was warm.
+Dustin?
+He wasn't smiling. "Rank nine thousand, Milo. You know what that feels like?"
+He pushed one button. And the robot got back up.
+It aimed right at me. And Skye jumped in front.
+She was okay. But her water stopped. Her number went dark.
+I hit that robot with all my light! And it didn't even move.
+Dustin just laughed. "This is the small one. In three months, I'm bringing all of them."
+That night, I ran to the machine. I put my hand on the glass. And I saw it.
+The sky was red. A hundred giants, walking in a line. And only one person standing in front of them.
+He was all in black. He lifted one hand. And every giant stopped.
+Stronger than any hero I'd ever seen. Then he turned around.
+And he had my face.
+The machine wrote one line. "Hero power has a limit. Villain power does not."
+Then one more. "But everyone you save will be afraid of you."
+I thought about my mom. My cat. I looked at my half of the heart.
+And I put my hand back on the glass. "Then make me the villain."
+My light went out. And something darker came on.
+Number one. VILLAIN.
+When I walked out, Skye was standing there. She saw my number. And she took one step back.
 "Milo? What did you do?"
-And I can't tell her. If she knew, she'd take it back. That's who she is.
-So I said the worst thing I've ever said.
-"We were never partners."
-She didn't cry. She just put on her cape, and said, "Then I have to stop you."
+I couldn't tell her. She'd try to stop me. So I said,
+"Stay away from me."
 And for the first time in my life, I didn't say sorry to the door.
-So if the nicest kid you know turns into a villain, ask who he's protecting, because
+That was three months ago. And tonight, the sky just turned red, because
 
-## The 5 parts
-1. The #1 hero finds the second list and takes Skye's place (this script).
-2. The choice hurts: his first evil deeds, done as nicely as possible. Skye hunts him. He keeps his half of the paper heart.
-3. The black costume. He secretly saves Captain Bright, and the whole town only sees an attack.
-4. Skye becomes the new #1 hero. Her one job is to stop him. She finds the second list.
-5. The rooftop from the first shot. She learns the truth, and the two halves of the heart meet.
+## Clues and nods to catch
+- "His power is warm hands" sounds like a joke; the remote is warm.
+- The masked stranger in the vision has his own face.
+- Giants walking in a line under a red sky.
+- The last line runs straight into the first one: tonight is the rooftop from the opening.
 
-Rules: there is always a number one villain; at midnight the machine replaces a missing one; only somebody stronger can take a chosen person's place; if Skye knew, she would take it back. Nobody dies.
+## The 5 parts (draft)
+1. The best hero alive is betrayed by his best friend, sees the vision, and becomes the villain (this script).
+2. Nobody saw Dustin push the button, so Dustin is the town's new hero. Milo trains the dark power. Everyone he saves runs from him.
+3. Skye's water comes back. Her first job is to stop Milo.
+4. Skye finds the warm remote and touches the glass herself.
+5. The red sky. The giants come, he lifts one hand, and the vision comes true. Skye stands next to him with her half of the heart. We learn why Dustin did it. Nobody dies.
 
-This replaces the Ep 1 to 3 story in `scripts/2026-12-25/`. Jokes and scenes from Ep 2 and 3 can move into parts 2 to 4.
-
-## Scenes we already have and can reuse
-Dark rooftop opening, machine hall, Dustin and glue, mom and dad, cat's cape, old lady and police, jail door, school garden, gym and principal, lunch room, first grader's hallway for the exit, bedroom.
-New: the HERO ranking, medal and sandwich, Skye and the paper heart, the hall at night with the second list, typing his name, the number turning black, the goodbye at the door.
+## Scenes to reuse
+Dark rooftop, machine hall, mom and dad, cat's cape, town streets, school front, bedroom.
+New: light powers, training wall, bus, meteor, paper heart, the robot fight, the warm remote, Dustin's turn, the vision, the change from light to dark, the goodbye at the door.
+Cut: the old lady, the jail door, the flooded garden, the second list.

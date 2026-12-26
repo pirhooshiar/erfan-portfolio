@@ -119,3 +119,8 @@ Measured with `render/shots/bvg_src/energy_check.py` on 14 of our own finished f
 - Recipe: lower 4.2 semitones, trim pauses to 0.15 s, about 1.13 times faster, then match the tone of our ElevenLabs recordings with an EQ. Median pitch about 200 Hz.
 - Record the WHOLE script as ONE take (the approved clip as the voice reference, condition_on_previous_chunks true, temperature 0.6), 3 takes, keep the one with the steadiest pitch and a full word match (Fish's /v1/asr). Never stitch single lines: the owner heard the voice change midway. Never speed single lines up to fit old timing: fit the film to the voice.
 - Rejected: the Higgsfield voices Callum, Jake and Miles.
+
+## Dec 26 2026 (later): Ranked Villain Ep 1, the best-friend version (owner)
+- The best friend (Dustin) double-crosses them, NOT Skye. Milo sees a vision of himself in black stopping the giants, and becomes the villain because only that power is strong enough. This replaces the "second list" version.
+- Drop scenes that belong to the old "nice villain" story (jail door, old lady, flooded garden).
+- Nods to famous stories are welcome (own names, own designs). The owner does not want warnings about it again.
