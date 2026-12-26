@@ -111,6 +111,8 @@ if view != "film": bpy.ops.render.render(write_still=True); sys.exit()
 import os, film as F
 FPS = int(ARGS[0]); k_, n_ = [int(q) for q in ARGS[1].split("/")]; os.makedirs(out, exist_ok=True)
 CUT = [0.0, 1.76, 2.64, 4.32, 6.42, 7.6]; KIND = (1, 0, 2, 3, 4)  # "In this town, I'm the number one villain." / "My name's Milo." / "Heroes see my number, and they run." / "I didn't want this. Somebody broke my heart." / "And this is my story."
+HERO_EP = os.environ.get("EP") == "hero"  # the hero story: same rooftop on the new voice, plus the ending (118.44 to 121.92 s), when the sky turns red and the giants come up behind the city
+if HERO_EP: CUT = [0.0, 1.72, 2.58, 4.20, 6.34, 7.94, 118.44, 119.48, 121.92]; KIND = (1, 0, 2, 3, 4, 9, 5, 6)
 BREAK = 5.62; SLAM = .62  # "broke"; the sign starts to fall, it lands on "number one" (0.9)
 ez, back = F.ez, F.back; mix = lambda a, b, u: tuple(p + (q - p) * u for p, q in zip(a, b))
 # embers that drift up round the tower (always something moving)
@@ -127,24 +129,35 @@ for w, x, y, ph in (("skye", -13.2, 3, 0), ("kid2", -10.6, .6, .4), ("june", -8.
     h_ = cast.make(sc, w, ("scared", "shout")); VW.dress(h_); HERO.append((h_, x, y, ph))
 had = set(bpy.data.objects); L("AREA", (-15, -16, -6), 1500, (1, .85, .8), 4, (-11, -2, -11)); L("AREA", (-5, 6, -5), 1500, (.7, .3, 1), 4, (-11, 0, -11)); HL = [o for o in bpy.data.objects if o not in had]
 FL0 = [(o, V((o.location.x - HAND0.x, o.location.y - HAND0.y, 0))) for o in fl]
+GI = []
+if HERO_EP:
+    BREAK = 999.0; import hero_world as HW
+    gm = dict(a=E_("#3a1c4e", .5, .8), b=E_("#2c143e", .5, .8), c=E_("#7a2a40", .6, .8), d=E_("#160a20", .3), e=E_("#5a3468", .5), y=E_("#ffc030", 7.0)); ey = [((sx * .98, -2.15, 14.4), (1.3, .1, 1.3), "y") for sx in (-1, 1)] + [((0, -2.35, 9.9), (1.6, .1, 1.6), "y")]
+    gme = HW._boxmesh("giant", sum((HW.SPEC[k] for k in ("body", "head", "aL", "aR", "lL", "lR")), []) + ey, (0, 0, 0), gm); HW.VW.F.CUR[0] = None
+    for k, (x, y, s) in enumerate(((-21, 66, 2.7), (20, 68, 2.8), (-2, 92, 3.5), (-44, 90, 3.3), (43, 90, 3.3), (-9.5, 62, 2.2), (31, 60, 2.2))): o = bpy.data.objects.new("giant", gme); sc.collection.objects.link(o); o.location = (x, y, -90); o.scale = (s,) * 3; GI.append((o, s, .1 * k))
+RAMP = [tuple(q.color) for q in (e[0], e[1], m)] if False else [tuple(rp.color_ramp.elements[k].color) for k in range(3)]; NIGHT = [cast.lin(q) for q in ("#4a5ac8", "#4a3aa8", "#0c0c34")]; MOONM = moon.data.materials[0]
 def frame(t):
-    i = max(i for i in range(5) if t >= CUT[i]); u = (t - CUT[i]) / (CUT[i + 1] - CUT[i]); q = t - CUT[i]; n = KIND[i]; w = math.sin
+    i = max(i for i in range(len(CUT) - 1) if t >= CUT[i]); u = (t - CUT[i]) / (CUT[i + 1] - CUT[i]); q = t - CUT[i]; n = KIND[i]; w = math.sin
     br = .8 * w(t * 2.4); arm = (62, 26, 0) if n != 3 else (74, -14, 0)
     lean = (0, 0, 0); head = (0, 0, 0); sad = 0; aL = (4 + 2 * w(t * 2), 14, 0); aR = (6 + 2 * w(t * 2 + 1), 14, 0)
     if n == 0: head = (10 - 14 * ez(q / .5), 0, 10 - 10 * ez(q / .6)); lean = (6 - 6 * ez(q / .6), 0, 0)
     if n == 1: a = back((q - .25) / .45) if q > .25 else 0; aR = (6 + 62 * a, 14 + 10 * a, 0); aL = (4 + 40 * a, 14 + 22 * a, 0); head = (-6 * a, 0, 0); lean = (-5 * a, 0, 0)
     if n == 3: sad = ez(q / .6) * (1 - ez((t - BREAK - .55) / .3)); aR = (64, -30, 0); head = (14 * sad, 0, -6 * sad); lean = (3 * sad, 0, 0)
     if n == 4: head = (12 - 14 * ez(q / .5), 0, 0)
-    r.pose(dict(aL=aL, aR=aR, head=(head[0] - 5, head[1], head[2]), lean=(lean[0] + br, 0, 0)), t); r.place(0, 0, 14 if n in (1,) else 4)
+    if n == 5: head = (13 - 15 * ez((q - .1) / .6), 0, 0)
+    if n == 6: a = ez((q - 1.5) / .5); aR = (6 + 20 * a, 16 + 22 * a, 0); aL = (4 + 20 * a, 16 + 22 * a, 0); head = (-10 * ez(q / .8), 0, 0)
+    red_ = 1.0 if n < 5 else 0.0 if n == 5 else ez((q - .85) / .7); [setattr(rp.color_ramp.elements[k], "color", tuple(x + (y - x) * red_ for x, y in zip(NIGHT[k], RAMP[k]))) for k in range(3)] if HERO_EP else None
+    for o, s, d_ in GI: o.hide_render = n != 6; o.location.z = -12 - 16.5 * s * (1 - ez((q - .7 - d_) / 1.0)) if n == 6 else -200
+    r.pose(dict(aL=aL, aR=aR, head=(head[0] - 5, head[1], head[2]), lean=(lean[0] + br, 0, 0)), t); r.place(0, 0, 14 if n == 1 else 180 if n == 6 else 4)
     for be, sx in BROW: be.rotation_euler.y = sx * math.radians(46) * sad; be.location.z = .78 + .03 * sad
     CP.rotation_euler = (math.radians(-10 + 5 * w(t * 3.1) + 3 * w(t * 5.3 + 1)), math.radians(3 * w(t * 2.2)), 0)
     powers.animate(r, 2.3 + t, 7.0, max(0, q - .3) if n == 1 else 9.0, cloak=True); r.pw["lamp"].data.energy = 200
-    r.pw["cat"].hide_render = n in (0, 3, 4)
+    r.pw["cat"].hide_render = n in (0, 3, 4, 5, 6)
     bpy.context.view_layer.update(); hp = r.hand("R", 2.1)
     for i, (o, d) in enumerate(FL0): o.hide_render = n != 1 or q < .35; o.location = hp + V((d.x, d.y - .35, .1)); z_ = 1.25 * (1 + .3 * w(t * 13 + i * 2)); o.scale = (1.1, 1.1, z_ * ez((q - .35) / .3)) if n == 1 else (1, 1, 1)
     # the sign slams down on "number one"
     for o, z0 in SIGN: o.hide_render = n not in (1, 2) or (n == 1 and q < SLAM); o.location.z = z0 + (5 * (1 - back((q - SLAM) / .28)) if n == 1 and q < SLAM + .28 else .08 * w(t * 2.2))
-    lit = any(a <= t < a + .32 for a in (.9, 3.5, BREAK, 6.7)); [setattr(o, "hide_render", not lit) for o in BOLTS]; bg.inputs[1].default_value = 1.05 if lit else .75
+    lit = any(a <= t < a + .32 for a in ((.9, 3.4, 6.6, 120.6) if HERO_EP else (.9, 3.5, BREAK, 6.7))); [setattr(o, "hide_render", not lit) for o in BOLTS]; bg.inputs[1].default_value = 1.05 if lit else .75
     for o, y0, ln, sx in CARS: o.location.y = 2 + (y0 - 2 + ln * 9 * t) % 67.6; o.hide_render = n == 2 and sx < 0 and o.location.y < 20
     for o, (x, y, z, v) in zip(EM, ES): zz = (z + v * t) % 12; o.location = (x + .5 * w(t * 1.3 + z), y, zz - .5); o.scale = ((1 - zz / 12) ** .5,) * 3; o.rotation_euler = (t * 3 + x, t * 2, 0)
     # the heart
@@ -157,9 +170,11 @@ def frame(t):
         if n == 2: p = F.run(t + ph, 2.9); p["head"] = (-4, 0, 26 * w(t * 3 + ph * 5)); h_.pose(p, t); h_.place(x, y - 5.2 * q, 4, -13.85, .9); h_.face("scared" if (t + ph) % .8 < .45 else "shout"); powers.animate(h_, t, 1.0)
     [setattr(o, "hide_render", n != 2) for o in HL]
     e_ = ez(u)
-    cam_ = [((-.5, -7.4, 4.5), (-.4, -6.7, 4.55), (0, 0, 4.75), 40), ((-.7, -7.6, 4.7), (-1.65, -13.6, 4.9), (-.3, 0, 4.0), 27), ((-13.6, -13.6, -12.2), (-13.4, -14.4, -12.0), (-8.4, 2, -6.6), 20), ((-.9, -7.0, 4.5), (-.8, -6.3, 4.45), (-.45, 0, 4.2), 33), ((-.3, -6.6, 4.7), (0, -3.2, 4.8), (.05, 0, 4.78), 42)][n]
+    cam_ = [((-.5, -7.4, 4.5), (-.4, -6.7, 4.55), (0, 0, 4.75), 40), ((-.7, -7.6, 4.7), (-1.65, -13.6, 4.9), (-.3, 0, 4.0), 27), ((-13.6, -13.6, -12.2), (-13.4, -14.4, -12.0), (-8.4, 2, -6.6), 20), ((-.9, -7.0, 4.5), (-.8, -6.3, 4.45), (-.45, 0, 4.2), 33), ((-.3, -6.6, 4.7), (0, -3.2, 4.8), (.05, 0, 4.78), 42), ((.6, -7.2, 4.5), (.4, -6.6, 4.5), (.05, 0, 4.75), 38), ((.6, -13.6, 5.6), (.5, -12.2, 5.8), (0, 4, 7.6), 24)][n]
     kk = ez(q / .8) if n == 1 else e_ if n != 4 else ez(u) ** 2; p_ = V(mix(cam_[0], cam_[1], kk))  # the first shot starts close on his face and pulls back once; hit = .1 * math.exp(-(q - SLAM - .25) * 9) * w(q * 60) if n == 1 and q > SLAM + .25 else 0; p_.z += hit; co.location = p_; look_ = V(cam_[2]) + V((.3, 0, .75)) * (1 - kk) if n == 1 else V(cam_[2]); co.rotation_euler = (look_ - p_).to_track_quat("-Z", "Y").to_euler(); c.lens = cam_[3]
 for i in range(round(CUT[-1] * FPS)):
     f_ = f"{out}/f_{i:05d}.jpg"
     if i % n_ != k_ or os.path.exists(f_): continue
+    if HERO_EP and (4.2 <= i / FPS < 6.34 or 7.94 <= i / FPS < 118.44): continue  # (hero1.py makes these)
+    if os.environ.get("AT") and i not in [round(float(q) * FPS) for q in os.environ["AT"].split(",")]: continue
     frame(i / FPS); sc.render.filepath = f_; bpy.ops.render.render(write_still=True)
