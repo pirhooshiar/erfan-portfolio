@@ -280,7 +280,7 @@ def black(t, rot=180, pose=None, face="determined", y=0.0, lv=7, **k): X["wind"]
 @shot("n01_red", 79.90, "vision")
 def _(t, T): march(VT()); push(t, T, (VX - 3, -40, 12), (VX - 2.6, -38, 11.6), (VX, 60, 17), 24, fstop=11)
 @shot("n02_hundred", 80.86, "vision")
-def _(t, T): march(VT()); [puff((VX + x, 70 - 3.2 * VT(), 1), (t * 1.25 + i * .3) % .8, 7) for i, x in enumerate((-33, -7, 19))]; push(t, T, (VX + 9.5, 14, 3.0), (VX + 9.0, 15.4, 3.2), (VX - 5, 78, 14), 24, fstop=11, hit=[(.3, .08), (1.1, .08)])
+def _(t, T): march(VT()); [puff((VX + x, 70 - 3.2 * VT(), 1), (t * 1.25 + i * .3) % .8, 7) for i, x in enumerate((-33, -7, 19))]; push(t, T, (VX + 5.2, 14, 3.0), (VX + 4.7, 15.4, 3.2), (VX - 5, 78, 14), 24, fstop=11, hit=[(.3, .08), (1.1, .08)])
 @shot("n03_one", 82.66, "vision")
 def _(t, T): march(VT(), y0=-14); black(t, pose=dict(aL=(8, 14, 0), aR=(8, 14, 0))); push(t, T, (VX + .8, -19, 7.6), (VX + .6, -17.4, 7.0), (VX, 30, 7.6), 24, fstop=11)
 @shot("n04_black", 84.56, "vision")

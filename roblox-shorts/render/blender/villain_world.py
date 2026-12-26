@@ -128,7 +128,7 @@ def badge(r, txt, label="VILLAIN", col="red", age=9.0, slot=0, k=None, dz=0.0, o
     X["badges"].append((slot, r, txt, label, col, age, k, dz, off, prev))
 def _count(prev, txt, age):
     if prev is None or not 0 <= age < TICK: return txt
-    a, b = int(prev.strip("#") or 0), int(txt.strip("#")); return "#%d" % round(a + (b - a) * (1 - (1 - age / TICK) ** 2))
+    a, b = int(prev.strip("#") or 0), int(txt.strip("#")); return "#%d" % max(1, round(a + (b - a) * (1 - (1 - age / TICK) ** 2)))
 def _badges():
     F.COL["ranks"].hide_render = False; bpy.context.view_layer.update(); c = X["loc"]
     for b in X["ranks"]: b.e.location = (0, 0, -80)
