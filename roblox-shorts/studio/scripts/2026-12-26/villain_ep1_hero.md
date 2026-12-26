@@ -1,10 +1,10 @@
-# Title: I Was the #1 HERO… Then I Became the #1 VILLAIN on Purpose 😈
-Series "Ranked Villain", Episode 1, NEW STORY (owner's idea, Dec 26: he was meant to be the number one hero and becomes the villain to protect the girl and everyone). Script and voice wait on the owner's OK. Voice: Adam, story recipe, 2:09. Names: Milo, Dustin, Skye. Pinned comment: Would YOU take the villain spot to save your best friend?
+# Title: I Was the #1 HERO… Now I'm the #1 VILLAIN, and Nobody Knows Why 😈
+Series "Ranked Villain", Episode 1, NEW STORY (owner's idea, Dec 26: he was meant to be the number one hero and becomes the villain to protect the girl and everyone). Script and voice wait on the owner's OK. Voice: Adam, story recipe, 2:11 (owner: keep the reason a mystery, never say "on purpose"). Names: Milo, Dustin, Skye. Pinned comment: Would YOU take the villain spot to save your best friend?
 
 In this town, I'm the number one villain.
 My name's Milo. Heroes see my number, and they run.
 But three months ago, I was the number one HERO.
-And I did this on purpose.
+And nobody knows why.
 In this world, on your tenth birthday, a machine ranks you. Hero, or villain.
 The machine looked at me for one second, and said: HERO!
 Rank one! The best hero alive!
