@@ -94,6 +94,12 @@ Measured with `render/shots/bvg_src/energy_check.py` on 14 of our own finished f
 - What replaces it: acting and faces (owner likes how animated the faces are), action, effects, coloured light, things moving in the background. Big camera moves only on the one or two biggest beats of a film.
 - Ranked Villain starts from the end: dark number-one Milo first, then the nicest kid alive; he turns dark over the episodes. Draft: `scripts/2026-12-25/villain_dark_opening.md`.
 
+## Dec 26 2026: ElevenLabs Adam is the narrator again (owner: "screw the fish audio i hate it", "just the previous voice before fish audio")
+- Adam, pNInz6obpgDQGcFmaJgB, eleven_v3, stability 0, similarity 0.75, speaker boost on. New Creator account connected (131,000 characters a month).
+- Do NOT use Fish Audio again. The Fish sections below are history only.
+- Whole script in one take, 3 takes, keep the liveliest with a full word match. Challenges: hyped tags that change through the script.
+- Results video: pauses cut to 0.13 s, 1.2 times faster (`render/shots/bvg_src/results_voice.py`).
+
 ## Dec 26 2026: narrator voice until ElevenLabs resets Jan 13 (owner: "Use this voice")
 - Fish Audio "Roblox", model d11d4c36b7e84a489c5b1de5b88115b5, engine s2-pro, natural pitch, no pitch shift. This replaces the older "roblox rant" recipe below.
 - One take for the whole script, 3 to 4 takes, keep the lowest and steadiest pitch with a full word match. Stories: use the approved take as voice reference.
