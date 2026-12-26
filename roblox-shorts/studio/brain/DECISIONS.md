@@ -98,7 +98,9 @@ Measured with `render/shots/bvg_src/energy_check.py` on 14 of our own finished f
 - Adam, pNInz6obpgDQGcFmaJgB, eleven_v3, stability 0, similarity 0.75, speaker boost on. New Creator account connected (131,000 characters a month).
 - Do NOT use Fish Audio again. The Fish sections below are history only.
 - Whole script in one take, 3 takes, keep the liveliest with a full word match. Challenges: hyped tags that change through the script.
-- Results video: pauses cut to 0.13 s, 1.2 times faster (`render/shots/bvg_src/results_voice.py`).
+- THE SOUND IS NOT RAW ADAM. Always raise the pitch 4 semitones (`asetrate=44100*1.259921,aresample=44100`), or he comes out too deep and slow. This step was forgotten once (Dec 26).
+- STORIES ("a little quicker talking" version, One Lie, Sneeze, Villain): eleven_v3, stability 0.5, similarity 0.75, speaker boost, a mood tag on most beats. Then `silenceremove=start_periods=1:stop_periods=-1:stop_duration=0.15:stop_threshold=-40dB,asetrate=44100*1.259921,aresample=44100,atempo=1.04`.
+- CHALLENGES (NOOB, Final Results): eleven_v3, stability 0.0, similarity 0.75, speaker boost, shouting/excited tags. Same pitch step, total speed 1.456, then compressor (`render/shots/bvg_src/results_voice.py <take> 1.456`). Pick the lowest pitched take: about 250 to 270 Hz after processing.
 
 ## Dec 26 2026: narrator voice until ElevenLabs resets Jan 13 (owner: "Use this voice")
 - Fish Audio "Roblox", model d11d4c36b7e84a489c5b1de5b88115b5, engine s2-pro, natural pitch, no pitch shift. This replaces the older "roblox rant" recipe below.

@@ -1,7 +1,8 @@
-"""Trims pauses, speeds up an ElevenLabs take (e<k>.mp3 + e<k>.al alignment) and writes voice.wav + v.json for results.py. Run in the work dir: python3 results_voice.py <k> 1.2"""
+"""Trims pauses, speeds up an ElevenLabs take (e<k>.mp3 + e<k>.al alignment) and writes voice.wav + v.json for results.py. Run in the work dir: python3 results_voice.py <k> 1.456
+The approved Adam sound: raised 4 semitones (asetrate x1.259921), total speed 1.456 for challenges (same as whos_the_noob)."""
 import json,subprocess,sys,re,numpy as np
 from scipy.io import wavfile
-k,T,GAP=sys.argv[1],float(sys.argv[2]),.13; SR=44100
+k,T,GAP=sys.argv[1],float(sys.argv[2]),.16; SR=44100
 a=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",f"e{k}.mp3","-ac","1","-ar",str(SR),"-f","f32le","-"],capture_output=True).stdout,"float32")
 n=441; r=20*np.log10(np.sqrt((a[:len(a)//n*n].reshape(-1,n)**2).mean(1))+1e-7); q=r<r.max()-38
 keep=[];cuts=[];i=0;pos=0   # list of (raw start, raw end)
@@ -23,7 +24,7 @@ def m(t):
         if s0<e: return (p+max(0,s0-s))/SR/T
     return pos/SR/T
 wavfile.write("t.wav",SR,(np.concatenate(out)*32000).astype("int16"))
-subprocess.run(["ffmpeg","-v","error","-y","-i","t.wav","-af",f"atempo={T},acompressor=threshold=-20dB:ratio=3:attack=4:release=80:makeup=2,loudnorm=I=-14:TP=-1.2,aresample={SR}","voice.wav"],check=True)
+subprocess.run(["ffmpeg","-v","error","-y","-i","t.wav","-af",f"asetrate={SR}*1.259921,aresample={SR},atempo={T/1.259921:.5f},acompressor=threshold=-20dB:ratio=3:attack=4:release=80:makeup=2,loudnorm=I=-14:TP=-1.2,aresample={SR}","voice.wav"],check=True)
 d=json.load(open(f"e{k}.al")); ch,st,en=d["characters"],d["character_start_times_seconds"],d["character_end_times_seconds"]
 w=[];tag=False;cur=None
 for c,s,e in zip(ch,st,en):

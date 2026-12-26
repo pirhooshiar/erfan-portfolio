@@ -1,4 +1,4 @@
-# Boys vs Girls: The Final Results (0:35, ElevenLabs Adam)
+# Boys vs Girls: The Final Results (0:30, ElevenLabs Adam)
 
 Votes counted from the owner's screen recordings of the comments, one vote per person, unclear comments left out:
 round 1 Boys 10, Girls 0. Round 2 Girls 9, Boys 5. Round 3 Boys 19, Girls 4. Boys win 2 rounds to 1.
