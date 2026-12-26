@@ -94,8 +94,9 @@ Measured with `render/shots/bvg_src/energy_check.py` on 14 of our own finished f
 - What replaces it: acting and faces (owner likes how animated the faces are), action, effects, coloured light, things moving in the background. Big camera moves only on the one or two biggest beats of a film.
 - Ranked Villain starts from the end: dark number-one Milo first, then the nicest kid alive; he turns dark over the episodes. Draft: `scripts/2026-12-25/villain_dark_opening.md`.
 
-## Dec 25 2026: backup narrator voice
-- Owner's pick: "roblox rant" on Fish Audio (model 5355e61fa47849b4bac5a3417837eb58, engine s2-pro, temperature 0.7, top_p 0.8). Used while ElevenLabs is out of quota (resets Jan 13).
-- Use it raw: median pitch 203 Hz, the same as our Adam recipe after the speed-up. Do NOT add the Adam pitch/speed filter.
-- Mood goes in square brackets, e.g. [low, menacing], [sad], [cheerful, fast]. Check every take word for word with Fish's /v1/asr, which also gives word times.
-- The Higgsfield voices Callum, Jake and Miles were rejected by the owner.
+## Dec 25 2026: backup narrator voice (owner approved: "yea it's good")
+- "roblox rant" on Fish Audio (model 5355e61fa47849b4bac5a3417837eb58, engine s2-pro, temperature 0.7, top_p 0.8). Used while ElevenLabs is out of quota (resets Jan 13).
+- Raw it is "too squeaky", and with sad or menacing tags it is "depressed". Every line gets [American accent, ...] plus an energetic mood (cocky, excited, amused). Without the accent tag it drifts British.
+- Recipe: lower 4.2 semitones, trim pauses to 0.15 s, about 1.13 times faster, then match the tone of our ElevenLabs recordings with an EQ. Median pitch about 200 Hz.
+- Recorded line by line, each line placed at the old line's start time, so the film's shots keep their timing. Check every take word for word with Fish's /v1/asr.
+- Rejected: the Higgsfield voices Callum, Jake and Miles.

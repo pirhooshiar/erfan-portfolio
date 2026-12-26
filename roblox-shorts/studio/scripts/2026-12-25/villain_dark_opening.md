@@ -1,4 +1,4 @@
-# Ranked Villain: the dark opening and the fall (look, words and calmer camera approved by the owner Dec 25; voice still to record)
+# Ranked Villain: the dark opening and the fall (look, words and calmer camera approved by the owner Dec 25; voice recorded Dec 25)
 
 Owner, Dec 25: start from the END. Milo is the number one villain, dark and insanely cool. Then cut to the nicest kid alive. Over the next episodes he slowly turns into the first shot. The viewer keeps asking: how does THAT kid become THIS?
 
@@ -13,7 +13,7 @@ Owner, Dec 25: start from the END. Milo is the number one villain, dark and insa
 | Crash into his glowing eye, the glow turns into sunshine. | And this is my story. |
 | HARD CUT: bright day, happy colors, Milo pushing shopping carts, saying sorry to a door. | So. Three months ago, I returned shopping carts. |
 
-Then straight into: "In this world, on your tenth birthday, a machine ranks you…" (the line "I'm Milo. I return shopping carts." becomes "I say sorry to doors.")
+Then straight into: "In this world, on your tenth birthday, a machine ranks you…" (the line "I'm Milo. I return shopping carts. I say sorry to doors." becomes "I was a good kid. A really good kid. I said sorry to doors.")
 
 Frame 1 stays bright enough to read on a phone: his face and the burning number are lit, only the city is dark.
 
