@@ -10,7 +10,8 @@ GOLD, WHITE, ICE, RED = (255, 210, 58), (255, 255, 255), (150, 235, 255), (255, 
 KEY = {k: GOLD for k in "WORLD CAMERA 34 MORTGAGE X TAPE 11 SURPRISED SAME MATTRESSES 41 PIGEONS TRAILER CARL LAMP APRIL BIRTHDAY 10 CAKE CHAIR MARCH DENTIST VACATION BEACH NORMAL EPISODE FILMING PAINTED NINE YOU SUBSCRIBE BUTTON PLEASE BEAUTIFUL MOP".split()}
 KEY.update({"NOPE": RED, "SCARED": RED, "SICK": RED, "ALIVE": RED, "MORE": RED, "WAIT": RED, "GLOWING": ICE, "OFF": GOLD, "TIRED": ICE})
 PUNCH = {"NOPE": .05, "34": .05, "MOP": .06, "MORE": .06, "PAINTED": .05, "SUBSCRIBE": .05}
-Y = {}
+Y = {k: .80 for k in "a03 a05 d01 d02 e03 e04 f02 h01 h02 h03 i01 i02 i03 q02 q03 q04 q07 s02 s07 t02 c04 u03 k03".split()}; Y.update({k: .85 for k in "b02 g02 h04 m05 n02 n03 o01x o04 o05 p04 m06 m07 s08 t04 l03 m03 l02 l04".split()})
+Y.update({"b05": .91, "j01x": .12, "c02x": .30, "s04": .91, "s05": .91, "s06": .91})
 ap = argparse.ArgumentParser(); [ap.add_argument("--" + k) for k in ("film", "voice", "words", "music", "out", "mux", "sfx", "over")]; ap.add_argument("--part", default="0/1"); ap.add_argument("--start", type=int, default=0); ap.add_argument("--fps", type=int, default=60); ap.add_argument("--size", default="1080x1920"); ap.add_argument("--end", type=float, default=127.2); a = ap.parse_args()
 W, H = map(int, a.size.split("x")); FPS = a.fps; END = round(a.end * FPS); AB.W, AB.H = W, H
 ws = [w for w in json.load(open(a.words))["words"] if w.get("type", "word") == "word"]; total = END / FPS; caps = []  # audio_event entries ([chuckles], [sighs]) are not words
