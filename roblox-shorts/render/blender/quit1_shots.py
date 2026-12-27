@@ -3,7 +3,7 @@ KID = ("neutral", "neutral+blink", "smile", "smile+blink", "happy", "scared", "a
 EYES = ("tired", "annoyed", "smile", "happy", "scared", "sad", "shout", "awe", "worried", "spots")
 FACES = dict(otis=("neutral", "achoo", "tickle", "awe", "scared", "smile", "happy", "shout", "sad+tear", "smile+tear") + tuple(f"{e}~{m}" for e in EYES for m in range(4)) + tuple(f"{e}~0+blink" for e in ("tired", "annoyed", "smile", "sad", "worried")),
              carl=("tired~0", "tired~0+blink", "smile", "neutral+blink", "worried"), boss=("neutral", "grin", "smile", "happy", "awe", "sly"), dent=("smile", "awe", "neutral", "happy"), doorguy=("happy", "smile"), **{k: KID for k in ("pedA", "pedB", "pedC", "pedD", "kid2", "curly", "june", "finn", "junie", "crewA", "crewB", "crewC", "crewD")})
-HELP = dict(me=("otis",), wme=("otis",), sit=("otis",), carl=("carl",), town=("pedA", "pedB", "pedC", "june"), party=("kid2", "curly", "june", "finn"), team=("crewA", "crewB", "crewC"), boss_=("boss",), lying=("otis",))
+HELP = dict(ahead=("crewC", "crewD"), busy=("crewC", "crewD"), X_=("otis",), _face=("otis",), _throw=("otis",), me=("otis",), wme=("otis",), sit=("otis",), carl=("carl",), town=("pedA", "pedB", "pedC", "june"), party=("kid2", "curly", "june", "finn"), team=("crewA", "crewB", "crewC"), boss_=("boss",), lying=("otis",))
 A0, MT, TR, PA, BA, CH, DE, OF, BE, WL = [S(i) for i in range(10)]; G = .3  # G = the height of a stage floor
 SUN = (A0 + 4.6, 5.2, 10.9)
 def talk(e):  # the mouth follows the narration, word by word
@@ -26,7 +26,7 @@ def busy(t, x, who=("crewC", "crewD")):  # the crew at work in the aisle behind 
 def front(x, y, rot, d, ang=0, h=4.1): a = math.radians(rot + ang); return (x + d * math.sin(a), y - d * math.cos(a), h)
 def med(t, T, x, y, rot=0, ang=0, d=6.2, h=4.3, tz=4.4, lens=34, inn=.45, **k): push(t, T, front(x, y, rot, d, ang, h), front(x, y, rot, d - inn, ang, h), (x, y, tz), lens, **{**dict(fstop=4), **k})
 def sit(x, y, rot, t, seat, pose=None, e="tired", **k): return me(x, y, rot, t, dict(dict(lL=(86, 5, 0), lR=(86, 5, 0), aL=(30, 4, 0), aR=(30, 4, 0)), **(pose or {})) if not isinstance(pose, list) else pose, e, z=seat - 1.40, live=False, **k)
-def fcam(x, y, rot=180, n="fcam", rec=True, z=0, s=1): at(use(n), (x, y, z), (0, 0, rot), s); X[n + "_rec"].scale = ((1.0 if (X["abs"] * .9) % 1 < .6 else .6) if rec else .01,) * 3
+def fcam(x, y, rot=180, n="fcam", rec=True, z=0, s=1): at(use(n), (x, y, z), (0, 0, rot), s); X[n + "_rec"].scale = ((.26 if (X["abs"] * .9) % 1 < .6 else .16) if rec else .01,) * 3
 def crew(w, x, y, rot, t, *b, face="neutral", base=None, z=0): return act(w, x, y, rot, t, do(t, base or {}, *b), face, z=z)
 def team(t, i, back=False, face="neutral"):  # a film crew at stage i: a camera with its operator, one with a clipboard, one with a coffee
     x = S(i); fcam(x - 5.2, -4.6, 160); crew("crewA", x - 6.0, -7.2, 160, t, face=face, base=dict(aL=(64, 0, 8), aR=(64, 0, 8))); crew("crewB", x + 6.6, -4.8, 200, t, (.2, "nod"), face=face, base=dict(aL=(58, 0, 16))); crew("crewC", x + 8.4, -3.4, 190, t, (.1, "look"), face=face)
