@@ -157,7 +157,7 @@ def _(t, T): wme(BA + 11.4, t, T, 3.0, "tired"); dolly(t, T, BA + 11.4, 3.0, d=7
 def _(t, T): me(CH + 1.4, -8.4, 0, t, do(t, dict(head=(0, 0, 0)), (.0, "pose", dict(aR=(142, 4, 0))), (.98, "nod", dict(a=10))), "tired"); team(t, 5); med(t, T, CH + 1.4, -8.4, d=6.2, tz=4.6, h=4.3)
 subshot("k02b_one", 48.76, z=1.35, dt=(0, 0, .1))
 @shot("k03_sit", 49.24, "studio")
-def _(t, T): at(use("chair"), (CH, 4.2, .38)); at(use("rope"), (CH, 1.0, G)); me(CH - 2.6, -.9, 160, t, do(t, {}, (.1, "armsup", dict(a=76, out=6))), "happy", z=0); push(t, T, (CH + 2.0, -10.4, 5.2), (CH + 1.7, -9.6, 5.2), (CH, 3, 3.6), 28, fstop=8)
+def _(t, T): at(use("chair"), (CH, 4.2, .38)); at(use("rope"), (CH, 1.0, G)); me(CH - 1.75, -.9, 165, t, do(t, {}, (.1, "armsup", dict(a=76, out=6))), "happy", z=0); push(t, T, (CH + 2.0, -10.4, 5.2), (CH + 1.7, -9.6, 5.2), (CH, 3, 3.6), 28, fstop=8)
 @shot("k04_nothing", 50.10, "studio")
 def _(t, T): at(use("chair"), (CH, 4.2, .38)); sit(CH, 4.0, 0, t, 2.42, None, "smile"); sparkle((CH, 3.4, 4.8), t, 5, 3.0, 4, .8); push(t, T, (CH + .5, -5.6, 4.3), (CH + .4, -4.6, 4.3), (CH, 4, 3.9), 31, fstop=5)
 # ================================================================= the day off, at the dentist (51.76 - 58.10)
@@ -171,7 +171,7 @@ def _(t, T): boss_(t, (.1, "nod"), base=None) if 0 else boss_(t, (.0, "pose", di
 def _(t, T): sit(DE, 3.6, 0, t, 2.05, dict(head=(-6, 0, 0), aL=(70, 40, 0), aR=(70, 40, 0)), "scared~3"); act("dent", DE + 2.9, 3.4, -50, t, do(t, {}, (.1, "pose", dict(aR=(92, 0, 30)))), "awe", z=G); at(use("phone"), (DE + 1.15, 2.6, 4.5), (0, -8, 10)); clap(DE - 1.1, .4, 1.75, t, 1.1, 8, .62, "DENTIST", "TAKE 1"); push(t, T, (DE - .4, -5.4, 4.5), (DE - .2, -4.6, 4.5), (DE + .1, 3.5, 4.1), 31, fstop=6, hit=[(1.1, .05)])
 # ================================================================= the boss (58.10 - 66.32)
 @shot("m01_march", 58.10, "studio")
-def _(t, T): wme(DE + 9.0, t, T, 6.0, "annoyed", rate=2.5, **LD); team(t, 7); ahead(t, T, DE + 9.0, 6.0)
+def _(t, T): wme(DE + 9.0, t, T, 6.0, "annoyed", rate=2.5, **LD); ahead(t, T, DE + 9.0, 6.0)
 @shot("m01x_said", 60.00, "studio")
 def _(t, T): boss_(t, (.2, "look", dict(a=10)), face="smile"); x = OF + 4.4 - 2.6 * ez(t / .6); me(x, 1.0, -30, t, do(t, walk(t, 2.2, 24, 14, 2) if t < .5 else {}, (.75, "pose", dict(aL=(70, 6, 0), aR=(70, 6, 0), lean=(12, 0, 0)))), "annoyed", z=G); push(t, T, (OF + .4, -12.0, 5.2), (OF + .2, -11.0, 5.1), (OF - .8, 3, 4.7), 27, fstop=9)
 subshot("m01xb_vac", 60.90, z=1.7, dt=(2.0, 0, .2)) if 0 else None
