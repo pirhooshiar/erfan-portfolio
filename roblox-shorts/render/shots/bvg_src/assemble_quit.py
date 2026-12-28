@@ -17,7 +17,7 @@ if a.shots.startswith("listener"):  # The Listener (--shots listener1_shots.py):
     KEY = {k: GOLD for k in "LISTENER DOOR EARS EYES SMILE LIGHT LAMPS FLASHLIGHT MARCH REPEATS FRIDAY HOME CORNER MAILBOX INSIDE WINDOW PORCH GLASS SATURDAY SUNDAY MONDAY KITCHEN HALLWAY BAKERY OVEN BREAD GOODNIGHT 40 HAND".split()}
     KEY.update({k: RED for k in "DARK SMILING FEET CLICK STEP RUN RAN BIGGER OFF NOTHING SHAKING THING 39 BEHIND BECAUSE".split()}); KEY.update({k: ICE for k in "ON SCARED HIDING FIRST".split()})
     PUNCH = {"SMILING": .05, "RUN": .05, "BIGGER": .05, "THING": .06, "39": .06, "BECAUSE": .05}
-    Y = {k: float(v) for g in ".86: a01 a02 c04b d02 e03 e04 b08 n04 n05 n06 n07 g09 i03 i06 i12 k06 l01 l02 m05 b06; .9: a05 b04 g06b j01 j02 j03 j05 k02 k04 k05 m07; .92: j04 j07; .1: b05; .6: e02; .64: n08".split("; ") for v, ks in [g.split(": ")] for k in ks.split()}  # LISTENER_Y (filled from the contact sheets: .72 unless a face sits there)
+    Y = {k: float(v) for g in ".86: a01 a02 e02 e02b f05 l05 c04b d02 e03 e04 b08 n04 n05 n06 n07 g09 i03 i06 i12 k06 l01 l02 m05 b06; .9: f05b a05 b04 g06b j01 j02 j03 j05 k02 k04 k05 m07; .92: j04 j07; .1: b05; .64: n08".split("; ") for v, ks in [g.split(": ")] for k in ks.split()}  # LISTENER_Y (filled from the contact sheets: .72 unless a face sits there)
     a.end = 134.0 if a.end == 127.2 else a.end
 W, H = map(int, a.size.split("x")); FPS = a.fps; END = round(a.end * FPS); AB.W, AB.H = W, H
 ws = [w for w in json.load(open(a.words))["words"] if w.get("type", "word") == "word"]; total = END / FPS; caps = []  # audio_event entries ([chuckles], [sighs]) are not words
