@@ -4,7 +4,7 @@ exec(compile(open(PART1).read(), PART1, "exec"), globals()); OLD = {s["name"]: s
 TK = lambda *e: tuple(f"{q}~{i}" for q in e for i in range(4))
 FACES["bmilo"] = MF + TK("determined", "sad", "neutral", "grin"); FACES["dustin"] = FACES["dustin"] + TK("smile", "grin", "sly"); FACES["tiny"] = KID + TK("smile"); FACES["vmom"] = FACES["vmom"] + ("scared", "sad", "sad+tear"); FACES["vdad"] = FACES["vdad"] + ("scared",); FACES["principal"] = FACES["principal"] + ("scared", "worried")
 for w_ in ("kid2", "curly", "junie", "finn", "june", "ben", "pedA", "pedB", "pedC", "pedD", "cop1", "cop2"): FACES[w_] = KID + ("sad", "sly")
-HELP.update(folk=("kid2", "curly", "june", "finn", "pedA", "pedC"), scream=("kid2", "curly", "june", "finn", "pedA", "pedC"), mi=("bmilo",), onroof=("bmilo",), dd=("dustin",), glass_=("bmilo",), small=("bmilo",), wr=("bmilo",))
+HELP.update(folk=("kid2", "curly", "june", "finn", "pedA", "pedC"), scream=("kid2", "curly", "june", "finn", "pedA", "pedC"), mi=("bmilo",), onroof=("bmilo",), nroof=("bmilo",), dd=("dustin",), glass_=("bmilo",), small=("bmilo",), wr=("bmilo",))
 class Old_:  # a Part 1 shot, `d` seconds in; it keeps its code object, so the runner still finds its cast
     def __init__(s, f, d): s.f, s.d, s.__code__ = f, d, f.__code__
     def __call__(s, t, T): return s.f(t + s.d, T + s.d)
