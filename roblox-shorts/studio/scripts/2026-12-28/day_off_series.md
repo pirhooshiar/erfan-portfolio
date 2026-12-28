@@ -122,3 +122,15 @@ And we shook hands. Which is hard, when it's just you.
 And then my boss walked in with a trophy. It was so shiny.
 And the girls said, "Dibs." And the boys said, "No way!"
 And I said, "Guys. Guys! No!" And Carl said, "Ready. Set."
+
+## SCOREBOARD (owner, Dec 28: test all of this week, no stopping early; goal: find a number we can improve)
+| Video | Age when read | Views | Stayed | Watched | Likes | Subs |
+|---|---|---|---|---|---|---|
+| Long Day Off (2:07) | 1 day | 1.1K | 77.3 % (at 2 h) | 51.5 % | 33 | +24 (at 2 h) |
+| Short Day Off v1 (1:13) | 4 h 29 m | ~1.1K | 72.5 % | 80.4 % | 32 | +33 (at 99 min) |
+| Villain Part 2 (2:15) | 3 h 23 m | ~1.15K | 60.7 % | 70.2 % | 23 | +4 |
+| v2, opens "You know what I want?" | | | | | | |
+| v3, opens "Hi, I'm the kid from..." | | | | | | |
+| v4, opens "Wait, Carl, why is the lamp on?" | | | | | | |
+Studio's own "typical" range for us: 1.0K to 1.3K. Differences inside it mean nothing.
+Read every version at 24 h so they compare fairly.
