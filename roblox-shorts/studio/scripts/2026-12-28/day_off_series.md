@@ -4,6 +4,17 @@ Pass: any of the five passes 3,500 views (3x our normal) at 48 h. Fail: none doe
 Also write down at 48 h: % stayed, % watched, subs per 1,000 views (short Day Off: 72.9 %, about 67 %, 30).
 Voice: Adam, story recipe, one take. Status: scripts written, waiting for the owner's OK before any animation.
 
+## THIS WEEK (owner, Dec 28): two videos a day, one of them a new cut of I Quit every day, no GPU spending
+The owner's test: does any version blow up? The five new scripts below WAIT; nothing is animated.
+Each cut has another opening and another loop, made from scenes we already have, all about 60 to 66 s.
+- Mon Dec 28: Villain Part 2 (about 12:40 PM ET) + the short Day Off (posted that morning)
+- Tue Dec 29: The Listener + cut v2. Title: My Boss Won't Give Me ONE Day Off 😭🎬
+- Wed Dec 30: cut v3. Title: I'm 34 and I Play a KID in These Videos 😩🎬 (+ second video open)
+- Thu Dec 31: cut v4. Title: Wait… Are They FILMING Me Right Now?! 😳🎥 (+ second video open)
+- Fri Jan 1: the full 2:07 beep version (+ second video open)
+Write down at 48 h for each: views, % stayed, % watched, subs. The opening is the main thing that changes, so % stayed says which opening is best.
+Known risk: a small channel in our research posted one idea 4 times and got 1.4K to 3.3K each, so the openings and titles must really differ.
+
 ## 1. Title: They Gave My Job to a MOP 🧹😭
 Pinned comment: Who's the better actor, me or the mop? 🧹
 
