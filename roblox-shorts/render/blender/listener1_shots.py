@@ -132,7 +132,7 @@ def _(t, T): on = t < .3; lit(True, L0 + 8, 1 if not on else .8, f=lambda i, lx:
 def _(t, T):
     lit(False); x = L0 + 14 + 3.4 * t; act("lead", x, SY, FX, t, run(X["abs"], 3.2), "scared", live=False); stride("lisrun", x - 1.75, SY + .55, FX, 0, 0, 16); o = X["lisrun"]; o.location.x = x - 1.75
     cam(t, [(0, (x + 4.4, 5.4, 4.0), (x - .5, SY + .3, 4.5), 46), (T, (x + 4.1 + 3.4 * T, 5.5, 4.0), (x - .5 + 3.4 * T, SY + .3, 4.5), 46)], linear=True, fstop=12, arc=0)
-subshot("f05b_voice", 51.16, z=1.2, dt=(1.6, 0, .3))
+subshot("f05b_voice", 51.16, z=1.2, dt=(-1.6, 0, .3))
 @shot("f06_run", 52.94, "lstreet")
 def _(t, T): lit(False); x = L0 + 24; kid(x, SY, FX, t, do(t, {}, (.05, "flinch")), "scared"); lis("lisrun", x - 1.75, SY + .55, FX, 16); h = MH(x - 1.75, SY + .55, FX, 16); PC(t, T, (h[0] + 4.0, h[1] - 1.5, 5.2), (h[0] + .4, h[1] - .2, 5.4), 50, f=12); bub("Run.", (h[0] + 1.0, h[1] + 1.5, 5.5), .6, t, .0)
 # ================================================================= inside (53.82 - 63.24)
@@ -230,7 +230,7 @@ def _(t, T): LW.home(False); lookat(t); lis("liscow", H0 + 6, MY, 0, 4, shake=.5
 subshot("k02b_looked", 95.64, z=1.5, dt=(0, 0, .3))
 subshot("k02c_face", 96.18, z=2.3, dt=(0, 0, .6))
 @shot("k03_shake", 96.88, "lhome", "lindark")
-def _(t, T): LW.home(False); lookat(t, tg=(H0 + 6, MY, 4.4), spot=62); lis("liscow", H0 + 6, MY, 0, 4, shake=1.3); PC(t, T, (H0 + 9.0, -4.6, 3.4), (H0 + 6, MY, 4.3), 24, f=12)
+def _(t, T): LW.home(False); r = kid(H0 + 6, KY - 5, 180, t, dict(AIM, aR=(100, 2, 0)), "awe"); flash(r, (H0 + 6, MY, 4.4), e=.4, spot=40, fill=40, cone=0); lis("liscow", H0 + 6, MY, 0, 4, shake=1.3); PC(t, T, (H0 + 7.6, -6.4, 3.4), (H0 + 6, MY, 4.3), 27, f=12)  # the kid stands behind the camera, so nothing covers the shaking hands
 subshot("k03b_hands", 97.64, z=1.4, dt=(0, 0, .1))
 @shot("k04_notsmile", 98.36, "lhome", "lindark")
 def _(t, T): LW.home(False); lookat(t); lis("liscow", H0 + 6, MY, 0, 4, shake=1.0); PC(t, T, (CH[0] + .6, CH[1] - 3.6, CH[2] - .8), (CH[0], CH[1], CH[2] - .45), 80, f=12)
@@ -263,7 +263,7 @@ def duo(x, y, rot, t, v=5.6, face="scared"):  # hand in hand, running: the kid i
     a = rad(rot); fx, fy = math.sin(a), -math.cos(a); sx, sy = math.cos(a), math.sin(a); mx, my = x + v * t * fx, y + v * t * fy; stride("lisrun", mx, my, rot, 0, 0, 8); o = X["lisrun"]; o.location.x, o.location.y = mx, my
     return act("lead", mx + 3.25 * sx - .3 * fx, my + 3.25 * sy - .3 * fy, rot, t, dict(run(X["abs"], 3.2), aR=(8, 62, 0)), face, live=False)
 @shot("l05_hand", 111.72, "lhome", "lindark")
-def _(t, T): LW.home(False); u = ez(t / .5); kid(H0 + 9.3, -3.3, 0, t, dict(aR=(8, 62 * u, 0), head=(-16, 34, 0)), [(0, "scared"), (.6, "awe")], live=False); at(use("lisrun"), (H0 + 6, -3, 0), (4, 0, 0), MS); at(use("torch"), (H0 + 10.6, -4.6, .13), (0, 0, 70), 1); X["torchlens"].scale = (.17, .03, .17); PC(t, T, (H0 + 8.6, -8.4, 3.6), (H0 + 8.0, -3.2, 4.3), 20, f=9)
+def _(t, T): LW.home(False); u = ez(t / .5); kid(H0 + 9.3, -3.3, 0, t, dict(aR=(8, 62 * u, 0), head=(-16, 34, 0)), [(0, "scared"), (.6, "awe")], live=False); at(use("lisrun"), (H0 + 6, -3, 0), (4, 0, 0), MS); at(use("torch"), (H0 + 10.6, -4.6, .13), (0, 0, 70), 1); X["torchlens"].scale = (.17, .03, .17); PC(t, T, (H0 + 8.6, -8.4, 3.6), (H0 + 7.7, -3.2, 4.3), 19, f=9)
 @shot("l06_ran", 113.24, "lstreet")
 def _(t, T): lit(False, L0 - 30); duo(L0 - 26, SY - .6, FN, t); PC(t, T, (L0 - 36.5, -4.2, 2.6), (L0 - 30.5, 6, 4.2), 27, f=14)
 # ================================================================= the bakery (114.4 - 122.92)
