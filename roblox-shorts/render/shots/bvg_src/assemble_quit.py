@@ -13,6 +13,12 @@ KEY.update({"#@$%!": RED, "MUSIC": GOLD}); PUNCH = {"#@$%!": .06, "NOPE": .05, "
 Y = {k: .80 for k in "a03 a05 d01 d02 e03 e04 f02 h01 h02 h03 i01 i02 i03 q02 q03 q04 q07 s02 s07 t02 c04 u03 k03".split()}; Y.update({k: .85 for k in "b02 g02 h04 m05 n02 n03 o01x o04 o05 p04 m06 m07 s08 t04 l03 m03 l02 l04".split()})
 Y.update({"b05": .91, "j01x": .12, "c02x": .30, "s04": .91, "s05": .91, "s06": .91})
 ap = argparse.ArgumentParser(); [ap.add_argument("--" + k) for k in ("film", "voice", "words", "music", "out", "mux", "sfx", "over")]; ap.add_argument("--shots", default="quit1_shots.py"); ap.add_argument("--musicend", type=float, default=0); ap.add_argument("--part", default="0/1"); ap.add_argument("--start", type=int, default=0); ap.add_argument("--fps", type=int, default=60); ap.add_argument("--size", default="1080x1920"); ap.add_argument("--end", type=float, default=127.2); a = ap.parse_args()
+if a.shots.startswith("listener"):  # The Listener (--shots listener1_shots.py): its own key words and caption heights; the film is 134.0 s
+    KEY = {k: GOLD for k in "LISTENER DOOR EARS EYES SMILE LIGHT LAMPS FLASHLIGHT MARCH REPEATS FRIDAY HOME CORNER MAILBOX INSIDE WINDOW PORCH GLASS SATURDAY SUNDAY MONDAY KITCHEN HALLWAY BAKERY OVEN BREAD GOODNIGHT 40 HAND".split()}
+    KEY.update({k: RED for k in "DARK SMILING FEET CLICK STEP RUN RAN BIGGER OFF NOTHING SHAKING THING 39 BEHIND BECAUSE".split()}); KEY.update({k: ICE for k in "ON SCARED HIDING FIRST".split()})
+    PUNCH = {"SMILING": .05, "RUN": .05, "BIGGER": .05, "THING": .06, "39": .06, "BECAUSE": .05}
+    Y = {k: float(v) for g in ".86: a01 a02 c04b d02 e03 e04 b08 n04 n05 n06 n07 g09 i03 i06 i12 k06 l01 l02 m05 b06; .9: a05 b04 g06b j01 j02 j03 j05 k02 k04 k05 m07; .92: j04 j07; .1: b05; .6: e02; .64: n08".split("; ") for v, ks in [g.split(": ")] for k in ks.split()}  # LISTENER_Y (filled from the contact sheets: .72 unless a face sits there)
+    a.end = 134.0 if a.end == 127.2 else a.end
 W, H = map(int, a.size.split("x")); FPS = a.fps; END = round(a.end * FPS); AB.W, AB.H = W, H
 ws = [w for w in json.load(open(a.words))["words"] if w.get("type", "word") == "word"]; total = END / FPS; caps = []  # audio_event entries ([chuckles], [sighs]) are not words
 for k, w in enumerate(ws):
