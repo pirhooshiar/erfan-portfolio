@@ -8,3 +8,5 @@ Kept seconds of the long version: 0-20.11, 23.74-30.48, 33.41-40.50, 50.15-54.91
 
 Description: He just wanted ONE day off. 😭 Subscribe so he can finally sit in the chair. #roblox #robloxstory #shorts
 Pinned comment: Should Carl get a day off too? 💡
+
+Loop (owner, Dec 28): it now ends on "Morning, Carl." (72.6 s), so the restart itself says "In this world". Before, the line was heard twice and people could tell it was over. Rule for loops: never repeat the first line at the end; stop right before it.
