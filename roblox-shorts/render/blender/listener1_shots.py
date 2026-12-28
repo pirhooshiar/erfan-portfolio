@@ -131,8 +131,8 @@ def _(t, T): on = t < .3; lit(True, L0 + 8, 1 if not on else .8, f=lambda i, lx:
 @shot("f05_ear", 50.22, "lstreet")
 def _(t, T):
     lit(False); x = L0 + 14 + 3.4 * t; act("lead", x, SY, FX, t, run(X["abs"], 3.2), "scared", live=False); stride("lisrun", x - 1.75, SY + .55, FX, 0, 0, 16); o = X["lisrun"]; o.location.x = x - 1.75
-    cam(t, [(0, (x + 4.4, 5.4, 4.0), (x - .5, SY + .3, 4.5), 46), (T, (x + 4.1 + 3.4 * T, 5.5, 4.0), (x - .5 + 3.4 * T, SY + .3, 4.5), 46)], linear=True, fstop=12, arc=0)
-subshot("f05b_voice", 51.16, z=1.2, dt=(-1.6, 0, .3))
+    cam(t, [(0, (x + 4.4, 5.4, 4.0), (x - .5, SY + .3, 4.5), 46), (T, (x + 4.1, 5.5, 4.0), (x - .5, SY + .3, 4.5), 46)], linear=True, fstop=12, arc=0)  # x already moves with t
+subshot("f05b_voice", 51.16, z=1.35, dt=(-.4, 0, .3))
 @shot("f06_run", 52.94, "lstreet")
 def _(t, T): lit(False); x = L0 + 24; kid(x, SY, FX, t, do(t, {}, (.05, "flinch")), "scared"); lis("lisrun", x - 1.75, SY + .55, FX, 16); h = MH(x - 1.75, SY + .55, FX, 16); PC(t, T, (h[0] + 4.0, h[1] - 1.5, 5.2), (h[0] + .4, h[1] - .2, 5.4), 50, f=12); bub("Run.", (h[0] + 1.0, h[1] + 1.5, 5.5), .6, t, .0)
 # ================================================================= inside (53.82 - 63.24)
