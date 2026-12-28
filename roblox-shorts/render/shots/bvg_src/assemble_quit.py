@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Captions + sound for One Day Off (the \"I quit\" story): assemble_quit.py --film film.mp4 --voice v.mp3 --words w.json --music numbers.mp3 --out x.mp4 [--part k/n] (parts have no sound; join them, then --mux joined.mp4; without --music = the TikTok version). Same system as assemble_hero1.py: one word at a time, never over a mouth or eyes; Y moves the band per shot."""
+"""Captions + sound for One Day Off (the \"I quit\" story): assemble_quit.py --film film.mp4 --voice v.mp3 --words w.json --music numbers.mp3 --out x.mp4 [--part k/n] (parts have no sound; join them, then --mux joined.mp4; without --music = the TikTok version; --shots quit2_shots.py --musicend 6.5 = the beep version, where he stops the music). Same system as assemble_hero1.py: one word at a time, never over a mouth or eyes; Y moves the band per shot."""
 import argparse, json, math, os, re, subprocess, sys
 import numpy as np
 from PIL import Image
@@ -9,15 +9,15 @@ from assemble_bvg import build_audio, cap_img, place
 GOLD, WHITE, ICE, RED = (255, 210, 58), (255, 255, 255), (150, 235, 255), (255, 96, 84)
 KEY = {k: GOLD for k in "WORLD CAMERA 34 MORTGAGE X TAPE 11 SURPRISED SAME MATTRESSES 41 PIGEONS TRAILER CARL LAMP APRIL BIRTHDAY 10 CAKE CHAIR MARCH DENTIST VACATION BEACH NORMAL EPISODE FILMING PAINTED NINE YOU SUBSCRIBE BUTTON PLEASE BEAUTIFUL MOP".split()}
 KEY.update({"NOPE": RED, "SCARED": RED, "SICK": RED, "ALIVE": RED, "MORE": RED, "WAIT": RED, "GLOWING": ICE, "OFF": GOLD, "TIRED": ICE})
-PUNCH = {"NOPE": .05, "34": .05, "MOP": .06, "MORE": .06, "PAINTED": .05, "SUBSCRIBE": .05}
+KEY.update({"#@$%!": RED, "MUSIC": GOLD}); PUNCH = {"#@$%!": .06, "NOPE": .05, "34": .05, "MOP": .06, "MORE": .06, "PAINTED": .05, "SUBSCRIBE": .05}
 Y = {k: .80 for k in "a03 a05 d01 d02 e03 e04 f02 h01 h02 h03 i01 i02 i03 q02 q03 q04 q07 s02 s07 t02 c04 u03 k03".split()}; Y.update({k: .85 for k in "b02 g02 h04 m05 n02 n03 o01x o04 o05 p04 m06 m07 s08 t04 l03 m03 l02 l04".split()})
 Y.update({"b05": .91, "j01x": .12, "c02x": .30, "s04": .91, "s05": .91, "s06": .91})
-ap = argparse.ArgumentParser(); [ap.add_argument("--" + k) for k in ("film", "voice", "words", "music", "out", "mux", "sfx", "over")]; ap.add_argument("--part", default="0/1"); ap.add_argument("--start", type=int, default=0); ap.add_argument("--fps", type=int, default=60); ap.add_argument("--size", default="1080x1920"); ap.add_argument("--end", type=float, default=127.2); a = ap.parse_args()
+ap = argparse.ArgumentParser(); [ap.add_argument("--" + k) for k in ("film", "voice", "words", "music", "out", "mux", "sfx", "over")]; ap.add_argument("--shots", default="quit1_shots.py"); ap.add_argument("--musicend", type=float, default=0); ap.add_argument("--part", default="0/1"); ap.add_argument("--start", type=int, default=0); ap.add_argument("--fps", type=int, default=60); ap.add_argument("--size", default="1080x1920"); ap.add_argument("--end", type=float, default=127.2); a = ap.parse_args()
 W, H = map(int, a.size.split("x")); FPS = a.fps; END = round(a.end * FPS); AB.W, AB.H = W, H
 ws = [w for w in json.load(open(a.words))["words"] if w.get("type", "word") == "word"]; total = END / FPS; caps = []  # audio_event entries ([chuckles], [sighs]) are not words
 for k, w in enumerate(ws):
     x = "".join(c for c in w["text"] if c.isalnum() or c in "'-:").upper().strip("'"); t1 = ws[k + 1]["start"] if k + 1 < len(ws) else total
-    x = x; caps.append((max(0, w["start"] - .03), min(t1, max(w["end"] + .3, w["start"] + .35)) - .03, x))
+    x = "#@$%!" if x.startswith("FREAK") else x; caps.append((max(0, w["start"] - .03), min(t1, max(w["end"] + .3, w["start"] + .35)) - .03, x))
 caps[0] = (0.0,) + caps[0][1:]; hits = lambda x: [c[0] for c in caps if c[2] == x]
 if a.mux:
     v = a.out[:-4] + "_v.wav"; subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.voice, "-ar", "44100", "-t", f"{total:.3f}", v], check=True)
@@ -26,8 +26,8 @@ if a.mux:
     build_audio(v, None, total, sfx, a.out[:-4] + "_a.wav")
     if not a.music:  # TikTok version: narrator and effects only
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.mux, "-i", a.out[:-4] + "_a.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-t", f"{total:.3f}", "-movflags", "+faststart", a.out], check=True); print("muxed, no music", a.out); sys.exit()
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.mux, "-i", a.out[:-4] + "_a.wav", "-stream_loop", "-1", "-i", a.music, "-filter_complex", f"[2:a]volume=0.70,atrim=0:{total}[m];[1:a][m]amix=2:duration=first:normalize=0,volume=0.9,alimiter=limit=0.94:level=0[a]", "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-t", f"{total:.3f}", "-movflags", "+faststart", a.out], check=True); print("muxed", a.out); sys.exit()
-src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../blender/quit1_shots.py")).read(); T0 = sorted((float(t), n) for n, t in re.findall(r'shot\("(\w+)", ([\d.]+)', src)); YS = lambda s: Y.get(s.split("_")[0], Y.get(re.sub(r"(?<=\d)[b-e]$", "", s.split("_")[0]), .72))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.mux, "-i", a.out[:-4] + "_a.wav", "-stream_loop", "-1", "-i", a.music, "-filter_complex", f"[2:a]volume=0.70,atrim=0:{a.musicend or total}{f",afade=t=out:st={a.musicend - .05}:d=.05" if a.musicend else ""}[m];[1:a][m]amix=2:duration=first:normalize=0,volume=0.9,alimiter=limit=0.94:level=0[a]", "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-t", f"{total:.3f}", "-movflags", "+faststart", a.out], check=True); print("muxed", a.out); sys.exit()
+src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../blender/" + a.shots)).read(); T0 = sorted((float(t), n) for n, t in re.findall(r'shot\("(\w+)", ([\d.]+)', src)); YS = lambda s: Y.get(s.split("_")[0], Y.get(re.sub(r"(?<=\d)[b-e]$", "", s.split("_")[0]), .72))
 k, n = map(int, a.part.split("/")); f0, f1 = k * END // n, (k + 1) * END // n; cache = {}; sz = W / 1080
 dec = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{max(0, (f0 - a.start) / FPS - .004):.4f}", "-i", a.film, "-frames:v", str(f1 - f0), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE) if a.film else None
 enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "15", "-g", "60", "-pix_fmt", "yuv420p", "-threads", "2", a.out], stdin=subprocess.PIPE); last = bytes(W * H * 3)
