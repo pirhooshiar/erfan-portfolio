@@ -238,7 +238,7 @@ def _(t, T):  # her half goes up over her head: the only red thing in the dark
     lamps(TX, 0, 9); X["key"] = 1.3; r = sk(TX, 4, 0, t, do(t, dict(aL=(60, -10, 0)), (.12, "pose", dict(aL=(158, 6, 0), head=(-12, 0, 0)))), [(0, "worried"), (.5, "smile")], b=False, lv=0); p = held(r, t); sparkle(p, t, 5, 1.2, 3, .9); push(t, T, (TX + .7, -6.6, 4.4), (TX + .6, -5.9, 4.5), (TX, 4, 5.2), 29, fstop=6)
 @shot("l06_seeit", 102.98, "town", NN)
 def _(t, T):  # from the roof, past his cape: one small red light
-    lamps(TX, 0, 9); r = sk(TX - 3.2, -11, 0, t, dict(aL=(158, 6, 0), head=(-16, 0, 0)), "smile", b=False, lv=0); p = held(r, t, 3.0); sparkle(p, t, 5, 2.4, 3, 1.4); nroof(t, 180, do(t, dict(HG, head=(12, 0, 0))), lv=5); push(t, T, (TX + 3.2, NRY - 12.4, NRZ + 8.4), (TX + 3.0, NRY - 11.4, NRZ + 8.0), (TX - 1.7, -15, 7.6), 30, fstop=11)
+    lamps(TX, 0, 9); r = sk(TX + 2.6, -2, 0, t, dict(aL=(158, 6, 0), head=(-16, 0, 0)), "smile", b=False, lv=0); p = held(r, t, 3.0); sparkle(p, t, 5, 2.4, 3, 1.4); nroof(t, 180, do(t, dict(HG, head=(12, 0, 0))), lv=5); push(t, T, (TX + 1.6, NRY - 10.4, NRZ + 9.8), (TX + 1.5, NRY - 9.6, NRZ + 9.5), (TX + .8, -2, 6.2), 38, fstop=14)
 @shot("l07_weaker", 104.20, "town", NN)
 def _(t, T):  # the smoke round him thins out
     k = 1 - ez((t - .5) / .9); X["key"] = 1.2; r = nroof(t, -6, do(t, dict(HG, aR=(88, -30, 0), head=(14, 6, 0)), (1.0, "pose", dict(head=(18, 4, 0), lean=(8, 0, 0)))), [(0, "sad"), (.9, "sad+tear")], lv=max(.001, 7 * k), cloak=k > .5); h = r.hand("R"); heart((h.x + .1, h.y - .35, h.z + .5), .1, 0, 1.5, l=False); push(t, T, (TX - .4, NRY - 10.4, NRZ + 4.4), (TX - .4, NRY - 9.7, NRZ + 4.4), (TX - .5, NRY, NRZ + 4.6), 29, fstop=5)
