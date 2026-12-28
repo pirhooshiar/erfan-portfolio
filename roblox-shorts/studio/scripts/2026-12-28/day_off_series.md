@@ -4,18 +4,20 @@ Pass: any of the five passes 3,500 views (3x our normal) at 48 h. Fail: none doe
 Also write down at 48 h: % stayed, % watched, subs per 1,000 views (short Day Off: 72.9 %, about 67 %, 30).
 Voice: Adam, story recipe, one take. Status: scripts written, waiting for the owner's OK before any animation.
 
+**Title rule (owner, Dec 28): every title starts with "In This World,".**
+
 ## THIS WEEK (owner, Dec 28): two videos a day, one of them a new cut of I Quit every day, no GPU spending
 The owner's test: does any version blow up? The five new scripts below WAIT; nothing is animated.
 Each cut has another opening and another loop, made from scenes we already have, all about 60 to 66 s.
 - Mon Dec 28: Villain Part 2 (about 12:40 PM ET) + the short Day Off (posted that morning)
-- Tue Dec 29: The Listener + cut v2. Title: My Boss Won't Give Me ONE Day Off 😭🎬
-- Wed Dec 30: cut v3. Title: I'm 34 and I Play a KID in These Videos 😩🎬 (+ second video open)
-- Thu Dec 31: cut v4. Title: Wait… Are They FILMING Me Right Now?! 😳🎥 (+ second video open)
+- Tue Dec 29: The Listener. Title: In This World, Never Look Behind You in the Dark 👂😁 + cut v2. Title: In This World, I Can't Get ONE Day Off 😭🎬
+- Wed Dec 30: cut v3. Title: In This World, I'm 34 and I Play a KID 😩🎬 (+ second video open)
+- Thu Dec 31: cut v4. Title: In This World, They Never Stop FILMING Me 😳🎥 (+ second video open)
 - Fri Jan 1: the full 2:07 beep version (+ second video open)
 Write down at 48 h for each: views, % stayed, % watched, subs. The opening is the main thing that changes, so % stayed says which opening is best.
 Known risk: a small channel in our research posted one idea 4 times and got 1.4K to 3.3K each, so the openings and titles must really differ.
 
-## 1. Title: They Gave My Job to a MOP 🧹😭
+## 1. Title: In This World, a MOP Took My Job 🧹😭
 Pinned comment: Who's the better actor, me or the mop? 🧹
 
 Why is the mop wearing my hoodie?! No. No! Turn the music off. Who put the mop on my X?
@@ -38,7 +40,7 @@ So hit that button. Not for him! For me!
 Okay. Tomorrow's a new day. I'm going to walk in there, I'm going to put on my hoodie, and I'm going to take my job back.
 Morning, Carl. Wait.
 
-## 2. Title: PLEASE Stop Commenting 😭 (My Boss Reads Them All)
+## 2. Title: In This World, Your Comments Come TRUE 😭
 Pinned comment: What should happen to him next? (sorry in advance) 👇
 
 Stop commenting! I'm serious. Turn the music off. Do you know what happens when you type something down there?
@@ -58,7 +60,7 @@ It said, "Make the sandwich chase him."
 Who wrote that?! Which one of you wrote that?! It's behind me right now! It has legs! Why does it have [BEEP] legs?!
 Okay. Okay! New rule. If you have to type something, type something nice. Type "nap." Type "pillow." Just please, whatever you do,
 
-## 3. Title: The Monster Is Actually My Best Friend 👂😭
+## 3. Title: In This World, the Monster Is My Best Friend 👂😭
 Crossover with The Listener (post it after that one).
 Pinned comment: Should Greg get to be the good guy once? YES or NO 👇
 
@@ -79,7 +81,7 @@ So listen. If you see Greg in a video, don't scream. Just say, "Hi, Greg." It wo
 And subscribe. Because my boss said if we get enough, Greg gets a night light.
 Okay. We're back on. Lights off. Greg, get in position. I'm going to do my scared face. Everybody ready? And…
 
-## 4. Title: I Found TOMORROW'S Script… 📄😨
+## 4. Title: In This World, I Found TOMORROW'S Script 📄😨
 Pinned comment: Would you read the last page? YES or NO 👇
 
 Don't say anything. Everything I say is on this page. Music off. "Music off." See?! It's right here!
@@ -103,7 +105,7 @@ Hold on. The words just changed. Now it says, "They did it."
 We beat it! It says I'm finally free to say whatever I want! And the very last line says, "Then he starts again from the top."
 What does that mean, from the top?
 
-## 5. Title: I Had to Play BOTH Teams 💙💗😭 (Boys vs Girls)
+## 5. Title: In This World, I Play BOTH Teams 💙💗😭 (Boys vs Girls)
 Pinned comment: He needs to know. Boys or girls? 💙💗
 
 Boys, you lost! Girls, you also lost! Because I'm both of you! Turn the music off.
