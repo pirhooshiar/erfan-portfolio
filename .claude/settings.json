@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Higgsfield__balance",
+      "mcp__Higgsfield__gpu_my",
+      "mcp__Higgsfield__gpu_rent",
+      "mcp__Higgsfield__gpu_rental",
+      "mcp__Higgsfield__gpu_rental_exec",
+      "mcp__Higgsfield__gpu_rental_stop",
+      "mcp__Higgsfield__media_upload",
+      "mcp__Higgsfield__media_confirm"
+    ]
+  }
+}
