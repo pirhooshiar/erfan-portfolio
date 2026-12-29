@@ -50,5 +50,35 @@ def apply(r, style, tip=None, cols=None):
             row([s * 76, s * 86], 1.2, -.20, .32, 1.22, 1.17, .10, -.03)
             for a, e, L, w in ((78, -.10, 1.28, .34), (68, .0, 1.33, .36), (58, .10, 1.38, .36), (48, .20, 1.42, .34), (38, .30, 1.44, .32)): lock([P(s * 3, 1.32, 1.16), P(s * a * .42, 1.12, L + .20), P(s * a * .86, e + .62, L + .14), P(s * (a + 4), e + .16, L + .02), P(s * (a + 12), e, 1.26) + V((s * .13, -.04, .04))], w, .09, sharp=1.8)
             lock([P(s * 4, 1.42, 1.18), P(s * 30, 1.25, 1.50), P(s * 70, .85, 1.52), P(s * 88, .42, 1.40) + V((s * .05, 0, 0))], .44, .09)
+    if style == "fluffy":  # a round, full, fluffy cut: soft pieces fall from the crown on every side, a full fringe to the brows
+        cap(.55, .02, -.40); row(R_(86, 274, 13), 1.2, -.46, .38, 1.20, 1.15, .06, -.05); row(R_(78, 282, 13), 1.28, -.08, .40, 1.32, 1.27, .08, -.03, jit=.09); row(R_(74, 286, 17), 1.44, .22, .42, 1.40, 1.36, .13, -.02, jit=.16)
+        for s in (-1, 1): row([s * 74, s * 85], 1.2, -.16, .32, 1.24, 1.18, .06, -.04)
+        row(R_(-66, 66, 11), 1.32, .13, .32, 1.27, 1.21, .04, -.02, a0=lambda a: a * .5 + 14, jit=.05, streaks=(3, 8) if tip else ()); row(R_(-72, 72, 14), 1.46, .28, .36, 1.34, 1.28, .07, -.01, a0=lambda a: a * .5 + 20, jit=.10, streaks=(7,) if tip else ()); [lock([P(q, 1.4, 1.2), P(q, 1.2, 1.36), P(q + 14, .9, 1.46), P(q + 26, .62, 1.46)], .30, .07) for q in R_(-160, 180, 38)]
+    if style == "swept":  # swept up and over to one side: a high quiff in front, spiky ends
+        cap(.66, .02, -.40); row(R_(88, 272, 13), 1.2, -.44, .36, 1.16, 1.12, .06, -.05); row(R_(84, 276, 15), 1.28, -.04, .40, 1.24, 1.21, .08, -.02)
+        for s in (-1, 1): row([s * 72, s * 82], 1.1, -.10, .30, 1.17, 1.13, .04, -.03)
+        for lay in (0, 1):  # spiky pieces from the hairline: up, then over to one side, every tip on its own
+            for i, a in enumerate(R_(-66 + 8 * lay, 64, 13)):
+                b = P(a, .56 + .24 * lay, 1.08); h = .26 + .10 * lay + g.uniform(-.05, .10); x = -.18 - .10 * lay + g.uniform(-.10, .06); lock([b, b + V((.05, -.16, .10)), b + V((x * .3, -.16, h)), b + V((x, -.04, h + .12)), b + V((x * 1.9, .06, h + .10 + g.uniform(-.06, .12)))], .30, .09, streak=1.0 if tip and (lay, i) in ((0, 3), (1, 6)) else 0, sharp=1.35)
+        for i, a in enumerate(R_(-140, 200, 26)): b = P(a, .98 + .2 * (i % 2), 1.12); d = V((b.x - .1, b.y - HC.y + .1, 0)); lock([b, b + d * .10 + V((-.04, 0, .16)), b + d * .28 + V((-.12, .03, .28)), b + d * .5 + V((-.24, .08, .32 + g.uniform(-.06, .08)))], .34, .09, streak=1.0 if tip and i == 9 else 0, sharp=1.35)
+    def bangs(e=.16): row(R_(-62, 62, 10), 1.3, e, .30, 1.25, 1.19, .02, -.01, a0=lambda a: a * .55, jit=.02); row([-70, 70], 1.25, -.02, .28, 1.25, 1.19, .02, -.02); row(R_(-54, 54, 18), 1.4, .50, .38, 1.33, 1.27, .03, 0, a0=lambda a: a * .4, jit=.04)
+    def tail(b, d, w=.40, n=6, L=1.0):  # a bunch of hair that leaves the head at b, arcs out along d and falls
+        d = V(d); u = V((-d.y, d.x, 0)).normalized() if abs(d.x) + abs(d.y) > .01 else V((1, 0, 0))
+        for i in range(n): k = (i - (n - 1) / 2) / n; lock([b + u * k * .2, b + d * .5 + u * k * .5 + V((0, 0, .34)), b + d * 1.15 + u * k * .8 + V((0, 0, .1)), b + d * 1.2 + u * k * .9 + V((0, 0, -.65 * L)), b + d * (.95 + .12 * (i % 2)) + u * k * 1.1 + V((0, 0, (-1.25 - .14 * (i % 3)) * L))], w, .12, N=20, tips=.95, sharp=2.3)
+        lock([b + u * -.17, b + d * .06 + V((0, 0, .15)), b + u * .17], .17, .1, streak=1.0, sharp=9); lock([b + u * -.17, b + d * .06 + V((0, 0, -.13)), b + u * .17], .17, .1, streak=1.0, sharp=9)
+    if style == "hightail":  # full bangs, side pieces, a high ponytail
+        cap(.55, -.05, -.42); [lock([P(a, -.44, 1.10), P(a, .0, 1.17), P(a, .6, 1.21), P(180, 1.1, 1.16)], .42, .09, sharp=6) for a in R_(96, 264, 12)]; row(R_(-90, 270, 30), 1.4, .75, .46, 1.22, 1.2, .0, 0); bangs()
+        for s in (-1, 1): lock([P(s * 70, 1.0, 1.18), P(s * 80, .5, 1.27), P(s * 80, -.1, 1.2), P(s * 76, -.5, 1.18), P(s * 74, -.75, 1.2) + V((0, 0, -.14))], .28, .08, tips=.9, sharp=2.2)
+        tail(P(180, .98, 1.16), (0, .62, 0))
+    if style == "pigtails":  # full bangs and two high pigtails
+        cap(.55, -.05, -.42); [lock([P(a, -.44, 1.10), P(a, .0, 1.17), P(a, .6, 1.21), P(100 if a < 180 else 260, 1.0, 1.16)], .42, .09, sharp=6) for a in R_(96, 264, 12)]; row(R_(-90, 270, 30), 1.4, .75, .46, 1.22, 1.2, .0, 0); bangs()
+        for s in (-1, 1): lock([P(s * 70, 1.0, 1.18), P(s * 80, .5, 1.26), P(s * 80, -.1, 1.19), P(s * 76, -.5, 1.18)], .26, .08, tips=.9, sharp=2.2); tail(P(s * 98, .74, 1.17), (s * .56, .12, 0), .36, 6, .95)
+    if style == "longbangs":  # long loose hair, full bangs, front pieces over the shoulders
+        cap(.55, -.05, -.5)
+        for lay, (L, zend, w) in enumerate(((1.15, 3.0, .40), (1.24, 3.3, .42), (1.32, 3.7, .42))):
+            for a in R_(98 + 4 * lay, 262 - 4 * lay, 13): p = P(a, -.35, L); wv = .10 * (1 if g.random() < .5 else -1); z = zend + g.uniform(-.12, .12); y = max(p.y, .5); lock([P(a, 1.25, L - .04), P(a, .75, L + .08), P(a, .1, L + .05), V((p.x * 1.06 + wv, y + .10, 4.25)), V((p.x * 1.12 - wv, y + .16, (4.1 + z) / 2)), V((p.x * 1.2 + wv, y + .24, z))], w, .08, N=20, tips=.95, sharp=2.4)
+        for s in (-1, 1):
+            for a, z, L in ((84, 3.72, 1.18), (74, 3.86, 1.22)): p = P(s * a, -.2, L); lock([P(s * a, 1.2, L), P(s * a, .7, L + .1), P(s * a, .1, L + .06), p, V((p.x + s * .10, p.y - .10, z + .25)), V((p.x + s * .02, p.y - .16, z))], .32, .08, N=18, tips=.95, sharp=2.2)
+        row(R_(-90, 270, 30), 1.42, .7, .48, 1.32, 1.31, .02, 0); bangs()
     me = bpy.data.meshes.new("rhair"); me.from_pydata([tuple(v) for v in VS], [], FS); m = cast.mat("rhair_" + r.who + style, vcol=True, rough=.78); me.materials.append(m); me.polygons.foreach_set("use_smooth", [True] * len(FS)); ca = me.color_attributes.new("Col", "FLOAT_COLOR", "POINT"); ca.data.foreach_set("color", [x for c in CO for x in c])
     o = bpy.data.objects.new("rhair", me); cast.sc.collection.objects.link(o); o.visible_shadow = False; cast.hang(o, r.hairp, PV); r.objs.append(o); r.hair.hide_render = r.hair.hide_viewport = True; r.objs.remove(r.hair) if r.hair in r.objs else None; r.cap.hide_render = True; r.hair = o
