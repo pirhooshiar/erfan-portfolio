@@ -57,8 +57,12 @@ def cyl(a, b, r0, r1, m, n=14, parent=None, wob=0, seg=1, seed=0):  # tapered tu
         t = j / seg; c = a.lerp(b, t) + (s * noise.noise((t * 2.2, seed, 0)) + u * noise.noise((t * 2.2, seed, 9))) * wob
         for i in range(n): q = 2 * math.pi * i / n; r = (r0 + (r1 - r0) * t) * (1 + .1 * (wob > 0) * math.sin(q * 3 + t * 3)); vs.append(c + s * math.cos(q) * r + u * math.sin(q) * r)
     fs = [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(seg) for i in range(n)] + [tuple(range(n))[::-1], tuple(seg * n + i for i in range(n))]; return mesh(vs, fs, m, True, parent=parent)
+def prim(kind, a, b):  # a unit ball without bpy.ops (every operator call updates the whole scene: with thousands of objects that is minutes)
+    import bmesh
+    bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=a, radius=1) if kind == "ico" else bmesh.ops.create_uvsphere(bm, u_segments=a, v_segments=b, radius=1)
+    me = bpy.data.meshes.new(kind); bm.to_mesh(me); bm.free(); o = bpy.data.objects.new("Icosphere" if kind == "ico" else "Sphere", me); bpy.context.scene.collection.objects.link(o); return o
 def blob(c, r, m, seed=0, parent=None, amp=.28, sub=3):
-    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=sub, radius=1, location=c); o = bpy.context.object; link(o); r = V(r) if hasattr(r, "__len__") else V((r,) * 3)
+    o = prim("ico", sub, 0); o.location = c; link(o); r = V(r) if hasattr(r, "__len__") else V((r,) * 3)
     for v in o.data.vertices: n = v.co.normalized(); v.co = V((n.x * r.x, n.y * r.y, n.z * r.z)) * (1 + amp * noise.noise(n * 2.3 + V((seed, 0, 0))) + amp * .5 * noise.noise(n * 6 + V((seed, 5, 0))))
     o.data.polygons.foreach_set("use_smooth", [True] * len(o.data.polygons)); o.data.materials.append(m)
     if parent: o.parent = parent

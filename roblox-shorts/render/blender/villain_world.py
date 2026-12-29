@@ -71,7 +71,7 @@ def repaint(r, fn, tag):
             if not os.path.exists(dst): fn(Image.open(src).convert("RGB"), part, "fblr"[i]).save(dst)
             n.image = bpy.data.images.load(dst)
 def _sphere(loc, s, m, seg=20):
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=seg, ring_count=seg // 2 + 2, radius=1, location=loc); o = bpy.context.object; o.scale = s if hasattr(s, "__len__") else (s,) * 3; o.data.materials.append(m); o.data.polygons.foreach_set("use_smooth", [True] * len(o.data.polygons)); return o
+    o = F.prim("uv", seg, seg // 2 + 2); o.location = loc; o.scale = s if hasattr(s, "__len__") else (s,) * 3; o.data.materials.append(m); o.data.polygons.foreach_set("use_smooth", [True] * len(o.data.polygons)); return o
 def cape_mesh(col, fly=0.0, length=2.5, w=.96, name="cape", collar=None):
     """a cape in character space: hangs from the shoulders down the back (fly 1 = streaming straight back, for runners)"""
     N, K = 10, 12; vs = []; m = cast.mat(name, col, rough=.8, glow=.06)
