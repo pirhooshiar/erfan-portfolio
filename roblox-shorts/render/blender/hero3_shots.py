@@ -3,7 +3,7 @@
 exec(compile(open(PART2).read(), PART2, "exec"), globals()); OLD1 = OLD; SHOTS.clear(); CUTS.clear()
 def old(name, t0, new, d=0.0): o = OLD1[name]; SHOTS.append(dict(name=new, t0=t0, set=o["set"], mood=o["mood"], f=Old_(o["f"], d)))
 FACES["skye"] = FACES["skye"] + TK("determined", "smile", "sad", "neutral"); FACES["bmilo"] = FACES["bmilo"] + TK("shout"); FACES["dustin"] = FACES["dustin"] + TK("sad", "determined") + ("sad+tear", "scared", "neutral+blink"); FACES["hmilo"] = MF; FACES["vmom"] = FACES["vmom"] + ("shout",)
-HELP.update(hero=("skye",), atglass=("skye", "dustin"), onroof=("bmilo",), nroof=("bmilo",))
+HELP.update(pair=("bmilo", "dustin"), face_off=("bmilo", "skye"), face_off2=("bmilo", "skye"), hero=("skye",), atglass=("skye", "dustin"), onroof=("bmilo",), nroof=("bmilo",))
 def EACH(a):
     if 37.70 <= a < 39.80: nightcity()
 def cal_(t, T, n, prev, sx=1): calendar(t, n, prev); push(t, T, (KX2 + .8 * sx, -13.5, 7.4), (KX2 + .6 * sx, -12.7, 7.4), (KX2, 5, 7.6), 23, fstop=9, hit=[(.36, .06)])

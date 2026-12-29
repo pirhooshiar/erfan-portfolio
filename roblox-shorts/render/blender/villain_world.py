@@ -707,7 +707,7 @@ def act(who, x, y, rot, t, pose=None, face="neutral", z=0, scale=None, live=True
     if "+" not in k:
         w = X.get("abs", t); c1 = (w + len(who) * .37) % 2.9; c2 = (w * .61 + len(who) * .83) % 3.1
         if c1 > 2.78 and k + "+blink" in r.faces: k += "+blink"  # blinks run on the film clock, not the shot's (or everyone would blink at the same moment of every shot)
-        elif c2 > 2.74 and k + "+l" in r.faces: k += "+l" if int(w * .61 / 3.1 + len(who)) % 2 else "+r"  # a glance aside (0.6 s), for the faces that have one
+        elif c2 > 2.74 and k + "+l" in r.faces: q_ = k + ("+l" if int(w * .61 / 3.1 + len(who)) % 2 else "+r"); k = q_ if q_ in r.faces else k  # a glance aside (0.6 s), for the faces that have one
     r.face(k); return r
 def wk(who, x, y, rot, t, s=0, face="smile", rate=1.7, amp=24, arms=18, z=0, scale=None, wear=(), **k): return act(who, x, y, rot, t, walk(t + s, rate, amp, arms, 2, **k), face, z=z, scale=scale, live=False, wear=wear)
 def rn(who, x, y, rot, t, s=0, face="shout", rate=2.8, z=0, scale=None, wear=(), dust=True, **k):
