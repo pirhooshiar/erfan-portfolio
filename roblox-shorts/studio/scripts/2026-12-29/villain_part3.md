@@ -58,4 +58,4 @@ Part 4 starts with the order he gives. DOOMSDAY; he picks wrong. Part 5: Skye al
 
 ## Opening and look (owner, Dec 29)
 Part 2 kept only 60.7 %, and it opened on a small, dark figure. Part 3's first frame: Milo's face BIG and bright, eyes glowing, a giant kneeling right behind him. Part 2 ends on "because", so the two lines join.
-Hair: hair_roblox.py (Roblox-shop style: thin pointed pieces, matte, painted strands). Milo = dark shaggy with purple streaks, Skye = long, black into water blue, Dustin = blond curtain cut. The rest of the town gets the same style in other colours.
+Hair: hair_ugc.py (avatar-shop style: thin strands, flicked ends). Milo = messy black with thin purple streaks, Skye = long layered black into blue with curtain bangs, Dustin = wavy brown middle part. The rest of the town gets the same style in other colours.
