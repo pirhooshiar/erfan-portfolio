@@ -140,3 +140,10 @@ Title: In This World, Everyone Gets a SUPERPOWER at 10 🎂⚡ (He's 34)
 Opens "In this world, everyone gets a superpower when they're 10. Nope, nope. Turn it off." Only that first line and one birthday shot are new (quit5.py); the voice matches the old take (205 vs 203 Hz).
 Middle: birthday and cake, the power to talk to pigeons, the mop, Carl, one day off, then the old ending. No sneeze anywhere. Loops from "Morning, Carl."
 Pinned comment: What power would you want at 10? 👇
+
+## After the power version (owner, Dec 29: fix the opening, use other parts of the scenes)
+Power version at 6 h: 665 engaged views, 62.9 % stayed, 0:51 of 1:13 watched (70 %), 29 likes, +33 subs. The opening lost to v1 (72.5 %).
+Rule: open on HIS face, already in trouble, in the first frame. No crowd shot first.
+- Wed Dec 30, MUSIC cut (1:13). Opens "I said stop the [beep] music!"; ends "...and stop the music." Title: In This World, He's DONE Being in These Videos 🤬🎬. Pin: Would you let him go home? YES or NO 👇
+- Thu Dec 31, DOOR cut (1:08). Opens "The door is painted on the [beep] wall!"; ends "It's painted on." Title: In This World, There's NO Way Out 🚪😭. Pin: Would you help him escape? YES or NO 👇
+- v2, v3 and v4 are spares.
