@@ -134,3 +134,9 @@ And I said, "Guys. Guys! No!" And Carl said, "Ready. Set."
 | v4, opens "Wait, Carl, why is the lamp on?" | | | | | | |
 Studio's own "typical" range for us: 1.0K to 1.3K. Differences inside it mean nothing.
 Read every version at 24 h so they compare fairly.
+
+## THE POWER VERSION (owner's idea, Dec 29; 1:13)
+Title: In This World, Everyone Gets a SUPERPOWER at 10 🎂⚡ (He's 34)
+Opens "In this world, everyone gets a superpower when they're 10. Nope, nope. Turn it off." Only that first line and one birthday shot are new (quit5.py); the voice matches the old take (205 vs 203 Hz).
+Middle: birthday and cake, the power to talk to pigeons, the mop, Carl, one day off, then the old ending. No sneeze anywhere. Loops from "Morning, Carl."
+Pinned comment: What power would you want at 10? 👇
