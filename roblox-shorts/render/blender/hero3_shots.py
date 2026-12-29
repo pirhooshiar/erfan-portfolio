@@ -9,14 +9,15 @@ def EACH(a):
 def cal_(t, T, n, prev, sx=1): calendar(t, n, prev); push(t, T, (KX2 + .8 * sx, -13.5, 7.4), (KX2 + .6 * sx, -12.7, 7.4), (KX2, 5, 7.6), 23, fstop=9, hit=[(.36, .06)])
 def says(e, a, b, rest=None): return talk(e) if a - .04 <= X["abs"] <= b + .06 else (rest or e)
 def hand(r, s="R", dy=-.35, dz=.5): h = r.hand(s); return (h.x + (.1 if s == "R" else -.05), h.y + dy, h.z + dz)
-def eyeglow(r, k=1.0): [at(X[n], hp(r, (sx * .2, -.66, 4.72)), (0, 0, 0), max(.001, k)) for n, sx in (("eyeL", 1), ("eyeR", -1))] if "eyeL" in X else None
+def eyeglow(r, k=1.0):  # his eyes burn purple: two small lights sit on the painted eyes
+    for n, sx in (("eyeL", 1), ("eyeR", -1)): use(n); p = hp(r, (sx * .185, -.635, 4.72)); at(X[n], tuple(p), tuple(math.degrees(q) for q in r.head.matrix_world.to_euler()), max(.001, k))
 WY = 60.0  # the wall stands across the end of the street
 ARMS = dict(aL=(8, 14, 0), aR=(8, 14, 0))
 # ================================================================= the giants listen to him (0 - 8.54)
 @shot("a01_giants", 0.0, "vision")
 def _(t, T):  # frame one: his face, big and bright; a giant behind him goes down on one knee
-    X["key"] = 1.9; X["rimk"] = 1.5; giant(VX + .6, RY_ + 17, 0, t, s=1.5, kneel=ez((t - .42) / .6), which="g1", head=(16, 0, 0)); march(3 + .2 * t, y0=0); onroof(t, 3, do(t, dict(ARMS, head=(2, 0, 0)), (.5, "pose", dict(head=(-3, 0, 4)))), talk("determined"), b=False, lv=5)
-    push(t, T, (VX + .3, RY_ - 5.2, RZ + 4.0), (VX + .2, RY_ - 4.7, RZ + 4.0), (VX + .1, RY_, RZ + 4.85), 25, fstop=11, hit=[(.95, .14)], tr=1)
+    X["key"] = 1.9; X["rimk"] = 1.5; giant(VX + .6, RY_ + 17, 0, t, s=1.5, kneel=ez((t - .42) / .6), which="g1", head=(16, 0, 0)); march(3 + .2 * t, y0=0); r = onroof(t, 3, do(t, dict(ARMS, head=(2, 0, 0)), (.5, "pose", dict(head=(-3, 0, 4)))), talk("determined"), b=False, lv=5)
+    eyeglow(r, 1.15); push(t, T, (VX + .3, RY_ - 5.2, RZ + 4.0), (VX + .2, RY_ - 4.7, RZ + 4.0), (VX + .1, RY_, RZ + 4.85), 25, fstop=11, hit=[(.95, .14)], tr=1)
 @shot("a02_listen", 1.56, "vision")
 def _(t, T):  # every one of them, on one knee, in front of one kid
     kneelall(t, -.6, y0=-50, walked=0); X["key"] = 1.2; X["wind"] = 24; mi(VX, 4, 180, t, dict(ARMS, head=(-10, 0, 0)), lv=7, b=False, cloak=True); push(t, T, (VX + 1.8, -13, 4.2), (VX + 1.6, -12, 4.4), (VX, 24, 7.4), 23, fstop=11)
@@ -24,7 +25,7 @@ def _(t, T):  # every one of them, on one knee, in front of one kid
 def _(t, T): folk(t, VX, -14, 0, "scared", (.0, "tremble"), (.4, "cower"), sp=.66, head=-16); act("vmom", VX, -11.2, 0, t, do(t, dict(head=(-20, 0, 0)), (.5, "flinch")), "scared"); push(t, T, (VX + 1.0, -26.6, 7.4), (VX + .9, -26.0, 7.3), (VX, -13, 3.9), 27, fstop=9)
 @shot("a04_me", 3.76, "vision")
 def _(t, T):  # that's me
-    s = 1.18; X["key"] = 1.8; march(4 + .2 * t, y0=-14); onroof(t, 0, do(t, dict(ARMS, head=(14, 0, 0)), (.12, "pose", dict(head=(-2, 0, 0))), (s, "nod", dict(a=5))), [(0, talk("determined")), (s + .1, "grin")], b=dict(k=.62, age=t - s) if t > s else False, lv=6); push(t, T, (VX + .3, RY_ - 7.4, RZ + 4.6), (VX + .3, RY_ - 6.7, RZ + 4.6), (VX, RY_, RZ + 5.1), 28, fstop=7, hit=[(s, .09)])
+    s = 1.18; X["key"] = 1.8; march(4 + .2 * t, y0=-14); r = onroof(t, 0, do(t, dict(ARMS, head=(14, 0, 0)), (.12, "pose", dict(head=(-2, 0, 0))), (s, "nod", dict(a=5))), [(0, talk("determined")), (s + .1, "grin")], b=dict(k=.62, age=t - s) if t > s else False, lv=6); eyeglow(r); push(t, T, (VX + .3, RY_ - 7.4, RZ + 4.6), (VX + .3, RY_ - 6.7, RZ + 4.6), (VX, RY_, RZ + 5.1), 28, fstop=7, hit=[(s, .09)])
 @shot("a05_hundred", 5.34, "vision")
 def _(t, T): march(t + 3, y0=-46); push(t, T, (VX - 3, -44, 13), (VX - 2.6, -42, 12.6), (VX, 60, 17), 24, fstop=11)
 @shot("a06_bank", 6.06, "vision")
@@ -267,7 +268,7 @@ def _(t, T):  # one step back
     s = 1.1; k = ez((t - s) / .45); NIGHTRED(.6); X["key"] = 1.3; bigwall(TX, WY); mi(TX + 2.2, 4, 172, t, ARMS, "determined", b=False, lv=3 + 2 * k); X["wind"] = 20; sk(TX - .9, 12 + 1.6 * k, 0, t, do(t, {}, (s, "flinch", dict(up=54, out=8)), (s + .5, "tremble")), [(0, "sad"), (s, "scared")], b=False, lv=.001); push(t, T, (TX + 1.2, -4.4, 4.9), (TX + 1.1, -3.8, 4.9), (TX - .1, 11, 4.5), 29, fstop=11)
 @shot("n08_strong", 124.74, "town", "duel")
 def _(t, T):  # he has never been this strong
-    s = .2; g = ez((t - s) / .5); NIGHTRED(.55 + .3 * g); X["rimk"] = 1.8; X["key"] = 1.25; X["wind"] = 44 * g; lamps(TX, 0, 9); mi(TX, 8, 0, t, do(t, dict(ARMS, head=(12, 0, 0)), (s, "pose", dict(aL=(40, 56, 0), aR=(40, 56, 0), head=(-8, 0, 0)))), [(0, "sad"), (s, "shout"), (1.2, "determined")], z=1.6 * g, b=False, lv=3 + 4 * g, pop=t - s if t > s else 9.0, cloak=False); burst((TX, 7.4, 3), t - s, 14, 5, 2.4, False); embers((TX, 11, 1), t, 3.0); push(t, T, (TX + .9, -3.4, 3.4), (TX + .8, -2.6, 3.5), (TX, 8, 6.2), 25, fstop=9, hit=[(s, .2)])
+    s = .2; g = ez((t - s) / .5); NIGHTRED(.55 + .3 * g); X["rimk"] = 1.8; X["key"] = 1.25; X["wind"] = 44 * g; lamps(TX, 0, 9); r = mi(TX, 8, 0, t, do(t, dict(ARMS, head=(12, 0, 0)), (s, "pose", dict(aL=(40, 56, 0), aR=(40, 56, 0), head=(-8, 0, 0)))), [(0, "sad"), (s, "shout"), (1.2, "determined")], z=1.6 * g, b=False, lv=3 + 4 * g, pop=t - s if t > s else 9.0, cloak=False); burst((TX, 7.4, 3), t - s, 14, 5, 2.4, False); embers((TX, 11, 1), t, 3.0); eyeglow(r, 1.3 * g); push(t, T, (TX + .9, -3.4, 3.4), (TX + .8, -2.6, 3.5), (TX, 8, 6.2), 25, fstop=9, hit=[(s, .2)])
 # ================================================================= one day (127.06 - 142.98)
 @shot("o01_one", 127.06, "cal")
 def _(t, T): cal_(t, T, 1, 2)
@@ -295,7 +296,7 @@ def _(t, T):  # Dustin steps up beside him
 def _(t, T): X["key"] = 1.75; kneelall(5, 0, y0=-20, walked=0); onroof(t, 0, dict(HG, head=(3, 0, 0)), [(0, "neutral"), (.9, "determined")], b=False, lv=7); dd(VX - 2.3, RY_ - .9, 30, t, dict(aL=(4, 5, 0), aR=(4, 5, 0), lean=(0, 0, -5), head=(0, 22, 0)), says("sly", 139.9, 141.2), z=RZ, b=False, lv=1.0); push(t, T, (VX - 1.0, RY_ - 8.0, RZ + 4.6), (VX - 1.0, RY_ - 7.4, RZ + 4.6), (VX - 1.05, RY_, RZ + 4.6), 30, fstop=8)
 @shot("p04_said", 141.30, "vision")
 def _(t, T):  # his face, bigger and bigger. He opens his mouth
-    X["key"] = 1.9; X["rimk"] = 1.6; X["wind"] = 30; giant(VX + .6, RY_ + 17, 0, t, s=1.5, kneel=1, head=(10, 0, 0)); kneelall(5, 0, y0=-6, walked=0); onroof(t, 0, do(t, dict(HG, head=(6, 0, 0)), (.3, "pose", dict(head=(-3, 0, 0)))), [(0, "determined"), (.55, "determined~2"), (.8, "determined~1"), (1.18, "determined~3")], b=False, lv=4); push(t, T, (VX + .3, RY_ - 7.2, RZ + 4.3), (VX + .1, RY_ - 5.2, RZ + 4.3), (VX, RY_, RZ + 4.8), 27, fstop=7, tr=1)
+    X["key"] = 1.9; X["rimk"] = 1.6; X["wind"] = 30; giant(VX + .6, RY_ + 17, 0, t, s=1.5, kneel=1, head=(10, 0, 0)); kneelall(5, 0, y0=-6, walked=0); r = onroof(t, 0, do(t, dict(HG, head=(6, 0, 0)), (.3, "pose", dict(head=(-3, 0, 0)))), [(0, "determined"), (.55, "determined~2"), (.8, "determined~1"), (1.18, "determined~3")], b=False, lv=4); eyeglow(r, 1.15 * ez(t / .4)); push(t, T, (VX + .3, RY_ - 7.2, RZ + 4.3), (VX + .1, RY_ - 5.2, RZ + 4.3), (VX, RY_, RZ + 4.8), 27, fstop=7, tr=1)
 # ================================================================= second angles, on word starts
 subshot("a03b_scariest", 2.90, z=1.35, az=12); subshot("b04b_screams", 13.46, z=1.3, az=-12); subshot("c01b_why", 17.24, z=1.3, az=-14); subshot("c02b_ten", 19.68, z=1.25, az=-14); subshot("c02c_ten", 20.88, z=1.0, az=14); subshot("c05b_showed", 25.08, z=1.35, az=-10); subshot("c10b_remembered", 30.12, z=1.15, az=-16)
 subshot("d01b_always", 32.62, z=1.15, az=14); subshot("d03b_somebody", 35.28, z=1.25, az=-10); subshot("d04b_warmhands", 36.86, z=1.2, az=14); subshot("d11b_nobody", 44.88, z=1.15, az=-16); subshot("e02b_sun", 50.30, z=1.3, az=10); subshot("e04b_fire", 53.44, z=1.25, az=-14); subshot("f03b_safe", 57.26, z=1.3, az=-12)
