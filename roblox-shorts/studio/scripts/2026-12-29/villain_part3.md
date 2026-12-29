@@ -1,7 +1,7 @@
 # Title: In This World, I Burned the Only Thing Keeping Me GOOD 🔥💔
 Series "Ranked Villain", Part 3 (owner asked for it Dec 29; days 60 to 0). Voice: Adam, story recipe, one take, over 2 minutes. No part number in the title, and the opening works for people who never saw Parts 1 and 2. DRAFT, waiting for the owner's OK. Pinned comment: Team Milo or Team Skye? 👇
 
-The giants only listen to the scariest person alive. And right now, that's me.
+In this world, the giants only listen to the scariest person alive. And right now, that's me.
 A hundred of them. Taller than the bank. And they get here in sixty days.
 My name's Milo. I used to be the number one hero. Now I'm the number one villain. I get stronger every time somebody screams.
 And the guy who did this to me is my best friend.
@@ -55,3 +55,7 @@ Part 2 ends "I needed you to become this, because"; the first line here finishes
 When they were ten Dustin warned everybody and they laughed at that, too. So the giants are partly everybody's fault.
 ## Next
 Part 4 starts with the order he gives. DOOMSDAY; he picks wrong. Part 5: Skye alone, and the one word that reaches him (sorry). Nobody dies.
+
+## Opening and look (owner, Dec 29)
+Part 2 kept only 60.7 %, and it opened on a small, dark figure. Part 3's first frame: Milo's face BIG and bright, eyes glowing, a giant kneeling right behind him. Part 2 ends on "because", so the two lines join.
+Hair: hair_roblox.py (Roblox-shop style: thin pointed pieces, matte, painted strands). Milo = dark shaggy with purple streaks, Skye = long, black into water blue, Dustin = blond curtain cut. The rest of the town gets the same style in other colours.
