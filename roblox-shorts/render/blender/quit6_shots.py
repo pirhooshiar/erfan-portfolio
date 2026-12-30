@@ -1,6 +1,6 @@
 # One Day Off, "stuck in your phone": the shots on the clock of the voice (50.7 s). The x-shots are the generated kitchen clip (the frames here are only a stand-in).
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(VWF)), "quit2_shots.py")).read(), "quit2_shots.py", "exec")); OLD2 = {s["name"]: s for s in SHOTS}; SHOTS.clear(); CUTS.clear(); BEEPS[:] = BP6; HELP["glassme"] = ("otis",)
-def old2(n, t0, new, d=0.0): o = OLD2[n]; SHOTS.append(dict(name=new, t0=t0, set=o["set"], mood=o["mood"], f=(lambda t, T, f=o["f"]: f(t + d, T + d))))
+def old2(n, t0, new, d=0.0): o = OLD2[n]; SHOTS.append(dict(name=new, t0=t0, set=o["set"], mood=o["mood"], f=(lambda t, T, f=o["f"]: me and f(t + d, T + d))))
 GY = -3.2  # the glass; he stands behind it
 def glass(k1=0.0, k2=0.0, at_=(.3, 5.2)):
     if k1 > 0: at(use("crack1"), (A0 + at_[0], GY - .02, at_[1]), (0, 0, 0), k1)

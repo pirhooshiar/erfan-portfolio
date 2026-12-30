@@ -19,6 +19,10 @@ if a.shots.startswith("listener"):  # The Listener (--shots listener1_shots.py):
     PUNCH = {"SMILING": .05, "RUN": .05, "BIGGER": .05, "THING": .06, "39": .06, "BECAUSE": .05}
     Y = {k: float(v) for g in ".86: a01 a02 e02 e02b f05 l05 c04b d02 e03 e04 b08 n04 n05 n06 n07 g09 i03 i06 i12 k06 l01 l02 m05 b06; .9: f05b a05 b04 g06b j01 j02 j03 j05 k02 k04 k05 m07; .92: j04 j07; .1: b05; .64: n08".split("; ") for v, ks in [g.split(": ")] for k in ks.split()}  # LISTENER_Y (filled from the contact sheets: .72 unless a face sits there)
     a.end = 134.0 if a.end == 127.2 else a.end
+if a.shots.startswith("quit6"):  # stuck in your phone
+    KEY = {k: GOLD for k in "WORLD PHONE KID 34 NINE SKY THUMB GLASS CRACKED TABLE REAL BIG BURGER BITE NAPKIN DAY FOUR KITCHEN LIGHT CARL BOSS BACK SUBSCRIBE BUTTON ONE UNLOCKED".split()}
+    KEY.update({k: RED for k in "NO SWIPE STUCK FOAM SET EAT ACTION WAIT #@$%!".split()}); KEY.update({k: ICE for k in "CRIED SURPRISED PLEASE".split()}); PUNCH = {"#@$%!": .06, "THUMB": .06, "CRACKED": .06, "CARL": .06, "SUBSCRIBE": .05, "SET": .04}
+    Y = {"x0f": .84, "g01": .84, "h02": .89, "h04": .89, "e01": .84, "c02": .80, "f04": .60, "f04b": .82, "h04b": .66, "f02": .80}
 W, H = map(int, a.size.split("x")); FPS = a.fps; END = round(a.end * FPS); AB.W, AB.H = W, H
 ws = [w for w in json.load(open(a.words))["words"] if w.get("type", "word") == "word"]; total = END / FPS; caps = []  # audio_event entries ([chuckles], [sighs]) are not words
 for k, w in enumerate(ws):

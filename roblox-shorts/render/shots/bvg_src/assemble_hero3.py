@@ -14,7 +14,7 @@ KEY.update({"VILLAIN": RED, "SCARIEST": RED, "SCREAMS": RED, "SCREAMED": RED, "B
 SOFT = [(0, 4.8, "ONE"), (5.3, 6.9, "ONE"), (12, 32, "ONE"), (43.5, 45, "HANDS"), (98, 100, "HANDS"), (134, 134.5, "ONE"), (0, 13, "ALL"), (110.5, 112.2, "ALL")]
 PART3 = 1e9  # the end card is off: the last word runs into the first line, and a card over Dustin's face would break the loop
 PUNCH = {"BOOM": .08, "VILLAIN": .04, "KNEE": .05, "PICK": .05, "HERO": .05, "BURNED": .05, "SUN": .04}
-Y = {}
+Y = {"f03": .84, "f03b": .84, "h08": .45, "o02": .82, "o05": .84, "c04": .82, "k05": .82, "m04": .80}
 ap = argparse.ArgumentParser(); [ap.add_argument("--" + k) for k in ("film", "voice", "words", "music", "out", "mux", "sfx", "over")]; ap.add_argument("--part", default="0/1"); ap.add_argument("--start", type=int, default=0); ap.add_argument("--fps", type=int, default=60); ap.add_argument("--size", default="1080x1920"); ap.add_argument("--end", type=float, default=142.98); a = ap.parse_args()
 W, H = map(int, a.size.split("x")); FPS = a.fps; END = round(a.end * FPS); AB.W, AB.H = W, H
 ws = [w for w in json.load(open(a.words))["words"] if w.get("type", "word") == "word"]; total = END / FPS; caps = []  # audio_event entries ([chuckles], [sighs]) are not words

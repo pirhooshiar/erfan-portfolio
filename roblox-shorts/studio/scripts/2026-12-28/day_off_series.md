@@ -147,3 +147,29 @@ Rule: open on HIS face, already in trouble, in the first frame. No crowd shot fi
 - Wed Dec 30, MUSIC cut (1:08). Opens "In this world..." and cuts straight to "I said stop the [beep] music!" (owner, Dec 29: it got into it too fast); ends "Morning, Carl." Title: In This World, He's DONE Being in These Videos 🤬🎬. Pin: Would you let him go home? YES or NO 👇
 - Thu Dec 31, DOOR cut (1:08). Opens "The door is painted on the [beep] wall!"; ends "It's painted on." Title: In This World, There's NO Way Out 🚪😭. Pin: Would you help him escape? YES or NO 👇
 - v2, v3 and v4 are spares.
+
+## PHONE version (Dec 30): "stuck in your phone" (0:51)
+
+New middle and new hook (owner, Dec 29). He bangs on the inside of your screen, breaks the glass, falls out onto a real kitchen table, eats a real burger, gets four seconds of day off. Then "action": the kitchen is a set, the light is Carl, the burger was foam. Ends on your thumb, right before the first line.
+Files: quit6.py, quit6_shots.py (Blender, 60 fps), kitchen clip generated once (8 s, 56 credits), mixed by render/shots/bvg_src/mix_phone.py, then assemble_quit.py --shots quit6_shots.py --end 51.48 --musicend 0.95.
+Title: In This World, I'm STUCK Inside Your Phone 📱😭
+Pin: Would you let him out? YES or NO 👇
+Easter eggs: the shop signs, the wall of ideas behind the boss (pigeon talk, glowing door), the burger on the plate really has the bite in it.
+
+Script:
+[calm, storyteller] In this world... [panicked, shouting] no, no, no! Don't swipe! Don't swipe! I'm stuck in your freaking phone!
+[out of breath] Hi. I'm the kid from the "In this world" videos. I'm thirty-four. And nobody told me I live in a phone!
+Nine years, I thought that was the sky. [shouting] It's your thumb!
+[determined] So I hit the glass. And I hit it again. And it cracked!
+[amazed] And I fell out. onto a kitchen table. A real one!
+[excited] Everything's so big! Is that a burger? That's a real burger! The ones at work are freaking foam!
+[emotional] I took one bite, and I cried.
+[happy, relieved] There's no tape on the floor. Nobody's telling me to look surprised. So I laid down on a napkin, and I thought, "This is it. This is my day off."
+[flat] It was four seconds long.
+[whispering] Because then I heard it. "Aaand, action!"
+[suspicious] I looked up at the kitchen light. That's not a light. [shouting] That's Carl!
+[angry] It's a set?! The kitchen's a set?! Then what did I eat?!
+[quietly] It was foam. I ate half of it.
+[tired] And my boss picked me up with two fingers, and she put me right back in the phone.
+[pleading] So listen. You see that button? Subscribe. She said if enough of you do it, she'll leave the phone unlocked for one day. That's all I want! One freaking day!
+[nervous] Just please, whatever you do, don't... [scared] wait. What are you doing with your thumb?
