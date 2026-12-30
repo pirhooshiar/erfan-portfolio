@@ -818,7 +818,8 @@ def film(shots_file, END, out="out/villain"):
     HELP = G.get("HELP", {}); FACES = G.get("FACES", {})
     def flat(c): return [y for x in c for y in (flat(x) if isinstance(x, (tuple, frozenset)) else [x])]
     def who(c): return {x for x in flat(c.co_consts) if isinstance(x, str) and x in cast.CAST} | {w for n_ in c.co_names for w in HELP.get(n_, ())} | {w for q in c.co_consts if hasattr(q, "co_consts") for w in who(q)}
-    NEED = set().union(*(who(s["src"].__code__) for s in {id(j[0]): j[0] for j in jobs}.values()))
+    whof = lambda f: who(f.__code__).union(*(whof(q) for q in f.__defaults__ or () if hasattr(q, "__code__")))  # (a shot borrowed from another film carries it as a default argument)
+    NEED = set().union(*(whof(s["src"]) for s in {id(j[0]): j[0] for j in jobs}.values()))
     for w in cast.CAST:
         if w not in NEED: continue
         r = cast.make(sc, w, tuple(dict.fromkeys(("neutral",) + tuple(FACES.get(w, DEFAULT_FACES))))); dress(r); R[w] = r
