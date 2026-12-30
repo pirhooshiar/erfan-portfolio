@@ -81,7 +81,7 @@ def build_props():
     hand(col("wfist"), 15, 3.4, True, 2); [hand(col(f"warm{k}"), 6.5, 1.0, False, 5 + k) for k in range(3)]
     e = col("rubble"); st = rough(M("#c89a68", var=.15), 3, .8); [box((r * C(a), r * SN(a), .4), (g.uniform(1, 3.2),) * 3, st, rot=(g.uniform(-1, 1), g.uniform(-1, 1), a), bevel=.15, parent=e) for a, r in [(tau * i / 26 + g.uniform(-.1, .1), g.uniform(7.2, 10.5)) for i in range(26)]]
     e = col("dust"); [link(o) for o in ()]; X["dustm"] = powers.soft("#fff0d8", "#e8c088", .25, 2.2, .34); [(lambda o: (link(o), setattr(o, "location", (r * C(a), r * SN(a), g.uniform(.5, 4)))))(powers._soft(powers._obj("d", *powers._cloud(g.uniform(1.6, 3.4), k), X["dustm"], e))) for k, (a, r) in enumerate([(tau * i / 22, g.uniform(9, 14)) for i in range(22)])]
-    for q in ("fireL", "fireR"): e = col(q); powers._fire(e, (0, 0, -.5), 1.5)
+    for q in ("fireL", "fireR"): e = col(q); powers._fire(e, (0, 0, -.5), 1.5); [link(o) for o in e.children_recursive]
     e = col("splint"); cyl((0, 0, -.1), (.1, 0, .75), .1, .03, M("#ffc04a", emit=5, fogon=False), 6, e); link(VW._sphere((0, 0, .1), (.3, .3, .3), powers.soft("#ffe08a", "#ffb030", 1.2, 2.6, .5), 16)).parent = e
     # the Lumberjack: iron boxes, a slit of light, a saw for a hand
     e = col("jack"); ir = rough(M("#8a96aa", metal=.45, rough=.4, var=.12), 4, .3); dk = rough(M("#5c6678", metal=.45, rough=.5, var=.12), 4, .3); rd = M("#d8402e", var=.08); ey = M("#ff7a2a", emit=6, fogon=False); ed = M("#e6ecf4", metal=.9, rough=.2, var=.04)
