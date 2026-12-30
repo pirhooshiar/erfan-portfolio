@@ -23,6 +23,10 @@ if a.shots.startswith("quit6"):  # stuck in your phone
     KEY = {k: GOLD for k in "WORLD PHONE KID 34 NINE SKY THUMB GLASS CRACKED TABLE REAL BIG BURGER BITE NAPKIN DAY FOUR KITCHEN LIGHT CARL BOSS BACK SUBSCRIBE BUTTON ONE UNLOCKED".split()}
     KEY.update({k: RED for k in "NO SWIPE STUCK FOAM SET EAT ACTION WAIT #@$%!".split()}); KEY.update({k: ICE for k in "CRIED SURPRISED PLEASE".split()}); PUNCH = {"#@$%!": .06, "THUMB": .06, "CRACKED": .06, "CARL": .06, "SUBSCRIBE": .05, "SET": .04}
     Y = {"x0f": .84, "g01": .84, "h02": .89, "h04": .89, "e01": .84, "c02": .80, "f04": .60, "f04b": .82, "h04b": .66, "f02": .80}
+if a.shots.startswith("quit7"):  # I tried to escape your phone
+    KEY = {k: GOLD for k in "WORLD PHONE KID 34 NINE SKY THUMB GLASS CRACKED JUMPED MATTRESSES SAME 41 DOOR BOSS'S LIVE VACATION BEACH CARL EPISODE LAMP SUBSCRIBE BUTTON ONE CHAIR NORMAL".split()}
+    KEY.update({k: RED for k in "NO SWIPE STUCK PAINTED ALIVE SICK WAIT FILMING OFF #@$%!".split()}); KEY.update({k: ICE for k in "PLEASE WHERE THUMBS".split()}); PUNCH = {"#@$%!": .06, "THUMB": .06, "CRACKED": .06, "PAINTED": .06, "ALIVE": .06, "41": .05, "SUBSCRIBE": .05}
+    Y = {"h02": .89, "c02": .80, "y04": .80, "m01x": .84, "m05": .86, "n02": .86, "o05": .84, "s07": .84, "n03": .84}
 W, H = map(int, a.size.split("x")); FPS = a.fps; END = round(a.end * FPS); AB.W, AB.H = W, H
 ws = [w for w in json.load(open(a.words))["words"] if w.get("type", "word") == "word"]; total = END / FPS; caps = []  # audio_event entries ([chuckles], [sighs]) are not words
 for k, w in enumerate(ws):
@@ -37,7 +41,10 @@ if a.mux:
     if not a.music:  # TikTok version: narrator and effects only
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.mux, "-i", a.out[:-4] + "_a.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-t", f"{total:.3f}", "-movflags", "+faststart", a.out], check=True); print("muxed, no music", a.out); sys.exit()
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.mux, "-i", a.out[:-4] + "_a.wav", "-stream_loop", "-1", "-i", a.music, "-filter_complex", f"[2:a]volume=0.70,atrim=0:{a.musicend or total}{f",afade=t=out:st={a.musicend - .05}:d=0.05" if a.musicend else ""}[m];[1:a][m]amix=2:duration=first:normalize=0,volume=0.9,alimiter=limit=0.94:level=0[a]", "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-t", f"{total:.3f}", "-movflags", "+faststart", a.out], check=True); print("muxed", a.out); sys.exit()
-src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../blender/" + a.shots)).read(); T0 = sorted((float(t), n) for n, t in re.findall(r'shot\("(\w+)", ([\d.]+)', src)); YS = lambda s: Y.get(s.split("_")[0], Y.get(re.sub(r"(?<=\d)[b-e]$", "", s.split("_")[0]), .72))
+src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../blender/" + a.shots)).read(); T0 = sorted((float(t), n) for n, t in re.findall(r'shot\("(\w+)", ([\d.]+)', src))
+if a.shots.startswith("quit7"):  # (its shots are borrowed ones: ask the film itself)
+    T0 = sorted((float(m[1]), m[2]) for m in re.finditer(r"^\s*([\d.]+)\s+[\d.]+\s+(\w+)\s+\w+ \w+$", subprocess.run([sys.executable, "quit7.py", "--list"], cwd=os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../blender"), capture_output=True, text=True, check=True).stdout, re.M)); assert len(T0) == 50, len(T0)
+YS = lambda s: Y.get(s.split("_")[0], Y.get(re.sub(r"(?<=\d)[b-e]$", "", s.split("_")[0]), .72))
 k, n = map(int, a.part.split("/")); f0, f1 = k * END // n, (k + 1) * END // n; cache = {}; sz = W / 1080
 dec = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{max(0, (f0 - a.start) / FPS - .004):.4f}", "-i", a.film, "-frames:v", str(f1 - f0), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE) if a.film else None
 enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "15", "-g", "60", "-pix_fmt", "yuv420p", "-threads", "2", a.out], stdin=subprocess.PIPE); last = bytes(W * H * 3)

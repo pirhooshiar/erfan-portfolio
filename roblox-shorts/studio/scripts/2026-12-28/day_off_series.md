@@ -132,6 +132,7 @@ And I said, "Guys. Guys! No!" And Carl said, "Ready. Set."
 | v2, opens "You know what I want?" | | | | | | |
 | v3, opens "Hi, I'm the kid from..." | | | | | | |
 | v4, opens "Wait, Carl, why is the lamp on?" | | | | | | |
+| PHONE, kitchen middle (0:51) | 108 min | plateaued | **77.2 %** | 0:29 = 57 % | | |
 Studio's own "typical" range for us: 1.0K to 1.3K. Differences inside it mean nothing.
 Read every version at 24 h so they compare fairly.
 
@@ -172,4 +173,31 @@ Nine years, I thought that was the sky. [shouting] It's your thumb!
 [quietly] It was foam. I ate half of it.
 [tired] And my boss picked me up with two fingers, and she put me right back in the phone.
 [pleading] So listen. You see that button? Subscribe. She said if enough of you do it, she'll leave the phone unlocked for one day. That's all I want! One freaking day!
+[nervous] Just please, whatever you do, don't... [scared] wait. What are you doing with your thumb?
+
+### Result and lesson (Dec 30)
+Best opening of the short versions (77.2 % stayed), weak middle (57 % watched; v1 held 80 %). Owner: people did not like leaving our world, and it got thin. Rule: keep this hook, stay inside our own sets, a new set and a new joke every few seconds.
+
+## ESCAPE version (Dec 30): "I tried to escape your phone" (0:54)
+Same hook. He breaks out and lands back in our studio: the mattresses, the painted door, the boss, the beach that is alive, everybody's sick, "it's an episode", Carl, the chair. Ends on your thumb.
+Files: quit7.py, quit7_shots.py (long-film scenes re-timed + 5 new shots), mix_phone.py ... quit7, assemble_quit.py --shots quit7_shots.py, quit7_sfx.txt.
+Title: In This World, I Tried to ESCAPE Your Phone 📱💥
+Caption: He broke out of your phone. He landed on the same mattresses. 😭 Subscribe so she turns the phone off for one day.
+#roblox #robloxstory #shorts #robloxshorts #robloxanimation #robloxfunny #robloxmemes #robloxfyp #funny #comedy #animation #storytime #dayoff #escape #trapped
+Pin: Where should he hide next? 👇
+
+Script:
+[calm, storyteller] In this world... [panicked, shouting] no, no, no! Don't swipe! Don't swipe! I'm stuck in your freaking phone!
+[out of breath] Hi. I'm the kid from the "In this world" videos. I'm thirty-four. And nobody told me I live in a phone!
+Nine years, I thought that was the sky. [shouting] It's your thumb!
+[determined] So I hit the glass. And I hit it again. And it cracked! [excited] And I jumped out!
+[deadpan] And I landed on the mattresses. [annoyed] The same freaking mattresses! They've thrown me in there forty-one times!
+[determined] So I ran for the door. [annoyed] It's painted on. The door is painted on the wall!
+[exasperated] So I marched into my boss's office. I said, "I live in a phone?!" [deadpan] And she said, "Where did you think you lived?"
+[annoyed] I said, "I need a vacation!" [cheerful] And she said, "Sure! The beach! In this world, the beach is alive." [shouting] No! No! A normal beach!
+[annoyed] So I said, "Fine! Then I'm sick." And she wrote that down, too. "In this world, everybody's sick."
+[exasperated] I can't even complain! Every time I complain, it's an episode!
+[suspicious] Wait. [whispers] Carl. Why is the lamp on? [shocked] Are we filming this?!
+[deadpan] Carl gave me a thumbs up.
+[pleading] So please. See that button? Subscribe. She said if enough of you do it, she'll turn the phone off for one day. I just want to sit in a freaking chair!
 [nervous] Just please, whatever you do, don't... [scared] wait. What are you doing with your thumb?
