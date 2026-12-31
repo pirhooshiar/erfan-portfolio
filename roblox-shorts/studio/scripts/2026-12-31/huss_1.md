@@ -1,4 +1,4 @@
-# Huss 1: he rips the picture open (about 25 seconds)
+# Huss 1: he rips the picture open (about 27 seconds)
 Title: In This World, They Found Me... 😱🚨
 Format: one kid (red HUSS hoodie, brown hair) talks to the viewer from his hideout. A new face every half second. Nobody else is ever shown: only sirens, red and blue light, a shaking door and a voice. Ends on an empty room and loops into "In this town".
 Sound: the old song under "In this town", the rip, then the new song from its quiet start, climbing to the end.
@@ -12,6 +12,9 @@ Huss: [pleading] So don't scroll! You're the only one who can see me!
 Huss: [whispering, scared] Wait... did you hear that?  
 Voice outside, never seen: [deep, shouting through a megaphone] HUSS! We know you're in there!  
 Huss: [screaming] They FOUND me? Already?  
-Huss: [panicking, fast] Okay, you didn't see me! Subscribe so I know you're on my side!  
+Huss: [panicking, fast] Okay, quick! Let's make this go VIRAL before New Year!  
+Huss: [excited, fast] Top liked comment, I'm turning it into a video January second!  
 Huss: [shouting] I gotta go! HUSS!  
 Voice outside, never seen: [deep, angry] He's gone. Quick, start it over again!  
+
+January 2nd: the top liked comment of this video becomes the next Huss video.

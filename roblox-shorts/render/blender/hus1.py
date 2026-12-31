@@ -2,4 +2,4 @@
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import hus_world, villain_world as VW
-VW.WT = []; VW.film(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hus1_shots.py"), END=25.14, out="out/hus1")
+VW.WT = []; VW.film(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hus1_shots.py"), END=27.52, out="out/hus1")
