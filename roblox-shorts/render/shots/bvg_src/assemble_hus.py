@@ -5,8 +5,10 @@ import argparse, json, math, os, re, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 H_ = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H_, os.path.join(H_, "../../blender")]
-ap = argparse.ArgumentParser(); [ap.add_argument("--" + k) for k in ("film", "voice", "words", "lines", "old", "new", "sting", "intro", "mux", "out")]; ap.add_argument("--part", default="0/1"); a = ap.parse_args(); W, H, FPS = 1080, 1920, 60
-src = open(os.path.join(H_, "../../blender/hus1_shots.py")).read(); T0 = {m[1]: float(m[2]) for m in re.finditer(r'\("([a-z]\d?_\w+)", ([\d.]+)', src)}; EF = float(re.search(r"END=([\d.]+)", open(os.path.join(H_, "../../blender/hus1.py")).read())[1]); END = round(EF * FPS); TOTAL = END / FPS
+ap = argparse.ArgumentParser(); [ap.add_argument("--" + k) for k in ("film", "voice", "words", "lines", "old", "new", "sting", "intro", "mux", "out")]; ap.add_argument("--cut", help="A,B: seconds taken out of the film; film, voice, words and lines come in already cut"); ap.add_argument("--card", default="HE'S MISSING|SUBSCRIBE TO FIND HIM"); ap.add_argument("--part", default="0/1"); a = ap.parse_args(); W, H, FPS = 1080, 1920, 60
+src = open(os.path.join(H_, "../../blender/hus1_shots.py")).read(); T0 = {m[1]: float(m[2]) for m in re.finditer(r'\("([a-z]\d?_\w+)", ([\d.]+)', src)}; EF = float(re.search(r"END=([\d.]+)", open(os.path.join(H_, "../../blender/hus1.py")).read())[1]); 
+if a.cut: A_, B_ = map(float, a.cut.split(",")); T0 = {k: v if v < A_ else max(A_, v - (B_ - A_)) for k, v in T0.items() if not A_ <= v < B_ - .05}; EF -= B_ - A_
+END = round(EF * FPS); TOTAL = END / FPS
 RIP, CLOSE = T0["b_rip"], TOTAL - .42; ORDER = sorted(T0.items(), key=lambda q: q[1]); SI0 = T0["i_wait"] + .55
 if a.mux:
     SR = 44100; N = int(TOTAL * SR); rd = lambda f, ss=0: np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-ss", str(ss), "-i", f, "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2); fit = lambda x: np.pad(x[:N], ((0, max(0, N - len(x))), (0, 0))); t = np.arange(N) / SR; rng = np.random.default_rng(4)
@@ -78,7 +80,7 @@ for f in range(f0, f1):
         u = (t - RIP) / .62; im = tear(im, last_town, .035 + .02 * math.sin(t * 90) if u < .16 else .04 + .96 * ((u - .16) / .84) ** 1.7)
     if shot in ("o_burst", "p_over") and t > T0["o_burst"] + .75 and t < CLOSE + .1:
         u = min(1, (t - T0["o_burst"] - .75) / .12)
-        for s, y, z, c in (("HE'S MISSING", 560, 124, "red"), ("SUBSCRIBE TO FIND HIM", 700, 84, "white")): q = cap(s, c, z=z); q = q.resize((round(W * (.7 + .3 * u)), round(220 * (.7 + .3 * u))), Image.LANCZOS) if u < 1 else q; im.paste(q, ((W - q.width) // 2, y - q.height // 2), q)
+        for s, y, z, c in ((a.card.split("|")[0], 560, 124, "red"), *((s_, 700 + 104 * i_, 84, "white") for i_, s_ in enumerate(a.card.split("|")[1:]))): q = cap(s, c, z=z); q = q.resize((round(W * (.7 + .3 * u)), round(220 * (.7 + .3 * u))), Image.LANCZOS) if u < 1 else q; im.paste(q, ((W - q.width) // 2, y - q.height // 2), q)
     if t >= CLOSE:
         if mode != "c": halves_c = None; mode = "c"
         im = tear(im, first, max(0, 1 - ((t - CLOSE) / (TOTAL - CLOSE - .03))) ** 1.6)
