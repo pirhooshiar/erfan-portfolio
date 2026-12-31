@@ -34,7 +34,7 @@ _s = subprocess.run([sys.executable, "sea1.py", "--list"], cwd=os.path.join(os.p
 T0 = sorted((float(m[1]), m[2], m[3]) for m in re.finditer(r"^\s*([\d.]+)\s+[\d.]+\s+(\w+)\s+\w+ (\w+)$", _s, re.M)); assert len(T0) > 60, len(T0)
 k, n = map(int, a.part.split("/")); f0, f1 = k * END // n, (k + 1) * END // n; cache = {}; sz = W / 1080
 dec = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{max(0, (f0 - a.start) / FPS - .004):.4f}", "-i", a.film, "-frames:v", str(f1 - f0), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE) if a.film else None
-enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "15", "-g", "60", "-pix_fmt", "yuv420p", "-threads", "2", a.out], stdin=subprocess.PIPE); last = bytes(W * H * 3)
+enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-g", "60", "-pix_fmt", "yuv420p", "-threads", "2", a.out], stdin=subprocess.PIPE); last = bytes(W * H * 3)
 for f in range(f0, f1):
     b = dec.stdout.read(W * H * 3) if dec else b""; last = b if len(b) == W * H * 3 else last; t = f / FPS; im = Image.frombytes("RGB", (W, H), last); o = f"{a.over}/f_{f:05d}.jpg"; im = Image.open(o).convert("RGB").resize((W, H)) if a.over and os.path.exists(o) else im; shot, md = [(s, m) for u, s, m in T0 if u <= t + 1e-6][-1]; z = 1.0; im = cine_look.grade(im, md, f)
     if dec and len(b) != W * H * 3: print("missing film frame", f)
