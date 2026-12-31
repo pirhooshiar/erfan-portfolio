@@ -24,16 +24,17 @@ def draw(kind, sk):
     base, *mods = kind.split("+"); base = base if base in FACES_ else dict(worried="scared", determined="angry", sly="annoyed").get(base, "neutral"); tk = "t" in mods; N = 1400; im = Image.new("RGB", (N, N), sk); d = ImageDraw.Draw(im); g = random.Random(base); J = lambda k=.004: g.uniform(-k, k); ox = .024 if "r" in mods else -.024 if "l" in mods else 0; P = lambda q: [(x * N, y * N) for x, y in q]
     def ink(q, w0, w1, w2=None):  # a pen line through points, its width at the start, the middle and the end
         c = _curve(q, 26); n = len(c); w2 = w1 if w2 is None else w2; ph = g.uniform(0, 6)
-        for i, (x, y) in enumerate(c): u = i / (n - 1); w = (w0 + (w1 - w0) * u * 2 if u < .5 else w1 + (w2 - w1) * (u * 2 - 1)) * (1 + .07 * math.sin(u * 9 + ph)); r = max(1.5, w * N / 2); d.ellipse((x * N - r, y * N - r, x * N + r, y * N + r), fill=K)
+        for i, (x, y) in enumerate(c): u = i / (n - 1); w = (w0 + (w1 - w0) * u * 2 if u < .5 else w1 + (w2 - w1) * (u * 2 - 1)) * (1 + .07 * math.sin(u * 9 + ph)); r = max(1.3, w * N / 2 * .66); d.ellipse((x * N - r, y * N - r, x * N + r, y * N + r), fill=K)
     def blob_(q, col): d.polygon(P(_curve(q, 12, True)), fill=col)
-    def ring(x, y, a, b, m, pu=.012, cut=None, thick=.020):  # one eye: the black shape is a little bigger, lower and rounder than the white one, so the line is uneven
+    def ring(x, y, a, b, m, pu=.012, cut=None, thick=.020):
+        thick *= .74; pu *= 1.15  # one eye: the black shape is a little bigger, lower and rounder than the white one, so the line is uneven
         el = lambda a, b, dx=0, dy=0, sq=1.0: [(x + dx + a * math.copysign(abs(math.cos(t)) ** sq, math.cos(t)), y + dy + b * math.copysign(abs(math.sin(t)) ** sq, math.sin(t))) for t in [2 * math.pi * i / 60 for i in range(60)]]
         ma = Image.new("L", (N, N), 0); e = ImageDraw.Draw(ma); e.polygon(P(el(a, b, sq=.92)), fill=255); bl = Image.new("L", (N, N), 0); ImageDraw.Draw(bl).polygon(P(el(a + thick * 1.05, b + thick, m * .003, .004, .94)), fill=255)
         if cut:  # the heavy lid: (height at the nose side, height at the outer side), 0 = top of the eye, 1 = bottom
             yi, yo = y - b + 2 * b * cut[0], y - b + 2 * b * cut[1]; q = P([(x - m * a * 1.6, yi), (x + m * a * 1.6, yo), (x + m * a * 1.6, 0), (x - m * a * 1.6, 0)]); e.polygon(q, fill=0); up = P([(x - m * a * 1.6, yi - .032), (x + m * a * 1.6, yo - .024), (x + m * a * 1.6, 0), (x - m * a * 1.6, 0)]); ImageDraw.Draw(bl).polygon(up, fill=0)
         im.paste(K, None, bl); wh = Image.new("RGB", (N, N), (240, 245, 248)); sh = ma.filter(ImageFilter.GaussianBlur(N * .016)).point(lambda v: 255 if v > 235 else int(v * .75 + 60)); wh = Image.composite(wh, Image.new("RGB", (N, N), (176, 192, 206)), sh); q = ImageDraw.Draw(wh); cy = y + (b * (cut[0] + cut[1]) * .42 if cut else 0); pu and q.ellipse((N * (x + ox - pu * 1.2), N * (cy - pu), N * (x + ox + pu * 1.2), N * (cy + pu)), fill=K); im.paste(wh, None, ma)
     def mouth(q, teeth=None, low=None, tongue=None, line=.016):  # the black hole with a pen line round it, teeth drawn as their own shapes
-        c = _curve(q, 10, True); ma = Image.new("L", (N, N), 0); ImageDraw.Draw(ma).polygon(P(c), fill=255); inn = Image.new("RGB", (N, N), K); e = ImageDraw.Draw(inn)
+        c = _curve(q, 60, True); line *= .8; ma = Image.new("L", (N, N), 0); ImageDraw.Draw(ma).polygon(P(c), fill=255); inn = Image.new("RGB", (N, N), K); e = ImageDraw.Draw(inn)
         if tongue: e.polygon(P(_curve(tongue, 10, True)), fill=(188, 96, 124))
         for t in (teeth, low):
             if t: e.polygon(P(_curve(t, 8, True)), fill=(238, 240, 242))
@@ -78,7 +79,7 @@ def draw(kind, sk):
     elif base == "sad": ink([(.440, .704), (.500, .668), (.572, .700)], .009, .018, .008); ink([(.478, .728), (.51, .722), (.54, .729)], .003, .008, .003)
     elif base == "confused": ink([(.455, .690), (.510, .680), (.560, .660), (.590, .668)], .010, .018, .006)
     else: mouth([(.470, .676), (.505, .660), (.545, .664), (.562, .682), (.520, .680), (.480, .690)], None, None, None, .007); base != "neutral" and ink([(.485, .712), (.515, .718), (.545, .710)], .003, .008, .003)
-    q = .72; im = im.filter(ImageFilter.GaussianBlur(.7)).crop((int(N * (.5 - q / 2)), int(N * (.535 - q / 2)), int(N * (.5 + q / 2)), int(N * (.535 + q / 2)))).resize((1024, 1024), Image.LANCZOS); a = np.asarray(im, np.float32); y = np.linspace(0, 1, 1024)[:, None, None]; return Image.fromarray(np.clip(a * (1 - .16 * np.clip((y - .55) / .45, 0, 1) ** 1.6), 0, 255).astype(np.uint8))  # the jaw falls into shade
+    qx, qy, cy = .63, .78, .500; return im.filter(ImageFilter.GaussianBlur(.6)).crop((int(N * (.5 - qx / 2)), int(N * (cy - qy / 2)), int(N * (.5 + qx / 2)), int(N * (cy + qy / 2)))).resize((1024, 1024), Image.LANCZOS)
 # ---------------------------------------------------------------- clothes: flat paint, soft light, no bumps
 _panel = cast.panel
 def panel(part, side, seed):
@@ -102,7 +103,7 @@ def panel(part, side, seed):
         for a, b, c in fit.get("bands", ()): R_(0, a, 1, b, hx(c))
         R_(0, .74, 1, .80, mul(base, .68)); R_(0, .80, 1, 1, hx(cast.LOOK["skin"]))
     else: R_(0, .84, 1, 1, hx(fit["shoe"])); R_(0, .84, 1, .855, mul(base, .5)); R_(0, .95, 1, 1, hx(fit.get("sole", "#f2efe8")))
-    a = np.asarray(im, np.float32); y = np.linspace(0, 1, s)[:, None, None]; x = np.abs(np.linspace(-1, 1, s))[None, :, None]; a = a * (1.0 - .26 * y) * (1 - .12 * x ** 3); Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(f); return f
+    a = np.asarray(im, np.float32); y = np.linspace(0, 1, s)[:, None, None]; x = np.abs(np.linspace(-1, 1, s))[None, :, None]; a = a * (1.08 - .46 * y ** 1.15) * (1 - .16 * x ** 4); Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(f); return f
 def icon(d, s, k, c):
     if k == "star": d.polygon([(s * (.5 + r * math.sin(i * math.pi / 5)), s * (.44 - r * math.cos(i * math.pi / 5))) for i in range(10) for r in [(.115, .048)[i % 2]]], fill=c)
     elif k == "stripes": [d.polygon([(s * (.325 - .02 * q), s * q), (s * (.675 + .02 * q), s * q), (s * (.676 + .02 * q), s * (q + .055)), (s * (.324 - .02 * q), s * (q + .055))], fill=c) for q in (.36, .48)]
@@ -111,40 +112,72 @@ def _ip(x, pts):
     for (a, p), (b, q) in zip(pts, pts[1:]):
         if a <= x <= b: return p + (q - p) * (x - a) / (b - a)
     return pts[-1][1]
-HEAD = 1.13  # the head is this much bigger than on our older films, and sits lower, into the shirt
+HEAD = 1.0; HE, HH_ = .50, .86  # the classic round-sided head: a drum with soft top and bottom edges, .62 as wide as the body
+def on_head(az, el, k=1.0): return cast.HC + V(cast.sup(az, el, HE, HH_)) * k
+def gauge(v):  # how many head-sizes from the middle a point is, whatever its direction
+    x, y, z = abs(v.x / cast.HW), abs(v.y / cast.HD), abs(v.z / cast.HH); return (((x ** (2 / HH_) + y ** (2 / HH_)) ** (HH_ / 2)) ** (2 / HE) + z ** (2 / HE)) ** (HE / 2)
 def finish(r):
     for q in (r.cap, getattr(r, "collar", None)):
         if q: q.hide_render = q.hide_viewport = True; q in r.objs and r.objs.remove(q)
-    r.neck.scale = (HEAD,) * 3; r.neck.location.z -= .06
-    bpy.ops.mesh.primitive_cylinder_add(radius=.42, depth=.30, location=(0, 0, 4.0), vertices=40); k = bpy.context.object; k.data.materials.append(cast.mat("neck_" + r.who, cast.LOOK["skin"], rough=.6)); [setattr(p, "use_smooth", True) for p in k.data.polygons]; cast.hang(k, r.body, (0, 0, 2)); r.objs.append(k)
+    me = r.head.data; n, k = 96, 48; off = r.head.location.copy()
+    if len(me.vertices) == n * (k + 1):
+        for j in range(k + 1):
+            for i in range(n): me.vertices[j * n + i].co = on_head(2 * math.pi * i / n, -math.pi / 2 + math.pi * j / k)
+        uv = me.uv_layers[0].data  # the face is painted from straight ahead
+        for l in me.loops: c = me.vertices[l.vertex_index].co - cast.HC; uv[l.index].uv = ((c.x / cast.HW + 1) / 2, (c.z / cast.HH + 1) / 2)
+        me.update()
+    for m in list(r.faces.values()) + [me.materials[1]]: b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Emission Strength"].default_value = .05; b.inputs["Roughness"].default_value = .8; b.inputs["Specular IOR Level"].default_value = .12
+    r.neck.scale = (HEAD,) * 3; r.neck.location.z -= .05
+    for o in r.objs:  # hard block edges and matte cloth
+        for md in o.modifiers:
+            if md.type == "BEVEL": md.width = .016; md.segments = 2
+        for m in getattr(o.data, "materials", ()) or ():
+            if m and m.use_nodes and o.name.split(".")[0] in ("torso", "arm", "leg"): b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Emission Strength"].default_value = .03; b.inputs["Roughness"].default_value = .85; b.inputs["Specular IOR Level"].default_value = .12
+    bpy.ops.mesh.primitive_cylinder_add(radius=.40, depth=.30, location=(0, 0, 3.98), vertices=40); k = bpy.context.object; k.data.materials.append(cast.mat("neck_" + r.who, cast.LOOK["skin"], rough=.8)); [setattr(p, "use_smooth", True) for p in k.data.polygons]; cast.hang(k, r.body, (0, 0, 2)); r.objs.append(k)
+STYLE = dict(  # hairline: (degrees from the nose, height); locks: (start az, tip az, tip height, width, lift, flick, start height)
+    crop=dict(line=[(0, .40), (14, .50), (38, .54), (54, .48), (57, .10), (62, -.10), (72, -.14), (80, .04), (100, .04), (108, -.34), (180, -.55)], th=.06),
+    shag=dict(line=[(0, .40), (52, .40), (60, .10), (65, -.10), (74, -.14), (82, .0), (100, .0), (108, -.42), (180, -.62)], th=.05),
+    spikes=dict(line=[(0, .50), (36, .54), (52, .50), (56, .10), (62, -.06), (70, -.10), (78, .06), (100, .06), (108, -.30), (180, -.50)], th=.06))
 def hair(r, cols, style="crop"):
-    if style == "locks":  # big overlapping locks with a wavy fringe
-        cine_look.hair(r, cols, seed=7, side=22); m = r.hair.data.materials[0].node_tree.nodes["Principled BSDF"]; m.inputs["Roughness"].default_value = .55; m.inputs["Emission Strength"].default_value = 0; return finish(r)
-    rnd = random.Random(style); HC = cast.HC; n, m = 420, 60; VS, FS, CO = [], [], []; H = [V(cast.lin(c)[:3]) for c in cols]; no = [rnd.random() for _ in range(n)]; no2 = [rnd.random() for _ in range(n // 7)]; nz = lambda a: (lambda q, u: no2[int(q) % 60] * (1 - u) + no2[(int(q) + 1) % 60] * u)(a / 6, a / 6 % 1)
-    line_ = dict(crop=[(0, .46), (10, .50), (26, .58), (40, .52), (48, .44), (52, .05), (58, -.20), (74, -.24), (80, .0), (96, .02), (106, -.30), (180, -.50)], spikes=[(0, .50), (30, .56), (44, .54), (50, .46), (54, .10), (60, -.10), (74, -.14), (80, .05), (96, .04), (106, -.30), (180, -.48)], shag=[(0, .30), (46, .30), (52, .05), (60, -.22), (76, -.30), (84, -.12), (98, -.12), (108, -.42), (180, -.62)])[style]
-    def rad(x, az, v):
-        fr = math.exp(-(x / 66) ** 2); lip = min(1, v / .05) ** .5; t = .055 + .075 * min(1, v / .3)
-        if style == "crop": t += .36 * math.exp(-((x + 8) / 62) ** 2) * math.exp(-((v - .46) / .34) ** 2) + .07 * v
-        elif style == "spikes": t += .12 * fr * math.exp(-((v - .45) / .4) ** 2) + .05 * v
-        else: t += .10 + .10 * math.exp(-((v - .5) / .35) ** 2) + .045 * abs(math.sin(math.radians(az * 5.5 + 150 * v))) * (1 - v ** 3)
-        return .99 + t * lip
-    sw = dict(crop=46, spikes=0, shag=70)[style]
+    """low, chunky hair: a tight dark shell with a cut hairline, then big folded locks that run from the parting and flick out at the tips"""
+    rnd = random.Random(style); U = rnd.uniform; H = [V(cast.lin(c)[:3]) for c in cols]; VS, FS, CO, SM = [], [], [], []; S = STYLE[style]; rd = math.radians; mix = lambda k: H[0].lerp(H[1], min(1, k * 2)) if k < .5 else H[1].lerp(H[2], min(1, k * 2 - 1))
+    n, m = 180, 16
     for i in range(n):
-        az = 360 * i / n; a = min(az, 360 - az); x = az if az < 180 else az - 360; e0 = _ip(a, line_)
-        if style == "shag" and a < 56: q = (x + 56) / 112; e0 = .50 - .17 * abs(math.sin(math.pi * (q * 3.2 + .15))) ** .7 - .10 * q
-        for j in range(m + 1):
-            v = j / m; el = e0 + (math.pi / 2 - e0) * v; s1 = nz(az + sw * v + 360); s2 = no[int(i + sw * v * n / 360) % n]; p = HC + V((0, .015, .02)) + V(cast.sup(math.radians(az), el, .5, .74)) * (rad(x, az, v) + (.030 * (s1 - .5) + .006 * (s2 - .5)) * min(1, v / .1) * (1 - v ** 6)); VS.append(p)
-            li = max(0, min(1, 0.0 + .26 * s1 + .20 * s2 + .50 * math.exp(-((v - (.40 + .08 * s1)) / .13) ** 2) * (.35 + .65 * s1))); CO.append((*(H[0].lerp(H[1], li * 2) if li < .5 else H[1].lerp(H[2], li * 2 - 1)), 1))
-    FS = [(i * (m + 1) + j, ((i + 1) % n) * (m + 1) + j, ((i + 1) % n) * (m + 1) + j + 1, i * (m + 1) + j + 1) for i in range(n) for j in range(m)]
-    def tuft(az, el, L, w, up, sd, bend=.0):  # a flat pointed lock that grows out of the shell
-        b0 = len(VS); q0 = HC + V(cast.sup(math.radians(az), el, .5, .74)) * (rad(az, az, max(.05, (el - .4) / 1.17)) - .05); o = (q0 - HC).normalized(); s = V((math.cos(math.radians(az)), math.sin(math.radians(az)), 0)); u_ = (o * (1 - up) + V((0, 0, 1)) * up).normalized()
-        for i in range(9):
-            u = i / 8; c = q0 + u_ * L * u + s * (sd * u * u) + V((0, 0, -bend * u * u)); k = w * (1 - u) ** .75 * (.8 + .5 * u)
-            for j in range(6): t = tau * j / 6; VS.append(c + s * math.cos(t) * k + o.cross(s).normalized() * math.sin(t) * k * .45); li = .12 + .45 * u * max(0, math.sin(t)); CO.append((*H[0].lerp(H[1], min(1, li * 1.6)), 1))
-        FS.extend((b0 + i * 6 + j, b0 + i * 6 + (j + 1) % 6, b0 + (i + 1) * 6 + (j + 1) % 6, b0 + (i + 1) * 6 + j) for i in range(8) for j in range(6))
-    tau = 2 * math.pi; U = rnd.uniform
-    if style == "spikes": [tuft(a + U(-6, 6), e + U(-.05, .05), U(.10, .20), U(.16, .22), .62, U(-.14, .14), 0) for e in (.72, .95, 1.2) for a in range(-56, 57, 16)] + [tuft(a, U(.9, 1.2), U(.2, .3), .13, .5, U(-.1, .1)) for a in range(70, 300, 26)]
-    me = bpy.data.meshes.new("thair"); me.from_pydata([tuple(v) for v in VS], [], FS); mt = cast.mat("thair_" + r.who, vcol=True, rough=.52); mt.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0; me.materials.append(mt); me.polygons.foreach_set("use_smooth", [True] * len(me.polygons)); ca = me.color_attributes.new("Col", "FLOAT_COLOR", "POINT"); ca.data.foreach_set("color", [x for c in CO for x in c])
+        az = 360 * i / n; a = min(az, 360 - az); e0 = _ip(a, S["line"])
+        for j in range(m + 1): v = j / m; VS.append(on_head(rd(az), e0 + (math.pi / 2 - e0) * v, 1.012 + S["th"] * min(1, v / .10) ** .6)); CO.append(mix(.02 + .16 * v))
+    for i in range(n):
+        for j in range(m): q = (i + 1) % n; FS.append((i * (m + 1) + j, q * (m + 1) + j, q * (m + 1) + j + 1, i * (m + 1) + j + 1)); SM.append(True)
+    def lock(a0, a1, e1, w, lift, flick=0.0, e0=1.30, tone=0.0, L=14, out=0.0, thick=.09, curl=0.0, lay=0.0):
+        """a folded strip along the head: a0 -> a1 around, e0 -> e1 down; it stands off the head by lift and its tip flicks out"""
+        P, KS = [], []; wrap = lambda q, k: cast.HC + (q - cast.HC) * (k / max(.05, gauge(q - cast.HC)))
+        for i in range(L + 1):
+            u = i / L; az = a0 + (a1 - a0) * u ** .8; el = e0 + (e1 - e0) * u ** 1.15; k = 1.03 + S["th"] + lay + lift * math.sin(math.pi * min(1, u * .92 + .08)) ** .8 - .05 * u + flick * max(0, (u - .66) / .34) ** 2.2; p = on_head(rd(az), el, k); p.z += curl * max(0, (u - .6) / .4) ** 2 + out * u ** 2; P.append(p); KS.append(gauge(p - cast.HC))
+        t0 = U(-.07, .07) + tone
+        rows = []
+        for i, p in enumerate(P):
+            u = i / L; T = (P[min(L, i + 1)] - P[max(0, i - 1)]).normalized(); N = (p - cast.HC); N = (N - T * N.dot(T)).normalized(); B = T.cross(N); ww = w * min(1, .35 + u / .30) * (1 - max(0, (u - .45) / .55) ** 1.7) + .002; tt = thick * (1 - u ** 2.2); rows.append([wrap(p + B * x * ww, KS[i] + z * tt) if not out else p + B * x * ww + N * z * tt for x, z in ((-1, -.7), (-.45, .75), (.35, 1.0), (1, -.7))])
+        for f, sh in ((0, -.08), (1, .10), (2, -.02)):  # three long facets, each its own tone, so the fold reads like the painted meshes
+            b0 = len(VS)
+            for i, q in enumerate(rows):
+                u = i / L; li = .26 + t0 + sh * .8 + .26 * math.exp(-((u - .42) / .20) ** 2) - .22 * max(0, u - .6)
+                for x in (q[f], q[f + 1]): VS.append(x); CO.append(mix(max(0, min(1, li))))
+            for i in range(L): FS.append((b0 + 2 * i, b0 + 2 * i + 1, b0 + 2 * i + 3, b0 + 2 * i + 2)); SM.append(True)
+    if style == "shag":  # parted a little off centre, a heavy fringe to one side, tips that flick out over the ears and behind
+        for q, (a1, e1, fl, cu) in enumerate(((180, -.50, .06, 0), (148, -.46, .10, 0), (212, -.46, .10, 0), (116, -.24, .20, .05), (244, -.24, .20, .05), (84, .0, .30, .09), (-84, .0, .30, .09))): lock(a1 * .9 + 18 * (abs(a1) > 100), a1, e1, .40, .07, fl, 1.36, curl=cu, thick=.05, lay=.012 * q)
+        for q, (a0, a1, e1, w, li, fl) in enumerate(((16, 66, .13, .27, .09, .16), (12, 45, .22, .29, .10, .05), (8, 25, .28, .28, .11, .04), (-14, -66, .13, .28, .09, .16), (-10, -44, .20, .31, .10, .05), (-5, -21, .26, .32, .11, .04), (2, 3, .34, .24, .10, .05))): lock(a0, a1, e1, w, li, fl, 1.42, thick=.055, lay=.05 + .035 * (q % 4), curl=.06 if abs(a1) > 60 else 0)
+    elif style == "crop":  # swept over to one side in broad waves, short and tight at the sides
+        for q, (a0, a1, e1, w, li, e0) in enumerate(((235, -48, .60, .34, .07, 1.05), (205, -24, .66, .40, .12, 1.10), (180, 6, .70, .42, .15, 1.15), (150, 36, .66, .40, .12, 1.10), (125, 60, .60, .32, .07, 1.05))): lock(a0 if a0 < 200 else a0 - 360, a1, e1, w, li, 0, e0, thick=.06, tone=.03 * (q % 2), lay=.01 * q)
+        for q, (a0, a1, e1, w, li) in enumerate(((60, 50, .50, .22, .07), (48, 28, .49, .30, .13), (30, 2, .47, .33, .16), (6, -26, .47, .33, .16), (-22, -50, .50, .28, .10))): lock(a0, a1, e1, w, li, .02, 1.22, thick=.065, tone=.03 * (q % 2), lay=.03 + .03 * q)
+    else:  # short upright chunks in rows
+        for e, k, w in ((.66, 9, .19), (.92, 8, .20), (1.16, 7, .21), (1.44, 4, .21)):
+            for i in range(k): a = (-60 + 120 * i / (k - 1) + (7 if e == .92 else 0)) if e < 1.0 else 360 * i / k + 17; lock(a, a + U(-14, 14), e + U(.0, .10), w, .02, .04, e - .04, out=U(.15, .22), thick=.15, L=8, tone=U(-.05, .08))
+        for i in range(8): a = 78 + 204 * i / 7; lock(a, a + U(-8, 8), .80, .20, .02, .05, .84, out=.13, thick=.12, L=8)
+    me = bpy.data.meshes.new("thair"); me.from_pydata([tuple(v) for v in VS], [], FS); mt = cast.mat("thair_" + r.who, vcol=True, rough=.46); b = mt.node_tree.nodes["Principled BSDF"]; b.inputs["Emission Strength"].default_value = .02; b.inputs["Specular IOR Level"].default_value = .35; me.materials.append(mt); me.polygons.foreach_set("use_smooth", SM); ca = me.color_attributes.new("Col", "FLOAT_COLOR", "POINT"); ca.data.foreach_set("color", [x for c in CO for x in (*c, 1)])
     o = bpy.data.objects.new("thair", me); cast.sc.collection.objects.link(o); cast.hang(o, r.hairp, (0, 0, 4.97)); r.objs.append(o)
     r.hair.hide_render = r.hair.hide_viewport = True; r.hair in r.objs and r.objs.remove(r.hair); r.hair = o; finish(r)
+_grade = cine_look.grade
+def grade(im, mood="toon", seed=0):  # clean game light: deeper darks, warm brights, strong colour; no glow, no grain, no dark corners
+    if mood != "toon": return _grade(im, mood, seed)
+    a = np.asarray(im, np.float32) / 255; l = (a @ np.array([.3, .59, .11], np.float32))[..., None]; a = np.clip(l + (a - l) * 1.02, 0, 1); c = a * a * (3 - 2 * a); a = a * .45 + c * .55; a = a * np.array([1.03, 1.0, .955], np.float32); return Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
+cine_look.grade = grade
 def on(): cast.block_face = face; cast.panel = panel

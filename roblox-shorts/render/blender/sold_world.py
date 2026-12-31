@@ -7,19 +7,25 @@ import hero2_world, film as F, cast, powers, villain_world as VW, cine_look, too
 from film import M, box, cyl, blob, mesh
 X = VW.X; tau = 2 * math.pi; C, SN = math.cos, math.sin
 def P_(skin, **fit): return dict(skin=skin, hair=("#1a1014", "#3a2a28", "#5a4640"), style="messy", cloth=fit["cloth"], cloth2=fit["cloth"], glow="#ffffff", glow2="#ffffff", legs=fit["legs"], fit=fit)
-cast.CAST.update(leo=P_("#dba886", kind="jacket", cloth="#3c4454", tee="#b8431c", trim="#d8dce2", ink="#f6ead2", icon="stripes", legs="#2c3344", shoe="#d9452b"),
-                 gus=P_("#dfad90", kind="jacket", cloth="#472b80", tee="#cfccc6", trim="#f2b51f", ink="#f2a51f", icon="star", legs="#8d7350", shoe="#3a3f4a", bands=((.60, .645, "#f2b51f"), (.665, .69, "#f2b51f"))),
-                 dex=P_("#96634a", kind="hoodie", cloth="#0b5550", word="TURBO", num="88", trim="#0a2f2e", ink="#ffe9b0", legs="#20232c", shoe="#e9e6de", bands=((.62, .70, "#ffe9b0"),)))
-HAIR = dict(leo=(("#090403", "#381810", "#a85838"), "crop"), gus=(("#3a1c08", "#96581c", "#e8ac58"), "shag"), dex=(("#030304", "#0d0d12", "#3a3a48"), "spikes"))
+cast.CAST.update(leo=P_("#eccaa8", kind="jacket", cloth="#3c4454", tee="#b8431c", trim="#d8dce2", ink="#f6ead2", icon="stripes", legs="#2c3344", shoe="#d9452b"),
+                 gus=P_("#f0d4b8", kind="jacket", cloth="#472b80", tee="#cfccc6", trim="#f2b51f", ink="#f2a51f", icon="star", legs="#8d7350", shoe="#3a3f4a", bands=((.60, .645, "#f2b51f"), (.665, .69, "#f2b51f"))),
+                 dex=P_("#94694f", kind="hoodie", cloth="#0b5550", word="TURBO", num="88", trim="#0a2f2e", ink="#ffe9b0", legs="#20232c", shoe="#e9e6de", bands=((.62, .70, "#ffe9b0"),)))
+HAIR = dict(leo=(("#0c0504", "#2e150e", "#7a3e26"), "crop"), gus=(("#1e0f06", "#6e4018", "#c08a48"), "shag"), dex=(("#020203", "#0c0c11", "#30303c"), "spikes"))
 _d0 = VW.dress
 def dress(r):
     _d0(r)
     if r.who in HAIR: toon_look.hair(r, *HAIR[r.who])
 VW.dress = dress; toon_look.on()
-VW.MOOD["sunny"] = dict(hor="#8fd4e8", top="#2f9ccc", amb=.66, sun=("#ffeed6", 3.0, (.34, .72, -.6)), fog=("#9cd0de", 60, 420, .55), key=("#fff0e4", .42), rim=("#fff0d8", 1.3)); VW.SETMOOD["school"] = "sunny"
+VW.MOOD["sunny"] = dict(hor="#8fd6f2", top="#1c86d6", amb=.86, sun=("#ffe9cc", 3.1, (-.02, .80, -.80)), fog=("#8fc6e0", 90, 520, .4), key=("#fff0e0", .22), rim=("#ffe8c8", .8)); VW.SETMOOD["school"] = "sunny"
+VW.GRASS = lambda: M("#5c8f3a", var=.16, scale=.5, rough=.95)
 _school = VW.SETS["school"]
 def build_school():
     _school(); SX = VW.SX
     for i, (x, y, z, s) in enumerate(((-34, 120, 46, 26), (22, 130, 60, 34), (60, 120, 38, 24), (-70, 130, 70, 32), (-4, 140, 82, 30))):
         me = mesh([(-s, 0, -s * .42), (s, 0, -s * .42), (s, 0, s * .42), (-s, 0, s * .42)], [(0, 1, 2, 3)], cine_look.cloud(i + 2), loc=(SX + x, y, z)); a = me.data.attributes.new("cp", "FLOAT_VECTOR", "POINT"); a.data.foreach_set("vector", [-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0])
 VW.SETS["school"] = build_school
+
+_common = VW.build_common
+def build_common():  # the blue sky is only for the camera: the kids stand in warm, neutral shade
+    _common(); t = VW.F.sc.world.node_tree; bg = t.nodes["Background"]; src = bg.inputs[0].links[0].from_socket; lp = t.nodes.new("ShaderNodeLightPath"); mx = t.nodes.new("ShaderNodeMixRGB"); mx.inputs[1].default_value = (.60, .54, .48, 1); t.links.new(lp.outputs["Is Camera Ray"], mx.inputs[0]); t.links.new(src, mx.inputs[2]); t.links.new(mx.outputs[0], bg.inputs[0])  # is_cam
+VW.build_common = build_common
