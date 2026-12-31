@@ -103,7 +103,7 @@ def panel(part, side, seed):
         for a, b, c in fit.get("bands", ()): R_(0, a, 1, b, hx(c))
         R_(0, .74, 1, .80, mul(base, .68)); R_(0, .80, 1, 1, hx(cast.LOOK["skin"]))
     else: R_(0, .84, 1, 1, hx(fit["shoe"])); R_(0, .84, 1, .855, mul(base, .5)); R_(0, .95, 1, 1, hx(fit.get("sole", "#f2efe8")))
-    a = np.asarray(im, np.float32); y = np.linspace(0, 1, s)[:, None, None]; x = np.abs(np.linspace(-1, 1, s))[None, :, None]; a = a * (1.08 - .46 * y ** 1.15) * (1 - .16 * x ** 4); Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(f); return f
+    a = np.asarray(im, np.float32); y = np.linspace(0, 1, s)[:, None, None]; x = np.abs(np.linspace(-1, 1, s))[None, :, None]; l = a.mean(2, keepdims=True) / 255; mx = a.max(2, keepdims=True) + 1; sat = 1 - a.min(2, keepdims=True) / mx; deep = np.clip(.55 + .5 * sat - .35 * np.clip(l - .6, 0, 1), 0, 1); k = 1.20 - (.78 * deep) * y ** .95; k = k * (1 - .22 * x ** 3); hue = np.clip(a / mx, .02, 1) ** (.55 * y * sat); a = a * k * hue; Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(f); return f
 def icon(d, s, k, c):
     if k == "star": d.polygon([(s * (.5 + r * math.sin(i * math.pi / 5)), s * (.44 - r * math.cos(i * math.pi / 5))) for i in range(10) for r in [(.115, .048)[i % 2]]], fill=c)
     elif k == "stripes": [d.polygon([(s * (.325 - .02 * q), s * q), (s * (.675 + .02 * q), s * q), (s * (.676 + .02 * q), s * (q + .055)), (s * (.324 - .02 * q), s * (q + .055))], fill=c) for q in (.36, .48)]
@@ -116,6 +116,15 @@ HEAD = 1.0; HE, HH_ = .50, .86  # the classic round-sided head: a drum with soft
 def on_head(az, el, k=1.0): return cast.HC + V(cast.sup(az, el, HE, HH_)) * k
 def gauge(v):  # how many head-sizes from the middle a point is, whatever its direction
     x, y, z = abs(v.x / cast.HW), abs(v.y / cast.HD), abs(v.z / cast.HH); return (((x ** (2 / HH_) + y ** (2 / HH_)) ** (HH_ / 2)) ** (2 / HE) + z ** (2 / HE)) ** (HE / 2)
+def tint(m, dist=.55, ao=.75, attr="sh"):  # painted shade x soft contact shadow, on top of whatever colour the material has
+    t = m.node_tree; b = t.nodes["Principled BSDF"]; i = b.inputs["Base Color"]; src = i.links[0].from_socket if i.links else None; col = tuple(i.default_value)
+    def mul(f):
+        nonlocal src; x = t.nodes.new("ShaderNodeMix"); x.data_type = "RGBA"; x.blend_type = "MULTIPLY"; x.inputs[0].default_value = 1; A, B = [q for q in x.inputs if q.type == "RGBA"]; A.default_value = col
+        if src: t.links.new(src, A)
+        t.links.new(f, B); src = [q for q in x.outputs if q.type == "RGBA"][0]
+    if attr: n = t.nodes.new("ShaderNodeVertexColor"); n.layer_name = attr; mul(n.outputs[0])
+    if ao: n = t.nodes.new("ShaderNodeAmbientOcclusion"); n.inputs["Distance"].default_value = dist; r = t.nodes.new("ShaderNodeValToRGB"); e = r.color_ramp.elements; e[0].position = .15; e[1].position = .85; e[0].color = (1 - ao, (1 - ao) * .85, (1 - ao) * .8, 1); t.links.new(n.outputs["AO"], r.inputs[0]); mul(r.outputs[0])
+    t.links.new(src, i)
 def finish(r):
     for q in (r.cap, getattr(r, "collar", None)):
         if q: q.hide_render = q.hide_viewport = True; q in r.objs and r.objs.remove(q)
@@ -126,13 +135,17 @@ def finish(r):
         uv = me.uv_layers[0].data  # the face is painted from straight ahead
         for l in me.loops: c = me.vertices[l.vertex_index].co - cast.HC; uv[l.index].uv = ((c.x / cast.HW + 1) / 2, (c.z / cast.HH + 1) / 2)
         me.update()
+    sh = me.color_attributes.new("sh", "FLOAT_COLOR", "POINT")  # painted shade on the skin: light in the middle of the face, warm and darker round the sides and under the jaw
+    for v in me.vertices:
+        c = v.co - cast.HC; z = c.z / cast.HH; q = abs(c.x) / cast.HW; d = .50 * max(0, min(1, (-z - .42) / .58)) ** 1.25 + .34 * max(0, (q - .45) / .55) ** 1.8 + .16 * max(0, (z - .35) / .65); k = max(.25, 1.06 - d); sh.data[v.index].color = (k ** .85, k ** 1.05, k ** 1.22, 1)
+    for m in list(r.faces.values()) + [me.materials[1]]: tint(m)
     for m in list(r.faces.values()) + [me.materials[1]]: b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Emission Strength"].default_value = .05; b.inputs["Roughness"].default_value = .8; b.inputs["Specular IOR Level"].default_value = .12
     r.neck.scale = (HEAD,) * 3; r.neck.location.z -= .05
     for o in r.objs:  # hard block edges and matte cloth
         for md in o.modifiers:
             if md.type == "BEVEL": md.width = .016; md.segments = 2
         for m in getattr(o.data, "materials", ()) or ():
-            if m and m.use_nodes and o.name.split(".")[0] in ("torso", "arm", "leg"): b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Emission Strength"].default_value = .03; b.inputs["Roughness"].default_value = .85; b.inputs["Specular IOR Level"].default_value = .12
+            if m and m.use_nodes and o.name.split(".")[0] in ("torso", "arm", "leg"): b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Emission Strength"].default_value = .03; b.inputs["Roughness"].default_value = .85; b.inputs["Specular IOR Level"].default_value = .12; m.get("done") or tint(m, attr=None); m["done"] = 1
     bpy.ops.mesh.primitive_cylinder_add(radius=.40, depth=.30, location=(0, 0, 3.98), vertices=40); k = bpy.context.object; k.data.materials.append(cast.mat("neck_" + r.who, cast.LOOK["skin"], rough=.8)); [setattr(p, "use_smooth", True) for p in k.data.polygons]; cast.hang(k, r.body, (0, 0, 2)); r.objs.append(k)
 STYLE = dict(  # hairline: (degrees from the nose, height); locks: (start az, tip az, tip height, width, lift, flick, start height)
     crop=dict(line=[(0, .40), (14, .50), (38, .54), (54, .48), (57, .10), (62, -.10), (72, -.14), (80, .04), (100, .04), (108, -.34), (180, -.55)], th=.06),
@@ -159,7 +172,7 @@ def hair(r, cols, style="crop"):
         for f, sh in ((0, -.08), (1, .10), (2, -.02)):  # three long facets, each its own tone, so the fold reads like the painted meshes
             b0 = len(VS)
             for i, q in enumerate(rows):
-                u = i / L; li = .26 + t0 + sh * .8 + .26 * math.exp(-((u - .42) / .20) ** 2) - .22 * max(0, u - .6)
+                u = i / L; li = .10 + t0 + sh + .62 * math.exp(-((u - .46) / .17) ** 2) + .10 * u
                 for x in (q[f], q[f + 1]): VS.append(x); CO.append(mix(max(0, min(1, li))))
             for i in range(L): FS.append((b0 + 2 * i, b0 + 2 * i + 1, b0 + 2 * i + 3, b0 + 2 * i + 2)); SM.append(True)
     if style == "shag":  # parted a little off centre, a heavy fringe to one side, tips that flick out over the ears and behind
@@ -172,12 +185,12 @@ def hair(r, cols, style="crop"):
         for e, k, w in ((.66, 9, .19), (.92, 8, .20), (1.16, 7, .21), (1.44, 4, .21)):
             for i in range(k): a = (-60 + 120 * i / (k - 1) + (7 if e == .92 else 0)) if e < 1.0 else 360 * i / k + 17; lock(a, a + U(-14, 14), e + U(.0, .10), w, .02, .04, e - .04, out=U(.15, .22), thick=.15, L=8, tone=U(-.05, .08))
         for i in range(8): a = 78 + 204 * i / 7; lock(a, a + U(-8, 8), .80, .20, .02, .05, .84, out=.13, thick=.12, L=8)
-    me = bpy.data.meshes.new("thair"); me.from_pydata([tuple(v) for v in VS], [], FS); mt = cast.mat("thair_" + r.who, vcol=True, rough=.46); b = mt.node_tree.nodes["Principled BSDF"]; b.inputs["Emission Strength"].default_value = .02; b.inputs["Specular IOR Level"].default_value = .35; me.materials.append(mt); me.polygons.foreach_set("use_smooth", SM); ca = me.color_attributes.new("Col", "FLOAT_COLOR", "POINT"); ca.data.foreach_set("color", [x for c in CO for x in (*c, 1)])
+    me = bpy.data.meshes.new("thair"); me.from_pydata([tuple(v) for v in VS], [], FS); mt = cast.mat("thair_" + r.who, vcol=True, rough=.50); b = mt.node_tree.nodes["Principled BSDF"]; b.inputs["Emission Strength"].default_value = .02; b.inputs["Specular IOR Level"].default_value = .30; tint(mt, .30, .7, None); me.materials.append(mt); me.polygons.foreach_set("use_smooth", SM); ca = me.color_attributes.new("Col", "FLOAT_COLOR", "POINT"); ca.data.foreach_set("color", [x for c in CO for x in (*c, 1)])
     o = bpy.data.objects.new("thair", me); cast.sc.collection.objects.link(o); cast.hang(o, r.hairp, (0, 0, 4.97)); r.objs.append(o)
     r.hair.hide_render = r.hair.hide_viewport = True; r.hair in r.objs and r.objs.remove(r.hair); r.hair = o; finish(r)
 _grade = cine_look.grade
 def grade(im, mood="toon", seed=0):  # clean game light: deeper darks, warm brights, strong colour; no glow, no grain, no dark corners
     if mood != "toon": return _grade(im, mood, seed)
-    a = np.asarray(im, np.float32) / 255; l = (a @ np.array([.3, .59, .11], np.float32))[..., None]; a = np.clip(l + (a - l) * 1.02, 0, 1); c = a * a * (3 - 2 * a); a = a * .45 + c * .55; a = a * np.array([1.03, 1.0, .955], np.float32); return Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
+    a = np.asarray(im, np.float32) / 255; l = (a @ np.array([.3, .59, .11], np.float32))[..., None]; a = np.clip(l + (a - l) * 1.10, 0, 1); a = np.clip((a - .035) / .93, 0, 1); c = a * a * (3 - 2 * a); a = a * .35 + c * .65; k = np.clip(l * 1.4, 0, 1); a = a * (np.array([1.04, 1.0, .94], np.float32) * k + np.array([.95, .98, 1.08], np.float32) * (1 - k)); return Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
 cine_look.grade = grade
 def on(): cast.block_face = face; cast.panel = panel
