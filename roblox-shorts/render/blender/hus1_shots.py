@@ -53,7 +53,7 @@ def _(t, T): H_(t, dict(aL=(156 + 8 * SN_(t * 34), 30, 0), aR=(156 - 8 * SN_(t *
 @shot("k2_already", 17.42, "hide")
 def _(t, T): H_(t, dict(aL=(56, 42, 0), aR=(56, 42, 0), head=(0, -16, 10), dz=pop(t)), talk(t, (.45, "confused"), (9, "panic")), rot=-8); near(t, T, -1.4, .1, 7.2, 6.4)
 @shot("l_quick", 18.08, "hide")
-def _(t, T): H_(t, dict(aR=(124, -30, 0), aL=(94 + 8 * SN_(t * 18), 10, 0), lean=(12, 0, 0), head=(3, 0, 4 * SN_(t * 12)), dz=pop(t)), talk(t, (9, "scared"))); near(t, T, .9, .1, 6.8, 6.0)
+def _(t, T): H_(t, dict(aR=(100, -4, 0), aL=(94 + 8 * SN_(t * 18), 10, 0), lean=(12, 0, 0), head=(3, 0, 4 * SN_(t * 12)), dz=pop(t)), talk(t, (9, "scared"))); near(t, T, .9, .1, 6.8, 6.0)
 @shot("m_viral", 18.62, "hide")
 def _(t, T): H_(t, dict(aL=(120 + 26 * SN_(t * 17), 20, 0), aR=(120 - 26 * SN_(t * 17), 20, 0), head=(-4, 0, 7 * SN_(t * 9)), dz=pop(t) + .10 * abs(SN_(t * 12))), talk(t, (.6, "happy"), (9, "goofy"))); near(t, T, -1.2, .2, 8.0, 7.0)
 @shot("m2_year", 19.68, "hide")
