@@ -1,0 +1,17 @@
+# Mikey Sold the Earth — Easter eggs
+
+Film: `render/blender/sold1.py` + `sold1_shots.py` (world: `sold_world.py`, `sold_space.py`), END 72.0 s. Times are film-clock seconds.
+
+| # | What | Where | When |
+|---|------|-------|------|
+| 1 | The gray cat with the bandaid (series regular) sits on the school lawn. He stays there while the school is towed, falls and lands, and never moves | q4_where (close), n2_up, q3_land | 51.3–52.0 s; 14.9 s, 50.5 s |
+| 1b | A second gray cat sits on Zorb's shopping shelf with the tag **NOT 4 SALE** | k3_keys (behind Mikey) | 44.1–45.0 s |
+| 2 | The school lawn already has an estate agent's board that says **SOLD** before the hook comes | m_look | 12.7–13.6 s |
+| 3 | Zorb's ship is a tow truck: the sign on the hull says **ZORB TOWING** | n2_up, z4_own | 14.9 s, 64.4–65.5 s |
+| 4 | Both contracts are signed with the same horse. The first one says ONE PLANET (EARTH) for 1 sandwich, the second ONE SPACESHIP for 1/2 sandwich | l2_horse, v4_insert | 12.0 s, 58.5 s |
+| 5 | The key ring on Zorb's keys is a small planet with a ring | k3_keys | 44.1–45.0 s |
+| 6 | Zorb's shelf holds the planets he bought before, with what he paid: 2 SOCKS, 1 COOKIE, 1 NAP | k3_keys (behind Mikey) | 44.1–45.0 s |
+
+Pinned-comment hint: "What did the cat do while the school was falling?"
+
+Kid-safe, no brands, no logos, no AI text (every sign is real text).

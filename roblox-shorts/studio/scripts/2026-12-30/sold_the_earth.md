@@ -1,7 +1,7 @@
 # Mikey sold the Earth (three friends, toon look)
 Title idea: In This World, My Friend Sold EARTH for a SANDWICH 🌍🥪
 Style learned from two popular clips the owner sent: cartoon faces that change on every line, a cut about every second, about 275 words a minute, one clueless friend who causes every problem, each character with their own voice, bouncy music. Story, jokes, names, kids and song are ours. Do not use the bathroom, cockpit, pirate or hijack jokes of those clips.
-Look: render/blender/toon_look.py + sold_world.py. Voices (ElevenLabs text-to-dialogue, one take): Franklin = Adam, Mikey = Liam, Trevor = Harry, Z Zorb = Callum. Pitch step: 1.26, 1.36, 1.2, 1.02.
+Look: render/blender/toon_look.py + sold_world.py. Voices (ElevenLabs text-to-dialogue, one take, "take A", 71.9 s): Franklin = Jamahal, Mikey = Liam, Trevor = Harry, Zorb = Callum. Pitch step: 1.10, 1.36, 1.24, 1.02.
 
 
 The friends (names picked by the owner): Franklin tells the story and is the sensible one (green TURBO hoodie). Trevor is the crazy one (navy jacket, red shirt). Mikey is the clueless one who causes every problem (purple jacket, star shirt).
