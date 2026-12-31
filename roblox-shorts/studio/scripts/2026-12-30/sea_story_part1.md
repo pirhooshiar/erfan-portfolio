@@ -32,3 +32,15 @@ I had one second to choose. So I put up my hand. Because...
 - Loop: the last word is "because...", and the film starts again on "In this world, every time I save someone".
 
 Part 2 has to answer: does he close his hand, and are the sailors saying the truth?
+
+## Look (owner, Dec 30)
+
+Rendered in the cine look (render/blender/cine_look.py): smooth clumped hair, big simple eyes, foam veins on the water, film colours, livelier camera (CALM .6). This is a test over a couple of videos to see if the look moves "stayed to watch" (target 77% or more) and "watched" (80% or more) against the older look. The Splinter is next in the same look.
+
+## Post texts
+
+Caption: Every save costs him a piece. He only has one left. 💔 Subscribe for Part 2 to see what he does.
+
+#roblox #robloxstory #shorts #robloxshorts #robloxanimation #robloxedit #robloxfyp #robloxseries #ocean #superpowers #animation #storytime #sad #hero #part1
+
+Pin: Would you save the town, or let his dad come home? 👇
