@@ -95,8 +95,8 @@ def panel(part, side, seed):
             Q([(.24, 0), (.36, 0), (.325, .17), (.27, .10)], mul(base, .62)); Q([(.76, 0), (.64, 0), (.675, .17), (.73, .10)], mul(base, .62)); [d.line([(x * s, 0), (y * s, s)], fill=hx(fit["trim"]), width=24) for x, y in ((.345, .305), (.655, .695))]
             icon(d, s, fit.get("icon"), hx(fit["ink"]))
         elif side == "f":
-            Q([(.26, 0), (.74, 0), (.60, .13), (.5, .17), (.40, .13)], mul(base, .5)); Q([(.40, 0), (.60, 0), (.5, .07)], mul(cast.LOOK["skin"], .85)); [d.rounded_rectangle((x * s, .15 * s, (x + .028) * s, .44 * s), 24, fill=(238, 236, 230)) for x in (.435, .537)]
-            t = ImageFont.truetype(FONT, 296); d.text((.5 * s, .60 * s), fit["word"], font=t, anchor="mm", fill=hx(fit["ink"]), stroke_width=18, stroke_fill=hx(fit["trim"]))
+            Q([(.26, 0), (.74, 0), (.60, .13), (.5, .17), (.40, .13)], mul(base, .5)); Q([(.40, 0), (.60, 0), (.5, .07)], mul(cast.LOOK["skin"], .85)); [d.rounded_rectangle((x * s, .15 * s, (x + .028) * s, fit.get("cord", .44) * s), 24, fill=(238, 236, 230)) for x in (.435, .537)]
+            t = ImageFont.truetype(FONT, fit.get("wsize", 296)); d.text((.5 * s, fit.get("wy", .60) * s), fit["word"], font=t, anchor="mm", fill=hx(fit["ink"]), stroke_width=18, stroke_fill=hx(fit["trim"]))
         elif side == "b" and fit["kind"] == "hoodie": d.text((.5 * s, .5 * s), fit.get("num", "7"), font=ImageFont.truetype(FONT, 840), anchor="mm", fill=hx(fit["ink"]), stroke_width=24, stroke_fill=hx(fit["trim"]))
         if side == "b": Q([(.2, 0), (.8, 0), (.66, .24), (.34, .24)], mul(base, .7))
     elif part == "arm":

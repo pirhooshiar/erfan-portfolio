@@ -1,0 +1,17 @@
+# Huss 1: he rips the picture open (about 25 seconds)
+Title: In This World, They Found Me... 😱🚨
+Format: one kid (red HUSS hoodie, brown hair) talks to the viewer from his hideout. A new face every half second. Nobody else is ever shown: only sirens, red and blue light, a shaking door and a voice. Ends on an empty room and loops into "In this town".
+Sound: the old song under "In this town", the rip, then the new song from its quiet start, climbing to the end.
+Files: render/blender/hus_world.py, hus1.py, hus1_shots.py, render/shots/bvg_src/assemble_hus.py. Voices (ElevenLabs text-to-dialogue, one take): Adam, Jeffery S, Brian.
+
+Narrator (Adam): [calm, storytelling] In this town, every...  
+Huss: [shouting] NOPE! Hey! Over here! I'm the ORIGINAL Huss! Huss, Huss, HUSS!  
+Huss: [out of breath, fast] Okay, listen. I got like twenty seconds. My whole town is after me!  
+Huss: [panicking] And if they catch me, they're putting me in a box. A BOX!  
+Huss: [pleading] So don't scroll! You're the only one who can see me!  
+Huss: [whispering, scared] Wait... did you hear that?  
+Voice outside, never seen: [deep, shouting through a megaphone] HUSS! We know you're in there!  
+Huss: [screaming] They FOUND me? Already?  
+Huss: [panicking, fast] Okay, you didn't see me! Subscribe so I know you're on my side!  
+Huss: [shouting] I gotta go! HUSS!  
+Voice outside, never seen: [deep, angry] He's gone. Quick, start it over again!  
