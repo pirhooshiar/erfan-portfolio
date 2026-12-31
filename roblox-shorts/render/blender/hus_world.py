@@ -1,12 +1,16 @@
 """Huss: one kid who tears through the picture and talks to you. World: the night town from villain_world.py + his hideout (set "hide"). Look: toon_look.py + real_sets.py textures."""
 import math, os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import sold_world, real_sets as RS, film as F, cast, toon_look, villain_world as VW
+import sold_world, hair_mop, real_sets as RS, film as F, cast, toon_look, villain_world as VW
 from film import box, cyl, light
-from sold_world import P_, HAIR
+from sold_world import P_
 QX = 1700; X = VW.X
 cast.CAST.update(hus=P_("#e9bd96", kind="hoodie", cloth="#b3241b", word="HUSS HUSS", wsize=305, wy=.60, cord=.34, num="1", trim="#3a0a08", ink="#fff0d2", legs="#23262f", shoe="#f2efe6", bands=((.60, .645, "#fff0d2"), (.67, .70, "#fff0d2"))))
-HAIR.update(hus=(("#1c0d05", "#5a3015", "#a8703a"), "crop"))
+_d0 = VW.dress
+def dress(r):
+    _d0(r)
+    if r.who == "hus": hair_mop.mop(r)
+VW.dress = dress
 VW.MOOD["townnight"] = dict(hor="#31508f", top="#0c1638", amb=.62, sun=("#a8c4ff", 2.0, (.45, .45, -.7)), fog=("#2a4580", 50, 320, .5), key=("#fff0e0", 1.5), rim=("#7fb0ff", 2.8))
 VW.MOOD["hide"] = dict(hor="#ffe0b0", top="#ffe0b0", amb=.62, sun=("#ffdca0", .0, (.2, .5, -.8)), fog=("#e8c890", 60, 260, .15), key=("#fff0dc", 2.3), rim=("#ffd49a", 2.6)); VW.SETMOOD["hide"] = "hide"
 def build_hide():  # a storage room behind the picture: plank walls, a rug, shelves of boxes, a lamp on a wire, a door
@@ -28,9 +32,23 @@ def build_hide():  # a storage room behind the picture: plank walls, a rug, shel
     for x, y, z, w in ((-7.4, 2.5, 0, 2.2), (-7.5, 2.4, 2.2, 1.7), (-7.2, -1.4, 0, 1.9), (7.4, 1.0, 0, 2.3), (7.5, 1.2, 2.3, 1.6), (7.3, -3.2, 0, 1.9)): box((QX + x, y, z + w / 2), (w, w, w), MT["card"], rot=random.uniform(-12, 12), bevel=.05); box((QX + x, y, z + w + .01), (.26, w * .98, .02), MT["tape"], rot=0, bevel=0)
     box((QX + .55, D - .1, 6.4), (2.3, .12, 2.9), MT["wood"], bevel=.05); box((QX + .55, D - .18, 6.4), (2.0, .06, 2.6), MT["trim"], bevel=0); gy, dk, bn = RS.solid("hgray", "#8a8f98", .7), MT["dark"], RS.solid("hband", "#e8b080", .6)
     F.blob((QX + .55, D - .24, 6.2), (.62, .05, .56), gy, 3, None, .05, 4); [F.mesh([(QX + .55 + s * .55, D - .24, 6.5), (QX + .55 + s * .15, D - .24, 6.72), (QX + .55 + s * .52, D - .24, 7.05)], [(0, 1, 2)], gy) for s in (-1, 1)]; [F.blob((QX + .55 + s * .24, D - .29, 6.28), (.09, .03, .11), dk, 2) for s in (-1, 1)]; box((QX + .72, D - .3, 5.95), (.38, .03, .13), bn, bevel=.03); F.blob((QX + .55, D - .3, 6.1), (.05, .03, .04), RS.solid("hnose", "#d07a80", .5), 2)
-    cyl((QX - .6, -1, H), (QX - .6, -1, 9.2), .03, .03, MT["dark"], 8); F.blob((QX - .6, -1, 8.9), (.34, .34, .40), RS.glow("hbulb", "#ffe2a0", 5.0), 3); light("POINT", (QX - .6, -1, 8.4), 900, "#ffd9a0", .5); light("AREA", (QX, 5.5, 10), 520, "#ffe0b0", 6, (QX, 7, 3)); light("AREA", (QX - 7, -8, 8), 420, "#a8c8ff", 5, (QX, 0, 4))
+    cyl((QX - .6, -1, H), (QX - .6, -1, 9.2), .03, .03, MT["dark"], 8); F.blob((QX - .6, -1, 8.9), (.34, .34, .40), RS.glow("hbulb", "#ffe2a0", 5.0), 3); light("POINT", (QX - .6, -1, 8.4), 480, "#ffd9a0", .5); light("AREA", (QX, 5.5, 10), 520, "#ffe0b0", 6, (QX, 7, 3)); light("AREA", (QX - 7, -8, 8), 420, "#a8c8ff", 5, (QX, 0, 4))
     F.CUR[0] = None
-VW.SETS["hide"] = build_hide
+def build_grab():  # a giant gloved hand: the palm is behind him, four fingers close round him from the left, the thumb from the right; the arm runs back (+y)
+    F.CUR[0] = "hide"; gl, dk, cf, gd = RS.solid("gglove", "#3a2c62", .55, var=.10, size=1.4), RS.solid("gsleeve", "#15161f", .7, var=.12, size=1.6), RS.solid("gcuff", "#f3ead6", .55, var=.05), RS.solid("gbtn", "#e0ac3c", .25, metal=1, var=.05)
+    P = F.empty("grab", (QX, 0, -40)); F.link(P); X["grab"] = P; X["gfing"] = []; 
+    for o_ in (box((0, 1.25, 0), (3.0, 1.10, 3.0), gl, bevel=.44, parent=P), box((0, 1.75, 0), (2.3, .7, 2.3), gl, bevel=.28, parent=P)): o_.modifiers["b"].segments = 8; o_.data.polygons.foreach_set("use_smooth", [True] * len(o_.data.polygons))
+    cyl((0, 1.6, 0), (0, 2.6, 0), 1.0, 1.05, gl, 32, P); cyl((0, 2.5, 0), (0, 3.5, 0), 1.42, 1.42, cf, 40, P); cyl((0, 3.3, 0), (0, 18, 0), 1.30, 1.75, dk, 40, P); F.blob((-1.36, 3.0, .35), (.16, .16, .16), gd, 2, P, 0)
+    def cap_(L, q, e): cyl((0, 0, 0), (0, -L, 0), q, q * .97, gl, 40, e); F.blob((0, 0, 0), (q, q, q), gl, 1, e, 0, 4); F.blob((0, -L, 0), (q * .97,) * 3, gl, 2, e, 0, 4)  # a smooth round finger piece
+    for i, (sx, z, L1, L2, w) in enumerate([(-1, 1.12 - .74 * k, 2.15 + (.12, .24, .14, -.12)[k], 1.55 + (.0, .12, .04, -.18)[k], .68) for k in range(4)] + [(1, .30, 1.95, 1.05, .80)]):
+        A = F.empty(f"gA{i}", (sx * 1.40, 1.05, z)); F.link(A); A.parent = P; cap_(L1, w * .52, A); B = F.empty(f"gB{i}", (0, -L1, 0)); F.link(B); B.parent = A; cap_(L2, w * .49, B); X["gfing"].append((sx, A, B, i))
+    F.CUR[0] = None
+def grab(x, y, z, rot=0, close=1.0, wob=0.0, sc=1.12):  # close 0 = wide open, 1 = shut round him
+    P = X["grab"]; P.location = (x, y, z); P.rotation_euler = (0, 0, math.radians(rot)); P.scale = (sc, sc, sc)
+    for sx, A, B, i in X["gfing"]: c = max(0, min(1.06, close * 1.25 - .06 * (i % 4))); A.rotation_euler = (0, 0, sx * math.radians(62 * (1 - c) + wob * math.sin(i * 1.7))); B.rotation_euler = (0, 0, -sx * math.radians(18 + 66 * c))
+_hide = build_hide
+def build_hide2(): _hide(); build_grab()
+VW.SETS["hide"] = build_hide2
 _town = VW.SETS["town"]
 def build_town():  # the same street at night: a moon, lit street lamps, warm windows
     _town(); F.CUR[0] = "town"; T = VW.TX; gl, pole, moon, win = RS.glow("hlamp", "#ffd98a", 6.0), RS.solid("hpole", "#20242e", .5), RS.glow("hmoon", "#fff4d8", 1.6), RS.glow("hwin", "#ffc65a", 1.9); F.blob((T - 15, 120, 62), (7.5, .6, 7.5), moon, 3, None, 0, 4)
