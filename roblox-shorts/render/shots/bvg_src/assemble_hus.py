@@ -5,7 +5,7 @@ import argparse, json, math, os, re, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 H_ = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H_, os.path.join(H_, "../../blender")]
-ap = argparse.ArgumentParser(); [ap.add_argument("--" + k) for k in ("film", "voice", "words", "lines", "old", "new", "sting", "mux", "out")]; ap.add_argument("--part", default="0/1"); a = ap.parse_args(); W, H, FPS = 1080, 1920, 60
+ap = argparse.ArgumentParser(); [ap.add_argument("--" + k) for k in ("film", "voice", "words", "lines", "old", "new", "sting", "intro", "mux", "out")]; ap.add_argument("--part", default="0/1"); a = ap.parse_args(); W, H, FPS = 1080, 1920, 60
 src = open(os.path.join(H_, "../../blender/hus1_shots.py")).read(); T0 = {m[1]: float(m[2]) for m in re.finditer(r'\("([a-z]\d?_\w+)", ([\d.]+)', src)}; EF = float(re.search(r"END=([\d.]+)", open(os.path.join(H_, "../../blender/hus1.py")).read())[1]); END = round(EF * FPS); TOTAL = END / FPS
 RIP, CLOSE = T0["b_rip"], TOTAL - .42; ORDER = sorted(T0.items(), key=lambda q: q[1]); SI0 = T0["i_wait"] + .55
 if a.mux:
@@ -39,7 +39,7 @@ for who, tx in (l.rstrip("\n").split("|", 1) for l in open(a.lines)):
 assert k == len(ws), (k, len(ws))
 for i, c in enumerate(caps): c[1] = min(caps[i + 1][0] if i + 1 < len(caps) else TOTAL, c[1] + .3)
 FB = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"; FB = FB if os.path.exists(FB) else FB.replace("ExtraBold", "Bold")
-CY = {"a_town": 1180, "c_orig": 1130, "d_hus1": 1290, "f_town": 1120, "m3_top": 1290, "n_go": 1270, "g3_abox": 1560, "j_door": 420, "o_burst": 1480, "p_over": 1500}
+CY = {"a_town": 1180 if not a.intro else 1640, "c_orig": 1130, "d_hus1": 1290, "f_town": 1120, "m3_top": 1290, "n_go": 1270, "g3_abox": 1560, "j_door": 420, "o_burst": 1480, "p_over": 1500}
 def cap(s, col, C={}, z=92, h=220):
     if (s, col, z) in C: return C[s, col, z]
     q = z; f = ImageFont.truetype(FB, q)
@@ -64,10 +64,14 @@ gx = np.linspace(0, 1, W)[None, :, None].astype(np.float32); RED_, BLU = np.arra
 def police(im, t):  # soft red from the left, blue from the right, one after the other (about .36 s each)
     s = min(1, max(0, (t - SI0) / 1.3)) * (.62 if t < T0["o_burst"] else .85); p = .5 + .5 * math.sin((t - SI0) * 2 * math.pi / .72); x = np.asarray(im, np.float32); l = .35 + .65 * x.mean(2, keepdims=True) / 255; add = RED_ * (1 - gx) ** 1.2 * p + BLU * gx ** 1.2 * (1 - p); wr, wb = p * (1 - gx) ** .8, (1 - p) * gx ** .8; tint = 1 + s * (wr * (np.array([1.25, .42, .46], np.float32) - 1) + wb * (np.array([.42, .62, 1.55], np.float32) - 1)); return Image.fromarray(np.clip(x * tint + add * l * s * .34, 0, 255).astype(np.uint8))
 grab = lambda t: cine_look.grade(Image.frombytes("RGB", (W, H), subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.4f}", "-i", a.film, "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout), "toon", 0).convert("RGB")
-p, n = map(int, a.part.split("/")); f0, f1 = p * END // n, (p + 1) * END // n; last_town = grab(RIP - .025); first = grab(0)
+p, n = map(int, a.part.split("/")); f0, f1 = p * END // n, (p + 1) * END // n; INTRO = None
+if a.intro:  # the opening is a finished shot from another video (already graded), torn away at the rip; its first frame closes the loop
+    n_ = round(RIP * FPS) + 1; q = subprocess.run(["ffmpeg", "-v", "error", "-i", a.intro, "-frames:v", str(n_), "-vf", f"scale={W}:{H}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout; INTRO = [Image.frombytes("RGB", (W, H), q[i * W * H * 3:(i + 1) * W * H * 3]) for i in range(len(q) // (W * H * 3))]; last_town, first = INTRO[min(len(INTRO) - 1, round(RIP * FPS) - 1)], INTRO[0]
+else: last_town = grab(RIP - .025); first = grab(0)
 dec = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{max(0, f0 / FPS - .004):.4f}", "-i", a.film, "-frames:v", str(f1 - f0), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE); enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", "-threads", "2", a.out], stdin=subprocess.PIPE); mode = None
 for f in range(f0, f1):
     b = dec.stdout.read(W * H * 3); assert len(b) == W * H * 3, f"film ends early at {f}"; t = f / FPS; im = cine_look.grade(Image.frombytes("RGB", (W, H), b), "toon", f).convert("RGB"); shot = [s for s, u in ORDER if u <= t + 1e-6][-1]
+    if INTRO and t < RIP: im = INTRO[min(f, len(INTRO) - 1)].copy()
     if t > SI0: im = police(im, t)
     if RIP <= t < RIP + .62:
         if mode != "o": halves_c = None; mode = "o"
