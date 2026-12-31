@@ -28,3 +28,4 @@ The echo shout ("fuhh") goes right AFTER the line where something crazy happens,
 Music order: sneaky tune right up to the first dumb line, then the echo shout + a deep bass hit + the beat all land together (never silence), the song opens up loud with its sliding bass for one second, then the talking comes back and the song drops under it.
 
 Volumes measured in the hits (the way ears hear it, against the talking): quiet opening music 12 dB under, song under the talking 14 to 15 dB under, shout about as loud as the talking, song alone at the end 3 dB under. Ours: exactly the same numbers (owner's choice, Dec 31). Whole file about -16.7 LUFS like theirs.
+Voice tool warning: its line times drift up to 7 s in long takes. Always run align_lines.py + recut_lines.py, then check_lines.py (three lines at a time) before sending. Calm Mikey lines come out deep: lift them to about 235 Hz.

@@ -3,8 +3,9 @@ sys.path.insert(0,"../v15"); sr=44100; PIT=dict(L=1.10,G=1.36,D=1.24,Z=1.02,M=1.
 def ff(a): return np.frombuffer(subprocess.run(["ffmpeg","-v","error"]+a+["-ac","1","-ar","44100","-f","f32le","-"],capture_output=True,check=True).stdout,np.float32).copy()
 SRC=[("../v14/B",[l.rstrip("\n").split("|",2) for l in open("../v14/lines.txt")])]+[(k,v) for k,v in json.load(open("parts.json")).items()]
 from concurrent.futures import ThreadPoolExecutor as P
+UP=json.load(open("up.json"))   # calm Mikey lines lifted to his normal height
 def one(a):
-    f0,s,l=a; w=l[0]; f=PIT[w]; tp=max(.92,min(1.42,SP*1.26/f)); x=",aecho=.8:.45:30|47:.22|.12" if w=="Z" else (",highpass=300,lowpass=2600,aecho=.8:.5:12|21:.45|.3" if "[muffled" in l[2] else "")
+    f0,s,l=a; w=l[0]; f=PIT[w]; tp=max(.92,min(1.42,SP*1.26/f)); up=UP.get(l[2],1) if w=="G" else 1; x=(f",rubberband=pitch={up:.3f}:formant=preserved:transients=smooth" if up>1.02 else "")+(",aecho=.8:.45:30|47:.22|.12" if w=="Z" else ",highpass=300,lowpass=2600,aecho=.8:.5:12|21:.45|.3" if "[muffled" in l[2] else "")
     a=ff(["-i",f0+".mp3","-af",f"atrim={s['start_time_seconds']}:{s['end_time_seconds']},asetpts=N/SR/TB,silenceremove=start_periods=1:start_threshold=-38dB:stop_periods=-1:stop_duration=0.08:stop_threshold=-38dB,asetrate=44100*{f},aresample=44100,atempo={tp:.4f}{x}"])
     e=np.where(np.abs(a)>.02)[0]; a=a[max(0,e[0]-300):e[-1]+1600]; a=a*(.13/np.sqrt((a[np.abs(a)>.02]**2).mean())); a=np.tanh(a*1.15)/1.05; n=400; a[:n//2]*=np.linspace(0,1,n//2); a[-n:]*=np.linspace(1,0,n); return a
 job=[(f,s,L[s["dialogue_input_index"]]) for f,L in SRC for s in json.load(open(f+".json"))["voice_segments"]]
