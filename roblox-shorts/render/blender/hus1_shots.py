@@ -65,6 +65,6 @@ def _(t, T):  # he turns, runs at us and jumps over the camera
     push(t, T, (QX + .4, -9.4, 4.6), (QX + .3, -9.0, 4.4), (QX, 0, 4.3), 58, fstop=4)
 @shot("o_burst", 22.70, "hide")
 def _(t, T):  # the door falls in, light floods the room, and there is nobody here
-    k = min(1, (t / .26) ** 2); X["hussdoor"].rotation_euler = (math.radians(88) * k - (.06 * math.exp(-(t - .26) * 9) * abs(SN_((t - .26) * 30)) if t > .26 else 0), 0, 0); push(t, T, (QX - 1.4, -11.0, 5.4), (QX - .8, -9.4, 5.2), (QX + 1.1, 2, 4.0), 56, fstop=5)
+    k = min(1, (t / .26) ** 2); X["hussdoor"].rotation_euler = (math.radians(88) * k - (.06 * math.exp(-(t - .26) * 9) * abs(SN_((t - .26) * 30)) if t > .26 else 0), 0, 0); push(t, T, (QX - 1.4, -11.0, 5.4), (QX - .8, -9.4, 5.2), (QX + 2.3, 2, 4.0), 58, fstop=5)
 @shot("p_over", 24.02, "hide")
 def _(t, T): X["hussdoor"].rotation_euler = (math.radians(88), 0, 0); push(t, T, (QX + .2, -8.0, 4.8), (QX + 1.6, -5.0, 4.4), (QX + 4.0, 8, 3.9), 54, fstop=5)

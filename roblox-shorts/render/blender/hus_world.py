@@ -16,7 +16,7 @@ def build_hide():  # a storage room behind the picture: plank walls, a rug, shel
     box((QX, D - .1, .35), (2 * W, .2, .7), MT["trim"], bevel=.05); [box((QX + s * (W - .1), -2, .35), (.2, 34, .7), MT["trim"], bevel=.05) for s in (-1, 1)]
     cyl((QX, 0, 0), (QX, 0, .05), 5.2, 5.2, MT["rug"], 64); cyl((QX, 0, .05), (QX, 0, .07), 4.5, 4.5, MT["rug2"], 64); cyl((QX, 0, .07), (QX, 0, .09), 4.1, 4.1, MT["rug"], 64)
     # the door, back right: it falls flat when the cops come (an empty turns it)
-    dx = QX + 4.6; [box((dx + s * 1.75, D - .12, 3.5), (.4, .34, 7.0), MT["trim"], bevel=.06) for s in (-1, 1)]; box((dx, D - .12, 7.1), (3.9, .34, .45), MT["trim"], bevel=.06); box((dx, D - .02, 3.4), (3.1, .12, 6.8), RS.glow("hout", "#3a5cc0", .9), bevel=0)
+    dx = QX + 4.6; [box((dx + s * 1.75, D - .12, 3.5), (.4, .34, 7.0), MT["trim"], bevel=.06) for s in (-1, 1)]; box((dx, D - .12, 7.1), (3.9, .34, .45), MT["trim"], bevel=.06); box((dx, D - .02, 3.4), (3.1, .12, 6.8), RS.glow("hout", "#1c2a5c", .5), bevel=0)
     P = F.empty("hdoorpiv", (dx, D - .2, .1)); F.link(P); X["hussdoor"] = P; box((0, 0, 3.35), (3.1, .24, 6.7), MT["door"], bevel=.05, parent=P); [box((q, -.14, z), (1.05, .1, h), MT["wood"], bevel=.05, parent=P) for q in (-.72, .72) for z, h in ((1.7, 2.3), (4.9, 2.6))]; F.blob((1.2, -.3, 3.3), (.17, .17, .17), MT["brass"], 2, P)
     # shelves with boxes, back left
     for z in (2.3, 4.7, 7.1): box((QX - 4.4, D - .9, z), (6.4, 1.6, .22), MT["wood"], bevel=.04)
