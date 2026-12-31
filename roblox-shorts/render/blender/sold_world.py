@@ -1,4 +1,4 @@
-"""Gus sold the Earth (Leo, Gus, Dex). Look: toon_look.py. Places: the school from villain_world.py; the alien ship comes next."""
+"""Mikey sold the Earth (Franklin, Trevor, Mikey). Look: toon_look.py. Places: the school from villain_world.py; the alien ship comes next."""
 import math, random, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy
@@ -7,10 +7,10 @@ import hero2_world, film as F, cast, powers, villain_world as VW, cine_look, too
 from film import M, box, cyl, blob, mesh
 X = VW.X; tau = 2 * math.pi; C, SN = math.cos, math.sin
 def P_(skin, **fit): return dict(skin=skin, hair=("#1a1014", "#3a2a28", "#5a4640"), style="messy", cloth=fit["cloth"], cloth2=fit["cloth"], glow="#ffffff", glow2="#ffffff", legs=fit["legs"], fit=fit)
-cast.CAST.update(leo=P_("#eccaa8", kind="jacket", cloth="#3c4454", tee="#b8431c", trim="#d8dce2", ink="#f6ead2", icon="stripes", legs="#2c3344", shoe="#d9452b"),
-                 gus=P_("#f0d4b8", kind="jacket", cloth="#472b80", tee="#cfccc6", trim="#f2b51f", ink="#f2a51f", icon="star", legs="#8d7350", shoe="#3a3f4a", bands=((.60, .645, "#f2b51f"), (.665, .69, "#f2b51f"))),
-                 dex=P_("#a97b5e", kind="hoodie", cloth="#0b5550", word="TURBO", num="88", trim="#0a2f2e", ink="#ffe9b0", legs="#20232c", shoe="#e9e6de", bands=((.62, .70, "#ffe9b0"),)))
-HAIR = dict(leo=(("#160907", "#4a2015", "#8a4428"), "crop"), gus=(("#1e0f06", "#6e4018", "#c08a48"), "shag"), dex=(("#020203", "#0c0c11", "#30303c"), "spikes"))
+cast.CAST.update(trevor=P_("#eccaa8", kind="jacket", cloth="#3c4454", tee="#b8431c", trim="#d8dce2", ink="#f6ead2", icon="stripes", legs="#2c3344", shoe="#d9452b"),
+                 mikey=P_("#f0d4b8", kind="jacket", cloth="#472b80", tee="#cfccc6", trim="#f2b51f", ink="#f2a51f", icon="star", legs="#8d7350", shoe="#3a3f4a", bands=((.60, .645, "#f2b51f"), (.665, .69, "#f2b51f"))),
+                 franklin=P_("#a97b5e", kind="hoodie", cloth="#0b5550", word="TURBO", num="88", trim="#0a2f2e", ink="#ffe9b0", legs="#20232c", shoe="#e9e6de", bands=((.62, .70, "#ffe9b0"),)))
+HAIR = dict(trevor=(("#160907", "#4a2015", "#8a4428"), "crop"), mikey=(("#1e0f06", "#6e4018", "#c08a48"), "shag"), franklin=(("#020203", "#0c0c11", "#30303c"), "spikes"))
 _d0 = VW.dress
 def dress(r):
     _d0(r)

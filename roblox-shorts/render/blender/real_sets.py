@@ -111,6 +111,11 @@ def build_hallway():
     box((X, Y0 - .3, 6), (2 * W, .6, 12), MT["wall"], bevel=0)
     # small things: an extinguisher, a bin, a plant
     cyl((X + W - .5, -20.6, 3.4), (X + W - .5, -20.6, 5.0), .27, .27, MT["red"], 20); cyl((X + W - .5, -20.6, 5.0), (X + W - .5, -20.6, 5.25), .14, .10, MT["dark"], 14)
+    # the sandwich that cost the Earth: toast, cheese that hangs over the edge, ham, lettuce
+    P = F.empty("sand", (X, 0, -40)); F.link(P); VW.X["sand"] = P; cr, inn, ch, ham, gr = solid("crust", "#a8662a", .8, size=.6), solid("bread", "#f0d49a", .9, size=.5), solid("cheese", "#ffb51c", .35), solid("ham", "#e08a7e", .5, size=.4), solid("leaf", "#5fa83a", .5, size=.4)
+    for z in (0, .52): box((0, 0, z), (1.5, 1.3, .20), cr, bevel=.09, parent=P); box((0, 0, z), (1.38, 1.18, .215), inn, bevel=.05, parent=P)
+    blob_ = F.blob((0, 0, .15), (.84, .74, .09), gr, 3, P, .35, 3); box((0, 0, .24), (1.42, 1.22, .10), ham, rot=4, bevel=.04, parent=P); box((0, 0, .34), (1.5, 1.32, .09), ch, rot=0, bevel=.03, parent=P)
+    for x_, y_, h_ in ((-.45, -.66, .34), (.15, -.67, .48), (.55, -.66, .26)): box((x_, y_, .34 - h_ / 2), (.24, .05, h_), ch, bevel=.02, parent=P)
     F.CUR[0] = None
 VW.SETS["shall"] = build_hallway
 VW.MOOD["hallwarm"] = dict(hor="#ffe6bc", top="#ffe6bc", amb=.80, sun=("#ffdca0", .0, (.2, .5, -.8)), fog=("#f2d9a2", 60, 260, .25), key=("#fff2e0", 2.3), rim=("#ffdca8", 2.4)); VW.SETMOOD["shall"] = "hallwarm"
