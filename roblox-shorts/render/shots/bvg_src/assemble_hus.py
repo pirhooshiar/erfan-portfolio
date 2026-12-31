@@ -5,7 +5,7 @@ import argparse, json, math, os, re, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 H_ = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H_, os.path.join(H_, "../../blender")]
-ap = argparse.ArgumentParser(); [ap.add_argument("--" + k) for k in ("film", "voice", "words", "lines", "old", "new", "mux", "out")]; ap.add_argument("--part", default="0/1"); a = ap.parse_args(); W, H, FPS = 1080, 1920, 60
+ap = argparse.ArgumentParser(); [ap.add_argument("--" + k) for k in ("film", "voice", "words", "lines", "old", "new", "sting", "mux", "out")]; ap.add_argument("--part", default="0/1"); a = ap.parse_args(); W, H, FPS = 1080, 1920, 60
 src = open(os.path.join(H_, "../../blender/hus1_shots.py")).read(); T0 = {m[1]: float(m[2]) for m in re.finditer(r'\("([a-z]\d?_\w+)", ([\d.]+)', src)}; EF = float(re.search(r"END=([\d.]+)", open(os.path.join(H_, "../../blender/hus1.py")).read())[1]); END = round(EF * FPS); TOTAL = END / FPS
 RIP, CLOSE = T0["b_rip"], TOTAL - .42; ORDER = sorted(T0.items(), key=lambda q: q[1]); SI0 = T0["i_wait"] + .55
 if a.mux:
@@ -18,12 +18,15 @@ if a.mux:
     def rip(d): n = int(d * SR); u = np.arange(n) / n; x = rng.standard_normal(n); x -= lp(x, 9); g = np.repeat(rng.random(n // 260 + 1) ** 2.2, 260)[:n]; return x * (.25 + g) * np.sin(math.pi * np.minimum(1, u * 1.02)) ** .5 * .5
     def thud(f=70, d=.35): n = int(d * SR); s = np.arange(n) / SR; return np.sin(2 * math.pi * f * s * (1 + .6 * np.exp(-s * 30))) * np.exp(-s * 13) + .35 * lp(rng.standard_normal(n), 12) * np.exp(-s * 32)
     def whoosh(d=.22): n = int(d * SR); return lp(rng.standard_normal(n), 14) * np.sin(math.pi * np.arange(n) / n) ** 2 * 1.6
-    put(rip(.5), RIP - .06, .75); put(thud(60), RIP + .02, .7); [put(whoosh(), s - .06, .22) for n, s in ORDER[2:]]; [put(thud(80, .28), T0[f"d_hus{k}"], .62) for k in (1, 2, 3, 4)]; put(thud(55), T0["g3_abox"], .6)
+    put(rip(.5), RIP - .06, .75); put(thud(60), RIP + .02, .7); [put(whoosh(), s - .06, .22) for n, s in ORDER[2:]]; [put(thud(80, .28), T0[f"d_hus{k}"], .5) for k in (1, 2, 3, 4)]; put(thud(55), T0["g3_abox"], .6)
     [put(thud(64, .3), T0["j_door"] + k / 2.2, .8) for k in range(2)]; put(thud(48, .6), T0["o_burst"] + .22, 1.0); put(rip(.18), T0["o_burst"] + .18, .5); put(whoosh(.4), T0["n_go"] + .45, .5); put(rip(.40), CLOSE, .55)
+    if a.sting:  # the trend sound, once: three fast and one more
+        h = rd(a.sting); h = h / np.abs(h).max(); q = int(.72 * SR); f = np.linspace(1, 0, 900)[:, None]; trio = h[:q].copy(); trio[-900:] *= f; one = h[int(.41 * SR):q].copy(); one[:200] *= np.linspace(0, 1, 200)[:, None]; one[-900:] *= f
+        for x, d in ((trio, 0), (one, .97)): i = int((T0["d_hus1"] + .02 + d) * SR); out[i:i + len(x)] += 1.15 * x
     ph = 2 * math.pi * np.cumsum(860 + 330 * np.sin(2 * math.pi * .62 * (t - SI0) - 1.2)) / SR; si = (np.sin(ph) + .33 * np.sin(3 * ph) + .15 * np.sin(5 * ph)); env = np.interp(t, [SI0, SI0 + 1.2, T0["j_door"], T0["n_go"], T0["o_burst"], CLOSE, TOTAL], [0, .035, .075, .075, .125, .11, 0]) * (t > SI0); fx += np.stack([si * env, np.roll(si, 380) * env], 1).astype(np.float32); out = out + fx * .8
     if a.old:
-        o = fit(rd(a.old)); n = fit(rd(a.new, 9.0)); k = int(RIP * SR); m = np.zeros((N, 2), np.float32); rms = lambda x: float(np.sqrt((x ** 2).mean())) + 1e-6; o = o * (.11 / rms(o[:k])); m[:k] = o[:k] * np.interp(t[:k], [0, RIP - .02, RIP], [1, 1, 0])[:, None]; seg = n[:N - k].copy(); s = np.arange(len(seg)) / SR; w = 2 * SR
-        lv = np.sqrt(np.convolve((seg ** 2).mean(1)[::441], np.ones(200) / 200, "same") + 1e-9); lv = np.interp(np.arange(len(seg)), np.arange(len(lv)) * 441, lv); want = np.interp(s, [0, 3, 9, 14, len(seg) / SR], [.035, .045, .075, .11, .14]); m[k:] = seg * np.clip(want / lv, .2, 4)[:, None]; out = out + m
+        o = fit(rd(a.old)); n = fit(rd(a.new, .521)) if a.new else np.zeros((N, 2), np.float32); k = int(RIP * SR); m = np.zeros((N, 2), np.float32); rms = lambda x: float(np.sqrt((x ** 2).mean())) + 1e-6; o = o * (.11 / rms(o[:k])); m[:k] = o[:k] * np.interp(t[:k], [0, RIP - .02, RIP], [1, 1, 0])[:, None]; seg = n[:N - k].copy(); s = np.arange(len(seg)) / SR; w = 2 * SR
+        lv = np.sqrt(np.convolve((seg ** 2).mean(1)[::441], np.ones(200) / 200, "same") + 1e-9); lv = np.interp(np.arange(len(seg)), np.arange(len(lv)) * 441, lv); want = np.interp(s, [0, 3, 14, len(seg) / SR], [.105, .115, .13, .15]); m[k:] = seg * np.clip(want / lv, .2, 4)[:, None]; out = out + m
     out = np.tanh(out * .95) ; wv = a.out[:-4] + "_a.wav"; from scipy.io import wavfile; wavfile.write(wv, SR, (np.clip(out, -1, 1) * 32000).astype(np.int16))
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.mux, "-i", wv, "-map", "0:v", "-map", "1:a", "-af", "loudnorm=I=-14.5:TP=-1.2:LRA=11", "-ar", "44100", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-t", f"{TOTAL:.4f}", "-movflags", "+faststart", a.out], check=True); sys.exit()
 import bpy, toon_look, cine_look
@@ -71,7 +74,7 @@ for f in range(f0, f1):
         u = (t - RIP) / .62; im = tear(im, last_town, .035 + .02 * math.sin(t * 90) if u < .16 else .04 + .96 * ((u - .16) / .84) ** 1.7)
     if shot in ("o_burst", "p_over") and t > T0["o_burst"] + .75 and t < CLOSE + .1:
         u = min(1, (t - T0["o_burst"] - .75) / .12)
-        for s, y, z, c in (("HUSS IS MISSING", 560, 124, "red"), ("SUBSCRIBE TO FIND HIM", 700, 84, "white")): q = cap(s, c, z=z); q = q.resize((round(W * (.7 + .3 * u)), round(220 * (.7 + .3 * u))), Image.LANCZOS) if u < 1 else q; im.paste(q, ((W - q.width) // 2, y - q.height // 2), q)
+        for s, y, z, c in (("HE'S MISSING", 560, 124, "red"), ("SUBSCRIBE TO FIND HIM", 700, 84, "white")): q = cap(s, c, z=z); q = q.resize((round(W * (.7 + .3 * u)), round(220 * (.7 + .3 * u))), Image.LANCZOS) if u < 1 else q; im.paste(q, ((W - q.width) // 2, y - q.height // 2), q)
     if t >= CLOSE:
         if mode != "c": halves_c = None; mode = "c"
         im = tear(im, first, max(0, 1 - ((t - CLOSE) / (TOTAL - CLOSE - .03))) ** 1.6)

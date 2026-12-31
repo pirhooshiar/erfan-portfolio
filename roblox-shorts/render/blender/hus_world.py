@@ -5,7 +5,7 @@ import sold_world, real_sets as RS, film as F, cast, toon_look, villain_world as
 from film import box, cyl, light
 from sold_world import P_, HAIR
 QX = 1700; X = VW.X
-cast.CAST.update(hus=P_("#e9bd96", kind="hoodie", cloth="#b3241b", word="HUSS", wsize=640, wy=.60, cord=.34, num="1", trim="#3a0a08", ink="#fff0d2", legs="#23262f", shoe="#f2efe6", bands=((.60, .645, "#fff0d2"), (.67, .70, "#fff0d2"))))
+cast.CAST.update(hus=P_("#e9bd96", kind="hoodie", cloth="#b3241b", word="ORIGINAL", wsize=330, wy=.60, cord=.34, num="1", trim="#3a0a08", ink="#fff0d2", legs="#23262f", shoe="#f2efe6", bands=((.60, .645, "#fff0d2"), (.67, .70, "#fff0d2"))))
 HAIR.update(hus=(("#1c0d05", "#5a3015", "#a8703a"), "crop"))
 VW.MOOD["townnight"] = dict(hor="#31508f", top="#0c1638", amb=.62, sun=("#a8c4ff", 2.0, (.45, .45, -.7)), fog=("#2a4580", 50, 320, .5), key=("#fff0e0", 1.5), rim=("#7fb0ff", 2.8))
 VW.MOOD["hide"] = dict(hor="#ffe0b0", top="#ffe0b0", amb=.62, sun=("#ffdca0", .0, (.2, .5, -.8)), fog=("#e8c890", 60, 260, .15), key=("#fff0dc", 2.3), rim=("#ffd49a", 2.6)); VW.SETMOOD["hide"] = "hide"
