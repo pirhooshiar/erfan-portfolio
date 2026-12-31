@@ -10,7 +10,7 @@ def one(a):
 job=[(f,s,L[s["dialogue_input_index"]]) for f,L in SRC for s in json.load(open(f+".json"))["voice_segments"]]
 job=[j for j in job if not(j[0]=="p2" and any(k in j[2][2] for k in ("what DID you","sold US","MIKEEEE")))]+[("p3",s,json.load(open("p3l.json"))[s["dialogue_input_index"]]) for s in json.load(open("p3.json"))["voice_segments"]]
 with P(4) as p: v=list(p.map(one,job))
-STOP=1.0  # the first "fuhh" plays all alone, then the loud song drops
+BEAT=.55; STOP=3*BEAT-.075  # shout on beat 1, song drops on beat 2, talking is back on beat 4
 FUHH=("SANDWICH! ","being TOWED","That's EARTH","SHRINKING","on FIRE","fell out of the sky","Too late, bro","sold my SHIP","sold US")
 t=.12; at=[]
 for a,(_,_,l) in zip(v,job):
@@ -24,24 +24,38 @@ def loopstem(parts,name):
     m=0
     for j,(prog,notes,g) in enumerate(parts): x=beats.render(notes,prog,f"t_{name}{j}",3); r=np.sqrt((x**2).mean())+1e-6; n=int(8.8*sr); m=m+x[n:2*n]*g*.055/r
     return m
-sg=beats.songs()["sneaky"]; a=[loopstem(sg["L0"],"a"),loopstem(sg["L1"],"b"),loopstem([p for p in sg["L2"] if p[0]=="D"],"c"),loopstem([p for p in sg["L3"] if p[0]=="D"],"d")]
-_,lp=W.read("loop70.wav"); lp=lp/32000.; lp=lp+1.0*S.sosfilt(S.butter(1,2600,"high",fs=sr,output="sos"),np.tile(lp,2))[len(lp):]; lp=lp/lp.std()*.062; lp=np.repeat(lp[:,None],2,1); d=int(.011*sr); w=S.sosfilt(S.butter(2,1200,"high",fs=sr,output="sos"),np.roll(lp[:,0],d)); lp=lp+.18*np.stack([w,-w],1)
-n=int(8.8*sr); T0=[e for e in at if e[4]][0][1]; T1=T0+STOP-.02   # the second part of the owner's music comes in right after "For a SANDWICH!"
-def tile(m,z0=T1): i=(np.arange(N)-int(z0*sr))%n; return m[i%len(m)]
-hook=T1+8.8; find=lambda s:[e for e in at if s in e[5]][0][0]
-def cur(p): return np.interp(q,*zip(*p))[:,None]
-sect=[(0,0),(T1-.01,0),(T1,1.0),(hook,1.1),(find("Who let you"),.9),(find("Hi! I'd like")-.01,.9),(find("Hi! I'd like"),.25),(find("Then he grabbed")-.01,.3),(find("Then he grabbed"),1),(find("So Mikey did")-.01,1),(find("So Mikey did"),.35),(find("And this walnut traded")-.01,.45),(find("And this walnut traded"),1),(find("I tried to grab")-.01,1.0),(find("I tried to grab"),.35),(find("Guys! The Earth")-.01,.45),(find("Guys! The Earth"),1.05),(find("Then the big screen")-.01,1.1),(find("Then the big screen"),.35),(find("Fine. But get")-.01,.45),(find("Fine. But get"),.8),(find("Then another ship")-.01,.8),(find("Then another ship"),.3),(find("And this walnut sold US")-.01,.6),(find("And this walnut sold US"),1.1),(end-.02,1.1),(end,2.0),(N/sr,2.0)]
-one_=np.clip((T0+.03-q)/.05,0,1)[:,None]; M=(tile(a[0])*1.15+tile(a[1])*cur([(0,0),(3,.2),(6,.75),(T1,.9)]))*one_
-fin=cur([(0,0),(T1-.012,0),(T1,1.75),(end-.01,1.75),(end,2.7),(N/sr,2.7)]); body=np.where((q<end)[:,None],tile(lp),tile(lp,end)); dr=np.where((q<end)[:,None],tile(a[3]),tile(a[3],end)); lt=tile(a[2])
-M=M+body*fin+dr*cur(sect)*1.25+lt*(q>T1)[:,None]*(q<end)[:,None]*.5
-env=np.sqrt(np.convolve(V**2,np.ones(3307)/3307,"same")); dk=np.clip(env/.09,0,1)*(q<end); mid=S.sosfiltfilt(S.butter(2,[900,3800],"band",fs=sr,output="sos"),M,axis=0); M=(M-mid*(.5*dk)[:,None])*(1-.22*dk)[:,None]*np.where(q<end-.01,.74,1.0)[:,None]
-F=np.zeros(N,np.float32)
+
+b1,a1=[1.53512485958697,-2.69169618940638,1.19839281085285],[1,-1.69065929318241,.73248077421585]; b2,a2=[1,-2,1],[1,-1.99004745483398,.99007225036621]
+K=lambda x:S.lfilter(b2,a2,S.lfilter(b1,a1,x)); kd=lambda x:20*np.log10(np.sqrt(np.mean(K(x if x.ndim==1 else x.mean(1))**2))+1e-6)
+talk=np.concatenate([V[int(e[0]*sr):int(e[1]*sr)] for e in at]); VL=kd(talk); lev=lambda x,db:x*10**((VL+db-kd(x))/20)   # db = against the talking, the way ears hear it
+sg=beats.songs()["sneaky"]; a0=loopstem(sg["L0"],"a"); a1_=loopstem(sg["L1"],"b"); lt=loopstem([p for p in sg["L2"] if p[0]=="D"],"c"); n=int(8.8*sr); nb=int(BEAT*sr)
+_,lp=W.read("loop70.wav"); lp=lp/32000.; lp=lp+.9*S.sosfilt(S.butter(1,2600,"high",fs=sr,output="sos"),np.tile(lp,2))[len(lp):]; lp=np.repeat(lp[:,None],2,1); d=int(.011*sr); w=S.sosfilt(S.butter(2,1200,"high",fs=sr,output="sos"),np.roll(lp[:,0],d)); lp=lp+.18*np.stack([w,-w],1); lp=np.roll(lp,-int(.139*sr),0)
+# sliding bass, one slide a beat, 62 -> 31 Hz (measured in the loud part of the song); a little grit so phones can play it
+z=np.arange(nb)/sr; fz=31.5+34*np.exp(-z*17); b8=np.sin(2*np.pi*np.cumsum(fz)/sr)*np.minimum(1,z/.004)*np.minimum(1,(BEAT-z)/.03)*(.55+.45*np.exp(-z*4)); b8=.75*b8+.42*S.sosfilt(S.butter(2,[70,420],"band",fs=sr,output="sos"),np.tanh(5*b8)); ck=S.sosfilt(S.butter(2,[1500,5000],"band",fs=sr,output="sos"),np.random.default_rng(1).normal(size=nb))*np.exp(-z*130)*.12; b8=b8+ck
+bass=np.repeat(np.tile(b8,16)[:,None],2,1); n8=len(bass)
+def tile(m,z0): i=(np.arange(N)-int(z0*sr))%len(m); return m[i]
+F0=[e for e in at if e[4]][0]; T0=F0[1]+.02; T1=T0+BEAT; back=T1+2*BEAT; find=lambda s:[e for e in at if s in e[5]][0][0]
+cur=lambda p:np.interp(q,*zip(*p))[:,None]; db=lambda x:10**(x/20)
+# sneaky: right up to the last word, a bit bigger every bar
+sn=lev(a0*1.1+a1_*.75+lt*.5,-10.5); s0=lev(a0,-11.5); g=cur([(0,0),(3.2,0),(5.5,1),(T0,1)]); M=(tile(s0,T0)*(1-g)+tile(sn,T0)*g)*np.clip((T0+.01-q)/.02,0,1)[:,None]
+# the song: loud and full on the drop, then under the talking, bigger again when it gets crazy, loud at the end
+big=cur([(0,1),(back-.01,1),(back+.25,.9),(find("Who let you"),.9),(find("Hi! I'd like"),.0),(find("Then he grabbed")-.02,.0),(find("Then he grabbed"),1),(find("So Mikey did")-.02,1),(find("So Mikey did"),.0),(find("And this walnut traded")-.02,.0),(find("And this walnut traded"),1),(find("I tried to grab"),1),(find("I tried to grab")+.02,.0),(find("Guys! The Earth")-.02,.0),(find("Guys! The Earth"),1),(find("Then the big screen"),1),(find("Then the big screen")+.02,.0),(find("Fine. But get")-.02,.0),(find("Fine. But get"),.8),(find("Then another ship"),.8),(find("Then another ship")+.02,0),(find("And this walnut sold US")-.02,0),(find("And this walnut sold US"),1),(N/sr,1)])
+DROP,BED,END=0.5,-8.0,1.0
+song=lev(lp[:n],0); bs=bass*np.sqrt((song**2).mean())/np.sqrt((bass**2).mean())*1.55; full=kd(song[:n8]+bs[:len(song)] if n8>=n else song[:n8]+bs); fix=db(VL-full)
+gm=cur([(0,0),(T0-.004,0),(T0,db(-7)),(T1-.004,db(-5)),(T1,db(DROP)),(back-.12,db(DROP)),(back+.12,db(BED)),(end-.012,db(BED)),(end,db(END)),(N/sr,db(END))])*fix
+on=(q<end)[:,None]; M=M+(q>=T0-.01)[:,None]*(np.where(on,tile(song,T1),tile(song,end))*(1+.12*(1-big))+np.where(on,tile(bs,T1),tile(bs,end))*big)*gm
+env=np.sqrt(np.convolve(V**2,np.ones(3307)/3307,"same")); dk=np.clip(env/.09,0,1)*(q<end); mid=S.sosfiltfilt(S.butter(2,[900,3800],"band",fs=sr,output="sos"),M,axis=0); M=M-mid*(.35*dk)[:,None]
+F=np.zeros(N)
 def add(x,t,g): i=int(t*sr); x=x[:N-i]; F[i:i+len(x)]+=g*x
-_,fh=W.read("../v15/fuhh.wav"); fh=fh/32000.
-tt=np.arange(int(2*sr))/sr; s=np.sin(2*np.pi*np.cumsum(48+70*np.exp(-tt*22))/sr)*np.exp(-tt*2.4)+.2*S.lfilter(*S.butter(2,500/(sr/2)),np.random.default_rng(3).normal(size=len(tt)))*np.exp(-tt*14); bo=np.zeros(int(2.4*sr)); bo[:len(s)]+=s; i=int(.3*sr); bo[i:i+len(s)]+=.7*s; bo=np.tanh(1.5*bo)
+_,fh=W.read("../v15/fuhh.wav"); fh=lev(fh/32000.,0)
+tt=np.arange(int(2.4*sr))/sr; sub=np.sin(2*np.pi*np.cumsum(32+60*np.exp(-tt*20))/sr)*np.exp(-tt*1.5); sub=np.tanh(2*sub)*np.clip((2.4-tt)/.4,0,1)
+s=np.sin(2*np.pi*np.cumsum(48+70*np.exp(-tt[:2*sr]*22))/sr)*np.exp(-tt[:2*sr]*2.4)+.2*S.lfilter(*S.butter(2,500/(sr/2)),np.random.default_rng(3).normal(size=2*sr))*np.exp(-tt[:2*sr]*14); bo=np.zeros(int(2.4*sr)); bo[:len(s)]+=s; i=int(.3*sr); bo[i:i+len(s)]+=.7*s; bo=np.tanh(1.5*bo)
+rv=np.random.default_rng(2).normal(size=int(.8*sr)); r_=np.arange(len(rv))/len(rv); rv=S.sosfilt(S.butter(2,[700,6000],"band",fs=sr,output="sos"),rv)*r_**3; add(lev(rv,-9),T0-.8,1)   # little pull into the hit
 for e in at:
-    if e[4]: add(fh,e[1]-.02,.62 if e[1]==T0 else .42)
-    elif e[3]: add(bo,e[1]-.1,.19)
-F*=1-.35*dk*(np.abs(q-T0-.5)>.5); X=V[:,None]+M+F[:,None]; X*=np.clip((N/sr-q)/.35,0,1)[:,None]; W.write("x.wav",sr,(np.clip(X*.7,-1,1)*32000).astype(np.int16)); mm=M.mean(1)+F; W.write("noise.wav",sr,(np.clip(mm,-1,1)*32000).astype(np.int16))
-subprocess.run(["ffmpeg","-v","error","-y","-i","x.wav","-af","loudnorm=I=-14.5:TP=-1.2:LRA=11,aresample=44100","-b:a","192k","full.mp3"],check=True)
-db=lambda a:20*np.log10(np.sqrt((a**2).mean())+1e-6); print("end",round(end,2),"total",round(N/sr,2),"second part in at",round(T1,2),"drums",round(hook,2)); print("fuhh",[(round(e[1],1),e[5][-26:]) for e in at if e[4]],"booms",sum(e[3] and not e[4] for e in at)); print("voice minus music per 5 s",[int(db(V[i:i+5*sr])-db(mm[i:i+5*sr])) for i in range(0,int(end*sr)-sr,5*sr)]); print("music per 5 s",[int(db(mm[i:i+5*sr])) for i in range(0,N-sr,5*sr)])
+    if e[4]: add(fh,T0 if e is F0 else e[1]-.02,db(-2.5) if e is F0 else db(-5)); add(sub,T0 if e is F0 else e[1]-.02,.24 if e is F0 else .13)
+    elif e[3]: add(bo,e[1]-.1,.17)
+F*=1-.3*dk; X=V[:,None]+M+F[:,None]; X*=np.clip((N/sr-q)/.35,0,1)[:,None]; W.write("x.wav",sr,(np.clip(X*.7,-1,1)*32000).astype(np.int16)); mm=M.mean(1)
+def rep(l,s,e): s,e=int(s*sr),int(e*sr); v_=kd(V[s:e]); print(f"{l}: voice {v_-VL:+.1f} song {kd(mm[s:e])-VL:+.1f} effects {kd(F[s:e])-VL:+.1f}")
+print("all against the talking level"); rep("sneaky",.2,T0-.1); rep("shout",T0,T1); rep("drop alone",T1,back); rep("song under talk",back+.2,at[15][1]); rep("whole story",back+.2,end-.1); rep("loud end",end,end+2.2)
+print("T0",round(T0,2),"song",round(T1,2),"talk back",[round(e[0],2) for e in at if e[0]>T0][0],"end",round(end,2),"clip",round(float(np.abs(X*.7).max()),2))
+c=at[15][1]+.08; i=int(c*sr); a=X[:i].copy(); m=int(.02*sr); a[-m:]*=np.linspace(1,0,m)[:,None]; W.write("s20.wav",sr,(np.clip(np.concatenate([a,X[int(end*sr):]])*.7,-1,1)*32000).astype(np.int16))

@@ -25,4 +25,6 @@ Captions: white, capitals when shouting, the key word red.
 
 Our own music for this format (Dec 31, 2026): `render/shots/sold1/beats.py` makes three original loops at 109 beats a minute (sneaky, goofy, chase). Each has four layers: tune alone, bass, light percussion, full band. Turn a layer on when the story gets worse; everything hits after the last scream.
 The echo shout ("fuhh") goes right AFTER the line where something crazy happens, about every 10 to 15 s, never on top of a word that matters.
-Music order the owner wants: sneaky tune, first dumb action, everything stops, the echo shout plays ALONE for 1 second, then the hyped song drops in loud with drums and keeps going.
+Music order: sneaky tune right up to the first dumb line, then the echo shout + a deep bass hit + the beat all land together (never silence), the song opens up loud with its sliding bass for one second, then the talking comes back and the song drops under it.
+
+Volumes measured in the hits (the way ears hear it, against the talking): quiet opening music 12 dB under, song under the talking 14 to 15 dB under, shout about as loud as the talking, song alone at the end 3 dB under. Ours: opening 12 under, shout 2 to 3 over, song on the drop equal, song under the talking 9 to 10 under (owner wants it louder than theirs), ending about equal.
