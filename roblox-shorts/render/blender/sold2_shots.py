@@ -2,10 +2,13 @@
 import os, sold_new, sold_space, real_sets
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(sold_new.__file__)), "sold1_shots.py")).read(), "sold1_shots.py", "exec"), globals())
 from sold_new import burn, KP
+def act(who, x, y, rot, t, pose=None, face="neutral", _a=act, **k):  # (these faces have no second mouth on the kids; Zorb's and his mom's do)
+    if isinstance(face, str) and who[0] != "z" and face.endswith("+t") and face[:-2] in ("scared", "panic", "awe", "grin", "blank"): face = face[:-2]
+    return _a(who, x, y, rot, t, pose, face, **k)
 OLD = {s["name"]: s for s in SHOTS}; SHOTS.clear(); _E0 = EACH
 for _k in ("mikey", "trevor", "franklin"): FACES[_k] = tuple(dict.fromkeys(FACES[_k] + _t("shout", "yell", "angry", "annoyed", "happy", "confused", "dead", "smile", "goofy") + ("scared", "panic", "awe", "grin", "blank")))
 FACES.update(peterson=_t("happy", "goofy", "shout") + ("scared", "panic", "smile"), zmom=ZFACES)
-HELP.update(duck=("zorb",))
+HELP.update(mom=("zmom",), jar=("franklin",), legs=("franklin", "trevor", "mikey"))
 def EACH(*a):
     _E0(*a)
     if "z_throne" in X: X["z_throne"].rotation_euler = (0, 0, 0); X["zscreen"].location.z = -60; X["zdark"].location.z = -60; X["zstat"].location = (0, .5, -90)
@@ -44,7 +47,7 @@ def cu(name, t0, set, cast_, size="mid", az=0, h=.4, look=0.0, ex=None, lens=50,
         P = lambda k, side: (cx + D * k * sa + side * ca, cy - D * k * ca + side * sa, zt + h)
         push(t, T, P(1.0, -.35), P(zoom, .0), (cx, cy, zt), lens, fstop=fs or (3 if size != "wide" else 6), **(dict(hit=hit) if hit else {}))
     SHOTS.append(dict(name=name, t0=t0, set=set, mood=SETMOOD[set], f=shot_))
-def yd(t, z=22): tow(h=0, hook=300, ship=z - 362)  # the ship has parked on the school
+def yd(t, z=22, _tow=tow): _tow(h=0, hook=300, ship=z - 362)  # the ship has parked on the school
 def up_(t): tow(h=90, sw=2.2 * S_(t, 3), clouds=-8 * t)
 def home(t): tow(h=0, hook=300, ship=-362 + 17); X["z_ship"].location = (KX + 26, 46, 15)
 def gr(n, who, side="R", off=(0, -.35, .2), rot=(0, 0, 0), s=1.0): return lambda t, T, _w=None: grip(n, who, side, off, rot, s)
