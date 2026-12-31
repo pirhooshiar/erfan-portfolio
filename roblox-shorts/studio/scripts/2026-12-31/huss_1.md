@@ -1,6 +1,6 @@
 # Huss 1: he rips the picture open (about 27 seconds)
 Title: In This World, They Found Me... 😱🚨
-Format: one kid (red ORIGINAL hoodie, brown hair) talks to the viewer from his hideout. A new face every half second. Nobody else is ever shown: only sirens, red and blue light, a shaking door and a voice. Ends on an empty room and loops into "In this town".
+Format: one kid (red HUSS HUSS hoodie, brown hair) talks to the viewer from his hideout. A new face every half second. Nobody else is ever shown: only sirens, red and blue light, a shaking door and a voice. Ends on an empty room and loops into "In this town".
 Sound: the old song under "In this town", the rip, then the new song from its quiet start, climbing to the end.
 Files: render/blender/hus_world.py, hus1.py, hus1_shots.py, render/shots/bvg_src/assemble_hus.py. Voices (ElevenLabs text-to-dialogue, one take): Adam for the kid too, Brian outside.
 
