@@ -30,9 +30,9 @@ def dress(r):
     finally: r.who = "zmom"
     before = set(bpy.data.objects); m = lambda n, c, **k: cast.mat("zm" + n, c, **k); hr, prl, cur = m("hair", "#8d86a8", rough=.85), m("pearl", "#f6efe2", rough=.2), m("curl", "#d8627e", rough=.5); sph = VW._sphere
     HP, NK = (0, 0, 4.97), (0, 0, 4.02)  # a silver-lilac set hairdo behind the crown, three curlers a side, a string of pearls
-    for x, y, z, s in ((0, .26, 5.20, .42), (-.34, .20, 5.12, .30), (.34, .20, 5.12, .30), (-.56, .16, 4.86, .25), (.56, .16, 4.86, .25), (-.60, .18, 4.56, .20), (.60, .18, 4.56, .20), (0, .42, 4.72, .46)): cast.hang(sph((x, y, z), (s, s * .8, s), hr, 28), r.hairp, HP)
+    for x, y, z, s in ((0, .26, 5.20, .42), (-.34, .20, 5.12, .30), (.34, .20, 5.12, .30), (-.56, .16, 4.86, .25), (.56, .16, 4.86, .25), (-.60, .18, 4.56, .20), (.60, .18, 4.56, .20), (0, .42, 4.72, .46)): cast.hang(sph((x * 1.18, y + .06, z), (s * 1.3, s * .9, s * 1.3), hr, 28), r.hairp, HP)
     for q in (-1, 1):
-        for k, z in enumerate((4.50, 4.72, 4.94)): cast.hang(cast.limbbox((q * (.66 - .04 * k), .02, z), (.17, .30, .17), cur, .06), r.hairp, HP)
+        for k, z in enumerate((4.50, 4.72, 4.94)): cast.hang(cast.limbbox((q * (.88 - .05 * k), -.04, z), (.17, .30, .17), cur, .06), r.hairp, HP)
     for i in range(15): a = rad(-84 + 12 * i); cast.hang(sph((.74 * SN(a), -.34 - .36 * C(a), 3.96 - .20 * C(a)), (.085,) * 3, prl, 14), r.body, (0, 0, 2))
     r.objs += [o for o in bpy.data.objects if o not in before]
 VW.dress = dress
