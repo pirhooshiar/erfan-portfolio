@@ -222,7 +222,10 @@ def hair(r, cols, style="crop"):
     o = bpy.data.objects.new("thair", me); cast.sc.collection.objects.link(o); cast.hang(o, r.hairp, (0, 0, 4.97)); r.objs.append(o)
     r.hair.hide_render = r.hair.hide_viewport = True; r.hair in r.objs and r.objs.remove(r.hair); r.hair = o; finish(r)
 _grade = cine_look.grade
+def real_grade(im):  # photo light: open shadows, calm colour, a soft shoulder in the brights
+    a = np.asarray(im, np.float32) / 255; l = (a @ np.array([.3, .59, .11], np.float32))[..., None]; a = l + (a - l) * .96; a = np.clip(a, 0, 1) ** .93; c = a * a * (3 - 2 * a); a = a * .58 + c * .42; k = np.clip(l * 1.5, 0, 1); a = a * (np.array([1.02, 1.0, .965], np.float32) * k + np.array([.98, 1.0, 1.05], np.float32) * (1 - k)) + .012; return Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
 def grade(im, mood="toon", seed=0):  # clean game light: deeper darks, warm brights, strong colour; no glow, no grain, no dark corners
+    if mood == "real": return real_grade(im)
     if mood != "toon": return _grade(im, mood, seed)
     a = np.asarray(im, np.float32) / 255; l = (a @ np.array([.3, .59, .11], np.float32))[..., None]; a = np.clip(l + (a - l) * 1.10, 0, 1); a = np.clip((a - .035) / .93, 0, 1); c = a * a * (3 - 2 * a); a = a * .35 + c * .65; k = np.clip(l * 1.4, 0, 1); a = a * (np.array([1.04, 1.0, .94], np.float32) * k + np.array([.95, .98, 1.08], np.float32) * (1 - k)); return Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
 cine_look.grade = grade

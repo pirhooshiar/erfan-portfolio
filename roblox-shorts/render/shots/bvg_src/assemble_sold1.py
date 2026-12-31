@@ -30,7 +30,7 @@ p, n = map(int, a.part.split("/")); f0, f1 = p * END // n, (p + 1) * END // n
 dec = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{max(0, f0 / FPS - .004):.4f}", "-i", a.film, "-frames:v", str(f1 - f0), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
 enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", "-threads", "2", a.out], stdin=subprocess.PIPE)
 for f in range(f0, f1):
-    b = dec.stdout.read(W * H * 3); assert len(b) == W * H * 3, f"film ends early at frame {f}"; t = f / FPS; im = cine_look.grade(Image.frombytes("RGB", (W, H), b), "toon", f).convert("RGB")
+    b = dec.stdout.read(W * H * 3); assert len(b) == W * H * 3, f"film ends early at frame {f}"; t = f / FPS; im = cine_look.grade(Image.frombytes("RGB", (W, H), b), "real", f).convert("RGB")
     for c in caps:
         if c[0] - .03 <= t < c[1] - .03: q = cap(c[2], c[3]); u = min(1, (t - c[0] + .03) / .09); s = .82 + .18 * u; r = q.resize((round(W * s), round(200 * s)), Image.LANCZOS) if s < 1 else q; im.paste(r, ((W - r.width) // 2, 1400 - r.height // 2), r); break
     enc.stdin.write(im.tobytes())

@@ -22,6 +22,7 @@ def e01(t, a, b): return ez((t - a) / (b - a))  # 0 to 1 between two times
 def hold(who, side="R"): h = R[who].hand(side); X["sand"].location = (h.x, h.y - .35, h.z + .15); X["sand"].rotation_euler = (.25, .12, .15)
 def grip(n, who, side="R", off=(0, -.3, .2), rot=(0, 0, 0), s=1.0): h = R[who].hand(side); at(use(n), (h.x + off[0], h.y + off[1], h.z + off[2]), rot, s)
 def hat(who="trevor"): r = R[who]; r.hairp.scale = (.92, .92, .66); p = hp(r, (0, .0, 5.36)); q = r.p.get("head", (0, 0, 0)); at(use("zhat"), p, (q[0] * .8 - 4, q[2] * .8 + 5, math.degrees(r.root.rotation_euler.z)), 1.30)
+HELP = dict(seat=("zorb",), hat=("trevor",))
 SIT = dict(lL=(84, 0, 0), lR=(84, 0, 0))
 HALF = (52, 0, 8)
 # ------------------------------------------------------------ the hallway: what happened
