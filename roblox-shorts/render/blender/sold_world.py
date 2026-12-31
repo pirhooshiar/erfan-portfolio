@@ -10,7 +10,7 @@ def P_(skin, **fit): return dict(skin=skin, hair=("#1a1014", "#3a2a28", "#5a4640
 cast.CAST.update(leo=P_("#eccaa8", kind="jacket", cloth="#3c4454", tee="#b8431c", trim="#d8dce2", ink="#f6ead2", icon="stripes", legs="#2c3344", shoe="#d9452b"),
                  gus=P_("#f0d4b8", kind="jacket", cloth="#472b80", tee="#cfccc6", trim="#f2b51f", ink="#f2a51f", icon="star", legs="#8d7350", shoe="#3a3f4a", bands=((.60, .645, "#f2b51f"), (.665, .69, "#f2b51f"))),
                  dex=P_("#a97b5e", kind="hoodie", cloth="#0b5550", word="TURBO", num="88", trim="#0a2f2e", ink="#ffe9b0", legs="#20232c", shoe="#e9e6de", bands=((.62, .70, "#ffe9b0"),)))
-HAIR = dict(leo=(("#0c0504", "#2e150e", "#7a3e26"), "crop"), gus=(("#1e0f06", "#6e4018", "#c08a48"), "shag"), dex=(("#020203", "#0c0c11", "#30303c"), "spikes"))
+HAIR = dict(leo=(("#160907", "#4a2015", "#8a4428"), "crop"), gus=(("#1e0f06", "#6e4018", "#c08a48"), "shag"), dex=(("#020203", "#0c0c11", "#30303c"), "spikes"))
 _d0 = VW.dress
 def dress(r):
     _d0(r)

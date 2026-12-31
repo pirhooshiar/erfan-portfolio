@@ -4,7 +4,7 @@ from real_sets import HX
 FACES = dict(gus=("goofy", "happy"), leo=("shout", "dead"), dex=("angry", "yell"))
 EACH = lambda *a: real_sets.shine()
 @shot("a_three", 0.0, "shall")
-def _(t, T): act("gus", HX, -.6, 0, t, dict(aL=(20, 12, 0), aR=(14, 14, 0)), "goofy"); act("leo", HX - 2.3, 1.9, 12, t, dict(aR=(150, 16, 0), aL=(10, 6, 0)), "shout"); act("dex", HX + 2.3, 1.9, -14, t, dict(aL=(10, 6, 0), aR=(14, 10, 0)), "angry"); push(t, T, (HX - 1.2, -13.6, 6.0), (HX - 1.1, -13.4, 6.0), (HX, 0, 4.6), 60, fstop=4)
+def _(t, T): X["key"] = 1.9; act("gus", HX, -.6, 0, t, dict(aL=(20, 12, 0), aR=(14, 14, 0)), "goofy"); act("leo", HX - 2.7, 1.0, 12, t, dict(aR=(150, 16, 0), aL=(10, 6, 0), lL=(18, 0, 0), lR=(-14, 0, 0)), "shout"); act("dex", HX + 2.7, 1.0, -14, t, dict(aL=(10, 6, 0), aR=(14, 10, 0)), "angry"); push(t, T, (HX - 1.2, -17.2, 6.3), (HX - 1.1, -17.0, 6.3), (HX, 0, 3.8), 58, fstop=5)
 @shot("b_gus", 2.0, "shall")
 def _(t, T): act("gus", HX, 0, -10, t, dict(aL=(84, 8, 0), aR=(12, 12, 0)), "goofy"); push(t, T, (HX - 2.2, -8.6, 5.0), (HX - 2.1, -8.5, 5.0), (HX + .2, 0, 4.4), 56, fstop=2)
 @shot("c_dex", 4.0, "shall")

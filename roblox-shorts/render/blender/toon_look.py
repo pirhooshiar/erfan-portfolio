@@ -87,23 +87,23 @@ def panel(part, side, seed):
     if not fit: return _panel(part, side, seed)
     f = cast.tex(f"t_{part}_{side}_{seed}")
     if os.path.exists(f): return f
-    s = 1024; hx = lambda c: cast.rgb(c)[:3]; mul = lambda c, k: tuple(int(max(0, min(255, v * k))) for v in hx(c)); base = fit["legs"] if part == "leg" else fit["cloth"]; im = Image.new("RGB", (s, s), hx(base)); d = ImageDraw.Draw(im); R_ = lambda x0, y0, x1, y1, c: d.rectangle((x0 * s, y0 * s, x1 * s, y1 * s), fill=c); Q = lambda q, c: d.polygon([(x * s, y * s) for x, y in q], fill=c)
+    s = 2048; hx = lambda c: cast.rgb(c)[:3]; mul = lambda c, k: tuple(int(max(0, min(255, v * k))) for v in hx(c)); base = fit["legs"] if part == "leg" else fit["cloth"]; im = Image.new("RGB", (s, s), hx(base)); d = ImageDraw.Draw(im); R_ = lambda x0, y0, x1, y1, c: d.rectangle((x0 * s, y0 * s, x1 * s, y1 * s), fill=c); Q = lambda q, c: d.polygon([(x * s, y * s) for x, y in q], fill=c)
     if part == "torso":
         R_(0, .93, 1, 1, mul(base, .72))
         if side == "f" and fit["kind"] == "jacket":
-            Q([(.34, 0), (.66, 0), (.70, 1), (.30, 1)], hx(fit["tee"])); d.pieslice((.385 * s, -.12 * s, .615 * s, .12 * s), 0, 180, fill=mul(cast.LOOK["skin"], .9)); d.arc((.375 * s, -.13 * s, .625 * s, .13 * s), 0, 180, fill=mul(fit["tee"], .72), width=14)
-            Q([(.24, 0), (.36, 0), (.325, .17), (.27, .10)], mul(base, .62)); Q([(.76, 0), (.64, 0), (.675, .17), (.73, .10)], mul(base, .62)); [d.line([(x * s, 0), (y * s, s)], fill=hx(fit["trim"]), width=13) for x, y in ((.345, .305), (.655, .695))]
+            Q([(.34, 0), (.66, 0), (.70, 1), (.30, 1)], hx(fit["tee"])); d.pieslice((.385 * s, -.12 * s, .615 * s, .12 * s), 0, 180, fill=mul(cast.LOOK["skin"], .9)); d.arc((.375 * s, -.13 * s, .625 * s, .13 * s), 0, 180, fill=mul(fit["tee"], .72), width=28)
+            Q([(.24, 0), (.36, 0), (.325, .17), (.27, .10)], mul(base, .62)); Q([(.76, 0), (.64, 0), (.675, .17), (.73, .10)], mul(base, .62)); [d.line([(x * s, 0), (y * s, s)], fill=hx(fit["trim"]), width=24) for x, y in ((.345, .305), (.655, .695))]
             icon(d, s, fit.get("icon"), hx(fit["ink"]))
         elif side == "f":
-            Q([(.26, 0), (.74, 0), (.60, .13), (.5, .17), (.40, .13)], mul(base, .5)); Q([(.40, 0), (.60, 0), (.5, .07)], mul(cast.LOOK["skin"], .85)); [d.rounded_rectangle((x * s, .15 * s, (x + .028) * s, .44 * s), 12, fill=(238, 236, 230)) for x in (.435, .537)]
-            t = ImageFont.truetype(FONT, 148); d.text((.5 * s, .60 * s), fit["word"], font=t, anchor="mm", fill=hx(fit["ink"]), stroke_width=9, stroke_fill=hx(fit["trim"]))
-        elif side == "b" and fit["kind"] == "hoodie": d.text((.5 * s, .5 * s), fit.get("num", "7"), font=ImageFont.truetype(FONT, 420), anchor="mm", fill=hx(fit["ink"]), stroke_width=12, stroke_fill=hx(fit["trim"]))
+            Q([(.26, 0), (.74, 0), (.60, .13), (.5, .17), (.40, .13)], mul(base, .5)); Q([(.40, 0), (.60, 0), (.5, .07)], mul(cast.LOOK["skin"], .85)); [d.rounded_rectangle((x * s, .15 * s, (x + .028) * s, .44 * s), 24, fill=(238, 236, 230)) for x in (.435, .537)]
+            t = ImageFont.truetype(FONT, 296); d.text((.5 * s, .60 * s), fit["word"], font=t, anchor="mm", fill=hx(fit["ink"]), stroke_width=18, stroke_fill=hx(fit["trim"]))
+        elif side == "b" and fit["kind"] == "hoodie": d.text((.5 * s, .5 * s), fit.get("num", "7"), font=ImageFont.truetype(FONT, 840), anchor="mm", fill=hx(fit["ink"]), stroke_width=24, stroke_fill=hx(fit["trim"]))
         if side == "b": Q([(.2, 0), (.8, 0), (.66, .24), (.34, .24)], mul(base, .7))
     elif part == "arm":
         for a, b, c in fit.get("bands", ()): R_(0, a, 1, b, hx(c))
         R_(0, .74, 1, .80, mul(base, .68)); R_(0, .80, 1, 1, hx(cast.LOOK["skin"]))
-    else: R_(0, .84, 1, 1, hx(fit["shoe"])); R_(0, .84, 1, .855, mul(base, .5)); R_(0, .95, 1, 1, hx(fit.get("sole", "#f2efe8")))
-    a = np.asarray(im, np.float32); y = np.linspace(0, 1, s)[:, None, None]; x = np.abs(np.linspace(-1, 1, s))[None, :, None]; l = a.mean(2, keepdims=True) / 255; mx = a.max(2, keepdims=True) + 1; sat = 1 - a.min(2, keepdims=True) / mx; deep = np.clip(.55 + .5 * sat - .35 * np.clip(l - .6, 0, 1), 0, 1); k = 1.20 - (.78 * deep) * y ** .95; k = k * (1 - .22 * x ** 3); hue = np.clip(a / mx, .02, 1) ** (.55 * y * sat); a = a * k * hue; Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(f); return f
+    else: R_(0, .80, 1, .815, mul(base, .6)); side in "fb" and R_(.49, 0, .51, .80, mul(base, .82))
+    im = im.resize((1024, 1024), Image.LANCZOS); s = 1024; a = np.asarray(im, np.float32); y = np.linspace(0, 1, s)[:, None, None]; x = np.abs(np.linspace(-1, 1, s))[None, :, None]; l = a.mean(2, keepdims=True) / 255; mx = a.max(2, keepdims=True) + 1; sat = 1 - a.min(2, keepdims=True) / mx; deep = np.clip(.55 + .5 * sat - .35 * np.clip(l - .6, 0, 1), 0, 1); k = 1.20 - (.78 * deep) * y ** .95; k = k * (1 - .22 * x ** 3); hue = np.clip(a / mx, .02, 1) ** (.55 * y * sat); a = a * k * hue; Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(f); return f
 def icon(d, s, k, c):
     if k == "star": d.polygon([(s * (.5 + r * math.sin(i * math.pi / 5)), s * (.44 - r * math.cos(i * math.pi / 5))) for i in range(10) for r in [(.115, .048)[i % 2]]], fill=c)
     elif k == "stripes": [d.polygon([(s * (.325 - .02 * q), s * q), (s * (.675 + .02 * q), s * q), (s * (.676 + .02 * q), s * (q + .055)), (s * (.324 - .02 * q), s * (q + .055))], fill=c) for q in (.36, .48)]
@@ -125,6 +125,21 @@ def tint(m, dist=.55, ao=.75, attr="sh"):  # painted shade x soft contact shadow
     if attr: n = t.nodes.new("ShaderNodeVertexColor"); n.layer_name = attr; mul(n.outputs[0])
     if ao: n = t.nodes.new("ShaderNodeAmbientOcclusion"); n.inputs["Distance"].default_value = dist; r = t.nodes.new("ShaderNodeValToRGB"); e = r.color_ramp.elements; e[0].position = .15; e[1].position = .85; e[0].color = (1 - ao, (1 - ao) * .85, (1 - ao) * .8, 1); t.links.new(n.outputs["AO"], r.inputs[0]); mul(r.outputs[0])
     t.links.new(src, i)
+def dress_up(r):  # what the painted block body cannot show: a leather belt with a buckle, and round sneakers
+    fit = cast.LOOK.get("fit") or {}; skin = lambda n, c, rough=.55, metal=0: cast.mat(n + r.who, c, rough=rough, metal=metal); add = lambda o, e, at: (cast.hang(o, e, at), r.objs.append(o))
+    def cube(c, s, m, b=.03): o = cast.limbbox(c, s, m, b); return o
+    if fit.get("kind") == "jacket":
+        lt, bk = skin("belt", "#4a2a16", .45), skin("buckle", "#d3d6da", .2, 1); add(cube((0, 0, 2.03), (2.10, 1.13, .22), lt, .02), r.body, (0, 0, 2)); [add(cube(c, q, bk, .012), r.body, (0, 0, 2)) for c, q in (((0, -.58, 2.115), (.30, .05, .045)), ((0, -.58, 1.945), (.30, .05, .045)), ((-.13, -.58, 2.03), (.045, .05, .21)), ((.13, -.58, 2.03), (.045, .05, .21)), ((.03, -.59, 2.03), (.17, .04, .035)))]
+    up, so, tr = skin("shoe", fit.get("shoe", "#e8e4da"), .5), skin("sole", fit.get("sole", "#f4f0e6"), .6), skin("shoetrim", fit.get("lace", "#f4f0e6"), .6)
+    def slab(z0, z1, gw, m, x0, toe=0.0):  # a rounded shoe outline, lofted between two heights, falling toward the toe
+        n, k = 40, 7; vs = []
+        for j in range(k + 1):
+            v = j / k; z = z0 + (z1 - z0) * v; sh = 1 - .30 * max(0, v - .35) ** 1.6 * 2 if toe else 1
+            for i in range(n):
+                a = 2 * math.pi * i / n; c, q = math.cos(a), math.sin(a); g = lambda p, e: math.copysign(abs(p) ** e, p); y = -.26 - g(c, .62) * .84 * gw * (sh if c > 0 else 1); x = x0 + g(q, .62) * .53 * gw * (.94 + .06 * sh); zz = z - toe * v * max(0, min(1, (-y - .25) / .8)) ** 1.5; vs.append((x, y, zz))
+        fs = [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(k) for i in range(n)] + [tuple(range(n))[::-1], tuple(k * n + i for i in range(n))]; o = cast.obj("shoe", vs, fs, [m], smooth=True); b = o.modifiers.new("b", "BEVEL"); b.width = .05; b.segments = 3; b.limit_method = "ANGLE"; return o
+    for e, x in ((r.lL, .52), (r.lR, -.52)):
+        at = (math.copysign(.5, x), 0, 2); add(slab(0, .15, 1.04, so, x), e, at); add(slab(.13, .56, 1.0, up, x, .20), e, at); [add(cube((x, y, z), (.52, .07, .05), tr, .02), e, at) for y, z in ((-.60, .535), (-.74, .485), (-.88, .425))]
 def finish(r):
     for q in (r.cap, getattr(r, "collar", None)):
         if q: q.hide_render = q.hide_viewport = True; q in r.objs and r.objs.remove(q)
@@ -146,6 +161,7 @@ def finish(r):
             if md.type == "BEVEL": md.width = .016; md.segments = 2
         for m in getattr(o.data, "materials", ()) or ():
             if m and m.use_nodes and o.name.split(".")[0] in ("torso", "arm", "leg"): b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Emission Strength"].default_value = .03; b.inputs["Roughness"].default_value = .85; b.inputs["Specular IOR Level"].default_value = .12; m.get("done") or tint(m, attr=None); m["done"] = 1
+    dress_up(r)
     bpy.ops.mesh.primitive_cylinder_add(radius=.40, depth=.30, location=(0, 0, 3.98), vertices=40); k = bpy.context.object; k.data.materials.append(cast.mat("neck_" + r.who, cast.LOOK["skin"], rough=.8)); [setattr(p, "use_smooth", True) for p in k.data.polygons]; cast.hang(k, r.body, (0, 0, 2)); r.objs.append(k)
 STYLE = dict(  # hairline: (degrees from the nose, height); locks: (start az, tip az, tip height, width, lift, flick, start height)
     crop=dict(line=[(0, .40), (14, .50), (38, .54), (54, .48), (57, .10), (62, -.10), (72, -.14), (80, .04), (100, .04), (108, -.34), (180, -.55)], th=.06),
@@ -175,12 +191,29 @@ def hair(r, cols, style="crop"):
                 u = i / L; li = .10 + t0 + sh + .62 * math.exp(-((u - .46) / .17) ** 2) + .10 * u
                 for x in (q[f], q[f + 1]): VS.append(x); CO.append(mix(max(0, min(1, li))))
             for i in range(L): FS.append((b0 + 2 * i, b0 + 2 * i + 1, b0 + 2 * i + 3, b0 + 2 * i + 2)); SM.append(True)
-    if style == "shag":  # parted a little off centre, a heavy fringe to one side, tips that flick out over the ears and behind
-        for q, (a1, e1, fl, cu) in enumerate(((180, -.50, .06, 0), (148, -.46, .10, 0), (212, -.46, .10, 0), (116, -.24, .20, .05), (244, -.24, .20, .05), (84, .0, .30, .09), (-84, .0, .30, .09))): lock(a1 * .9 + 18 * (abs(a1) > 100), a1, e1, .40, .07, fl, 1.36, curl=cu, thick=.05, lay=.012 * q)
-        for q, (a0, a1, e1, w, li, fl) in enumerate(((16, 66, .13, .27, .09, .16), (12, 45, .22, .29, .10, .05), (8, 25, .28, .28, .11, .04), (-14, -66, .13, .28, .09, .16), (-10, -44, .20, .31, .10, .05), (-5, -21, .26, .32, .11, .04), (2, 3, .34, .24, .10, .05))): lock(a0, a1, e1, w, li, fl, 1.42, thick=.055, lay=.05 + .035 * (q % 4), curl=.06 if abs(a1) > 60 else 0)
-    elif style == "crop":  # swept over to one side in broad waves, short and tight at the sides
-        for q, (a0, a1, e1, w, li, e0) in enumerate(((235, -48, .60, .34, .07, 1.05), (205, -24, .66, .40, .12, 1.10), (180, 6, .70, .42, .15, 1.15), (150, 36, .66, .40, .12, 1.10), (125, 60, .60, .32, .07, 1.05))): lock(a0 if a0 < 200 else a0 - 360, a1, e1, w, li, 0, e0, thick=.06, tone=.03 * (q % 2), lay=.01 * q)
-        for q, (a0, a1, e1, w, li) in enumerate(((60, 50, .50, .22, .07), (48, 28, .49, .30, .13), (30, 2, .47, .33, .16), (6, -26, .47, .33, .16), (-22, -50, .50, .28, .10))): lock(a0, a1, e1, w, li, .02, 1.22, thick=.065, tone=.03 * (q % 2), lay=.03 + .03 * q)
+    def fan(a1, e1, w, lift=.08, flick=0.0, up=0.0, side=0.0, lay=0.0, thick=.05, tone=0.0, L=18, crown=(10, 1.18), tw=0.0):
+        """a lock from the crown over the round of the head to its tip (the shortest way), tip flicked out, up and sideways"""
+        d0, d1 = (on_head(rd(crown[0] + tw), crown[1]) - cast.HC).normalized(), (on_head(rd(a1), e1) - cast.HC).normalized(); th = d0.angle(d1); wrap = lambda q, k: cast.HC + (q - cast.HC) * (k / max(.05, gauge(q - cast.HC))); P, KS = [], []
+        for i in range(L + 1):
+            u = i / L; d = (d0 * math.sin((1 - u) * th) + d1 * math.sin(u * th)) / math.sin(th); kk = 1.03 + S["th"] + lay + lift * math.sin(math.pi * min(1, .12 + u * .86)) ** .9; p = wrap(cast.HC + d, kk); f = max(0, (u - .68) / .32) ** 1.9; o = V((d1.x, d1.y, 0)).normalized(); p = p + o * flick * f + V((0, 0, up * f)) + V((-o.y, o.x, 0)) * side * max(0, (u - .35) / .65) ** 1.6; P.append(p); KS.append(gauge(p - cast.HC))
+        t0 = U(-.05, .05) + tone; rows = []
+        for i, p in enumerate(P):
+            u = i / L; T = (P[min(L, i + 1)] - P[max(0, i - 1)]).normalized(); N = p - cast.HC; N = (N - T * N.dot(T)).normalized(); B = T.cross(N); ww = w * (.30 + .70 * min(1, u / .5) ** .8) * (1 - max(0, (u - .60) / .40) ** 1.5) + .001; tt = thick * (1 - u ** 3); rows.append([wrap(p + B * x * ww, KS[i] + z * tt) for x, z in ((-1, -1.0), (-.72, .35), (-.15, .85), (.45, .75), (1, -1.0))])
+        for f, sh in ((0, -.10), (1, .02), (2, .10), (3, -.04)):
+            b0 = len(VS)
+            for i, q in enumerate(rows):
+                u = i / L; li = .12 + t0 + sh * .8 + .46 * math.exp(-((u - .50) / .17) ** 2) + .12 * u
+                for x in (q[f], q[f + 1]): VS.append(x); CO.append(mix(max(0, min(1, li))))
+            for i in range(L): FS.append((b0 + 2 * i, b0 + 2 * i + 1, b0 + 2 * i + 3, b0 + 2 * i + 2)); SM.append(True)
+    if style == "shag":  # a full mop: long locks fan out from the crown, a heavy fringe over the forehead, wild tips at the ears and the neck
+        for q, (a, e, fl, up) in enumerate(((180, -.52, .10, 0), (150, -.48, .14, .02), (210, -.48, .14, .02), (122, -.30, .24, .06), (238, -.30, .24, .06), (100, -.12, .26, .08), (260, -.12, .26, .08))): fan(a, e, .36, .06, fl, up, lay=.02 * (q % 2))
+        for q, (a, e, w, li, fl, up, sd) in enumerate(((80, .02, .25, .08, .26, .10, .02), (-80, .02, .25, .08, .26, .10, -.02), (68, .14, .24, .10, .22, .02, .05), (-68, .14, .24, .10, .22, .02, -.05), (54, .22, .24, .11, .08, -.02, .06), (-52, .20, .25, .11, .08, -.02, -.08), (38, .27, .24, .12, .05, 0, .08), (-35, .25, .26, .12, .05, 0, -.10), (21, .31, .23, .13, .04, 0, .07), (-16, .28, .27, .14, .05, 0, -.12), (4, .35, .20, .15, .04, 0, -.05))): fan(a, e, w, li, fl, up, sd, lay=.02 + .028 * (q // 2 % 2) + .010 * q, tone=.03 * (q % 2))
+        for a, e, up, sd in ((92, .22, .16, .04), (-94, .20, .16, -.04), (108, .02, .12, .05), (-110, .02, .12, -.05), (74, .30, .14, .06)): fan(a, e, .11, .13, .24, up, sd, lay=.10, thick=.04, tone=.08)
+        for a in (-30, 25, 160): fan(a, .95, .07, .16, .12, .16, .05, lay=.12, thick=.03, L=12)
+    elif style == "crop":  # short sides, a long top swept up and over to one side
+        for q, (a, e) in enumerate(((180, -.44), (148, -.38), (212, -.38), (120, -.14), (240, -.14), (98, .10), (262, .10))): fan(a, e, .36, .03, .02, 0, lay=.018 * (q % 2), thick=.04, crown=(180, 1.2))
+        for q, (a, e, w, li, fl, up, sd) in enumerate(((84, .30, .22, .06, .04, .02, 0), (-84, .30, .22, .06, .06, .04, 0), (62, .36, .26, .10, .05, .01, .05), (-64, .36, .27, .10, .08, .03, -.06), (42, .43, .27, .13, .05, .02, -.06), (-46, .43, .28, .13, .08, .04, -.10), (22, .43, .28, .15, .06, .03, -.12), (-26, .43, .28, .15, .07, .04, -.14), (-2, .43, .29, .16, .06, .03, -.14))): fan(a, e, w, li, fl, up, sd, lay=.02 + .024 * (q // 2 % 2) + .010 * q, tone=.04 * (q % 2), crown=(170, 1.05))
+        for a, e, up, sd in ((-72, .62, .16, -.06), (-36, .66, .18, -.10), (8, .66, .16, -.10)): fan(a, e, .10, .22, .14, up, sd, lay=.10, thick=.035, tone=.08, crown=(170, 1.05))
     else:  # short upright chunks in rows
         for e, k, w in ((.66, 9, .19), (.92, 8, .20), (1.16, 7, .21), (1.44, 4, .21)):
             for i in range(k): a = (-60 + 120 * i / (k - 1) + (7 if e == .92 else 0)) if e < 1.0 else 360 * i / k + 17; lock(a, a + U(-14, 14), e + U(.0, .10), w, .02, .04, e - .04, out=U(.15, .22), thick=.15, L=8, tone=U(-.05, .08))
