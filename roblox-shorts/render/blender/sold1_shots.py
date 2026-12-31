@@ -8,7 +8,7 @@ def talk(t, *seq):  # (until, open face, closed face) ...: the mouth opens and s
     for u, a, b in seq:
         if t < u: return a if int(t * 8.5) % 2 == 0 else b
     return seq[-1][1]
-def run(t, ph=0, k=1.0): s = SN_(t * 15 + ph); return dict(lL=(46 * s * k, 0, 0), lR=(-46 * s * k, 0, 0), aL=(158 + 16 * s, 46, 0), aR=(158 - 16 * s, 46, 0), dz=.30 * abs(SN_(t * 15 + ph + .8)), lean=(6, 3 * s, 0), head=(0, 0, 7 * s))
+def run(t, ph=0, k=1.0): s = SN_(t * 15 + ph); return dict(lL=(46 * s * k, 0, 0), lR=(-46 * s * k, 0, 0), aL=(-62 * s, 10, 0), aR=(62 * s, 10, 0), dz=.30 * abs(SN_(t * 15 + ph + .8)), lean=(6, 3 * s, 0), head=(0, 0, 7 * s))
 def pop(t, a=.16, d=.18): return a * math.exp(-t / d) * math.cos(t * 26)  # a quick bounce on the cut
 def hold(who, side="R"): h = R[who].hand(side); X["sand"].location = (h.x, h.y - .35, h.z + .15); X["sand"].rotation_euler = (.25, .12, .15)
 @shot("a_hook", 0.0, "shall")
@@ -24,7 +24,7 @@ def _(t, T): act("franklin", HX, 0, 5, t, dict(aL=(60, 40, 0), aR=(60, 40, 0), h
 @shot("e_sand", 4.0, "shall")
 def _(t, T): act("mikey", HX, 0, 6, t, dict(aR=(92 + 6 * SN_(t * 8), -8, 0), aL=(16, 12, 0), head=(4, -8, 5 * SN_(t * 7)), dz=pop(t)), [(0, "awe"), (.5, "goofy")]); hold("mikey"); push(t, T, (HX - 1.3, -8.6, 5.2), (HX - 1.5, -7.6, 5.1), (HX - .75, -.6, 4.2), 56, fstop=3)
 @shot("f_cheese", 5.14, "shall")
-def _(t, T): act("mikey", HX, 0, -6, t, dict(aR=(104 + 8 * SN_(t * 12), 4, 0), aL=(70, 26, 0), lean=(8, 0, 4 * SN_(t * 7)), head=(0, 0, 9 * SN_(t * 7)), dz=pop(t)), talk(t, (.5, "happy", "happy+t"), (9, "goofy", "goofy+t"))); hold("mikey"); push(t, T, (HX + .6, -8.2, 5.1), (HX + .2, -7.0, 5.1), (HX - .7, 0, 4.4), 56, fstop=2.5)
+def _(t, T): act("mikey", HX, 0, -6, t, dict(aR=(104 + 8 * SN_(t * 12), 4, 0), aL=(70, 26, 0), lean=(8, 0, 4 * SN_(t * 7)), head=(0, 0, 9 * SN_(t * 7)), dz=pop(t)), talk(t, (.5, "happy", "happy+t"), (9, "goofy", "goofy+t"))); hold("mikey"); push(t, T, (HX + .6, -8.2, 5.1), (HX + .2, -7.0, 5.1), (HX - 1.05, 0, 4.4), 58, fstop=2.5)
 @shot("g_planet", 6.16, "shall")
 def _(t, T): act("trevor", HX, 0, -3, t, dict(aL=(158 + 10 * SN_(t * 30), 26, 0), aR=(158 - 10 * SN_(t * 30), 26, 0), head=(-8, 0, 4 * SN_(t * 40)), dz=pop(t) + .05 * SN_(t * 38)), talk(t, (.5, "yell", "yell+t"), (9, "shout", "shout"))); act("franklin", HX + 3.0, 3.6, -14, t, dict(aL=(120, -20, 0)), "dead"); push(t, T, (HX - .6, -8.0, 5.2), (HX - .2, -4.6, 5.0), (HX, 0, 4.5), 56, fstop=2.5)
 @shot("h_please", 7.2, "shall")
