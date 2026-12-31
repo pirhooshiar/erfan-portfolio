@@ -39,10 +39,10 @@ if k!="M":
             if full and n%4==2: add(M,clap,z,.09*g)
         if full:
             note=[49,49,58.27,43.65][(n//8)%4]*(1 if n%2==0 else 2); add(M,np.sin(2*np.pi*note*bq[:len(bq)//2])*np.exp(-bq[:len(bq)//2]*3),z,.13*g)
-    rq=T(1.9); r=rng.normal(size=len(rq)); r=S.sosfilt(S.butter(2,[900,6000],"band",fs=sr,output="sos"),r)*(rq/1.9)**3; add(FX,r,drop-1.9,.09); add(FX,boom(),drop,.32)
-    env=np.sqrt(np.convolve(V**2,np.ones(2205)/2205,"same")); duck=1-.35*np.clip(env/.1,0,1)*(q<end); M*=duck
+    rq=T(1.9); r=rng.normal(size=len(rq)); r=S.sosfilt(S.butter(2,[900,6000],"band",fs=sr,output="sos"),r)*(rq/1.9)**3; add(FX,r,drop-1.9,.09); add(FX,boom(),drop,.24)
+    env=np.sqrt(np.convolve(V**2,np.ones(2205)/2205,"same")); duck=1-.52*np.clip(env/.1,0,1)*(q<end); M*=duck
     for a in at:
-        if a[3]=="1" : add(FX,boom(),a[1]-.12 if a is not b1 else a[1]-.35,.30)
+        if a[3]=="1" : add(FX,boom(),a[1]-.12 if a is not b1 else a[1]-.35,.22)
     print("drop",round(drop,2),"beat enters",round(b1[1],2),"story end",round(end,2))
     fade=np.clip((N/sr-q)/.5,0,1); M*=fade; FX*=fade
 X=V*.95+M+FX; W.write(f"x{k}.wav",sr,(np.clip(X*.8,-1,1)*32000).astype(np.int16)); W.write(f"b{k}.wav",sr,(np.clip(M+FX,-1,1)*32000).astype(np.int16))
