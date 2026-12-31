@@ -93,10 +93,9 @@ def build_harbor():
     cyl((56, 74, 35), (56, 74, 36), 3.6, 3.6, dk, 24); cyl((56, 74, 36), (56, 74, 40), 2.0, 2.0, M("#ffe48a", emit=5, fogon=False), 20); cyl((56, 74, 40), (56, 74, 43.5), 3.1, .1, M("#e0483a"), 24)
     town_hill(-78, 92, 62, 50, 44, 34, 6); town_hill(10, -150, 150, 70, 52, 60, 9, 1)
     if CINE:  # soft clouds: puffs that fade at the edge
-        cm = powers.soft("#ffffff", "#d8e4f4", .26, .26, .5)
-        for k in range(32):
-            a, h = tau * k / 32, g.uniform(105, 190); w_ = g.uniform(26, 44); ex = V((-SN(a), C(a), 0)); c0 = V((330 * C(a), 330 * SN(a) + 60, h))
-            for q_ in range(9): u = (q_ - 4) / 4; r_ = w_ * (.80 - .42 * u * u) * g.uniform(.8, 1.2); q = VW._sphere(tuple(c0 + ex * (u * w_ * 1.5) + V((0, 0, r_ * .45 + g.uniform(-3, 3)))), (r_,) * 3, cm, 14); link(q); q.scale.z *= .72; q.visible_shadow = False
+        for k in range(22):
+            a, h, w_ = tau * k / 22 + g.uniform(-.06, .06), g.uniform(95, 200), g.uniform(60, 105); ex = V((-SN(a), C(a), 0)); c0 = V((330 * C(a), 330 * SN(a) + 60, h)); hh = w_ * g.uniform(.34, .5)
+            q = mesh([tuple(c0 + ex * (x * w_) + V((0, 0, z * hh))) for x, z in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [(0, 1, 2, 3)], cine_look.cloud(k)); q.visible_shadow = False; cp = q.data.attributes.new("cp", "FLOAT_VECTOR", "POINT"); cp.data.foreach_set("vector", [-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0])
     else:
         cl = [rough(M(c, var=.1, fogon=False), .2, 1) for c in ("#a8b4dc", "#bcc4e4", "#98a4d0")]; X["clouds"] = [blob((330 * C(a), 330 * SN(a) + 60, h), (g.uniform(40, 62), g.uniform(30, 40), g.uniform(16, 26)), cl[k % 3], k, None, .2, 3) for k, (a, h) in enumerate([(tau * i / 32, g.uniform(110, 190)) for i in range(32)])]
 VW.SETS["harbor"] = build_harbor

@@ -74,6 +74,16 @@ def foamnet(t, src, sc_, lo, hi):  # white foam that runs in veins: two warped r
         if out is None: out = r.outputs[0]
         else: q = N("ShaderNodeMath"); q.operation = "MAXIMUM"; L(out, q.inputs[0]); L(r.outputs[0], q.inputs[1]); out = q.outputs[0]
     g = N("ShaderNodeTexNoise"); g.inputs["Scale"].default_value = .42 * sc_; g.inputs["Detail"].default_value = 3; L(src, g.inputs[0]); r = N("ShaderNodeMapRange"); L(g.outputs[0], r.inputs[0]); r.inputs[1].default_value = .42; r.inputs[2].default_value = .64; q = N("ShaderNodeMath"); q.operation = "MULTIPLY"; L(out, q.inputs[0]); L(r.outputs[0], q.inputs[1]); return q.outputs[0]
+def cloud(seed):  # a painted, misty cloud on a card: noise that fades to nothing toward the card's edge, lighter on top
+    m = bpy.data.materials.new("cloud"); m.use_nodes = True; t = m.node_tree; N, L = t.nodes.new, t.links.new; b = t.nodes["Principled BSDF"]; tc = N("ShaderNodeTexCoord"); sp = N("ShaderNodeSeparateXYZ"); ob = N("ShaderNodeUVMap"); at = N("ShaderNodeAttribute"); at.attribute_name = "cp"; L(at.outputs["Vector"], sp.inputs[0])
+    def mth(op, x, y=None):
+        n = N("ShaderNodeMath"); n.operation = op
+        for i, v in enumerate((x, y)):
+            if v is not None: (setattr(n.inputs[i], "default_value", v) if isinstance(v, (int, float)) else L(v, n.inputs[i]))
+        return n.outputs[0]
+    n = N("ShaderNodeTexNoise"); n.noise_dimensions = "4D"; n.inputs["W"].default_value = seed * 3.7; n.inputs["Scale"].default_value = 2.1; n.inputs["Detail"].default_value = 7; n.inputs["Roughness"].default_value = .56; mp = N("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1.5, .8, 1); L(at.outputs["Vector"], mp.inputs[0]); L(mp.outputs[0], n.inputs[0])
+    r2 = mth("ADD", mth("POWER", mth("ABSOLUTE", sp.outputs[0]), 2.0), mth("POWER", mth("ABSOLUTE", sp.outputs[1]), 2.0)); d = mth("SUBTRACT", mth("ADD", mth("MULTIPLY", mth("SUBTRACT", n.outputs[0], .5), 2.4), .62), r2); r = N("ShaderNodeMapRange"); r.interpolation_type = "SMOOTHSTEP"; L(d, r.inputs[0]); r.inputs[1].default_value = .06; r.inputs[2].default_value = .60; r.inputs[4].default_value = .72
+    L(r.outputs[0], b.inputs["Alpha"]); b.inputs["Base Color"].default_value = (0, 0, 0, 1); b.inputs["Emission Color"].default_value = (.86, .9, .96, 1); L(mth("ADD", mth("MULTIPLY", sp.outputs[1], .22), .62), b.inputs["Emission Strength"]); b.inputs["Specular IOR Level"].default_value = 0; m.surface_render_method = "BLENDED"; return m
 # ---------------------------------------------------------------- the film colours: shadows and lights each get their own tint, deep blacks, glow, dark corners, fine grain
 GRADE = dict(storm=((8, 40, 44), (232, 246, 214), 1.0), dusk=((48, 10, 44), (255, 244, 230), .74), night=((8, 14, 58), (212, 230, 255), 1.0), day2=((4, 30, 66), (255, 250, 230), 1.06), gloom=((8, 38, 48), (246, 250, 240), .78), cabin=((30, 16, 28), (255, 240, 208), 1.0), cabinw=((44, 14, 20), (255, 244, 220), .82))
 _V = {}
