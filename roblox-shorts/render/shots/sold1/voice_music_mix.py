@@ -19,9 +19,10 @@ def add(x,t,g): i=int(t*sr); x=x[:N-i]; F[i:i+len(x)]+=g*x
 _,fu=W.read("fuhh.wav"); fu=fu.astype(np.float32)/32000
 def boom():
     t=np.arange(int(2.0*sr))/sr; s=np.sin(2*np.pi*np.cumsum(48+70*np.exp(-t*22))/sr)*np.exp(-t*2.4)+.2*S.lfilter(*S.butter(2,500/(sr/2)),np.random.default_rng(3).normal(size=len(t)))*np.exp(-t*14); r=np.zeros(int(2.4*sr)); r[:len(s)]+=s; i=int(.3*sr); r[i:i+len(s)]+=.7*s; return np.tanh(1.5*r)
-add(fu,9.50,.42); add(fu,18.98,.40); add(boom(),13.95,.20); add(boom(),20.75,.17)
+add(fu,9.50,.42); add(fu,19.78,.36); add(boom(),13.95,.20); add(boom(),20.75,.17)
 t=np.arange(int(1.8*sr))/sr; r=S.sosfilt(S.butter(2,[900,7000],"band",fs=sr,output="sos"),np.random.default_rng(2).normal(size=len(t)))*(t/1.8)**3; add(r,B(8)-1.8,.05)
 W.write(f"m_{k}.wav",sr,(np.clip(M*2.2,-1,1)*32000).astype(np.int16)) if 0 else None
+F*=1-.35*d
 X=V[:,None]+M+F[:,None]; X*=np.clip((N/sr-q)/.35,0,1)[:,None]; W.write(f"x_{k}.wav",sr,(np.clip(X*.7,-1,1)*32000).astype(np.int16))
 subprocess.run(["ffmpeg","-v","error","-y","-i",f"x_{k}.wav","-af","loudnorm=I=-14.5:TP=-1.2:LRA=11,aresample=44100","-b:a","192k",f"{k}.mp3"],check=True)
 m=M.mean(1)+F; db=lambda a:20*np.log10(np.sqrt((a**2).mean())+1e-6); hi=S.sosfilt(S.butter(4,2500,"high",fs=sr,output="sos"),M.mean(1))
