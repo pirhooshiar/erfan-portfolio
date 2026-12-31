@@ -22,3 +22,6 @@ Story: line 1 (3 s) says where we are and what went wrong. The villain talks at 
 Voices: clueless friend highest (about 360 Hz), narrator 300, angry friend 230 to 290, villain 250 and rough. All fast, all loud, nobody sounds like reading.
 Music: one light, quiet loop (109 beats a minute, comes round every 8.8 s, no bass) under everything; it never stops and never covers a word. Right after the last scream it hits loud with full bass for 2.5 s over fast black-and-blue flashes of the story. End.
 Captions: white, capitals when shouting, the key word red.
+
+Our own music for this format (Dec 31, 2026): `render/shots/sold1/beats.py` makes three original loops at 109 beats a minute (sneaky, goofy, chase). Each has four layers: tune alone, bass, light percussion, full band. Turn a layer on when the story gets worse; everything hits after the last scream.
+The echo shout ("fuhh") goes right AFTER the line where something crazy happens, about every 10 to 15 s, never on top of a word that matters.
