@@ -6,3 +6,4 @@
 4. **The Big Cold's red scarf** and the lampshade come from the first version of the house story.
 
 Pinned-comment hint: "Did anyone spot the cat? 👀"
+- Huss 1 (Dec 31, 2026): the gray cat with the bandaid is the poster on the hideout wall, behind him in nearly every shot.

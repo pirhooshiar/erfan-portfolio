@@ -36,7 +36,7 @@ for who, tx in (l.rstrip("\n").split("|", 1) for l in open(a.lines)):
 assert k == len(ws), (k, len(ws))
 for i, c in enumerate(caps): c[1] = min(caps[i + 1][0] if i + 1 < len(caps) else TOTAL, c[1] + .3)
 FB = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"; FB = FB if os.path.exists(FB) else FB.replace("ExtraBold", "Bold")
-CY = {"a_town": 1180, "c_orig": 1130, "g3_abox": 1560, "j_door": 420, "o_burst": 1480, "p_over": 1500}
+CY = {"a_town": 1180, "c_orig": 1130, "d_hus1": 1290, "f_town": 1120, "m3_top": 1290, "n_go": 1270, "g3_abox": 1560, "j_door": 420, "o_burst": 1480, "p_over": 1500}
 def cap(s, col, C={}, z=92, h=220):
     if (s, col, z) in C: return C[s, col, z]
     q = z; f = ImageFont.truetype(FB, q)
@@ -59,7 +59,7 @@ def halves_set(town):
     global halves_c; halves_c = halves(town); return halves_c
 gx = np.linspace(0, 1, W)[None, :, None].astype(np.float32); RED_, BLU = np.array([255, 30, 40], np.float32), np.array([40, 90, 255], np.float32)
 def police(im, t):  # soft red from the left, blue from the right, one after the other (about .36 s each)
-    s = min(1, max(0, (t - SI0) / 1.3)) * (.62 if t < T0["o_burst"] else .85); p = .5 + .5 * math.sin((t - SI0) * 2 * math.pi / .72); x = np.asarray(im, np.float32); l = .35 + .65 * x.mean(2, keepdims=True) / 255; add = RED_ * (1 - gx) ** 1.2 * p + BLU * gx ** 1.2 * (1 - p); return Image.fromarray(np.clip(x * (1 - .28 * s) + add * l * s * .62, 0, 255).astype(np.uint8))
+    s = min(1, max(0, (t - SI0) / 1.3)) * (.62 if t < T0["o_burst"] else .85); p = .5 + .5 * math.sin((t - SI0) * 2 * math.pi / .72); x = np.asarray(im, np.float32); l = .35 + .65 * x.mean(2, keepdims=True) / 255; add = RED_ * (1 - gx) ** 1.2 * p + BLU * gx ** 1.2 * (1 - p); wr, wb = p * (1 - gx) ** .8, (1 - p) * gx ** .8; tint = 1 + s * (wr * (np.array([1.25, .42, .46], np.float32) - 1) + wb * (np.array([.42, .62, 1.55], np.float32) - 1)); return Image.fromarray(np.clip(x * tint + add * l * s * .34, 0, 255).astype(np.uint8))
 grab = lambda t: cine_look.grade(Image.frombytes("RGB", (W, H), subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.4f}", "-i", a.film, "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout), "toon", 0).convert("RGB")
 p, n = map(int, a.part.split("/")); f0, f1 = p * END // n, (p + 1) * END // n; last_town = grab(RIP - .025); first = grab(0)
 dec = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{max(0, f0 / FPS - .004):.4f}", "-i", a.film, "-frames:v", str(f1 - f0), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE); enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", "-threads", "2", a.out], stdin=subprocess.PIPE); mode = None
@@ -76,6 +76,6 @@ for f in range(f0, f1):
         if mode != "c": halves_c = None; mode = "c"
         im = tear(im, first, max(0, 1 - ((t - CLOSE) / (TOTAL - CLOSE - .03))) ** 1.6)
     for c in caps:
-        if c[0] - .03 <= t < c[1] - .03: q = cap(c[2], c[3]); u = min(1, (t - c[0] + .03) / .09); s = .80 + .20 * u; r = q.resize((round(W * s), round(220 * s)), Image.LANCZOS) if s < 1 else q; im.paste(r, ((W - r.width) // 2, CY.get(shot, 1400) - r.height // 2), r); break
+        if c[0] - .03 <= t < c[1] - .03: q = cap(c[2], c[3]); u = min(1, (t - c[0] + .03) / .09); s = .80 + .20 * u; r = q.resize((round(W * s), round(220 * s)), Image.LANCZOS) if s < 1 else q; im.paste(r, ((W - r.width) // 2, CY.get([s for s, u in ORDER if u <= c[0] + .06][-1], 1400) - r.height // 2), r); break
     enc.stdin.write(im.tobytes())
 enc.stdin.close(); enc.wait(); print("part", a.part, "done")
