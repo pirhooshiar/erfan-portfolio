@@ -6,7 +6,8 @@ import bpy
 from mathutils import Vector as V, noise
 import hero2_world, hair_ugc, film as F, cast, powers, villain_world as VW
 from film import M, box, cyl, blob, mesh, link
-import numpy as np
+import numpy as np, os
+import cine_look
 X = VW.X; tau = 2 * math.pi; C, SN = math.cos, math.sin
 def rough(m, sc_=6.0, k=.35):  # relief on a flat material
     if m.get("rg"): return m
@@ -32,18 +33,39 @@ def dress(r):
     for o in r.objs:
         if o.type == "MESH" and o.parent in parts:
             for sl in o.material_slots: sl.material = body_water()
-VW.dress = dress
+CINE = os.environ.get("CINE", "1") == "1"  # the cine look (cine_look.py); CINE=0 = the older look
+HAIR = dict(cove=("#070b1c", "#16285c", "#4a78d0"), sdad=("#060a18", "#142450", "#406ab8"), sdadw=("#0a5a88", "#2aa6dc", "#c0f4ff"), smom=("#2a0a06", "#7a2414", "#d86038"), tA=("#5a3408", "#c08a26", "#ffe08a"), tB=("#050407", "#17131a", "#4a424c"), tC=("#241006", "#643214", "#b87440"), tD=("#0a0608", "#241a20", "#5a4850"), tE=("#4a1404", "#b84412", "#ff9048"))
+def dress_c(r):
+    _d0(r); k = "cove" if r.who in KIDS else r.who
+    if k in HAIR: cine_look.hair(r, HAIR[k], seed=len(k) + ord(k[-1]), long=k in ("smom", "tD"))
+    al = (r.aR, r.aL, r.body, r.lL, r.lR); wet = dict(cove1=(r.aR,), cove3=(r.aR, r.aL), cove4=(r.aR, r.aL, r.lL, r.lR), cove2=al, sdadw=al).get(r.who, ())
+    for o in r.objs:
+        if o.type != "MESH" or o is r.hair: continue
+        for sl in o.material_slots:
+            if o.parent in wet: sl.material = body_water()
+            elif o.parent in al: cine_look.cloth(sl.material)
+VW.dress = dress_c if CINE else dress
+if CINE: cast.block_face = cine_look.face
 VW.MOOD["dusk"] = dict(hor="#ffb46a", top="#3a58c8", amb=.75, sun=("#ffc080", 3.6, (.45, -.55, -.5)), fog=("#ffc090", 60, 420, .5), key=("#fff0dc", 1.0), rim=("#ffb860", 2.2))
 VW.MOOD["storm"] = dict(hor="#7ad0d0", top="#2a50a0", amb=1.05, sun=("#e8f0ff", 2.8, (.35, .5, -.7)), fog=("#58a8ac", 50, 330, .6), key=("#fff2ec", 1.7), rim=("#a8f0ff", 2.6))
 VW.MOOD["night"] = dict(hor="#4a7ac8", top="#16245c", amb=.95, sun=("#b8ccff", 2.2, (.35, .5, -.7)), fog=("#3f68a8", 50, 330, .6), key=("#ffeede", 1.5), rim=("#8fc0ff", 2.6))
 VW.MOOD["day2"] = dict(hor="#c8f0ff", top="#2f8cf0", amb=1.0, sun=("#fff0d8", 3.4, (.4, .5, -.7)), fog=("#c0e8f8", 70, 400, .5), key=("#fff4e4", .9), rim=("#ffffff", 1.4))
 VW.MOOD["gloom"] = dict(hor="#ffb070", top="#3a3f9c", amb=.95, sun=("#ffd0a0", 2.2, (.3, .6, -.6)), fog=("#6aa0b8", 60, 420, .5), key=("#fff0dc", 1.7), rim=("#ffc070", 2.4))
 VW.MOOD["cabinw"] = dict(hor="#ffc070", top="#ff9a5a", amb=.9, sun=("#ffd8a0", 1.8, (.3, .6, -.6)), fog=("#ffd0a0", 90, 400, .1), key=("#ffd8a0", 1.9), rim=("#ffc070", 1.8))
+if CINE:  # deeper light: a strong sun, little fill, coloured air
+    VW.MOOD["dusk"] = dict(hor="#ffb488", top="#a8486c", amb=.62, sun=("#ffdcb8", 4.2, (.55, -.45, -.42)), fog=("#f0a084", 60, 400, .6), key=("#fff0e0", .8), rim=("#ff9a50", 3.0))
+    VW.MOOD["storm"] = dict(hor="#c8dcb8", top="#1c5a58", amb=.55, sun=("#f4ffe0", 4.0, (.45, .35, -.6)), fog=("#6aa898", 45, 300, .75), key=("#fff4e0", .8), rim=("#d8ffe8", 3.0))
+    VW.MOOD["night"] = dict(hor="#4a7cc0", top="#122058", amb=.75, sun=("#c0d4ff", 3.2, (.45, .45, -.6)), fog=("#3460a0", 45, 320, .7), key=("#fff0e0", 1.7), rim=("#80b4ff", 3.4))
+    VW.MOOD["day2"] = dict(hor="#bfeaff", top="#1468d8", amb=.7, sun=("#fff0d0", 5.0, (.5, .35, -.6)), fog=("#9cd8f4", 70, 400, .5), key=("#fff4e4", .5), rim=("#ffffff", 1.8))
+    VW.MOOD["gloom"] = dict(hor="#ffc890", top="#e08858", amb=.7, sun=("#fff0dc", 3.4, (.45, .4, -.55)), fog=("#5aa090", 60, 420, .5), key=("#fff4e8", 1.3), rim=("#ffd090", 2.8))
+    VW.MOOD["cabinw"] = dict(hor="#ffb050", top="#e88a50", amb=.7, sun=("#ffdca8", 1.6, (.3, .6, -.6)), fog=("#ffc080", 90, 400, .1), key=("#ffcf88", 1.7), rim=("#ffa040", 2.4))
 VW.SETMOOD["harbor"] = "storm"
 def seamat(lo, hi, foam="#eafff8", sc_=(.22, .22, .22), th=.62, emit=.18, name="sea"):
+    if CINE: lo, hi, emit = {"sea": ("#02201f", "#0c6a5a", .05), "wallm": ("#043a3c", "#1ea088", .2), "colm": ("#04506a", "#2ab8c0", .22), "bodyw": ("#0868b0", "#30c0f0", .22)}[name]; foam = "#f2fff6"
     m = bpy.data.materials.new(name); m.use_nodes = True; t = m.node_tree; N = t.nodes.new; L = t.links.new; b = t.nodes["Principled BSDF"]; tc = N("ShaderNodeTexCoord"); sp = N("ShaderNodeSeparateXYZ"); L(tc.outputs["Generated"], sp.inputs[0]); cr = N("ShaderNodeValToRGB"); L(sp.outputs[2], cr.inputs[0]); cr.color_ramp.elements[0].color = cast.lin(lo); cr.color_ramp.elements[1].color = cast.lin(hi)
     mp = N("ShaderNodeMapping"); mp.inputs["Scale"].default_value = sc_; L(tc.outputs["Object"], mp.inputs[0]); nz = N("ShaderNodeTexNoise"); nz.inputs["Detail"].default_value = 8; nz.inputs["Distortion"].default_value = 1.6; nz.inputs["Scale"].default_value = 1; L(mp.outputs[0], nz.inputs[0]); r = N("ShaderNodeValToRGB"); L(nz.outputs[0], r.inputs[0]); r.color_ramp.elements[0].position = th; r.color_ramp.elements[0].color = (0, 0, 0, 1); r.color_ramp.elements[1].position = th + .09; r.color_ramp.elements[1].color = (.8, .8, .8, 1)
-    mx = N("ShaderNodeMix"); mx.data_type = "RGBA"; L(r.outputs[0], mx.inputs[0]); L(cr.outputs[0], mx.inputs[6]); mx.inputs[7].default_value = cast.lin(foam); L(mx.outputs[2], b.inputs["Base Color"]); L(mx.outputs[2], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = emit; b.inputs["Roughness"].default_value = .28; F.fogged(m); X.setdefault("flow", []).append((mp, name)); return m
+    fo = cine_look.foamnet(t, mp.outputs[0], {"sea": 1.6, "wallm": 1.5, "colm": 1.5, "bodyw": 1.0}[name], .004, .036 if name == "bodyw" else .05) if CINE else r.outputs[0]
+    mx = N("ShaderNodeMix"); mx.data_type = "RGBA"; L(fo, mx.inputs[0]); L(cr.outputs[0], mx.inputs[6]); mx.inputs[7].default_value = cast.lin(foam); L(mx.outputs[2], b.inputs["Base Color"]); L(mx.outputs[2], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = emit; b.inputs["Roughness"].default_value = .28; F.fogged(m); X.setdefault("flow", []).append((mp, name)); return m
 FLOW = dict(sea=(.25, .5, 0), colm=(0, 0, -1.1), wallm=(.05, 0, -.42), bodyw=(0, .2, .9))
 def flow(t):
     for mp, n in X.get("flow", ()): v = FLOW[n]; mp.inputs["Location"].default_value = tuple(t * q for q in v)
@@ -70,7 +92,13 @@ def build_harbor():
     for k in range(6): cyl((56, 74, 5 + 5 * k), (56, 74, 10 + 5 * k), 4.2 - .3 * k, 3.9 - .3 * k, M("#f4efe4" if k % 2 else "#e0483a", var=.06), 24)
     cyl((56, 74, 35), (56, 74, 36), 3.6, 3.6, dk, 24); cyl((56, 74, 36), (56, 74, 40), 2.0, 2.0, M("#ffe48a", emit=5, fogon=False), 20); cyl((56, 74, 40), (56, 74, 43.5), 3.1, .1, M("#e0483a"), 24)
     town_hill(-78, 92, 62, 50, 44, 34, 6); town_hill(10, -150, 150, 70, 52, 60, 9, 1)
-    cl = [rough(M(c, var=.1, fogon=False), .2, 1) for c in ("#a8b4dc", "#bcc4e4", "#98a4d0")]; X["clouds"] = [blob((330 * C(a), 330 * SN(a) + 60, h), (g.uniform(40, 62), g.uniform(30, 40), g.uniform(16, 26)), cl[k % 3], k, None, .2, 3) for k, (a, h) in enumerate([(tau * i / 32, g.uniform(110, 190)) for i in range(32)])]
+    if CINE:  # soft clouds: puffs that fade at the edge
+        cm = powers.soft("#ffffff", "#d8e4f4", .26, .26, .5)
+        for k in range(32):
+            a, h = tau * k / 32, g.uniform(105, 190); w_ = g.uniform(26, 44); ex = V((-SN(a), C(a), 0)); c0 = V((330 * C(a), 330 * SN(a) + 60, h))
+            for q_ in range(9): u = (q_ - 4) / 4; r_ = w_ * (.80 - .42 * u * u) * g.uniform(.8, 1.2); q = VW._sphere(tuple(c0 + ex * (u * w_ * 1.5) + V((0, 0, r_ * .45 + g.uniform(-3, 3)))), (r_,) * 3, cm, 14); link(q); q.scale.z *= .72; q.visible_shadow = False
+    else:
+        cl = [rough(M(c, var=.1, fogon=False), .2, 1) for c in ("#a8b4dc", "#bcc4e4", "#98a4d0")]; X["clouds"] = [blob((330 * C(a), 330 * SN(a) + 60, h), (g.uniform(40, 62), g.uniform(30, 40), g.uniform(16, 26)), cl[k % 3], k, None, .2, 3) for k, (a, h) in enumerate([(tau * i / 32, g.uniform(110, 190)) for i in range(32)])]
 VW.SETS["harbor"] = build_harbor
 def hull(loc, rz, s_, col, parent=None):  # a wooden boat, bow to +x
     e = F.empty("hull", loc); link(e); e.parent = parent; e.rotation_euler = (0, 0, math.radians(rz)); e.scale = (s_,) * 3; hl = rough(M(col, kind="siding", var=.12), 3, .5); tr = M("#ffd06a", var=.06); vs = []; ns = 14
@@ -78,8 +106,9 @@ def hull(loc, rz, s_, col, parent=None):  # a wooden boat, bow to +x
     mesh(vs, [(5 * i + q, 5 * i + 5 + q, 5 * i + 6 + q, 5 * i + 1 + q)[::-1] for i in range(ns) for q in range(4)] + [(5 * i, 5 * i + 4, 5 * i + 9, 5 * i + 5) for i in range(ns)] + [(0, 1, 2, 3, 4), tuple(5 * ns + q for q in (4, 3, 2, 1, 0))], hl, parent=e); [cyl(vs[5 * i + q], vs[5 * i + 5 + q], .28, .28, tr, 8, e) for i in range(ns) for q in (0, 4)]; return e
 def lantern(parent, col="#ffd060", s=1.0, loc=(0, 0, 0)):  # hangs from its ring at loc
     e = F.empty("lan", loc); link(e); e.parent = parent; e.scale = (s,) * 3; dk = M("#3a3a4a", metal=.4, rough=.4); box((0, 0, -.55), (.62, .62, .8), M(col if col[1] > "8" else "#1e8cff", emit=5 if col[1] > "8" else 2.6, fogon=False), bevel=.08, parent=e); [box((0, 0, z), (.84, .84, .14), dk, bevel=.03, parent=e) for z in (-.1, -1.0)]; [box((sx * .36, sy * .36, -.55), (.09, .09, .85), dk, bevel=0, parent=e) for sx in (-1, 1) for sy in (-1, 1)]; cyl((0, 0, -.05), (0, 0, .2), .3, .06, dk, 10, e)
-    o = VW._sphere((0, 0, -.55), (1.5,) * 3, powers.soft(*(("#58b8ff", "#2a7cff") if col[1] < "8" else ("#ffd060", "#ff9a30")), 1.6, .3, .75), 16); link(o); o.parent = e; o.visible_shadow = False; return e
+    o = VW._sphere((0, 0, -.55), (1.5,) * 3, powers.soft(*(("#58b8ff", "#2a7cff") if col[1] < "8" else ("#ffd060", "#ff9a30")), 1.6, .2 if CINE else .3, .5 if CINE else .75), 16); link(o); o.parent = e; o.visible_shadow = False; return e
 VW.MOOD["cabin"] = dict(hor="#5a9ac0", top="#3a5a90", amb=.8, sun=("#cfe4ff", 1.2, (.3, .6, -.6)), fog=("#7ab0c8", 90, 400, .1), key=("#ffd8a0", 1.7), rim=("#8fd0ff", 1.8)); VW.SETMOOD["cabin"] = "cabin"
+if CINE: VW.MOOD["cabin"] = dict(hor="#6ab0b8", top="#345a70", amb=.72, sun=("#c8e0ff", 1.3, (.3, .6, -.6)), fog=("#6aa0a8", 90, 400, .1), key=("#ffdca8", 1.9), rim=("#70c0d8", 2.2))
 def build_cabin():
     F.CUR[0] = "cabin"; wd = [rough(M(c, var=.07), 3, .5) for c in ("#c08a54", "#b47c48", "#cc9862")]; dk = rough(M("#6a4828", var=.1), 3, .5); g = random.Random(2)
     [box((0, -14 + 1.5 * k, -.1), (30, 1.42, .2), wd[k % 3], bevel=.03) for k in range(16)]; P = F.empty("cw", (0, 8, 0)); link(P); F.wall(30, 13, [(2.2, 3.4, 8.6, 9.2)], rough(M("#7ab0a8", var=.06, kind="siding"), 4, .3), P)
@@ -111,8 +140,12 @@ def build_props():
         for i in range(nx + 1): x = -190 + 380 * i / nx; w = noise.noise((x * .02, u * 1.2, 3)) * 9; vs.append((x, 34 * (1 - u) ** 0 - 40 * (1 - u) ** 3 - 34 * max(0, u - .62) ** 1.5 * 3.2 + w + .0016 * x * x * -1, H * (u - .14 * max(0, u - .8) * 5 * u) + noise.noise((x * .035, 7, 0)) * 11 * u))
     mesh(vs, [(j * (nx + 1) + i, j * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i) for j in range(nz_) for i in range(nx)], seamat("#06364e", "#35c4b8", sc_=(.09, .05, .022), th=.61, emit=.3, name="wallm"), True, parent=e)
     fm2 = M("#f4fffc", emit=.8, var=.03)
-    for i in range(0, nx, 1): p = V(vs[nz_ * (nx + 1) + i]); X.setdefault("wtop", p); blob(tuple(p + V((g.uniform(-2, 2), -1, g.uniform(-1, 2)))), (g.uniform(3, 6), g.uniform(2.5, 4), g.uniform(2.2, 4.2)), fm2, i, e, .35, 2)
-    lm = M("#ffe890", emit=9, fogon=False); gl = powers.soft("#ffd060", "#ff9a30", 1.8, .3, .8); cp = M("#3a2a3a", rough=.5)
+    if CINE:  # spray: soft white puffs in three sizes instead of lumps
+        sp = powers.soft("#ffffff", "#d8fff0", .9, .45, .95)
+        for i in range(nx * 5): p = V(vs[nz_ * (nx + 1) + g.randint(1, nx - 1)]); k_ = g.random(); z_ = 5 * k_ - 3.5; q = VW._sphere(tuple(p + V((g.uniform(-3, 3), -2 * g.random(), z_))), (g.uniform(2.6, 5.2) * (1.15 - .7 * k_),) * 3, sp, 12); link(q); q.parent = e; q.scale.z *= .62; q.visible_shadow = False
+    else:
+        for i in range(0, nx, 1): p = V(vs[nz_ * (nx + 1) + i]); X.setdefault("wtop", p); blob(tuple(p + V((g.uniform(-2, 2), -1, g.uniform(-1, 2)))), (g.uniform(3, 6), g.uniform(2.5, 4), g.uniform(2.2, 4.2)), fm2, i, e, .35, 2)
+    lm = M("#ffe890", emit=9, fogon=False); gl = powers.soft("#ffd060", "#ff9a30", 1.8, .22 if CINE else .3, .55 if CINE else .8); cp = M("#3a2a3a", rough=.5)
     for k in range(120): j = g.randint(4, 30); i = g.randint(12, nx - 12); p = V(vs[j * (nx + 1) + i]) + V((0, -1.6, 0)); s = g.uniform(.8, 1.5); q_ = s / 1.95; box(tuple(p), (s, s, q_ * 1.3), lm, bevel=.05, parent=e); [box(tuple(p + V((0, 0, q_ * d))), (s * 1.3, s * 1.3, q_ * .24), cp, bevel=0, parent=e) for d in (-.72, .72)]; [box(tuple(p + V((sx * s * .52, -s * .52, 0))), (s * .13, s * .13, q_ * 1.3), cp, bevel=0, parent=e) for sx in (-1, 0, 1)]; o = VW._sphere(tuple(p), (s * 3.4, s * 3.4, q_ * 3.4), gl, 16); link(o); o.parent = e; o.visible_shadow = False
     bl = lantern(col("blue"), "#40b0ff", 1.0); lantern(col("lamp"), "#ffd060", 1.0)
     e = col("skiff"); hull((0, 0, 0), 0, .42, "#f0e8d8", e); cyl((3.6, 0, 1.4), (3.6, 0, 6.0), .1, .08, dk, 8, e); lantern(e, "#40b0ff", .9, (3.6, 0, 5.9))

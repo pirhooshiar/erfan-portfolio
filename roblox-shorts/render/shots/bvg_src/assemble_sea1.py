@@ -6,6 +6,7 @@ import numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import assemble_bvg as AB
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../blender")); import cine_look
 from assemble_bvg import build_audio, cap_img, place
 GOLD, WHITE, ICE, RED = (255, 210, 58), (255, 255, 255), (150, 235, 255), (255, 96, 84)
 KEY = {k: GOLD for k in "SAILOR BACK STOPPED LISTENING JUMP DANCE SANDWICH FELL THREW CHEERED GLOVE NEVER PROMISED 20 SHIP HOUSE GONE HEAD LANTERNS HOME BLUE DAD CHOOSE CAT QUIET HAND".split()}
@@ -30,12 +31,12 @@ if a.mux:
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.mux, "-i", a.out[:-4] + "_a.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-t", f"{total:.3f}", "-movflags", "+faststart", a.out], check=True); print("muxed, no music", a.out); sys.exit()
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.mux, "-i", a.out[:-4] + "_a.wav", "-stream_loop", "-1", "-i", a.music, "-filter_complex", f"[2:a]volume=0.70,atrim=0:{total}[m];[1:a][m]amix=2:duration=first:normalize=0,volume=0.9,alimiter=limit=0.94:level=0[a]", "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-t", f"{total:.3f}", "-movflags", "+faststart", a.out], check=True); print("muxed", a.out); sys.exit()
 _s = subprocess.run([sys.executable, "sea1.py", "--list"], cwd=os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../blender"), capture_output=True, text=True, check=True).stdout
-T0 = sorted((float(m[1]), m[2]) for m in re.finditer(r"^\s*([\d.]+)\s+[\d.]+\s+(\w+)\s+\w+ \w+$", _s, re.M)); assert len(T0) > 60, len(T0)
+T0 = sorted((float(m[1]), m[2], m[3]) for m in re.finditer(r"^\s*([\d.]+)\s+[\d.]+\s+(\w+)\s+\w+ (\w+)$", _s, re.M)); assert len(T0) > 60, len(T0)
 k, n = map(int, a.part.split("/")); f0, f1 = k * END // n, (k + 1) * END // n; cache = {}; sz = W / 1080
 dec = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{max(0, (f0 - a.start) / FPS - .004):.4f}", "-i", a.film, "-frames:v", str(f1 - f0), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE) if a.film else None
 enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "15", "-g", "60", "-pix_fmt", "yuv420p", "-threads", "2", a.out], stdin=subprocess.PIPE); last = bytes(W * H * 3)
 for f in range(f0, f1):
-    b = dec.stdout.read(W * H * 3) if dec else b""; last = b if len(b) == W * H * 3 else last; t = f / FPS; im = Image.frombytes("RGB", (W, H), last); o = f"{a.over}/f_{f:05d}.jpg"; im = Image.open(o).convert("RGB").resize((W, H)) if a.over and os.path.exists(o) else im; shot = [s for u, s in T0 if u <= t + 1e-6][-1]; z = 1.0
+    b = dec.stdout.read(W * H * 3) if dec else b""; last = b if len(b) == W * H * 3 else last; t = f / FPS; im = Image.frombytes("RGB", (W, H), last); o = f"{a.over}/f_{f:05d}.jpg"; im = Image.open(o).convert("RGB").resize((W, H)) if a.over and os.path.exists(o) else im; shot, md = [(s, m) for u, s, m in T0 if u <= t + 1e-6][-1]; z = 1.0; im = cine_look.grade(im, md, f)
     if dec and len(b) != W * H * 3: print("missing film frame", f)
     for c0, _, x in caps:
         if x in PUNCH and 0 <= t - c0 < .5: z = max(z, 1 + PUNCH[x] * math.exp(-(t - c0) * 8) * min(1, .5 + (t - c0) / .05))
