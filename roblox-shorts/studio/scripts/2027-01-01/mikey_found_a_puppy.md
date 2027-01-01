@@ -1,4 +1,7 @@
-# Mikey Found a Puppy (three friends, video 2)
+# Mikey Found a Puppy (three friends, video 2) - with SOPHIA
+
+SOPHIA = the girl next door. All three boys like her. She is nice, calm and never scared. Running joke: the boys turn sweet the second she walks in.
+Waiting for the owner's yes before the new lines are recorded.
 
 Title: In This World, My Friend Adopted a "PUPPY" 🐶👽
 Biscuit = our own cartoon alien: one big eye, tentacles, drool, rubbery skin (not a Roblox body, not the head shape or green of any show).
@@ -11,6 +14,10 @@ FRANKLIN: This... was Biscuit.
 BISCUIT: BLEEEERGH!
 TREVOR: THAT IS NOT A DOG!
 MIKEY: Rude, bro. He's a RESCUE. (F, song drops)
+FRANKLIN: And then Sophia walked up. We ALL like Sophia.
+SOPHIA: Aww! Whose puppy is that?
+TREVOR (sweet, instantly): Mine. I love him.
+FRANKLIN: And Biscuit licked him. All of him.
 
 TREVOR: Mikey, how many legs does a dog have?
 MIKEY: Four.
@@ -34,9 +41,10 @@ MIKEY: So... is he healthy?
 FRANKLIN: We tried the dog park. Every dog took one look at him, got in the car, and LEFT.
 TREVOR: That poodle was DRIVING!
 MIKEY: He's shy.
-TREVOR: Move. I know dogs. Biscuit! SIT!
+SOPHIA: Trevor, can he do any tricks?
+TREVOR (showing off): Watch this. Biscuit! SIT!
 FRANKLIN: And Biscuit sat. On Trevor.
-TREVOR (squashed): GET HIM OFF ME!
+TREVOR (squashed): I'm... fine.
 MIKEY: Aww. He's a lap dog.
 
 FRANKLIN: Then my mom came home. So we gave him a hat.
@@ -78,7 +86,9 @@ MIKEY: It said vanilla!
 TREVOR: He got lost in an ELEVATOR!
 MIKEY: It had a lot of doors!
 FRANKLIN: He waves at SOUP!
-MIKEY: It waved first!
+MIKEY: It waved first! And Trevor practices saying hi to Sophia in the MIRROR!
+TREVOR: MIKEY!
+SOPHIA: ...You do?
 FRANKLIN: Biscuit looked at Mikey. He looked at us. And he let go of the leash.
 BISCUIT: You know what? I'll get a fish.
 MIKEY: So... nobody wants me?
@@ -92,6 +102,8 @@ BISCUIT: Nobody will notice.
 FRANKLIN: And the ships flew away. It was finally over. Until Mikey looked behind the school.
 MIKEY: Guys! Biscuit had PUPPIES!
 FRANKLIN: How... many?
+SOPHIA: Aww! Can I have one?
+FRANKLIN AND TREVOR (sweet, together): Sure!
 MIKEY: One, two, three, four. Yep.
 TREVOR: Mikey... KEEP GOING. (camera goes up: thousands of eggs, all with one eye, all open) (F)
 FRANKLIN AND TREVOR: MIKEEEEEY! (loud ending)
