@@ -10,7 +10,7 @@ def act(who, x, y, rot, t, pose=None, face="neutral", **k):
     if isinstance(face, str) and face.endswith("+t") and face not in FACES[who]: face = face[:-2]
     return _a0(who, x, y, rot, t, pose, face, **k)
 def EACH(*a):
-    _E0(*a); whole()
+    _E0(*a); whole(); bpy.context.scene.eevee.shadow_pool_size = os.environ.get("POOL", "512")
     if "gtab" in X: X["gtab"].location = (GX, -7, 0)
     if "gbd1" in X: X["gbd1"].location.z = -60; X["gbd0"].location.z = 7.0
     if "z_isl" in X:
@@ -169,7 +169,7 @@ cu("l_cry", 50.14, "gcaf", [(F_, 0, 0, 0, "low", "sad", {**SG, "head": (14, 0, 6
 @shot("l_chair", 51.34, "gcaf")
 def _(t, T): X["gcB"].rotation_euler = (0, 0, 0); push(t, T, (GX + 3.4, -14.6, 5.3), (GX + 2.5, -11.8, 4.6), (GX + 2.0, -5.1, 3.0), 50, fstop=5)
 cu("l_ok", 51.96, "gcaf", [(F_, 0, 0, 0, "dead", [(0, "blank"), (.36, "awe")], {**SG, "head": (0, 40, 0)})], "close", 14, c=CAF)
-cu("l_scr", 52.80, "gcaf", [(F_, 0, 0, 0, "up", ("yell",), SG)], "close", -4, c=CAF, hit=[(.06, 1.0)], zoom=.78)
+cu("l_scr", 52.80, "gcaf", [(F_, 0, 0, 0, "up", ("panic",), SG)], "close", -4, c=CAF, hit=[(.06, 1.0)], zoom=.78)
 @shot("l_scr2", 53.68, "gcaf")
 def _(t, T):
     X["gcB"].location = (2.0 + .07 * S_(t, 52), 1.9, .34 * abs(S_(t, 12))); X["gcB"].rotation_euler = (0, .10 * S_(t, 44), .12 * S_(t, 37)); X["glB"].location.z = 2.96 + .22 * abs(S_(t, 12, .5)); push(t, T, (GX + 1.0, -14.2, 4.6), (GX + 1.7, -10.0, 3.9), (GX + 2.0, -5.1, 2.9), 48, fstop=5, hit=[(.05, 1.0)])
@@ -194,7 +194,7 @@ def _(t, T, _w=("franklin", "sophia")):
 cu("n_kid", 66.92, "shall", [(M_, 0, 0, 0, "jump", ("goofy",), dict(aL=(150, 30, 0), aR=(40, 50, 0)))], "wide", 8, .3, -.4, lambda t, T: at(use("gmeat"), hp(R["mikey"], (0, .05, 5.78)), (4 * S_(t, 9), 0, 0), .8), 48)
 meat = lambda t, T: at(use("gmeat"), hp(R["mikey"], (0, .05, 5.78)), (4 * S_(t, 9), 5 * S_(t, 7), 0), .8)
 cu("n_mikey", 68.02, "shall", [(F_, -1.7, -.6, 30, "beg", "yell", GH), (M_, 1.0, .6, -14, "idle", "blank")], "mid", 4, .5, ex=meat)
-cu("n_how", 68.52, "shall", [(S__, 2.6, 0, -24, "beg", "scared", GH), (M_, 0, .8, 0, "idle", "confused"), (F_, -2.6, 0, 24, "beg", ("scared",), GH)], "mid", 0, .6, ex=meat, lens=46)
+cu("n_how", 68.52, "shall", [(S__, 2.15, -.2, -24, "beg", "scared", GH), (M_, 0, .8, 0, "idle", "confused"), (F_, -2.15, -.2, 24, "beg", ("scared",), GH)], "mid", 0, .6, ex=meat, lens=46)
 cu("n_said", 69.70, "shall", [(M_, 0, 0, 0, "dead", [(0, "blank"), (.4, "smile")])], "close", -10, .5, .25, ex=meat, zoom=.94)
 cu("n_ido", 70.42, "shall", [(M_, 0, 0, 0, "idle", ("smile",), dict(aL=(30, 30, 0), aR=(30, 30, 0)))], "close", 6, .5, .2, ex=meat)
 @shot("n_going", 71.40, "shall")
