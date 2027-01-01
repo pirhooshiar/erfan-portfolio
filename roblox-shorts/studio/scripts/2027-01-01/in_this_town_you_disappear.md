@@ -1,31 +1,31 @@
-# In this town, you disappear (A/B test: narrator story, same graphics as the three friends)
+# In this town, you disappear (A/B test: narrator story, same graphics as the three friends) - version 2
 
 Test: same kids, same look, same music and sound levels as the sandwich video. Only the storytelling changes: Adam tells all of it, no kid voices.
-Ends right before the first line, so it loops. Waiting for the owner's yes before recording.
+First frame: Franklin in the middle of the cafeteria, half of him already gone, everybody staring.
+Hidden clue: an empty chair next to Franklin with a half-eaten lunch on it, and an empty seat at the play.
+Clothes vanish with the person. Ends right before the first line, so it loops. Waiting for the owner's yes before recording.
 
 In this town, when you get embarrassed, you disappear.
-Like, really disappear. Our teacher ripped his pants on Monday. Nobody saw him until Thursday!
+Our teacher burped in class on Monday. Nobody saw him until Thursday!
 My friend Mikey has never disappeared. Not once. He called the principal "Mom." TWICE.
 But me? I vanish every single day. Because of Sophia.
-On Monday, she waved at me! So I waved back. And then I saw the guy behind me. Poof. Gone.
-On Tuesday, I walked right up to her. I wanted to say, "Hi, I'm Franklin." But I said, "Hi, I'm lunch." GONE.
-And every day, I ate next to the same empty chair.
-But you can't hide too long. In 1987, Mr. Finch got so embarrassed, he never came back. His shoes are still at the bus stop.
-Then came the school play. I was a tree. I had ONE line. And Sophia was in the front row.
-I walked out. I looked right at her. And I said, "I am a... meatball."
-The whole school laughed. My hands disappeared. Then my arms. Then all of me!
-And this time, I didn't come back.
-One day. Two days. A whole WEEK! Trevor sat on me. Twice!
-So I went to my spot, next to the empty chair, and I started to cry.
-And the empty chair said, "Are you okay?"
-I screamed! The chair screamed!
-And then it said, "It's me. Sophia. I sit here every day. But every time I see you, I get embarrassed... and I disappear."
+On Monday, she waved at me! So I waved back. And then I saw the guy behind me. GONE.
+On Tuesday, I tried to say, "Hi, I'm Franklin." But I said, "Hi, I'm lunch." GONE!
+So every day, I ate alone. Next to the same empty chair.
+But you can NEVER hide for a whole week. In 1987, Mr. Finch forgot his pants. He hid for seven days... and he never came back. His bus is still waiting.
+Then came the school play. I was a tree. I had ONE line. I looked for Sophia, and her seat was empty. And I said, "I am a... meatball."
+The whole school laughed. My hands disappeared. Then my arms. Then ALL of me!
+Day one. Day two. Trevor SAT on me! Day six. I had one day left.
+So I sat down next to that empty chair, and I started to cry.
+And the chair said, "Are you okay?"
+I screamed! The CHAIR screamed!
+And then it said, "It's me. Sophia. I sit here every day. But every time you sit down, I get embarrassed... and I disappear."
 She was there the WHOLE TIME!
-"And that wave on Monday?" she said. "It was for you."
-But now we were BOTH stuck. So we asked the only kid who never disappears.
+"And that wave on Monday?" she said. "It was for YOU."
+But now we were BOTH stuck! So we ran to the only kid who never disappears.
 "Mikey! How come you never get embarrassed?"
 And Mikey said, "Oh, I do, bro. I just keep going."
-So we went back on that stage. The whole school was looking at nothing. And I said, "Hi. I'm Franklin. I'm a meatball. And I like Sophia!"
-And my shoes came back. Then my knees. Then she grabbed my hand... and there she was.
-And then EVERYBODY started coming back! The mailman! The lunch lady! Even Mr. Finch, from 1987!
-The whole town clapped for him! He smiled. He waved. And then... he looked down at his pants.
+So on day seven, I walked back on that stage. And I yelled, "Hi! I'm Franklin! I'm a MEATBALL! And I like Sophia!"
+And my shoes came back. Then my knees. Then somebody grabbed my hand... and there she was.
+And then EVERYBODY who was hiding came back! The mailman! The lunch lady! Even Mr. Finch, from 1987!
+The whole town clapped! He smiled. He waved. And then... he looked down.
