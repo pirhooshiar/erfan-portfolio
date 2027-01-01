@@ -3,9 +3,10 @@ import sys,os,json,re,subprocess,difflib,numpy as np,scipy.io.wavfile as W
 from concurrent.futures import ThreadPoolExecutor as P
 D=os.path.dirname(os.path.abspath(__file__)); os.chdir(sys.argv[1]); mp=float(sys.argv[2]) if len(sys.argv)>2 else 1.15
 V=dict(F=("DTKMou8ccj1ZaWGBiotd",1.24,1.2),T=("SOYHLrjzK2X1ezoPC6cr",1.24,1.2),M=("wGkprrTXgBM5EC3Znt6U",mp,1.14),B=("JBFqnCBsd6RMkjVDRZzb",.94,1.1))
+UP={15:1.17,20:1.17,22:1.2,25:1.22,52:1.17,69:1.17,37:1.15,67:1.15}  # calm lines that came out too low for a kid
 L=[l.rstrip("\n").split("|",1) for l in open(D+"/lines.txt")]; J=[(i,w,t) for i,(ws,t) in enumerate(L) for w in ws]; sr=44100; A="https://api.elevenlabs.io/v1/"; H=["-H","xi-api-key: dummy"]
 def gen(j):
-    i,w,t=j; v,p,s=V[w]; f=f"r{i:02d}{w}"
+    i,w,t=j; v,p,s=V[w]; p*=UP.get(i,1); f=f"r{i:02d}{w}"
     for k in range(3):
         if os.path.exists(f+".mp3"): break
         r=subprocess.run(["curl","-s","-m","40","-o",f+".tmp","-w","%{http_code}",*H,"-H","Content-Type: application/json","-d",json.dumps(dict(model_id="eleven_v3",text=t,voice_settings=dict(stability=0.0,similarity_boost=.75,use_speaker_boost=True))),A+f"text-to-speech/{v}?output_format=mp3_44100_128"],capture_output=True,text=True).stdout
