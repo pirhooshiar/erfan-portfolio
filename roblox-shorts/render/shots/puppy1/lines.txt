@@ -1,0 +1,82 @@
+F|[excited kid] So Mikey found a lost puppy.
+M|[excited, goofy] Guys! Meet BISCUIT!
+F|[flatly] This... was Biscuit.
+B|[monster roar] BLEEEERGH!
+T|[screaming, panicked] THAT IS NOT A DOG!
+M|[offended, goofy] Rude, bro! He's a RESCUE!
+T|[yelling, frustrated] Mikey, how many legs does a dog HAVE?
+M|[cheerful, confident] Four!
+T|[yelling] So COUNT them!
+M|[cheerful, totally confident] One, two, three, four! [proud] Yep!
+T|[screaming] KEEP GOING!
+M|[confused, goofy] Why? He passed!
+F|[deadpan] Then Biscuit ate the couch.
+M|[proud, excited] Good boy!
+T|[screaming, voice cracking] That was MY COUCH!
+M|[casual, goofy] He's teething.
+F|[nervous, excited] And every time he ate something, he got BIGGER.
+F|[worried] Mikey. Where did you find him?
+M|[casual, cheerful] Behind the school. Next to his spaceship.
+T|[screaming] NEXT TO HIS WHAT?
+M|[matter-of-fact, goofy] His doghouse, bro. It has lights!
+F|[storytelling, deadpan] So we took him to the vet. The vet looked at Biscuit, took off her coat, and walked home.
+M|[hopeful, goofy] So... is he healthy?
+F|[storytelling, excited] We tried the dog park. Every dog took one look at him, got in the car, and LEFT.
+T|[yelling, shocked] That poodle was DRIVING!
+M|[sweetly, goofy] He's shy.
+T|[cocky, yelling] Move! I know dogs. Biscuit! SIT!
+F|[deadpan] And Biscuit sat. On Trevor.
+T|[muffled, strained yelling] GET HIM OFF ME!
+M|[sweetly, goofy] Aww! He's a lap dog!
+F|[panicked] Then my mom came home! So we gave him a hat.
+F|[nervous, lying badly] Mom, this is Biscuit. He's, um... from Canada.
+F|[storytelling, suspenseful] My mom looked at the eye. She looked at the tentacles. And she said, "He's too skinny." And she FED him!
+T|[yelling] HOW MUCH did she feed him?
+F|[excited, panicked] By dinner he was bigger than my house. I know, because he was WEARING my house!
+T|[screaming] Mikey, tell him to DROP IT!
+M|[commanding, goofy] Biscuit! Drop it!
+F|[flatly] He dropped it.
+M|[proud, excited] Good boy!
+F|[screaming, voice cracking] THAT WAS MY HOUSE!
+M|[excited, goofy] Yeah, but he LISTENED! [goofy laugh]
+F|[storytelling] So Mikey threw a ball to calm him down.
+M|[excited, goofy] Fetch!
+F|[suspenseful] Biscuit ran off. And it got really dark. And he came back... [shocked] with the MOON!
+T|[screaming, panicked] PUT IT BACK! PUT IT BACK!
+M|[gently, goofy] Buddy, that's not even the right ball!
+F|[awed, suspenseful] And then the sky filled up with ships. Hundreds of them. And Biscuit stood up. He wiped his mouth. And he said...
+B|[posh, bored, elegant] Ah. Finally. My ride.
+T|[screaming, shocked] HE CAN TALK?
+B|[posh, offended] Of course I can talk. I'm forty-six.
+F|[yelling, confused] Then why were you acting like a DOG?
+B|[posh, casual] He kept giving me snacks.
+M|[agreeing, goofy] He did love the snacks.
+B|[posh, smug] And I was never lost. I came here to get a pet. And I FOUND one.
+F|[slowly, realizing] That's when I looked at the leash. It wasn't on Biscuit. [shocked] It was on MIKEY!
+M|[slowly realizing, goofy] Guys... am I the puppy?
+B|[sweet baby talk, posh] Who's a good boy?
+M|[thrilled, goofy] ME!
+T|[screaming] MIKEY, NO!
+M|[excited, goofy] He has a bed for me, bro! It's ROUND!
+F|[panicked, fast] The ship started pulling him up! So I grabbed his leg, and I did the only thing I could. I told the truth.
+F|[yelling] You don't want him! He ate a CANDLE!
+M|[defensive, goofy] It said vanilla!
+T|[yelling] He got lost in an ELEVATOR!
+M|[defensive, goofy] It had a lot of doors!
+F|[yelling] He waves at SOUP!
+M|[defensive, goofy] It waved first!
+F|[suspenseful] Biscuit looked at Mikey. He looked at us. And he let go of the leash.
+B|[posh, tired sigh] You know what? I'll get a fish.
+M|[sad, goofy] So... nobody wants me?
+F|[warmly] WE want you, Mikey. You're OUR walnut.
+M|[touched, goofy] Aww! So can I keep Biscuit?
+T|[screaming] NO!
+F|[relieved] So Biscuit put the moon back. Kind of.
+T|[annoyed] It's upside down.
+B|[posh, dismissive] Nobody will notice.
+F|[relieved, then worried] And the ships flew away. It was finally over. Until Mikey looked behind the school.
+M|[thrilled, goofy] Guys! Biscuit had PUPPIES!
+F|[scared, slowly] How... many?
+M|[cheerful, totally confident] One, two, three, four! [proud] Yep!
+T|[terrified, slowly] Mikey... KEEP GOING.
+FT|[screaming at the top of his lungs] MIKEEEEEEY!
