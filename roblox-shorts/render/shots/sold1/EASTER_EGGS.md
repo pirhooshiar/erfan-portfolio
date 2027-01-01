@@ -36,3 +36,10 @@ Kid-safe, no brands, no logos, no AI text (every sign is real text).
 | 3 | Her seat at the play is empty too; later the same seat is shown with her in it, cheering | 37.2 s, 61.3 s |
 | 4 | Mr. Finch's note on the bus: BACK IN 5 MINUTES, 1987. Ivy has grown over it | 32.5 s |
 | 5 | The lunch board: TODAY MEATBALLS, TOMORROW MEATBALLS. Mikey has one on his head and does not mind | 52 s, 66.9 s |
+
+## The most liked video of 2027 (like1)
+1. The gray cat with the bandaid wears a red "locked in" headband (17.5 s) and sits by Trevor's locker again at 25.8 s and 29.1 s.
+2. The paper sign on Mikey's desk says LIKE BUTTON (13.3 s): he labelled the calculator himself.
+3. The calculator shows nothing but nines (15.3 s).
+4. The board still says 4 likes in the last shot: the count starts again when the video loops.
+5. The kid in Trevor's locker has his own name tag on the door.
