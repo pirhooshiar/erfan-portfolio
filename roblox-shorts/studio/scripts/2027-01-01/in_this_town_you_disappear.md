@@ -32,3 +32,10 @@ The whole town clapped! He smiled. He waved. And then... he looked down.
 Quick! Like this video so Mr. Finch gets his pants back! Comment MEATBALL if you've ever been embarrassed. And subscribe, before YOU disappear. Because...
 
 (CTA on screen: Mr. Finch hides behind the bus stop sign, Franklin and Sophia talk to the camera, Mikey holds up a pair of pants. About 7 seconds. "Because..." runs straight into the first line.)
+
+## To post
+
+- Title: `You Disappear When You're Embarrassed`
+- Caption: `Mr. Finch has been gone since 1987. 😭` + `#roblox #robloxstory #shorts #robloxshorts #robloxanimation #robloxfunny #robloxmemes #robloxfyp #funny #comedy #animation #storytime #school #crush #embarrassing`
+- Pinned comment: `Comment MEATBALL if this has happened to you 😳👇`
+- Test: against the sandwich story, different day, same time of day, compare after 48 hours (% stayed, % watched)

@@ -186,7 +186,7 @@ cu("m_wave", 62.06, "gcaf", [(S__, 0, 0, -14, "show", ("smile",), {**SG, "aR": (
 cu("m_you", 63.62, "shall", [(S__, 0, 0, 0, "waveR", ("happy",))], "close", 4, key=1.2, zoom=.74)
 cu("m_awe", 64.04, "gcaf", [(F_, 0, 0, 14, "dead", [(0, "blank"), (.14, "awe")], SG)], "tight", -6, c=CAF)
 # ============================================================ 7. Mikey's secret
-cu("n_stuck", 64.42, "gcaf", [(F_, -1.4, 0, 20, "head", "panic", GH), (S__, 1.4, 0, -20, "out", "scared", GH)], "mid", 0, .5, ex=many(notab, others("happy", 0)), lens=46)
+cu("n_stuck", 64.42, "gcaf", [(F_, -1.4, 0, 20, "head", "panic", GH), (S__, 1.4, 0, -20, "out", "scared", GH)], "mid", 0, .5, ex=notab, lens=46)
 @shot("n_run", 65.86, "shall")
 def _(t, T, _w=("franklin", "sophia")):
     for i, (w, x) in enumerate((("franklin", -1.5), ("sophia", 1.5))): act(w, HX + x, 15 - t * 9, 4 * S_(t, 9, i), t, run(t, i * 1.6), ("panic", "happy")[i]); van(w, 1, "ghost")
