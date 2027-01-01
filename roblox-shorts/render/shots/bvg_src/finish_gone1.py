@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image
 film, cj, out, part = sys.argv[1:5]; H_ = os.path.dirname(os.path.abspath(__file__)); sys.argv = ["x", "--frames", "", "--caps", cj, "--out", out, "--part", "0/1"]
 S = open(os.path.join(H_, "assemble_gone1.py")).read().split("p, n = map(int")[0]; exec(S)
-PLACE = []  # shots where the usual place would cover a face or a sign
+PLACE = [(26.34, 27.36, 1660), (29.16, 33.70, 1660), (47.96, 48.90, 1660), (51.34, 51.96, 1660), (53.68, 54.50, 1660), (78.42, 81.70, 1660), (91.50, 93.68, 1700)]  # shots where the usual place would cover a face or a sign
 cube = out + ".cube"; n_ = 33; g = np.linspace(0, 255, n_).round().astype(np.uint8); b, gg, r = np.meshgrid(g, g, g, indexing="ij"); t = np.stack([r, gg, b], -1).reshape(1, -1, 3)
 t = np.asarray(toon_look.real_grade(Image.fromarray(t)), np.float32).reshape(-1, 3) / 255; open(cube, "w").write(f"LUT_3D_SIZE {n_}\n" + "\n".join("%.5f %.5f %.5f" % tuple(v) for v in t))
 def dec(t0, k): return subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{max(0, t0 / FPS - .004):.4f}", "-i", film, "-frames:v", str(k), "-vf", f"scale=in_color_matrix=bt709,format=rgb24,lut3d={cube}:interp=tetrahedral", "-f", "rawvideo", "-pix_fmt", "rgb24", "-threads", "1", "-"], stdout=subprocess.PIPE)

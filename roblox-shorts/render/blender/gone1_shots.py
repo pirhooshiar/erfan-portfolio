@@ -29,7 +29,7 @@ G_ = dict(
  bow=lambda t: dict(aL=(-16, 8, 0), aR=(70, 0, 34), lean=(30 * abs(S_(t, 6)), 0, 0), head=(12 * abs(S_(t, 6)), 0, 0)), hips=lambda t: dict(aL=(30, 52, 0), aR=(30, 52, 0), head=(4, 9 * S_(t, 8), 0), lean=(6, 0, 0)), low=lambda t: dict(aL=(26, -4, 14), aR=(26, -4, 14), head=(18, 0, 5 * S_(t, 8)), lean=(8, 0, 0)), look=lambda t: dict(aL=(10, 12, 0), aR=(128, 0, 20), head=(-16, 0, 6 * S_(t, 5))), belly=lambda t: dict(aR=(56 + 12 * abs(S_(t, 14)), -4, 34), aL=(12, 14, 0), head=(4, 0, 9 * S_(t, 6))))
 LS = {"close": (8.6, .06), "mid": (12.0, -.12), "wide": (15.5, -.4), "tight": (6.6, .12), "full": (19.0, -1.1)}
 BASE = dict(ztow=(KX, -6, 0), gcaf=(GX, -3, 0), gstage=(GS, -2.5, 0), gclass=(GL, -.5, 0), shall=(HX, 0, 0)); CAF, AUD = (GX - 2, -5.1, 0), (GS, -12.5, -3.3)
-def yard(t): tow(h=0, hook=300, ship=-900)
+def yard(t): tow(h=0, hook=300, ship=-900); X["z_cat"].location = (5.0, -7.6, 0)
 def cu(name, t0, set, cast_, size="mid", az=0, h=.4, look=0.0, ex=None, lens=50, fs=None, zoom=.88, key=None, c=None, pre=None, hit=None, side=-.35):
     """one shot. cast_: [(who, dx, dy, turn, gesture, face or (sec, face, face2), {z, scale, wear, van: (mode, f(t)), anything of the pose})] around a point c; the camera circles it by az degrees"""
     cx, cy, cz = c or BASE[set]; D, dz = LS[size]; ca, sa = CO_(rad_(az)), SN_(rad_(az)); zt = cz + 4.45 + dz + look
@@ -126,7 +126,7 @@ cu("h_87", 28.10, "ztow", [("gfinch", 0, 0, 6, "proud", ("happy",))], "close", -
 cu("h_pants", 29.16, "ztow", [("gfinch", 0, 0, 0, "dead", [(0, "smile"), (.28, "blank"), (.62, "panic")], dict(head=(26, 0, 0)))], "full", 0, .2, -.6, busy(), 52, 9, .74)
 cu("h_hid", 30.40, "ztow", [("gfinch", 1.6, .6, 0, "scare", "panic", dict(van=("up", go(.60, .36))))], "wide", 6, .2, -1.0, many(busy(), on("gstop", (KX + 1.5, -6.6, 0)), smoke((KX + 1.5, -5.6, 0), .78)), 48, 8, c=(KX + 1, -6, 0))
 @shot("h_never", 31.46, "ztow")
-def _(t, T): yard(t); busy()(t, T); at(use("gstop"), (KX + 1.5, -6.6, 0)); X["wind"] = 20; push(t, T, (KX + 3.5, -20, 3.2), (KX + 2.6, -18, 3.0), (KX + 1.0, -5, 3.0), 44, fstop=9)
+def _(t, T): yard(t); busy()(t, T); at(use("gstop"), (KX + 1.5, -6.6, 0)); X["z_cat"].location = (-1.1, -7.2, 0); X["wind"] = 20; push(t, T, (KX + 3.5, -20, 3.2), (KX + 2.6, -18, 3.0), (KX + 1.0, -5, 3.0), 44, fstop=9)
 @shot("h_bus", 32.48, "ztow")
 def _(t, T): yard(t); busy()(t, T); push(t, T, (KX + 2.4, -14.6, 4.6), (KX + 1.2, -10.2, 4.4), (KX + .7, -3, 4.3), 46, fstop=6)
 # ============================================================ 5. the play

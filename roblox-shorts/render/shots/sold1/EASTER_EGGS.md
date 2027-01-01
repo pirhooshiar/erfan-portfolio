@@ -26,3 +26,13 @@ Kid-safe, no brands, no logos, no AI text (every sign is real text).
 | 4 | All three contracts are signed with the same horse | 15, 138, 156 s |
 | 5 | Zorb's shelf has the planets he bought before, and what he paid (2 SOCKS, 1 COOKIE, 1 NAP). The lamp says FREE, and that is the lamp Mikey gets | 66 s, 90 s, 109 s |
 | 6 | Mikey's number is 4,000,006 and the sign says NOW SERVING 1 | 55–58 s |
+
+# You Disappear When You're Embarrassed (`gone1.py`, 1:39)
+
+| # | What | When |
+|---|------|------|
+| 1 | The gray cat with the bandaid waits at the bus stop with Mr. Finch's bus | 31.5 s |
+| 2 | The chair next to Franklin is empty, but the sandwich in front of it is half eaten and there is a teal lunchbox with a heart: Sophia was there the whole time | 23.6 s, 24.9 s, 51.3 s |
+| 3 | Her seat at the play is empty too; later the same seat is shown with her in it, cheering | 37.2 s, 61.3 s |
+| 4 | Mr. Finch's note on the bus: BACK IN 5 MINUTES, 1987. Ivy has grown over it | 32.5 s |
+| 5 | The lunch board: TODAY MEATBALLS, TOMORROW MEATBALLS. Mikey has one on his head and does not mind | 52 s, 66.9 s |
