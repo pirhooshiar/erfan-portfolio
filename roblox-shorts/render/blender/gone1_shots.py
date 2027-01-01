@@ -38,7 +38,9 @@ def cu(name, t0, set, cast_, size="mid", az=0, h=.4, look=0.0, ex=None, lens=50,
         if _p: _p(t, T)
         if key: X["key"] = key
         for i, a in enumerate(cast_):
-            w, dx, dy, rot, g, f = a[:6]; p = dict(G_[g](t + i * .37)); q = dict(a[6]) if len(a) > 6 else {}; z = q.pop("z", 0); sc_ = q.pop("scale", None); wr = q.pop("wear", ()); vn = q.pop("van", None); p["dz"] = p.get("dz", 0) + (pop(t) if i == 0 else 0); p.update(q)
+            w, dx, dy, rot, g, f = a[:6]; p = dict(G_[g](t + i * .37)); q = dict(a[6]) if len(a) > 6 else {}
+            if set == "gcaf" and "lL" in q: q["lL"] = q["lR"] = (34, 0, 0)
+            z = q.pop("z", 0); sc_ = q.pop("scale", None); wr = q.pop("wear", ()); vn = q.pop("van", None); p["dz"] = p.get("dz", 0) + (pop(t) if i == 0 else 0); p.update(q)
             ff = f if isinstance(f, list) else tk(t + i * .06, *(f if isinstance(f, tuple) else (f,))) if isinstance(f, tuple) else f
             r = act(w, cx + dx * ca - dy * sa, cy + dx * sa + dy * ca, rot + az, t, p, ff, z=cz + z, scale=sc_, wear=wr)
             if vn:
@@ -66,9 +68,9 @@ def crowd(f="happy", clap=1, skip=()):  # the first row of seats
     return g
 # ============================================================ 1. the rule
 STARE = [("gk1", -2.15, 3.0, 30, "scare", "awe"), ("gk3", -3.5, 5.6, 36, "point", "awe"), ("gk2", 2.15, 3.0, -30, "pointL", "goofy"), ("gk4", 3.5, 5.6, -36, "scare", "awe")]
-cu("a_hook", 0.0, "gcaf", [(F_, 0, 0, 4, "out", ("panic",), dict(van=("side", lambda t: .46 + .03 * S_(t, 9))))] + STARE, "wide", -4, .9, -.55, many(notab, others()), 46, 9, .86, 1.15)
-cu("a_face", 0.76, "gcaf", [(F_, 0, 0, -8, "head", (.45, "scared", "panic"), dict(van=("side", lambda t: .34 + .10 * t)))] + STARE[:3], "close", 10, .3, 0, many(notab, others()), 50, 3)
-cu("a_gone", 1.62, "gcaf", [(F_, 0, 0, 0, "up", "panic", dict(van=("up", go(.12, .42))))] + [(w, x * 1.05, y, r, "scare", "awe") for w, x, y, r, g, f in STARE], "wide", 0, .6, -.5, many(notab, others(), smoke((GX, -3, 0), .34)), 44, 8, .9)
+cu("a_hook", 0.0, "gcaf", [(F_, 0, 0, 4, "out", ("panic",), dict(van=("side", lambda t: .46 + .03 * S_(t, 9))))] + STARE, "wide", -4, .9, -.55, notab, 54, 9, .86, 1.15)
+cu("a_face", 0.76, "gcaf", [(F_, 0, 0, -8, "head", (.45, "scared", "panic"), dict(van=("side", lambda t: .34 + .10 * t)))] + STARE[:3], "close", 10, .3, 0, notab, 50, 3)
+cu("a_gone", 1.62, "gcaf", [(F_, 0, 0, 0, "up", "panic", dict(van=("up", go(.12, .42))))] + [(w, x * 1.05, y, r, "scare", "awe") for w, x, y, r, g, f in STARE], "wide", 0, .6, -.5, many(notab, smoke((GX, -3, 0), .34)), 50, 8, .9)
 cu("b_burp", 2.60, "gclass", [("peterson", 0, 2.6, 4, "belly", [(0, "goofy"), (.30, "panic"), (.62, "awe")], dict(lean=(-6, 0, 0)))], "mid", -8, .4, -.1, c=(GL, -.5, 0), hit=[(.32, .8)])
 def desks(f): return lambda t, T, _w=("gk1", "gk2", "gk3", "gk4"): [act(w, GL + x, -7.7 + (0 if i % 2 else 0), 0, t, dict(lL=(86, 0, 0), lR=(86, 0, 0), aL=(90, 0, 20), aR=(90 + 30 * S_(t, 14, i), 0, 10), head=(-4, 14 * S_(t, 6, i), 8 * S_(t, 9, i)), dy=0), f, z=-.05) for i, (w, x) in enumerate((("gk1", -7.5), ("gk2", -2.5), ("gk3", 2.5), ("gk4", 7.5)))]
 @shot("b_kids", 3.38, "gclass")
@@ -86,7 +88,7 @@ cu("b_thu", 5.06, "gclass", [("peterson", 0, 2.6, 0, "waveR", "goofy", dict(van=
 cu("c_mikey", 5.96, "shall", [(M_, 0, 0, -6, "proud", [(0, "goofy"), (.5, "grin")]), (T_, -2.2, 3.2, 20, "hips", "annoyed"), (F_, 2.2, 3.2, -20, "think", "confused")], "mid", 8)
 cu("c_never", 6.86, "shall", [(M_, 0, 0, 8, "jump", ("goofy",))], "wide", -10, .2, -.5, lens=46)
 cu("c_once", 7.56, "shall", [(M_, 0, 0, 0, "dead", "grin", dict(head=(0, 0, 10)))], "tight", 4)
-cu("c_call", 8.16, "shall", [("gprin", .9, .6, -16, "hips", "dead"), (M_, -2.0, -.4, 34, "wave", ("happy",))], "mid", -6, .5, .1)
+cu("c_call", 8.16, "shall", [("gprin", .9, .6, -16, "hips", "dead"), (M_, -2.0, -.4, 34, "waveR", ("happy",))], "mid", -6, .5, .1)
 cu("c_mom", 8.90, "shall", [(M_, 0, 0, 16, "both", ("happy",), dict(aL=(86, 26, 0), aR=(86, 26, 0)))], "close", -12, key=1.1)
 cu("c_twice", 9.44, "shall", [("gprin", .55, .6, 0, "dead", [(0, "blank"), (.3, "dead")]), (M_, -.75, -.25, 60, "beg", "happy", dict(aL=(88, -8, 20), aR=(88, -8, 20), lean=(4, 0, 0)))], "mid", 0, .5, .1, zoom=.72)
 cu("c_stare", 10.02, "shall", [("gprin", 0, 0, 0, "dead", "dead", dict(head=(4, 0, 0)))], "tight", 0, .2, .55, zoom=.78)
@@ -105,7 +107,7 @@ cu("e_gone", 18.00, "shall", [(F_, 0, 0, 0, "dead", "dead", dict(van=("up", go(.
 cu("f_tue", 19.02, "shall", [(F_, -1.7, 0, 44, "low", "scared"), (S__, 1.7, .4, -36, "idle", "smile")], "mid", 0, .5)
 cu("f_hi", 19.96, "shall", [(F_, 0, 0, 20, "proud", ("grin",), dict(aR=(70, 0, 30)))], "close", -8, key=1.15)
 cu("f_but", 21.08, "shall", [(F_, 0, 0, 20, "scare", [(0, "blank"), (.34, "scared")])], "tight", 12)
-cu("f_lunch", 21.70, "shall", [(F_, -1.5, 0, 30, "show", ("goofy",), dict(aR=(84, 0, 0), aL=(84, 0, 0))), (S__, 1.9, .8, -36, "think", "confused")], "mid", -4, .5, ex=lambda t, T: grip("gtray", "franklin", "R", (.55, -.55, .1), (0, 0, 10), .8))
+cu("f_lunch", 21.70, "shall", [(F_, -1.5, 0, 30, "show", ("goofy",), dict(aR=(84, 0, 0), aL=(84, 0, 0))), (S__, 1.9, .8, -36, "idle", "confused")], "mid", -4, .5, ex=lambda t, T: grip("gtray", "franklin", "R", (.55, -.55, .1), (0, 0, 10), .8))
 @shot("f_gone", 22.56, "shall")
 def _(t, T, _w=("franklin", "sophia")):
     k = e01(t, .14, .46); act("franklin", HX - 1.5, 0, 30, t, dict(aL=(84, 0, 0), aR=(84, 0, 0), head=(6, 0, 4 * S_(t, 30))), "panic"); van("franklin", k); act("sophia", HX + 1.9, .8, -36 + 10 * k, t, G_["idle"](t), "awe" if t > .4 else "confused"); q = max(0, t - .42); z = max(.02, 2.5 - 16 * q * q); at(use("gtray"), (HX - 1.1, -1.5, z + .25 * abs(S_(q, 16)) * math.exp(-5 * q) * (z < .1)), (0, 40 * min(1, q * 3) * (z > .1), 10), .8); smoke((HX - 1.5, 0, 0), .3)(t, T)
@@ -134,14 +136,14 @@ def _(t, T, _w=("franklin", "gk3", "gk5")): act("franklin", GS, 0, 0, t, G_["out
 cu("i_tree", 34.88, "gstage", [(F_, 0, 0, 0, "dead", "dead", {**TR, "aL": (30, 70, 0), "aR": (30, 70, 0)})], "wide", 6, .1, -.6, trees, 46)
 cu("i_line", 35.50, "gstage", [(F_, 0, 0, 6, "point", ("grin",), {**TR, "aR": (150, 10, 0)})], "close", -10)
 cu("i_look", 36.44, "gstage", [(F_, 0, 0, 0, "look", "smile", {**TR, "head": (4, 14, 0)})], "close", 12)
-ROW = [(M_, -2.9, 0, 0, "waveR", "goofy", SIT_), (T_, -5.8, 0, 0, "idle", "annoyed", SIT_)]
+ROW = [(M_, -2.9, 0, 0, "idle", "goofy", {**SIT_, "head": (6, 34, 0)}), (T_, -5.8, 0, 0, "idle", "annoyed", SIT_)]
 ROW = [(w, -x, y, r, g, f, e) for w, x, y, r, g, f, e in ROW]
-cu("i_seat", 37.20, "gstage", ROW, "mid", 180, 1.6, -1.4, crowd("happy", 0), 46, 6, .74, c=(GS, -12.5, -3.3))
+cu("i_seat", 37.20, "gstage", ROW, "mid", 180, .9, .1, crowd("happy", 0), 44, 6, .70, c=(GS, -12.5, -3.3))
 cu("i_say", 38.06, "gstage", [(F_, 0, 0, 0, "scare", [(0, "scared"), (.30, "panic")], TR)], "close", 0, zoom=.8)
 cu("i_iam", 38.76, "gstage", [(F_, 0, 0, 0, "out", ("scared",), TR)], "tight", -8)
 cu("i_meat", 39.38, "gstage", [(F_, 0, 0, 0, "up", ("shout",), TR)], "mid", 6, hit=[(.05, .7)], zoom=.72)
 cu("i_dead", 40.02, "gstage", [(T_, 1.45, 0, 0, "dead", "dead", SIT_), (M_, -1.45, 0, 0, "think", "blank", SIT_)], "mid", 180, .9, .1, crowd("blank", 0), 50, c=(GS - 4.35, -12.5, -3.3))
-cu("i_laugh", 40.58, "gstage", [(w, x, y, r, "belly", f2, e) for (w, x, y, r, g, f, e), f2 in zip(ROW, (("happy",), ("goofy",)))], "wide", 180, 1.6, -.9, crowd("happy", 1), 42, 8, c=(GS, -12.5, -3.3))
+cu("i_laugh", 40.58, "gstage", [(w, x, y, r, "belly", f2, e) for (w, x, y, r, g, f, e), f2 in zip(ROW, (("happy",), ("goofy",)))], "mid", 180, .9, .3, crowd("happy", 1), 34, 8, c=(GS, -12.5, -3.3))
 cu("i_laugh2", 41.22, "gstage", [(T_, 0, 0, 10, "point", ("happy",), SIT_)], "close", 170, .7, 0, crowd("happy", 1), 50, c=(GS - 5.8, -12.5, -3.3))
 cu("j_hands", 41.86, "gstage", [(F_, 0, 0, 0, "both", [(0, "awe"), (.5, "panic")], {**TR, "aL": (74, 26, 0), "aR": (74, 26, 0), "head": (16, 0, 0), "van": ("hands", go(.25, .45))})], "close", 0, .5, -.5)
 cu("j_arms", 42.94, "gstage", [(F_, 0, 0, 0, "out", "panic", {**TR, "aL": (60, 50, 0), "aR": (60, 50, 0), "van": ("arms", go(.20, .42))})], "mid", -8, .3, -.3)
@@ -179,7 +181,7 @@ cu("l_time", 57.98, "gcaf", [(F_, -2, 0, 0, "low", "sad", SIT_), (S__, 2, 0, -24
 cu("l_emb", 59.00, "gcaf", [(S__, 0, 0, -10, "head", [(0, "scared"), (.4, "panic")], {**SIT_, "aL": (128, -12, 0), "aR": (128, -12, 0)})], "close", -6, c=(GX + 2, -5.1, 0))
 cu("l_dis", 59.92, "gcaf", [(S__, 2, 0, -10, "scare", "panic", {**SIT_, "van": ("up", go(.10, .36))}), (F_, -2, 0, 0, "low", "sad", SIT_)], "mid", 8, .9, -.5, smoke((GX + 2, -5.1, 0), .3), c=(GX, -5.1, 0), lens=44, fs=7)
 cu("m_whole", 60.66, "gcaf", [(F_, 0, 0, 12, "head", ("awe",), SG)], "tight", 4, c=CAF)
-cu("m_play", 61.26, "gstage", ROW + [(S__, 0, 0, 0, "waveR", "happy", SG)], "mid", 180, 1.3, -.8, crowd("happy", 0), 46, 6, .8, c=(GS, -12.5, -3.3))
+cu("m_play", 61.26, "gstage", ROW + [(S__, 0, 0, 0, "waveR", "happy", SG)], "mid", 180, .9, .1, crowd("happy", 0), 44, 6, .8, c=(GS, -12.5, -3.3))
 cu("m_wave", 62.06, "gcaf", [(S__, 0, 0, -14, "show", ("smile",), {**SG, "aR": (60, 0, 30)})], "close", -10, c=(GX + 2, -5.1, 0))
 cu("m_you", 63.62, "shall", [(S__, 0, 0, 0, "waveR", ("happy",))], "close", 4, key=1.2, zoom=.74)
 cu("m_awe", 64.04, "gcaf", [(F_, 0, 0, 14, "dead", [(0, "blank"), (.14, "awe")], SG)], "tight", -6, c=CAF)
@@ -192,7 +194,7 @@ def _(t, T, _w=("franklin", "sophia")):
 cu("n_kid", 66.92, "shall", [(M_, 0, 0, 0, "jump", ("goofy",), dict(aL=(150, 30, 0), aR=(40, 50, 0)))], "wide", 8, .3, -.4, lambda t, T: at(use("gmeat"), hp(R["mikey"], (0, .05, 5.78)), (4 * S_(t, 9), 0, 0), .8), 48)
 meat = lambda t, T: at(use("gmeat"), hp(R["mikey"], (0, .05, 5.78)), (4 * S_(t, 9), 5 * S_(t, 7), 0), .8)
 cu("n_mikey", 68.02, "shall", [(F_, -1.7, -.6, 30, "beg", "yell", GH), (M_, 1.0, .6, -14, "idle", "blank")], "mid", 4, .5, ex=meat)
-cu("n_how", 68.52, "shall", [(S__, 2.6, 0, -24, "beg", "scared", GH), (M_, 0, .8, 0, "think", "confused"), (F_, -2.6, 0, 24, "beg", ("scared",), GH)], "mid", 0, .6, ex=meat, lens=46)
+cu("n_how", 68.52, "shall", [(S__, 2.6, 0, -24, "beg", "scared", GH), (M_, 0, .8, 0, "idle", "confused"), (F_, -2.6, 0, 24, "beg", ("scared",), GH)], "mid", 0, .6, ex=meat, lens=46)
 cu("n_said", 69.70, "shall", [(M_, 0, 0, 0, "dead", [(0, "blank"), (.4, "smile")])], "close", -10, .5, .25, ex=meat, zoom=.94)
 cu("n_ido", 70.42, "shall", [(M_, 0, 0, 0, "idle", ("smile",), dict(aL=(30, 30, 0), aR=(30, 30, 0)))], "close", 6, .5, .2, ex=meat)
 @shot("n_going", 71.40, "shall")
@@ -219,7 +221,7 @@ def _(t, T, _w=("franklin", "sophia")):
 cu("p_there", 81.70, "gstage", [(S__, 1.5, 0, -14, "idle", [(0, "smile"), (.3, "happy")], dict(aR=(8, 24, 0), van=("back", BK(.5, 1.06, .0, .32)))), (F_, -1.5, 0, 14, "idle", "awe", {**TR, "aL": (8, 24, 0), "head": (0, 30, 0)})], "mid", 0, .4, .1, lambda t, T: confetti((GS, -4, 7), t, 26, 2, 5), key=1.15)
 @shot("q_all", 82.66, "gstage")
 def _(t, T, _w=("franklin", "sophia", "peterson", "gk2", "gk1", "gk3", "gk4")):
-    act("franklin", GS - 1.4, -3, 6, t, G_["jump"](t), "happy", wear=("tree",)); act("sophia", GS + 1.4, -3, -6, t, G_["jump"](t + .3), "happy")
+    act("franklin", GS - 1.6, -3, 6, t, {**G_["jump"](t), "aL": (12, 26, 0)}, "happy", wear=("tree",)); act("sophia", GS + 1.6, -3, -6, t, {**G_["jump"](t), "aR": (12, 26, 0)}, "happy")
     for i, (w, x, y) in enumerate((("peterson", -5.0, -.6), ("gk2", 5.0, -.6))): act(w, GS + x, y, 14 - 28 * i, t, G_["up"](t), "happy"); van(w, e01(t, .25 + .35 * i, .7 + .35 * i), "back"); smoke((GS + x, y, 0), .3 + .35 * i)(t, T)
     for i, (w, x, y) in enumerate((("gk1", -8.0, -2.6), ("gk3", -3.4, 2.2), ("gk4", 8.0, -2.4))): t > .55 + .28 * i and act(w, GS + x, y, 20 - 20 * i, t, G_["jump"](t + .2 * i), "happy"); smoke((GS + x, y, 0), .5 + .28 * i)(t, T)
     push(t, T, (GS - 2, -23, 6.4), (GS - .6, -19.5, 5.6), (GS, -1.5, 4.3), 38, fstop=11)
@@ -227,18 +229,18 @@ cu("q_mail", 84.68, "gstage", [("gmail", 0, 0, 0, "wave", ("happy",), dict(van=(
 cu("q_lady", 85.56, "gstage", [("glady", 0, 0, 0, "up", ("happy",), dict(van=("back", go(.02, .26))))], "mid", -8, ex=many(smoke((GS, -2.5, 0), .08), lambda t, T: grip("gtray", "glady", "R", (-.1, -.3, .5), (0, 8 * S_(t, 11), 0), .7)))
 cu("q_finch", 86.38, "gstage", [("gfinch", 0, 0, 0, "dead", [(0, "blank"), (.55, "awe")], dict(van=("back", go(.10, .44))))], "close", 6, .2, ex=smoke((GS, -2.5, 0), .2), zoom=.84)
 cu("q_1987", 87.30, "gstage", [("gfinch", 0, 0, 0, "proud", ("happy",), {})], "close", -8, .2, .25, lambda t, T: confetti((GS, -3.5, 7), t, 22, 5, 4))
-cu("r_clap", 88.14, "gstage", ROW[:1] + [(T_, 5.8, 0, 0, "up", "happy", SIT_)], "wide", 180, 1.6, -.9, crowd("happy", 1), 42, 8, c=(GS, -12.5, -3.3))
+cu("r_clap", 88.14, "gstage", ROW[:1] + [(T_, 5.8, 0, 0, "up", "happy", SIT_)], "mid", 180, .9, .3, crowd("happy", 1), 34, 8, c=(GS, -12.5, -3.3))
 LN = [(F_, -3.6, .8, 12, "jump", "happy", TR), (S__, 3.6, .8, -12, "both", "happy", dict(aL=(78, -4, 30), aR=(78, -4, 30)))]
 cu("s_smile", 89.36, "gstage", [("gfinch", 0, 0, 0, "idle", "happy")], "close", 4, .2, .15, zoom=.84)
 cu("s_wave", 90.08, "gstage", [("gfinch", 0, 0, 0, "waveR", "happy")] + LN, "close", -6, .3, .2, lens=40)
 cu("s_down", 90.78, "gstage", [("gfinch", 0, 0, 0, "dead", [(0, "smile"), (.42, "blank"), (.95, "panic")], dict(head=(30, 0, 0)))], "close", 0, .3, .1, zoom=.94)
-cu("s_boxers", 91.50, "gstage", [("gfinch", 0, 0, 0, "scare", "panic", dict(aL=(30, -14, 20), aR=(30, -14, 20), lL=(0, -4, 0)))] + [(w, x * 1.0, y + .6, r, "dead", "blank", e if w == F_ else {}) for w, x, y, r, g, f, e in LN], "full", 0, -.4, -1.0, lens=46, zoom=.80)
+cu("s_boxers", 91.50, "gstage", [("gfinch", 0, 0, 0, "scare", "panic", dict(aL=(30, -14, 20), aR=(30, -14, 20), lL=(0, -4, 0)))] + [(w, x * 1.0, y + .6, r, "dead", "blank", e if w == F_ else {}) for w, x, y, r, g, f, e in LN], "wide", 0, .3, -.7, lens=38, zoom=.84)
 # ============================================================ 9. like, comment, subscribe
 stop = on("gstop", (KX, -7.0, 0))
 cu("t_quick", 92.40, "ztow", [("gfinch", 0, .2, 0, "beg", ("panic",))], "wide", -6, .2, -1.3, many(busy(-3.5), stop), 46, 8, .84)
 cu("t_pants", 93.68, "ztow", [(M_, 0, 0, 0, "up", ("happy",), dict(aL=(120, 10, 0), aR=(120, 10, 0)))], "mid", 8, .4, .05, lambda t, T: at(use("gpants"), (KX + .0, -7.55, 3.35 + .12 * S_(t, 12)), (8 * S_(t, 9), 7 * S_(t, 7), 0), .74), 46)
 cu("t_comment", 94.92, "gstage", [(F_, 0, 0, 0, "point", ("happy",), dict(aR=(88, -10, 10)))], "close", -6, .3, key=1.1)
-cu("t_ever", 95.92, "gstage", [(S__, 1.45, 0, -8, "talk", ("happy",)), (F_, -1.45, 0, 10, "proud", "smile")], "mid", 4, .4, .15)
-cu("t_sub", 96.98, "gstage", [(F_, -1.45, 0, 8, "up", ("yell",)), (S__, 1.45, 0, -8, "jump", "happy")], "mid", -6, .4, .1)
+cu("t_ever", 95.92, "gstage", [(S__, 1.5, 0, -8, "talk", ("happy",), dict(aR=(10, 8, 0))), (F_, -1.5, 0, 10, "proud", "smile", dict(aL=(10, 8, 0)))], "mid", 4, .4, .15)
+cu("t_sub", 96.98, "gstage", [(F_, -1.5, 0, 8, "jump", ("happy",), dict(aL=(12, 8, 0))), (S__, 1.5, 0, -8, "jump", "happy", dict(aR=(12, 8, 0)))], "mid", -6, .4, .1)
 cu("t_dis", 97.94, "gstage", [(F_, 0, 0, 0, "head", [(0, "happy"), (.35, "scared")], dict(van=("up", lambda t: .42 * e01(t, .20, .8))))], "mid", 0, .3, -.3)
-cu("t_loop", 98.84, "gcaf", [(F_, 0, 0, 4, "out", [(0, "scared"), (.3, "panic")], dict(van=("side", lambda t: .46 * e01(t, -.3, .35))))] + STARE, "wide", -4, .9, -.55, many(notab, others()), 46, 9, .97, 1.15)
+cu("t_loop", 98.84, "gcaf", [(F_, 0, 0, 4, "out", [(0, "scared"), (.3, "panic")], dict(van=("side", lambda t: .46 * e01(t, -.3, .35))))] + STARE, "wide", -4, .9, -.55, notab, 54, 9, .97, 1.15)

@@ -127,7 +127,11 @@ def van(who, k, mode="up", ghost=0.0):
     elif mode == "back": k <= 0 and r.show(False); cut(who, (0, 0, 1), z0 - .4 + 7.2 * s * k, ghost=ghost)
     elif mode == "side": a = r.root.rotation_euler.z; n = V((C(a) * .80, SN(a) * .80, -.60)).normalized(); c = V((o.x, o.y, z0 + 3.0 * s)); cut(who, tuple(n), n.dot(c) + (1 - 2 * k) * 3.6 * s, ghost=ghost)
     elif mode in ("hands", "arms"): cut(who, hands=[(tuple(r.hand(q, 1.95)), (-.3 + 1.15 * k if mode == "hands" else .8 + 2.1 * k) * s) for q in "LR"], ghost=ghost)
-    elif mode == "ghost": cut(who, ghost=k)
+    elif mode == "ghost":
+        cut(who, ghost=k)
+        if who == "franklin" and not r.opt["tree"][0].hide_render:  # inside the cardboard tree the hoodie (and its word) does not show through
+            for o in r.objs:
+                if o.name.startswith(("torso", "limb_torso")) or (o.parent is r.body and o.type == "MESH" and o.dimensions.x > 1.9 and o not in r.opt["tree"]): o.hide_render = True
 # ---------------------------------------------------------------- surfaces of the new rooms
 def terrazzo(n=2048, a="#d9d0bd", b="#7fa09a"):
     im = Image.new("RGB", (n, n), a); d = ImageDraw.Draw(im); h = n // 4; [d.rectangle((i * h, j * h, i * h + h, j * h + h), fill=b) for i in range(4) for j in range(4) if (i + j) % 2]; r = random.Random(6)
@@ -237,7 +241,7 @@ def build_props():
     N_ = E("gnote", (2.2, -2.42, 4.2), P); im = Image.new("RGB", (700, 520), (250, 242, 220)); d = ImageDraw.Draw(im); [d.text((350, y), s, font=FT(z), anchor="mm", fill=c) for s, y, z, c in (("BACK IN", 120, 96, (40, 36, 44)), ("5 MINUTES", 250, 112, (190, 36, 30)), ("- Mr. Finch, 1987", 410, 58, (70, 64, 74)))]; picture("gnote1", im, 2.9, 2.15, N_, (0, 0, 0), .12)
     P = new("gstop"); [cyl((s * 1.25, .1, 0), (s * 1.25, .1, 5.0), .09, .09, st, 14, P) for s in (-1, 1)]; box((0, 0, 1.75), (3.3, .16, 2.3), sol("stopb", "#2c5c94", .4), bevel=.08, parent=P); box((0, -.06, 1.75), (3.06, .1, 2.06), cream, bevel=.05, parent=P)
     for s, z, c in (("BUS", 2.22, "#b8342a"), ("STOP", 1.34, "#22304a")): q = text(s, (0, -.14, z), .92, sol("st" + s, c, .5), ext=.02); q.parent = P
-    P = new("gpants"); pm = sol("pants", "#8a6a42", .85, var=.14); box((0, 0, 0), (1.9, .62, .9), pm, bevel=.12, parent=P); [box((s * .50, 0, -1.35), (.86, .56, 2.2), pm, (0, rad(s * -4), 0), .12, P) for s in (-1, 1)]; box((0, 0, .40), (1.96, .68, .24), sol("belt", "#3a2416", .5), bevel=.05, parent=P); box((0, -.35, .40), (.34, .06, .28), br, bevel=.03, parent=P)
+    P = new("gpants"); pm = sol("pants", "#3f6fb0", .85, var=.14); box((0, 0, 0), (1.9, .62, .9), pm, bevel=.12, parent=P); [box((s * .50, 0, -1.35), (.86, .56, 2.2), pm, (0, rad(s * -4), 0), .12, P) for s in (-1, 1)]; box((0, 0, .40), (1.96, .68, .24), sol("belt", "#3a2416", .5), bevel=.05, parent=P); box((0, -.35, .40), (.34, .06, .28), br, bevel=.03, parent=P)
     P = new("gcal"); im = Image.new("RGB", (1000, 760), (250, 244, 230)); d = ImageDraw.Draw(im); d.rectangle((0, 0, 1000, 170), fill=(184, 48, 40)); d.text((500, 86), "HIDING", font=FT(112), anchor="mm", fill=(255, 246, 226))
     for i in range(7):
         x, y = 125 + 250 * (i % 4) + (125 if i > 3 else 0), 315 + 270 * (i // 4); d.rounded_rectangle((x - 105, y - 110, x + 105, y + 110), 18, outline=(90, 84, 90), width=7, fill=(255, 232, 226) if i == 6 else (255, 255, 250)); d.text((x, y), str(i + 1), font=FT(120), anchor="mm", fill=(196, 36, 30) if i == 6 else (44, 42, 52))
