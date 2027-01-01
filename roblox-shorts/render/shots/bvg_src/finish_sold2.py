@@ -6,6 +6,7 @@ import numpy as np
 from PIL import Image
 film, cj, out, part = sys.argv[1:5]; H_ = os.path.dirname(os.path.abspath(__file__)); sys.argv = ["x", "--frames", "", "--caps", cj, "--out", out, "--part", "0/1"]
 S = open(os.path.join(H_, "assemble_sold2.py")).read().split("p, n = map(int")[0]; exec(S)
+PLACE = [(0, 2.02, 1660), (134.85, 135.44, 230), (153.88, 155.42, 1730)]  # shots where the usual place would cover a face or a sign
 cube = out + ".cube"; n_ = 33; g = np.linspace(0, 255, n_).round().astype(np.uint8); b, gg, r = np.meshgrid(g, g, g, indexing="ij"); t = np.stack([r, gg, b], -1).reshape(1, -1, 3)
 t = np.asarray(toon_look.real_grade(Image.fromarray(t)), np.float32).reshape(-1, 3) / 255; open(cube, "w").write(f"LUT_3D_SIZE {n_}\n" + "\n".join("%.5f %.5f %.5f" % tuple(v) for v in t))
 def dec(t0, k): return subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{max(0, t0 / FPS - .004):.4f}", "-i", film, "-frames:v", str(k), "-vf", f"scale=in_color_matrix=bt709,format=rgb24,lut3d={cube}:interp=tetrahedral", "-f", "rawvideo", "-pix_fmt", "rgb24", "-threads", "1", "-"], stdout=subprocess.PIPE)
@@ -18,7 +19,7 @@ if p < n - 1:
         a_ = rd(d); t = fr / FPS
         while j < len(caps) and t >= caps[j][1] - .03: j += 1
         if j < len(caps) and caps[j][0] - .03 <= t:
-            q = cap(j); s = .82 + .18 * min(1, (t - caps[j][0] + .03) / .09); q = q.resize((round(1080 * s), round(200 * s)), Image.LANCZOS) if s < 1 else q; y0 = 1400 - q.height // 2; a_ = a_.copy(); im = Image.fromarray(a_[y0:y0 + q.height]); im.paste(q, ((W - q.width) // 2, 0), q); a_[y0:y0 + q.height] = np.asarray(im)
+            q = cap(j); s = .82 + .18 * min(1, (t - caps[j][0] + .03) / .09); q = q.resize((round(1080 * s), round(200 * s)), Image.LANCZOS) if s < 1 else q; y0 = next((y for u, v, y in PLACE if u <= t < v), 1400) - q.height // 2; a_ = a_.copy(); im = Image.fromarray(a_[y0:y0 + q.height]); im.paste(q, ((W - q.width) // 2, 0), q); a_[y0:y0 + q.height] = np.asarray(im)
         enc.stdin.write(a_.tobytes())
 else:
     last = None; d = None
