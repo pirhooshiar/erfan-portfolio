@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 H_ = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(H_, "../../blender")]
 ap = argparse.ArgumentParser(); [ap.add_argument("--" + k) for k in ("frames", "caps", "out")]; ap.add_argument("--part", default="0/1"); ap.add_argument("--fps", type=int, default=60); ap.add_argument("--size", default="1080x1920"); a = ap.parse_args()
-W, H = map(int, a.size.split("x")); FPS = a.fps; TALK = END = 99.405; N = round(END * FPS); K = W / 1080
+W, H = map(int, a.size.split("x")); FPS = a.fps; TALK = END = float(os.environ.get("END", 99.405)); N = round(END * FPS); K = W / 1080
 import toon_look
 caps = [c for c in json.load(open(a.caps))]; nx = [c[0] for c in caps[1:]] + [TALK]; caps = [[c[0], min(n, c[1] + .3, TALK)] + c[2:] for c, n in zip(caps, nx)]
 F_ = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"; F_ = F_ if os.path.exists(F_) else F_.replace("ExtraBold", "Bold")
