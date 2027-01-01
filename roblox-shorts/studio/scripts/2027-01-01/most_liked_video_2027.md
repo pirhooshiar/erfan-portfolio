@@ -1,5 +1,5 @@
 # The most liked Roblox video of 2027 (about 35 s, Adam, funny and goofy)
-Status: recorded with Adam and filmed (31.4 s). Same kids and look as the three-friends videos. Title idea: `We Need YOUR Like...`
+Status: recorded with Adam and filmed (31.4 s). The shout after LOCK IN is the huss huss huss sound effect, not Adam. Same kids and look as the three-friends videos. Title idea: `We Need YOUR Like...`
 
 In this town, we're about to break a record. The most liked Roblox video of 2027. THIS one!
 Right now, it has four likes. And one of them is my mom.
