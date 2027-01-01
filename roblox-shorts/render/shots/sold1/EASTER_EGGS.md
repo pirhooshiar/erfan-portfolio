@@ -15,3 +15,14 @@ Film: `render/blender/sold1.py` + `sold1_shots.py` (world: `sold_world.py`, `sol
 Pinned-comment hint: "What did the cat do while the school was falling?"
 
 Kid-safe, no brands, no logos, no AI text (every sign is real text).
+
+# The long version (`sold2.py`, 2:42)
+
+| # | What | When |
+|---|------|------|
+| 1 | The gray cat with the bandaid rides the school lawn the whole time and is still there when it lands | 1.0 s, 122 s |
+| 2 | The cat on Zorb's shelf: **NOT 4 SALE** | 66 s, 90 s, 105 s |
+| 3 | The lawn says **SOLD** before anybody has sold anything | 1.0 s |
+| 4 | All three contracts are signed with the same horse | 15, 138, 156 s |
+| 5 | Zorb's shelf has the planets he bought before, and what he paid (2 SOCKS, 1 COOKIE, 1 NAP). The lamp says FREE, and that is the lamp Mikey gets | 66 s, 90 s, 109 s |
+| 6 | Mikey's number is 4,000,006 and the sign says NOW SERVING 1 | 55–58 s |
