@@ -86,10 +86,10 @@ FRANKLIN: WE want you, Mikey. You're OUR walnut.
 MIKEY: Aww. So can I keep Biscuit?
 TREVOR: NO!
 
-FRANKLIN: So the ships left. The moon went back. Kind of.
+FRANKLIN: So Biscuit put the moon back. Kind of.
 TREVOR: It's upside down.
 BISCUIT: Nobody will notice.
-FRANKLIN: And it was finally over. Until Mikey looked in the hole.
+FRANKLIN: And the ships flew away. It was finally over. Until Mikey looked behind the school.
 MIKEY: Guys! Biscuit had PUPPIES!
 FRANKLIN: How... many?
 MIKEY: One, two, three, four. Yep.
