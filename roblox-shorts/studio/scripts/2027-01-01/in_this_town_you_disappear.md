@@ -29,3 +29,6 @@ So on day seven, I walked back on that stage. And I yelled, "Hi! I'm Franklin! I
 And my shoes came back. Then my knees. Then somebody grabbed my hand... and there she was.
 And then EVERYBODY who was hiding came back! The mailman! The lunch lady! Even Mr. Finch, from 1987!
 The whole town clapped! He smiled. He waved. And then... he looked down.
+Quick! Like this video so Mr. Finch gets his pants back! Comment MEATBALL if you've ever been embarrassed. And subscribe, before YOU disappear. Because...
+
+(CTA on screen: Mr. Finch hides behind the bus stop sign, Franklin and Sophia talk to the camera, Mikey holds up a pair of pants. About 7 seconds. "Because..." runs straight into the first line.)
