@@ -89,7 +89,7 @@ def build(r):
                 q = [pt(u0 + d, z0 + side * .01, .03) for d in (-tw, tw)]; b_ = pt(u0 + .01, z0 - side * h, .05); m0 = pt(u0, z0 - side * h * .25, .11); put(cast.obj(w + "_t", [q[0], q[1], b_, m0], [(0, 1, 3), (1, 2, 3), (2, 0, 3)][:: 1], [tooth], bevel=.012), r.neck, NK)
             if tt: [teeth(u, 1, h, .085) for u, h in ((-.74, .13), (-.54, .20), (-.33, .15), (-.12, .22), (.10, .15), (.31, .21), (.53, .14), (.74, .15))]
             if tb_: [teeth(u, -1, h, .085) for u, h in ((-.62, .15), (-.42, .19), (-.02, .14), (.22, .20), (.44, .14), (.64, .17))]
-        ring = [pt(u, top(u), .03) + (.062,) for u in us] + [pt(u, bot(u), .04) + (.085,) for u in us[::-1]][1:-1]; put(sweep(w + "_lip_" + n, ring, lip if dr > .03 else mt("line", "#123c3c" if not mom else L["lip"], rough=.4), k=12, closed=True), r.neck, NK)
+        ring = [pt(u, top(u), .03 if dr > .03 else .005) + (.062 if dr > .03 else .026,) for u in us] + [pt(u, bot(u), .04 if dr > .03 else .005) + (.085 if dr > .03 else .026,) for u in us[::-1]][1:-1]; put(sweep(w + "_lip_" + n, ring, lip if dr > .03 else mt("line", "#123c3c" if not mom else L["lip"], rough=.4), k=12, closed=True), r.neck, NK)
         if not mom and n not in ("sad", "sadt", "smirk", "small"):  # drool hangs from the lower lip
             for u, l in ((-.58, .30), (-.40, .52), (-.26, .22), (.36, .24), (.56, .42)): x, y, z = pt(u, bot(u), .10); put(sweep(w + "_dr", [(x, y, z + .02, .035), (x, y - .02, z - l * .5, .020), (x, y - .01, z - l, .030)], dro, 5, 10), r.neck, NK); put(sph((x, y - .01, z - l - .01), (.042, .042, .055), dro, 14), r.neck, NK)
         groups[n] = new[a0:]

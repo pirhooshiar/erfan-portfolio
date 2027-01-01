@@ -82,7 +82,7 @@ cu("g_chew", 10.75, "ztow", [(G__, 0, 0, -4, "show", "goofy", dict(aR=(112, -12,
 cu("d_planet", 11.29, "ztow", [(D_, 0, 0, -3, "up", "yell"), (L_, 3.0, 3.0, -14, "head", "dead")], "close", 12, zoom=.7)
 cu("g_cheese", 12.37, "ztow", [(G__, .1, 0, 6, "show", "goofy")], "mid", -20, ex=half("mikey"))
 [re_(a, b, yard=lambda t: yd(t)) for a, b in (("k_read", 13.35), ("k2_signed", 14.10), ("l_no", 14.82), ("l2_horse", 15.14))]
-cu("z_good", 15.77, "ztow", [(Z_, 0, 0, 4, "think", (.5, "hmm", "happy"), dict(aL=(84, 0, 16)))], "mid", -8, .3, ex=gr("zpaper", "zorb", "L", (-.3, -.7, .5), (-16, 0, 6), 1.15))
+cu("z_good", 15.77, "ztow", [(Z_, 0, 0, 4, "think", (.5, "hmm", "happy"), dict(aL=(84, 0, 16)))], "mid", -8, .3, ex=gr("zpaper", "zorb", "L", (.35, -.7, -1.0), (-16, 0, 6), 1.15))
 cu("z_insert", 16.62, "ztow", [(Z_, 0, 2.6, 0, "proud", "happy")], "mid", 0, .3, ex=lambda t, T: at(use("zpaper"), (KX - .1, -9.2, 6.5), (-6, 3 * S_(t, 5), 3), 1.7 + .2 * ez(t / T)), fs=7)
 cu("g_thanks", 17.40, "ztow", [(G__, 0, 0, 0, "bow", "smile")], "mid", 18)
 cu("z_snap", 17.88, "ztow", [(Z_, .9, 0, 6, "show", "evil", dict(aR=(132, -4, 0)))], "mid", -14, .2, ex=lambda t, T: (lambda h, k: at(use("zspark"), (h.x, h.y - 1.2, h.z + .5), (0, 40 * k, 0), max(.001, 1.5 * SN_(min(1, k) * 3.14))))(R["zorb"].hand("R"), max(0, (t - .42) / .34)), fs=5)
