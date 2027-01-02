@@ -12,6 +12,10 @@ def _sub(o, e, cuts):  # bake the soft edges, cut rings where it bends, keep the
     for f in b.faces: f.smooth = True
     b.to_mesh(me); b.free()
     w = o.modifiers.new("wn", "WEIGHTED_NORMAL"); w.keep_sharp = False; co = np.empty(len(me.vertices) * 3); me.vertices.foreach_get("co", co); return co.reshape(-1, 3) + np.array(o.location)
+def world(o):  # where it is right now, without updating the whole scene (that costs half a second in the town)
+    m = o.matrix_basis.copy()
+    while o.parent: m = o.parent.matrix_basis @ o.matrix_parent_inverse @ m; o = o.parent
+    return m
 def up(r):
     if hasattr(r, "jt"): return r
     r.jt = {}; r.jlast = {}; ring = lambda z, b, n: [z + b * (2 * i / n - 1) for i in range(n + 1)]
@@ -23,7 +27,7 @@ def up(r):
     def hand(side, d=1.72):
         import villain_world as VW
         if VW.X.get("pre"): return cast.V((0, 0, 0))
-        bpy.context.view_layer.update(); a = math.radians(r.p.get("e" + side, 0)); q = d - .80; return (r.aL if side == "L" else r.aR).matrix_world @ cast.V((.04 if side == "L" else -.04, -q * math.sin(a), -.80 - q * math.cos(a)))
+        a = math.radians(r.p.get("e" + side, 0)); q = d - .80; return world(r.aL if side == "L" else r.aR) @ cast.V((.04 if side == "L" else -.04, -q * math.sin(a), -.80 - q * math.cos(a)))
     r.hand = hand; return r
 def _rot(c, zc, a, b):  # everything below zc turns by a (radians, about x), eased over the band b
     w = a * sm((zc + b - c[:, 2]) / (2 * b)); y, z = c[:, 1], c[:, 2] - zc; return np.column_stack([c[:, 0], y * np.cos(w) - z * np.sin(w), zc + y * np.sin(w) + z * np.cos(w)])

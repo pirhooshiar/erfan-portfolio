@@ -8,8 +8,22 @@ NEWP = ("tbiz", "tgran", "tjog", "tbak", "tkid"); _F2 = ("neutral", "happy", "sm
 for k in NEWP + ("gfinch", "gprin", "gmail", "glady", "gk1", "gk2", "gk3", "gk4", "gk5", "sophia", "franklin", "peterson"): FACES[k] = tuple(dict.fromkeys(tuple(FACES.get(k, ())) + _F2))
 HELP.update(eyes=("mikey",))
 _E3 = EACH
-def EACH(*a): _E3(*a); [J.up(r) for r in R.values() if hasattr(r, "faces") and hasattr(r, "lL")]; [setattr(o, "location", (0, 0, -80)) for o in X.get("mvc", ())]
-def st8(n): use("tn_" + n)  # which life of the town
+def EACH(*a):
+    _E3(*a); vis = [n for n in VW.SETS if n in F.COL and not F.COL[n].hide_render]
+    if "btown" not in vis: only(vis)
+    [J.up(r) for r in R.values() if hasattr(r, "faces") and hasattr(r, "lL")]; [setattr(o, "location", (0, 0, -80)) for o in X.get("mvc", ())]
+# speed: no scene update for a hand or a mouth, none for the (unused) rank badges, and the places a shot does not show are left out of the scene
+hp = lambda r, p: J.world(r.head) @ V(p); bp = lambda r, p: J.world(r.body) @ V(p); VW.hp, VW.bp = hp, bp
+_bd = VW._badges
+def _nobadge():
+    if X["badges"] or X["fxq"]: return _bd()
+    F.COL["ranks"].hide_render = True
+VW._badges = _nobadge
+def only(cur):
+    for c in bpy.context.view_layer.layer_collection.children:
+        n = c.name.split(".")[0]
+        if (n in VW.SETS or n in ("tn_ok", "tn_bad", "tn_new")) and c.exclude != (n not in cur): c.exclude = n not in cur
+def st8(n): X.get("pre") or only(("btown", "tn_" + n)); use("tn_" + n)  # which life of the town
 sx = lambda x: x + (1.8 if x > 5.2 else -1.8 if x < -5.2 else 0)  # (the road got wider after the shots were blocked)
 def near(x): return KH if abs(x) > 5.2 else 0
 STY = dict(walk={}, stroll=dict(half=.56, lift=.10, arms=18, toe=20), brisk=dict(half=.76, arms=36, elbow=24, lean=4), old=dict(half=.36, st=.68, lift=.07, arms=10, elbow=30, toe=12, lean=10, H=1.90), skip=dict(half=.80, st=.52, lift=.30, arms=46, elbow=30, bob=.13), jog=dict(half=.95, st=.40, lift=.42, arms=46, elbow=84, lean=10, bob=.10, toe=40),
