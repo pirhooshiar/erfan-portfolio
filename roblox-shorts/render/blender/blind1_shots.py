@@ -1,5 +1,6 @@
 # In this world, everyone went blind, Part 1: 58.3 s (times = the voice map in blind_mix.py). Everybody's eyes are cloudy until the moment he can see
-import os, blind_city as BCT, blind_props
+import os, blind_city as BCT, blind_props, toon_look
+toon_look.BIGP = .026
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(BCT.__file__)), "blind_test.py")).read().split('@shot("t_write"')[0], "blind_test.py", "exec"), globals())
 BC = BCT.BC; b_ = lambda *k: tuple(x + "+b" for x in k)
 for _k in FACES: FACES[_k] = ("neutral", "happy", "smile", "awe", "goofy", "blank") + b_("smile", "happy", "happy+t", "goofy", "goofy+t", "grin", "awe", "blank", "confused", "scared")
@@ -52,7 +53,7 @@ def _(t, T):
     for i, (w, y, f) in enumerate((("gk2", -2.0, "smile+b"), ("sophia", 2.6, "happy+b"), ("gk1", 7.0, "smile+b"))): P_(w, 3.5, y - 1.5 * t, 6, "rope", f, t + i * .5, **step_(t + i * .4, .8, 8))
     P_("franklin", -1.6, 1.2 - 1.3 * t, 0, "cane", "smile+b", t, **step_(t, .8, 8)); cane(0, "franklin"); cam_(t, T, (-.6, -17.5, 5.5), (-.4, -16.2, 5.4), (1.0, 2, 5.4), 36, 9)
 @shot("b_year", 8.92, "bcity")
-def _(t, T): day(.9); P_("sophia", 0, -3.6 - .9 * t, 0, "cane", "happy+b", t, **step_(t, .7, 8)); cane(1, "sophia"); cam_(t, T, (.9, -12.6, 5.0), (.6, -12.2, 4.9), (0, -4, 4.0), 46, 5)
+def _(t, T): day(.9); P_("sophia", 0, -3.6 - .9 * t, 0, "cane", "happy+b", t, **step_(t, .7, 8)); cane(1, "sophia"); cam_(t, T, (.9, -12.6, 5.0), (.6, -12.9, 4.8), (-.3, -4, 3.5), 38, 5)
 @shot("b_normal", 9.70, "bcity")
 def _(t, T):
     day(.8); k = e01(t, .25, .55); s = .5 * k; h = (60 + 100 * e01(t, 0, .22) - 70 * e01(t, .42, .7))
@@ -73,7 +74,7 @@ def _(t, T): st(t); act("trevor", BX + .9, 4.6, -4, t, G_["wave"](t), tb(t)); pu
 @shot("c_usual", 15.10, "bstore")
 def _(t, T): st(t); act("trevor", BX + .9, 4.6, -8, t, G_["idle"](t), tb(t)); act("mikey", BX - 1.7, .2, 150, t, {**G_["wave"](t), "head": (0, -18, 0)}, "smile+b"); push(t, T, (BX - .4, -13.0, 5.6), (BX - .2, -11.8, 5.6), (BX + .3, 3, 5.5), 36, fstop=10)
 @shot("c_know", 15.90, "bstore")
-def _(t, T): st(t); act("mikey", BX - .6, -3.0, -8, t, {**GR["hold"](t), "dz": pop(t)}, tb(t, "goofy")); soda(0, "mikey", False); push(t, T, (BX - 1.3, -11.4, 5.2), (BX - 1.0, -10.2, 5.1), (BX - .5, -3, 4.4), 48, fstop=4)
+def _(t, T): st(t); act("mikey", BX - .6, -3.0, -8, t, {**GR["hold"](t), "dz": pop(t)}, tb(t, "goofy")); soda(0, "mikey", False); push(t, T, (BX - 1.3, -11.4, 5.2), (BX - 1.2, -10.6, 5.1), (BX - 1.0, -3, 4.3), 42, fstop=4)
 @shot("c_works", 17.02, "bstore")
 def _(t, T): st(t); act("trevor", BX + 1.9, 4.7, -2, t, G_["talk"](t), "grin+b"); kat("khiss", (BX - 1.3 + .02 * S_(t, 40), 2.5, 3.16), 62, 1.05); push(t, T, (BX + .1, -7.6, 6.3), (BX + .2, -6.2, 6.2), (BX + .4, 4, 5.0), 44, fstop=8)
 @shot("c_kid", 18.34, "bstore")
@@ -91,7 +92,7 @@ def _(t, T): dark(t, ((0, 1), (.66, .06), (.95, 1))); kid(t, "awe", -1.2, -6.0, 
 @shot("d_before", 25.30, "bmelt")
 def _(t, T): dark(t); k = e01(t, .75, 1.0); kid(t, [(0, "grin"), (.78, "blank")], 0, -9.4, 0, 0, aL=(150 * (1 - k) + 6, 24, 0), aR=(150 * (1 - k) + 6, 24, 0), dz=.22 * abs(S_(t, 9)) * (1 - k)); push(t, T, (BM - .4, -17.6, 5.3), (BM - .2, -16.2, 5.2), (BM, -9.4, 4.6), 46, fstop=5)
 @shot("d_glass", 26.44, "bmelt")
-def _(t, T): dark(t); BW.fridge("mfridge", BM); kid(t, "blank", 1.75, -8.0, 172); push(t, T, (BM - .3, .6, 5.9), (BM - .1, -1.0, 5.8), (BM + .1, FY, 5.0), 36, fstop=10)
+def _(t, T): dark(t); BW.fridge("mfridge", BM); kid(t, "blank", 2.75, -8.0, 168); push(t, T, (BM - .3, .6, 5.9), (BM - .1, -1.0, 5.8), (BM + .1, FY, 5.0), 36, fstop=10)
 @shot("d_write", 27.62, "bmelt")
 def _(t, T): dark(t, ((0, 1), (.95, .06), (1.25, 1))); BW.fridge("mfridge", BM); push(t, T, (BM + .1, -3.4, 5.8), (BM + .0, -5.0, 5.6), (BM - .05, FY, 5.15), 34, fstop=8)
 # ------------------------------------------------ the voice behind him
@@ -106,7 +107,7 @@ def _(t, T): dark(t); mon(BM + 1.6, 5.0, 0, t, tilt=12 + 10 * min(1, t / .8)); p
 @shot("f_still", 35.20, "bmelt")
 def _(t, T): dark(t); kid(t, [(0, "scared"), (.55, "blank")], 0, -9.4, 0, .9); mon(BM + 1.9, 4.4, 4, t, tilt=16); push(t, T, (BM - .4, -16.6, 5.2), (BM - .2, -15.4, 5.1), (BM + .1, -9.4, 4.8), 50, fstop=4)
 @shot("f_ahead", 36.72, "bmelt")
-def _(t, T): dark(t); BW.fridge("mfridge", BM); kid(t, "blank", -1.7, -7.4, 186, .8); push(t, T, (BM - .2, 1.6, 6.0), (BM + .2, .2, 5.8), (BM + .6, FY, 4.9), 38, fstop=10)
+def _(t, T): dark(t); BW.fridge("mfridge", BM); kid(t, "blank", -2.7, -7.6, 190, .8); push(t, T, (BM - .2, 1.6, 6.0), (BM + .2, .2, 5.8), (BM + .6, FY, 4.9), 38, fstop=10)
 @shot("f_soda", 38.00, "bmelt")
 def _(t, T): dark(t, ((0, 1), (1.05, .06), (1.35, 1))); BW.fridge("mfridge", BM); push(t, T, (BM + 5.3, -9.4, 5.6), (BM + 4.0, -9.7, 5.5), (BM + 4.3, FY, 5.3), 46, fstop=6)
 @shot("f_drink", 39.90, "bmelt")
@@ -118,7 +119,7 @@ def _(t, T): dark(t); mon(BM + .9, 1.4 - 1.5 * t, 8, t, stride(t, 2.9, 26)); pus
 @shot("g_come", 43.66, "bmelt")
 def _(t, T): dark(t, ((0, 1), (1.0, .06), (1.3, 1), (2.4, .06), (2.7, 1))); kid(t, "scared", -.95, -9.6, 0, 1); s = 0 if t < 1.0 else 1 if t < 2.4 else 2; y = (1.0, -2.0, -4.4)[s] - .8 * (t - (0, 1.0, 2.4)[s]); mon(BM + (1.7, 1.6, 1.5)[s], y, 6, t, stride(t), talk=[(.55, 3.0)], tilt=10); push(t, T, (BM + .3, -20.2, 5.3), (BM + .25, -18.8, 5.6), (BM + .25, -8, 6.0), 42, fstop=8)
 @shot("g_yeah", 47.10, "bmelt")
-def _(t, T): dark(t); kid(t, [(0, "scared"), (1.20, "blank"), (1.55, "scared")], 0, -9.6, 0, 1.4); mon(BM + .55, -6.0, 2, t, {"spine": (30, 0, 0), "chest": (34, 0, 0), "head": (-50, 14, 0)}, tilt=14); push(t, T, (BM - .2, -17.0, 5.0), (BM, -16.0, 5.2), (BM + .1, -9.6, 5.9), 48, fstop=4)
+def _(t, T): dark(t); kid(t, [(0, "scared"), (1.50, "blank"), (1.86, "scared")], 0, -9.6, 0, 1.4); mon(BM + .55, -6.0, 2, t, {"spine": (30, 0, 0), "chest": (34, 0, 0), "head": (-50, 14, 0)}, tilt=14); push(t, T, (BM - .2, -17.0, 5.0), (BM, -16.0, 5.2), (BM + .1, -9.6, 5.9), 48, fstop=4)
 def leanin(t, e, talk=()): mon(BM + .85 - .2 * e, -6.3, 2, t, {"spine": (34 + 15 * e, 0, 0), "chest": (34 + 2 * e, 0, 0), "neck": (4, 0, 0), "head": (-58 - 21 * e, 0, -14 - 22 * e), "armR": (-10, -40, 0), "armL": (-50, 20, 0)}, talk=talk, z=-.9 * e)
 @shot("g_lean", 49.36, "bmelt")
 def _(t, T): dark(t, ((0, 1), (1.25, .06), (1.6, 1))); kid(t, [(0, "scared"), (1.6, "scared+r"), (2.2, "blank")], -1.0, -9.6, 0, 1.2); leanin(t, F.ez(t / 2.6) * .9); push(t, T, (BM + .2, -18.6, 5.3), (BM + .1, -17.6, 5.3), (BM + .1, -9.6, 5.5), 48, fstop=6)

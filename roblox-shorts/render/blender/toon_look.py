@@ -8,6 +8,7 @@ import cast, cine_look
 cine_look.GRADE["toon"] = ((6, 16, 34), (255, 250, 242), .92)
 K = (12, 8, 10); W = (222, 232, 240); FONT = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
 def _fat(m, r): return m.filter(ImageFilter.GaussianBlur(r * .8)).point(lambda v: 0 if v < 28 else 255 if v > 48 else (v - 28) * 12)
+BIGP = 0
 FACES_ = ("neutral", "dead", "annoyed", "smile", "happy", "goofy", "grin", "angry", "shout", "yell", "scared", "panic", "awe", "blank", "confused", "sad")
 def _curve(q, n=14, shut=False):  # a smooth line through points
     q = [V((*p, 0)) for p in q]; m = len(q); g = (lambda i: q[i % m]) if shut else (lambda i: q[max(0, min(m - 1, i))]); out = []
@@ -33,6 +34,7 @@ def draw(kind, sk):
         if cut:  # the heavy lid: (height at the nose side, height at the outer side), 0 = top of the eye, 1 = bottom
             yi, yo = y - b + 2 * b * cut[0], y - b + 2 * b * cut[1]; q = P([(x - m * a * 1.6, yi), (x + m * a * 1.6, yo), (x + m * a * 1.6, 0), (x - m * a * 1.6, 0)]); e.polygon(q, fill=0); up = P([(x - m * a * 1.6, yi - .032), (x + m * a * 1.6, yo - .024), (x + m * a * 1.6, 0), (x - m * a * 1.6, 0)]); ImageDraw.Draw(bl).polygon(up, fill=0)
         im.paste(K, None, bl); wh = Image.new("RGB", (N, N), (240, 245, 248)); sh = ma.filter(ImageFilter.GaussianBlur(N * .016)).point(lambda v: 255 if v > 235 else int(v * .75 + 60)); wh = Image.composite(wh, Image.new("RGB", (N, N), (176, 192, 206)), sh); q = ImageDraw.Draw(wh); cy = y + (b * (cut[0] + cut[1]) * .42 if cut else 0)
+        if BIGP and pu: pu = max(pu, BIGP * min(1, min(a, b) / .05))  # a film can ask for bigger pupils
         if "b" in mods or "c" in mods:  # blind: a big milky iris with a pale, soft pupil and no black at all ("c" = just clearing up)
             R1 = max(.034, min(a, b) * .64); im2 = Image.new("RGB", (N, N), (168, 190, 206)); z2 = ImageDraw.Draw(im2)
             for k_ in range(24): u = 1 - k_ / 24; r_ = N * R1 * u; w_ = 1 - u; z2.ellipse((N * x - r_, N * cy - r_, N * x + r_, N * cy + r_), fill=tuple(int(p + (s - p) * min(1, w_ * 1.5)) for p, s in zip((150, 178, 198), (232, 240, 244))))
