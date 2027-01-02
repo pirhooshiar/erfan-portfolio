@@ -1,5 +1,5 @@
 # Everyone went blind (the owner's and their cousin's story, Part 1, about 1:10 to 1:15)
-Status: script and monster pictures shown to the owner; not recorded. Mikey is the one who can see (the owner also wrote "Mickey" and "Quinn": one name, Mikey).
+Status: version 1 delivered (58 s); version 2 in `render/blender/blind2_shots.py` (62 s + end card), same voices and words. Mikey is the one who can see (the owner also wrote "Mickey" and "Quinn": one name, Mikey).
 Look: simple block kids, one realistic, detailed monster. Creepy, but no blood.
 
 (bright, warm, music on: this is how Mikey IMAGINES the world)
@@ -25,3 +25,12 @@ TREVOR'S VOICE, quiet: "How long have you been able to see?"
 (a huge hand lands on his shoulder. Cut to black.)
 
 Hidden clue: a gray cat with a bandaid hisses at Trevor while everything still looks normal. Animals can see.
+
+## Version 2 (owner: better walking, clearer town, the city falls apart and comes back)
+Only pauses were added to the voice. New pictures for the first 19 seconds:
+- 0-4.6: the warm, normal town. Different people on the pavement, cars on the road.
+- 4.6-7.2: everybody's eyes go cloudy; they drop things; cars crash.
+- 7.2-11.7: the wrecked town: smoke, broken shops, a burst hydrant. The cat is fine.
+- 11.7-16.3: people sweep up and put up ropes, bells and yellow bump tiles; then life goes on, blind (a high five misses).
+- 16.3-19.2: everybody drinks GLUG.
+In the real store he faces the fridge the whole time: he sees, starts to celebrate, reads the glass in front of him, and his arms drop. The monster is only ever behind him.
