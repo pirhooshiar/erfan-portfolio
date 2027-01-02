@@ -35,7 +35,7 @@ def mouth(who, f):
     if c in "eiyszx": return "ee" if o < 1.0 else "m2"
     return "m4" if o > 1.05 else "m3" if o > .68 else "m2" if o > .34 else "m1"
 def face(who, base, f, every=2.6, m=None):
-    u = (f + len(who) * .83) % every; l = "+half" if u < .034 or .117 <= u < .15 else "+blink" if u < .117 else ""; return base + l + "+" + (m or mouth(who, f))
+    u = (f + len(who) * .83) % every; l = ("+blink" if "+b" in base and .017 <= u < .134 else "" if "+b" in base else "+half") if u < .034 or .117 <= u < .15 else "+blink" if u < .117 else ""; return base + l + "+" + (m or mouth(who, f))
 def talk(who, f, k=1.0):  # the head and the shoulders go with the voice
     i = int(f * 60); ev = VO["env"][max(0, i - 7):i + 4] or [0]; on = any(q[0] == who and q[2] - .1 < f < q[3] + .12 for q in VO["words"]); o = min(1.2, sum(ev) / len(ev) / .12) if on else 0; return dict(h=-5 * o * k, r=3.2 * k * math.sin(f * 5.1) * (1 if on else .3), dz=.035 * o * k)
 # ---------------------------------------------------------------- walking
