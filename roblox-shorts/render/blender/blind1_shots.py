@@ -92,7 +92,7 @@ def _(t, T): dark(t, ((0, 1), (.66, .06), (.95, 1))); kid(t, "awe", -1.2, -6.0, 
 @shot("d_before", 25.30, "bmelt")
 def _(t, T): dark(t); k = e01(t, .75, 1.0); kid(t, [(0, "grin"), (.78, "blank")], 0, -9.4, 0, 0, aL=(150 * (1 - k) + 6, 24, 0), aR=(150 * (1 - k) + 6, 24, 0), dz=.22 * abs(S_(t, 9)) * (1 - k)); push(t, T, (BM - .4, -17.6, 5.3), (BM - .2, -16.2, 5.2), (BM, -9.4, 4.6), 46, fstop=5)
 @shot("d_glass", 26.44, "bmelt")
-def _(t, T): dark(t); BW.fridge("mfridge", BM); kid(t, "blank", 2.75, -8.0, 168); push(t, T, (BM - .3, .6, 5.9), (BM - .1, -1.0, 5.8), (BM + .1, FY, 5.0), 36, fstop=10)
+def _(t, T): dark(t); BW.fridge("mfridge", BM); kid(t, "blank", 2.25, -8.0, 170); push(t, T, (BM - .3, .6, 5.9), (BM - .1, -1.0, 5.8), (BM + .1, FY, 5.0), 36, fstop=10)
 @shot("d_write", 27.62, "bmelt")
 def _(t, T): dark(t, ((0, 1), (.95, .06), (1.25, 1))); BW.fridge("mfridge", BM); push(t, T, (BM + .1, -3.4, 5.8), (BM + .0, -5.0, 5.6), (BM - .05, FY, 5.15), 34, fstop=8)
 # ------------------------------------------------ the voice behind him
@@ -107,7 +107,7 @@ def _(t, T): dark(t); mon(BM + 1.6, 5.0, 0, t, tilt=12 + 10 * min(1, t / .8)); p
 @shot("f_still", 35.20, "bmelt")
 def _(t, T): dark(t); kid(t, [(0, "scared"), (.55, "blank")], 0, -9.4, 0, .9); mon(BM + 1.9, 4.4, 4, t, tilt=16); push(t, T, (BM - .4, -16.6, 5.2), (BM - .2, -15.4, 5.1), (BM + .1, -9.4, 4.8), 50, fstop=4)
 @shot("f_ahead", 36.72, "bmelt")
-def _(t, T): dark(t); BW.fridge("mfridge", BM); kid(t, "blank", -2.7, -7.6, 190, .8); push(t, T, (BM - .2, 1.6, 6.0), (BM + .2, .2, 5.8), (BM + .6, FY, 4.9), 38, fstop=10)
+def _(t, T): dark(t); BW.fridge("mfridge", BM); kid(t, "blank", -2.2, -7.5, 189, .8); push(t, T, (BM - .2, 1.6, 6.0), (BM + .2, .2, 5.8), (BM + .6, FY, 4.9), 38, fstop=10)
 @shot("f_soda", 38.00, "bmelt")
 def _(t, T): dark(t, ((0, 1), (1.05, .06), (1.35, 1))); BW.fridge("mfridge", BM); push(t, T, (BM + 5.3, -9.4, 5.6), (BM + 4.0, -9.7, 5.5), (BM + 4.3, FY, 5.3), 46, fstop=6)
 @shot("f_drink", 39.90, "bmelt")
