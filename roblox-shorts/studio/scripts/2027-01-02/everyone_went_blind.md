@@ -37,3 +37,6 @@ In the real store he faces the fridge the whole time: he sees, starts to celebra
 
 ## Version 3 = the one to post (owner's choice)
 Opening (0-14 s) and voice timing from version 1, fridge moment in the real store from version 2. The owner found the version 2 opening laggy, the people too big on screen and the added pauses in the voice off. Do not stretch the voice again, and keep people smaller in the frame.
+
+## v4 (rework, test clip made)
+- Human-size people (0.62), Mikey = the narrator voice everywhere, Trevor recast (3 candidates, owner picks), mouths follow the words, wind-up and overshoot, rolling wheels, golden light. Code: `render/blender/cartoon.py`, `blind3_test.py` (9.4 s).
