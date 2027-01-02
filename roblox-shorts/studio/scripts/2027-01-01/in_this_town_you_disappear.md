@@ -39,3 +39,9 @@ Quick! Like this video so Mr. Finch gets his pants back! Comment MEATBALL if you
 - Caption: `Mr. Finch has been gone since 1987. 😭` + `#roblox #robloxstory #shorts #robloxshorts #robloxanimation #robloxfunny #robloxmemes #robloxfyp #funny #comedy #animation #storytime #school #crush #embarrassing`
 - Pinned comment: `Comment MEATBALL if this has happened to you 😳👇`
 - Test: against the sandwich story, different day, same time of day, compare after 48 hours (% stayed, % watched)
+
+## Version 3 (Jan 2): our original song
+
+The owner saw a high drop and about 70% average, so the song is now the original one (steady from the first second, 7 dB under the voice, loops on the beat: 152 beats).
+The 1.7 s silence at 0:10 was only there for the old song's drop: 0.8 s of it (Mikey's grin, film frames 652 to 699) is cut. 98.6 s. No word changed.
+Compare with version 2 after 48 hours: % stayed, % watched, and the curve at 0:10.
