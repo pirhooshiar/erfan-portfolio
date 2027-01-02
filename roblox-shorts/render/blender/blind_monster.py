@@ -66,13 +66,18 @@ class Monster:
         for o in s.objs + [s.E, s.P]: F.sc.collection.objects.link(o); F.link(o)
         for b in s.A.pose.bones: b.rotation_mode = "QUATERNION"
         s.ik = c = s.A.pose.bones["foreL"].constraints.new("IK"); c.target = s.E; c.chain_count = 2; c.pole_target = s.P; c.pole_angle = math.radians(-90); c.influence = 0
+        s.H = bpy.data.objects.new("monhand", None); F.sc.collection.objects.link(s.H); F.link(s.H); s.hc = h = s.A.pose.bones["handL"].constraints.new("COPY_ROTATION"); h.target = s.H; h.influence = 0
         s.rest = {b.name: b.bone.matrix_local.to_3x3() for b in s.A.pose.bones}
-    def pose(s, x, y, rot=0, p=None, z=0, scale=1.0, reach=None, pole=None):
-        """p: bone -> (rx, ry, rz) degrees about his own axes (x right of the picture, y into it, z up); rx + = nods forward / jaw opens.  reach: a world point for his +x wrist"""
+    def pose(s, x, y, rot=0, p=None, z=0, scale=1.0, reach=None, pole=None, palm=None):
+        """p: bone -> (rx, ry, rz) degrees about his own axes (x right of the picture, y into it, z up); rx + = nods forward / jaw opens.  reach: a world point for his +x wrist; palm: (where the fingers point, where the palm looks) in the world"""
         s.A.location = (x, y, z); s.A.rotation_euler = (0, 0, math.radians(rot)); s.A.scale = (scale,) * 3; p = p or {}
         for b in s.A.pose.bones:
             e = p.get(b.name); q = s.rest[b.name]
             b.rotation_quaternion = (q.inverted() @ Euler([math.radians(v) for v in e], "XYZ").to_matrix() @ q).to_quaternion() if e else (1, 0, 0, 0); b.location = (0, 0, 0)
+        s.hc.influence = 1 if palm else 0
+        if palm:
+            def fr(a, b): a = V(a).normalized(); b = V(b); b = (b - a * a.dot(b)).normalized(); return Matrix((a, b, a.cross(b))).transposed()
+            s.H.rotation_euler = (fr(*palm) @ fr(V((2.88, -.48, 4.72)) - V((2.60, -.16, 5.22)), (-.75, .0, -.45)).inverted() @ s.rest["handL"]).to_euler()
         s.ik.influence = 1 if reach is not None else 0
         if reach is not None: s.E.location = reach; s.P.location = pole or V(reach) + V((3, 3, 1))
 if __name__ == "__main__":

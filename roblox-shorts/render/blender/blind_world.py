@@ -259,4 +259,4 @@ def lamps(n, k):  # how bright the lamps of a store are right now (1 = on, 0 = o
     b = X[n + "_tm"].node_tree.nodes["Principled BSDF"]; b["e0"] = b.get("e0", b.inputs["Emission Strength"].default_value); b.inputs["Emission Strength"].default_value = b["e0"] * max(k, .02)
 VW.SETS["bstore"] = lambda: build_store(BX, "bstore", False); VW.SETS["bmelt"] = lambda: build_store(BM, "bmelt", True)
 VW.MOOD["bwarm"] = dict(hor="#ffe9c8", top="#ffe9c8", amb=.85, sun=("#ffe6c0", .0, (.2, .5, -.8)), fog=("#f2dcb0", 60, 260, .2), key=("#fff2e0", 2.3), rim=("#ffe2b8", 2.4)); VW.SETMOOD["bstore"] = "bwarm"
-VW.MOOD["bdark"] = dict(hor="#0c2c28", top="#08201e", amb=.16, sun=("#bfe8cf", .0, (.2, .5, -.8)), fog=("#0e3a34", 12, 44, .62), key=("#d2ffe6", 1.15), rim=("#ff5a34", 2.6)); VW.SETMOOD["bmelt"] = "bdark"
+VW.MOOD["bdark"] = dict(hor="#0c2c28", top="#08201e", amb=.24, sun=("#bfe8cf", .0, (.2, .5, -.8)), fog=("#0e3a34", 12, 44, .62), key=("#dcffec", 1.9), rim=("#ff5a34", 3.4)); VW.SETMOOD["bmelt"] = "bdark"
