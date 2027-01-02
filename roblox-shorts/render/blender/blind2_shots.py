@@ -49,7 +49,7 @@ def things(t, w):  # puts the carried things into the hands that hold them
         elif q == "mail": hl("h_mail", who, "R", (0, -.35, .18), (-20, 0, 0))
 def tcane(i, who): a = R[who].root.rotation_euler.z; h = R[who].hand("R", 1.66); at(use(f"cane{i}"), h, (-38, 13 * S_(X.get("abs", 0), 6), math.degrees(a)), .84)
 def people(t, f=None):  # the pavement on a normal morning: nine people, nine lives
-    g = lambda d: f or d; W("tgran", 7.7, -2.6, t, 1.3, g("smile"), "old", **ARM["bag"]); W("tbiz", 11.3, 1.4, t, 2.6, g("neutral"), "brisk", **ARM["case"]); W("tkid", 9.5, 4.0, t, 2.5, g("happy"), "skip", **ARM["ball"]); W("gk5", 11.2, 8.0, t, 2.0, g("goofy"), "stroll", **ARM["news"]); W("glady", 8.3, 9.0, t, 2.3, g("happy"), "walk", **ARM["cup"])
+    g = lambda d: f or d; W("tgran", 8.2, -2.4, t, 1.3, g("smile"), "old", **ARM["bag"]); W("tbiz", 10.3, 1.9, t, 2.6, g("neutral"), "brisk", **ARM["case"]); W("tkid", 9.5, 4.0, t, 2.5, g("happy"), "skip", **ARM["ball"]); W("gk5", 11.2, 8.0, t, 2.0, g("goofy"), "stroll", **ARM["news"]); W("glady", 8.3, 9.0, t, 2.3, g("happy"), "walk", **ARM["cup"])
     W("tjog", 6.9 + 1.0, 21, t, 5.6, g("grin"), "jog"); W("gk2", 10.4, 15.0, t, 2.3, g("smile"), "walk", **ARM["wave"]); things(t, (("bag", "tgran"), ("case", "tbiz"), ("ball", "tkid"), ("news", "gk5"), ("cup", "glady")))
 HELP["people"] = ("tgran", "tbiz", "tkid", "gk5", "glady", "tjog", "gk2")
 # ------------------------------------------------ a normal day
@@ -93,9 +93,9 @@ def _(t, T): st8("bad"); day(.95); W("mikey", 9.0, -6.4, t, .9, "confused+b", "f
 def _(t, T): st8("bad"); day(.95); kat("kcat", (TC + .6, -8.0, .0), -14 + 8 * S_(t, 2.4), 1.35); W("gk2", -2.4, -1.4, t, 1.0, "scared+b", "feel", **ARM["grope"]); W("glady", 3.0, 4.5, t, 1.0, "awe+b", "feel", -1, **ARM["grope"]); tc(t, T, (-1.0, -15.4, 2.5), (-.3, -14.0, 2.3), (.4, -8.0, 2.55), 44, 6)
 @shot("x_fix", 11.68, "btown", "tnew")
 def _(t, T):  # they start to put it back together, by hand
-    X["mood2"] = ("truin", .45); st8("bad"); day(.85); h = 62 + 46 * abs(S_(t, 9)); S2("tbak", 10.6, 4.4, 62, "idle", "smile+b", t, aR=(h + 14, 2, 0), eR=36, aL=(70, 4, 0), eL=10); hl("h_ham", "tbak", "R", (0, -.1, .1), (h - 84, 0, 0))
-    W("gmail", 11.6, -2.2, t, 1.0, "smile+b", "blind", aR=(36, 0, 10), eR=54, aL=lambda u: (66 + 7 * S_(u, 5), 6, 0), eL=16); hl("h_rope", "gmail", "R", (-.1, -.45, -.35), (0, 0, 0), 1.35)
-    s = 22 * S_(t, 7); S2("sophia", 8.0, -4.0, 8, "idle", "happy+b", t, aL=(44, 2, 20), aR=(34, 0, 14), eL=34, eR=24, lean=(8, 0, s * .3)); hl("h_broom", "sophia", "R", (.2, -.45, .5), (-16, s, 0), .8); tc(t, T, (9.2, -15.6, 5.4), (9.4, -14.2, 5.3), (9.6, -2, 4.0), 37, 7)
+    X["mood2"] = ("truin", .45); st8("bad"); day(.85); h = 62 + 46 * abs(S_(t, 9)); S2("tbak", 11.6, 1.6, 62, "idle", "smile+b", t, aR=(h + 14, 2, 0), eR=36, aL=(70, 4, 0), eL=10); hl("h_ham", "tbak", "R", (0, -.1, .1), (h - 84, 0, 0))
+    W("gmail", 8.3, -1.0, t, 1.0, "smile+b", "blind", aR=(36, 0, 10), eR=54, aL=lambda u: (66 + 7 * S_(u, 5), 6, 0), eL=16); hl("h_rope", "gmail", "R", (-.1, -.45, -.35), (0, 0, 0), 1.35)
+    s = 22 * S_(t, 7); S2("sophia", 10.3, -4.0, -12, "idle", "happy+b", t, aL=(44, 2, 20), aR=(34, 0, 14), eL=34, eR=24, lean=(8, 0, s * .3)); hl("h_broom", "sophia", "R", (.2, -.45, .5), (-16, s, 0), .8); tc(t, T, (9.2, -15.6, 5.4), (9.4, -14.2, 5.3), (9.6, -2, 4.0), 37, 7)
 # ------------------------------------------------ a year later
 def blinds(t): W("tgran", 8.5, -3.4, t, 1.2, "smile+b", "blind", **ARM["rope"]); W("tbiz", 8.5, 1.8, t, 1.5, "smile+b", "blind", **{**ARM["cane"]}); W("glady", 10.6, -.5, t, 1.5, "happy+b", "blind", **ARM["cane"]); W("tkid", 8.5, 6.4, t, 1.6, "happy+b", "blind", **ARM["rope"]); W("gk5", 10.6, 7.5, t, 1.4, "smile+b", "blind", -1, **ARM["cane"]); W("gk2", 8.5, 12, t, 1.5, "smile+b", "blind", **ARM["rope"]); tcane(0, "tbiz"); tcane(1, "glady"); tcane(2, "gk5")
 HELP["blinds"] = ("tgran", "tbiz", "glady", "tkid", "gk5", "gk2")
@@ -111,7 +111,7 @@ def _(t, T): st8("new"); day(.9); S2("mikey", 9.5, -4, 0, "idle", "smile+b", t, 
 @shot("b_every", 17.26, "btown", "tnew")
 def _(t, T):
     st8("new"); day(.7)
-    for i, (w, x, y, r) in enumerate((("tkid", 9.7, -5.8, 0), ("tgran", 7.5, -2.6, 10), ("gmail", 12.0, -2.6, -10), ("gk5", 9.7, .6, 2), ("glady", 12.2, 4.4, -6), ("tbiz", 8.0, 5.6, 4))): S2(w, x, y, r, "drink", "blank+b", t + i * .3); soda(i, w)
+    for i, (w, x, y, r) in enumerate((("tkid", 9.7, -5.8, 0), ("tgran", 7.5, -2.6, 10), ("gk5", 11.3, -2.2, -6), ("glady", 9.3, 1.6, 2))): S2(w, x, y, r, "drink", "blank+b", t + i * .3); soda(i, w)
     tc(t, T, (9.6, -18.0, 7.4), (9.7, -16.4, 7.1), (9.8, -1, 4.0), 40, 9)
 @shot("b_soda", 18.14, "btown", "tnew")
 def _(t, T): st8("new"); day(.85); at(use("pile"), (TC + 11.3, -5.2, KH + .02), (0, 0, 20), 1.0); S2("peterson", 9.5, -4.0, 0, "drink", "happy+b", t, lL=(84, -8, 0), lR=(84, -8, 0), dz=-1.15); soda(5, "peterson"); tc(t, T, (10.3, -15.4, 4.9), (9.9, -13.8, 4.6), (9.5, -4.6, 2.9), 43, 7)
