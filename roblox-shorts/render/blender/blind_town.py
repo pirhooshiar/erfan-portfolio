@@ -7,7 +7,7 @@ import random, math, bpy, numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 import blind_world as BW, blind_city as BC_, sold_real as SR, real_sets as RS, villain_world as VW, film as F, gone_world as GW
 from blind_world import ft, fit, pic, hx, X, E, box, cyl, blob, mesh, picture, lathe, tube, rad, C, SN, PI, sol, light, put, bottles, bottle
-TC, RD, W2, KH, CS = 4400, 7.0, 15.2, .30, 1.42  # road half width, half the street, kerb height
+TC, RD, W2, KH, CS = 4400, 7.0, 15.2, .30, 1.32  # road half width, half the street, kerb height
 def obj_(me, m, P, smooth=40):
     o = me; return o
 def loft(name, secs, m, P, mirror=False, smooth=True):  # closed rings of points joined into a skin
@@ -58,10 +58,10 @@ def smoke(name, P, x, y, z, s, seed, h=24, dens=.9):  # a leaning column of dark
     if not m:
         m = bpy.data.materials.new(k); m.use_nodes = True; t = m.node_tree; N = t.nodes.new; L = t.links.new; b = t.nodes["Principled BSDF"]; t.nodes.remove(b); o = next(q for q in t.nodes if q.type == "OUTPUT_MATERIAL"); tr, df, mx = N("ShaderNodeBsdfTransparent"), N("ShaderNodeBsdfDiffuse"), N("ShaderNodeMixShader"); df.inputs[0].default_value = (.045, .042, .048, 1); lw = N("ShaderNodeLayerWeight"); lw.inputs[0].default_value = .5; nz = N("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = .7; nz.inputs["Detail"].default_value = 5; g = N("ShaderNodeNewGeometry"); L(g.outputs["Position"], nz.inputs["Vector"]); r = N("ShaderNodeMapRange"); r.inputs[1].default_value, r.inputs[2].default_value, r.inputs[3].default_value, r.inputs[4].default_value = .15, .85, .62, 0; L(lw.outputs["Facing"], r.inputs[0]); mu = N("ShaderNodeMath"); mu.operation = "MULTIPLY"; L(r.outputs[0], mu.inputs[0]); L(nz.outputs[0], mu.inputs[1]); m2 = N("ShaderNodeMath"); m2.operation = "MULTIPLY"; m2.inputs[1].default_value = 1.6; m2.use_clamp = True; L(mu.outputs[0], m2.inputs[0]); L(m2.outputs[0], mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(df.outputs[0], mx.inputs[2]); L(mx.outputs[0], o.inputs[0]); m.surface_render_method = "BLENDED"
     r = random.Random(seed); B = []
-    for i in range(16):
-        u0 = i / 16; o = blob((0, 0, 0), 1, m, 1, P, 0, 3); o.visible_shadow = False; B.append((o, u0, r.uniform(-.5, .5), r.uniform(-.5, .5), r.uniform(.8, 1.2)))
+    for i in range(30):
+        u0 = i / 30; o = blob((0, 0, 0), 1, m, 1, P, 0, 3); o.visible_shadow = False; B.append((o, u0, r.uniform(-.5, .5), r.uniform(-.5, .5), r.uniform(.8, 1.2)))
     def mv(t):
-        for o, u0, a, b, q in B: u = (u0 + t * .05) % 1; w = s * (.5 + 2.6 * u) * q * min(1, (1 - u) * 5) * min(1, u * 9 + .2); o.location = (x + a * s * (1 + 2 * u) + 3.2 * u * u * s, y + b * s, z + h * u); o.scale = (w, w, w * 1.15)
+        for o, u0, a, b, q in B: u = (u0 + t * .05) % 1; w = s * (1.0 + 2.5 * u) * q * min(1, (1 - u) * 5) * min(1, u * 9 + .2); o.location = (x + a * s * (1 + 2 * u) + 3.2 * u * u * s, y + b * s, z + h * u); o.scale = (w, w, w * 1.15)
     VW.wm(mv); mv(0)
 def crack(x, y, z, L_, seed, P, rot=0):  # a jagged split in the ground
     r = random.Random(seed); p = [(0, 0)]; a = rad(rot)
@@ -77,7 +77,7 @@ def build():
         y = -24
         for k in range(12): w = (8.2, 9.2, 7.8, 9.6, 8.4)[(k + (s > 0) * 2) % 5]; i = (k * 2 + (s > 0) + 2) % 10 if k < 6 else (k * 3 + (s > 0) * 5) % 10; q = BC_.shop(i, TC + s * W2, y + w / 2, -90 * s, w - .06, k > 5); q.location.z = KH; W.append((s, y + w / 2, w, i)); y += w
         [tree("tnt%d%d" % (s > 0, j), TC + s * 8.3, yy, sc, j + (s > 0) * 7) for j, (yy, sc) in enumerate(((10.5, .80), (25, .9), (41, 1.0), (58, 1.05), (76, 1.0)) if s > 0 else ((7.5, .86), (23, .95), (37, 1.0), (52, 1.05), (70, 1.0)))]; [lamp(TC + s * 7.9, yy, -s) for yy in ((4, 18, 47, 66) if s > 0 else (-2, 15, 45, 62))]
-        signal(TC + s * 7.75, -6.9 if s > 0 else -12.2, 0 if s > 0 else 180)
+        signal(TC + s * 7.75, 27.6 if s > 0 else -12.2, 0 if s > 0 else 180)
     X["tnshops"] = W
     # the far end: a clock tower, hills, clouds
     P = E("tntow", (TC + .5, 112, 0)); w0 = BC_.WALL["p0"]; [box((0, 0, z), (q, q, h), m, bevel=.1, parent=P) for z, q, h, m in ((14, 9, 28, w0), (28.3, 10, .8, st), (32.4, 8, 7.4, w0), (36.4, 9, .7, st))]; mesh([(-4.5, -4.5, 36.8), (4.5, -4.5, 36.8), (4.5, 4.5, 36.8), (-4.5, 4.5, 36.8), (0, 0, 48)], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], sol("bcroof", "#2f8f88", .5, var=.12), parent=P)
@@ -90,14 +90,14 @@ def states():  # built with the props, so a shot shows one with use()
     if "btown" not in F.COL: return
     W = X["tnshops"]; B = bottles(); wd = GW.boards("bcwood", "#8c5426", "#c98c4c", 2.0, k=3, seed=4); st = SR.T("stone"); R_ = random.Random(7)
     # before
-    F.CUR[0] = "tn_ok"; [setattr(car("tc%d" % i, c, taxi=i == 2), "location", (TC + s * 4.55, y, 0)) for i, (c, s, y) in enumerate((("#2f8fd0", 1, 6), ("#e8473a", -1, 1.5), ("#ffc61e", 1, 20), ("#f4efe2", -1, 15), ("#3fae7a", 1, 46), ("#8a56c8", -1, 42)))]; [table(TC + s * 13.1, y, None, c) for s, y, c in ((1, -1.2, "#e8473a"), (1, 3.4, "#e8473a"), (-1, 12.8, "#2f8fd0"), (-1, 27, "#3fae7a"))]; [tub(TC + s * (x + 1.8), y, None, i) for i, (s, x, y) in enumerate(((1, 6.3, -1), (-1, 6.3, 2.5), (1, 6.3, 7), (-1, 6.3, 11.5), (1, 12.5, 13.5), (-1, 12.5, -3), (1, 6.3, 24), (-1, 6.3, 28)))]
+    F.CUR[0] = "tn_ok"; [setattr(car("tc%d" % i, c, taxi=i == 2), "location", (TC + s * 5.2, y, 0)) for i, (c, s, y) in enumerate((("#2f8fd0", 1, 8), ("#e8473a", -1, 10.5), ("#ffc61e", 1, 20), ("#f4efe2", -1, 20), ("#3fae7a", 1, 46), ("#8a56c8", -1, 42)))]; [table(TC + s * 13.1, y, None, c) for s, y, c in ((1, 9.0, "#e8473a"), (1, 14, "#e8473a"), (-1, 12.8, "#2f8fd0"), (-1, 27, "#3fae7a"))]; [tub(TC + s * (x + 1.8), y, None, i) for i, (s, x, y) in enumerate(((1, 6.3, -1), (-1, 6.3, 2.5), (1, 6.3, 7), (-1, 6.3, 11.5), (1, 12.5, 13.5), (-1, 12.5, -3), (1, 6.3, 24), (-1, 6.3, 28)))]
     cs = [sol("bcfg%d" % k, c, .7, var=.04) for k, c in enumerate(("#e5382c", "#ffc02e", "#2f9fd8", "#45b060", "#fff3dc"))]
     for j, y in enumerate((4, 18, 34, 50, 66)): p = [(TC + W2 * (2 * k / 36 - 1), y, 13.6 - 2.4 * (1 - (2 * k / 36 - 1) ** 2)) for k in range(37)]; tube(p, .025, cs[4]); [mesh([(a[0] - .26, a[1], a[2]), (a[0] + .26, a[1], a[2]), (a[0], a[1] - .05, a[2] - .72)], [(0, 1, 2)], cs[k % 5]) for k, a in enumerate(p[1:-1])]
     hydrant(TC - 7.9, -5.4)
     # the day it all went dark, and the weeks after
     F.CUR[0] = "tn_bad"; Q = lambda i, c, x, y, rz, rx=0, ry=0, z=0, **k: (lambda o: (setattr(o, "location", (TC + x, y, z)), setattr(o, "rotation_euler", (rad(rx), rad(ry), rad(rz)))))(car("tb%d" % i, c, **k))
     Q(0, "#2f8fd0", 6.6, 4.2, 30, crash=True, z=.14, ry=-4); Q(1, "#e8473a", -3.0, 6.0, -64, crash=True); Q(2, "#ffc61e", -6.4, 14.5, 200, taxi=True, crash=True); Q(3, "#f4efe2", 2.6, 19.5, 96, ry=180, z=3.28); Q(4, "#3fae7a", 1.0, 32, 24, crash=True); Q(5, "#8a56c8", -4.2, 42, 120, crash=True); Q(6, "#ff8a3c", 12.4, 16.0, 78, crash=True, z=.3)
-    l = lamp(0, 0, -1); l.location = (TC - 8.0, 1.5, .5); l.rotation_euler = (rad(76), rad(8), rad(-58)); s = signal(0, 0, 0, on=False); s.location = (TC + 6.4, -6.5, .5); s.rotation_euler = (rad(70), 0, rad(60)); hydrant(TC - 8.4, -4.6, 24); water(TC - 7.9, -5.4)
+    l = lamp(0, 0, -1); l.location = (TC - 8.0, 1.5, .5); l.rotation_euler = (rad(76), rad(8), rad(-58)); s = signal(0, 0, 0, on=False); s.location = (TC - 3.5, -1.5, .25); s.rotation_euler = (rad(70), 0, rad(60)); hydrant(TC - 8.4, -4.6, 24); water(TC - 7.9, -5.4)
     for i, (x, y, q, a) in enumerate(((.4, -3, 7, 30), (-3, 1, 9, 80), (3, 9, 8, 120), (-1, 19, 9, 50), (10.4, -6, 5, 20), (-10.8, 5, 6, 100), (11.3, 7, 6, 70))): [crack(TC + x + .3 * j, y + .5 * j, .026 if abs(x) < 5 else KH + .012, q * (1 - .35 * j), i * 3 + j, None, a + 55 * j) for j in (0, 1)]
     for i, (s, y, w, n) in enumerate(W):
         if y > 62: continue
@@ -108,7 +108,7 @@ def states():  # built with the props, so a shot shows one with use()
     for i in range(46): x, y = R_.uniform(-13.8, 13.8), R_.uniform(-14, 30); o = E("bl", (TC + x, y, (.0 if abs(x) < RD else KH) + .17)); o.rotation_euler = (rad(90), 0, R_.uniform(0, 6.3)); o.scale = (.6,) * 3; [put(me, (0, 0, -.7), 0, 1, o) for me in B[i % 4][:3]]
     for i, (x, y, rz) in enumerate(((-11, 1.0, 20), (13.6, -5.0, 110), (-10.4, 14, 70), (13.2, 18, 30))): D = E("tncr", (TC + x, y, KH + .55)); D.rotation_euler = (rad(90 if i % 2 else 0), rad(14), rad(rz)); [box(p, q, wd, bevel=.02, parent=D) for p, q in (((0, .62, 0), (2, .08, .8)), ((0, -.62, 0), (2, .08, .8)), ((1, 0, 0), (.08, 1.3, .8)), ((-1, 0, 0), (.08, 1.3, .8)), ((0, 0, -.38), (2, 1.3, .08)))]
     SR.leaves("tnweed", [(TC + s * (RD + .4 + R_.uniform(-.2, .2)), y, KH + .1, R_.uniform(.18, .38)) for s in (-1, 1) for y in np.arange(-16, 50, 1.3)], 9000, None, 5, .13, ("#4a5a24", "#7a8a34", "#a8a04a"))
-    [smoke("tnsm%d" % i, None, TC + x, y, z, s, i, h) for i, (x, y, z, s, h) in enumerate(((4.9, .8, 1.6, .55, 13), (.4, 7.6, 1.6, .5, 12), (11, 44, 12, 2.0, 46), (-15, 66, 12, 2.8, 60), (16, 84, 12, 3.0, 66)))]; fire(TC + 5.0, 1.0, 1.5, .6); fire(TC + 13.6, 44, 9, 1.3)
+    [smoke("tnsm%d" % i, None, TC + x, y, z, s, i, h) for i, (x, y, z, s, h) in enumerate(((4.9, .8, 1.6, .60, 14), (.4, 7.6, 1.6, .55, 13), (11, 44, 12, 2.0, 46), (-15, 66, 12, 2.8, 60), (16, 84, 12, 3.0, 66)))]; fire(TC + 5.0, 1.0, 1.5, .6); fire(TC + 13.6, 44, 9, 1.3)
     # a year later: people found a way
     F.CUR[0] = "tn_new"; rp = sol("bcrope", "#f0cf86", .9, var=.1); bp = sol("tnbump", "#ffc21e", .55, var=.06); gd = sol("bcgold", "#e0a93a", .25, metal=.9, var=.03)
     for s in (-1, 1):
@@ -121,7 +121,7 @@ def states():  # built with the props, so a shot shows one with use()
     for i, (s, y, w, n) in enumerate(W):
         if y > 50: continue
         q = -1 if n % 2 else 1; dx = q * (w / 2 - .7 - 1.25); P = E("tnbell", (TC + s * W2, y, KH)); P.rotation_euler = (0, 0, rad(-90 * s)); tube([(dx - q * 1.5, -.5, 4.9), (dx - q * 1.5, -1.15, 5.0), (dx - q * 1.5, -1.2, 4.8)], .035, gd, P); lathe([(0, .3), (.08, .3), (.16, .1), (.26, -.06), (.24, -.06), (0, .2)], gd, 20, P, (dx - q * 1.5, -1.2, 4.5)); tube([(dx - q * 1.5, -1.2, 4.45), (dx - q * 1.5, -1.2, 3.1)], .025, rp, P)
-    c2 = (("#d8261c", 1, 10.6), ("#d8261c", -1, 20.5), ("#d8261c", 1, 32)); [setattr(vend(), "location", (TC + s * 13.8, y, KH)) for _, s, y in c2]; [banner(TC + s * 7.9, y, s) for s, y in ((1, -4), (1, 11), (-1, -2), (-1, 15), (1, 47), (-1, 45))]; [setattr(car("tn%d" % i, c), "location", (TC + s * 4.55, y, 0)) for i, (c, s, y) in enumerate((("#8fb4c8", 1, 27), ("#c8a890", -1, 33)))]; [tub(TC + s * (x + 1.8), y, None, i) for i, (s, x, y) in enumerate(((1, 6.3, 7), (-1, 6.3, 2.5), (-1, 6.3, 19), (1, 6.3, 24)))]; hydrant(TC - 7.9, -5.4)
+    c2 = (("#d8261c", 1, 10.6), ("#d8261c", -1, 20.5), ("#d8261c", 1, 32)); [setattr(vend(), "location", (TC + s * 13.8, y, KH)) for _, s, y in c2]; [banner(TC + s * 7.9, y, s) for s, y in ((1, -4), (1, 11), (-1, -2), (-1, 15), (1, 47), (-1, 45))]; [setattr(car("tn%d" % i, c), "location", (TC + s * 5.2, y, 0)) for i, (c, s, y) in enumerate((("#8fb4c8", 1, 27), ("#c8a890", -1, 33)))]; [tub(TC + s * (x + 1.8), y, None, i) for i, (s, x, y) in enumerate(((1, 6.3, 7), (-1, 6.3, 2.5), (-1, 6.3, 19), (1, 6.3, 24)))]; hydrant(TC - 7.9, -5.4)
     for i, (s, y, h) in enumerate(((1, -1.0, 2), (-1, 6.5, 3), (-1, 24, 2))):
         for j in range(h): D = E("tncg", (TC + s * 14.1, y, KH + j * 1.0)); D.rotation_euler = (0, 0, rad(90 + 4 * j)); [box((0, q * .62, .28), (2.0, .08, .5), wd, bevel=.02, parent=D) for q in (-1, 1)]; [box((q * 1.0, 0, .28), (.08, 1.3, .5), wd, bevel=.02, parent=D) for q in (-1, 1)]; box((0, 0, .06), (2.0, 1.3, .08), wd, bevel=.01, parent=D); [bottle(B, (a + j) % 4, (-.72 + .48 * a, -.32 + .62 * b, .1), D, .62) for a in range(4) for b in range(2) if j == h - 1]
     F.CUR[0] = "mvcar"; X["mvc"] = [car("mv%d" % i, c, lights=True) for i, c in enumerate(("#ff8a3c", "#37b6a8", "#f4efe2"))]; F.CUR[0] = None
@@ -152,7 +152,7 @@ def banner(x, y, s):
     im = Image.new("RGB", (300, 760), "#d8261c"); d = ImageDraw.Draw(im); [d.polygon([(0, y0), (300, y0 - 150), (300, y0 - 75), (0, y0 + 75)], fill="#ef4a34") for y0 in range(0, 1000, 150)]; q = Image.new("RGBA", (700, 260), (0, 0, 0, 0)); qd = ImageDraw.Draw(q); f = ft("LilitaOne", 230); qd.text((356, 140), "GLUG", font=f, anchor="mm", fill="#7a0c10"); qd.text((348, 130), "GLUG", font=f, anchor="mm", fill="#fff6e0"); q = q.rotate(90, expand=True); im.paste(q, (20, 30), q); d.rectangle((0, 0, 299, 759), outline="#ffd23a", width=12); m = sol("bcgreen", "#17493f", .35, metal=.3, var=.06); picture("bcban", im, 1.15, 2.9, None, (x + s * .85, y - .02, 5.6), .1); [cyl((x + s * .1, y, z), (x + s * 1.5, y, z), .04, .04, m, 8) for z in (7.12, 4.10)]
 VW.SETS["btown"] = build
 VW.MOOD["tsun"] = dict(hor="#ffe6c0", top="#3595f2", amb=.98, sun=("#ffcf8a", 5.2, (.34, .72, -.60)), fog=("#ffe6c0", 50, 280, .58), key=("#fff0de", .55), rim=("#ffd08a", 2.0))
-VW.MOOD["truin"] = dict(hor="#e8a06a", top="#4a4a66", amb=.62, sun=("#ff9a5a", 3.2, (.34, .72, -.52)), fog=("#c98a6a", 22, 170, .80), key=("#ffe0c8", .55), rim=("#ff8a4a", 2.2))
+VW.MOOD["truin"] = dict(hor="#f4b47c", top="#56618c", amb=.80, sun=("#ffa466", 3.9, (.34, .72, -.52)), fog=("#dca07c", 28, 190, .72), key=("#ffe0c8", .55), rim=("#ff8a4a", 2.2))
 VW.MOOD["tnew"] = dict(hor="#fff0d4", top="#3fa2f0", amb=1.02, sun=("#ffe0a8", 4.9, (.30, .70, -.64)), fog=("#ffe6c0", 50, 280, .55), key=("#fff0de", .55), rim=("#ffe0a8", 1.7)); VW.SETMOOD["btown"] = "tsun"
 _b0 = VW.build_props
 def props(): _b0(); states()

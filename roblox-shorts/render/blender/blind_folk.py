@@ -14,8 +14,7 @@ _d = VW.dress
 def dress(r):
     _d(r)
     if r.who == "tgran":
-        m = cast.mat("tgbun", "#c4c2ca", rough=.85); HP = (0, 0, 4.97); cast.hang(VW._sphere((0, .34, 5.66), (.46, .42, .38), m, 24), r.hairp, HP); g = cast.mat("tgl", "#d8a83a", rough=.3, metal=.7)
-        r.objs += [o for o in r.hairp.children if o not in r.objs]
+        m = cast.mat("tgbun", "#c4c2ca", rough=.85); HP = (0, 0, 4.97); r.objs.append(cast.hang(VW._sphere((0, .34, 5.70), (.46, .42, .38), m, 24), r.hairp, HP))
     if r.who == "tkid": hair_mop.mop(r, SW.HAIR["tkid"][0], tight=.35)
 VW.dress = dress
 def prop(n): F.CUR[0] = n; return E(n, (0, 0, -80))
