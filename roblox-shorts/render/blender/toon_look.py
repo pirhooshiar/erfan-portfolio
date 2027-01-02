@@ -20,6 +20,7 @@ def face(kind="neutral"):
     f = cast.tex("toon_" + kind.replace("+", "_"))
     if os.path.exists(f): return f
     draw(kind, cast.rgb(cast.LOOK["skin"])[:3]).save(f); return f
+VIS = dict(m0=(.066, 0, 0, .014, 0, 0), m1=(.058, .010, .016, .010, .010, 0), m2=(.066, .018, .036, .014, .018, 0), m3=(.074, .026, .066, .018, .024, .030), m4=(.080, .034, .104, .020, .028, .048), ee=(.084, .018, .024, .018, .026, 0), ff=(.056, .008, .010, .004, .012, 0), o1=(.030, .024, .030, 0, 0, 0), o2=(.042, .036, .050, 0, 0, .022))
 def draw(kind, sk):
     """hand-inked: every line swells and thins, no two sides match, the lids and brows are cut in black"""
     base, *mods = kind.split("+"); base = base if base in FACES_ else dict(worried="scared", determined="angry", sly="annoyed").get(base, "neutral"); tk = "t" in mods; N = 1400; im = Image.new("RGB", (N, N), sk); d = ImageDraw.Draw(im); g = random.Random(base); J = lambda k=.004: g.uniform(-k, k); ox = .024 if "r" in mods else -.024 if "l" in mods else 0; P = lambda q: [(x * N, y * N) for x, y in q]
@@ -50,6 +51,7 @@ def draw(kind, sk):
         n = len(c); [d.ellipse((x * N - r, y * N - r, x * N + r, y * N + r), fill=K) for i, (x, y) in enumerate(c) for r in [N * line * (.62 + .38 * math.sin(2 * math.pi * i / n * 2 + 1)) ]]; im.paste(inn, None, ma)
     for m in (-1, 1):
         L = m < 0; X_ = lambda v: .5 + m * v
+        if "half" in mods: ring(X_(.105), .420, .078, .080, m, .012, (.60, .56)); ink([(X_(.022), .416), (X_(.105), .404), (X_(.190), .414)], .012, .020, .008); continue
         if "blink" in mods: ink([(X_(.03), .425), (X_(.11), .455), (X_(.20), .43)], .012, .022, .008); continue
         if base in ("shout", "panic"):
             ring(X_(.108), .395 + (.006 if L else 0), .088 if L else .084, .088 if L else .092, m, .008, (.13, -.1) if base == "shout" else None)
@@ -72,7 +74,15 @@ def draw(kind, sk):
             if base in ("goofy", "blank"): ink([(X_(.175), .490), (X_(.196), .474)], .004, .008)
         elif base == "confused": ring(X_(.105), .42, .078 if L else .070, .080 if L else .056, m, .014, None if L else (.30, .22)); ink([(X_(.050), .285 if L else .345), (X_(.11), .262 if L else .334), (X_(.18), .290 if L else .322)], .010, .020, .005); ink([(X_(.05), .515), (X_(.10), .527), (X_(.15), .512)], .003, .008, .003)
         else: ring(X_(.105), .425, .076, .080, m, .017, (.06, .34)); ink([(X_(.045), .296), (X_(.105), .300), (X_(.180), .345)], .010, .020, .006); ink([(X_(.05), .520), (X_(.105), .535), (X_(.16), .516)], .003, .009, .003)
-    if base in ("shout", "panic"):
+    vis = next((m for m in mods if m in VIS), None)
+    if vis:  # a mouth for lip sync: half width, upper lip, lower lip, corner lift, upper teeth, tongue
+        w, u, l, c, te, to = VIS[vis]; sad = -1 if base in ("scared", "panic", "sad", "blank") else 1; c *= sad; x0, y0 = .505, .652
+        if u + l < .012: ink([(x0 - w, y0 - c), (x0 - w * .4, y0 + c * .5), (x0 + w * .45, y0 + c * .45), (x0 + w, y0 - c * 1.15)], .010, .018, .010)
+        else:
+            q = [(x0 - w, y0 - c), (x0 - w * .55, y0 - u * .8 - c * .2), (x0, y0 - u), (x0 + w * .55, y0 - u * .85 - c * .2), (x0 + w, y0 - c * 1.15), (x0 + w * .72, y0 + l * .68), (x0 + w * .30, y0 + l), (x0 - w * .30, y0 + l * .98), (x0 - w * .74, y0 + l * .64)]
+            T_ = [(x0 - w * .86, y0 - c * .9 - .002), (x0 - w * .5, y0 - u * .74), (x0, y0 - u * .92), (x0 + w * .5, y0 - u * .78), (x0 + w * .86, y0 - c), (x0 + w * .6, y0 - u + te), (x0, y0 - u + te * 1.15), (x0 - w * .6, y0 - u + te)] if te else None
+            mouth(q, T_, None, [(x0 - w * .5, y0 + l), (x0 - w * .1, y0 + l - to), (x0 + w * .4, y0 + l - to * .9), (x0 + w * .6, y0 + l), (x0, y0 + l * 1.5)] if to else None, .010)
+    elif base in ("shout", "panic"):
         o = 0 if not tk else -.055; w = 0 if not tk else -.012
         mouth([(.405, .600), (.450, .560), (.505, .572), (.560, .556), (.605, .590), (.632 + w, .680 + o * .5), (.668 + w, .780 + o), (.640 + w, .826 + o), (.560, .800 + o), (.480, .808 + o), (.400, .838 + o), (.352 - w, .800 + o), (.372 - w, .700 + o * .5)], [(.408, .610), (.440, .572), (.470, .580), (.505, .574), (.540, .580), (.572, .566), (.602, .600), (.590, .634), (.560, .622), (.530, .642), (.500, .628), (.470, .645), (.440, .628), (.420, .646)], [(.390, .826 + o), (.440, .790 + o), (.500, .778 + o), (.560, .782 + o), (.625, .815 + o), (.600, .850 + o), (.420, .860 + o)], [(.440, .800 + o), (.500, .735 + o), (.570, .790 + o), (.500, .84 + o)], .013)
         for m in (-1, 1): ink([(.5 + m * .128, .590), (.5 + m * .168, .660), (.5 + m * .186, .745)], .013, .009, .003); ink([(.5 + m * .165, .610), (.5 + m * .192, .655), (.5 + m * .200, .700)], .007, .006, .002)
