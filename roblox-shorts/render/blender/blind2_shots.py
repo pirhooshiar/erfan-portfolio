@@ -10,7 +10,7 @@ HELP.update(eyes=("mikey",))
 _E3 = EACH
 def EACH(*a):
     _E3(*a); vis = [n for n in VW.SETS if n in F.COL and not F.COL[n].hide_render]
-    if "btown" not in vis: only(vis)
+    if vis and "btown" not in vis: only(vis)  # (nothing on show yet: leave it, switching places off and on every frame crashed Blender)
     [J.up(r) for r in R.values() if hasattr(r, "faces") and hasattr(r, "lL")]; [setattr(o, "location", (0, 0, -80)) for o in X.get("mvc", ())]
 # speed: no scene update for a hand or a mouth, none for the (unused) rank badges, and the places a shot does not show are left out of the scene
 hp = lambda r, p: J.world(r.head) @ V(p); bp = lambda r, p: J.world(r.body) @ V(p); VW.hp, VW.bp = hp, bp
@@ -72,7 +72,8 @@ def _(t, T):
     things(t, (("bag", "tgran"), ("case", "tbiz"), ("ball", "tkid"), ("cup", "glady"))); tc(t, T, (9.2, -14.2, 5.0), (9.3, -13.2, 4.9), (9.6, -2, 4.0), 41, 7)
 @shot("x_car", 6.30, "btown")
 def _(t, T):  # nobody is steering any more
-    st8("ok"); day(.7); k = min(1, t / .46); drive(0, -1.8 - 3.8 * k ** 1.6, 7.6 - 9.6 * k + .5 * math.exp(-max(0, t - .46) * 9) * (t > .46) , -26 * k); X["mvc"][0].rotation_euler.x = math.radians(5 * math.exp(-max(0, t - .46) * 7) * math.cos(max(0, t - .46) * 22)) * (t > .46)
+    st8("ok"); day(.7); k = min(1, t / .46); drive(0, -1.8 - 3.8 * k ** 1.6, 7.6 - 9.6 * k + .5 * math.exp(-max(0, t - .46) * 9) * (t > .46) , -26 * k)
+    if t > .46: X["mvc"][0].rotation_euler = (math.radians(5 * math.exp(-(t - .46) * 7) * math.cos((t - .46) * 22)), 0, math.radians(-26))
     if t > .46: TN_burst(t - .46)
     W("sophia", -9.6, -2.0, t, 1.2, "scared+b", "feel", **ARM["grope"]); W("gk4", -10.4, 5, t, 1.2, "scared+b", "feel", **ARM["grope"]); drive(1, 1.7, 15 - 7 * (1 - math.exp(-t * 2.2)), 14 * e01(t, .1, .7)); tc(t, T, (-1.6, -18.6, 4.0), (-2.2, -17.6, 3.8), (-5.0, -5.0, 2.9), 36, 9, hit=[(.46, .5)])
 def TN_burst(t):
