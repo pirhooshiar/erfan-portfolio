@@ -80,7 +80,7 @@ def _(t, T): st(t); act("trevor", BX + 1.9, 4.7, -2, t, G_["talk"](t), "grin+b")
 @shot("c_kid", 18.34, "bstore")
 def _(t, T): st(t); act("trevor", BX + 1.5, 4.6, -14, t, GR["hold"](t), "smile+b"); act("mikey", BX - 1.5, .6, 128, t, GR["hold"](t), "happy+b"); push(t, T, (BX - 4.6, -8.0, 5.4), (BX - 4.0, -7.2, 5.4), (BX + .2, 2.6, 4.7), 40, fstop=8)
 @shot("c_today", 19.54, "bstore")
-def _(t, T): st(t); act("mikey", BX, -4.0, 0, t, {**G_["dead"](t)}, [(0, "smile+b"), (.72, "blank+b")]); push(t, T, (BX + .2, -13.0, 5.3), (BX + .05, -9.6, 5.0), (BX, -4, 4.7), 50, fstop=3)
+def _(t, T): st(t); act("mikey", BX, -4.0, 0, t, {**G_["dead"](t)}, [(0, "smile+b"), (.72, "blank+b")]); push(t, T, (BX + .2, -11.3, 5.2), (BX + .05, -9.2, 5.0), (BX, -4, 4.7), 46, fstop=3)
 # ------------------------------------------------ he can see
 def eyes(t, T, f, seq): k = flick(t, seq); BW.lamps("bstore", k); X["key"] = .9 * k; X["rimk"] = .6; act("mikey", BX, -4.0, 0, t, {**ST, "head": (0, 0, 0)}, f)
 @shot("d_dark", 20.93, "bstore")
