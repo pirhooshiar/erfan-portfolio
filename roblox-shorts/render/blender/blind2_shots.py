@@ -47,7 +47,7 @@ def _(t, T): st8("ok"); day(.5); people(t); W("sophia", -9.0, 3.0, t, 2.2, "happ
 def _(t, T): st8("ok"); day(.7); people(t + 1.0); drive(1, -1.8, 22 - 7 * t); tc(t, T, (8.6, -14.6, 4.9), (8.9, -15.6, 4.7), (9.5, 2, 4.3), 36, 7)
 @shot("a_human", 3.46, "btown")
 def _(t, T):
-    st8("ok"); day(.8); W("gk1", 8.5, -1.4, t, 2.2, "happy", "walk", head=(0, 0, 0), ph=.1, **ARM["wave"]); W("gk3", 10.5, -.6, t, 2.2, "happy", "walk", ph=.6); W("gmail", 9.5, 5.0, t, 2.3, "smile", "walk", **ARM["mail"]); things(t, (("mail", "gmail"),)); W("gprin", 8.2, 10, t, 2.5, "smile", "brisk"); S2("tbak", 12.3, 4.6, -50, "wave", "happy", t); drive(2, -1.8, 16 - 8 * t); tc(t, T, (9.3, -10.9, 5.1), (9.5, -12.2, 5.0), (9.5, -1, 4.35), 42, 6)
+    st8("ok"); day(.8); W("gk1", 8.5, -1.4, t, 2.2, "happy", "walk", head=(0, 0, 0), ph=.1, **ARM["wave"]); W("gk3", 11.0, 1.2, t, 2.2, "happy", "walk", ph=.6); W("gmail", 9.3, 6.0, t, 2.3, "smile", "walk", **ARM["mail"]); things(t, (("mail", "gmail"),)); W("gprin", 8.2, 10, t, 2.5, "smile", "brisk"); S2("tbak", 12.3, 4.6, -50, "wave", "happy", t); drive(2, -1.8, 16 - 8 * t); tc(t, T, (9.3, -10.9, 5.1), (9.5, -12.2, 5.0), (9.5, -1, 4.35), 42, 6)
 # ------------------------------------------------ and then
 @shot("a_blind", 4.60, "btown")
 def _(t, T): st8("ok"); day(.9); q = min(t, .42); r = W("franklin", 9.4, -3.4, q, 2.2, [(0, "happy"), (.20, "blank"), (.36, "awe+b")], "walk", **(dict(aL=(20 + 50 * e01(t, .4, .7), 10, 0), aR=(20 + 50 * e01(t, .46, .76), 10, 0)) if t > .4 else {})); W("gk2", 11.2, 3.5, t, 2.1, "smile", "walk"); tc(t, T, (9.9, -10.6, 5.5), (9.6, -10.2, 5.4), (9.4, -4.2, 4.9), 50, 4)
@@ -97,7 +97,7 @@ def _(t, T): st8("new"); day(.9); S2("mikey", 9.5, -4, 0, "idle", "smile+b", t, 
 def _(t, T):
     st8("new"); day(.7)
     for i, (w, x, y, r) in enumerate((("tkid", 9.7, -5.8, 0), ("tgran", 7.5, -2.6, 10), ("gmail", 12.0, -2.6, -10), ("gk5", 9.7, .6, 2), ("glady", 12.2, 4.4, -6), ("tbiz", 8.0, 5.6, 4))): S2(w, x, y, r, "drink", "blank+b", t + i * .3); soda(i, w)
-    tc(t, T, (9.4, -17.4, 5.3), (9.5, -16.0, 5.2), (9.6, -1, 4.4), 41, 8)
+    tc(t, T, (9.6, -18.0, 7.4), (9.7, -16.4, 7.1), (9.8, -1, 4.0), 40, 9)
 @shot("b_soda", 18.14, "btown", "tnew")
 def _(t, T): st8("new"); day(.85); at(use("pile"), (TC + 11.3, -5.2, KH + .02), (0, 0, 20), 1.0); S2("peterson", 9.5, -4.0, 0, "drink", "happy+b", t, lL=(84, -8, 0), lR=(84, -8, 0), dz=-1.15); soda(5, "peterson"); tc(t, T, (10.3, -15.4, 4.9), (9.9, -13.8, 4.6), (9.5, -4.6, 2.9), 43, 7)
 # ------------------------------------------------ he sees: the fridge is in front of him the whole time, and so is the writing
