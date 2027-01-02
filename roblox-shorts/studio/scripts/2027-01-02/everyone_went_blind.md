@@ -34,3 +34,6 @@ Only pauses were added to the voice. New pictures for the first 19 seconds:
 - 11.7-16.3: people sweep up and put up ropes, bells and yellow bump tiles; then life goes on, blind (a high five misses).
 - 16.3-19.2: everybody drinks GLUG.
 In the real store he faces the fridge the whole time: he sees, starts to celebrate, reads the glass in front of him, and his arms drop. The monster is only ever behind him.
+
+## Version 3 = the one to post (owner's choice)
+Opening (0-14 s) and voice timing from version 1, fridge moment in the real store from version 2. The owner found the version 2 opening laggy, the people too big on screen and the added pauses in the voice off. Do not stretch the voice again, and keep people smaller in the frame.
