@@ -19,7 +19,7 @@ def stride(t, f=2.6, a=24): s = S_(t, f); return {"legL": (-a * s, 0, 0), "shinL
 ST = dict(aL=(6, 5, 0), aR=(6, 5, 0), head=(0, 0, 0))
 def kid(t, face, x=0, y=-9.0, rot=0, sh=0, **k): return act("mikey", BM + x, y, rot, t, {**ST, "dx": sh * .02 * S_(t, 40), **k}, face)
 @shot("t_write", 0.0, "bmelt")
-def _(t, T): dark(t, ((0, 1), (.62, .06), (.90, 1))); kid(t, "blank", -2.35, -8.2, 176); BW.fridge("mfridge", BM); push(t, T, (BM + .1, -2.6, 5.9), (BM + .05, -3.9, 5.7), (BM - .05, FY, 5.15), 34, fstop=8)
+def _(t, T): dark(t, ((0, 1), (.62, .06), (.90, 1))); BW.fridge("mfridge", BM); push(t, T, (BM + .1, -2.6, 5.9), (BM + .05, -3.9, 5.7), (BM - .05, FY, 5.15), 34, fstop=8)
 @shot("t_notrev", 1.9, "bmelt")
 def _(t, T): dark(t, ((0, 1), (.95, .06), (1.25, 1))); kid(t, [(0, "blank"), (.5, "scared")], -1.05, -9.4, 0, .6); mon(BM + 1.5, 5.0, 4, t, talk=[(.1, 1.5)], tilt=12 * min(1, t / 1.2)); push(t, T, (BM + .1, -19.6, 5.6), (BM + .2, -18.0, 5.7), (BM + .25, 0, 5.9), 38, fstop=11)
 @shot("t_face", 3.7, "bmelt")
